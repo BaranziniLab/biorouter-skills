@@ -322,7 +322,7 @@
             "repo": "Aperivue/medsci-skills",
             "display": "medsci-skills",
             "url": "https://github.com/Aperivue/medsci-skills",
-            "path": "skills/check-reporting",
+            "path": "skills/check-reporting/SKILL.md, skills/check-reporting/references/checklists/ARRIVE_2.md, skills/check-reporting/references/checklists/CONSORT.md, skills/check-reporting/references/checklists/PRISMA_2020.md, skills/check-reporting/references/checklists/PRISMA_2020_Abstracts.md, skills/check-reporting/references/checklists/SPIRIT.md, skills/check-reporting/references/checklists/STARD.md, skills/check-reporting/references/checklists/STROBE.md, skills/check-reporting/references/checklists/TRIPOD_AI.md, skills/check-reporting/references/critical_item_floor.md, skills/check-reporting/references/genai_image_study_object_decision_aid.md, skills/check-reporting/references/report_templates.md, skills/check-reporting/references/step4c_registration_timing.md, skills/check-reporting/references/step4d_prisma_figure_audit.md, skills/check-reporting/scripts/check_checklist_exists.py, skills/check-reporting/scripts/check_checklist_version.py, skills/check-reporting/scripts/check_framework_naming.py, skills/check-reporting/scripts/check_prisma_figure.py, skills/check-reporting/scripts/prisma_cascade_check.py, skills/check-reporting/tests/checklist_sources/CONSORT.json, skills/check-reporting/tests/checklist_sources/SPIRIT.json, skills/check-reporting/tests/checklist_sources/STARD.json",
             "ref": "main",
             "commit": "7e9d133dd0216c29b0e030729e3719c3db5e0973",
             "version": null,
@@ -335,11 +335,31 @@
               "Jinhoon Jeong",
               "Namkug Kim"
             ],
+            "people_basis": [
+              {
+                "name": "Yoojin Nam",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jinhoon Jeong",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Namkug Kim",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
             ],
-            "what": "skills/check-reporting at 7e9d133, as this item's checklists/ARRIVE_2.md, checklists/CONSORT.md, checklists/PRISMA_2020.md and 16 more files",
+            "what": "skills/check-reporting/SKILL.md, skills/check-reporting/references/checklists/ARRIVE_2.md, skills/check-reporting/references/checklists/CONSORT.md, skills/check-reporting/references/checklists/PRISMA_2020.md, skills/check-reporting/references/checklists/PRISMA_2020_Abstracts.md, skills/check-reporting/references/checklists/SPIRIT.md, skills/check-reporting/references/checklists/STARD.md, skills/check-reporting/references/checklists/STROBE.md, skills/check-reporting/references/checklists/TRIPOD_AI.md, skills/check-reporting/references/critical_item_floor.md, skills/check-reporting/references/genai_image_study_object_decision_aid.md, skills/check-reporting/references/report_templates.md, skills/check-reporting/references/step4c_registration_timing.md, skills/check-reporting/references/step4d_prisma_figure_audit.md, skills/check-reporting/scripts/check_checklist_exists.py, skills/check-reporting/scripts/check_checklist_version.py, skills/check-reporting/scripts/check_framework_naming.py, skills/check-reporting/scripts/check_prisma_figure.py, skills/check-reporting/scripts/prisma_cascade_check.py, skills/check-reporting/tests/checklist_sources/CONSORT.json, skills/check-reporting/tests/checklist_sources/SPIRIT.json, skills/check-reporting/tests/checklist_sources/STARD.json at 7e9d133, as this item's checklists/ARRIVE_2.md, checklists/CONSORT.md, checklists/PRISMA_2020.md and 16 more files",
             "files": [
               "checklists/ARRIVE_2.md",
               "checklists/CONSORT.md",
@@ -394,6 +414,86 @@
               "Ishika Johari",
               "David Beck",
               "Vani Mandava"
+            ],
+            "people_basis": [
+              {
+                "name": "Don Setiawan",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Niki Burggraf",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Cordero Core",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Carlos Garcia Jurado Suarez",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Anant Mittal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Anshul Tambay",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vraj Rajpura",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yongsin Park",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Kshitij Dani",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Praniket Walavalkar",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Ishika Johari",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "David Beck",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vani Mandava",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -457,6 +557,38 @@
               "Gøtzsche PC",
               "Vandenbroucke JP"
             ],
+            "people_basis": [
+              {
+                "name": "von Elm E",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Altman DG",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Egger M",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Pocock SJ",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Gøtzsche PC",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Vandenbroucke JP",
+                "basis": "statement",
+                "statement": "citation"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -492,6 +624,38 @@
               "Glasziou PP",
               "Irwig L"
             ],
+            "people_basis": [
+              {
+                "name": "Bossuyt PM",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Reitsma JB",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Bruns DE",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Gatsonis CA",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Glasziou PP",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Irwig L",
+                "basis": "statement",
+                "statement": "citation"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -524,6 +688,23 @@
               "Collins GS",
               "Moons KGM",
               "Dhiman P"
+            ],
+            "people_basis": [
+              {
+                "name": "Collins GS",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Moons KGM",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Dhiman P",
+                "basis": "statement",
+                "statement": "citation"
+              }
             ],
             "use": [
               "text"
@@ -560,6 +741,38 @@
               "Boutron I",
               "Hoffmann TC",
               "Mulrow CD"
+            ],
+            "people_basis": [
+              {
+                "name": "Page MJ",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "McKenzie JE",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Bossuyt PM",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Boutron I",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Hoffmann TC",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Mulrow CD",
+                "basis": "statement",
+                "statement": "citation"
+              }
             ],
             "use": [
               "text"
@@ -598,6 +811,38 @@
               "Moher D",
               "Schulz KF"
             ],
+            "people_basis": [
+              {
+                "name": "Hopewell S",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Chan AW",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Collins GS",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Hróbjartsson A",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Moher D",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Schulz KF",
+                "basis": "statement",
+                "statement": "citation"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -634,6 +879,38 @@
               "Schulz KF",
               "Collins GS"
             ],
+            "people_basis": [
+              {
+                "name": "Chan AW",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Boutron I",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Hopewell S",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Moher D",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Schulz KF",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Collins GS",
+                "basis": "statement",
+                "statement": "citation"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -668,6 +945,38 @@
               "Alam S",
               "Avey MT",
               "Baker M"
+            ],
+            "people_basis": [
+              {
+                "name": "Percie du Sert N",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Hurst V",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Ahluwalia A",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Alam S",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Avey MT",
+                "basis": "statement",
+                "statement": "citation"
+              },
+              {
+                "name": "Baker M",
+                "basis": "statement",
+                "statement": "citation"
+              }
             ],
             "use": [
               "text"
@@ -790,7 +1099,7 @@
             "repo": "Aperivue/medsci-skills",
             "display": "medsci-skills",
             "url": "https://github.com/Aperivue/medsci-skills",
-            "path": "skills/verify-refs",
+            "path": "skills/verify-refs/SKILL.md, skills/verify-refs/references, skills/verify-refs/scripts/_claim_evidence.py, skills/verify-refs/scripts/_quote_match.py, skills/verify-refs/scripts/check_claim_fidelity.py, skills/verify-refs/scripts/verify_cli.sh, skills/verify-refs/scripts/verify_refs.py",
             "ref": "main",
             "commit": "7e9d133dd0216c29b0e030729e3719c3db5e0973",
             "version": null,
@@ -803,11 +1112,31 @@
               "Jinhoon Jeong",
               "Namkug Kim"
             ],
+            "people_basis": [
+              {
+                "name": "Yoojin Nam",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jinhoon Jeong",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Namkug Kim",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
             ],
-            "what": "skills/verify-refs at 7e9d133, as this item's SKILL.md, references/claim-fidelity-workflow.md, references/manual-checkpoints.md and 6 more files",
+            "what": "skills/verify-refs/SKILL.md, skills/verify-refs/references, skills/verify-refs/scripts/_claim_evidence.py, skills/verify-refs/scripts/_quote_match.py, skills/verify-refs/scripts/check_claim_fidelity.py, skills/verify-refs/scripts/verify_cli.sh, skills/verify-refs/scripts/verify_refs.py at 7e9d133, as this item's SKILL.md, references/claim-fidelity-workflow.md, references/manual-checkpoints.md and 6 more files",
             "files": [
               "SKILL.md",
               "references/claim-fidelity-workflow.md",
@@ -1485,6 +1814,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
@@ -1525,7 +1886,7 @@
             "repo": "K-Dense-AI/scientific-agent-skills",
             "display": "Scientific Agent Skills",
             "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
-            "path": "skills/scientific-slides/references, skills/scientific-slides/assets, skills/scientific-slides/scripts/slides_to_pdf.py, skills/scientific-slides/scripts/validate_presentation.py",
+            "path": "skills/scientific-slides/references/beamer_guide.md, skills/scientific-slides/references/common_pitfalls.md, skills/scientific-slides/references/data_visualization_slides.md, skills/scientific-slides/references/presentation_structure.md, skills/scientific-slides/references/presentation_workflow.md, skills/scientific-slides/references/slide_design_principles.md, skills/scientific-slides/references/talk_types_guide.md, skills/scientific-slides/references/visual_review_workflow.md, skills/scientific-slides/assets, skills/scientific-slides/scripts/slides_to_pdf.py, skills/scientific-slides/scripts/validate_presentation.py",
             "ref": "main",
             "commit": "ec59a29a03d5c40f73ab40878df04860bc00e876",
             "version": null,
@@ -1540,11 +1901,43 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
             ],
-            "what": "skills/scientific-slides/references, skills/scientific-slides/assets, skills/scientific-slides/scripts/slides_to_pdf.py, skills/scientific-slides/scripts/validate_presentation.py at ec59a29, as this item's scientific-slides/assets/beamer_template_conference.tex, scientific-slides/assets/beamer_template_defense.tex, scientific-slides/assets/beamer_template_seminar.tex and 12 more files",
+            "what": "skills/scientific-slides/references/beamer_guide.md, skills/scientific-slides/references/common_pitfalls.md, skills/scientific-slides/references/data_visualization_slides.md, skills/scientific-slides/references/presentation_structure.md, skills/scientific-slides/references/presentation_workflow.md, skills/scientific-slides/references/slide_design_principles.md, skills/scientific-slides/references/talk_types_guide.md, skills/scientific-slides/references/visual_review_workflow.md, skills/scientific-slides/assets, skills/scientific-slides/scripts/slides_to_pdf.py, skills/scientific-slides/scripts/validate_presentation.py at ec59a29, as this item's scientific-slides/assets/beamer_template_conference.tex, scientific-slides/assets/beamer_template_defense.tex, scientific-slides/assets/beamer_template_seminar.tex and 12 more files",
             "files": [
               "scientific-slides/assets/beamer_template_conference.tex",
               "scientific-slides/assets/beamer_template_defense.tex",
@@ -1587,7 +1980,52 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner",
+              "Clayton Young",
               "Stephen Benjamin"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Clayton Young",
+                "basis": "file-author",
+                "commit": "39bb842a21eecfaa2b5857d1fc686fd41d26c8bb",
+                "file": "skills/markdown-mermaid-writing/references/markdown_style_guide.md"
+              },
+              {
+                "name": "Stephen Benjamin",
+                "basis": "file-author",
+                "commit": "0f5891abf1252e4e868d315174981229863aa5b5",
+                "file": "skills/markdown-mermaid-writing/references/markdown_style_guide.md"
+              }
             ],
             "use": [
               "text"
@@ -1654,6 +2092,14 @@
             "credit": "Superior Byte Works, LLC",
             "people": [
               "Clayton Young"
+            ],
+            "people_basis": [
+              {
+                "name": "Clayton Young",
+                "basis": "statement",
+                "statement": "NOTICE",
+                "file": "NOTICE"
+              }
             ],
             "use": [
               "text"
@@ -1973,6 +2419,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -2012,6 +2490,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -2053,6 +2563,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -2092,6 +2634,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -2134,6 +2708,44 @@
               "Aubrey M. Brueckner",
               "Dylan Pulver"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Dylan Pulver",
+                "basis": "file-author",
+                "commit": "34ad8b73bf68c61e48c5f5f518fbf4828e478f68",
+                "file": "skills/datalad/SKILL.md"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -2169,6 +2781,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -2287,6 +2931,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -2327,6 +3003,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -2366,6 +3074,44 @@
               "Darshil Patel",
               "Aubrey M. Brueckner",
               "Kiril Klein"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Kiril Klein",
+                "basis": "file-author",
+                "commit": "60c7aca07880dbb4c5f6adba834b3ad1f756c465",
+                "file": "skills/statsmodels/references/stats_diagnostics.md"
+              }
             ],
             "use": [
               "text"
@@ -2408,6 +3154,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -2554,6 +3332,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -2597,6 +3407,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -2642,6 +3484,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -2680,6 +3554,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -2720,6 +3626,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -2831,6 +3769,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -2876,7 +3846,47 @@
               "Vinayak Agarwal",
               "Yuhuan He",
               "Darshil Patel",
-              "Aubrey M. Brueckner"
+              "Aubrey M. Brueckner",
+              "Dr. Umair Rabbani"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Dr. Umair Rabbani",
+                "basis": "file-author",
+                "commit": "4787f98d984ed38fb2eaa3d01ab2aa636345da8c",
+                "file": "skills/geomaster/references/machine-learning.md",
+                "signed": "urabbani"
+              }
             ],
             "use": [
               "code",
@@ -3001,6 +4011,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -3054,6 +4096,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -3105,6 +4179,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -3211,6 +4317,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -3259,6 +4397,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -3299,6 +4469,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -3338,6 +4540,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -3456,6 +4690,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -3503,6 +4769,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -3618,6 +4916,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -3663,8 +4993,45 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner",
-              "Yaroslav Halchenko",
               "Andrey Fedorov"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Andrey Fedorov",
+                "basis": "file-author",
+                "commit": "aaf763c3a60a1f8065d2f80189de7efe25ddf2d3",
+                "file": "skills/imaging-data-commons/references/rest_api_guide.md"
+              }
             ],
             "use": [
               "code",
@@ -3714,6 +5081,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -3759,6 +5158,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -3873,8 +5304,39 @@
               "Vinayak Agarwal",
               "Yuhuan He",
               "Darshil Patel",
-              "Aubrey M. Brueckner",
-              "Yaroslav Halchenko"
+              "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -3930,6 +5392,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -4050,6 +5544,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -4098,6 +5624,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -4241,6 +5799,44 @@
               "Aubrey M. Brueckner",
               "Kiril Klein"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Kiril Klein",
+                "basis": "file-author",
+                "commit": "60c7aca07880dbb4c5f6adba834b3ad1f756c465",
+                "file": "skills/statsmodels/references/stats_diagnostics.md"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -4347,7 +5943,7 @@
             "repo": "Aperivue/medsci-skills",
             "display": "medsci-skills",
             "url": "https://github.com/Aperivue/medsci-skills",
-            "path": "skills/meta-analysis",
+            "path": "skills/meta-analysis/SKILL.md, skills/meta-analysis/references/PROSPERO_template.md, skills/meta-analysis/references/ai_pre_screening_template.py, skills/meta-analysis/references/data_integrity_checklist.md, skills/meta-analysis/references/empirical_lessons.md, skills/meta-analysis/references/icmje_coi_guide.md, skills/meta-analysis/references/phase10_recovery.md, skills/meta-analysis/references/phase3_screening_detail.md, skills/meta-analysis/references/phase4_extraction_detail.md, skills/meta-analysis/references/phase4_km_composite.md, skills/meta-analysis/references/phase6_statistical_synthesis.md, skills/meta-analysis/references/phase9_circulation.md, skills/meta-analysis/references/post_submission_release_ops.md, skills/meta-analysis/references/r_templates.md, skills/meta-analysis/references/review_orchestration.md, skills/meta-analysis/references/single_arm_proportion_ma.md, skills/meta-analysis/references/submission_package_drift.md, skills/meta-analysis/scripts, skills/meta-analysis/templates",
             "ref": "main@7e9d133",
             "commit": "7e9d133dd0216c29b0e030729e3719c3db5e0973",
             "version": null,
@@ -4360,12 +5956,32 @@
               "Jinhoon Jeong",
               "Namkug Kim"
             ],
+            "people_basis": [
+              {
+                "name": "Yoojin Nam",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jinhoon Jeong",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Namkug Kim",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
               "data"
             ],
-            "what": "skills/meta-analysis at 7e9d133, as this item's references/meta-analysis-pipeline.md, references/meta-analysis-pipeline/references/PROSPERO_template.md, references/meta-analysis-pipeline/references/ai_pre_screening_template.py and 43 more files",
+            "what": "skills/meta-analysis/SKILL.md, skills/meta-analysis/references/PROSPERO_template.md, skills/meta-analysis/references/ai_pre_screening_template.py, skills/meta-analysis/references/data_integrity_checklist.md, skills/meta-analysis/references/empirical_lessons.md, skills/meta-analysis/references/icmje_coi_guide.md, skills/meta-analysis/references/phase10_recovery.md, skills/meta-analysis/references/phase3_screening_detail.md, skills/meta-analysis/references/phase4_extraction_detail.md, skills/meta-analysis/references/phase4_km_composite.md, skills/meta-analysis/references/phase6_statistical_synthesis.md, skills/meta-analysis/references/phase9_circulation.md, skills/meta-analysis/references/post_submission_release_ops.md, skills/meta-analysis/references/r_templates.md, skills/meta-analysis/references/review_orchestration.md, skills/meta-analysis/references/single_arm_proportion_ma.md, skills/meta-analysis/references/submission_package_drift.md, skills/meta-analysis/scripts, skills/meta-analysis/templates at 7e9d133, as this item's references/meta-analysis-pipeline.md, references/meta-analysis-pipeline/references/PROSPERO_template.md, references/meta-analysis-pipeline/references/ai_pre_screening_template.py and 43 more files",
             "files": [
               "references/meta-analysis-pipeline.md",
               "references/meta-analysis-pipeline/references/PROSPERO_template.md",
@@ -4425,7 +6041,7 @@
             "repo": "K-Dense-AI/scientific-agent-skills",
             "display": "Scientific Agent Skills",
             "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
-            "path": "skills/literature-review",
+            "path": "skills/literature-review/SKILL.md, skills/literature-review/assets, skills/literature-review/references, skills/literature-review/scripts/generate_pdf.py, skills/literature-review/scripts/search_databases.py, skills/literature-review/scripts/verify_citations.py",
             "ref": "v2.72.0+ec59a29",
             "commit": "ec59a29a03d5c40f73ab40878df04860bc00e876",
             "version": "v2.72.0",
@@ -4440,11 +6056,43 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
             ],
-            "what": "skills/literature-review at ec59a29, as this item's references/literature-review.md, references/literature-review/assets/review_template.md, references/literature-review/references/citation_styles.md and 7 more files",
+            "what": "skills/literature-review/SKILL.md, skills/literature-review/assets, skills/literature-review/references, skills/literature-review/scripts/generate_pdf.py, skills/literature-review/scripts/search_databases.py, skills/literature-review/scripts/verify_citations.py at ec59a29, as this item's references/literature-review.md, references/literature-review/assets/review_template.md, references/literature-review/references/citation_styles.md and 7 more files",
             "files": [
               "references/literature-review.md",
               "references/literature-review/assets/review_template.md",
@@ -4597,6 +6245,15 @@
             "people": [
               "Leon Lin"
             ],
+            "people_basis": [
+              {
+                "name": "Leon Lin",
+                "basis": "file-author",
+                "commit": "56f8305988da317e6ed56a45b1b1669237144614",
+                "file": "skills/taste-skill/SKILL.md",
+                "signed": "Leonxlnx"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -4706,6 +6363,44 @@
               "Aubrey M. Brueckner",
               "Tai An"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Tai An",
+                "basis": "file-author",
+                "commit": "cfefe8b84f7848044df3fd6570fbc7079ab2155b",
+                "file": "skills/simpy/scripts/event_trace_summary.py"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -4754,6 +6449,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -4873,6 +6600,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -4921,6 +6680,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -4960,6 +6751,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -5257,6 +7080,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
@@ -5319,6 +7174,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
@@ -5375,6 +7262,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -5609,6 +7528,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -5756,6 +7707,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
@@ -5821,6 +7804,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -5943,6 +7958,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -6063,6 +8110,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
@@ -6101,7 +8180,7 @@
             "repo": "K-Dense-AI/scientific-agent-skills",
             "display": "Scientific Agent Skills",
             "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
-            "path": "skills/venue-templates",
+            "path": "skills/venue-templates/SKILL.md, skills/venue-templates/assets/examples, skills/venue-templates/assets/grants, skills/venue-templates/assets/journals/nature_article.tex, skills/venue-templates/assets/journals/neurips_article.tex, skills/venue-templates/assets/journals/plos_one.tex, skills/venue-templates/assets/posters, skills/venue-templates/references, skills/venue-templates/scripts",
             "ref": "v2.72.0+ec59a29",
             "commit": "ec59a29a03d5c40f73ab40878df04860bc00e876",
             "version": "v2.72.0",
@@ -6116,11 +8195,43 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
             ],
-            "what": "skills/venue-templates at ec59a29, as this item's references/venue-templates.md, references/venue-templates/assets/examples/cell_summary_example.md, references/venue-templates/assets/examples/medical_structured_abstract.md and 23 more files",
+            "what": "skills/venue-templates/SKILL.md, skills/venue-templates/assets/examples, skills/venue-templates/assets/grants, skills/venue-templates/assets/journals/nature_article.tex, skills/venue-templates/assets/journals/neurips_article.tex, skills/venue-templates/assets/journals/plos_one.tex, skills/venue-templates/assets/posters, skills/venue-templates/references, skills/venue-templates/scripts at ec59a29, as this item's references/venue-templates.md, references/venue-templates/assets/examples/cell_summary_example.md, references/venue-templates/assets/examples/medical_structured_abstract.md and 23 more files",
             "files": [
               "references/venue-templates.md",
               "references/venue-templates/assets/examples/cell_summary_example.md",
@@ -7807,7 +9918,7 @@
             "repo": "GPTomics/bioSkills",
             "display": "bioSkills",
             "url": "https://github.com/GPTomics/bioSkills",
-            "path": "data-visualization/ggplot2-fundamentals",
+            "path": "data-visualization/ggplot2-fundamentals/SKILL.md",
             "ref": "d91ed3d (archived)",
             "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
             "version": null,
@@ -7818,10 +9929,18 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "b56a12862d2d3023923b1f4b6bee94900a84ff85",
+                "file": "data-visualization/ggplot2-fundamentals/SKILL.md"
+              }
+            ],
             "use": [
               "text"
             ],
-            "what": "data-visualization/ggplot2-fundamentals at d91ed3d, as this item's references/ggplot2-technique.md",
+            "what": "data-visualization/ggplot2-fundamentals/SKILL.md at d91ed3d, as this item's references/ggplot2-technique.md",
             "files": [
               "references/ggplot2-technique.md"
             ],
@@ -8033,8 +10152,15 @@
             "copyright_note": null,
             "credit": "snarktank",
             "people": [
-              "Ryan Carson",
-              "Manav Kundra"
+              "Ryan Carson"
+            ],
+            "people_basis": [
+              {
+                "name": "Ryan Carson",
+                "basis": "file-author",
+                "commit": "842e766fee9f73169d6f0988904177b095ad1286",
+                "file": "skills/ralph/SKILL.md"
+              }
             ],
             "use": [
               "text"
@@ -8132,7 +10258,7 @@
             "repo": "obra/superpowers",
             "display": "superpowers",
             "url": "https://github.com/obra/superpowers",
-            "path": "skills/brainstorming, skills/dispatching-parallel-agents, skills/executing-plans, skills/finishing-a-development-branch, skills/receiving-code-review, skills/requesting-code-review, skills/subagent-driven-development, skills/systematic-debugging, skills/test-driven-development, skills/using-git-worktrees, skills/verification-before-completion, skills/writing-plans, skills/writing-skills",
+            "path": "skills/brainstorming, skills/dispatching-parallel-agents, skills/executing-plans, skills/finishing-a-development-branch, skills/receiving-code-review, skills/requesting-code-review, skills/subagent-driven-development, skills/systematic-debugging, skills/test-driven-development, skills/using-git-worktrees, skills/verification-before-completion, skills/writing-plans, skills/writing-skills/SKILL.md, skills/writing-skills/references/bulletproofing.md, skills/writing-skills/references/discovery.md, skills/writing-skills/references/flowcharts.md, skills/writing-skills/references/graphviz-conventions.dot, skills/writing-skills/references/persuasion-principles.md, skills/writing-skills/references/testing-skills-with-subagents.md, skills/writing-skills/render-graphs.js",
             "ref": "v7.0.2",
             "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
             "version": "v7.0.2",
@@ -8145,7 +10271,7 @@
               "code",
               "text"
             ],
-            "what": "skills/brainstorming, skills/dispatching-parallel-agents, skills/executing-plans, skills/finishing-a-development-branch, skills/receiving-code-review, skills/requesting-code-review, skills/subagent-driven-development, skills/systematic-debugging, skills/test-driven-development, skills/using-git-worktrees, skills/verification-before-completion, skills/writing-plans, skills/writing-skills at 22f0b46 (13 of its 15 skills; using-superpowers and diagnosing-superpowers are left out), as this item's brainstorming/SKILL.md, brainstorming/builder-check-prompt.md, brainstorming/scripts/frame-template.html and 47 more files",
+            "what": "skills/brainstorming, skills/dispatching-parallel-agents, skills/executing-plans, skills/finishing-a-development-branch, skills/receiving-code-review, skills/requesting-code-review, skills/subagent-driven-development, skills/systematic-debugging, skills/test-driven-development, skills/using-git-worktrees, skills/verification-before-completion, skills/writing-plans, skills/writing-skills/SKILL.md, skills/writing-skills/references/bulletproofing.md, skills/writing-skills/references/discovery.md, skills/writing-skills/references/flowcharts.md, skills/writing-skills/references/graphviz-conventions.dot, skills/writing-skills/references/persuasion-principles.md, skills/writing-skills/references/testing-skills-with-subagents.md, skills/writing-skills/render-graphs.js at 22f0b46 (13 of its 15 skills; using-superpowers and diagnosing-superpowers are left out), as this item's brainstorming/SKILL.md, brainstorming/builder-check-prompt.md, brainstorming/scripts/frame-template.html and 47 more files",
             "files": [
               "brainstorming/SKILL.md",
               "brainstorming/builder-check-prompt.md",
@@ -8516,6 +10642,22 @@
               "Noah Zweben",
               "Mohamed Hegazy"
             ],
+            "people_basis": [
+              {
+                "name": "Noah Zweben",
+                "basis": "file-author",
+                "commit": "4ca561fb8532594e7a5faef945e85096fcec0616",
+                "file": "plugins/code-review/commands/code-review.md",
+                "signed": "Noah Zweben MacBook"
+              },
+              {
+                "name": "Mohamed Hegazy",
+                "basis": "co-author",
+                "commit": "c905cd8fec340e465dd66990b82b95b6e45db212",
+                "file": "plugins/code-review/commands/code-review.md",
+                "signed": "mhegazy"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -8544,6 +10686,21 @@
             "people": [
               "Noah Zweben",
               "Pete Blois"
+            ],
+            "people_basis": [
+              {
+                "name": "Noah Zweben",
+                "basis": "file-author",
+                "commit": "4ca561fb8532594e7a5faef945e85096fcec0616",
+                "file": "plugins/pr-review-toolkit/agents/silent-failure-hunter.md",
+                "signed": "Noah Zweben MacBook"
+              },
+              {
+                "name": "Pete Blois",
+                "basis": "file-author",
+                "commit": "ce721c1f1d5da2c281588818e072ae01a05d2e73",
+                "file": "plugins/pr-review-toolkit/agents/pr-test-analyzer.md"
+              }
             ],
             "use": [
               "text"
@@ -8575,6 +10732,20 @@
               "Mohamed Hegazy",
               "Octavian Guzu"
             ],
+            "people_basis": [
+              {
+                "name": "Mohamed Hegazy",
+                "basis": "file-author",
+                "commit": "0bde1686488d8749c94263df9bf70600a7e730d9",
+                "file": "plugins/security-guidance/hooks/llm.py"
+              },
+              {
+                "name": "Octavian Guzu",
+                "basis": "file-author",
+                "commit": "d2ff0871f6e35bc98f5cf5b82e82542c727b5874",
+                "file": "plugins/security-guidance/hooks/llm.py"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -8602,6 +10773,14 @@
             "credit": "Posit PBC",
             "people": [
               "Garrick Aden-Buie"
+            ],
+            "people_basis": [
+              {
+                "name": "Garrick Aden-Buie",
+                "basis": "file-author",
+                "commit": "e32ae38e7489d9ad271c7c505c9a2c54ff72ef91",
+                "file": "posit-dev/critical-code-reviewer/SKILL.md"
+              }
             ],
             "use": [
               "text"
@@ -8679,7 +10858,7 @@
             "repo": "anthropics/claude-plugins-official",
             "display": "code-simplifier plugin",
             "url": "https://github.com/anthropics/claude-plugins-official",
-            "path": "plugins/code-simplifier",
+            "path": "plugins/code-simplifier/agents",
             "ref": "main",
             "commit": "de573bd84695c6657b28f05ffe32c37bb54d1f55",
             "version": null,
@@ -8691,10 +10870,24 @@
               "Boris Cherny",
               "Noah Zweben"
             ],
+            "people_basis": [
+              {
+                "name": "Boris Cherny",
+                "basis": "file-author",
+                "commit": "ceb9b72b4c4c20ad39efce780edd0aabe80ebce3",
+                "file": "plugins/code-simplifier/agents/code-simplifier.md"
+              },
+              {
+                "name": "Noah Zweben",
+                "basis": "file-author",
+                "commit": "4ca561fb8532594e7a5faef945e85096fcec0616",
+                "file": "plugins/pr-review-toolkit/agents/code-simplifier.md"
+              }
+            ],
             "use": [
               "text"
             ],
-            "what": "plugins/code-simplifier at de573bd: agents/code-simplifier.md, closely paraphrased as this item's SKILL.md; that file's body is the text of plugins/pr-review-toolkit/agents/code-simplifier.md, which Noah Zweben's commit 4ca561f (2025-11-20) added",
+            "what": "plugins/code-simplifier/agents at de573bd: code-simplifier.md, closely paraphrased as this item's SKILL.md; that file's body is the text of plugins/pr-review-toolkit/agents/code-simplifier.md, which Noah Zweben's commit 4ca561f (2025-11-20) added",
             "files": [
               "SKILL.md"
             ],
@@ -8780,7 +10973,7 @@
             "repo": "anthropics/claude-plugins-official",
             "display": "commit-commands plugin",
             "url": "https://github.com/anthropics/claude-plugins-official",
-            "path": "plugins/commit-commands",
+            "path": "plugins/commit-commands/commands",
             "ref": "commit-commands v1.0.1",
             "commit": "73c8cf3ea7e296057b467990f2f5d61b4c922260",
             "version": "1.0.1",
@@ -8789,13 +10982,21 @@
             "copyright_note": "the licence file (plugins/commit-commands/LICENSE, LICENSE) names no copyright holder; the source has no NOTICE file",
             "credit": "Anthropic",
             "people": [
-              "Noah Zweben",
-              "Mohamed Hegazy"
+              "Noah Zweben"
+            ],
+            "people_basis": [
+              {
+                "name": "Noah Zweben",
+                "basis": "file-author",
+                "commit": "4ca561fb8532594e7a5faef945e85096fcec0616",
+                "file": "plugins/commit-commands/commands/clean_gone.md",
+                "signed": "Noah Zweben MacBook"
+              }
             ],
             "use": [
               "text"
             ],
-            "what": "plugins/commit-commands at 73c8cf3, as this item's SKILL.md",
+            "what": "plugins/commit-commands/commands at 73c8cf3, as this item's SKILL.md",
             "files": [
               "SKILL.md"
             ],
@@ -8877,6 +11078,14 @@
             "credit": "Anthropic",
             "people": [
               "Kenshiro Nakagawa"
+            ],
+            "people_basis": [
+              {
+                "name": "Kenshiro Nakagawa",
+                "basis": "file-author",
+                "commit": "e05013d229d375d7a8b7c2b39899f40a22828ca7",
+                "file": "plugins/skill-creator/skills/skill-creator/eval-viewer/viewer.html"
+              }
             ],
             "use": [
               "text"
@@ -9039,9 +11248,35 @@
             "people": [
               "Noah Zweben",
               "Daisy Hollman",
-              "Dickson Tsai",
               "Pete Blois",
               "Mohamed Hegazy"
+            ],
+            "people_basis": [
+              {
+                "name": "Noah Zweben",
+                "basis": "file-author",
+                "commit": "4ca561fb8532594e7a5faef945e85096fcec0616",
+                "file": "plugins/hookify/skills/writing-rules/SKILL.md",
+                "signed": "Noah Zweben MacBook"
+              },
+              {
+                "name": "Daisy Hollman",
+                "basis": "file-author",
+                "commit": "5f2db35c65ac214bc0efcf97d7f2c93964c1e740",
+                "file": "plugins/hookify/hooks/userpromptsubmit.py"
+              },
+              {
+                "name": "Pete Blois",
+                "basis": "file-author",
+                "commit": "ce721c1f1d5da2c281588818e072ae01a05d2e73",
+                "file": "plugins/hookify/agents/conversation-analyzer.md"
+              },
+              {
+                "name": "Mohamed Hegazy",
+                "basis": "file-author",
+                "commit": "b58bdbf5512a8c4f03c24057fe7bd756ce4db962",
+                "file": "plugins/hookify/hooks/hooks.json"
+              }
             ]
           }
         ],
@@ -9113,7 +11348,7 @@
             "repo": "anthropics/claude-plugins-official",
             "display": "code-modernization plugin",
             "url": "https://github.com/anthropics/claude-plugins-official",
-            "path": "plugins/code-modernization/commands, plugins/code-modernization/agents, plugins/code-modernization/scripts, plugins/code-modernization/references, plugins/code-modernization/assets/report-template.html, plugins/code-modernization/assets/topology-viewer.html",
+            "path": "plugins/code-modernization/commands, plugins/code-modernization/agents, plugins/code-modernization/scripts/baseline_diff.py, plugins/code-modernization/scripts/build_report.py, plugins/code-modernization/scripts/compare.py, plugins/code-modernization/scripts/make_shards.py, plugins/code-modernization/scripts/proof_pack.py, plugins/code-modernization/scripts/render_rules.py, plugins/code-modernization/scripts/trace_rules.py, plugins/code-modernization/scripts/uplift_checks.py, plugins/code-modernization/references, plugins/code-modernization/assets/report-template.html, plugins/code-modernization/assets/topology-viewer.html",
             "ref": "plugin 1.1.0 (includes d7d3279)",
             "commit": "73c8cf3ea7e296057b467990f2f5d61b4c922260",
             "version": "1.1.0",
@@ -9124,11 +11359,19 @@
             "people": [
               "Morgan Lunt"
             ],
+            "people_basis": [
+              {
+                "name": "Morgan Lunt",
+                "basis": "file-author",
+                "commit": "cafefb304bde4070c6c0877528ee49c1252eff85",
+                "file": "plugins/code-modernization/scripts/build_report.py"
+              }
+            ],
             "use": [
               "code",
               "text"
             ],
-            "what": "plugins/code-modernization/commands, plugins/code-modernization/agents, plugins/code-modernization/scripts, plugins/code-modernization/references, plugins/code-modernization/assets/report-template.html, plugins/code-modernization/assets/topology-viewer.html at 73c8cf3, as this item's agents/architecture-critic.md, agents/business-rules-extractor.md, agents/legacy-analyst.md and 29 more files",
+            "what": "plugins/code-modernization/commands, plugins/code-modernization/agents, plugins/code-modernization/scripts/baseline_diff.py, plugins/code-modernization/scripts/build_report.py, plugins/code-modernization/scripts/compare.py, plugins/code-modernization/scripts/make_shards.py, plugins/code-modernization/scripts/proof_pack.py, plugins/code-modernization/scripts/render_rules.py, plugins/code-modernization/scripts/trace_rules.py, plugins/code-modernization/scripts/uplift_checks.py, plugins/code-modernization/references, plugins/code-modernization/assets/report-template.html, plugins/code-modernization/assets/topology-viewer.html at 73c8cf3, as this item's agents/architecture-critic.md, agents/business-rules-extractor.md, agents/legacy-analyst.md and 29 more files",
             "files": [
               "agents/architecture-critic.md",
               "agents/business-rules-extractor.md",
@@ -9258,7 +11501,7 @@
             "repo": "anthropics/claude-plugins-official",
             "display": "playground plugin",
             "url": "https://github.com/anthropics/claude-plugins-official",
-            "path": "plugins/playground",
+            "path": "plugins/playground/skills",
             "ref": "main",
             "commit": "de573bd84695c6657b28f05ffe32c37bb54d1f55",
             "version": null,
@@ -9269,10 +11512,18 @@
             "people": [
               "Thariq Shihipar"
             ],
+            "people_basis": [
+              {
+                "name": "Thariq Shihipar",
+                "basis": "file-author",
+                "commit": "21256d1605adfdb912fa0aff6f11fcad036d5200",
+                "file": "plugins/playground/skills/playground/templates/concept-map.md"
+              }
+            ],
             "use": [
               "text"
             ],
-            "what": "plugins/playground at de573bd, as this item's SKILL.md",
+            "what": "plugins/playground/skills at de573bd, as this item's SKILL.md",
             "files": [
               "SKILL.md"
             ],
@@ -9368,8 +11619,15 @@
             "copyright_note": "the licence file (skills/frontend-design/LICENSE.txt) names no copyright holder; the source has no NOTICE file",
             "credit": "Anthropic",
             "people": [
-              "Keith Lazuka",
               "william qian"
+            ],
+            "people_basis": [
+              {
+                "name": "william qian",
+                "basis": "file-author",
+                "commit": "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
+                "file": "skills/frontend-design/SKILL.md"
+              }
             ],
             "use": [
               "text"
@@ -9398,6 +11656,15 @@
             "credit": "Leonxlnx",
             "people": [
               "Leon Lin"
+            ],
+            "people_basis": [
+              {
+                "name": "Leon Lin",
+                "basis": "file-author",
+                "commit": "56f8305988da317e6ed56a45b1b1669237144614",
+                "file": "skills/taste-skill/SKILL.md",
+                "signed": "Leonxlnx"
+              }
             ],
             "use": [
               "text"
@@ -9493,6 +11760,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "3f8b0d096f35e4135de4a07f9ae204618025c966",
+                "file": "alignment/structural-alignment/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -9708,6 +11983,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "ed0b3847e5e45ea8d6d7ee6ef9849d371c102d7e",
+                "file": "alignment-files/bam-statistics/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -9938,6 +12221,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "402606225a4a88274caa0d8e481a2bec31ed86ce",
+                "file": "alternative-splicing/long-read-splicing/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -10156,6 +12447,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "402606225a4a88274caa0d8e481a2bec31ed86ce",
+                "file": "atac-seq/single-cell-atac/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -10411,6 +12710,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "e12ea4c4fc3ecec27b2fa68c16b7423d9445f7b0",
+                "file": "causal-genomics/genomic-sem/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -10677,6 +12984,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "922817573c2228fb05014824d4bfa6c3ba97024a",
+                "file": "chemoinformatics/substructure-search/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -11186,6 +13501,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "19565954ca648cfc9077c5a795183654eb4e4d6c",
+                "file": "chip-seq/chipseq-visualization/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -11449,6 +13772,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "87262564f78db4492e668520af1f911e40ae7612",
+                "file": "clinical-biostatistics/power-and-sample-size/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -11503,7 +13834,7 @@
             "repo": "Aperivue/medsci-skills",
             "display": "medsci-skills",
             "url": "https://github.com/Aperivue/medsci-skills",
-            "path": "skills/analyze-stats",
+            "path": "skills/analyze-stats/SKILL.md, skills/analyze-stats/references, skills/analyze-stats/scripts",
             "ref": "main@7e9d133",
             "commit": "7e9d133dd0216c29b0e030729e3719c3db5e0973",
             "version": null,
@@ -11516,12 +13847,32 @@
               "Jinhoon Jeong",
               "Namkug Kim"
             ],
+            "people_basis": [
+              {
+                "name": "Yoojin Nam",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jinhoon Jeong",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Namkug Kim",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
               "data"
             ],
-            "what": "skills/analyze-stats at 7e9d133, as this item's analyze-stats/SKILL.md, analyze-stats/references/analysis_guides/agreement_reliability.md, analyze-stats/references/analysis_guides/burden_decomposition_forecasting.md and 58 more files",
+            "what": "skills/analyze-stats/SKILL.md, skills/analyze-stats/references, skills/analyze-stats/scripts at 7e9d133, as this item's analyze-stats/SKILL.md, analyze-stats/references/analysis_guides/agreement_reliability.md, analyze-stats/references/analysis_guides/burden_decomposition_forecasting.md and 58 more files",
             "files": [
               "analyze-stats/SKILL.md",
               "analyze-stats/references/analysis_guides/agreement_reliability.md",
@@ -11596,7 +13947,7 @@
             "repo": "Aperivue/medsci-skills",
             "display": "medsci-skills",
             "url": "https://github.com/Aperivue/medsci-skills",
-            "path": "skills/calc-sample-size",
+            "path": "skills/calc-sample-size/SKILL.md, skills/calc-sample-size/references",
             "ref": "main@7e9d133",
             "commit": "7e9d133dd0216c29b0e030729e3719c3db5e0973",
             "version": null,
@@ -11609,10 +13960,30 @@
               "Jinhoon Jeong",
               "Namkug Kim"
             ],
+            "people_basis": [
+              {
+                "name": "Yoojin Nam",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jinhoon Jeong",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Namkug Kim",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "text"
             ],
-            "what": "skills/calc-sample-size at 7e9d133, as this item's calc-sample-size/SKILL.md, calc-sample-size/references/formulas.md, calc-sample-size/references/justification_examples.md and 6 more files",
+            "what": "skills/calc-sample-size/SKILL.md, skills/calc-sample-size/references at 7e9d133, as this item's calc-sample-size/SKILL.md, calc-sample-size/references/formulas.md, calc-sample-size/references/justification_examples.md and 6 more files",
             "files": [
               "calc-sample-size/SKILL.md",
               "calc-sample-size/references/formulas.md",
@@ -11635,7 +14006,7 @@
             "repo": "Aperivue/medsci-skills",
             "display": "medsci-skills",
             "url": "https://github.com/Aperivue/medsci-skills",
-            "path": "skills/make-figures",
+            "path": "skills/make-figures/SKILL.md, skills/make-figures/references/critic_rubrics, skills/make-figures/references/design_principles.md, skills/make-figures/references/exemplar_plots, skills/make-figures/references/figure_manifest.md, skills/make-figures/references/figure_specs.md, skills/make-figures/references/flow_diagram_lessons.md, skills/make-figures/references/flow_diagram_recipe.md, skills/make-figures/references/jacc_central_illustration_principles.md, skills/make-figures/references/medical_illustration_sources.md, skills/make-figures/references/pipeline_concepts_medical_ai.md, skills/make-figures/references/reporting_guideline_figure_map.md, skills/make-figures/references/visual_abstract_templates, skills/make-figures/scripts",
             "ref": "main@7e9d133",
             "commit": "7e9d133dd0216c29b0e030729e3719c3db5e0973",
             "version": null,
@@ -11650,12 +14021,44 @@
               "ANIRUDDHA ADAK",
               "Steve Shema"
             ],
+            "people_basis": [
+              {
+                "name": "Yoojin Nam",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jinhoon Jeong",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Namkug Kim",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "ANIRUDDHA ADAK",
+                "basis": "file-author",
+                "commit": "2d9c1a9ed1889d0f7d5320a62cf25416e9dfad0a",
+                "file": "skills/make-figures/references/exemplar_plots/shap_beeswarm.md"
+              },
+              {
+                "name": "Steve Shema",
+                "basis": "file-author",
+                "commit": "85f652f65421ee46a96dc4542cdc80200f1b19bc",
+                "file": "skills/make-figures/references/exemplar_plots/funnel_plot.md"
+              }
+            ],
             "use": [
               "code",
               "text",
               "data"
             ],
-            "what": "skills/make-figures at 7e9d133, as this item's make-figures/SKILL.md, make-figures/references/critic_rubrics/data_plot.md, make-figures/references/critic_rubrics/flow_diagram.md and 56 more files",
+            "what": "skills/make-figures/SKILL.md, skills/make-figures/references/critic_rubrics, skills/make-figures/references/design_principles.md, skills/make-figures/references/exemplar_plots, skills/make-figures/references/figure_manifest.md, skills/make-figures/references/figure_specs.md, skills/make-figures/references/flow_diagram_lessons.md, skills/make-figures/references/flow_diagram_recipe.md, skills/make-figures/references/jacc_central_illustration_principles.md, skills/make-figures/references/medical_illustration_sources.md, skills/make-figures/references/pipeline_concepts_medical_ai.md, skills/make-figures/references/reporting_guideline_figure_map.md, skills/make-figures/references/visual_abstract_templates, skills/make-figures/scripts at 7e9d133, as this item's make-figures/SKILL.md, make-figures/references/critic_rubrics/data_plot.md, make-figures/references/critic_rubrics/flow_diagram.md and 56 more files",
             "files": [
               "make-figures/SKILL.md",
               "make-figures/references/critic_rubrics/data_plot.md",
@@ -11962,6 +14365,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "87262564f78db4492e668520af1f911e40ae7612",
+                "file": "clinical-databases/pharmacogenomics/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -12228,6 +14639,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "87262564f78db4492e668520af1f911e40ae7612",
+                "file": "clip-seq/clip-qc/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -12486,6 +14905,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "ca034ae3f2fe5bd3063cff364007170fe47b1990",
+                "file": "comparative-genomics/pangenome-analysis/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -12756,6 +15183,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "86ababeb6a5abcafc0d8fc90576bd3b7a0bf6c80",
+                "file": "copy-number/cnv-visualization/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -12995,6 +15430,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "7c00294777f98dd3fdc04c4664b5e98cf2a48a8c",
+                "file": "crispr-screens/mageck-analysis/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -13282,7 +15725,7 @@
             "repo": "GPTomics/bioSkills",
             "display": "bioSkills",
             "url": "https://github.com/GPTomics/bioSkills",
-            "path": "data-visualization",
+            "path": "data-visualization/README.md, data-visualization/circos-plots, data-visualization/color-palettes, data-visualization/dimensionality-reduction-plots, data-visualization/distribution-plots, data-visualization/flow-and-transition-plots, data-visualization/forest-funnel-plots, data-visualization/genome-tracks, data-visualization/heatmaps-clustering, data-visualization/interactive-visualization, data-visualization/lollipop-protein-maps, data-visualization/manhattan-qq-locuszoom, data-visualization/multipanel-figures, data-visualization/network-visualization, data-visualization/oncoprint-mutation-matrices, data-visualization/sequence-logos, data-visualization/statistical-annotation, data-visualization/upset-plots, data-visualization/volcano-and-ma-plots",
             "ref": "d91ed3d (archived 2026-08-15; 1.0.0 was taken at a32f29b, 2026-05-12)",
             "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
             "version": null,
@@ -13293,12 +15736,20 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "b56a12862d2d3023923b1f4b6bee94900a84ff85",
+                "file": "data-visualization/genome-tracks/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text",
               "data"
             ],
-            "what": "data-visualization at d91ed3d, as this item's README.md, circos-plots/SKILL.md, circos-plots/examples/circos_basic.R and 59 more files",
+            "what": "data-visualization/README.md, data-visualization/circos-plots, data-visualization/color-palettes, data-visualization/dimensionality-reduction-plots, data-visualization/distribution-plots, data-visualization/flow-and-transition-plots, data-visualization/forest-funnel-plots, data-visualization/genome-tracks, data-visualization/heatmaps-clustering, data-visualization/interactive-visualization, data-visualization/lollipop-protein-maps, data-visualization/manhattan-qq-locuszoom, data-visualization/multipanel-figures, data-visualization/network-visualization, data-visualization/oncoprint-mutation-matrices, data-visualization/sequence-logos, data-visualization/statistical-annotation, data-visualization/upset-plots, data-visualization/volcano-and-ma-plots at d91ed3d, as this item's README.md, circos-plots/SKILL.md, circos-plots/examples/circos_basic.R and 59 more files",
             "files": [
               "README.md",
               "circos-plots/SKILL.md",
@@ -13721,6 +16172,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "edcb2c828828f41711b52531509140c5678029fd",
+                "file": "database-access/uniprot-access/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -13829,6 +16288,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -13879,7 +16370,7 @@
             "kind": "service",
             "name": "OpenAlex API",
             "url": "https://api.openalex.org",
-            "terms": "OpenAlex data is under CC0, in the public domain (attribution appreciated, not required); free API use is capped at 100,000 credits a day and 100 requests a second, more on a paid plan (OpenAlex's documentation source, ourresearch/openalex-docs license.md and how-to-use-the-api/rate-limits-and-authentication.md at 8cec9db, read 2026-11-27)",
+            "terms": "OpenAlex releases every record under CC0, in the public domain; a free account's API key gets $1 of API usage a day and calls without a key get $0.10 a day, and the API takes up to 10 requests a second without a key and 30 with a free key (OpenAlex's help pages https://help.openalex.org/access/pricing.md, https://help.openalex.org/access/example-costs.md and https://help.openalex.org/api/authentication.md, read 2026-11-28)",
             "credit": "OurResearch",
             "cite": null,
             "how": "called at run time by the open-literature-discovery component"
@@ -13906,7 +16397,7 @@
             "kind": "service",
             "name": "bioRxiv and medRxiv API",
             "url": "https://api.biorxiv.org",
-            "terms": "The API page states no terms of service; every record it returns carries its preprint's own licence, which governs reuse of that preprint (https://api.biorxiv.org/, read 2026-11-27)",
+            "terms": "The API page states no terms of use; the metadata it returns for each preprint includes its license (https://api.biorxiv.org/, read 2026-11-28)",
             "credit": "Cold Spring Harbor Laboratory",
             "cite": null,
             "how": "called at run time by the open-literature-discovery component"
@@ -13915,7 +16406,7 @@
             "kind": "service",
             "name": "Unpaywall API",
             "url": "https://api.unpaywall.org/v2",
-            "terms": "Not read: unpaywall.org's pages render only in a browser, and the API root (https://api.unpaywall.org/v2) names only its documentation page, whose terms were not read (checked 2026-11-27)",
+            "terms": "Unpaywall runs on the OpenAlex database and gives the same data in its own record format; its REST API looks up one DOI a call, with an email address in the request, and its data feed is for subscribers (OpenAlex's help page https://help.openalex.org/access/unpaywall.md, read 2026-11-28); OpenAlex releases every record of that data under CC0 (https://help.openalex.org/access/pricing.md)",
             "credit": "OurResearch",
             "cite": null,
             "how": "called at run time by the open-literature-discovery component"
@@ -14200,6 +16691,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "71beb47292741877cb4fdf38df494d93aa3d025e",
+                "file": "differential-expression/de-results/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -14401,6 +16900,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "82b10f7d04b12f1ad63de40d94d3f3a8f07df500",
+                "file": "ecological-genomics/conservation-genetics/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -14577,6 +17084,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "35e3043d61e02f5b0dbf05339f83590da19b5308",
+                "file": "epidemiological-genomics/variant-surveillance/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -14733,6 +17248,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "d7be20b486de5d7db32b18707710097d51b274f4",
+                "file": "epitranscriptomics/modification-visualization/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -14892,6 +17415,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "78fd7f4fba4fc5bfadd8df4c5dbd5158071f6a99",
+                "file": "experimental-design/randomization-blocking/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -15054,6 +17585,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "71beb47292741877cb4fdf38df494d93aa3d025e",
+                "file": "expression-matrix/metadata-joins/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -15209,6 +17748,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "3467e6937eba61365769d9781d0cf16ff861d855",
+                "file": "flow-cytometry/cytometry-qc/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -15409,6 +17956,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "5d9dbe33179952d93908de2288fc83b34cfbc84b",
+                "file": "gene-regulatory-networks/coexpression-networks/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -15587,6 +18142,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "7ba15cf6bf804e978a90f64e5a9826201138792a",
+                "file": "genome-annotation/eukaryotic-gene-prediction/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -15781,6 +18344,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "521fd8dfce402caa086d3871e8ef6672c87fab78",
+                "file": "genome-assembly/metagenome-assembly/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -15996,6 +18567,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "89665542336a29853da70693c611426af18e83e0",
+                "file": "genome-engineering/off-target-prediction/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -16151,6 +18730,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "a7e211d9bdbbb14d9773b25d03f2ea1be8cc18ed",
+                "file": "genome-intervals/overlap-significance/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -16358,6 +18945,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "b3903b335c067004121b8473be4f36ea99415197",
+                "file": "hi-c-analysis/hic-visualization/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -16576,6 +19171,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "0863b3a3022952dff79e4ba1dfe279350c51fcaf",
+                "file": "imaging-mass-cytometry/data-preprocessing/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -16760,6 +19363,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "cab796d221f8f64bb11bc8e3b22f49253cbf99eb",
+                "file": "immunoinformatics/neoantigen-prediction/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -16930,6 +19541,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "41bcbfee7beb404dd4ac380b831ca9d5300a8ec6",
+                "file": "liquid-biopsy/longitudinal-monitoring/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -17115,6 +19734,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "4a40935db894963645c9d5a1ab3706c80ed26ca3",
+                "file": "long-read-sequencing/basecalling/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -17338,6 +19965,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "a8df5573159f6acca054f966578ba70be279123a",
+                "file": "machine-learning/biomarker-discovery/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -17594,6 +20229,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "31b6373c9aac121bde89684df872cd7b5788bc28",
+                "file": "metabolomics/normalization-qc/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -17807,6 +20450,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "d4b6278d0d6e394a5e6f5642c7b27eef9f1afaed",
+                "file": "metagenomics/metagenome-visualization/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -18011,6 +20662,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "c3e1b775df7754fe6ed78efdfc968f70e472cf9e",
+                "file": "methylation-analysis/dmr-detection/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -18241,6 +20900,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "66f16ba42dbc811b9eb2c39833ac0e047efa0092",
+                "file": "microbiome/differential-abundance/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -18414,6 +21081,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "8a281a3c9059c978831e15a03e53802901c2db62",
+                "file": "multi-omics-integration/integration-design/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -18569,6 +21244,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "a5ae59edf16151d4646e404c75632271b9a8db7f",
+                "file": "pathway-analysis/kegg-pathways/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -18746,6 +21429,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "c2cbe9f413d348e327b198a0ecc82872e5a5725b",
+                "file": "phasing-imputation/genotype-imputation/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -18887,6 +21578,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "3f7d355efef6e53f0fbaba3ccc7a30aba9284c9e",
+                "file": "phylogenetics/bayesian-inference/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -19098,6 +21797,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "b129d0a0ca3b244683c325e9e29ca352e748449a",
+                "file": "population-genetics/selection-statistics/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -19288,6 +21995,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "ddb2af28cb3e4ae0a70c4ed82ee395516dca9ce2",
+                "file": "primer-design/primer-basics/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -19434,6 +22149,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "9736d1d722c9f71d3bc4c48fe9a1b797c5f6928c",
+                "file": "proteomics/quantification/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -19648,6 +22371,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "ace71ce859f54b01981559753505201aa8b700dc",
+                "file": "read-alignment/star-alignment/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -19790,6 +22521,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "96256fb2a53496f8259c962f3c37d9936d6c572e",
+                "file": "read-qc/umi-processing/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -19976,6 +22715,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "9be1fad9a26f7f7e9f0444601c85225081005e50",
+                "file": "reporting/figure-export/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -20023,8 +22770,22 @@
             "copyright_note": null,
             "credit": "Posit PBC",
             "people": [
-              "Garrick Aden-Buie",
-              "Mickaël Canouil"
+              "Mickaël Canouil",
+              "Garrick Aden-Buie"
+            ],
+            "people_basis": [
+              {
+                "name": "Mickaël Canouil",
+                "basis": "file-author",
+                "commit": "a58ae7e1fe7c3f8792fd30cdf45f5c6004659e43",
+                "file": "quarto/quarto-authoring/references/conversion-blogdown.md"
+              },
+              {
+                "name": "Garrick Aden-Buie",
+                "basis": "co-author",
+                "commit": "eeaa63dda06039892b368f81a9096411817d8f7c",
+                "file": "quarto/quarto-authoring/references/engines.md"
+              }
             ],
             "use": [
               "text"
@@ -20064,7 +22825,7 @@
             "repo": "openai/skills",
             "display": "openai/skills",
             "url": "https://github.com/openai/skills",
-            "path": "skills/.curated/jupyter-notebook",
+            "path": "skills/.curated/jupyter-notebook/SKILL.md, skills/.curated/jupyter-notebook/assets/experiment-template.ipynb, skills/.curated/jupyter-notebook/assets/tutorial-template.ipynb, skills/.curated/jupyter-notebook/references, skills/.curated/jupyter-notebook/scripts",
             "ref": "main@49f948f",
             "commit": "49f948faa9258a0c61caceaf225e179651397431",
             "version": null,
@@ -20073,15 +22834,21 @@
             "copyright_note": "the licence file (skills/.curated/jupyter-notebook/LICENSE.txt) names no copyright holder; the source has no NOTICE file",
             "credit": "OpenAI",
             "people": [
-              "Vaibhav Srivastav",
-              "Dominik Kundel",
-              "Gav Verma"
+              "Vaibhav Srivastav"
+            ],
+            "people_basis": [
+              {
+                "name": "Vaibhav Srivastav",
+                "basis": "file-author",
+                "commit": "0ed635aad23fb73b98f75e0f99f407ffcaeba4ea",
+                "file": "skills/.curated/jupyter-notebook/scripts/new_notebook.py"
+              }
             ],
             "use": [
               "code",
               "text"
             ],
-            "what": "skills/.curated/jupyter-notebook at 49f948f, as this item's jupyter-notebook/SKILL.md, jupyter-notebook/assets/experiment-template.ipynb, jupyter-notebook/assets/tutorial-template.ipynb and 5 more files",
+            "what": "skills/.curated/jupyter-notebook/SKILL.md, skills/.curated/jupyter-notebook/assets/experiment-template.ipynb, skills/.curated/jupyter-notebook/assets/tutorial-template.ipynb, skills/.curated/jupyter-notebook/references, skills/.curated/jupyter-notebook/scripts at 49f948f, as this item's jupyter-notebook/SKILL.md, jupyter-notebook/assets/experiment-template.ipynb, jupyter-notebook/assets/tutorial-template.ipynb and 5 more files",
             "files": [
               "jupyter-notebook/SKILL.md",
               "jupyter-notebook/assets/experiment-template.ipynb",
@@ -20114,6 +22881,26 @@
               "vincent d warmerdam",
               "Myles Scolnick",
               "Arpit Garg"
+            ],
+            "people_basis": [
+              {
+                "name": "vincent d warmerdam",
+                "basis": "file-author",
+                "commit": "465c33ae4fd2ef57e68c6c2582be0b38c418f5e1",
+                "file": "skills/marimo-notebook/references/PYTEST.md"
+              },
+              {
+                "name": "Myles Scolnick",
+                "basis": "file-author",
+                "commit": "4e529d404edb34d095ccc50070558584aa861a98",
+                "file": "skills/marimo-notebook/references/SQL.md"
+              },
+              {
+                "name": "Arpit Garg",
+                "basis": "file-author",
+                "commit": "94ae56ea457e24131c1d2369834eb527f87f35f4",
+                "file": "skills/marimo-notebook/references/EXPENSIVE.md"
+              }
             ],
             "use": [
               "text"
@@ -20157,6 +22944,27 @@
               "vincent d warmerdam",
               "Trevor Manz",
               "Konstantin Taletskiy"
+            ],
+            "people_basis": [
+              {
+                "name": "vincent d warmerdam",
+                "basis": "file-author",
+                "commit": "c29a07ee1660b5a27578a83f35adf83c48a052c6",
+                "file": "skills/jupyter-to-marimo/SKILL.md",
+                "signed": "koaning"
+              },
+              {
+                "name": "Trevor Manz",
+                "basis": "file-author",
+                "commit": "bb208ee18d805bb28f58262afc2febd9eeaeaa67",
+                "file": "skills/jupyter-to-marimo/references/widgets.md"
+              },
+              {
+                "name": "Konstantin Taletskiy",
+                "basis": "file-author",
+                "commit": "6454470960d3cd57151aaeffb1176dd55f598b18",
+                "file": "skills/jupyter-to-marimo/SKILL.md"
+              }
             ],
             "use": [
               "text"
@@ -20355,6 +23163,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "bc58181e94686bafcf95f82389ad7e27225b2651",
+                "file": "restriction-analysis/golden-gate-assembly/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -20515,6 +23331,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "7f13b01c82bc58bcbc217b9d873c7bc1f078f2c8",
+                "file": "ribo-seq/ribosome-stalling/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -20691,6 +23515,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "b063de4f7b91fbfb320f93ab4b2ba295bcbb27b8",
+                "file": "rna-quantification/tximport-workflow/usage-guide.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -20836,6 +23668,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "264cb5e30a9d927f4977fa22376def84d7070035",
+                "file": "rna-structure/secondary-structure-prediction/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -20988,6 +23828,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "7e1714e642323ccd106fb856ebc83f824deea0e4",
+                "file": "sequence-io/sequence-statistics/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -21211,6 +24059,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "7e1714e642323ccd106fb856ebc83f824deea0e4",
+                "file": "sequence-manipulation/codon-usage/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -21403,7 +24259,7 @@
             "repo": "GPTomics/bioSkills",
             "display": "bioSkills",
             "url": "https://github.com/GPTomics/bioSkills",
-            "path": "single-cell",
+            "path": "single-cell/README.md, single-cell/batch-integration, single-cell/cell-annotation, single-cell/cell-communication, single-cell/clustering, single-cell/cnv-inference, single-cell/data-io, single-cell/differential-abundance, single-cell/doublet-detection, single-cell/hashing-demultiplexing, single-cell/lineage-tracing, single-cell/markers-annotation, single-cell/metabolite-communication, single-cell/multimodal-integration, single-cell/preprocessing, single-cell/trajectory-inference",
             "ref": "d91ed3d (archived 2026-08-15; 1.0.0 was taken at a32f29b, 2026-05-12)",
             "commit": "d91ed3d563019e649dc854c56ccd62551359488a",
             "version": null,
@@ -21414,11 +24270,19 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "dabcfa46f750db94738c60f51e8e3a1b9d411867",
+                "file": "single-cell/multimodal-integration/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
             ],
-            "what": "single-cell at d91ed3d, as this item's README.md, batch-integration/SKILL.md, batch-integration/examples/harmony_integration.R and 56 more files",
+            "what": "single-cell/README.md, single-cell/batch-integration, single-cell/cell-annotation, single-cell/cell-communication, single-cell/clustering, single-cell/cnv-inference, single-cell/data-io, single-cell/differential-abundance, single-cell/doublet-detection, single-cell/hashing-demultiplexing, single-cell/lineage-tracing, single-cell/markers-annotation, single-cell/metabolite-communication, single-cell/multimodal-integration, single-cell/preprocessing, single-cell/trajectory-inference at d91ed3d, as this item's README.md, batch-integration/SKILL.md, batch-integration/examples/harmony_integration.R and 56 more files",
             "files": [
               "README.md",
               "batch-integration/SKILL.md",
@@ -21751,6 +24615,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "d476c9b4b1c22c7d425c0b1601e7baa500b0306f",
+                "file": "small-rna-seq/trf-pirna-profiling/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -21920,6 +24792,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "1309d4e45ce32e9a39d422709e49871426c86ae4",
+                "file": "spatial-transcriptomics/spatial-domains/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -22174,6 +25054,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "b091a1c8a57914b66fe7c6b7537dc2d6a6680d1d",
+                "file": "structural-biology/structure-validation/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -22458,6 +25346,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "7d6563aa10fe2bc06c97ad7bf472244c4f187819",
+                "file": "systems-biology/flux-balance-analysis/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -22651,6 +25547,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "cfc465f5031db4ca99e9234b02b3c19464327f3a",
+                "file": "tcr-bcr-analysis/repertoire-visualization/examples/repertoire_plots.py"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -22820,6 +25724,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "6e037cf262ee770c3b76c0268433078cfa0756a4",
+                "file": "temporal-genomics/trajectory-modeling/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -22997,6 +25909,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "ba00d42aa824d3fbdfb043a55a05d68c7f4d87bf",
+                "file": "variant-calling/structural-variant-calling/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -23268,6 +26188,14 @@
             "people": [
               "Domen Jemec"
             ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "83eb018c3698b6d9296051add202106cf52fca8a",
+                "file": "workflow-management/snakemake-workflows/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text",
@@ -23528,6 +26456,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "39175d58ac40bd7ac73a0a95a699c432dbaf6424",
+                "file": "workflows/scrnaseq-pipeline/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -24210,6 +27146,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -24412,6 +27380,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code"
             ],
@@ -24442,6 +27442,14 @@
             "credit": "Posit PBC",
             "people": [
               "Emil Hvitfeldt"
+            ],
+            "people_basis": [
+              {
+                "name": "Emil Hvitfeldt",
+                "basis": "file-author",
+                "commit": "030f6077649a32bb44bf116cf5a84f099e6ab6ca",
+                "file": "alt-text/references/pkgdown.md"
+              }
             ],
             "use": [
               "text"
@@ -24726,6 +27734,20 @@
               "Garrick Aden-Buie",
               "E Nelson"
             ],
+            "people_basis": [
+              {
+                "name": "Garrick Aden-Buie",
+                "basis": "file-author",
+                "commit": "4b947ba6cfa0dd0828d13e34c09bb2efedb5cca8",
+                "file": "shiny/shiny-bslib-theming/SKILL.md"
+              },
+              {
+                "name": "E Nelson",
+                "basis": "file-author",
+                "commit": "05821d4dbe2d2e47957581940d21388837a09b1b",
+                "file": "shiny/shiny-bslib/references/toolbars.md"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -24778,6 +27800,14 @@
             "credit": "Posit Software, PBC",
             "people": [
               "Barret Schloerke"
+            ],
+            "people_basis": [
+              {
+                "name": "Barret Schloerke",
+                "basis": "file-author",
+                "commit": "81844600fc15f1952838546faa6699d0506ce7f9",
+                "file": "inst/skills/shiny-for-r/references/reactivity.md"
+              }
             ],
             "use": [
               "text"
@@ -24832,6 +27862,44 @@
               "Maya Barnes",
               "Bob Nisco",
               "Grant Watters"
+            ],
+            "people_basis": [
+              {
+                "name": "Nico Bellante",
+                "basis": "file-author",
+                "commit": "78c06e140f795e09e6f0c8cd2dfe5daae7705813",
+                "file": "lib/streamlit/.agents/skills/developing-with-streamlit/references/ccv2-theme-css-variables.md"
+              },
+              {
+                "name": "Lukas Masuch",
+                "basis": "file-author",
+                "commit": "0577590bfd40243a60dfcf3a24d11955e74dce2b",
+                "file": "lib/streamlit/.agents/skills/developing-with-streamlit/assets/templates/apps/compute-demand-simulator/streamlit_app.py"
+              },
+              {
+                "name": "Laura Wilby",
+                "basis": "file-author",
+                "commit": "17ccfee16aa4b4beee96ef6782e6c7b8bee23ccd",
+                "file": "lib/streamlit/.agents/skills/developing-with-streamlit/assets/templates/apps/dashboard-background-report/streamlit_app.py"
+              },
+              {
+                "name": "Maya Barnes",
+                "basis": "file-author",
+                "commit": "13040547a4f5954c4b72624ca5231f351c852d09",
+                "file": "lib/streamlit/.agents/skills/developing-with-streamlit/assets/templates/themes/configs/dense-dashboard.toml"
+              },
+              {
+                "name": "Bob Nisco",
+                "basis": "file-author",
+                "commit": "39365806e1f4ae4c31a93272ac528fd18ae85486",
+                "file": "lib/streamlit/.agents/skills/developing-with-streamlit/references/dashboards.md"
+              },
+              {
+                "name": "Grant Watters",
+                "basis": "file-author",
+                "commit": "024e11c85e0fa71fc42c252723bcd00fd2a20b63",
+                "file": "lib/streamlit/.agents/skills/developing-with-streamlit/references/snowflake-connection.md"
+              }
             ],
             "use": [
               "code",
@@ -25346,6 +28414,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
@@ -25401,6 +28501,26 @@
               "Yoojin Nam",
               "Jinhoon Jeong",
               "Namkug Kim"
+            ],
+            "people_basis": [
+              {
+                "name": "Yoojin Nam",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jinhoon Jeong",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Namkug Kim",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -25520,6 +28640,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -25643,6 +28795,38 @@
               "Darshil Patel",
               "Aubrey M. Brueckner"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
@@ -25690,6 +28874,14 @@
             "credit": "GPTomics",
             "people": [
               "Domen Jemec"
+            ],
+            "people_basis": [
+              {
+                "name": "Domen Jemec",
+                "basis": "file-author",
+                "commit": "b56a12862d2d3023923b1f4b6bee94900a84ff85",
+                "file": "data-visualization/matplotlib-fundamentals/SKILL.md"
+              }
             ],
             "use": [
               "code",
@@ -25933,9 +29125,36 @@
             "copyright_note": null,
             "credit": "Posit PBC",
             "people": [
-              "Simon P. Couch",
               "Garrick Aden-Buie",
+              "Simon P. Couch",
+              "Charlie Gao",
               "Christophe Dervieux"
+            ],
+            "people_basis": [
+              {
+                "name": "Garrick Aden-Buie",
+                "basis": "file-author",
+                "commit": "a34bca52c03599d44ac96befd2f8a61ed3c908f3",
+                "file": "r-lib/r-cli/references/inline-markup.md"
+              },
+              {
+                "name": "Simon P. Couch",
+                "basis": "file-author",
+                "commit": "a6334d45f0c4842ad5f535b53da5b51c413fff23",
+                "file": "r-lib/r-package-development/SKILL.md"
+              },
+              {
+                "name": "Charlie Gao",
+                "basis": "file-author",
+                "commit": "553da33aa4156ec6bc1e7d0f39015c79ac4cb09f",
+                "file": "r-lib/r-mirai/SKILL.md"
+              },
+              {
+                "name": "Christophe Dervieux",
+                "basis": "file-author",
+                "commit": "1db531088cbcb5f08cec8038d7a98ee2efbfe4e2",
+                "file": "r-lib/r-cli/SKILL.md"
+              }
             ],
             "use": [
               "text"
@@ -26102,6 +29321,86 @@
               "Ishika Johari",
               "David Beck",
               "Vani Mandava"
+            ],
+            "people_basis": [
+              {
+                "name": "Don Setiawan",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Niki Burggraf",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Cordero Core",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Carlos Garcia Jurado Suarez",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Anant Mittal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Anshul Tambay",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vraj Rajpura",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yongsin Park",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Kshitij Dani",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Praniket Walavalkar",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Ishika Johari",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "David Beck",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vani Mandava",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "text"
@@ -26356,6 +29655,14 @@
             "people": [
               "Timothy Kassis"
             ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "file-author",
+                "commit": "8c5f9d781295793cc034e05afdfa6ad519419b1f",
+                "file": "skills/preregistering-analysis/SKILL.md"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -26494,6 +29801,38 @@
               "Yuhuan He",
               "Darshil Patel",
               "Aubrey M. Brueckner"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vinayak Agarwal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yuhuan He",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Darshil Patel",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Aubrey M. Brueckner",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
             ],
             "use": [
               "code",
@@ -26667,6 +30006,14 @@
             "people": [
               "Matt Piccolella"
             ],
+            "people_basis": [
+              {
+                "name": "Matt Piccolella",
+                "basis": "file-author",
+                "commit": "7c35640e492acda9dfbd18c05d88e32776036b51",
+                "file": "bio-research/skills/scientific-problem-selection/references/09-meta-framework.md"
+              }
+            ],
             "use": [
               "text"
             ],
@@ -26789,7 +30136,7 @@
             "repo": "labarba/sciwrite",
             "display": "sciwrite",
             "url": "https://github.com/labarba/sciwrite",
-            "path": "skills/sciwrite",
+            "path": "skills/sciwrite/SKILL.md, skills/sciwrite/references",
             "ref": "HEAD",
             "commit": "5b2ef3bb4477d69c61e0480359894ac04136bb32",
             "version": null,
@@ -26800,10 +30147,18 @@
             "people": [
               "Kyle Niemeyer"
             ],
+            "people_basis": [
+              {
+                "name": "Kyle Niemeyer",
+                "basis": "statement",
+                "statement": "README",
+                "file": "README.md"
+              }
+            ],
             "use": [
               "text"
             ],
-            "what": "skills/sciwrite at 5b2ef3b, as this item's SKILL.md, references/section-guidance.md and references/summary-paragraph.md; Pass 6 (summary paragraph structure) is Kyle Niemeyer's text (83.7% of references/summary-paragraph.md's six-word runs and 7.9% of SKILL.md's are in the lines his commit added, measured 2026-11-27)",
+            "what": "skills/sciwrite/SKILL.md, skills/sciwrite/references at 5b2ef3b, as this item's SKILL.md, references/section-guidance.md and references/summary-paragraph.md; Pass 6 (summary paragraph structure) is Kyle Niemeyer's text (83.7% of references/summary-paragraph.md's six-word runs and 7.9% of SKILL.md's are in the lines his commit added, measured 2026-11-27)",
             "files": [
               "SKILL.md",
               "references/section-guidance.md",
@@ -26973,7 +30328,7 @@
             "repo": "uw-ssec/savvy",
             "display": "savvy",
             "url": "https://github.com/uw-ssec/savvy",
-            "path": "plugins/scientific-python-development/skills/python-testing, plugins/scientific-python-development/skills/python-packaging, plugins/scientific-python-development/skills/code-quality-tools, plugins/scientific-python-development/skills/scientific-documentation, plugins/scientific-python-development/skills/pixi-package-manager",
+            "path": "plugins/scientific-python-development/skills/python-testing, plugins/scientific-python-development/skills/python-packaging/SKILL.md, plugins/scientific-python-development/skills/python-packaging/assets/github-actions-publish.yml, plugins/scientific-python-development/skills/python-packaging/assets/pyproject-full-featured.toml, plugins/scientific-python-development/skills/python-packaging/assets/pyproject-minimal.toml, plugins/scientific-python-development/skills/python-packaging/assets/readme-template.md, plugins/scientific-python-development/skills/python-packaging/assets/sphinx-conf.py, plugins/scientific-python-development/skills/python-packaging/references, plugins/scientific-python-development/skills/python-packaging/scripts, plugins/scientific-python-development/skills/code-quality-tools, plugins/scientific-python-development/skills/scientific-documentation, plugins/scientific-python-development/skills/pixi-package-manager",
             "ref": "HEAD",
             "commit": "e1084bba4ef18cfe9ce16a459e69df1ebe5018b0",
             "version": null,
@@ -26996,12 +30351,92 @@
               "David Beck",
               "Vani Mandava"
             ],
+            "people_basis": [
+              {
+                "name": "Don Setiawan",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Niki Burggraf",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Cordero Core",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Carlos Garcia Jurado Suarez",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Anant Mittal",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Anshul Tambay",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vraj Rajpura",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yongsin Park",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Kshitij Dani",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Praniket Walavalkar",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Ishika Johari",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "David Beck",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Vani Mandava",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
             "use": [
               "code",
               "text",
               "data"
             ],
-            "what": "plugins/scientific-python-development/skills/python-testing, plugins/scientific-python-development/skills/python-packaging, plugins/scientific-python-development/skills/code-quality-tools, plugins/scientific-python-development/skills/scientific-documentation, plugins/scientific-python-development/skills/pixi-package-manager at e1084bb, as this item's pixi-package-manager/SKILL.md, pixi-package-manager/assets/github-actions-pixi.yml, pixi-package-manager/assets/pyproject-multi-env.toml and 42 more files",
+            "what": "plugins/scientific-python-development/skills/python-testing, plugins/scientific-python-development/skills/python-packaging/SKILL.md, plugins/scientific-python-development/skills/python-packaging/assets/github-actions-publish.yml, plugins/scientific-python-development/skills/python-packaging/assets/pyproject-full-featured.toml, plugins/scientific-python-development/skills/python-packaging/assets/pyproject-minimal.toml, plugins/scientific-python-development/skills/python-packaging/assets/readme-template.md, plugins/scientific-python-development/skills/python-packaging/assets/sphinx-conf.py, plugins/scientific-python-development/skills/python-packaging/references, plugins/scientific-python-development/skills/python-packaging/scripts, plugins/scientific-python-development/skills/code-quality-tools, plugins/scientific-python-development/skills/scientific-documentation, plugins/scientific-python-development/skills/pixi-package-manager at e1084bb, as this item's pixi-package-manager/SKILL.md, pixi-package-manager/assets/github-actions-pixi.yml, pixi-package-manager/assets/pyproject-multi-env.toml and 42 more files",
             "files": [
               "pixi-package-manager/SKILL.md",
               "pixi-package-manager/assets/github-actions-pixi.yml",
@@ -27153,7 +30588,7 @@
             "repo": "Aperivue/medsci-skills",
             "display": "medsci-skills",
             "url": "https://github.com/Aperivue/medsci-skills",
-            "path": "skills/deidentify",
+            "path": "skills/deidentify/SKILL.md, skills/deidentify/deidentify.py, skills/deidentify/locales, skills/deidentify/references, skills/deidentify/tests",
             "ref": "main@7e9d133",
             "commit": "7e9d133dd0216c29b0e030729e3719c3db5e0973",
             "version": null,
@@ -27168,12 +30603,44 @@
               "Raphael Malikian",
               "Wu Shuwen"
             ],
+            "people_basis": [
+              {
+                "name": "Yoojin Nam",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jinhoon Jeong",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Namkug Kim",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Raphael Malikian",
+                "basis": "file-author",
+                "commit": "63277fc1029257b0d7599cfc2fc1b652136add4e",
+                "file": "skills/deidentify/tests/test_deidentify_scan.sh"
+              },
+              {
+                "name": "Wu Shuwen",
+                "basis": "file-author",
+                "commit": "2afbad6eef9d43909595c05a725fe29c676bef65",
+                "file": "skills/deidentify/tests/test_deidentify_scan.sh"
+              }
+            ],
             "use": [
               "code",
               "text",
               "data"
             ],
-            "what": "skills/deidentify at 7e9d133, as this item's SKILL.md, references/date_shift_guide.md, references/hipaa_18_identifiers.md and 23 more files",
+            "what": "skills/deidentify/SKILL.md, skills/deidentify/deidentify.py, skills/deidentify/locales, skills/deidentify/references, skills/deidentify/tests at 7e9d133, as this item's SKILL.md, references/date_shift_guide.md, references/hipaa_18_identifiers.md and 23 more files",
             "files": [
               "SKILL.md",
               "references/date_shift_guide.md",
