@@ -1,5 +1,5 @@
-// Mutant tests for the provenance row rules (PV1 to PV6, PV8, PV11, PV12 and
-// PV13 in scripts/lib/catalog-rules.mjs) and the helpers the folder rules and
+// Mutant tests for the provenance row rules (PV1 to PV6, PV8, PV11, PV12, PV13
+// and PV18 in scripts/lib/catalog-rules.mjs) and the helpers the folder rules and
 // the generators share. Each mutant changes one field of a valid format 2
 // record and expects exactly one failure.
 
@@ -152,6 +152,60 @@ test('PV12: every row names the people behind its Biorouter side', () => {
   assert.doesNotMatch(holder.warnings.join('\n'), /is an account name/);
 });
 
+test('PV18: every person a source or an idea credits has a recorded basis', () => {
+  const SHA = '0123456789abcdef0123456789abcdef01234567';
+  const withPeople = (r) => Object.assign(r('alpha').source.upstreams[0], {
+    people: ['Ada Lovelace', 'Alan Turing', 'Grace Hopper'],
+    people_basis: [
+      { name: 'Ada Lovelace', basis: 'file-author', commit: SHA, file: 'skills/example/SKILL.md' },
+      { name: 'Alan Turing', basis: 'co-author', commit: SHA, file: 'skills/example/SKILL.md' },
+      { name: 'Grace Hopper', basis: 'statement', statement: 'CITATION.cff', file: 'CITATION.cff' },
+    ],
+  });
+  const up = (r) => r('alpha').source.upstreams[0];
+  assert.deepEqual(subjects(mutant(withPeople)), []);
+  // The rule's own mutant: a person with no recorded basis fails, so this assertion fails if PV18 is removed.
+  const missing = mutant((r) => {
+    withPeople(r);
+    up(r).people_basis = up(r).people_basis.filter((b) => b.name !== 'Alan Turing');
+  });
+  assert.deepEqual(subjects(missing), ['PV18:people-basis:alpha:source:example-org/example-skills']);
+  assert.match(messages(missing), /Alan Turing has no recorded basis/);
+  // No people_basis at all: everyone it names lacks one.
+  const none = mutant((r) => {
+    withPeople(r);
+    delete up(r).people_basis;
+  });
+  assert.deepEqual(subjects(none), ['PV18:people-basis:alpha:source:example-org/example-skills']);
+  assert.match(messages(none), /Ada Lovelace, Alan Turing, Grace Hopper have no recorded basis/);
+  // Each entry is checked: a commit basis needs a sha and a file, a statement one of PEOPLE_STATEMENTS, and every entry names someone in people.
+  for (const bad of [
+    { name: 'Ada Lovelace', basis: 'file-author', commit: 'HEAD', file: 'skills/example/SKILL.md' },
+    { name: 'Ada Lovelace', basis: 'file-author', commit: SHA },
+    { name: 'Ada Lovelace', basis: 'statement', statement: 'a profile page' },
+    { name: 'Ada Lovelace', basis: 'guess' },
+    { name: 'Ada Lovelace', basis: 'file-author', commit: SHA, file: 'SKILL.md', signed: '' },
+  ]) {
+    const res = mutant((r) => {
+      withPeople(r);
+      up(r).people_basis[0] = bad;
+    });
+    assert.deepEqual(subjects(res), ['PV18:people-basis:alpha:source:example-org/example-skills'], JSON.stringify(bad));
+  }
+  const stranger = mutant((r) => {
+    withPeople(r);
+    up(r).people_basis.push({ name: 'Mallory', basis: 'statement', statement: 'NOTICE', file: 'NOTICE' });
+  });
+  assert.match(messages(stranger), /people_basis Mallory: names no one in people/);
+  // An idea's people carry a basis the same way, in a component's written file too.
+  assert.deepEqual(subjects(mutant((r) => (r('delta').source.ideas_from[0].people = ['Ada Lovelace']))), ['PV18:people-basis:delta:idea:Example Research Skills']);
+  const written = mutant((r) => (r('gamma').components.one.written_for_biorouter[0].ideas_from[0].people = ['Ada Lovelace']));
+  assert.equal(subjects(written).length, 1);
+  assert.match(subjects(written)[0], /^PV18:people-basis:gamma\/one:idea:/);
+  // A source that names no people needs no basis.
+  assert.deepEqual(subjects(mutant((r) => (up(r).people_basis = []))), []);
+});
+
 test('copyrightHolder reads the holder a licence line names', () => {
   assert.equal(copyrightHolder('Copyright (c) 2026 Aperivue (https://aperivue.com)'), 'Aperivue');
   assert.equal(copyrightHolder('Copyright (c) 2020-2026 Pawe\u0142 Kuna'), 'Pawe\u0142 Kuna');
@@ -195,14 +249,19 @@ test('PV13: work package and triage labels in shown text, licence notes included
 });
 
 test('PV6: an idea names its people as a list, and they count for the account-name warning', () => {
-  const ok = mutant((r) => (r('delta').source.ideas_from[0].people = ['Ada Lovelace', 'Alan Turing']));
+  const ok = mutant((r) => Object.assign(r('delta').source.ideas_from[0], {
+    people: ['Ada Lovelace', 'Alan Turing'],
+    people_basis: [{ name: 'Ada Lovelace', basis: 'statement', statement: 'CITATION.cff', file: 'CITATION.cff' }, { name: 'Alan Turing', basis: 'statement', statement: 'CITATION.cff', file: 'CITATION.cff' }],
+  }));
   assert.deepEqual(subjects(ok), []);
   assert.deepEqual(ok.warnings, []);
   assert.deepEqual(subjects(mutant((r) => (r('delta').source.ideas_from[0].people = 'Ada Lovelace'))), ['PV6:idea:delta:Example Research Skills']);
   assert.deepEqual(subjects(mutant((r) => (r('delta').source.ideas_from[0].people = ['Ada Lovelace', '']))), ['PV6:idea:delta:Example Research Skills']);
   assert.deepEqual(subjects(mutant((r) => (r('delta').source.ideas_from[0].skills = 'one'))), ['PV6:idea:delta:Example Research Skills']);
   // A person named by the account that hosts the idea's repository is an account name, as for an upstream's people.
-  const account = mutant((r) => (r('delta').source.ideas_from[0].people = ['example-lab']));
+  const account = mutant((r) => Object.assign(r('delta').source.ideas_from[0], {
+    people: ['example-lab'], people_basis: [{ name: 'example-lab', basis: 'file-author', commit: '0123456', file: 'SKILL.md' }],
+  }));
   assert.deepEqual(subjects(account), []);
   assert.match(account.warnings.join('\n'), /"example-lab" is an account name/);
 });
