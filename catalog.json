@@ -413,7 +413,8 @@
               "Praniket Walavalkar",
               "Ishika Johari",
               "David Beck",
-              "Vani Mandava"
+              "Vani Mandava",
+              "erdhian73"
             ],
             "people_basis": [
               {
@@ -493,6 +494,12 @@
                 "basis": "statement",
                 "statement": "CITATION.cff",
                 "file": "CITATION.cff"
+              },
+              {
+                "name": "erdhian73",
+                "basis": "file-author",
+                "commit": "75c55d5a9ceac38eda41f6f9f31276899a1c7000",
+                "file": "plugins/ai-research-workflows/skills/ensuring-reproducibility/SKILL.md"
               }
             ],
             "use": [
@@ -1454,7 +1461,290 @@
             "copyright": "Copyright (c) 2025 Cathryn Lavery",
             "copyright_note": "its icon library also carries 3 brand logos diagram-design fetched from the brands' own websites (`hop` from hop.apache.org, `pentaho` from cdn.worldvectorlogo.com and `dagster` from cdn.prod.website-files.com), marked \"verify license before use\" with no licence recorded",
             "credit": "Cathryn Lavery",
-            "people": [],
+            "people": [
+              "Aristide",
+              "wolf10drc",
+              "Matt Van Horn",
+              "Praveen Bishnoi",
+              "Daan Balm",
+              "Vitalii Filiuchkov",
+              "FakeRocket543",
+              "Guan",
+              "Ngo Quoc Viet",
+              "Jacopo Vendramin",
+              "Rupam Pal",
+              "mysoniw",
+              "YinShaokun",
+              "Yuvraj3905",
+              "CHACON MONDRAGON",
+              "Oscar Madera",
+              "HunterKK1424",
+              "Zachary Halberd",
+              "Hank-tha-Cowdog",
+              "Manoj Prabhakar Paidiparthy",
+              "Jenil Ghevariya",
+              "Leo Camus",
+              "Rosen Velikov",
+              "Avionic Harshit",
+              "jassonbla",
+              "Rufus Hsu",
+              "Kumaresan-AI-Engineer",
+              "Thomas Chauchefoin",
+              "Rudy Mizrahi Celekli",
+              "O. Riastanjung",
+              "Rahul",
+              "Dipras",
+              "anhaoXie",
+              "Ngọc Nguyễn",
+              "Yalcinkaya",
+              "Gaurav Jadhav",
+              "Ethereal49",
+              "Ion",
+              "Tufail Akram",
+              "Dhilip Subramanian"
+            ],
+            "people_basis": [
+              {
+                "name": "Aristide",
+                "basis": "co-author",
+                "commit": "2e9cefb9f3866581cdfe1cd6bd4a2d6a3a3ec7f9",
+                "file": "skills/diagram-design/references/primitive-icons.md"
+              },
+              {
+                "name": "wolf10drc",
+                "basis": "co-author",
+                "commit": "8827b277395988877ba997b714b43513f764b569",
+                "file": "skills/diagram-design/assets/example-sequence-oauth-full.html"
+              },
+              {
+                "name": "Matt Van Horn",
+                "basis": "file-author",
+                "commit": "6869b1e323e45e091b37f37d49d82324b0d900fb",
+                "file": "skills/diagram-design/scripts/plantuml_extract.py"
+              },
+              {
+                "name": "Praveen Bishnoi",
+                "basis": "file-author",
+                "commit": "e447ec5eceeb6f8906a8cf6532b1084356862c0f",
+                "file": "skills/diagram-design/assets/example-queue-animated.html"
+              },
+              {
+                "name": "Daan Balm",
+                "basis": "file-author",
+                "commit": "81cb96526742feaed0ebe67b7b8f01343375313a",
+                "file": "skills/diagram-design/references/onboarding.md"
+              },
+              {
+                "name": "Vitalii Filiuchkov",
+                "basis": "file-author",
+                "commit": "a5e3978088cf89c7caff5c20cabd99fbc2a301de",
+                "file": "skills/diagram-design/references/onboarding.md"
+              },
+              {
+                "name": "FakeRocket543",
+                "basis": "file-author",
+                "commit": "3fa28208144fe5f9655c9fd0a2905d7d5461b854",
+                "file": "skills/diagram-design/references/export.md"
+              },
+              {
+                "name": "Guan",
+                "basis": "file-author",
+                "commit": "4a769fe3eb5264ff1cffa424e470dd3d571a39ba",
+                "file": "skills/diagram-design/scripts/mermaid_extract.py"
+              },
+              {
+                "name": "Ngo Quoc Viet",
+                "basis": "file-author",
+                "commit": "e48df3fb1e0008f14d792afa6a8a1cb7421b785f",
+                "file": "skills/diagram-design/assets/index.html"
+              },
+              {
+                "name": "Jacopo Vendramin",
+                "basis": "co-author",
+                "commit": "4691a2f40c5aad69f559e91c06e897e5385dc126",
+                "file": "skills/diagram-design/assets/example-db-schema-full.html"
+              },
+              {
+                "name": "Rupam Pal",
+                "basis": "file-author",
+                "commit": "5611733f977d22e81c2c1ee0d8ee077d5db64ad3",
+                "file": "skills/diagram-design/assets/example-heatmap-full.html"
+              },
+              {
+                "name": "mysoniw",
+                "basis": "co-author",
+                "commit": "b827385a173c3cc33e9fec4ce71750be7196fad4",
+                "file": "skills/diagram-design/assets/example-polar-full.html"
+              },
+              {
+                "name": "YinShaokun",
+                "basis": "co-author",
+                "commit": "b827385a173c3cc33e9fec4ce71750be7196fad4",
+                "file": "skills/diagram-design/assets/example-polar-full.html"
+              },
+              {
+                "name": "Yuvraj3905",
+                "basis": "co-author",
+                "commit": "b827385a173c3cc33e9fec4ce71750be7196fad4",
+                "file": "skills/diagram-design/assets/example-polar-full.html"
+              },
+              {
+                "name": "CHACON MONDRAGON",
+                "basis": "file-author",
+                "commit": "c79585edb4714ce4b895c72f67d9ef34c33f8aee",
+                "file": "skills/diagram-design/scripts/mermaid_extract.py"
+              },
+              {
+                "name": "Oscar Madera",
+                "basis": "co-author",
+                "commit": "5611733f977d22e81c2c1ee0d8ee077d5db64ad3",
+                "file": "skills/diagram-design/assets/example-heatmap-full.html"
+              },
+              {
+                "name": "HunterKK1424",
+                "basis": "co-author",
+                "commit": "5611733f977d22e81c2c1ee0d8ee077d5db64ad3",
+                "file": "skills/diagram-design/assets/example-heatmap-full.html"
+              },
+              {
+                "name": "Zachary Halberd",
+                "basis": "co-author",
+                "commit": "5611733f977d22e81c2c1ee0d8ee077d5db64ad3",
+                "file": "skills/diagram-design/assets/example-heatmap-full.html"
+              },
+              {
+                "name": "Hank-tha-Cowdog",
+                "basis": "co-author",
+                "commit": "5611733f977d22e81c2c1ee0d8ee077d5db64ad3",
+                "file": "skills/diagram-design/assets/example-heatmap-full.html"
+              },
+              {
+                "name": "Manoj Prabhakar Paidiparthy",
+                "basis": "co-author",
+                "commit": "8bb6fff4ea6c411e58b759c48f358b4a6e06b02a",
+                "file": "skills/diagram-design/scripts/self_check.py"
+              },
+              {
+                "name": "Jenil Ghevariya",
+                "basis": "file-author",
+                "commit": "b119771a7b5744c98d949e4a6ce38e1e6ae4f665",
+                "file": "skills/diagram-design/references/export.md"
+              },
+              {
+                "name": "Leo Camus",
+                "basis": "file-author",
+                "commit": "3a1a7e09e89d39bcaf7d6f39908dc9218f6d54e8",
+                "file": "skills/diagram-design/references/doctor.md"
+              },
+              {
+                "name": "Rosen Velikov",
+                "basis": "file-author",
+                "commit": "b26918f56ecdc0b29c3dab43aa949aa714f12cc5",
+                "file": "skills/diagram-design/references/style-guide.md"
+              },
+              {
+                "name": "Avionic Harshit",
+                "basis": "file-author",
+                "commit": "a1e8a9a9faaed36bf6332d5ea2735db9dbe37215",
+                "file": "skills/diagram-design/references/output-spec.md"
+              },
+              {
+                "name": "jassonbla",
+                "basis": "file-author",
+                "commit": "561112cd88cccd225f186bfda9941b76e414add0",
+                "file": "skills/diagram-design/assets/example-nested-full.html"
+              },
+              {
+                "name": "Rufus Hsu",
+                "basis": "file-author",
+                "commit": "ea5019e5f15362dc2ab241a8069b2f4cdb38e904",
+                "file": "skills/diagram-design/scripts/export_svg.py"
+              },
+              {
+                "name": "Kumaresan-AI-Engineer",
+                "basis": "file-author",
+                "commit": "767595db721e682e61722a5a1a172a175b4afa09",
+                "file": "skills/diagram-design/scripts/mermaid_extract.py"
+              },
+              {
+                "name": "Thomas Chauchefoin",
+                "basis": "file-author",
+                "commit": "5695d3dcd5e902cac8aabb420a87865000057d56",
+                "file": "skills/diagram-design/scripts/export_png.py"
+              },
+              {
+                "name": "Rudy Mizrahi Celekli",
+                "basis": "file-author",
+                "commit": "1553bf1df27feb22c3fd5c133097d61e3570ce99",
+                "file": "skills/diagram-design/scripts/export_svg.py"
+              },
+              {
+                "name": "O. Riastanjung",
+                "basis": "file-author",
+                "commit": "1a6a6fc907504ff69f72b40b35933ec07bbc9fd7",
+                "file": "skills/diagram-design/scripts/self_check.py"
+              },
+              {
+                "name": "Rahul",
+                "basis": "file-author",
+                "commit": "56940eb329ad0df99f8a6141cc7243ae28b275cb",
+                "file": "skills/diagram-design/scripts/drawio_extract.py"
+              },
+              {
+                "name": "Dipras",
+                "basis": "file-author",
+                "commit": "0482b93fc796b950417f264879997f8f1686e5e6",
+                "file": "skills/diagram-design/assets/index.html"
+              },
+              {
+                "name": "anhaoXie",
+                "basis": "file-author",
+                "commit": "d35ae86caa6938eb416b350cbf7d52c4d8173aab",
+                "file": "skills/diagram-design/scripts/self_check.py"
+              },
+              {
+                "name": "Ngọc Nguyễn",
+                "basis": "file-author",
+                "commit": "f234b851706cfef0000800a51f88968bdfdf9d8c",
+                "file": "skills/diagram-design/references/style-guide.md"
+              },
+              {
+                "name": "Yalcinkaya",
+                "basis": "file-author",
+                "commit": "7fea81ce9255ad582406f7b84f53fa24f7e6c1e6",
+                "file": "skills/diagram-design/assets/example-requirement-traceability-full.html"
+              },
+              {
+                "name": "Gaurav Jadhav",
+                "basis": "file-author",
+                "commit": "728824bae85d8be02c277df11b4daf4033b9c6c3",
+                "file": "skills/diagram-design/scripts/mermaid_extract.py"
+              },
+              {
+                "name": "Ethereal49",
+                "basis": "file-author",
+                "commit": "16a63430b86c27350f42636df44e531fc61840de",
+                "file": "skills/diagram-design/references/type-scatter.md"
+              },
+              {
+                "name": "Ion",
+                "basis": "file-author",
+                "commit": "eb46053470449ffab4034b7c442860cff74e6a16",
+                "file": "skills/diagram-design/scripts/verify_geometry.py"
+              },
+              {
+                "name": "Tufail Akram",
+                "basis": "file-author",
+                "commit": "110842938b5c3664916cb68fbfe37884d30b01a8",
+                "file": "skills/diagram-design/scripts/mermaid_extract.py"
+              },
+              {
+                "name": "Dhilip Subramanian",
+                "basis": "file-author",
+                "commit": "3ed137ca7d0475ae947dce30c4fc48520cd40492",
+                "file": "skills/diagram-design/assets/example-unit-grid-full.html"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -4094,7 +4384,8 @@
               "Vinayak Agarwal",
               "Yuhuan He",
               "Darshil Patel",
-              "Aubrey M. Brueckner"
+              "Aubrey M. Brueckner",
+              "Robert"
             ],
             "people_basis": [
               {
@@ -4126,6 +4417,12 @@
                 "basis": "statement",
                 "statement": "CITATION.cff",
                 "file": "CITATION.cff"
+              },
+              {
+                "name": "Robert",
+                "basis": "file-author",
+                "commit": "312f18ae60392f4dee6e333534a03dac946d97ba",
+                "file": "skills/neuropixels-analysis/references/plotting_guide.md"
               }
             ],
             "use": [
@@ -7526,7 +7823,8 @@
               "Vinayak Agarwal",
               "Yuhuan He",
               "Darshil Patel",
-              "Aubrey M. Brueckner"
+              "Aubrey M. Brueckner",
+              "backtrue"
             ],
             "people_basis": [
               {
@@ -7558,6 +7856,12 @@
                 "basis": "statement",
                 "statement": "CITATION.cff",
                 "file": "CITATION.cff"
+              },
+              {
+                "name": "backtrue",
+                "basis": "file-author",
+                "commit": "4427270a71beca1c9bf08320fca7e952b1a3c853",
+                "file": "skills/research-grants/SKILL.md"
               }
             ],
             "use": [
@@ -10152,7 +10456,8 @@
             "copyright_note": null,
             "credit": "snarktank",
             "people": [
-              "Ryan Carson"
+              "Ryan Carson",
+              "S1M0N38"
             ],
             "people_basis": [
               {
@@ -10160,6 +10465,12 @@
                 "basis": "file-author",
                 "commit": "842e766fee9f73169d6f0988904177b095ad1286",
                 "file": "skills/ralph/SKILL.md"
+              },
+              {
+                "name": "S1M0N38",
+                "basis": "file-author",
+                "commit": "6c53cb0b831ebe8739c6a003e22af14902d8b0b5",
+                "file": "skills/prd/SKILL.md"
               }
             ],
             "use": [
@@ -10266,7 +10577,206 @@
             "copyright": "Copyright (c) 2025 Jesse Vincent",
             "copyright_note": null,
             "credit": "Jesse Vincent",
-            "people": [],
+            "people": [
+              "Stefan Otte",
+              "Mike Harrison",
+              "Joshua Shanks",
+              "coltwindy",
+              "Drew Ritter",
+              "savvyinsight",
+              "Blaž Čulina",
+              "Richard Luo",
+              "YuXiang Hong",
+              "Sathvik Gilakamsetty",
+              "Rahul",
+              "Nick Galatis",
+              "nestorluiscamachopaz",
+              "Matt Van Horn",
+              "Ada Sen",
+              "dev_Hakaze",
+              "Kattni",
+              "Georgii Perepechko",
+              "Caio Lopes",
+              "Mark Rada",
+              "Gaurav Dubey",
+              "GoldJohnKing",
+              "落尘",
+              "m2dumpling",
+              "Klemens Flöge",
+              "TwotNguyenVN",
+              "Tugrul Guner",
+              "Serge ARADJ"
+            ],
+            "people_basis": [
+              {
+                "name": "Stefan Otte",
+                "basis": "file-author",
+                "commit": "4ae8fc87137f84bac70732dcc9045501c3a5e064",
+                "file": "skills/systematic-debugging/find-polluter.sh"
+              },
+              {
+                "name": "Mike Harrison",
+                "basis": "file-author",
+                "commit": "c037dcbf4ba74a3e7a63f7f2910baf1f13513d05",
+                "file": "skills/using-git-worktrees/SKILL.md"
+              },
+              {
+                "name": "Joshua Shanks",
+                "basis": "file-author",
+                "commit": "a08f088968d0789a44a4f5f5f7d8d6bbe46a0b44",
+                "file": "skills/writing-skills/references/testing-skills-with-subagents.md"
+              },
+              {
+                "name": "coltwindy",
+                "basis": "file-author",
+                "commit": "19df3db59b6527d2ef4312dd7370c1d17c10137f",
+                "file": "skills/writing-plans/SKILL.md"
+              },
+              {
+                "name": "Drew Ritter",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "savvyinsight",
+                "basis": "file-author",
+                "commit": "6d21e9cc07fbad8678fe8230a1e65f6cbe27255c",
+                "file": "skills/brainstorming/scripts/stop-server.sh"
+              },
+              {
+                "name": "Blaž Čulina",
+                "basis": "co-author",
+                "commit": "f2cbfbefebbfef77321e4c9abc9e949826bea9d7",
+                "file": "skills/using-git-worktrees/SKILL.md"
+              },
+              {
+                "name": "Richard Luo",
+                "basis": "co-author",
+                "commit": "f2cbfbefebbfef77321e4c9abc9e949826bea9d7",
+                "file": "skills/using-git-worktrees/SKILL.md"
+              },
+              {
+                "name": "YuXiang Hong",
+                "basis": "co-author",
+                "commit": "f2cbfbefebbfef77321e4c9abc9e949826bea9d7",
+                "file": "skills/using-git-worktrees/SKILL.md"
+              },
+              {
+                "name": "Sathvik Gilakamsetty",
+                "basis": "co-author",
+                "commit": "f2cbfbefebbfef77321e4c9abc9e949826bea9d7",
+                "file": "skills/using-git-worktrees/SKILL.md"
+              },
+              {
+                "name": "Rahul",
+                "basis": "file-author",
+                "commit": "d9d3d99245f0f969ab85c1dd3eadda71001abb99",
+                "file": "skills/brainstorming/scripts/server.cjs"
+              },
+              {
+                "name": "Nick Galatis",
+                "basis": "file-author",
+                "commit": "90e1721817ff783a200017e395911b9af858285a",
+                "file": "skills/systematic-debugging/SKILL.md"
+              },
+              {
+                "name": "nestorluiscamachopaz",
+                "basis": "file-author",
+                "commit": "48696e651946d762fb3a750f2ffc510dcd6777d6",
+                "file": "skills/brainstorming/scripts/start-server.sh"
+              },
+              {
+                "name": "Matt Van Horn",
+                "basis": "file-author",
+                "commit": "afbf0fcfac1ac204ea13657cae53db3c26f9adcf",
+                "file": "skills/subagent-driven-development/implementer-prompt.md"
+              },
+              {
+                "name": "Ada Sen",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "dev_Hakaze",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "Kattni",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "Georgii Perepechko",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "Caio Lopes",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "Mark Rada",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "Gaurav Dubey",
+                "basis": "co-author",
+                "commit": "5bf4e78011075bcfc0dc295f0724994cd123ee71",
+                "file": "skills/executing-plans/SKILL.md"
+              },
+              {
+                "name": "GoldJohnKing",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "落尘",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "m2dumpling",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "Klemens Flöge",
+                "basis": "co-author",
+                "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+                "file": "skills/writing-skills/references/discovery.md"
+              },
+              {
+                "name": "TwotNguyenVN",
+                "basis": "co-author",
+                "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+                "file": "skills/subagent-driven-development/scripts/task-brief"
+              },
+              {
+                "name": "Tugrul Guner",
+                "basis": "co-author",
+                "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+                "file": "skills/subagent-driven-development/scripts/task-brief"
+              },
+              {
+                "name": "Serge ARADJ",
+                "basis": "co-author",
+                "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+                "file": "skills/subagent-driven-development/scripts/task-brief"
+              }
+            ],
             "use": [
               "code",
               "text"
@@ -11077,7 +11587,8 @@
             "copyright_note": "the licence file (plugins/skill-creator/LICENSE, LICENSE) names no copyright holder; the source has no NOTICE file",
             "credit": "Anthropic",
             "people": [
-              "Kenshiro Nakagawa"
+              "Kenshiro Nakagawa",
+              "jschwar2552"
             ],
             "people_basis": [
               {
@@ -11085,6 +11596,12 @@
                 "basis": "file-author",
                 "commit": "e05013d229d375d7a8b7c2b39899f40a22828ca7",
                 "file": "plugins/skill-creator/skills/skill-creator/eval-viewer/viewer.html"
+              },
+              {
+                "name": "jschwar2552",
+                "basis": "file-author",
+                "commit": "2a40fd2e7c52207aa903bd33fc4c65716126966e",
+                "file": "plugins/skill-creator/skills/skill-creator/scripts/improve_description.py"
               }
             ],
             "use": [
@@ -14019,7 +14536,9 @@
               "Jinhoon Jeong",
               "Namkug Kim",
               "ANIRUDDHA ADAK",
-              "Steve Shema"
+              "Steve Shema",
+              "dhruva207-ctrml",
+              "pinjun99"
             ],
             "people_basis": [
               {
@@ -14051,6 +14570,18 @@
                 "basis": "file-author",
                 "commit": "85f652f65421ee46a96dc4542cdc80200f1b19bc",
                 "file": "skills/make-figures/references/exemplar_plots/funnel_plot.md"
+              },
+              {
+                "name": "dhruva207-ctrml",
+                "basis": "file-author",
+                "commit": "034390d8477dfaab76fd44395b13f4150534ed8e",
+                "file": "skills/make-figures/references/exemplar_plots/raincloud_plot.md"
+              },
+              {
+                "name": "pinjun99",
+                "basis": "file-author",
+                "commit": "3c58dc4c88b0b0ff8293fbac6c158e7951bba888",
+                "file": "skills/make-figures/references/exemplar_plots/dose_response_spline.md"
               }
             ],
             "use": [
@@ -30150,9 +30681,9 @@
             "people_basis": [
               {
                 "name": "Kyle Niemeyer",
-                "basis": "statement",
-                "statement": "README",
-                "file": "README.md"
+                "basis": "file-author",
+                "commit": "18cc830ae32c8c40fed5f429a6d9166044d6495a",
+                "file": "skills/sciwrite/SKILL.md"
               }
             ],
             "use": [
@@ -30349,7 +30880,9 @@
               "Praniket Walavalkar",
               "Ishika Johari",
               "David Beck",
-              "Vani Mandava"
+              "Vani Mandava",
+              "Richard",
+              "Monica"
             ],
             "people_basis": [
               {
@@ -30429,6 +30962,18 @@
                 "basis": "statement",
                 "statement": "CITATION.cff",
                 "file": "CITATION.cff"
+              },
+              {
+                "name": "Richard",
+                "basis": "co-author",
+                "commit": "ad06f42a2f805c58799768c9b446a2f08da7ce20",
+                "file": "plugins/scientific-python-development/skills/pixi-package-manager/SKILL.md"
+              },
+              {
+                "name": "Monica",
+                "basis": "co-author",
+                "commit": "1bca4bbdf05914539fe4145acbc6b541e97ef0e1",
+                "file": "plugins/scientific-python-development/skills/code-quality-tools/references/configuration-patterns.md"
               }
             ],
             "use": [
