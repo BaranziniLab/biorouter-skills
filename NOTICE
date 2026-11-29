@@ -7,9 +7,8 @@ the license line of its SKILL.md files. Material written here is licensed under
 the Apache License, Version 2.0 (see LICENSE). Material adapted from upstream
 projects keeps its upstream licence; the archive of each such skill carries the
 upstream copyright line and licence text in its notice file.
-The notice files of ggplot-visualization, interactive-dashboards,
-replication-package-audit and scientific-artifacts gain the lines they still
-lack at their next release.
+The notice files of ggplot-visualization, interactive-dashboards and
+replication-package-audit gain the lines they still lack at their next release.
 
 This file is generated from catalog.json by scripts/render-readme.mjs.
 
@@ -80,17 +79,17 @@ Copyright (c) 2025 K-Dense Inc. Licensed under Apache-2.0.
 Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Clayton Young, Stephen Benjamin.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
 
-scientific-artifacts includes material from SuperiorByteWorks-LLC/agent-project (agentic/mermaid_diagrams, commit 54b2b1e6616c8bcffd5cd082ecfb616db97e7185),
+scientific-artifacts includes material from SuperiorByteWorks-LLC/agent-project (agentic/mermaid_diagrams, agentic/markdown_style_guide.md, agentic/mermaid_style_guide.md, agentic/markdown_templates, commit 54b2b1e6616c8bcffd5cd082ecfb616db97e7185),
 Copyright 2026 Superior Byte Works, LLC, licensed under Apache-2.0.
 Credited to Superior Byte Works, LLC, with Clayton Young.
-Its NOTICE file ships in the notice file of scientific-artifacts from its next release.
+Its NOTICE file is reproduced in the notice file of each item named here.
 
 scientific-artifacts includes material from tabler/tabler-icons (icons/outline, commit 6d128ed935d4546607b1e4d5d08c8b27bdbe7758),
 Copyright (c) 2020-2026 Paweł Kuna, licensed under MIT.
-Credited to Paweł Kuna.
+Credited to Paweł Kuna, with Bartłomiej Gawęda, Maurici Abad Gutierrez, Extropy.
 
 scientific-artifacts includes material from simple-icons/simple-icons (icons, commit 0f9fa549da00e9aa6e3ef8d3d2171f481360e638), licensed under CC0-1.0; its licence names no copyright holder.
-Credited to Simple Icons Collaborators.
+Credited to Simple Icons Collaborators, with Peter Noble, Adam Rusted, LitoMore, Ralph, David LJ, Jamie King, Anh Thang, uncenter, Raman.
 
 scientific-artifacts includes material from log-z/logos (website-logos, commit 8a21f8c1e89b0ea5d83fec0f9c7e41db36aed485),
 Copyright (c) 2021 log-Z, licensed under MIT.
@@ -98,7 +97,7 @@ Credited to log-Z.
 
 scientific-artifacts includes material from devicons/devicon (icons/rstudio, icons/spss, commit 4048944cace6430b86e2100c9a5913628418b27e),
 Copyright (c) 2015 konpa, licensed under MIT.
-Credited to konpa.
+Credited to konpa, devicons, with Thomas-Boi.
 
 scientific-data-engineering, statistical-modeling-bayes, scientific-machine-learning, econometrics-toolkit, physical-science-computing include material from K-Dense-AI/scientific-agent-skills (5 folders across the items named here, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
 Copyright (c) 2025 K-Dense Inc. Licensed under BSD-3-Clause.
