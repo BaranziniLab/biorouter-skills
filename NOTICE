@@ -18,12 +18,12 @@ Upstream material
 
 replication-package-audit, claim-evidence-integrity, systematic-review-prisma, clinical-biostatistics, manuscript-peer-review, phi-deidentification include material from Aperivue/medsci-skills (8 folders across the items named here, commit 7e9d133dd0216c29b0e030729e3719c3db5e0973),
 Copyright (c) 2026 Aperivue (https://aperivue.com), licensed under MIT.
-Credited to Aperivue, with Yoojin Nam, Jinhoon Jeong, Namkug Kim, ANIRUDDHA ADAK, Steve Shema, Raphael Malikian, Wu Shuwen.
+Credited to Aperivue, with Yoojin Nam, Jinhoon Jeong, Namkug Kim, dr-jeong, ANIRUDDHA ADAK, Steve Shema, dhruva207-ctrml, pinjun99, Raphael Malikian, Wu Shuwen.
 Cite: Yoojin Nam, Jinhoon Jeong and Namkug Kim. Deterministic Integrity Gates for LLM-Assisted Clinical Manuscript Preparation: An Auditable Biomedical Informatics Architecture. arXiv:2606.09500 (2026).
 
-replication-package-audit, research-code-hardening, scientific-python-development include material from uw-ssec/savvy (plugins/ai-research-workflows/skills/ensuring-reproducibility, plugins/ai-research-workflows/skills/hardening-research-code, plugins/scientific-python-development/skills/python-testing, plugins/scientific-python-development/skills/python-packaging, plugins/scientific-python-development/skills/code-quality-tools, plugins/scientific-python-development/skills/scientific-documentation, plugins/scientific-python-development/skills/pixi-package-manager, commit e1084bba4ef18cfe9ce16a459e69df1ebe5018b0),
+replication-package-audit, research-code-hardening, scientific-python-development include material from uw-ssec/savvy (plugins/ai-research-workflows/skills/ensuring-reproducibility, plugins/ai-research-workflows/skills/hardening-research-code, plugins/scientific-python-development/skills/python-testing, plugins/scientific-python-development/skills/python-packaging/SKILL.md, plugins/scientific-python-development/skills/python-packaging/assets/github-actions-publish.yml, plugins/scientific-python-development/skills/python-packaging/assets/pyproject-full-featured.toml, plugins/scientific-python-development/skills/python-packaging/assets/pyproject-minimal.toml, plugins/scientific-python-development/skills/python-packaging/assets/readme-template.md, plugins/scientific-python-development/skills/python-packaging/assets/sphinx-conf.py, plugins/scientific-python-development/skills/python-packaging/references, plugins/scientific-python-development/skills/python-packaging/scripts, plugins/scientific-python-development/skills/code-quality-tools, plugins/scientific-python-development/skills/scientific-documentation, plugins/scientific-python-development/skills/pixi-package-manager, commit e1084bba4ef18cfe9ce16a459e69df1ebe5018b0),
 Copyright (c) 2026 University of Washington, eScience Institute, Scientific Software Engineering Center, licensed under BSD-3-Clause.
-Credited to UW-SSEC, University of Washington, with Don Setiawan, Niki Burggraf, Cordero Core, Carlos Garcia Jurado Suarez, Anant Mittal, Anshul Tambay, Vraj Rajpura, Yongsin Park, Kshitij Dani, Praniket Walavalkar, Ishika Johari, David Beck, Vani Mandava.
+Credited to UW-SSEC, University of Washington, with Don Setiawan, Niki Burggraf, Cordero Core, Carlos Garcia Jurado Suarez, Anant Mittal, Anshul Tambay, Vraj Rajpura, Yongsin Park, Kshitij Dani, Praniket Walavalkar, Ishika Johari, David Beck, Vani Mandava, erdhian73, Richard, Monica, carlosgjs.
 Cite: Don Setiawan, Niki Burggraf, Cordero Core, Carlos Garcia Jurado Suarez, Anant Mittal, Anshul Tambay, Vraj Rajpura, Yongsin Park, Kshitij Dani, Praniket Walavalkar, Ishika Johari, David Beck and Vani Mandava. savvy.
 The names of the copyright holders and contributors are not used to endorse or promote Biorouter.
 
@@ -68,16 +68,16 @@ Cite: Percie du Sert N, Hurst V, Ahluwalia A, Alam S, Avey MT, Baker M, et al. T
 
 scientific-artifacts includes material from cathrynlavery/diagram-design (skills/diagram-design, THIRD_PARTY_LICENSES.md, commit d74d8c2d0c78a9e1efd43137f6a9a51182a8b5f0),
 Copyright (c) 2025 Cathryn Lavery, licensed under MIT.
-Credited to Cathryn Lavery.
+Credited to Cathryn Lavery, with Aristide, ActArtech, wolf10drc, Matt Van Horn, Praveen Bishnoi, Daan Balm, Vitalii Filiuchkov, 0xDarkMatter, FakeRocket543, Guan, buildnwrite, Ngo Quoc Viet, Jacopo Vendramin, Rupam Pal, mysoniw, thang, YinShaokun, Yuvraj3905, CHACON MONDRAGON, Oscar Madera, HunterKK1424, Zachary Halberd, Hank-tha-Cowdog, manojp99, Manoj Prabhakar Paidiparthy, Jenil Ghevariya, Leo Camus, kape, Rosen Velikov, Avionic Harshit, jassonbla, Rufus Hsu, Inference_, Kumaresan-AI-Engineer, Thomas Chauchefoin, Rudy Mizrahi Celekli, AntonioIbarraOrtiz, ammann, O. Riastanjung, Rahul, Alex, Dipras, Wasif, berce, anhaoXie, Ngọc Nguyễn, Yalcinkaya, RRFZ, Gaurav Jadhav, Ethereal49, jolinin, Ion, Cr, Tufail Akram, Dhilip Subramanian, takutosan.
 
 scientific-artifacts, scientific-data-engineering, statistical-modeling-bayes, scientific-machine-learning, geospatial-science, neurophysiology-analysis, quantum-scientific-computing, materials-informatics, biomedical-imaging-pathology, citation-library-management, laboratory-automation-planning, systematic-review-prisma, simulation-optimization, physical-science-computing, clinical-decision-support-review, grant-funding-strategy, regulatory-quality-systems, gpu-compute-optimization, research-evaluation-venues, database-access, exploratory-data-analysis, figure-qa, manuscript-peer-review, microscopy-image-analysis, python-visualization, scientific-manuscript-writing include material from K-Dense-AI/scientific-agent-skills (44 folders across the items named here, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
 Copyright (c) 2025 K-Dense Inc. Licensed under MIT.
-Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Dylan Pulver, Yaroslav Halchenko, Andrey Fedorov, Tai An.
+Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Dylan Pulver, Dr. Umair Rabbani, Robert, Andrey Fedorov, Tai An, backtrue.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
 
 scientific-artifacts, scientific-data-engineering, statistical-modeling-bayes, scientific-machine-learning, quantum-scientific-computing, biomedical-imaging-pathology, simulation-optimization include material from K-Dense-AI/scientific-agent-skills (10 folders across the items named here, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
 Copyright (c) 2025 K-Dense Inc. Licensed under Apache-2.0.
-Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Stephen Benjamin.
+Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Clayton Young, Stephen Benjamin.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
 
 scientific-artifacts includes material from SuperiorByteWorks-LLC/agent-project (agentic/mermaid_diagrams, commit 54b2b1e6616c8bcffd5cd082ecfb616db97e7185),
@@ -126,11 +126,11 @@ Credited to GPTomics, with Domen Jemec.
 
 ralph includes material from snarktank/ralph (skills/prd, skills/ralph, prompt.md, commit 6c53cb0b831ebe8739c6a003e22af14902d8b0b5),
 Copyright (c) 2026 snarktank, licensed under MIT.
-Credited to snarktank, with Ryan Carson, Manav Kundra.
+Credited to snarktank, with Ryan Carson, S1M0N38.
 
-superpowers includes material from obra/superpowers (skills/brainstorming, skills/dispatching-parallel-agents, skills/executing-plans, skills/finishing-a-development-branch, skills/receiving-code-review, skills/requesting-code-review, skills/subagent-driven-development, skills/systematic-debugging, skills/test-driven-development, skills/using-git-worktrees, skills/verification-before-completion, skills/writing-plans, skills/writing-skills, commit 22f0b463e7a5e579904dd6211a520321035526f7),
+superpowers includes material from obra/superpowers (skills/brainstorming, skills/dispatching-parallel-agents, skills/executing-plans, skills/finishing-a-development-branch, skills/receiving-code-review, skills/requesting-code-review, skills/subagent-driven-development, skills/systematic-debugging, skills/test-driven-development, skills/using-git-worktrees, skills/verification-before-completion, skills/writing-plans, skills/writing-skills/SKILL.md, skills/writing-skills/references/bulletproofing.md, skills/writing-skills/references/discovery.md, skills/writing-skills/references/flowcharts.md, skills/writing-skills/references/graphviz-conventions.dot, skills/writing-skills/references/persuasion-principles.md, skills/writing-skills/references/testing-skills-with-subagents.md, skills/writing-skills/render-graphs.js, commit 22f0b463e7a5e579904dd6211a520321035526f7),
 Copyright (c) 2025 Jesse Vincent, licensed under MIT.
-Credited to Jesse Vincent.
+Credited to Jesse Vincent, with Stefan Otte, Mike Harrison, Joshua Shanks, coltwindy, Drew Ritter, jesse, savvyinsight, Blaž Čulina, voidborne-d, Richard Luo, leonsong09, YuXiang Hong, Sathvik Gilakamsetty, Rahul, Nick Galatis, nestorluiscamachopaz, Matt Van Horn, Ada Sen, dev_Hakaze, arimu1, Kattni, Georgii Perepechko, Caio Lopes, Mark Rada, kumarabd, Gaurav Dubey, GoldJohnKing, 落尘, m2dumpling, Klemens Flöge, citizen204, KaiyiQuan, aruizcu1989, tugrulguner, t0domanh, pepijn-blom, TwotNguyenVN, Twot, Tugrul Guner, Serge ARADJ, willow, Aashish, hzxxxx, tianma-if.
 
 ucsf-hpc includes material from BaranziniLab/UCSFHPCAgent (skills/ucsf-hpc-compute, commit 01b6bbeadc515663223409c8696e72bd71b748ae), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
 Credited to Baranzini Lab (Wanjun Gu, UCSF).
@@ -140,9 +140,9 @@ Credited to Anthropic, with Noah Zweben, Mohamed Hegazy, Pete Blois, Octavian Gu
 
 code-review, reporting, figure-qa, interactive-dashboards, r-package-development include material from posit-dev/skills (5 folders across the items named here, commit 951959403f4ecc9d0274adf35538fc67153b6f31),
 Copyright (c) 2025 Posit PBC, licensed under MIT.
-Credited to Posit PBC, with Garrick Aden-Buie, Mickaël Canouil, Emil Hvitfeldt, E Nelson, Simon P. Couch, Christophe Dervieux.
+Credited to Posit PBC, with Garrick Aden-Buie, Mickaël Canouil, Emil Hvitfeldt, E Nelson, Simon P. Couch, Charlie Gao, Christophe Dervieux.
 
-code-simplifier, playground include material from anthropics/claude-plugins-official (plugins/code-simplifier, plugins/playground, commit de573bd84695c6657b28f05ffe32c37bb54d1f55), licensed under Apache-2.0; its licence names no copyright holder.
+code-simplifier, playground include material from anthropics/claude-plugins-official (plugins/code-simplifier/agents, plugins/playground/skills, commit de573bd84695c6657b28f05ffe32c37bb54d1f55), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to Anthropic, with Boris Cherny, Noah Zweben, Thariq Shihipar.
 
 code-modernization includes material from mermaid-js/mermaid (mermaid.min.js as vendored in plugins/code-modernization/assets/vendor, version 11.17.2),
@@ -150,14 +150,14 @@ Copyright (c) 2014 - 2022 Knut Sveidqvist, licensed under MIT.
 Credited to Knut Sveidqvist.
 
 frontend-design includes material from anthropics/skills (skills/frontend-design, commit e4bb5d960d87126ff3b3a8af1a104b7db67560ba), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to Anthropic, with Keith Lazuka, william qian.
+Credited to Anthropic, with william qian.
 
 frontend-design includes material from Leonxlnx/taste-skill (skills/taste-skill/SKILL.md, commit 84ff339312d29955ce2040c02fd6e5bedb934608),
 Copyright (c) 2026 Leonxlnx, licensed under MIT.
 Credited to Leonxlnx, with Leon Lin.
 
-reporting includes material from openai/skills (skills/.curated/jupyter-notebook, commit 49f948faa9258a0c61caceaf225e179651397431), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to OpenAI, with Vaibhav Srivastav, Dominik Kundel, Gav Verma.
+reporting includes material from openai/skills (skills/.curated/jupyter-notebook/SKILL.md, skills/.curated/jupyter-notebook/assets/experiment-template.ipynb, skills/.curated/jupyter-notebook/assets/tutorial-template.ipynb, skills/.curated/jupyter-notebook/references, skills/.curated/jupyter-notebook/scripts, commit 49f948faa9258a0c61caceaf225e179651397431), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to OpenAI, with Vaibhav Srivastav.
 
 reporting includes material from marimo-team/skills (skills/marimo-notebook, skills/jupyter-to-marimo, commit d5783f16066d6b05576e8a8637466c11f2433734), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to marimo, with vincent d warmerdam, Myles Scolnick, Arpit Garg, Trevor Manz, Konstantin Taletskiy.
@@ -199,7 +199,7 @@ Credited to K-Dense, Inc., with Timothy Kassis.
 scientific-problem-selection includes material from anthropics/knowledge-work-plugins (bio-research/skills/scientific-problem-selection, commit 0e0fcacddcc892eb92a1b7873ff9d68159c47571), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to Anthropic, with Matt Piccolella.
 
-scientific-prose-review includes material from labarba/sciwrite (skills/sciwrite, commit 5b2ef3bb4477d69c61e0480359894ac04136bb32),
+scientific-prose-review includes material from labarba/sciwrite (skills/sciwrite/SKILL.md, skills/sciwrite/references, commit 5b2ef3bb4477d69c61e0480359894ac04136bb32),
 Copyright (c) 2026 Lorena A. Barba, licensed under CC-BY-4.0.
 Credited to Lorena A. Barba, with Kyle Niemeyer.
 Cite: Lorena A. Barba. SciWrite: an Agent Skill for reviewing the writing quality of scientific manuscripts. doi:10.5281/zenodo.23728600
@@ -211,12 +211,12 @@ database-access uses PubMed (NCBI E-utilities) (https://eutils.ncbi.nlm.nih.gov/
 
 database-access uses Crossref REST API (https://api.crossref.org), a service by Crossref; terms: No sign-up is needed, almost none of the metadata is subject to copyright and it may be used for any purpose, though some abstracts may be under their publishers' or authors' copyright; the polite pool asks for a mailto address (Crossref REST API page, https://www.crossref.org/documentation/retrieve-metadata/rest-api/, read 2026-11-27).
 
-database-access uses OpenAlex API (https://api.openalex.org), a service by OurResearch; terms: OpenAlex data is under CC0, in the public domain (attribution appreciated, not required); free API use is capped at 100,000 credits a day and 100 requests a second, more on a paid plan (OpenAlex's documentation source, ourresearch/openalex-docs license.md and how-to-use-the-api/rate-limits-and-authentication.md at 8cec9db, read 2026-11-27).
+database-access uses OpenAlex API (https://api.openalex.org), a service by OurResearch; terms: OpenAlex releases every record under CC0, in the public domain; a free account's API key gets $1 of API usage a day and calls without a key get $0.10 a day, and the API takes up to 10 requests a second without a key and 30 with a free key (OpenAlex's help pages https://help.openalex.org/access/pricing.md, https://help.openalex.org/access/example-costs.md and https://help.openalex.org/api/authentication.md, read 2026-11-28).
 
 database-access uses Semantic Scholar Graph API (https://api.semanticscholar.org/graph/v1), a service by Allen Institute for AI; terms: The Allen Institute for Artificial Intelligence (AI2) grants a limited, non-exclusive, terminable licence to use the API to reach and display the data Semantic Scholar serves, which stay under the licences that come with them (such as CC BY-NC or ODC-BY) and, for third-party content, its owners' terms; users may not redistribute or sublicense the API or exceed or get around its rate limits, are to credit Semantic Scholar in material that draws on it, and are to cite The Semantic Scholar Open Data Platform in scientific publications whose results used it (Semantic Scholar API License Agreement, last updated May 17, 2023, https://www.semanticscholar.org/product/api/license, read 2026-11-28).
 
 database-access uses arXiv API (https://export.arxiv.org/api/query), a service by arXiv (Cornell University); terms: Descriptive metadata is free to use under CC0 1.0; e-prints keep their authors' or publishers' copyright, and redistributing one needs the holder's permission unless its own licence allows it; the legacy API asks for at most one request every three seconds over one connection (arXiv API terms of use, https://info.arxiv.org/help/api/tou.html, read 2026-11-27).
 
-database-access uses bioRxiv and medRxiv API (https://api.biorxiv.org), a service by Cold Spring Harbor Laboratory; terms: The API page states no terms of service; every record it returns carries its preprint's own licence, which governs reuse of that preprint (https://api.biorxiv.org/, read 2026-11-27).
+database-access uses bioRxiv and medRxiv API (https://api.biorxiv.org), a service by Cold Spring Harbor Laboratory; terms: The API page states no terms of use; the metadata it returns for each preprint includes its license (https://api.biorxiv.org/, read 2026-11-28).
 
-database-access uses Unpaywall API (https://api.unpaywall.org/v2), a service by OurResearch; terms: Not read: unpaywall.org's pages render only in a browser, and the API root (https://api.unpaywall.org/v2) names only its documentation page, whose terms were not read (checked 2026-11-27).
+database-access uses Unpaywall API (https://api.unpaywall.org/v2), a service by OurResearch; terms: Unpaywall runs on the OpenAlex database and gives the same data in its own record format; its REST API looks up one DOI a call, with an email address in the request, and its data feed is for subscribers (OpenAlex's help page https://help.openalex.org/access/unpaywall.md, read 2026-11-28); OpenAlex releases every record of that data under CC0 (https://help.openalex.org/access/pricing.md).

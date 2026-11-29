@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Checks catalog.json against the skill folders, the BAAM duplicate rules and
-// the provenance rules (PV1 to PV13; the row rules live in lib/catalog-rules.mjs,
-// the folder halves of PV7 to PV11 and PV13 here). Failures that exist today are
-// accepted from catalog.json's baseline_violations and, for the provenance
-// rules, from provenance-baseline.json.
+// the provenance rules (PV1 to PV13 and PV18; the row rules live in
+// lib/catalog-rules.mjs, the folder halves of PV7 to PV11 and PV13 here).
+// Failures that exist today are accepted from catalog.json's baseline_violations
+// and, for PV1 to PV13, from provenance-baseline.json. PV18 (every person
+// credited on a source or an idea has a recorded basis) has no baseline.
 //
 //   node scripts/check-catalog.mjs                       # this repository alone
 //   node scripts/check-catalog.mjs --jobs <jobs.json> --extensions <extensions.json>
@@ -598,7 +599,7 @@ export function runCheck({
     warnings.push(...frontmatterWarnings(root, r, catalog));
   }
 
-  // The provenance row rules (PV1 to PV6, PV8, PV11 to PV13).
+  // The provenance row rules (PV1 to PV6, PV8, PV11 to PV13, and PV18, which no baseline holds).
   const prov = ruleProvenance(rows, { catalogFormat: catalogFormat === PROVENANCE_FORMAT ? PROVENANCE_FORMAT : 1, catalog: 'skills' });
   raw.push(...prov.failures);
   warnings.push(...prov.warnings);
