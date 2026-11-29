@@ -245,34 +245,6 @@
       "note": "empirical-benchmark-harness: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
-      "rule": "PV7",
-      "subject": "notice-copyright:scientific-artifacts:SuperiorByteWorks-LLC/agent-project",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-artifacts: LICENSE-UPSTREAM lacks the copyright line of SuperiorByteWorks-LLC/agent-project: \"Copyright 2026 Superior Byte Works, LLC\""
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-apache:scientific-artifacts:SuperiorByteWorks-LLC/agent-project",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-artifacts: SuperiorByteWorks-LLC/agent-project publishes a NOTICE file (upstream_notice), but LICENSE-UPSTREAM has no \"NOTICE file of SuperiorByteWorks-LLC/agent-project\" section carrying it"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:scientific-artifacts",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-artifacts: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-artifacts",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-artifacts: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV9",
       "subject": "folder:open-science-review",
       "wp": "PROV-S4",
@@ -6403,27 +6375,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "phi-deidentification: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-copyright:scientific-artifacts:tabler/tabler-icons",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-artifacts: LICENSE-UPSTREAM lacks the copyright line of tabler/tabler-icons: \"Copyright (c) 2020-2026 Paweł Kuna\""
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-copyright:scientific-artifacts:log-z/logos",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-artifacts: LICENSE-UPSTREAM lacks the copyright line of log-z/logos: \"Copyright (c) 2021 log-Z\""
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-copyright:scientific-artifacts:devicons/devicon",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-artifacts: LICENSE-UPSTREAM lacks the copyright line of devicons/devicon: \"Copyright (c) 2015 konpa\""
     },
     {
       "rule": "PV7",
