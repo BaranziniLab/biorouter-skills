@@ -2537,11 +2537,10 @@
             "version": null,
             "licence": "MIT",
             "copyright": "Copyright (c) 2020-2026 Paweł Kuna",
-            "copyright_note": "the line is the one LICENSE carries at the pin; diagram-design's build script fetches the icons from the set's main branch and records no version, so the pin is the latest commit of that branch on or before 2026-07-15, the day diagram-design's commit 2e9cefb last changed its copies of the icons; the people are those whose lines are still in the 55 icons at the pin; the commits on them signed codecalm are Paweł Kuna's (GitHub links them to his account, codecalm), so he is credited once, as the holder",
+            "copyright_note": "the line is the one LICENSE carries at the pin; diagram-design's build script fetches the icons from the set's main branch and records no version, so the pin is the latest commit of that branch on or before 2026-07-15, the day diagram-design's commit 2e9cefb last changed its copies of the icons; the people are those whose lines are still in the 55 icons at the pin; the commits on them signed codecalm are Paweł Kuna's (GitHub links them to his account, codecalm), so he is credited once, as the holder; the Co-authored-by trailer signed BG-Software-BG on b54c864 is Bartłomiej Gawęda's account (GitHub id 73077398, BGaweda), so he is credited once",
             "credit": "Paweł Kuna",
             "people": [
               "Bartłomiej Gawęda",
-              "BG-Software",
               "Maurici Abad Gutierrez",
               "Extropy"
             ],
@@ -2551,13 +2550,6 @@
                 "basis": "co-author",
                 "commit": "b54c86433ed5121e2590bf09f0faf746bb5aba66",
                 "file": "icons/outline/stack-2.svg"
-              },
-              {
-                "name": "BG-Software",
-                "basis": "co-author",
-                "commit": "b54c86433ed5121e2590bf09f0faf746bb5aba66",
-                "file": "icons/outline/stack-2.svg",
-                "signed": "BG-Software-BG"
               },
               {
                 "name": "Maurici Abad Gutierrez",
