@@ -2760,7 +2760,7 @@
       "release": {
         "tag": "skill-scientific-artifacts",
         "asset": "scientific-artifacts.zip",
-        "sha256": null
+        "sha256": "ed4c4fdf2855d13dcaadbd3873814991482f943045c7c76227fedee77ba996a6"
       },
       "components": null,
       "history": [
@@ -11761,7 +11761,7 @@
       "release": {
         "tag": "skill-code-simplifier",
         "asset": "code-simplifier.zip",
-        "sha256": null
+        "sha256": "937ed939ae9da8dfe956c1d2250705b004ce3ad3490ceb0b3ab966c0ec90a4b9"
       },
       "components": null,
       "history": [
@@ -11970,7 +11970,7 @@
       "release": {
         "tag": "skill-skill-creator",
         "asset": "skill-creator.zip",
-        "sha256": null
+        "sha256": "4eb67bf05f3146e65c156c2d90a7122ec87a413719d2d2927e27b3b1b523f543"
       },
       "components": null,
       "history": [
