@@ -128,12 +128,15 @@ function pinCell(u) {
 
 const shipped = (u) => usesOf(u).some((x) => SHIPPED_USES.includes(x));
 
-function licenceCell(u, row) {
+function licenceCell(u, row, earlier) {
+  const notice = earlier
+    ? 'the source published a NOTICE file'
+    : `its NOTICE file ships with this item${has(row.notice_file) ? ` in ${mdText(row.notice_file)}` : ''}`;
   // The lab's own work: its holder, and no licence claim for a repository
   // with no licence file (licence_file false).
   if (isLabOwned(u)) {
     const parts = [u.licence_file === false ? 'no licence file in its repository' : mdText(u.licence) || 'licence not recorded', `held by ${LAB_COPYRIGHT_HOLDER}`];
-    if (u.upstream_notice === true) parts.push(`its NOTICE file ships with this item${has(row.notice_file) ? ` in ${mdText(row.notice_file)}` : ''}`);
+    if (u.upstream_notice === true) parts.push(notice);
     return parts.join('; ');
   }
   const parts = [`${mdText(u.licence) || 'licence not recorded'}${has(u.licence_note) ? ` (${mdText(u.licence_note)})` : ''}`];
@@ -142,7 +145,7 @@ function licenceCell(u, row) {
   if (has(u.copyright)) parts.push(`${mdText(u.copyright)}${has(u.copyright_note) ? ` (${mdText(u.copyright_note)})` : ''}`);
   else if (has(u.copyright_note)) parts.push(`no copyright line: ${mdText(u.copyright_note)}`);
   else if (shipped(u)) parts.push(isPublication(u) ? 'the publication names no copyright holder' : 'its licence names no copyright holder');
-  if (u.upstream_notice === true) parts.push(`its NOTICE file ships with this item${has(row.notice_file) ? ` in ${mdText(row.notice_file)}` : ''}`);
+  if (u.upstream_notice === true) parts.push(notice);
   return parts.join('; ');
 }
 
@@ -165,14 +168,14 @@ function viaCell(u, ups) {
   return [...new Set(through.map((o) => o.repo ?? sourceName(o)))].map(code).join(', ');
 }
 
-function sourcesTable(ups, row) {
+function sourcesTable(ups, row, { earlier = false } = {}) {
   const out = ['| Source | Commit or version | Licence | Credit and people | Use and what | Files | Via |', '|---|---|---|---|---|---|---|'];
   for (const u of ups) {
     const use = `${usesOf(u).map(mdText).join(', ')}: ${mdText(u.what)}`;
     const files = list(u.files).filter(has).map(code).join(', ');
     const via = viaCell(u, ups);
     // Cells are assembled from mdText pieces, then every pipe is escaped once.
-    out.push(`| ${[sourceCell(u), pinCell(u), licenceCell(u, row), creditCell(u), use, files, via].map((c) => c.replace(/\|/g, '\\|')).join(' | ')} |`);
+    out.push(`| ${[sourceCell(u), pinCell(u), licenceCell(u, row, earlier), creditCell(u), use, files, via].map((c) => c.replace(/\|/g, '\\|')).join(' | ')} |`);
   }
   return out;
 }
@@ -303,6 +306,9 @@ function earlierLines(row) {
     if (!has(h?.origin) && !has(h?.licence)) continue;
     const what = [has(h.origin) ? mdText(h.origin) : null, has(h.licence) ? `licensed under ${mdText(h.licence)}` : null].filter(Boolean).join(', ');
     out.push(`- ${mdText(h.version)}${has(h.date) ? ` (${mdText(h.date)})` : ''}: ${what}.${has(h.note) ? ` Note: ${sentence(h.note)}` : ''}`);
+    if (list(h.upstreams).length) {
+      out.push('', `Sources for version ${mdText(h.version)}:`, '', ...sourcesTable(h.upstreams, row, { earlier: true }), '');
+    }
   }
   for (const i of list(row.source?.ideas_from).filter((x) => x?.applies_to === 'earlier')) out.push(`- Ideas for an earlier version: ${ideaLine(i)}`);
   return out;

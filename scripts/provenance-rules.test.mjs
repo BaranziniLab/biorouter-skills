@@ -14,6 +14,7 @@ import {
   adaptedRow, idea, ideasDerivedRow, inHouseRow, stubRow, thirdPartyBundleRow, thirdPartyExtensionRow,
   upstream, validSkillRows,
 } from './lib/fixture-provenance.mjs';
+import { renderProvenanceMd } from './lib/provenance-md.mjs';
 import { upstreamPaths } from './upstream-drift.mjs';
 
 const subjects = (res) => res.failures.map((f) => `${f.rule}:${f.subject}`).sort();
@@ -522,4 +523,28 @@ test('missingLicenceTexts and containsCopyright compare case-blind with whitespa
   assert.deepEqual(missingLicenceTexts('', ['GPL-3.0']), ['GPL-3.0']);
   assert.equal(containsCopyright('a\nCopyright (c)   2026\nExample Org\n', 'Copyright (c) 2026 Example Org'), true);
   assert.equal(containsCopyright('Copyright (c) 2025 Example Org', 'Copyright (c) 2026 Example Org'), false);
+});
+
+test('an earlier upstream credits the original skill without imposing its notice on the redirect', () => {
+  const rows = validSkillRows();
+  const row = byId(rows, 'beta');
+  row.history[0].upstreams = row.source.upstreams;
+  row.history[1].origin = 'in-house';
+  Object.assign(row.source, { origin: 'in-house', upstreams: [], changes: null });
+
+  assert.deepEqual(subjects(ruleProvenance(rows, { catalogFormat: 1, catalog: 'skills' })), []);
+  assert.equal(creditLine(row), MADE_BY_LAB);
+  assert.deepEqual(noticeSources(row), []);
+  assert.match(stubCreditLines(row, rows)[0], /^Earlier versions: Adapted from example-skills by Example Org \(MIT\)/);
+
+  const md = renderProvenanceMd(row, { items: rows });
+  const [current, earlier] = md.split('## Earlier versions');
+  assert.doesNotMatch(current, /## Sources/);
+  assert.match(earlier, /Sources for version 1\.0\.0:[\s\S]*example-skills/);
+  assert.match(earlier, /No outside text, code or data ships with it/);
+
+  row.history[0].upstreams[0].commit = null;
+  assert.deepEqual(subjects(ruleProvenance(rows, { catalogFormat: 1, catalog: 'skills' })), [
+    'PV6:history:beta:1.0.0:example-org/example-skills',
+  ]);
 });
