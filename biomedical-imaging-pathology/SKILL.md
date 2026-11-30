@@ -4,9 +4,11 @@ description: Handle radiology and pathology images for research, from reading, i
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/pydicom, skills/imaging-data-commons, skills/pathml, skills/histolab)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT, Apache-2.0)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Biomedical Imaging and Pathology
@@ -80,7 +82,7 @@ section (`references/imaging-data-commons/references/licensing_and_citation.md`)
   needs are native dependencies, so check the guide's installation section first. PathML itself
   is GPL-2.0 licensed, which matters if the project will redistribute code that imports it.
 - Large tile datasets and their storage layout: `scientific-data-engineering`; GPU inference on
-  Wynton: `ucsf-hpc`.
+  UCSF CoreHPC (CHPC): `ucsf-hpc`.
 
 ## Guides in this skill
 

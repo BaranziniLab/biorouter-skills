@@ -253,20 +253,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:scientific-data-engineering",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-data-engineering: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-data-engineering",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-data-engineering: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:statistical-modeling-bayes",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -281,20 +267,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:scientific-machine-learning",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-machine-learning: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-machine-learning",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-machine-learning: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:geospatial-science",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -306,62 +278,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "geospatial-science: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:neurophysiology-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "neurophysiology-analysis: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:neurophysiology-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "neurophysiology-analysis: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:quantum-scientific-computing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "quantum-scientific-computing: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:quantum-scientific-computing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "quantum-scientific-computing: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:materials-informatics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "materials-informatics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:materials-informatics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "materials-informatics: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:biomedical-imaging-pathology",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "biomedical-imaging-pathology: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:biomedical-imaging-pathology",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "biomedical-imaging-pathology: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -425,20 +341,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "taste-skill: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:simulation-optimization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "simulation-optimization: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:simulation-optimization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "simulation-optimization: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -516,20 +418,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "regulatory-quality-systems: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:gpu-compute-optimization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "gpu-compute-optimization: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:gpu-compute-optimization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "gpu-compute-optimization: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -799,20 +687,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:python-scripting",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "python-scripting: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:python-scripting",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "python-scripting: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:ralph",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -922,20 +796,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "superpowers: front matter credits differ from the catalog in brainstorming/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), dispatching-parallel-agents/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), executing-plans/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), finishing-a-development-branch/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), receiving-code-review/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), requesting-code-review/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), subagent-driven-development/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), systematic-debugging/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), test-driven-development/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), using-git-worktrees/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), verification-before-completion/SKILL.md (metadata.credit, metadata.curated_by), writing-plans/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), writing-skills/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:ucsf-hpc",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "ucsf-hpc: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:ucsf-hpc",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "ucsf-hpc: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",

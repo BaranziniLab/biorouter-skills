@@ -4,9 +4,11 @@ description: Design, train, evaluate and explain machine-learning models for sci
 user-invocable: true
 license: Apache-2.0 AND MIT AND BSD-3-Clause
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/scikit-learn, skills/pytorch-lightning, skills/transformers, skills/torch-geometric, skills/shap)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (BSD-3-Clause, Apache-2.0, MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Scientific Machine Learning
@@ -92,7 +94,7 @@ validation.
   runnable templates (`references/scikit-learn/scripts/classification_pipeline.py`,
   `references/pytorch-lightning/scripts/template_lightning_module.py`,
   `references/shap/scripts/tabular_report.py`).
-- Long or GPU training runs go to Wynton through `ucsf-hpc`.
+- Long or GPU training runs go to UCSF CoreHPC (CHPC) through `ucsf-hpc`.
 - Figures of results go through `python-visualization`; check the rendered figure with
   `figure-qa` before it leaves the project.
 

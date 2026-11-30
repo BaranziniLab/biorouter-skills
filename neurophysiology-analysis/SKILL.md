@@ -4,9 +4,11 @@ description: Analyse extracellular electrophysiology and physiological signals, 
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/neurokit2, skills/neuropixels-analysis, skills/nwb-conversion)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Neurophysiology Analysis
@@ -89,7 +91,7 @@ critical and best-practice violation before upload to DANDI. Raw data layout and
 ## In Biorouter
 
 Run pipelines with the Developer shell in a pinned environment. Kilosort4 needs an NVIDIA GPU:
-use `ucsf-hpc` for a Wynton GPU job, and `gpu-compute-optimization` if a custom step is slow.
+use `ucsf-hpc` for a UCSF CoreHPC (CHPC) GPU job, and `gpu-compute-optimization` if a custom step is slow.
 
 ## Guides in this skill
 
