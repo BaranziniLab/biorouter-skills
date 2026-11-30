@@ -12,7 +12,7 @@ cathrynlavery/diagram-design
 Source: https://github.com/cathrynlavery/diagram-design (skills/diagram-design (SKILL.md, assets/, references/, scripts/) and THIRD_PARTY_LICENSES.md)
 Commit: d74d8c2d0c78a9e1efd43137f6a9a51182a8b5f0 (release line 2.6)
 Licence: MIT
-Changes: copied into diagram-design/ with SKILL.md renamed GUIDE.md (so it is read as part of this skill) and a Biorouter note at its top; the SAS and Stata icons, whose licences the upstream marks unverified, removed from references/primitive-icons.md and assets/icons.html.
+Changes: copied into diagram-design/ with SKILL.md renamed GUIDE.md (so it is read as part of this skill) and a Biorouter note at its top; Biorouter omits the SAS, Stata, Apache Hop, Pentaho and Dagster icons from references/primitive-icons.md and assets/icons.html because their redistribution terms are unverified.
 
 Bundled icons keep their own licences, listed in diagram-design/THIRD_PARTY_LICENSES.md: Tabler Icons (MIT), Devicon (MIT; the RStudio and SPSS icons), Simple Icons (CC0 1.0), log-z/logos (MIT). Their copyright lines and licence texts follow at the end of this file, each under its own entry. No font file is bundled. The Instrument Serif font (OFL-1.1) is used upstream only in the plugin logo, which is not included; the example pages in diagram-design/assets/ and scripts/export_svg.py reference web fonts that a browser loads from Google Fonts at render time (those fonts are not redistributed here). Product names and logos remain trademarks of their owners.
 

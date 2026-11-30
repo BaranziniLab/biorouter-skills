@@ -988,13 +988,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:skill-creator",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "skill-creator: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:develop-biorouter-extension",
       "wp": "PROV-S4",
       "since": "2026-11-28",

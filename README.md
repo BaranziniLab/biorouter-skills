@@ -201,7 +201,7 @@ A skill that was merged into another, or retired, keeps its release: its archive
 | `stata-research-workbench` | 1.1.0 | Merged | [`econometrics-toolkit`](econometrics-toolkit) |
 | `econ-finance-data-sources` | 1.1.0 | Merged | [`econometrics-toolkit`](econometrics-toolkit) |
 | `structural-economics-theory` | 1.1.0 | Retired: it was an empty template, and no permissively licensed source with real content was found | [`econometrics-toolkit`](econometrics-toolkit) |
-| `skill-creator` | 1.1.0 | Merged | the built-in `develop-biorouter-skill` skill (update Biorouter) |
+| `skill-creator` | 1.1.1 | Merged | the built-in `develop-biorouter-skill` skill (update Biorouter) |
 | `develop-biorouter-extension` | 1.1.0 | Retired: Biorouter now ships a newer skill of the same name built in | the built-in `develop-biorouter-extension` skill |
 <!-- catalog:end moved -->
 

@@ -1,6 +1,6 @@
 # Third-party licenses
 
-The diagram-design skill itself is MIT-licensed (see [`LICENSE`](LICENSE)). It bundles content from the following third-party sources, redistributed under their respective licenses.
+The diagram-design skill is MIT-licensed. Biorouter distributes the Tabler Icons, Simple Icons, log-z/logos and Devicon artwork under the licenses listed below. The [upstream notices](../LICENSE-UPSTREAM) include each library’s credit.
 
 ## Tabler Icons
 
@@ -38,13 +38,13 @@ The MIT license is reproduced in full at https://github.com/devicons/devicon/blo
 
 - **License:** SIL Open Font License 1.1
 - **Upstream:** https://github.com/Instrument/instrument-serif
-- **Used in:** the plugin logo (`assets/logo.svg`, `assets/logo.png`, `assets/composer-icon.png`), which contains the outline of the lowercase "d" from Instrument Serif Italic. No font file is bundled.
+- **Used in:** the upstream plugin logo (`assets/logo.svg`, `assets/logo.png`, `assets/composer-icon.png`), which contains the outline of the lowercase "d" from Instrument Serif Italic. Biorouter omits the upstream logo and font files.
 
 The license is reproduced in full at https://github.com/google/fonts/blob/main/ofl/instrumentserif/OFL.txt.
 
 ## One-off sourced icons
 
-The `scripts/vendor/icons/url/` directory contains one-off sourced icons for SAS, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SAS_logo_horiz.svg) (public domain), and Stata, from the [IcePanel Technology Icons collection](https://icon.icepanel.io/Technology/svg/Stata.svg) published via techicons.dev. Their provenance is recorded here; use of these product marks is covered by the Trademarks note below.
+The upstream `scripts/vendor/icons/url/` directory contains one-off sourced icons for SAS, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SAS_logo_horiz.svg) (public domain), and Stata, from the [IcePanel Technology Icons collection](https://icon.icepanel.io/Technology/svg/Stata.svg) published via techicons.dev. Biorouter omits these two marks and the Apache Hop, Pentaho and Dagster logos because their redistribution terms are unverified.
 
 ## Trademarks
 
