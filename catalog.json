@@ -10353,7 +10353,7 @@
       "kind": "skill",
       "category": "core",
       "path": "ggplot-visualization",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "aliases": [],
       "job": "figures.r-style",
@@ -10432,7 +10432,7 @@
             "licence": "MIT",
             "licence_file": false,
             "copyright": null,
-            "copyright_note": "the Baranzini Lab's own work; its copyright holder is Baranzini Lab, University of California, San Francisco; the repository has no licence file at 7f430d5",
+            "copyright_note": "The repository gives no copyright line at 7f430d5. The packaged notice identifies Baranzini Lab, University of California, San Francisco as the holder for the lab’s material.",
             "credit": "Baranzini Lab (Wanjun Gu, UCSF)",
             "people": [],
             "use": [
@@ -10509,6 +10509,11 @@
           "version": "1.1.0",
           "date": "2026-11-22",
           "note": "one canonical R plotting style; merges the lab ggplot guide, the ggplot2 4.0 reference and the ggplot2-fundamentals technique text"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "corrects the copyright holder for the lab’s material in LICENSE-UPSTREAM and adds the full provenance record"
         }
       ],
       "contributors": [

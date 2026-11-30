@@ -66,7 +66,7 @@ Each skill is released under the tag `skill-<id>` as `<id>.zip`. To update an in
 | [`clinical-ai-modeling`](clinical-ai-modeling) | 1.1.0 | `/clinical-ai-modeling` | Apache-2.0 | Plans clinical AI modeling workflows with EHR cohorts, validation, bias checks, calibration, safety, and no-PHI handling. |
 | [`computational-fluid-dynamics`](computational-fluid-dynamics) | 1.1.0 | `/computational-fluid-dynamics` | Apache-2.0 | Plans CFD workflows with meshes, boundary conditions, turbulence models, solver validation, and convergence checks. |
 | [`anti-ai-writing`](anti-ai-writing) | 1.1.0 | `/anti-ai-writing` | Apache-2.0 | A pass/fail checklist for spotting AI writing patterns before generating prose, articles, or essays. |
-| [`ggplot-visualization`](ggplot-visualization) | 1.1.0 | Auto | Apache-2.0 AND MIT | Applies ggplot2 best-practice style when writing R plotting code. |
+| [`ggplot-visualization`](ggplot-visualization) | 1.1.1 | Auto | Apache-2.0 AND MIT | Applies ggplot2 best-practice style when writing R plotting code. |
 | [`r-scripting`](r-scripting) | 1.1.0 | Auto | Apache-2.0 | Applies tidyverse conventions and documentation standards when writing or reviewing R code. |
 | [`python-scripting`](python-scripting) | 1.1.0 | Auto | Apache-2.0 | Applies Python naming, typing, error handling, and project structure conventions when writing Python code. |
 | [`ralph`](ralph) | 1.1.0 | `/ralph` | Apache-2.0 AND MIT | End-to-end planning for the Ralph autonomous agent loop. Drafts a markdown PRD from a feature idea, then converts it to prd.json. Each story is sized for one hands-off iteration. |

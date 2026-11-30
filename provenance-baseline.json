@@ -785,27 +785,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:ggplot-visualization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "ggplot-visualization: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:ggplot-visualization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "ggplot-visualization: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV13",
-      "subject": "fixed-text:ggplot-visualization:LICENSE-UPSTREAM",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "ggplot-visualization: LICENSE-UPSTREAM states a fixed text differently: line 21 \"Copyright (c) 2026 Wanjun Gu\" (write \"Copyright <year> Baranzini Lab, University of California, San Francisco\")"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:r-scripting",
       "wp": "PROV-S4",
       "since": "2026-11-28",

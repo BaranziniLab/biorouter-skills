@@ -7,8 +7,8 @@ the license line of its SKILL.md files. Material written here is licensed under
 the Apache License, Version 2.0 (see LICENSE). Material adapted from upstream
 projects keeps its upstream licence; the archive of each such skill carries the
 upstream copyright line and licence text in its notice file.
-The notice files of ggplot-visualization, interactive-dashboards and
-replication-package-audit gain the lines they still lack at their next release.
+The notice files of interactive-dashboards and replication-package-audit gain
+the lines they still lack at their next release.
 
 This file is generated from catalog.json by scripts/render-readme.mjs.
 

@@ -14,11 +14,11 @@ Commit: 7f430d5
 Licence: MIT
 Changes: became references/publication-guide.md and the source of SKILL.md's type, colour, mark, label and export rules; frontmatter removed; the custom theme written with =.
 
-Lab-owned. The file's frontmatter names Wanjun Gu as author and MIT as its licence; the repository has no LICENSE file, so the standard MIT text is reproduced below with that author.
+Lab-owned. The file's frontmatter names Wanjun Gu as author and MIT as its licence. The repository has no LICENSE file at the cited commit. The standard MIT text below carries the lab's copyright notice.
 
 MIT License
 
-Copyright (c) 2026 Wanjun Gu
+Copyright 2026 Baranzini Lab, University of California, San Francisco
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

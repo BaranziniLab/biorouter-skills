@@ -4,9 +4,11 @@ description: "The one ggplot2 style for R figures: theme, base size and font hie
 license: Apache-2.0 AND MIT
 user-invocable: false
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "Broccolito/ggplot-skills/SKILL_ggplot.md@7f430d5 (lab); jsperger/llm-r-skills/skills/ggplot2@7a10126fafd6d19b340da2661c7559b120264ffb; GPTomics/bioSkills/data-visualization/ggplot2-fundamentals@d91ed3d"
+  credit: "Adapted from llm-r-skills by John Sperger (MIT) and 1 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # ggplot2 Visualization Style
