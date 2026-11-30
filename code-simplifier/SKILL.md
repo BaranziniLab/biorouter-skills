@@ -80,17 +80,23 @@ def label(x):
 ```
 Reason: replaced a nested ternary with a flat if-chain — same result, easier to read.
 
-Example (shell):
+In this Bash example, `$f` names a regular file. Print `nonempty` if the file has at least one byte and otherwise succeed silently.
 
 Before:
 ```bash
-if [ "$(wc -l < "$f")" -gt 0 ]; then echo nonempty; fi
+if [ ! -s "$f" ]; then
+    :
+else
+    echo nonempty
+fi
 ```
 After:
 ```bash
-if [ -s "$f" ]; then echo nonempty; fi
+if [ -s "$f" ]; then
+    echo nonempty
+fi
 ```
-Reason: used the built-in `-s` test instead of counting lines — same check, clearer.
+Both forms test the file size once. Bash returns success when no `if` branch runs, so the empty branch can be removed.
 
 Keep edits small and reviewable. If you find nothing worth simplifying, say so rather
 than inventing churn.
