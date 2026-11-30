@@ -6754,51 +6754,13 @@
       "invocation": "auto",
       "distinct_from": [],
       "source": {
-        "origin": "adapted",
-        "upstreams": [
-          {
-            "kind": "repository",
-            "repo": "Leonxlnx/taste-skill",
-            "display": "Taste Skill",
-            "url": "https://github.com/Leonxlnx/taste-skill",
-            "path": "skills/taste-skill/SKILL.md",
-            "ref": "84ff339",
-            "commit": "84ff339312d29955ce2040c02fd6e5bedb934608",
-            "version": null,
-            "licence": "MIT",
-            "copyright": "Copyright (c) 2026 Leonxlnx",
-            "copyright_note": null,
-            "credit": "Leonxlnx",
-            "people": [
-              "Leon Lin"
-            ],
-            "people_basis": [
-              {
-                "name": "Leon Lin",
-                "basis": "file-author",
-                "commit": "56f8305988da317e6ed56a45b1b1669237144614",
-                "file": "skills/taste-skill/SKILL.md",
-                "signed": "Leonxlnx"
-              }
-            ],
-            "use": [
-              "text"
-            ],
-            "what": "skills/taste-skill/SKILL.md at 84ff339, as this item's SKILL.md",
-            "files": [
-              "SKILL.md"
-            ],
-            "via": null,
-            "upstream_notice": false,
-            "owner": "external",
-            "taken": "2026-06-09"
-          }
-        ],
+        "origin": "in-house",
+        "upstreams": [],
         "ideas_from": [],
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Wired to auto-trigger on frontend work; attribution header kept.",
+        "changes": null,
         "maintained_here": false,
         "content_moved_to": "frontend-design"
       },
@@ -6816,7 +6778,46 @@
           "date": "2026-06-10",
           "note": "first BAAM release",
           "origin": "adapted",
-          "licence": "MIT"
+          "licence": "MIT",
+          "upstreams": [
+            {
+              "kind": "repository",
+              "repo": "Leonxlnx/taste-skill",
+              "display": "Taste Skill",
+              "url": "https://github.com/Leonxlnx/taste-skill",
+              "path": "skills/taste-skill/SKILL.md",
+              "ref": "84ff339",
+              "commit": "84ff339312d29955ce2040c02fd6e5bedb934608",
+              "version": null,
+              "licence": "MIT",
+              "copyright": "Copyright (c) 2026 Leonxlnx",
+              "copyright_note": null,
+              "credit": "Leonxlnx",
+              "people": [
+                "Leon Lin"
+              ],
+              "people_basis": [
+                {
+                  "name": "Leon Lin",
+                  "basis": "file-author",
+                  "commit": "56f8305988da317e6ed56a45b1b1669237144614",
+                  "file": "skills/taste-skill/SKILL.md",
+                  "signed": "Leonxlnx"
+                }
+              ],
+              "use": [
+                "text"
+              ],
+              "what": "skills/taste-skill/SKILL.md at 84ff339, shipped as SKILL.md in version 1.0.0",
+              "files": [
+                "SKILL.md"
+              ],
+              "via": null,
+              "upstream_notice": false,
+              "owner": "external",
+              "taken": "2026-06-09"
+            }
+          ]
         },
         {
           "version": "1.1.0",
@@ -6830,7 +6831,7 @@
         {
           "name": "Wanjun Gu",
           "affiliation": "Baranzini Lab, UCSF",
-          "role": "adapted it for Biorouter"
+          "role": "adapted version 1.0.0 for Biorouter and wrote the redirect"
         }
       ]
     },
