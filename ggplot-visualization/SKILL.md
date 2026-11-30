@@ -1,6 +1,6 @@
 ---
 name: ggplot-visualization
-description: "The one ggplot2 style for R figures: theme, base size and font hierarchy, colourblind-safe palettes, point and line sizes, human labels, non-overlapping text, and export size and resolution, plus ggplot2 4.0 features and grammar-of-graphics technique. Apply whenever writing, modifying or reviewing ggplot2 plotting code in R, or making an R figure publication-ready."
+description: "The one ggplot2 style for R figures: theme, base size and font hierarchy, palette choice and accessibility checks, point and line sizes, human labels, non-overlapping text, and export size and resolution, plus ggplot2 4.0 features and grammar-of-graphics technique. Apply whenever writing, modifying or reviewing ggplot2 plotting code in R, or making an R figure publication-ready."
 license: Apache-2.0 AND MIT
 user-invocable: false
 metadata:
@@ -26,9 +26,9 @@ This is the one canonical R plotting style for Biorouter. It folds in the lab's 
 
 ## Colour
 
-- Categorical: muted, colourblind-safe palettes: Okabe-Ito (`#E69F00 #56B4E9 #009E73 #F0E442 #0072B2 #D55E00 #CC79A7`), or RColorBrewer `Set2`, `Dark2`, `Pastel1`, `Pastel2`, `Set3`. Never the default hue palette, and never pure red, green and blue together.
-- Continuous: `viridis`, `magma`, `plasma`, `inferno` or `cividis`.
-- Diverging: `RdBu`, `RdYlBu`, `PuOr`, `BrBG` or `Spectral`, centred at a meaningful value (zero, the null, the reference group).
+- Unordered groups can start with Okabe-Ito (`#E69F00 #56B4E9 #009E73 #F0E442 #0072B2 #D55E00 #CC79A7`) or a qualitative Brewer palette such as `Set2` or `Dark2`. Check the palette's capacity and the contrast of the colours used against each other and the background. Pair colour with shape, line type or direct labels when group identity matters.
+- Ordered magnitudes can use a sequential scale such as `viridis`, `magma`, `plasma`, `inferno` or `cividis`.
+- Values on either side of a meaningful reference can use a diverging palette such as `RdBu` or `PuOr`. Set the colour midpoint to that reference and check how both sides read at the final size.
 - Overlapping points get `alpha` (0.6 to 0.8).
 
 ## Marks
@@ -104,7 +104,7 @@ Before delivering a figure, state for each line whether it holds:
 
 - [ ] Text readable at print size; no more than three type sizes.
 - [ ] Labels in natural language, with units.
-- [ ] Palette colourblind-safe and muted; diverging palette centred.
+- [ ] Marks stay distinguishable at final size across colour vision simulations and in grayscale. Diverging scales use the intended midpoint.
 - [ ] No label overlaps data or another label; legend placed well.
 - [ ] Not `theme_gray()`; grid subtle or removed.
 - [ ] Point and line sizes visible at the final size.

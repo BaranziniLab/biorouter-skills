@@ -4,7 +4,7 @@
 Looks at the source of a script (no execution) and reports:
 - Which plotting library is used
 - Whether font sizes set in rcParams meet the journal minimum
-- Whether savefig uses transparent=True and bbox_inches='tight'
+- Statically visible savefig settings for comparison with the intended export
 - A library recommendation when the script uses matplotlib but the chart type
   matches a row in the plot-library decision tree
 
@@ -144,8 +144,8 @@ def _find_rcparam_font_sizes(
 
 def _savefig_kwargs(tree: ast.AST) -> list[dict[str, Any]]:
     """Find every .savefig(...) call and capture the transparent / bbox_inches kwargs.
-    Records `_has_kwargs_spread` when the call uses **kwargs so the issue checker
-    does not produce false positives for kwargs we can't see statically."""
+    Records `_has_kwargs_spread` when keyword arguments may come from a spread.
+    """
     findings = []
     for node in ast.walk(tree):
         if (
@@ -219,31 +219,6 @@ def check_plot_script(script_path: Path, journal: str | None) -> dict[str, Any]:
                             "minimum_pt": min_pt,
                         }
                     )
-
-    for sf in savefigs:
-        spread = sf.get("_has_kwargs_spread", False)
-        dynamic = sf.get("_dynamic", [])
-        # Flag both explicit-False and absent transparent kwarg (default in matplotlib is
-        # opaque). Suppress when **kwargs is present since we can't see those statically,
-        # and when transparent appears in _dynamic (variable value, can't evaluate).
-        if (
-            not spread
-            and "transparent" not in dynamic
-            and sf.get("transparent") is not True
-        ):
-            issues.append(
-                {
-                    "kind": "savefig_not_transparent",
-                    "note": "transparent=True is recommended so the figure composites cleanly on any background.",
-                }
-            )
-        if not spread and "bbox_inches" not in dynamic and "bbox_inches" not in sf:
-            issues.append(
-                {
-                    "kind": "savefig_missing_bbox_inches",
-                    "note": "bbox_inches='tight' avoids leftover whitespace around the saved figure.",
-                }
-            )
 
     return {
         "input": str(script_path),

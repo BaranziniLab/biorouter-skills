@@ -69,7 +69,8 @@ another image-reading tool your chat has) and judge:
 - does the eye go first to the main result, and is there one main point per figure?
 - do legends, labels or significance marks cover data?
 - do panel letters line up and follow the journal's style?
-- do colours still separate in grayscale and for colour-blind readers?
+- are all data marks and interval ends visible within the intended axis limits?
+- can readers identify groups or states in grayscale or with colour vision differences through markers, line styles or direct labels?
 - is anything decorative that carries no data (3D effects, heavy grids, shadows)?
 
 If you cannot view images in this chat, say so, skip this step, and report the figure as checked
@@ -79,6 +80,7 @@ by scripts only. Do not guess at what the figure looks like.
 
 - The caption states the error type (SD, SEM, 95% CI, IQR), n, the test and its correction, and
   what the significance marks mean.
+- Compare the axis, panel and legend labels with the plotted variables and units. Check that group names and visual encodings agree with the caption.
 - Every number on the figure matches the source table or the script's output.
 - The figure has alt text for the web, the journal's accessibility statement or a pkgdown site:
   `references/alt-text.md` explains how to write it (chart type, axes, the main pattern, the
