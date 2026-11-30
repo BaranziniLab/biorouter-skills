@@ -13,6 +13,7 @@ import {
   MADE_BY_LAB,
   ORIGIN_SENTENCES,
   creditLine,
+  folderProvenanceWanted,
   frontmatterCredits,
   labCopyrightLine,
   processWordingProblems,
@@ -488,14 +489,22 @@ test("NOTICE: an Apache source's NOTICE is said to ship only with the items whos
 const MOVED_STUB_TODAY = '---\nname: beta\ndescription: "Moved: this skill is now part of Alpha (alpha). Use alpha instead."\nlicense: Apache-2.0\nuser-invocable: true\nmetadata:\n  version: "1.1.0"\n  status: "superseded_by:alpha"\n---\n\n# Beta has moved\n\nThis skill is now part of **Alpha** (`alpha`).\n\n- Use the `alpha` skill for this work. If it is installed, load it now and follow it.\n- If `alpha` is not installed, tell the person how to add it: in Biorouter, open Skills, choose Browse, search for "Alpha" (a search for "beta" finds it too), and add it.\n- If an older copy of `beta` is still installed next to `alpha`, `alpha` is the current version of its content and wins.\n- This copy is only a pointer and can be removed.\n';
 const RETIRED_STUB_TODAY = '---\nname: gone\ndescription: "Retired: it was an empty template. Use Biorouter\'s built-in develop-biorouter-skill skill instead."\nlicense: Apache-2.0\nuser-invocable: true\nmetadata:\n  version: "1.1.0"\n  status: "retired"\n---\n\n# Gone is retired\n\nit was an empty template.\n\n- Use the built-in `develop-biorouter-skill` skill instead. Load it now and follow it.\n- If `develop-biorouter-skill` is missing, this copy of Biorouter is older than the skill; tell the person to update Biorouter.\n- Nothing is wrong.\n- This copy is only a notice and can be removed.\n';
 
-test('stubs: the default output is byte for byte what it was, here and for every stub in the repository', () => {
+test('stubs: the default generator preserves the legacy moved and retired fixtures byte for byte', () => {
   const cat = { items: [{ id: 'alpha', display_name: 'Alpha' }] };
   assert.equal(stubFiles({ id: 'beta', display_name: 'Beta', version: '1.1.0', status: 'superseded_by:alpha' }, cat)['SKILL.md'], MOVED_STUB_TODAY);
   assert.equal(stubFiles({ id: 'gone', display_name: 'Gone', version: '1.1.0', status: 'retired', retired: { reason: 'it was an empty template', use: 'builtin:develop-biorouter-skill', guidance: 'Nothing is wrong.' } }, cat, { provenance: false })['SKILL.md'], RETIRED_STUB_TODAY);
-  const real = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'catalog.json'), 'utf8'));
-  const stubs = real.items.filter((r) => r.status !== 'active');
+});
+
+test('stubs: every checked-in stub matches the generator mode selected by its provenance baseline', () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'catalog.json'), 'utf8'));
+  const baseline = readProvenanceBaseline(REPO_ROOT);
+  const stubs = catalog.items.filter((row) => row.status !== 'active');
   assert.ok(stubs.length > 0);
-  for (const r of stubs) assert.equal(stubFiles(r, real)['SKILL.md'], fs.readFileSync(path.join(REPO_ROOT, r.path, 'SKILL.md'), 'utf8'), r.id);
+  for (const row of stubs) {
+    const provenance = folderProvenanceWanted(row, { catalogFormat: catalog.format, baseline });
+    const expected = stubFiles(row, catalog, { provenance })['SKILL.md'];
+    assert.equal(fs.readFileSync(path.join(REPO_ROOT, row.path, 'SKILL.md'), 'utf8'), expected, row.id);
+  }
 });
 
 test('stubs: with provenance, the front matter carries the credits and the body the credit lines before the last bullet', () => {
