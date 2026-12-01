@@ -13,7 +13,7 @@ Research planning only. Nothing here is a clinical assessment or a way to judge 
 | Question | Candidate | Note |
 |---|---|---|
 | Brief screen or large-cohort measure, about 15 to 20 minutes | BICAMS (Langdon et al., 2012) | Three tests with trial limits as above. Best when time is short. |
-| Fuller research profile | MACFIMS, the Minimal Assessment of Cognitive Function in MS: SDMT or PASAT, CVLT-II, BVMT-R, a letter-fluency test, Judgment of Line Orientation, a sorting test (Benedict et al., 2002 and 2006) | Seven tests, several hours of testing. Covers more domains than BICAMS. |
+| Fuller research profile | MACFIMS, the Minimal Assessment of Cognitive Function in MS: SDMT, PASAT, CVLT-II, BVMT-R, COWAT (letter fluency), Judgment of Line Orientation and the D-KEFS Sorting Test (Benedict et al., 2002 and 2006) | Seven tests, about 90 minutes of testing (Benedict et al., 2006; check the paper for the exact figure). Covers more domains than BICAMS. |
 | Established research battery with a long record | Brief Repeatable Battery of Neuropsychological Tests (BRB-N): Selective Reminding, 10/36 Spatial Recall, SDMT, PASAT, Word List Generation (Rao, 1991) | Has alternate forms, which helps in trials. |
 | Large multi-site or remote work | Computerised or remote tools | Validation status varies by tool, language and population. Check the publication for the version and mode in use before treating scores as comparable. |
 
