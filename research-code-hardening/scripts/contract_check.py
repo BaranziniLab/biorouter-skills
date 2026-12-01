@@ -79,6 +79,10 @@ def check(rows: list[dict[str, str]], header: list[str], contract: dict) -> list
         problems.append(f"unexpected column(s): {', '.join(map(repr, extra))}")
     if len(set(header)) != len(header):
         problems.append("the header repeats a column name")
+    ragged = [i for i, row in enumerate(rows, start=2) if row.get(None)]
+    if ragged:
+        shown = ", ".join(map(str, ragged[:SHOWN])) + (f" and {len(ragged) - SHOWN} more" if len(ragged) > SHOWN else "")
+        problems.append(f"{len(ragged)} row(s) have more cells than the header (line {shown})")
     for name, rule in spec.items():
         if name not in header:
             continue
