@@ -1207,7 +1207,7 @@
       "release": {
         "tag": "skill-claim-evidence-integrity",
         "asset": "claim-evidence-integrity.zip",
-        "sha256": "762ec206e0e755c52e7b5305a2d0e1105623cad41a1c861830de94bb4a4ae24c"
+        "sha256": "dcf9a649774242b289d763f41a25e987562a43a2ac5ca64de26e5c445d0c0752"
       },
       "components": null,
       "history": [
@@ -6007,7 +6007,7 @@
       "release": {
         "tag": "skill-citation-library-management",
         "asset": "citation-library-management.zip",
-        "sha256": "d7099ebc1ba0268a1d7e49c49410c2658ab1253d17b50f30435b05a87ae49f11"
+        "sha256": "574b765bfce6881bd6ff25346f72efc0ac231136032e28e32ef8d8df82f0f993"
       },
       "components": null,
       "history": [
@@ -6730,7 +6730,7 @@
       "release": {
         "tag": "skill-systematic-review-prisma",
         "asset": "systematic-review-prisma.zip",
-        "sha256": "f0bd710c573d7e0a489a99df46539621211735c5c13a8fb54e20f13dac921be8"
+        "sha256": "e1f382a373ae10eeb425503cb7a79b8e27b21b1f264d702021c5eb9cf7cd4179"
       },
       "components": null,
       "history": [
