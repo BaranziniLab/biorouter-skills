@@ -46,23 +46,23 @@ TEMPLATES = {
         "elsevier-numeric": {
             "file": "elsarticle-template-num.tex",
             "full_name": "Elsevier elsarticle numeric example",
-            "status": "Bundled example; the journal's Guide for Authors controls.",
+            "status": "Not bundled; download from CTAN (LPPL). The journal's Guide for Authors controls.",
             "source": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions",
-            "requirements": "Numeric citations using the bundled elsarticle-num.bst.",
+            "requirements": "Numeric citations using elsarticle-num.bst from CTAN.",
         },
         "elsevier-numeric-names": {
             "file": "elsarticle-template-num-names.tex",
             "full_name": "Elsevier elsarticle numeric-with-names example",
-            "status": "Bundled example; the journal's Guide for Authors controls.",
+            "status": "Not bundled; download from CTAN (LPPL). The journal's Guide for Authors controls.",
             "source": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions",
             "requirements": "Numeric citations with author names supported by elsarticle-num-names.bst; sorting/compression is a natbib option.",
         },
         "elsevier-author-year": {
             "file": "elsarticle-template-harv.tex",
             "full_name": "Elsevier elsarticle author-year example",
-            "status": "Bundled example; the journal's Guide for Authors controls.",
+            "status": "Not bundled; download from CTAN (LPPL). The journal's Guide for Authors controls.",
             "source": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions",
-            "requirements": "Author-year citations using the bundled elsarticle-harv.bst.",
+            "requirements": "Author-year citations using elsarticle-harv.bst from CTAN.",
         },
     },
     "posters": {
@@ -142,7 +142,10 @@ def print_template(template: dict, detailed: bool = True) -> None:
     print(f"  ID: {template['id']}")
     print(f"  Category: {template['category']}")
     print(f"  File: {path}")
-    print(f"  Exists: {'yes' if path.is_file() else 'NO'}")
+    if template["status"].startswith("Not bundled"):
+        print("  Bundled: no (nothing is shipped for this entry; see Status)")
+    else:
+        print(f"  Exists: {'yes' if path.is_file() else 'NO'}")
     if not detailed:
         return
 
@@ -192,7 +195,7 @@ def main() -> int:
         print("Use the venue's official author instructions when no asset is bundled.")
         return 1
 
-    print(f"Bundled templates: {len(results)}")
+    print(f"Templates listed: {len(results)} (check each entry's Status for whether a file is bundled)")
     for result in results:
         print_template(result, detailed=args.requirements or not args.list_all)
     return 0

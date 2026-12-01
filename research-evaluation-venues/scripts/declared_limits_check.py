@@ -45,7 +45,8 @@ KNOWN = {
     "pages_max": "pages in the PDF",
 }
 NEAR = 0.03
-STOP_HEADINGS = re.compile(r"^(?:\d+[.)]?\s*)?(?:#+\s*)?(?:introduction|background|keywords?|key\s*words|methods?|materials and methods|results|main text)\b[:\s]*$", re.I)
+SUB_HEADINGS = re.compile(r"^(?:\d+[.)]?\s*)?(?:#+\s*)?(?:background|methods?|results|conclusions?|objectives?|purpose|design|findings|interpretation|significance)\b[:\s]*$", re.I)
+STOP_HEADINGS = re.compile(r"^(?:\d+[.)]?\s*)?(?:#+\s*)?(?:introduction|keywords?|key\s*words|materials and methods|main text)\b[:\s]*$", re.I)
 REF_HEADING = re.compile(r"^(?:\d+[.)]?\s*)?(?:#+\s*)?(?:references|bibliography|literature cited)\s*$", re.I)
 ABS_HEADING = re.compile(r"^(?:\d+[.)]?\s*)?(?:#+\s*)?abstract\s*[:.]?\s*(.*)$", re.I)
 
@@ -103,12 +104,23 @@ def split_manuscript(lines: list[str]) -> dict:
         return info
     body: list[str] = [inline] if inline else []
     end = len(lines)
+    seen_sub: set[str] = set()
+    hard_stop = False
     for j in range(abs_idx + 1, len(lines)):
         s = lines[j].strip()
         if STOP_HEADINGS.match(s) or re.match(r"^\s*(?:key\s*words?|keywords?)\s*[:\u2014-]", s, re.I):
-            end = j
+            end, hard_stop = j, True
             break
+        if SUB_HEADINGS.match(s):
+            name = re.sub(r"[^a-z]", "", s.lower())
+            if name in seen_sub:
+                end, hard_stop = j, True
+                break
+            seen_sub.add(name)
         body.append(lines[j])
+    # A lone Background, Methods or Results line inside the abstract is its own subheading.
+    # When one appears and nothing marks the abstract's end, the end is a guess.
+    info["abstract_ambiguous"] = bool(seen_sub) and not hard_stop
     info["abstract"] = "\n".join(body)
     info["abstract_how"] = f"text from the Abstract heading (line {abs_idx + 1}) to the next heading or keyword line (line {end + 1})"
     if ref_idx is not None and ref_idx > end:
@@ -169,10 +181,16 @@ def run(path: str, limits: dict) -> list[dict]:
         elif key == "abstract_words_max":
             if info["abstract"] is None:
                 results.append(row(key, "not_checked", "no Abstract heading found", None, limit))
+            elif info.get("abstract_ambiguous"):
+                results.append(row(key, "not_checked", "the abstract has its own subheadings (Background, Methods, Results) and no Keywords or Introduction line marks where it ends; add a Keywords line or an Introduction heading", None, limit))
+            elif words(info["abstract"]) == 0:
+                results.append(row(key, "not_checked", "the text under the Abstract heading is empty, so the count would be meaningless", None, limit))
             else:
                 results.append(pass_fail(key, words(info["abstract"]), limit, "words", info["abstract_how"]))
         elif key == "main_words_max":
-            if info["main"] is None:
+            if info.get("abstract_ambiguous"):
+                results.append(row(key, "not_checked", "the end of the abstract is unclear (see abstract_words_max), so the start of the main text is unknown", None, limit))
+            elif info["main"] is None:
                 results.append(row(key, "not_checked", "needs both an Abstract heading and a References heading in that order", None, limit))
             else:
                 results.append(pass_fail(key, words(info["main"]), limit, "words", "text after the abstract up to the References heading; figure legends, tables and methods are counted unless your venue excludes them, so compare with its rule"))

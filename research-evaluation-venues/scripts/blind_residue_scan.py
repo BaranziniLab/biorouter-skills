@@ -251,6 +251,8 @@ def scan_pdf(data: bytes, patterns, supplied_names: bool, allowed) -> list[dict]
         rows.append(check("pdf_xmp_authors", "found", "the XMP metadata names an author", sorted(set(xmp_values))))
     elif xmp_problem:
         rows.append(check("pdf_xmp_authors", "not_checked", "; ".join(xmp_problem)))
+    elif mf.pdf_xmp_unparsed(views):
+        rows.append(check("pdf_xmp_authors", "not_checked", "the file mentions XMP or dc:creator text but no XMP packet could be read, so an author may be present"))
     elif gap_note:
         rows.append(check("pdf_xmp_authors", "not_checked", "no author seen, but " + gap_note))
     else:

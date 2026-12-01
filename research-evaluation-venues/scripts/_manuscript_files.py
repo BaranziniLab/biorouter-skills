@@ -251,7 +251,7 @@ def pdf_info_authors(views: list[bytes]) -> list[str]:
     return found
 
 
-_XMP_RE = re.compile(rb"<x:xmpmeta.*?</x:xmpmeta>", re.S)
+_XMP_RE = re.compile(rb"<((?:[A-Za-z_][\w.-]*:)?xmpmeta)\b.*?</\1\s*>", re.S)
 
 
 def pdf_xmp_packets(views: list[bytes]) -> list[bytes]:
@@ -261,6 +261,13 @@ def pdf_xmp_packets(views: list[bytes]) -> list[bytes]:
             if m.group(0) not in packets:
                 packets.append(m.group(0))
     return packets
+
+
+def pdf_xmp_unparsed(views: list[bytes]) -> bool:
+    """True when a view mentions XMP or dc:creator text but no packet was recognised."""
+    if pdf_xmp_packets(views):
+        return False
+    return any(b"dc:creator" in v or b"xpacket" in v or b"xmpmeta" in v for v in views)
 
 
 def xmp_author_values(packet: bytes) -> list[tuple[str, str]]:

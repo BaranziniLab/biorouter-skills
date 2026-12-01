@@ -130,6 +130,17 @@ def main():
         open(p("d.pdf"), "wb").write(b"%PDF-1.7\n9 0 obj\n<< /Type /Metadata >>\nstream\n<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><!DOCTYPE a [<!ENTITY b \"c\">]></x:xmpmeta>\nendstream\nendobj\n")
         rc, r = run(SCAN, p("d.pdf"))
         expect(status(r, 0, "pdf_xmp_authors") == "not_checked", "an XMP packet with a DTD must be not_checked")
+        # an XMP packet with a default-namespace root and another prefix is still read
+        for name, root in (("x1.pdf", "xmpmeta"), ("x2.pdf", "meta:xmpmeta")):
+            body = ('<%s xmlns="adobe:ns:meta/" xmlns:meta="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+                    '<rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:creator><rdf:Seq><rdf:li>Jane Roe</rdf:li></rdf:Seq></dc:creator>'
+                    '</rdf:Description></rdf:RDF></%s>' % (root, root)).encode()
+            open(p(name), "wb").write(b"%PDF-1.7\n9 0 obj\n<< /Type /Metadata >>\nstream\n" + body + b"\nendstream\nendobj\n")
+            rc, r = run(SCAN, p(name), "--names", "Jane Roe")
+            expect(status(r, 0, "pdf_xmp_authors") == "found", f"{root} root xmp author must be found")
+        open(p("x3.pdf"), "wb").write(b"%PDF-1.7\n9 0 obj\nstream\n<?xpacket begin?> dc:creator Jane Roe garbled\nendstream\nendobj\n")
+        rc, r = run(SCAN, p("x3.pdf"))
+        expect(status(r, 0, "pdf_xmp_authors") == "not_checked", "unparsed xmp text must be not_checked")
         # a hex-encoded Info author is decoded
         open(p("h.pdf"), "wb").write(b"%PDF-1.7\n4 0 obj\n<< /Author <FEFF004A0061006E0065> >>\nendobj\n")
         rc, r = run(SCAN, p("h.pdf"))
@@ -157,6 +168,19 @@ def main():
         json.dump({"abstract_words_max": 250}, open(p("lim4.json"), "w"))
         rc, r = run(LIMITS, p("n.md"), "--limits", p("lim4.json"))
         expect(rc == 3 and r["results"][0]["status"] == "not_checked", "a missing Abstract heading is not_checked")
+    with tempfile.TemporaryDirectory() as d:
+        p = lambda n: os.path.join(d, n)
+        # a structured abstract is counted whole, not cut at its first subheading
+        sub = "Title: T\n\nAbstract\nBackground\n" + "word " * 100 + "\nMethods\n" + "word " * 100 + "\nResults\n" + "word " * 100 + "\n\nKeywords: a, b\n\nIntroduction\n" + "word " * 50 + "\n\nReferences\n1. x\n"
+        open(p("s.md"), "w").write(sub)
+        json.dump({"abstract_words_max": 250, "main_words_max": 1000}, open(p("sl.json"), "w"))
+        rc, r = run(LIMITS, p("s.md"), "--limits", p("sl.json"))
+        res = {x["limit"]: x for x in r["results"]}
+        expect(rc == 1 and res["abstract_words_max"]["status"] == "fail" and "30" in res["abstract_words_max"]["detail"], f"structured abstract should fail at about 300 words: {res}")
+        # no Keywords or Introduction after subheadings: the end is unknown, so not_checked
+        open(p("s2.md"), "w").write("Title: T\n\nAbstract\nBackground\n" + "word " * 100 + "\nMethods\n" + "word " * 100 + "\n\nReferences\n1. x\n")
+        rc, r = run(LIMITS, p("s2.md"), "--limits", p("sl.json"))
+        expect(all(x["status"] == "not_checked" for x in r["results"]), "ambiguous abstract end must be not_checked")
     if failures:
         print(f"{len(failures)} failures")
         return 1
