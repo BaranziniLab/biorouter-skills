@@ -13,7 +13,7 @@ metadata:
   upstream_version: "2.3"
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5), MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; a methods write-up reference added from timholy/claude_config. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5), MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; the vendor self-citation section removed; a methods write-up reference added from timholy/claude_config. See LICENSE-UPSTREAM. -->
 
 # Scientific Writing
 

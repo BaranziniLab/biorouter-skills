@@ -13,7 +13,7 @@ metadata:
   upstream_version: "1.4"
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/exploratory-data-analysis, commit ec59a29a03d5), MIT. Changes: frontmatter rewritten for Biorouter; text kept. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/exploratory-data-analysis, commit ec59a29a03d5), MIT. Changes: frontmatter rewritten for Biorouter; the vendor self-citation section removed; other text kept. See LICENSE-UPSTREAM. -->
 
 # Exploratory Data Analysis
 

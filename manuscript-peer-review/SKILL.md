@@ -13,7 +13,7 @@ metadata:
   upstream_version: "2.4"
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5), MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; two medsci-skills references and a section on self-review and responses added. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5), MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; the vendor self-citation section removed; two medsci-skills references and a section on self-review and responses added. See LICENSE-UPSTREAM. -->
 
 # Peer Review
 

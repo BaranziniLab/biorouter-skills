@@ -13,7 +13,7 @@ metadata:
   upstream_version: "1.4"
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-visualization, commit ec59a29a03d5), MIT. Changes: renamed from scientific-visualization; frontmatter rewritten for Biorouter; matplotlib fundamentals, a chart-selection guide translated from Chinese and a figure contract added as references. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-visualization, commit ec59a29a03d5), MIT. Changes: renamed from scientific-visualization; frontmatter rewritten for Biorouter; the vendor self-citation section removed; matplotlib fundamentals, a chart-selection guide translated from Chinese and a figure contract added as references. See LICENSE-UPSTREAM. -->
 
 # Scientific Visualization
 

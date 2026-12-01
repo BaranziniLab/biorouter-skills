@@ -4,7 +4,7 @@ Biorouter's own additions and changes in this folder are licensed under the Apac
 
 ========================================================================
 scientific-manuscript-writing includes material from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
-Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; text kept.
+Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; the vendor self-citation section removed; other text kept.
 
 MIT License
 
