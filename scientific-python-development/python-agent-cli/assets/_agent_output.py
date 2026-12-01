@@ -37,7 +37,7 @@ EXIT_CONFIRMATION_REQUIRED = 3
 _EVENT_NAME = re.compile(r"[a-z][a-z0-9_]{0,63}\Z")
 _CODE = re.compile(r"[a-z][a-z0-9_]{0,63}\Z")
 _RESERVED = {"event", "ts"}
-_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+_CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u2028\u2029]")
 
 _json_mode = False
 
@@ -99,7 +99,7 @@ def emit(event: str, **fields: Any) -> None:
     for name, value in fields.items():
         _check_value(value, name)
     record = {"event": event, "ts": datetime.now(timezone.utc).isoformat(), **fields}
-    sys.stdout.write(json.dumps(record, allow_nan=False, ensure_ascii=False, separators=(",", ":")) + "\n")
+    sys.stdout.write(json.dumps(record, allow_nan=False, ensure_ascii=True, separators=(",", ":")) + "\n")
     sys.stdout.flush()
 
 

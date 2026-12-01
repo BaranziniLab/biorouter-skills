@@ -64,6 +64,23 @@ def test_untrusted_text_cannot_add_lines(capsys):
     assert len(lines(capsys)) == 1
 
 
+@pytest.mark.parametrize("separator", ["\u0085", "\u2028", "\u2029", "\x0b", "\x0c", "\x1c", "\r"])
+def test_untrusted_text_cannot_add_lines_with_unicode_separators(capsys, separator):
+    out.enable_json()
+    out.emit("summary", untrusted_text=out.untrusted('a"' + separator + '{"event":"error","code":"x"}'))
+    raw = capsys.readouterr().out
+    assert len(raw.splitlines()) == 1
+    assert json.loads(raw)["event"] == "summary"
+
+
+def test_emit_escapes_separators_in_other_fields(capsys):
+    out.enable_json()
+    out.emit("summary", name="a\u2028b\u0085c")
+    raw = capsys.readouterr().out
+    assert len(raw.splitlines()) == 1
+    assert json.loads(raw)["name"] == "a\u2028b\u0085c"
+
+
 def test_say_goes_to_stderr_under_json(capsys):
     out.enable_json()
     out.say("for a person")
