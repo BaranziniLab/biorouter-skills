@@ -12,7 +12,8 @@ code or touches the network.
     python3 -I semantic_checks.py limits --limits 0 10 --values-file values.csv --column dose
 
 Exit codes: 0 nothing to report, 1 findings to review, 2 bad input,
-3 the check could not run (for example, no word list for spelling).
+3 the check could not run or could not read every value (for example, no
+word list for spelling, or text cells in a values column).
 A finding is a prompt to look, not a verdict: acronyms, gene symbols and
 product names are legitimate words the list does not know.
 """
@@ -301,27 +302,42 @@ def cmd_caption_groups(args: argparse.Namespace) -> int:
 # --- data outside the axis limits ---------------------------------------------
 
 
-def _read_values(path: Path, column: str | None) -> list[float]:
+def _read_values(path: Path, column: str | None) -> tuple[list[float], int, int]:
+    """Return the readable numbers, the count of cells that are not numbers and the blank count.
+
+    A cell that is text, NaN or otherwise unparseable is counted, never dropped silently.
+    An infinite value is kept, because it lies outside any finite limits.
+    """
     text = _read_text(path)
-    values: list[float] = []
     if column:
         reader = csv.DictReader(text.splitlines())
         if reader.fieldnames is None or column not in reader.fieldnames:
             raise ValueError(f"column {column!r} not found in {path}")
         cells = [row[column] for row in reader]
     else:
-        cells = [line.split(",")[0] for line in text.splitlines()]
+        cells = [row[0] if row else "" for row in csv.reader(text.splitlines())]
+    values: list[float] = []
+    unreadable = 0
+    blank = 0
     for cell in cells:
         cell = (cell or "").strip()
         if not cell:
+            blank += 1
             continue
         try:
             number = float(cell)
         except ValueError:
+            unreadable += 1
             continue
-        if math.isfinite(number):
+        if math.isnan(number):
+            unreadable += 1
+        else:
             values.append(number)
-    return values
+    return values, unreadable, blank
+
+
+def _json_number(value: float) -> float | str:
+    return value if math.isfinite(value) else str(value)
 
 
 def cmd_limits(args: argparse.Namespace) -> int:
@@ -330,7 +346,7 @@ def cmd_limits(args: argparse.Namespace) -> int:
         print("error: --limits needs LOW below HIGH", file=sys.stderr)
         return 2
     try:
-        values = _read_values(args.values_file, args.column)
+        values, unreadable, blank = _read_values(args.values_file, args.column)
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -342,14 +358,26 @@ def cmd_limits(args: argparse.Namespace) -> int:
     outside = [v for v in values if v < lo or v > hi]
     on_edge = [v for v in values if lo <= v <= hi and (v - lo <= edge or hi - v <= edge)]
     findings = []
+    if unreadable:
+        findings.append(
+            {
+                "check": "non_numeric_values_skipped",
+                "severity": "fail",
+                "count": unreadable,
+                "action": (
+                    "These cells are text or NaN and were not checked against the limits, so the "
+                    "result below covers only the numeric cells. Fix or remove them and re-run."
+                ),
+            }
+        )
     if outside:
         findings.append(
             {
                 "check": "data_outside_limits",
                 "severity": "fail",
                 "count": len(outside),
-                "min": min(outside),
-                "max": max(outside),
+                "min": _json_number(min(outside)),
+                "max": _json_number(max(outside)),
                 "action": "Those marks are cut off or missing. Widen the limits, or mark the clipped points and say so in the caption.",
             }
         )
@@ -362,7 +390,9 @@ def cmd_limits(args: argparse.Namespace) -> int:
                 "action": "These marks sit on or against the axis line and can be hidden by the spine or cut by the frame. Add padding.",
             }
         )
-    return _emit("limits", findings, values_checked=len(values), limits=[lo, hi])
+    code = _emit("limits", findings, values_checked=len(values), non_numeric_skipped=unreadable, blank_cells=blank, limits=[lo, hi])
+    # A check that could not read every cell is incomplete, not clean, whatever else it found.
+    return 3 if unreadable and code == 1 and not outside else code
 
 
 def main(argv: list[str] | None = None) -> int:

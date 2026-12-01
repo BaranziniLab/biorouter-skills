@@ -114,6 +114,14 @@ test('plot-script QA flags usetex with a sans family unless LaTeX is given a san
     'import matplotlib as mpl\nmpl.rc("text", usetex=True)\nmpl.rcParams["font.family"] = "Arial"\nmpl.rcParams["text.latex.preamble"] = r"\\usepackage{helvet}"\n',
   );
   assert.equal(py([checker, fixture, '--journal', 'nature']).status, 0);
+  // A Helvetica font name or a comment about it is not a LaTeX sans package.
+  fs.writeFileSync(
+    fixture,
+    'import matplotlib as mpl\n# uses helvet later\nmpl.rcParams.update({"text.usetex": True, "font.family": "sans-serif", "font.sans-serif": ["Helvetica"]})\n',
+  );
+  const named = py([checker, fixture, '--journal', 'nature']);
+  assert.equal(named.status, 1);
+  assert.deepEqual(JSON.parse(named.stdout).issues.map(({ kind }) => kind), ['usetex_with_sans_family']);
   fs.writeFileSync(fixture, 'import matplotlib as mpl\nmpl.rcParams["text.usetex"] = False\nmpl.rcParams["font.family"] = "sans-serif"\n');
   assert.equal(py([checker, fixture]).status, 0);
 });
@@ -155,4 +163,18 @@ test('semantic checks: spelling, red and green, caption groups, axis limits', (t
   assert.equal(JSON.parse(limits.stdout).findings[0].check, 'data_outside_limits');
   assert.equal(py([tool, 'limits', '--limits', '0', '20', '--values-file', values, '--column', 'dose']).status, 0);
   assert.equal(py([tool, 'limits', '--limits', '0', '20', '--values-file', values, '--column', 'nope']).status, 2);
+
+  // Cells that are not numbers are counted and block a clean result.
+  const messy = write('messy.csv', 'dose\n1\nn/a\nabc\nnan\n');
+  const skipped = py([tool, 'limits', '--limits', '0', '20', '--values-file', messy, '--column', 'dose']);
+  assert.equal(skipped.status, 3);
+  const skippedReport = JSON.parse(skipped.stdout);
+  assert.equal(skippedReport.findings[0].check, 'non_numeric_values_skipped');
+  assert.equal(skippedReport.findings[0].count, 3);
+  // Only text cells: nothing could be read.
+  assert.equal(py([tool, 'limits', '--limits', '0', '20', '--values-file', write('text.csv', 'dose\nn/a\n'), '--column', 'dose']).status, 2);
+  // An infinite value lies outside finite limits.
+  const inf = py([tool, 'limits', '--limits', '0', '20', '--values-file', write('inf.csv', 'dose\n1\ninf\n1e999\n'), '--column', 'dose']);
+  assert.equal(inf.status, 1);
+  assert.equal(JSON.parse(inf.stdout).findings[0].check, 'data_outside_limits');
 });

@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -80,7 +81,14 @@ def _is_rcparams_target(receiver: ast.AST) -> bool:
 
 
 _SANS_FAMILY_HINTS = ("sans-serif", "sans serif", "arial", "helvetica", "dejavu sans", "calibri", "verdana")
-_LATEX_SANS_PACKAGES = ("sfdefault", "helvet", "sansmath", "arev", "cmbright", "sffamily")
+# A LaTeX sans face is selected only by a package or a default-family command in a
+# string the script passes to LaTeX. A font name in rcParams or a comment does not count.
+_LATEX_SANS_PATTERN = re.compile(
+    r"\\usepackage(?:\[[^\]]*\])?\{[^}]*\b(?:helvet|sansmath|arev|cmbright|sfmath|biolinum|tgheros|fouriernc)\b[^}]*\}"
+    r"|\\renewcommand\s*\{?\\familydefault\}?\s*\{?\\sfdefault\}?"
+    r"|\\sffamily\b",
+    re.I,
+)
 
 
 def _const_or_none(node: ast.AST | None) -> Any:
@@ -154,9 +162,13 @@ def _usetex_with_sans(tree: ast.AST, source: str) -> dict[str, Any] | None:
     families = [str(f).lower() for f in (families or [])]
     if not any(any(h in f for h in _SANS_FAMILY_HINTS) for f in families):
         return None
-    lowered = source.lower()
-    if any(pkg.lower() in lowered for pkg in _LATEX_SANS_PACKAGES):
-        return None
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and _LATEX_SANS_PATTERN.search(node.value)
+        ):
+            return None
     return {
         "kind": "usetex_with_sans_family",
         "font_family": families,
