@@ -1,0 +1,181 @@
+"""Tests for anonymity_scan.py and preflight_counts.py, on invented manuscripts.
+
+Run from anywhere: python3 -I scripts/test_submission_scripts.py
+"""
+
+import importlib.util
+import os
+import sys
+import tempfile
+import unittest
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+anon = load("anonymity_scan")
+pre = load("preflight_counts")
+
+MANUSCRIPT = """---
+title: A made-up study
+abstract: >
+  We study a made-up outcome in a made-up sample and find a small effect.
+---
+
+# Introduction
+
+In our previous work we showed that the effect is small (Figure 1). Table 1 lists the sample.
+The code is at https://github.com/examplelab/secret-project and questions go to ada@example.org.
+See /Users/ada/drafts/notes for details. The reviewers at Journal X asked about Figure 3. TODO check this.
+
+# Methods
+
+Samples were drawn at random from the Quux Institute registry.
+
+**Figure 1.** The effect by group.
+
+**Table 1.** Sample sizes.
+
+# Acknowledgements
+
+We thank the Quux Institute. Supported by grant no. 12345.
+
+# References
+
+1. Doe J. A made-up paper. 2020.
+"""
+
+
+def write(directory, name, content):
+    path = os.path.join(directory, name)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(content)
+    return path
+
+
+def make_docx(path, paragraphs, creator=None):
+    body = "".join(f"<w:p><w:r><w:t>{p}</w:t></w:r></w:p>" for p in paragraphs)
+    document = (
+        '<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        f"<w:body>{body}</w:body></w:document>"
+    )
+    core = ""
+    if creator:
+        core = (
+            '<?xml version="1.0"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"'
+            ' xmlns:dc="http://purl.org/dc/elements/1.1/">'
+            f"<dc:creator>{creator}</dc:creator></cp:coreProperties>"
+        )
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("word/document.xml", document)
+        if core:
+            archive.writestr("docProps/core.xml", core)
+
+
+class AnonymityScan(unittest.TestCase):
+    def test_every_layer_fires(self):
+        findings = anon.scan(MANUSCRIPT, terms=["Quux Institute", "Ada Lovelace"])
+        layers = {f["layer"] for f in findings}
+        self.assertEqual(layers, {"terms", "self-cite", "ack", "prior", "internal"})
+
+    def test_term_matching_is_whole_word_and_case_insensitive(self):
+        hits = anon.scan("The QUUX institute helped. Quuxes are fine.", terms=["Quux Institute", "Quux"])
+        notes = [f["note"] for f in hits]
+        self.assertIn("identifying term: Quux Institute", notes)
+        self.assertEqual(sum(1 for n in notes if n == "identifying term: Quux"), 1)
+
+    def test_clean_text_has_no_findings(self):
+        text = "The estimate is 0.2 (95% interval 0.1 to 0.3). Prior work by Smith et al. shows a larger effect."
+        self.assertEqual(anon.scan(text, terms=["Quux"]), [])
+
+    def test_third_person_citation_is_not_self_citation(self):
+        self.assertEqual(anon.scan("Smith et al. showed that the effect is small."), [])
+
+    def test_docx_properties_and_text(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "draft.docx")
+            make_docx(path, ["Our previous work showed this.", "Plain line."], creator="Ada Lovelace")
+            text, props = anon.read_manuscript(path)
+            findings = anon.scan(text, props=props)
+            self.assertEqual(props, {"creator": "Ada Lovelace"})
+            self.assertIn("properties", {f["layer"] for f in findings})
+            self.assertIn("self-cite", {f["layer"] for f in findings})
+
+    def test_pdf_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "x.pdf")
+            write(tmp, "x.pdf", "%PDF-1.4")
+            with self.assertRaises(anon.UnreadableFile):
+                anon.read_manuscript(path)
+
+    def test_cli_exit_codes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dirty = write(tmp, "dirty.md", MANUSCRIPT)
+            clean = write(tmp, "clean.md", "A clean sentence about a sample of 40 people.\n")
+            terms = write(tmp, "terms.txt", "# names\nQuux Institute\n")
+            self.assertEqual(anon.main([dirty, "--terms", terms]), 1)
+            self.assertEqual(anon.main([clean, "--terms", terms]), 0)
+            self.assertEqual(anon.main([os.path.join(tmp, "missing.md")]), 2)
+
+
+class PreflightCounts(unittest.TestCase):
+    def test_sections_and_counts(self):
+        abstract, body, refs = pre.split_sections(MANUSCRIPT)
+        self.assertEqual(pre.count_words(abstract), 14)
+        self.assertTrue(refs)
+        self.assertNotIn("A made-up paper", body)
+        self.assertNotIn("made-up outcome in a made-up sample", body)
+
+    def test_limits(self):
+        report = pre.build_report(MANUSCRIPT, abstract_limit=10, word_limit=20)
+        text = " ".join(report["problems"])
+        self.assertIn("abstract has 14 words, limit 10", text)
+        self.assertIn("limit 20", text)
+        clean = pre.build_report("Abstract\n\nShort one.\n\n# Body\n\nA few words here.\n\n# References\n\n1. x\n", 10, 100)
+        self.assertEqual(clean["problems"], [])
+
+    def test_placeholders_and_markers(self):
+        report = pre.build_report(MANUSCRIPT)
+        self.assertEqual([p["marker"] for p in report["placeholders"]], ["TODO"])
+        tex = pre.placeholders("text \\todo{fix} and \\textcolor{red}{new} and ?? ref\n% a plain comment\n")
+        self.assertEqual(len(tex), 3)
+
+    def test_callouts_with_numbered_captions(self):
+        result = pre.callouts(MANUSCRIPT)
+        self.assertEqual([c.split(" (")[0] for c in result["cited_without_caption"]], ["Figure 3"])
+        self.assertEqual(result["caption_never_cited"], [])
+
+    def test_callouts_with_latex_labels(self):
+        tex = "See Figure~\\ref{fig:a}.\n\\begin{figure}\\caption{x}\\label{fig:a}\\end{figure}\n\\ref{fig:b}\n\\label{fig:c}\n"
+        result = pre.callouts(tex)
+        self.assertEqual(result["ref_without_label"], ["fig:b"])
+        self.assertEqual(result["label_never_referenced"], ["fig:c"])
+
+    def test_latex_abstract_environment_and_comments(self):
+        tex = ("\\begin{abstract}Four words in here.\\end{abstract}\n"
+               "\\section{Intro}\nBody text of six plain words. % hidden comment words\n"
+               "\\begin{thebibliography}{9}\\bibitem{a} Ref words here.\\end{thebibliography}\n")
+        report = pre.build_report(tex)
+        self.assertEqual(report["abstract_words"], 4)
+        self.assertEqual(report["body_words"], 7)
+
+    def test_no_callout_convention_is_reported_not_guessed(self):
+        self.assertIsNone(pre.callouts("Plain text with no captions at all."))
+
+    def test_cli_exit_codes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = write(tmp, "m.md", MANUSCRIPT)
+            self.assertEqual(pre.main([path, "--word-limit", "5"]), 1)
+            self.assertEqual(pre.main([os.path.join(tmp, "nope.md")]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
