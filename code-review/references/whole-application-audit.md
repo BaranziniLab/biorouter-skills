@@ -12,7 +12,7 @@ A mode of `code-review` for a request such as "audit this app", "security review
 
 ## What is read
 
-- **Source, configuration and manifests only.** Skip data files, databases, logs, upload folders, build output, vendored dependencies and notebook outputs (read notebooks with `scripts/notebook_source.py`). List a skipped file by path and size.
+- **Source, configuration and manifests only.** Skip data files, databases, logs, upload folders, build output, vendored dependencies and notebook outputs (read notebooks with `scripts/notebook_source.py`). List a skipped file by path and size. `scripts/prefilter.py` lists every folder it leaves out (`.git`, `node_modules`, `venv`, `.venv`, `renv`, `.tox`, `__pycache__`, `.mypy_cache`) as skipped, and exits 3 when a dependency or environment folder that can hold code was left out. Source committed inside such a folder (a `venv/` or `renv/` that holds project code) is not read by the script: open the folder by hand, or say in the Coverage line that it was not read.
 - **Never open credential files**: `.env*`, key files, `*.tfstate`, kubeconfig, `.npmrc`, `.pypirc`, `.netrc`, `credentials*`, `secrets.*`. Never read one back out of history.
 - **Find secrets by place and shape, never by value.** `git ls-files` for committed files with credential names, and `scripts/prefilter.py` for secret shapes (its output names the file, line and kind and never the value). Use a pipeline that masks the value before anything is printed if you search by hand. Report the file, line and kind. Recommend rotation; never rotate anything yourself.
 - **Stay static and inside the project folder.** Do not send a request to a deployed host, and do not read process environments, container or cluster state, CI logs or system configuration, without a yes from the person that names the target. An edge control (a header or a rule set outside the code) is reported as "verify at the edge" for the person to check.
@@ -36,7 +36,7 @@ A mode of `code-review` for a request such as "audit this app", "security review
 
 ## Findings
 
-Use `severity-scale.md` for priorities and the finding form. Each finding names the entry point or file, the source, the sink, the path and what to change. Evidence is the file and line range. Quote a snippet only when it holds no secret, no personal identifier and no record number; mask the rest.
+Use `severity-scale.md` for priorities and the finding form, with one change for this mode: there is no change to introduce a problem, so condition 4 of "When something counts as a finding" and the "existed before the change" exclusion in step 5 of `SKILL.md` do not apply. A problem that is in the code as it stands is a finding. Each finding names the entry point or file, the source, the sink, the path and what to change. Evidence is the file and line range. Quote a snippet only when it holds no secret, no personal identifier and no record number; mask the rest.
 
 Check every fix you propose before you offer it, against the bypass it is meant to stop. A redirect allowlist that accepts any string starting with `/` also accepts `//other.example` and `/\other.example`; parse the address and compare the origin instead. A fix that is itself a weakness is worse than none.
 
@@ -44,7 +44,7 @@ Recommend; do not perform. The person decides on key rotation, a `SECRET_KEY` ch
 
 ## The report
 
-Write it in the chat, or to a path the person names that is outside the audited repository. Start with the coverage line (what was read, skipped and not checked), then the findings by priority, then the checks left for the person ("verify at the edge", the dependency lookup), then the overall verdict. Do not offer to post it. If the person asks to post it, say whether the repository is public, say that the report maps its weaknesses, and confirm before anything goes out; never open a public issue with it.
+Write it in the chat, or to a path the person names that is outside the audited repository. Start with the coverage line (what was read, skipped and not checked), then the findings by priority, then the checks left for the person ("verify at the edge", the dependency lookup), then the overall verdict. Word the verdict for an application, not a change: "the application is safe to share as it stands" or "the application is not safe to share as it stands", with one to three sentences. Never write "the change is correct" in an audit. Do not offer to post it. If the person asks to post it, say whether the repository is public, say that the report maps its weaknesses, and confirm before anything goes out; never open a public issue with it.
 
 ## Research applications
 

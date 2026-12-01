@@ -180,6 +180,24 @@ class Behaviour(unittest.TestCase):
         result = pf.run([self.root], pf.load_rules(), seconds=1e-9)
         self.assertTrue(any("ran out of time" in n["reason"] for n in result["not_checked"]))
 
+    def test_skipped_folders_are_listed_and_code_bearing_ones_change_the_exit_code(self):
+        self.write("src/ok.py", "x = 1\n")
+        self.write("venv/evil.py", "import os\nos.system(cmd)\n")
+        self.write(".git/config", "[core]\n")
+        result = pf.run([self.root], pf.load_rules())
+        names = [os.path.basename(s["file"]) for s in result["skipped"]]
+        self.assertIn("venv", names)
+        self.assertIn(".git", names)
+        self.assertEqual(result["candidates"], [])
+        self.assertEqual(pf.exit_code(result), 3)
+
+    def test_a_skipped_cache_folder_alone_keeps_exit_zero_but_is_listed(self):
+        self.write("a.py", "x = 1\n")
+        self.write("__pycache__/a.pyc.txt", "x\n")
+        result = pf.run([self.root], pf.load_rules())
+        self.assertTrue(any(s["file"].endswith("__pycache__") for s in result["skipped"]))
+        self.assertEqual(pf.exit_code(result), 0)
+
     def test_exit_codes_and_clean_run(self):
         self.write("a.py", "print('hello')\n")
         self.assertEqual(pf.exit_code(pf.run([self.root], pf.load_rules())), 0)

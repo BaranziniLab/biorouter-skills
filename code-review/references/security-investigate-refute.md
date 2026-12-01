@@ -22,7 +22,7 @@ Run `scripts/prefilter.py` over the changed files, or over the folder for an aud
 python3 -I "$SKILL_DIR/scripts/prefilter.py" <changed files or folder>
 ```
 
-It reads text only, never opens data, database, notebook or credential files, prints locations and not the text of a line (never the text of a secret), reports what it could not check, and exits 1 when it has candidates and 3 when nothing was found but something was not checked.
+It reads text only, never opens data, database, notebook or credential files, prints locations and not the text of a line (never the text of a secret), reports what it could not check, and exits 1 when it has candidates and 3 when nothing was found but something was not checked, which includes a dependency or environment folder (`node_modules`, `venv`, `.venv`, `renv`, `.tox`) it left unread. Every folder it leaves out is listed as skipped.
 
 - A hit is a **candidate**, a place to look first. It is not a verdict, and a clean run is not evidence the code is safe.
 - Hand every candidate to stage 1 with the rest of the diff.

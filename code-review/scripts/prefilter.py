@@ -29,7 +29,9 @@ the exit code says so.
 
 Exit codes: 0 read everything, no candidate; 1 at least one candidate;
 2 usage error or unreadable rules file; 3 no candidate, but something was not
-checked.
+checked, including a dependency or environment folder (node_modules, venv,
+renv and the like) that was left unread. Every folder left out is listed as
+skipped.
 
 Standard library only; Python 3.8 or later.
 """
@@ -78,6 +80,11 @@ CREDENTIAL_NAME_PATTERN = re.compile(
     re.IGNORECASE,
 )
 SKIPPED_DIRECTORIES = frozenset((".git", "node_modules", "__pycache__", ".venv", "venv", "renv", ".tox", ".mypy_cache"))
+# Folders that can hold executable source. A run that left one unread cannot
+# say "read everything", so it exits 3. The others (version-control data and
+# caches) are listed as skipped but do not change the exit code.
+CODE_BEARING_SKIPPED = frozenset(("node_modules", ".venv", "venv", "renv", ".tox"))
+FOLDER_NOT_READ = "folder not read (dependency, environment, version-control or cache folder)"
 
 FLAG_BITS = {"i": re.IGNORECASE}
 
@@ -151,14 +158,27 @@ def skip_reason(path):
 
 
 def walk(paths):
-    """Yield (path, skip_reason_or_None) for each file named or found."""
+    """Yield (path, skip_reason_or_None) for each file named or found.
+
+    A folder that is left out is yielded too, with a reason, so it is counted
+    and shown instead of vanishing from the result.
+    """
     for given in paths:
         if os.path.islink(given):
             yield given, "symbolic link, not followed"
             continue
         if os.path.isdir(given):
             for root, dirs, files in os.walk(given, followlinks=False):
-                dirs[:] = sorted(d for d in dirs if d not in SKIPPED_DIRECTORIES and not os.path.islink(os.path.join(root, d)))
+                kept = []
+                for d in sorted(dirs):
+                    full_dir = os.path.join(root, d)
+                    if os.path.islink(full_dir):
+                        yield full_dir, "symbolic link, not followed"
+                    elif d in SKIPPED_DIRECTORIES:
+                        yield full_dir, FOLDER_NOT_READ + (": may hold code" if d in CODE_BEARING_SKIPPED else "")
+                    else:
+                        kept.append(d)
+                dirs[:] = kept
                 for name in sorted(files):
                     full = os.path.join(root, name)
                     if os.path.islink(full):
@@ -261,6 +281,8 @@ def exit_code(result):
     if result["candidates"]:
         return 1
     if result["not_checked"]:
+        return 3
+    if any(item["reason"].endswith(": may hold code") for item in result["skipped"]):
         return 3
     return 0
 

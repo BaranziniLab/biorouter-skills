@@ -36,7 +36,7 @@ Flag an issue only when all of these hold:
 1. It meaningfully affects correctness, security, performance or maintainability.
 2. It is one specific, fixable thing, not a general remark about the codebase or several issues folded together.
 3. Fixing it does not ask for more rigour than the rest of the code shows. A folder of one-off analysis scripts does not need the validation a service does.
-4. The change introduced it. Existing problems are not findings (a security finding in code the change newly routes data to is introduced).
+4. The change introduced it. Existing problems are not findings (a security finding in code the change newly routes data to is introduced). In a whole-application audit there is no change, so this condition does not apply: see `whole-application-audit.md`.
 5. The author would probably fix it if told.
 6. It does not rest on an unstated assumption about the code or the author's intent.
 7. When it says the change breaks another part of the code, you can name the part that is provably affected.

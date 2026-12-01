@@ -55,7 +55,7 @@ Optional passes, only when the person asks or the project's instructions require
 
 6. **Test coverage.** `references/test-coverage-pass.md` and `references/review-testing.md`: behaviour the change adds without a test, tests that test nothing, missing edge and failure cases. Report these under "Test gaps", separate from defects.
 7. **Critical review.** When the person asks for a harsh or very thorough review, add the pass in `references/critical-code-reviewer.md`.
-8. **Whole-application audit.** Only when the person asks for the security of the whole application, not of a change: `references/whole-application-audit.md`. It replaces the diff passes; it never runs on its own.
+8. **Whole-application audit.** Only when the person asks for the security of the whole application, not of a change: `references/whole-application-audit.md`. It replaces the diff passes, and in it the "introduced by the change" condition and the pre-existing exclusion do not apply; it never runs on its own.
 
 **Only high-signal issues.** The test for each is in `references/severity-scale.md` ("When something counts as a finding"). In short: code that will fail to compile or parse, code that gives wrong results whatever the input, a security hole with a concrete path for an attacker, or a clear instruction violation you can quote, introduced by the change and fixable by the author. Do not flag style, issues that depend on unlikely inputs, speculation, or suggestions. If you are not sure an issue is real, leave it out. Keep the effort proportional: a folder of one-off analysis scripts does not need the rigour of a service.
 
@@ -65,7 +65,7 @@ First merge the candidates of all passes: deduplicate by changed location and by
 
 Then, for each candidate from passes 2 to 7, check it again independently (a fresh subagent per issue when the subagent tool is offered, with the same read-only confinement): is the stated problem really there, in this code, with high confidence? For instruction issues, confirm the rule covers that file and is really broken. Drop anything not confirmed. Security candidates have already been through the refute pass; do not repeat it, but do check that the proposed path exists in the code.
 
-Always exclude:
+Always exclude (except in a whole-application audit, step 4.8, where there is no change and code that is already there is in scope):
 
 - issues that existed before the change, or sit on lines the change did not touch (a security finding in code the change newly routes data to is not excluded);
 - anything that looks wrong but is correct;
@@ -80,7 +80,7 @@ Use `references/severity-scale.md`: every finding is `[P0]` to `[P3]` with one s
 
 - the security pass's refuted candidates, each with its reason and the line that justifies it, so the person can disagree;
 - one **Coverage** line: what was in scope and read in full, and what was skipped, truncated or not checked (data files, credential files, files over the size limit, a pass that did not run);
-- an **overall verdict**, "the change is correct" or "the change is not correct", with one to three sentences, and any material test gaps or remaining risks.
+- an **overall verdict**, "the change is correct" or "the change is not correct" (for a whole-application audit, "the application is safe to share as it stands" or "is not safe to share as it stands"), with one to three sentences, and any material test gaps or remaining risks.
 
 None found: "No issues found. Checked for bugs, security and project-instruction compliance." with the Coverage line, only when every in-scope file was read. Never invent a finding to fill the space.
 
