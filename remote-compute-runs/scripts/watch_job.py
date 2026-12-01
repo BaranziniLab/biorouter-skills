@@ -51,7 +51,7 @@ RUN_TIMEOUT = 40
 TERMINAL_FAIL = {"FAILED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL", "BOOT_FAIL", "DEADLINE", "PREEMPTED", "REVOKED"}
 ALIVE = {"RUNNING", "COMPLETING", "CONFIGURING", "SUSPENDED", "REQUEUED", "REQUEUE_HOLD", "REQUEUE_FED", "RESIZING", "SIGNALING", "STAGE_OUT", "STOPPED"}
 PENDING = {"PENDING"}
-HELD_REASONS = {"JobHeldUser", "JobHeldAdmin", "BadConstraints", "InvalidAccount", "InvalidQOS", "PartitionNodeLimit", "PartitionTimeLimit"}
+HELD_REASONS = {"JobHeldUser", "JobHeldAdmin", "BadConstraints", "InvalidAccount", "InvalidQOS", "PartitionNodeLimit", "PartitionTimeLimit", "DependencyNeverSatisfied"}
 
 NEXT = {  # fixed text; never built from a log, a file or scheduler output
     "exited-success": "Run the output check for this kind of job, fetch the outputs, then record the run.",

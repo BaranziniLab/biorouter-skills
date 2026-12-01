@@ -393,6 +393,12 @@ class ParseTests(unittest.TestCase):
         r = self.classify("squeue-held.txt", None)
         self.assertEqual((r["phase"], r["flag"]), ("pending", "JobHeldUser"))
 
+    def test_dependency_never_satisfied_is_held_but_plain_dependency_is_not(self):
+        r = wj.classify_slurm(wj.parse_squeue("PENDING|DependencyNeverSatisfied\n"), [])
+        self.assertEqual((r["phase"], r["flag"]), ("pending", "DependencyNeverSatisfied"))
+        r = wj.classify_slurm(wj.parse_squeue("PENDING|Dependency\n"), [])
+        self.assertEqual((r["phase"], r["flag"]), ("pending", None))
+
     def test_accounting_outcomes(self):
         r = self.classify(None, "sacct-completed.txt")
         self.assertEqual((r["phase"], r["outcome"]), ("terminal", "success"))
