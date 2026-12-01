@@ -7,7 +7,7 @@ primary_tool: matplotlib
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -124,6 +124,8 @@ Perceptually-uniform maps (viridis, cividis, magma, inferno, plasma) are constru
 
 ## Journal Specs (verify against the target journal at submission)
 
+The numbers the figure-qa skill checks are kept in one data file, `figure-qa/references/journal-specs.json`, which figure-qa owns. This table is background for exporting; figure-qa checks the exported file against that data file. Where they differ, trust the journal's own author guide and report the difference.
+
 Specs change and vary by sub-journal; re-pull the target's author-guideline page. Snapshot, June 2026:
 
 | Journal | Widths | Min DPI | Formats | Color |
@@ -149,6 +151,7 @@ PLOS is strictest (8-bit RGB/grayscale TIFF, no alpha channel, no layers). Cell'
 
 ## Related Skills
 
+- figure-qa (core skill) - Checking the exported file and its caption before submission
 - ggplot-visualization (core skill) - Building the plots in R
 - python-visualization (core skill) - Building the plots in Python
 - data-visualization/multipanel-figures - Composing multi-panel layouts

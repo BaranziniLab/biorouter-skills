@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: Quarto
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "posit-dev/skills@9519594"
   upstream_path: "quarto/quarto-authoring"
   upstream_licence: "MIT"

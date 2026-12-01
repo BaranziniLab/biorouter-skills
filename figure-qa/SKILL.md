@@ -22,6 +22,13 @@ by eye what a script can measure, and never report a measurement a script did no
 This skill checks figures. It does not draw them: Python style lives in python-visualization,
 R and ggplot2 style in ggplot-visualization.
 
+**Boundary with reporting/figure-export.** reporting/figure-export (in the bio-skills reporting
+bundle) teaches how to export: vector and raster layers, editable fonts, colour spaces, the format
+choice. figure-qa checks the file that came out and the words around it. The journal numbers both
+use come from one file, `references/journal-specs.json`, which figure-qa owns; python-visualization,
+ggplot-visualization and reporting/figure-export cite it rather than keep their own tables. If an
+export recipe and that file disagree, re-read the journal's author guide and fix the file.
+
 ## 1. Collect the briefing
 
 Before running anything, find or ask for:
@@ -33,9 +40,10 @@ Before running anything, find or ask for:
   this list the text check in `check_raster.py` does not run, and a missing label looks like a pass;
 - the project's palette, if it has one (a `theme.json`, or a named palette such as `okabe-ito`).
 
-`references/journal-specs.md` lists column widths, minimum font sizes, DPI and panel-label style
-for the major journals. Journal rules change, so confirm against the journal's author guide when
-the figure is close to a limit.
+`references/journal-specs.json` is the one data file for the journal numbers the scripts check
+(minimum point size and DPI, column widths, panel-label style, and how recently each was confirmed);
+`references/journal-specs.md` is the prose around it. Journal rules change, so confirm against the
+journal's author guide when the figure is close to a limit.
 
 ## 2. Run the programmatic checks
 
@@ -48,9 +56,10 @@ the user's environment.
 | any file | `uv run --with pillow --with pypdf python scripts/check_figure.py FIG --min-dpi 300 --width-in 3.5 --height-in 2.6 --strict` | format (no JPEG for data plots), DPI metadata, size against the target, PDF font types (Type 42, no Type 3), raster images hidden in SVG |
 | PNG, TIFF, JPEG | `uv run --with pillow --with pytesseract python scripts/check_raster.py FIG --journal nature --width-mm 89 --expect-text "a" --palette okabe-ito --json` | resolution, transparency, dominant colours against the palette, OCR of every expected string and its cap height in points |
 | SVG | `uv run --with lxml --with svgelements --with shapely python scripts/check_svg.py FIG --json --palette okabe-ito` | fonts, geometry, overlaps, palette (a section that fails to parse is reported as a finding; say so rather than treating it as a pass) |
-| Python plot script | `python scripts/check_plot_script.py plot.py --journal nature` | rcParams font sizes, `savefig` settings, library choice |
+| Python plot script | `python scripts/check_plot_script.py plot.py --journal nature` | rcParams font sizes, `savefig` settings reported as observations, `text.usetex` with a sans family, library choice |
 | matplotlib `Figure` in a script you control | `from visual_qa import audit_layout, render_preview` | missing glyphs, text clipped at the canvas edge, overlapping tick labels; writes a PNG preview |
 | the palette used | `python scripts/palette_audit.py --color '#0072B2' --color '#E69F00' --background '#FFFFFF'` (or `--palette <name>`, `--list-palettes`) | contrast against the background and grayscale separation of each pair of colours |
+| label text, colours, caption, axis limits | `python3 -I scripts/semantic_checks.py spelling --svg FIG.svg` (also `colour-state`, `caption-groups`, `limits`; see `references/publication-checklist.md`) | possible misspellings in SVG text or OCR output, red and green as the only state code, plotted groups the caption never names, values outside or hard against the axis limits |
 | any raster image | `python scripts/image_metadata.py FIG` | embedded DPI, physical size in mm, colour mode, ICC profile |
 
 The exit-code contract of `check_raster.py`, `check_svg.py` and `check_plot_script.py`
@@ -82,7 +91,9 @@ by scripts only. Do not guess at what the figure looks like.
 
 - The caption states the error type (SD, SEM, 95% CI, IQR), n, the test and its correction, and
   what the significance marks mean.
-- Compare the axis, panel and legend labels with the plotted variables and units. Check that group names and visual encodings agree with the caption.
+- Compare the axis, panel and legend labels with the plotted variables and units. Check that group names and visual encodings agree with the caption (`semantic_checks.py caption-groups` lists plotted groups the caption never names).
+- A comparison in the caption is made between groups that were measured the same way; if the arms differ (assay, cohort, time point, denominator), the caption says so instead of comparing them.
+- A plot that trades two measures against each other marks which corner is better.
 - Every number on the figure matches the source table or the script's output.
 - The figure has alt text for the web, the journal's accessibility statement or a pkgdown site:
   `references/alt-text.md` explains how to write it (chart type, axes, the main pattern, the

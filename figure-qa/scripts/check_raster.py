@@ -42,25 +42,24 @@ from typing import Any
 # We import Pillow and pytesseract lazily so the help screen runs
 # even if uv's --with block is missing one of them.
 
+def _load_journal_specs() -> dict[str, dict[str, Any]]:
+    """Read the one journal-spec data file, references/journal-specs.json."""
+    path = Path(__file__).resolve().parent.parent / "references" / "journal-specs.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))["venues"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+_JOURNAL_SPECS = _load_journal_specs()
+
 JOURNAL_MIN_DPI: dict[str, int] = {
-    "nature": 300,  # 300 DPI halftone; 600 DPI line art
-    "science": 300,  # 300 DPI halftone; 1200 DPI line art
-    "cell": 300,
-    "pnas": 300,
-    "poster": 150,  # large format, viewed from a distance
-    "slide": 96,  # screen projection
-    "generic": 300,
+    name: int(spec["min_dpi"]) for name, spec in _JOURNAL_SPECS.items()
 }
 
 # Fallback minimum point size, used only when lib/theme.py cannot be imported.
 _FALLBACK_MIN_PT: dict[str, float] = {
-    "nature": 5.0,
-    "science": 5.0,
-    "cell": 5.0,
-    "pnas": 5.0,
-    "poster": 18.0,
-    "slide": 18.0,
-    "generic": 5.0,
+    name: float(spec["min_pt"]) for name, spec in _JOURNAL_SPECS.items()
 }
 
 _FALLBACK_PALETTE_PRESETS: dict[str, list[str]] = {
@@ -751,7 +750,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--journal",
-        choices=["nature", "science", "cell", "pnas", "poster", "slide", "generic"],
+        choices=sorted(JOURNAL_MIN_DPI) or ["generic"],
         help="Target journal or venue (sets DPI and text-size minimums).",
     )
     parser.add_argument(

@@ -14,7 +14,7 @@ This skill provides guidance for creating publication-quality ggplot2 visualizat
 
 | Issue | Solution |
 |-------|----------|
-| Text too small | Increase `base_size` to 14+ in theme |
+| Text too small | Raise `base_size` (14 suits a 5 by 4 inch figure; scale it to the final width) |
 | Default gray theme | Use `theme_minimal()` or `theme_bw()` |
 | Overlapping labels | Use `geom_text_repel()` from ggrepel |
 | Hard-to-distinguish marks | Check the scale against the data type, background and final mark size |
@@ -26,7 +26,7 @@ This skill provides guidance for creating publication-quality ggplot2 visualizat
 
 A publication-quality ggplot figure must have:
 
-1. **Readable fonts** - Text appropriately sized relative to figure (base_size 14+)
+1. **Readable fonts** - Text appropriately sized for the final width (base_size 14 for a 5 by 4 inch figure, smaller for a journal column)
 2. **Thoughtful colors** - Scales fit the data and group identities remain legible across viewing conditions
 3. **Professional themes** - Never use `theme_gray()` (default); use cleaner alternatives
 4. **Non-overlapping elements** - Use `ggrepel` or position adjustments
@@ -68,6 +68,15 @@ theme(
 ## Color Palettes
 
 Use qualitative palettes for unordered groups, sequential scales for ordered magnitudes and diverging scales for values around a reference. Check the rendered marks at their final size, including in grayscale and under colour vision simulations. Contrast depends on the colours in use, the background, mark size and transparency.
+
+**Colourblind-safe lists** (RColorBrewer 1.1-3 marks these in `brewer.pal.info$colorblind`):
+
+| Use | Safe to start from | Not marked safe, avoid for that reason |
+|---|---|---|
+| Unordered groups | Okabe-Ito (`#E69F00 #56B4E9 #009E73 #F0E442 #0072B2 #D55E00 #CC79A7`), Brewer `Set2`, `Dark2`, `Paired` | `Set1`, `Set3`, `Accent`, `Pastel1`, `Pastel2` |
+| Values around a reference | Brewer `RdBu`, `RdYlBu`, `PuOr`, `BrBG`, `PiYG`, `PRGn` | `Spectral`, `RdYlGn`, `RdGy` |
+
+The flag describes a palette, not every number of classes, so keep the group count small and add shape, line type or direct labels.
 
 ```r
 # Viridis scales for discrete values and continuous magnitudes
@@ -293,17 +302,26 @@ ggplot(data, aes(x = category, y = value, fill = group)) +
 
 ### Box Plot with Points
 
+One shared Set2 scale colours the boxes and the points, so a subgroup is the same colour in both. The shape also changes with the subgroup because the first two Set2 colours are close in lightness (palette_audit.py in figure-qa measured a grayscale lightness difference of about 2.4 L* between them), so colour alone would not survive a grayscale print.
+
 ```r
 ggplot(data, aes(x = group, y = value, fill = subgroup)) +
   geom_boxplot(outlier.shape = NA, alpha = 0.7) +
   geom_point(
-    aes(color = subgroup),
+    aes(color = subgroup, shape = subgroup),
     position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.75),
-    size = 2, alpha = 0.6
+    size = 1.2, alpha = 0.6
   ) +
   scale_color_brewer(palette = "Set2", aesthetics = c("colour", "fill")) +
-  theme_minimal(base_size = 14)
+  labs(x = "Group", y = "Response (AU)",
+       fill = "Subgroup", color = "Subgroup", shape = "Subgroup") +
+  theme_minimal(base_size = 8) +
+  theme(legend.position = "top")
+
+ggsave("box-jitter.png", width = 89, height = 70, units = "mm", dpi = 300)
 ```
+
+Rendered on synthetic data at 89 mm by 70 mm (1051 by 826 pixels at 300 dpi) and inspected at that size, the axis labels, boxes, points and legend did not collide. At that width `base_size = 14` made the three group labels overlap, so scale `base_size` to the final width instead of keeping 14 (14 suits a 5 by 4 inch figure) and look at the rendered file.
 
 ### Heatmap
 
@@ -333,7 +351,7 @@ ggplot(data, aes(x = x_var, y = y_var, fill = value)) +
 - [ ] Units included where appropriate
 
 ### Colors
-- [ ] Colours and mark types distinguish the plotted groups at the final size in grayscale and simulated colour vision.
+- [ ] Palette from the colourblind-safe lists above, and the plotted groups still separate at the final size in grayscale and in a colour vision simulation.
 - [ ] Alpha used for overlapping elements
 
 ### Layout

@@ -19,16 +19,17 @@ This is the one canonical R plotting style for Biorouter. It folds in the lab's 
 
 ## Theme and type
 
-- Use `theme_minimal(base_size = 14)` or `theme_classic(base_size = 14)`. Never `theme_gray()`.
+- Use `theme_minimal(base_size = 14)` or `theme_classic(base_size = 14)`. Never `theme_gray()`. 14 suits a 5 by 4 inch figure; for a journal column, scale `base_size` to the final width and check that no labels collide.
 - Remove minor grid lines (`panel.grid.minor = element_blank()`); keep major lines subtle or remove them.
 - At most three type sizes. Hierarchy: title 16 to 18 pt, axis titles 12 to 14, axis text and legend 10 to 12, annotations 9 to 11.
 - White background; legend at the top or right, never covering data.
 
 ## Colour
 
-- Unordered groups can start with Okabe-Ito (`#E69F00 #56B4E9 #009E73 #F0E442 #0072B2 #D55E00 #CC79A7`) or a qualitative Brewer palette such as `Set2` or `Dark2`. Check the palette's capacity and the contrast of the colours used against each other and the background. Pair colour with shape, line type or direct labels when group identity matters.
-- Ordered magnitudes can use a sequential scale such as `viridis`, `magma`, `plasma`, `inferno` or `cividis`.
-- Values on either side of a meaningful reference can use a diverging palette such as `RdBu` or `PuOr`. Set the colour midpoint to that reference and check how both sides read at the final size.
+- Unordered groups: Okabe-Ito (`#E69F00 #56B4E9 #009E73 #F0E442 #0072B2 #D55E00 #CC79A7`) or the Brewer qualitative palettes that RColorBrewer marks colourblind friendly: `Set2`, `Dark2` and `Paired`. `Set1`, `Set3`, `Accent`, `Pastel1` and `Pastel2` are not marked safe, so do not pick them for that reason. A palette's flag describes the palette, not every size: the fewer colours you separate the better they hold, so keep to a handful of groups and add shape, line type or direct labels when group identity matters.
+- Ordered magnitudes: a sequential scale such as `viridis`, `magma`, `plasma`, `inferno` or `cividis`.
+- Values on either side of a meaningful reference: a diverging palette marked colourblind friendly, `RdBu`, `RdYlBu`, `PuOr`, `BrBG`, `PiYG` or `PRGn`. `Spectral`, `RdYlGn` and `RdGy` are not marked safe. Set the colour midpoint to the reference (zero, the null, the control) and check how both sides read at the final size.
+- Whatever the palette, check the rendered figure in grayscale and with a colour vision simulator before delivering it.
 - Overlapping points get `alpha` (0.6 to 0.8).
 
 ## Marks
@@ -48,7 +49,7 @@ This is the one canonical R plotting style for Biorouter. It folds in the lab's 
 ## Export
 
 - Default: `ggsave("plot.png", p, width = 5, height = 4, dpi = 800)`.
-- For a journal, size to the column and state the units: single column 89 mm (3.5 in), 1.5 column about 120 mm (5 in), double column 183 mm (7 in).
+- For a journal, size to the column and state the units. The numbers for each journal (column widths, minimum point size, DPI) are in `figure-qa/references/journal-specs.json`, the one data file figure-qa owns; Nature, for example, is a single column of 89 mm (3.5 in) and a full width of 183 mm (7.2 in). Confirm against the journal's author guide, then run figure-qa on the rendered file.
 - Vector output: `ggsave("plot.pdf", p, width = 5, height = 4, device = cairo_pdf)` so fonts are embedded. TIFF for journals that ask: `dpi = 800, compression = "lzw"`.
 
 ## Code
@@ -104,7 +105,7 @@ Before delivering a figure, state for each line whether it holds:
 
 - [ ] Text readable at print size; no more than three type sizes.
 - [ ] Labels in natural language, with units.
-- [ ] Marks stay distinguishable at final size across colour vision simulations and in grayscale. Diverging scales use the intended midpoint.
+- [ ] Palette taken from the colourblind-safe lists above, marks still distinguishable at final size in grayscale and in a colour vision simulation, diverging scale centred on its reference.
 - [ ] No label overlaps data or another label; legend placed well.
 - [ ] Not `theme_gray()`; grid subtle or removed.
 - [ ] Point and line sizes visible at the final size.

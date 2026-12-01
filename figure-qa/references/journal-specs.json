@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "owner": "figure-qa",
+  "accessed": "2026-12-01",
+  "notice": "The numbers figure-qa checks, in one place. Journal rules change with the journal, article type and submission stage, so confirm each figure against the target journal's current author guide. A passing check is not proof of compliance. python-visualization/assets/publisher_profiles.json holds the fuller dated per-publisher snapshot used for export planning; the widths below must agree with it, and scripts/figure-qa.test.mjs checks that they do.",
+  "venues": {
+    "nature": {
+      "label": "Nature (flagship)",
+      "min_pt": 5.0,
+      "min_dpi": 300,
+      "line_art_dpi_note": "line art stays vector where possible; a raster line figure is better at 600 dpi or more",
+      "widths_mm": {"single": 89.0, "full": 183.0},
+      "panel_label": "lower case bold, a b c",
+      "status": "reviewed 2026-10-01 in python-visualization/assets/publisher_profiles.json"
+    },
+    "science": {
+      "label": "Science (AAAS)",
+      "min_pt": 5.0,
+      "min_dpi": 300,
+      "line_art_dpi_note": "300 dpi at final size is the stated floor; higher is better",
+      "widths_mm": {"single": 57.0, "double": 121.0, "full": 184.0},
+      "panel_label": "upper case bold, A B C",
+      "status": "historical snapshot of 2026-07-23; the live pages blocked fresh reading, so confirm before submission"
+    },
+    "cell": {
+      "label": "Cell Press",
+      "min_pt": 6.0,
+      "min_dpi": 300,
+      "line_art_dpi_note": "Cell Press asks for 1000 dpi line art and 500 dpi black and white images",
+      "widths_mm": {"single": 85.0, "one-and-half": 114.0, "full": 174.0},
+      "panel_label": "upper case, A B C",
+      "status": "reviewed 2026-10-01 in python-visualization/assets/publisher_profiles.json"
+    },
+    "pnas": {
+      "label": "PNAS",
+      "min_pt": 6.0,
+      "min_dpi": 300,
+      "line_art_dpi_note": "600 dpi is the usual request for black and white line art",
+      "widths_mm": {"single": 87.0, "one-and-half": 114.0, "full": 178.0},
+      "panel_label": "upper case, A B C",
+      "status": "carried from the earlier figure-qa journal notes; confirm against the PNAS author guide"
+    },
+    "ieee": {
+      "label": "IEEE journals",
+      "min_pt": 8.0,
+      "min_dpi": 300,
+      "line_art_dpi_note": "line art above 600 dpi; figures must stay readable in black and white",
+      "widths_mm": {"single": 88.9, "full": 182.0},
+      "panel_label": "lower case in parentheses, (a) (b) (c)",
+      "status": "reviewed 2026-10-01 in python-visualization/assets/publisher_profiles.json"
+    },
+    "poster": {
+      "label": "Poster",
+      "min_pt": 18.0,
+      "min_dpi": 150,
+      "line_art_dpi_note": "large format viewed from a distance",
+      "widths_mm": {},
+      "panel_label": "follow the poster template",
+      "status": "figure-qa default, not a publisher rule"
+    },
+    "slide": {
+      "label": "Slide",
+      "min_pt": 18.0,
+      "min_dpi": 96,
+      "line_art_dpi_note": "screen projection",
+      "widths_mm": {},
+      "panel_label": "follow the deck template",
+      "status": "figure-qa default, not a publisher rule"
+    },
+    "generic": {
+      "label": "No target journal",
+      "min_pt": 5.0,
+      "min_dpi": 300,
+      "line_art_dpi_note": "",
+      "widths_mm": {},
+      "panel_label": "",
+      "status": "figure-qa default when no journal is named"
+    }
+  }
+}

@@ -55,6 +55,10 @@ Pass `--journal` when the user or upstream skill indicated a target journal; the
 - `1` -- findings present; JSON report on stdout. Surface them in the Programmatic findings section.
 - `2` -- script error (missing dependency, malformed input, timeout, internal exception). The JSON may be empty or incomplete. Do **not** treat as "no findings." Mark the affected section as `unavailable (script error)` and cover it with VLM judgment instead.
 
+`scripts/semantic_checks.py` (spelling, colour-state, caption-groups, limits) follows the same contract and adds one code: `3` means the check could not run (for example no word list for spelling). Report `3` as "not run", never as a pass.
+
+Journal minimums come from `references/journal-specs.json`, the one data file figure-qa owns; when a script and a prose table disagree, the file decides until the journal's author guide says otherwise.
+
 Capture stderr alongside stdout so the error message is preserved:
 ```bash
 "$@" > /tmp/report.json 2> /tmp/report-err.txt; RC=$?

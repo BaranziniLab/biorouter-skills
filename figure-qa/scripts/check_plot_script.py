@@ -27,12 +27,20 @@ import sys
 from pathlib import Path
 from typing import Any
 
+
+def _load_journal_specs() -> dict[str, dict[str, Any]]:
+    """Read the one journal-spec data file, references/journal-specs.json."""
+    path = Path(__file__).resolve().parent.parent / "references" / "journal-specs.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))["venues"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+_JOURNAL_SPECS = _load_journal_specs()
+
 JOURNAL_MIN_PT: dict[str, float] = {
-    "nature": 5.0,
-    "science": 6.0,
-    "cell": 6.0,
-    "pnas": 6.0,
-    "generic": 5.0,
+    name: float(spec["min_pt"]) for name, spec in _JOURNAL_SPECS.items()
 }
 
 LIBRARY_IMPORTS = {
@@ -69,6 +77,95 @@ def _is_rcparams_target(receiver: ast.AST) -> bool:
     if isinstance(receiver, ast.Name):
         return receiver.id == "rcParams"
     return False
+
+
+_SANS_FAMILY_HINTS = ("sans-serif", "sans serif", "arial", "helvetica", "dejavu sans", "calibri", "verdana")
+_LATEX_SANS_PACKAGES = ("sfdefault", "helvet", "sansmath", "arev", "cmbright", "sffamily")
+
+
+def _const_or_none(node: ast.AST | None) -> Any:
+    if isinstance(node, ast.Constant):
+        return node.value
+    if isinstance(node, (ast.List, ast.Tuple)):
+        return [_const_or_none(e) for e in node.elts]
+    return None
+
+
+def _find_rc_settings(tree: ast.AST) -> dict[str, Any]:
+    """Collect literal values of text.usetex and the font family keys.
+
+    Reads rcParams["key"] = v, rcParams.update({...}) and rc("group", key=v).
+    A value that is not a literal is left out, so a dynamic setting is never
+    guessed at.
+    """
+    found: dict[str, Any] = {}
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Assign)
+            and len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Subscript)
+            and isinstance(node.targets[0].slice, ast.Constant)
+            and isinstance(node.targets[0].slice.value, str)
+            and _is_rcparams_target(node.targets[0].value)
+        ):
+            value = _const_or_none(node.value)
+            if value is not None:
+                found[node.targets[0].slice.value] = value
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if (
+                node.func.attr == "update"
+                and node.args
+                and isinstance(node.args[0], ast.Dict)
+                and _is_rcparams_target(node.func.value)
+            ):
+                for k, v in zip(node.args[0].keys, node.args[0].values):
+                    if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                        value = _const_or_none(v)
+                        if value is not None:
+                            found[k.value] = value
+            elif (
+                node.func.attr == "rc"
+                and node.args
+                and isinstance(node.args[0], ast.Constant)
+                and isinstance(node.args[0].value, str)
+            ):
+                group = node.args[0].value
+                for kw in node.keywords:
+                    if kw.arg:
+                        value = _const_or_none(kw.value)
+                        if value is not None:
+                            found[f"{group}.{kw.arg}"] = value
+    return found
+
+
+def _usetex_with_sans(tree: ast.AST, source: str) -> dict[str, Any] | None:
+    """Report text.usetex=True together with a sans family and no LaTeX sans package.
+
+    With usetex on, labels are typeset by LaTeX in its own default font, so the
+    sans family named in rcParams does not apply to them unless the preamble
+    switches LaTeX to a sans face.
+    """
+    settings = _find_rc_settings(tree)
+    if settings.get("text.usetex") is not True:
+        return None
+    families = settings.get("font.family")
+    if isinstance(families, str):
+        families = [families]
+    families = [str(f).lower() for f in (families or [])]
+    if not any(any(h in f for h in _SANS_FAMILY_HINTS) for f in families):
+        return None
+    lowered = source.lower()
+    if any(pkg.lower() in lowered for pkg in _LATEX_SANS_PACKAGES):
+        return None
+    return {
+        "kind": "usetex_with_sans_family",
+        "font_family": families,
+        "note": (
+            "text.usetex is on, so LaTeX typesets the text in its own font and the sans "
+            "family named here does not apply unless the LaTeX preamble selects a sans face. "
+            "Render the figure and check that the lettering matches the journal's font."
+        ),
+    }
 
 
 # Font-size-like rcParam keys whose values matter for journal compliance.
@@ -220,6 +317,10 @@ def check_plot_script(script_path: Path, journal: str | None) -> dict[str, Any]:
                         }
                     )
 
+    usetex_note = _usetex_with_sans(tree, source)
+    if usetex_note:
+        issues.append(usetex_note)
+
     return {
         "input": str(script_path),
         "libraries_detected": libs,
@@ -239,7 +340,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("script", type=Path, help="Python script to inspect")
     parser.add_argument(
         "--journal",
-        choices=["nature", "science", "cell", "pnas", "generic"],
+        choices=sorted(JOURNAL_MIN_PT) or ["generic"],
         help="Target journal (sets font-size minimum).",
     )
     args = parser.parse_args(argv)
