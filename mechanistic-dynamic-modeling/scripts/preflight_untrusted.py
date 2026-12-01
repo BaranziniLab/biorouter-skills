@@ -17,7 +17,9 @@ folder when it is imported); serialised objects that execute code when loaded (p
 joblib, cloudpickle, torch checkpoints, numpy with allow_pickle); raw C, C++ or Cython in
 model definitions (NMODL VERBATIM blocks, Brian2 user functions); shell, network and
 process calls; build hooks (setup.py, conftest.py, Makefile, shell scripts); and a
-distributed ABC or Redis sampler. A clean result does not make a folder safe; it means these
+distributed ABC or Redis sampler. It does not read .git, __pycache__, node_modules, .venv or venv, and
+it does not follow symbolic links; each such folder or link is reported as "unscanned" or "symlink" so the
+gap is visible and the exit status is 1. A clean result does not make a folder safe; it means these
 patterns were absent. Read the files the run will execute either way.
 """
 
@@ -37,9 +39,11 @@ import sys
 MAX_BYTES = 2_000_000
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv"}
 
+BRIAN_PREFS = re.compile(r"^brian_preferences$")
+BRIAN_PREFS_WHY = "a Brian2 preferences file: Brian2 evaluates its values with eval() when it is imported"
+
 BY_NAME = [
-    (re.compile(r"^brian_preferences$"), "refuse-brian2",
-     "a Brian2 preferences file: Brian2 evaluates its values with eval() when it is imported"),
+    (BRIAN_PREFS, "refuse-brian2", BRIAN_PREFS_WHY),
     (re.compile(r"^(setup\.py|setup\.cfg|conftest\.py|Makefile|makefile|install\.sh|run\.sh|build\.sh)$"), "build-hook",
      "a file that runs on install, test collection or build"),
     (re.compile(r"\.(pkl|pickle|joblib|dill)$"), "serialised-code",
@@ -75,12 +79,27 @@ BY_TEXT = [
 def scan(root: _Path) -> list[tuple[str, str, str, int]]:
     hits: list[tuple[str, str, str, int]] = []
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        keep = []
+        for d in dirnames:
+            sub = _Path(dirpath) / d
+            rel_d = str(sub.relative_to(root))
+            if sub.is_symlink():
+                hits.append((rel_d, "symlink", "a symbolic link to a folder; it was not followed", 0))
+                if BRIAN_PREFS.search(d):
+                    hits.append((rel_d, "refuse-brian2", BRIAN_PREFS_WHY, 0))
+            elif d in SKIP_DIRS:
+                hits.append((rel_d, "unscanned", "a folder this script does not read (git hooks and config, "
+                             "compiled .pyc files and installed packages can run code); inspect it yourself", 0))
+            else:
+                keep.append(d)
+        dirnames[:] = keep
         for name in filenames:
             path = _Path(dirpath) / name
             rel = str(path.relative_to(root))
             if path.is_symlink():
                 hits.append((rel, "symlink", "a symbolic link; it was not followed", 0))
+                if BRIAN_PREFS.search(name):
+                    hits.append((rel, "refuse-brian2", BRIAN_PREFS_WHY, 0))
                 continue
             for pat, kind, why in BY_NAME:
                 if pat.search(name):

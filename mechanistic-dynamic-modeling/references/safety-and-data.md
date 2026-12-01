@@ -9,9 +9,9 @@ A ModelDB archive, a GitHub repository that reproduces a paper, a supplement zip
 Procedure:
 
 1. Unpack into a fresh, empty folder inside the project, never into the working folder you already use and never into a home or configuration folder.
-2. Run `python3 -I scripts/preflight_untrusted.py FOLDER` (add `--brian2` when Brian2 is involved). It reads text and runs nothing. It lists preference files, serialised objects, raw C and C++ and Cython, process and network calls, install commands, build hooks, and symbolic links (which it does not follow).
+2. Run `python3 -I scripts/preflight_untrusted.py FOLDER` (add `--brian2` when Brian2 is involved). It reads text and runs nothing. It lists preference files, serialised objects, raw C and C++ and Cython, process and network calls, install commands, build hooks, and symbolic links (which it does not follow). It does not read `.git`, `__pycache__`, `node_modules`, `.venv` or `venv`; it lists each as `unscanned` so the gap shows and the exit status is 1. Git hooks and config, committed `.pyc` files and installed packages can run code, so inspect those yourself or delete them from the unpacked copy first.
 3. Read every file the run will execute. State what each does, including every shell call, download and write outside the folder, and show the person before compiling or running anything.
-4. Run in the project's own environment, with no credentials, and with the working folder set to the new empty folder or a project output folder. A clean preflight means those patterns were absent; it does not mean the folder is safe.
+4. Run in the project's own environment, with no credentials, and with the working folder set to the new empty folder or a project output folder. A clean preflight means those patterns were absent in the files it read; it does not mean the folder is safe.
 
 ## Brian2
 
