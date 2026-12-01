@@ -91,9 +91,13 @@ process_syntax <- function(model, covs = character(), w_vals = NULL, z_vals = NU
         "M ~ a1*X + a2*W + a3*XW", cv, "\n",
         "Y ~ b1*M + b2*Z + b3*MZ + cp*X", cv, "\n",
         paste(lines, collapse = "\n"), "\n",
-        # (a1 + a3 W)(b1 + b3 Z) = a1 b1 + a1 b3 Z + a3 b1 W + a3 b3 W Z, so the product
-        # a3*b3 is the change in the W slope per unit of Z (index of moderated moderated mediation).
-        "index_mod_mod_med := a3*b3")
+        # (a1 + a3 W)(b1 + b3 Z). The index of moderated mediation for W is the change in the
+        # indirect effect per unit of W at a fixed Z: a3*(b1 + b3 Z). For Z it is
+        # (a1 + a3 W)*b3 at a fixed W. Each depends on the other moderator, so each is given at
+        # the probe values. a3*b3 alone is only the W by Z product term of the indirect effect.
+        paste(vapply(names(z_vals), function(zi) paste0("index_W_at_Z", zi, " := a3*(b1 + b3*(", num(z_vals[[zi]]), "))"), ""), collapse = "\n"), "\n",
+        paste(vapply(names(w_vals), function(wi) paste0("index_Z_at_W", wi, " := (a1 + a3*(", num(w_vals[[wi]]), "))*b3"), ""), collapse = "\n"), "\n",
+        "interaction_a3b3 := a3*b3")
     },
     stop("Model ", model, " is not supported. Use 1, 4, 6, 7, 8, 14, 15 or 21.")
   )

@@ -53,7 +53,12 @@ stages). Run `Rscript scripts/process_models.R` for a demo on invented data.
    conditional indirect effect. The index of moderated mediation (Hayes, 2015) is the product
    that says how fast the indirect effect changes per unit of the moderator (`a3*b` for the
    models that moderate the first stage, `a*b3` for the second stage). If its interval
-   excludes zero the indirect effect depends on the moderator.
+   excludes zero the indirect effect depends on the moderator. In model 21 both paths are
+   moderated, so there is one index per moderator and each depends on the other moderator:
+   `a3*(b1 + b3*z)` for W at a chosen z, and `(a1 + a3*w)*b3` for Z at a chosen w. The script
+   reports each at the probe values. `a3*b3` alone is only the interaction term of the
+   indirect effect; its interval can include zero while an index does not, so do not use it
+   as the test.
 7. **Report conditional effects at stated values** of the moderator (mean and plus or minus
    one SD of the moderator, or percentiles), and for a continuous moderator add the
    Johnson-Neyman region where the effect is and is not distinguishable from zero
@@ -123,7 +128,9 @@ index_mod_med := a*b3
 M ~ a1*X + a2*W + a3*XW + cv
 Y ~ b1*M + b2*Z + b3*MZ + cp*X + cv
 indirect_at_w_z := (a1 + a3*w)*(b1 + b3*z)
-index_mod_mod_med := a3*b3     # how much the W effect on the indirect effect changes per unit of Z
+index_W_at_z := a3*(b1 + b3*z)       # change in the indirect effect per unit of W, at one z
+index_Z_at_w := (a1 + a3*w)*b3       # change in the indirect effect per unit of Z, at one w
+interaction_a3b3 := a3*b3            # the W by Z product term of the indirect effect, not an index
 ```
 
 Defined effects with `:=` can contain numbers, so a conditional effect at a chosen moderator
