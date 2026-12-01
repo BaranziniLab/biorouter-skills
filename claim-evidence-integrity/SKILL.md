@@ -5,8 +5,10 @@ user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
   version: "1.1.1"
-  origin: adapted
+  origin: "adapted"
   upstream: "Aperivue/medsci-skills/skills/verify-refs@7e9d133dd0216c29b0e030729e3719c3db5e0973"
+  credit: "Adapted from medsci-skills by Aperivue (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Claim Evidence Integrity

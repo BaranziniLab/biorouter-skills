@@ -6715,6 +6715,7 @@
         "data_and_services": [],
         "references": [
           {
+            "name": "PRISMA 2020 flow diagram",
             "url": "https://www.prisma-statement.org/prisma-2020-flow-diagram",
             "credit": "PRISMA Statement",
             "what": "Official PRISMA 2020 flow diagram templates for different search sources and for new or updated reviews"
