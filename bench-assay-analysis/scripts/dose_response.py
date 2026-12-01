@@ -89,14 +89,29 @@ def describe_fit(ft: F.Fit, args, conc_unit):
     else:
         side = f"above the highest tested concentration ({cmax:g} {conc_unit})" if lrel > lx.max() else f"below the lowest tested concentration ({cmin:g} {conc_unit})"
         ec["relative_ec50"] = None
+        ec["log10_relative_ec50"] = None
+        ec["se_log10"] = None
+        ec["ci95"] = None
         ec["status"] = f"not reported: the fitted value lies {side}; reporting it would be extrapolation"
         findings.append(ec["status"])
     out["relative_ec50"] = ec
-    out["hill_slope"] = {"value": v["h"], "se": ft.se["h"]}
-    out["y0_response_at_zero_concentration"] = {"value": v["y0"], "se": ft.se["y0"]}
-    out["yinf_response_at_infinite_concentration"] = {"value": v["yinf"], "se": ft.se["yinf"]}
+    # A fitted internal that sits at a bound, or that rests on an extrapolated curve (potency withheld),
+    # is not a measurement: print no value for a bound-hit parameter and label the rest.
+    withheld = ec["relative_ec50"] is None
+
+    def internal(name, value, se):
+        if name in ft.at_bound:
+            return {"value": None, "se": None, "status": "not reported: the fit hit its bound; the data do not determine it"}
+        d = {"value": value, "se": se}
+        if withheld:
+            d["unreliable"] = "potency was not reported (outside the tested range); treat this fit internal as unreliable"
+        return d
+
+    out["hill_slope"] = internal("h", v["h"], ft.se["h"])
+    out["y0_response_at_zero_concentration"] = internal("y0", v["y0"], ft.se["y0"])
+    out["yinf_response_at_infinite_concentration"] = internal("yinf", v["yinf"], ft.se["yinf"])
     if "f" in names:
-        out["asymmetry_f"] = {"value": f, "se": ft.se["f"]}
+        out["asymmetry_f"] = internal("f", f, ft.se["f"])
     # plateaus reached?
     span = v["y0"] - v["yinf"]
     if span != 0:

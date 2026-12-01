@@ -45,7 +45,7 @@ Fix a plateau only when controls define it (for example 100 and 0 after normalis
 
 ## Traps
 
-- **No plateau.** If responses do not flatten at both ends, `y0`, `yinf` and the potency are extrapolated. The script flags a plateau with more than 10 percent of the span remaining at the end of the tested range, and refuses to print an EC50 that falls outside the range.
+- **No plateau.** If responses do not flatten at both ends, `y0`, `yinf` and the potency are extrapolated. The script flags a plateau with more than 10 percent of the span remaining at the end of the tested range, and refuses to print an EC50 that falls outside the range. When the potency is withheld, its log10 value, standard error and interval are null too, a parameter that hit its bound prints no value, and the remaining plateaus and slope carry an `unreliable` label.
 - **Few points near the inflection.** A fit can converge on a value with a high r squared and no information. Check the interval, not r squared.
 - **Biphasic or bell-shaped data.** A monotone model cannot describe them. Do not force one EC50; report the shape and fit a model chosen for it.
 - **IC50 is not Ki.** An IC50 depends on substrate or ligand concentration. Convert with the stated mechanism (`enzyme-kinetics.md`, Cheng-Prusoff), or call it an IC50.

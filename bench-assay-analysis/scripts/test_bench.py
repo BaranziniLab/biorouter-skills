@@ -100,6 +100,10 @@ class DoseResponse(unittest.TestCase):
         r = json.loads(p.stdout)
         e = list(r["groups"]["all"]["experiments"].values())[0]
         self.assertIsNone(e["relative_ec50"]["relative_ec50"])
+        self.assertIsNone(e["relative_ec50"]["log10_relative_ec50"])
+        self.assertIsNone(e["relative_ec50"]["se_log10"])
+        self.assertIsNone(e["relative_ec50"]["ci95"])
+        self.assertIn("unreliable", e["hill_slope"])
         self.assertEqual(p.returncode, 1)
         self.assertTrue(any("extrapolation" in f for f in r["findings"]))
 
