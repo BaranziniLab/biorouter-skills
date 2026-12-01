@@ -5,9 +5,9 @@ license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
   version: "1.1.0"
-  origin: "third-party"
+  origin: "adapted"
   upstream: "K-Dense-AI/science-superpowers/skills/setting-up-reproducible-analysis@0374bdf82c2372bdf1667e3c762146c3a29215f5"
-  credit: "From science-superpowers by K-Dense, Inc. (MIT), packaged for Biorouter by the Baranzini Lab."
+  credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 

@@ -28,9 +28,9 @@ Changes for Biorouter: K-Dense-AI/science-superpowers: twelve of the sixteen ski
 
 ### designing-the-analysis (`designing-the-analysis`)
 
-From science-superpowers by K-Dense, Inc. (MIT), packaged for Biorouter by the Baranzini Lab.
+Adapted from science-superpowers by K-Dense, Inc. (MIT).
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: Apache-2.0 AND MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/designing-the-analysis`.
 
@@ -38,11 +38,11 @@ Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers
 
 ### establishing-feasibility-first (`establishing-feasibility-first`)
 
-From science-superpowers by K-Dense, Inc. (MIT), packaged for Biorouter by the Baranzini Lab.
+Adapted from science-superpowers by K-Dense, Inc. (MIT).
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/establishing-feasibility-first`.
+Licence: Apache-2.0 AND MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/establishing-feasibility-first`.
 
 Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers).
 
@@ -92,19 +92,19 @@ Files written for Biorouter in this component:
 
 ### receiving-critical-review (`receiving-critical-review`)
 
-From science-superpowers by K-Dense, Inc. (MIT), packaged for Biorouter by the Baranzini Lab.
+Adapted from science-superpowers by K-Dense, Inc. (MIT).
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/receiving-critical-review`.
+Licence: Apache-2.0 AND MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/receiving-critical-review`.
 
 Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers).
 
 ### reporting-and-archiving-findings (`reporting-and-archiving-findings`)
 
-From science-superpowers by K-Dense, Inc. (MIT), packaged for Biorouter by the Baranzini Lab.
+Adapted from science-superpowers by K-Dense, Inc. (MIT).
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: Apache-2.0 AND MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/reporting-and-archiving-findings`.
 
@@ -126,9 +126,9 @@ Files written for Biorouter in this component:
 
 ### setting-up-reproducible-analysis (`setting-up-reproducible-analysis`)
 
-From science-superpowers by K-Dense, Inc. (MIT), packaged for Biorouter by the Baranzini Lab.
+Adapted from science-superpowers by K-Dense, Inc. (MIT).
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: Apache-2.0 AND MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/setting-up-reproducible-analysis`.
 
@@ -136,11 +136,11 @@ Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers
 
 ### surveying-prior-work (`surveying-prior-work`)
 
-From science-superpowers by K-Dense, Inc. (MIT), packaged for Biorouter by the Baranzini Lab.
+Adapted from science-superpowers by K-Dense, Inc. (MIT).
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/surveying-prior-work`.
+Licence: Apache-2.0 AND MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/surveying-prior-work`.
 
 Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers).
 
