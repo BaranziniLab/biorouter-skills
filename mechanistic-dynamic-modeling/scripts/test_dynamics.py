@@ -419,6 +419,13 @@ class KineticHelper(unittest.TestCase):
         gate("model m()\n A = 1;\nend", "antimony")
         with self.assertRaises(ValueError):
             gate('import "other.sb"\nmodel m()\nend', "antimony")
+        for hidden in ('model m; S1->S2; k=1; import "x.txt"; end',
+                       'model m\nk=1; import "/etc/hosts"\nend',
+                       'model m\nk=1;import"x.txt"\nend',
+                       "model m\n  import 'x.txt'\nend"):
+            with self.assertRaises(ValueError, msg=hidden):
+                gate(hidden, "antimony")
+        gate("model m\n important = 1; k = 2\nend", "antimony")
         gate("<?xml version='1.0'?><sbml/>", "sbml")
         with self.assertRaises(ValueError):
             gate('<!DOCTYPE x [<!ENTITY a SYSTEM "file:///etc/passwd">]><sbml/>', "sbml")

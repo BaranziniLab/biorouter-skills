@@ -22,7 +22,8 @@ import re
 
 
 MAX_MODEL_BYTES = 5_000_000
-_ANTIMONY_IMPORT = re.compile(r"^\s*import\s+[\"']", re.MULTILINE)
+# Antimony ends a statement with a newline or a semicolon, so an import may follow either.
+_ANTIMONY_IMPORT = re.compile(r"(?:^|;)\s*import\s*[\"']", re.MULTILINE)
 _SBML_EXTERNAL = re.compile(r"<!DOCTYPE|<!ENTITY|externalModelDefinition", re.IGNORECASE)
 
 
