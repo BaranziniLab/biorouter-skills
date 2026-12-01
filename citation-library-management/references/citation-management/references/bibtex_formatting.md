@@ -43,7 +43,7 @@ This guide covers all common entry types and formatting rules.
   volume  = {10},
   number  = {3},
   pages   = {123--145},
-  doi     = {10.1234/journal.2024.123456},
+  doi     = {10.5555/example.journal1},
   month   = jan
 }
 ```
@@ -290,7 +290,7 @@ This guide covers all common entry types and formatting rules.
   title        = {Preprint Title},
   year         = {2024},
   howpublished = {bioRxiv},
-  doi          = {10.1101/2024.01.01.123456},
+  doi          = {10.5555/example.preprint3},
   note         = {Preprint}
 }
 ```
@@ -302,7 +302,7 @@ This guide covers all common entry types and formatting rules.
   title        = {Dataset Title},
   year         = {2024},
   howpublished = {Zenodo},
-  doi          = {10.5281/zenodo.123456},
+  doi          = {10.5555/example.data1},
   note         = {Version 1.2}
 }
 ```
@@ -437,10 +437,12 @@ author = {Smith, John and Doe, Jane}
 author = {Smith, John A. and Doe, Jane M. and Johnson, Mary L.}
 ```
 
-**Many authors** (10+):
+**Many authors** (10+): keep every name from the verified record. The citation style
+shortens the printed list; a shortened `.bib` file cannot be restored later.
 ```bibtex
-author = {Smith, John and Doe, Jane and Johnson, Mary and others}
+author = {Smith, John and Doe, Jane and Johnson, Mary and Roe, Pat and Poe, Sam and Lee, Kim and Park, Ji and Chen, Wei and Rao, Anil and Cole, Dana}
 ```
+Write `and others` only when the registry record itself lists no more names, and say so in the log.
 
 **Special cases**:
 ```bibtex
@@ -608,8 +610,8 @@ url = {https://www.example.com/article}
 **Don't duplicate**:
 ```bibtex
 % Don't include both if DOI URL is same as url
-doi = {10.1038/nature12345}
-url = {https://doi.org/10.1038/nature12345}  % Redundant!
+doi = {10.5555/example.nature1}
+url = {https://doi.org/10.5555/example.nature1}  % Redundant!
 ```
 
 ### Special Characters
@@ -802,13 +804,13 @@ pages = {123--145}
 
 **Wrong**:
 ```bibtex
-doi = {https://doi.org/10.1038/nature12345}
-doi = {doi:10.1038/nature12345}
+doi = {https://doi.org/10.5555/example.nature1}
+doi = {doi:10.5555/example.nature1}
 ```
 
 **Correct**:
 ```bibtex
-doi = {10.1038/nature12345}
+doi = {10.5555/example.nature1}
 ```
 
 ## Example Complete Bibliography
@@ -872,7 +874,7 @@ doi = {10.1038/nature12345}
   title        = {Novel Therapeutic Targets in {Alzheimer}'s Disease},
   year         = {2024},
   howpublished = {bioRxiv},
-  doi          = {10.1101/2024.01.001},
+  doi          = {10.5555/example.preprint2},
   note         = {Preprint}
 }
 

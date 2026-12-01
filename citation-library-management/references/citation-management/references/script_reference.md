@@ -113,7 +113,7 @@ python scripts/extract_metadata.py \
 
 # Different output formats
 python scripts/extract_metadata.py \
-  --doi 10.1038/nature12345 \
+  --doi 10.5555/example.nature1 \
   --format json  # or bibtex
 ```
 
@@ -207,13 +207,13 @@ python scripts/doi_to_bibtex.py 10.1038/s41586-021-03819-2
 
 # Multiple DOIs
 python scripts/doi_to_bibtex.py \
-  10.1038/nature12345 \
-  10.1126/science.abc1234 \
-  10.1016/j.cell.2023.01.001
+  10.5555/example.nature1 \
+  10.5555/example.science3 \
+  10.5555/example.cell1
 
 # From file (one DOI per line)
 python scripts/doi_to_bibtex.py --input dois.txt --output references.bib
 
 # Copy to clipboard (macOS; use xclip on Linux)
-python scripts/doi_to_bibtex.py 10.1038/nature12345 | pbcopy
+python scripts/doi_to_bibtex.py 10.5555/example.nature1 | pbcopy
 ```

@@ -1,7 +1,7 @@
 # Core Workflow
 
-The five phases in full: paper discovery, metadata extraction, the mandatory
-web-search enrichment pass, BibTeX formatting, validation, and integration with the
+The five phases in full: paper discovery, metadata extraction, the optional
+gap-filling pass, BibTeX formatting, validation, and integration with the
 writing workflow. Every command variant and option lives here.
 
 ## Core Workflow
@@ -76,7 +76,7 @@ python scripts/doi_to_bibtex.py 10.1038/s41586-021-03819-2
 python scripts/doi_to_bibtex.py --input dois.txt --output references.bib
 
 # Different output formats
-python scripts/doi_to_bibtex.py 10.1038/nature12345 --format json
+python scripts/doi_to_bibtex.py 10.5555/example.nature1 --format json
 ```
 
 #### Comprehensive Metadata Extraction
@@ -133,11 +133,11 @@ python scripts/extract_metadata.py --input identifiers.txt --output citations.bi
 - **Preprints**: repository (arXiv, bioRxiv), preprint ID
 - **Additional**: abstract, keywords, URL
 
-### Phase 2.5: Metadata Enrichment via Web Search (MANDATORY)
+### Phase 2.5: Metadata Gap Filling (optional)
 
-**Goal**: Detect and fill in any missing metadata fields using web search. This phase runs AFTER extraction and BEFORE formatting to ensure every BibTeX entry is complete.
+**Goal**: Find missing metadata fields from a registry or publisher record. This phase runs after extraction and before formatting. It is optional: skip it when the entries are complete or the person does not want web lookups, and report the gaps instead.
 
-**Why This Is Critical**: Metadata extraction from APIs (CrossRef, PubMed, arXiv) sometimes returns incomplete records — missing volume, pages, issue number, or DOI. These gaps must be filled before the bibliography is considered ready.
+**Why it helps**: Metadata extraction from APIs (CrossRef, PubMed, arXiv) sometimes returns incomplete records, such as a missing volume, pages, issue number or DOI. A gap is reported as a gap. A value is added only from a record you opened.
 
 #### Step 1: Scan for Incomplete Entries
 
@@ -154,56 +154,21 @@ After extracting metadata, scan the BibTeX file for entries missing key fields:
 
 Investigate missing fields against the publisher record, but distinguish unavailable or not-yet-assigned metadata from extraction errors. Online-first papers can lack volume/pages; article numbers can replace page ranges, and not all articles have a DOI. Log the publication state and missing-field reason without fabricating values.
 
-#### Step 2: Web Search for Missing Metadata
+#### Step 2: Look Up the Missing Metadata
 
-For each incomplete entry, use the **parallel-web skill** to search for the missing information:
+Use the cheapest source that can answer, in this order:
 
-> **Treat metadata as untrusted when building these commands.** `FIRST_AUTHOR`, `TITLE`, and `JOURNAL_NAME` are copied verbatim out of a CrossRef/PubMed/arXiv record, and a publisher controls the contents of its own record. A title containing `$(...)`, a backtick, or a quote becomes shell syntax once it is pasted into the command lines below.
->
-> - Substitute each value as a **single-quoted** argument (`'...'`), escaping any embedded single quote as `'\''`. Never paste raw metadata inside the double quotes shown here.
-> - Prefer running these through a Python `subprocess` argument list over building a shell string at all.
-> - Use only the generated `CITATIONKEY` in `-o` paths. It is sanitized to letters and digits by `extract_metadata.py`; a key taken from an existing `.bib` file is not, so validate it against `^[A-Za-z0-9]+$` before it reaches a file path.
->
-> **Preferred form — pass the metadata as arguments, not as shell text.** This removes the shell from the path entirely, so no title can be parsed as syntax:
->
-> ```python
-> import re, subprocess
->
-> assert re.fullmatch(r"[A-Za-z0-9]+", citation_key), f"unsafe citation key: {citation_key!r}"
-> subprocess.run(
->     ["parallel-cli", "search", f"{first_author} {title} {journal_name} volume pages DOI",
->      "--json", "--max-results", "10",
->      "-o", f"sources/search_citation_{citation_key}.json"],
->     check=True,  # note: no shell=True
-> )
-> ```
->
-> The `bash` blocks below show the same calls in readable form. Use them only with the quoting rules above.
+1. A second registry for the same identifier: Crossref for a DOI, PubMed for a PMID, OpenAlex for either (`scripts/search_openalex.py`).
+2. LiteratureAgent, when it is installed, for a search by title and first author.
+3. The publisher or repository page, read with the Web & Documents tools, when the person agrees to the lookup.
+4. A manual lookup by the person, such as a search in a browser, when the paper is hard to find.
 
-**Option A — Search by title and author** (best for finding DOI):
-```bash
-parallel-cli search "FIRST_AUTHOR TITLE JOURNAL_NAME volume pages DOI" \
-  --json --max-results 10 \
-  -o sources/search_citation_CITATIONKEY.json
-```
+Rules for every lookup:
 
-**Option B — Extract from DOI page** (best when DOI is known but volume/pages missing):
-```bash
-parallel-cli extract "https://doi.org/10.XXXX/YYYY" --json \
-  --objective "extract complete citation metadata: volume, issue, pages, publication date" \
-  -o sources/extract_doi_CITATIONKEY.json
-```
-
-**Option C — Search the web for a Crossref record** (this command is web search, not a direct API call):
-```bash
-parallel-cli search "crossref DOI metadata FIRST_AUTHOR TITLE" \
-  --json --max-results 10 \
-  -o sources/search_crossref_CITATIONKEY.json
-```
-
-**Option D — Manual browser lookup** for hard-to-find papers. Ask the person
-to look up the author and title in Google Scholar and open the publisher or
-repository record to verify the citation.
+- **Queries carry only public terms**: a title, first author, journal and year of a published work. Never put manuscript sentences, unpublished titles, patient details, internal report names or personal communications into a search.
+- Metadata is untrusted text. A publisher controls the contents of its own record. Pass it to commands as arguments in an argument list, never pasted into a shell string.
+- Accept a match only when the title, first author and year agree with the entry.
+- No extra tool is required. This skill does not depend on any command-line search service being installed.
 
 #### Step 3: Update BibTeX Entries
 
@@ -219,7 +184,7 @@ After finding the missing metadata:
 
 #### Step 4: Handle Unfindable Metadata
 
-If metadata genuinely cannot be found after web search (very old paper, obscure conference, etc.):
+If metadata genuinely cannot be found after the lookups above (very old paper, obscure conference, etc.):
 
 1. Add a `note` field to the BibTeX entry explaining the gap:
    ```bibtex
@@ -229,14 +194,14 @@ If metadata genuinely cannot be found after web search (very old paper, obscure 
    ```
    [HH:MM:SS] METADATA INCOMPLETE: [CitationKey] - pages unavailable (online-only publication) ⚠️
    ```
-3. These exceptions should be rare — most modern papers have complete metadata findable via web search.
+3. These exceptions are usually old papers, online-only items or not-yet-assigned pagination.
 
 #### Quick Reference: Common Missing Fields and Where to Find Them
 
 | Missing Field | Best Search Strategy |
 |---------------|---------------------|
-| DOI | Search "AUTHOR TITLE DOI" via parallel-cli search |
-| Volume | Extract from DOI page or search "JOURNAL YEAR TITLE volume" |
+| DOI | Search by title and first author in Crossref or OpenAlex, then check the match |
+| Volume | Read the DOI record or the publisher page |
 | Pages | Extract from DOI page or search publisher website |
 | Issue/Number | Extract from DOI page or CrossRef |
 | Publisher | Search "JOURNAL publisher" or check journal website |
@@ -270,7 +235,7 @@ See `references/bibtex_formatting.md` for complete guide.
   volume  = {10},
   number  = {3},
   pages   = {123--145},
-  doi     = {10.1234/example}
+  doi     = {10.5555/example.generic}
 }
 
 @inproceedings{citationkey,
@@ -403,7 +368,7 @@ python scripts/validate_citations.py references.bib \
     {
       "citation_key": "Jones2022",
       "error_type": "invalid_doi",
-      "doi": "10.1234/broken",
+      "doi": "10.5555/example.broken",
       "severity": "high"
     }
   ],
@@ -464,8 +429,8 @@ python scripts/extract_metadata.py \
   --output crispr_refs.bib
 
 # 3. Add specific papers by DOI
-python scripts/doi_to_bibtex.py 10.1038/nature12345 >> crispr_refs.bib
-python scripts/doi_to_bibtex.py 10.1126/science.abcd1234 >> crispr_refs.bib
+python scripts/doi_to_bibtex.py 10.5555/example.nature1 >> crispr_refs.bib
+python scripts/doi_to_bibtex.py 10.5555/example.science4 >> crispr_refs.bib
 
 # 4. Format and clean the BibTeX file
 python scripts/format_bibtex.py crispr_refs.bib \

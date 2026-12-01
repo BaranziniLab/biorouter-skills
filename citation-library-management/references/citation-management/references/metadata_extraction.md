@@ -21,8 +21,8 @@ Accurate metadata is essential for proper citations. This guide covers:
 ```
 10.1038/s41586-021-03819-2    # Nature article
 10.1126/science.aam9317       # Science article
-10.1016/j.cell.2023.01.001    # Cell article
-10.1371/journal.pone.0123456  # PLOS ONE article
+10.5555/example.cell1    # Cell article
+10.5555/example.plos1  # PLOS ONE article
 ```
 
 **Properties**:
@@ -341,7 +341,7 @@ Atom error entries even when the transport returns HTTP 200.
 
 **Request**:
 ```
-GET https://api.datacite.org/dois/10.5281/zenodo.1234567
+GET https://api.datacite.org/dois/10.5555/example.data2
 ```
 
 **Response**: JSON:API object at `data.attributes`, including `titles`, `creators`,
@@ -394,7 +394,7 @@ is separate from the retired PMC OA Web Service.
   volume  = {625},
   number  = {8001},
   pages   = {123--145},
-  doi     = {10.1038/nature12345}
+  doi     = {10.5555/example.nature1}
 }
 ```
 
@@ -526,7 +526,7 @@ is separate from the retired PMC OA Web Service.
   title        = {Novel Therapeutic Targets in Alzheimer's Disease},
   year         = {2024},
   howpublished = {bioRxiv},
-  doi          = {10.1101/2024.01.001},
+  doi          = {10.5555/example.preprint2},
   note         = {Preprint}
 }
 ```
@@ -539,7 +539,7 @@ is separate from the retired PMC OA Web Service.
   year         = {2021},
   howpublished = {Software},
   url          = {https://alphafold.ebi.ac.uk/},
-  doi          = {10.5281/zenodo.5123456}
+  doi          = {10.5555/example.data3}
 }
 ```
 
@@ -555,8 +555,8 @@ python scripts/extract_metadata.py --doi 10.1038/s41586-021-03819-2
 
 # Multiple DOIs
 python scripts/extract_metadata.py \
-  --doi 10.1038/nature12345 \
-  --doi 10.1126/science.abc1234 \
+  --doi 10.5555/example.nature1 \
+  --doi 10.5555/example.science3 \
   --output refs.bib
 ```
 
@@ -628,8 +628,8 @@ python scripts/extract_metadata.py \
 **URL patterns**:
 ```
 # DOI URLs
-https://doi.org/10.1038/nature12345
-https://dx.doi.org/10.1126/science.abc123
+https://doi.org/10.5555/example.nature1
+https://dx.doi.org/10.5555/example.science2
 https://www.nature.com/articles/s41586-021-03819-2
 
 # PubMed URLs
@@ -648,10 +648,10 @@ https://arxiv.org/pdf/2103.14030.pdf
 ```bash
 # Create file with one identifier per line
 # identifiers.txt:
-#   10.1038/nature12345
+#   10.5555/example.nature1
 #   34265844
 #   2103.14030
-#   https://doi.org/10.1126/science.abc123
+#   https://doi.org/10.5555/example.science2
 
 python scripts/extract_metadata.py \
   --input identifiers.txt \
@@ -801,7 +801,7 @@ author = {Smith, John A.}
   title        = {Dataset Title},
   year         = {2024},
   howpublished = {Zenodo},
-  doi          = {10.5281/zenodo.123456},
+  doi          = {10.5555/example.data1},
   note         = {Version 1.2}
 }
 ```
@@ -861,7 +861,7 @@ Johnson2024cancer
 
 Include a DOI when one has been assigned; publication year does not guarantee one:
 ```bibtex
-doi = {10.1038/nature12345}
+doi = {10.5555/example.nature1}
 ```
 
 ### 6. Document Source

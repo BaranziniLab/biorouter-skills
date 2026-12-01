@@ -26,34 +26,9 @@ Run without installing:
 uvx --from "pyzotero[mcp]==1.15.2" pyzotero-mcp
 ```
 
-## Claude Desktop Configuration
+## Connecting a client
 
-Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
-
-**If `pyzotero-mcp` is installed:**
-
-```json
-{
-  "mcpServers": {
-    "zotero": {
-      "command": "pyzotero-mcp"
-    }
-  }
-}
-```
-
-**Without installing (via uvx):**
-
-```json
-{
-  "mcpServers": {
-    "zotero": {
-      "command": "uvx",
-      "args": ["--from", "pyzotero[mcp]==1.15.2", "pyzotero-mcp"]
-    }
-  }
-}
-```
+In Biorouter, use ZoteroAgent, which carries its own isolated configuration. Do not edit another application's MCP settings file to add this server. If the person wants it in a different client, say which command to add (`pyzotero-mcp`, or `uvx --from "pyzotero[mcp]==1.15.2" pyzotero-mcp`) and let them add it.
 
 ## Available Tools
 
@@ -119,6 +94,6 @@ pyzotero-mcp --enable-writes
 
 The server reads the stored key/server-ID pair created by the CLI. Alternatively, `PYZOTERO_LOCAL_API_KEY` and `PYZOTERO_LOCAL_SERVER_ID` override the file. Keep those values private. With `--enable-writes`, additional tools are registered: `list_item_fields`, `create_item`, `update_item`, `add_tags`, `create_collection`, `add_to_collection`, `remove_from_collection`, `move_to_collection`, and `add_attachment`. Attachment paths must be absolute; files are copied into Zotero storage.
 
-`delete_item` is registered only with `--enable-deletes`, which also enables writes. It permanently erases items and can propagate via sync; it does not move them to trash.
+`delete_item` is registered only with `--enable-deletes`, which also enables writes. It permanently erases items and can propagate via sync; it does not move them to trash. Do not start the server with this flag from a chat.
 
 Sources: [Pyzotero MCP documentation](https://pyzotero.readthedocs.io/en/latest/#mcp-server), [Graph schema](https://api.semanticscholar.org/graph/v1/swagger.json), [recommendations schema](https://api.semanticscholar.org/recommendations/v1/swagger.json).

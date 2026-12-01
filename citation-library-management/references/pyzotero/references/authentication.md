@@ -1,6 +1,6 @@
 # Authentication & Setup
 
-> **Security:** Never hardcode API keys in source code or commit them to version control. Use environment variables or a `.env` file scoped to `ZOTERO_*` keys only. Placeholder values like `ABC1234XYZ` below are illustrative — substitute your real credentials from env vars.
+> **Security:** Never hardcode API keys in source code or commit them to version control. Use environment variables set outside the project, or ZoteroAgent's stored credential. Do not keep a `.env` file inside a project folder. Placeholder values like `ABC1234XYZ` below are illustrative; substitute your real credentials from env vars.
 
 ## Credentials
 
@@ -14,7 +14,7 @@ Obtain from https://www.zotero.org/settings/keys (or create a key at https://www
 
 ## Environment Variables (recommended)
 
-Store in `.env` or export in shell:
+Export in the shell, or set them in the person's own environment (not in a file inside the project):
 
 ```
 ZOTERO_LIBRARY_ID=436
@@ -22,14 +22,12 @@ ZOTERO_API_KEY=your_api_key_here
 ZOTERO_LIBRARY_TYPE=user
 ```
 
-For `.env` loading, install `python-dotenv` (`uv add python-dotenv`). It does not come with Pyzotero. Load in Python:
+Read them in Python from the environment:
 
 ```python
 import os
-from dotenv import load_dotenv
-from pyzotero import Zotero
 
-load_dotenv()
+from pyzotero import Zotero
 
 zot = Zotero(
     library_id=os.environ['ZOTERO_LIBRARY_ID'],
