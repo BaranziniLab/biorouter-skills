@@ -19,10 +19,14 @@ progress.jsonl: one JSON object per line, in time order, for example
     {"step": 100, "loss": 1.2, "val_loss": 1.1, "elapsed_hours": 0.4, "gpu_hours_used": 0.4}
 
 Rules apply only if "agreed_by_person" is true: write the rules, show them, and set that field
-after the person says yes. The script reports "continue" or "stop_and_ask". What to do about a
-triggered rule is for the person to decide, or for a cancel they agreed in advance for exactly
-that job and rule. Standard library only.
-Exit: 0 continue, 3 a rule triggered, 2 invalid input or rules not agreed.
+after the person says yes. The script reports "continue", "stop_and_ask" or "unchecked". What to do
+about a triggered rule is for the person to decide, or for a cancel they agreed in advance for
+exactly that job and rule. Standard library only.
+A rule that finds no value for its field (often a misspelled field name) is not a pass: the run is
+"unchecked". The one allowed gap is a rule with after_step whose step has not been reached yet,
+reported as "pending".
+Exit: 0 continue, 3 a rule triggered, 4 a rule could not be checked (no data), 2 invalid input or
+rules not agreed.
 """
 import json
 import math
@@ -99,6 +103,10 @@ def evaluate(rule, rows):
     after = rule.get("after_step")
     vals = numbers(rows, f, after)
     if not vals:
+        if after is not None and not any(
+                isinstance(r.get("step"), (int, float)) and not isinstance(r.get("step"), bool)
+                and r["step"] >= after for r in rows):
+            return {"id": rule["id"], "status": "pending", "detail": f"step {after:g} not reached yet"}
         return {"id": rule["id"], "status": "no_data", "detail": f"no values for {f}"}
     last = vals[-1]
     if t == "nonfinite":
@@ -138,15 +146,18 @@ def main(argv):
         return 2
     results = [evaluate(r, rows) for r in spec["rules"]]
     triggered = [r["id"] for r in results if r["status"] == "triggered"]
+    no_data = [r["id"] for r in results if r["status"] == "no_data"]
+    action = "stop_and_ask" if triggered else ("unchecked" if no_data else "continue")
     print(json.dumps({
         "run": spec.get("run"),
-        "action": "stop_and_ask" if triggered else "continue",
+        "action": action,
         "triggered": triggered,
-        "no_data": [r["id"] for r in results if r["status"] == "no_data"],
+        "no_data": no_data,
+        "pending": [r["id"] for r in results if r["status"] == "pending"],
         "rules": results,
         "note": "this script reports only; it does not stop or cancel anything",
     }, indent=2))
-    return 3 if triggered else 0
+    return 3 if triggered else (4 if no_data else 0)
 
 
 if __name__ == "__main__":

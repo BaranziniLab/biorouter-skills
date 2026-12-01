@@ -65,6 +65,9 @@ an agent that stops things the person wanted kept. The defaults below avoid both
    at least a minute apart, with a maximum total wait.
 3. **A check reads and reports.** It reads the log and the queue, runs the stop-rule script, and
    writes a line. `scripts/stop_rules.py` does the evaluation and never stops anything.
+   A rule that finds no values for its field is reported as no_data and the run as "unchecked"
+   (exit 4). That is not "continue": fix the field name or the log, and tell the person the guard
+   was not armed. Only a rule with after_step whose step has not been reached is "pending".
 4. **No autonomous kill outside the agreed rules.** When a rule fires, the default is to report and
    ask. If the person has agreed in advance that a specific rule may cancel a specific job, cancel
    that one job by its exact id. Never cancel by user, by name pattern or with a wildcard, and never

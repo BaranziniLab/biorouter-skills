@@ -85,8 +85,9 @@ python3 -I scripts/record_run.py --output /path/to/new-run-folder --timeout 60 -
 python3 -I -m unittest discover -s tests
 ```
 
-`stop_rules.py` only reads: it reports "continue" or "stop and ask" and never stops anything. Its
-example triggers the plateau rule, so it exits 3; exit 0 means continue.
+`stop_rules.py` only reads: it reports "continue", "stop and ask" or "unchecked" and never stops
+anything. Its example triggers the plateau rule, so it exits 3; exit 0 means continue; exit 4 means
+a rule found no data for its field (check the spelling), which is not a pass.
 `record_run.py` runs a command the person has already approved; it is not a sandbox.
 
 ## Where this skill stops

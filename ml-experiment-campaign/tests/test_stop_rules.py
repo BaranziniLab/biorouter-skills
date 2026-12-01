@@ -49,7 +49,8 @@ class StopRules(unittest.TestCase):
         floor = {"id": "r", "type": "min_value", "field": "a", "limit": 0.5, "after_step": 100}
         self.assertEqual(self.check(floor, [{"step": 50, "a": 0.1}, {"step": 150, "a": 0.6}]), "ok")
         self.assertEqual(self.check(floor, [{"step": 150, "a": 0.4}]), "triggered")
-        self.assertEqual(self.check(floor, [{"step": 50, "a": 0.1}]), "no_data")
+        self.assertEqual(self.check(floor, [{"step": 50, "a": 0.1}]), "pending")
+        self.assertEqual(self.check(floor, [{"step": 150, "b": 1}]), "no_data")
 
     def write(self, d, name, text):
         p = os.path.join(d, name)
@@ -105,6 +106,37 @@ class StopRules(unittest.TestCase):
         r = run("stop_rules.py", os.path.join(EXAMPLES, "stop-rules.json"), os.path.join(EXAMPLES, "progress.jsonl"))
         self.assertEqual(r.returncode, 3)
         self.assertEqual(json.loads(r.stdout)["triggered"], ["plateau"])
+
+    def test_a_rule_with_no_data_is_unchecked_not_continue(self):
+        with tempfile.TemporaryDirectory() as d:
+            rules = self.write(d, "r.json", json.dumps(spec({"id": "b", "type": "max_value", "field": "gpu_hour_used", "limit": 1})))
+            prog = self.write(d, "p.jsonl", '{"step": 1, "gpu_hours_used": 50}\n')
+            r = run("stop_rules.py", rules, prog)
+            self.assertEqual(r.returncode, 4)
+            out = json.loads(r.stdout)
+            self.assertEqual(out["action"], "unchecked")
+            self.assertEqual(out["no_data"], ["b"])
+
+    def test_trigger_wins_over_no_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            rules = self.write(d, "r.json", json.dumps(spec(
+                {"id": "b", "type": "max_value", "field": "typo", "limit": 1},
+                {"id": "g", "type": "max_value", "field": "g", "limit": 1})))
+            prog = self.write(d, "p.jsonl", '{"g": 5}\n')
+            r = run("stop_rules.py", rules, prog)
+            self.assertEqual(r.returncode, 3)
+            self.assertEqual(json.loads(r.stdout)["action"], "stop_and_ask")
+
+    def test_an_unreached_after_step_rule_is_pending_and_continues(self):
+        with tempfile.TemporaryDirectory() as d:
+            rules = self.write(d, "r.json", json.dumps(spec(
+                {"id": "f", "type": "min_value", "field": "a", "limit": 0.5, "after_step": 1000})))
+            prog = self.write(d, "p.jsonl", '{"step": 10, "a": 0.1}\n')
+            r = run("stop_rules.py", rules, prog)
+            self.assertEqual(r.returncode, 0)
+            out = json.loads(r.stdout)
+            self.assertEqual(out["action"], "continue")
+            self.assertEqual(out["pending"], ["f"])
 
     def test_empty_progress_log(self):
         with tempfile.TemporaryDirectory() as d:
