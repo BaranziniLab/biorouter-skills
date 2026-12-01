@@ -30245,14 +30245,14 @@
       "release": {
         "tag": "skill-r-package-development",
         "asset": "r-package-development.zip",
-        "sha256": "2544bbca1c391edbefff00a290d2ee105d53ec2d81f04d9b29e07178a1555e77"
+        "sha256": "8d97b0ab81740d680cb50eefe71e26b34536e7a910f4b4840b51baa28f006c34"
       },
       "id": "r-package-development",
       "display_name": "R Package Development",
       "kind": "bundle",
       "category": "developer",
       "path": "r-package-development",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "job": "r.package-development",
       "source": {
@@ -30365,7 +30365,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "posit-dev/skills: frontmatter rewritten for Biorouter (name, licence, version metadata); text kept. jsperger/llm-r-skills: frontmatter rewritten for Biorouter; references to skills not in this bundle removed from the description.",
+        "changes": "posit-dev/skills: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air. jsperger/llm-r-skills: frontmatter rewritten for Biorouter; references to skills not in this bundle removed from the description.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -30374,6 +30374,11 @@
           "version": "1.0.0",
           "date": "2026-11-22",
           "note": "first release"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-11-30",
+          "note": "Use Air formatting only for packages that use Air."
         }
       ],
       "card": {
@@ -31528,14 +31533,14 @@
       "release": {
         "tag": "skill-scientific-python-development",
         "asset": "scientific-python-development.zip",
-        "sha256": "b485bceac73ee0a0630cbce701a01287013494803cbb613bc9e3a54906fefb10"
+        "sha256": "4c158c334e67b0bc1ad87a31a97b9538b9d5b172a890017907353edd94f1871c"
       },
       "id": "scientific-python-development",
       "display_name": "Scientific Python Development",
       "kind": "bundle",
       "category": "developer",
       "path": "scientific-python-development",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "job": "python.packaging-testing-docs",
       "source": {
@@ -31734,7 +31739,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "uw-ssec/savvy: frontmatter rewritten for Biorouter; two components renamed with a python- prefix and cross-references updated; text otherwise kept.",
+        "changes": "uw-ssec/savvy: frontmatter rewritten for Biorouter; two components renamed with a python- prefix and cross-references updated; Sphinx templates and the full documentation example omit Napoleon where numpydoc is enabled; the Python packaging sample pins its GitHub Actions to full commit SHAs.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND BSD-3-Clause",
@@ -31743,6 +31748,11 @@
           "version": "1.0.0",
           "date": "2026-11-22",
           "note": "first release"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-11-30",
+          "note": "Use numpydoc without Napoleon in the Sphinx examples and pin the Python packaging sample’s GitHub Actions to full commit SHAs."
         }
       ],
       "card": {
