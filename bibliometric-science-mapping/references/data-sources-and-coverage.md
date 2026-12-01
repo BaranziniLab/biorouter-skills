@@ -64,12 +64,14 @@ before counting, or counts are inflated and networks split.
 4. **Review a sample of both kinds of match** by hand. Report how many records had neither a DOI
    nor a usable title.
 5. **Choose, per field, which source wins** and write it down. A reasonable default: the larger
-   citation count is shown with its source, keywords come from the record that has them, and the
+   citation counts stay in one column per database (`cited_by_wos`, `cited_by_scopus`), keywords come from the record that has them, and the
    source of every merged record is kept.
 6. **Report the overlap**: duplicates removed within each database, records matched across databases, records in both, only in one, and the share of each missing key fields. Input minus within-database duplicates minus cross-database matches equals the merged count.
    The overlap is itself a coverage result.
 7. **Do not merge citation counts as if they were additive.** Each database counts citations from
    its own universe. Use one source's counts in one analysis, or keep them in separate columns.
+   `bibmap.py merge` writes separate columns and no combined count; `normcite --cites-column`
+   takes one of them.
 
 `scripts/bibmap.py merge` does steps 2 to 4 and the report in step 6 for Web of Science
 tab-delimited and Scopus CSV exports. Cited-reference strings differ so much between the two

@@ -86,7 +86,7 @@ Citation counts depend on field, year and document type.
 - The field classification matters. A classification by journal puts a paper in its journal's field;
   one by topic can move it. Say which.
 
-`bibmap.py normcite` gives the ratio to the group mean, the percentile and the group size, and
+`bibmap.py normcite` (with `--cites-column` naming one database's counts, never a mix) gives the ratio to the group mean, the percentile and the group size, and
 leaves small groups blank.
 
 ## Burst detection

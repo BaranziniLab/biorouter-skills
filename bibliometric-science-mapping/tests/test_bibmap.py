@@ -58,10 +58,14 @@ class Merge(unittest.TestCase):
         self.assertEqual(r2["merged_records"], 6)
         self.assertEqual(r2["input_records"]["scopus"] - 1 - r2["matched_across_databases"], r2["merged_records"])
 
-    def test_doi_normalised_and_max_citations(self):
+    def test_doi_normalised_and_citations_kept_per_database(self):
         by = {r["doi"]: r for r in rows(self.out) if r["doi"]}
         self.assertIn("10.1000/toy.002", by)
-        self.assertEqual(by["10.1000/toy.001"]["cited_by"], "15")
+        self.assertNotIn("cited_by", by["10.1000/toy.001"])
+        self.assertEqual(by["10.1000/toy.001"]["cited_by_wos"], "12")
+        self.assertEqual(by["10.1000/toy.001"]["cited_by_scopus"], "15")
+        only = [r for r in rows(self.out) if r["databases"] == "scopus"]
+        self.assertTrue(all(r["cited_by_wos"] == "" for r in only))
         self.assertEqual(by["10.1000/toy.001"]["databases"], "scopus,wos")
 
     def test_formula_cell_neutralised(self):
@@ -164,6 +168,26 @@ class NormCite(unittest.TestCase):
             self.assertEqual(r[4]["flag"], "small_group")
             self.assertEqual(r[4]["normalised"], "")
             self.assertEqual(r[6]["flag"], "missing_year_or_citations")
+
+    def test_cites_column_selects_one_database(self):
+        with tempfile.TemporaryDirectory() as t:
+            m = os.path.join(t, "m.csv")
+            run("merge", "--wos", os.path.join(FX, "wos_invented.txt"),
+                "--scopus", os.path.join(FX, "scopus_invented.csv"), "--out", m)
+            with open(m, encoding="utf-8", newline="") as fh:
+                data = list(csv.DictReader(fh))
+            for r in data:
+                r["field"] = "x"
+            src = os.path.join(t, "f.csv")
+            with open(src, "w", encoding="utf-8", newline="") as fh:
+                wr = csv.DictWriter(fh, fieldnames=list(data[0]))
+                wr.writeheader()
+                wr.writerows(data)
+            out = os.path.join(t, "n.csv")
+            run("normcite", "--in", src, "--out", out, "--cites-column", "cited_by_wos", "--min-group", "1")
+            self.assertIn("cited_by_wos", rows(out)[0])
+            p = run("normcite", "--in", src, "--out", os.path.join(t, "o.csv"), expect=2)
+            self.assertIn("cited_by", p.stderr)
 
 
 if __name__ == "__main__":

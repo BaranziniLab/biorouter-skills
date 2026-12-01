@@ -14,25 +14,27 @@ check the tool's own documentation for the version the person has.
 
 ## bibliometrix in R
 
-Typical use, assuming the package is installed (it was not run when writing this guide; check the
-current function arguments in its documentation):
+An illustration written for this guide, assuming the package is installed (it was not run when
+writing it; check the current function arguments and network names in the package's documentation):
 
 ```r
 library(bibliometrix)
 
 M <- convert2df("scopus_export.csv", dbsource = "scopus", format = "csv")
-res <- biblioAnalysis(M)
-summary(res, k = 10)
+res <- biblioAnalysis(M, sep = ";")
+summary(res, k = 15)
 
-# keyword co-occurrence, with the normalisation and clustering chosen on purpose
-net <- biblioNetwork(M, analysis = "co-occurrences", network = "keywords", sep = ";")
-networkPlot(net, normalize = "association", n = 40, type = "fruchterman",
-            cluster = "louvain", Title = "Keyword co-occurrence")
+# author keywords, counted by association strength and clustered with walktrap
+kw <- biblioNetwork(M, analysis = "co-occurrences", network = "author_keywords", sep = ";")
+networkPlot(kw, normalize = "association", n = 60, type = "kamada",
+            cluster = "walktrap", Title = "Author keyword network")
 
-# thematic map: density against centrality of keyword clusters
-tm <- thematicMap(M, field = "DE", n = 250, minfreq = 5)
-plot(tm$map)
+# a thematic map of the same keywords, with the cut-offs written down beside the figure
+tm <- thematicMap(M, field = "DE", n = 150, minfreq = 3, stemming = FALSE)
+tm$map
 ```
+
+Change the thresholds on purpose and keep the values you used; the picture depends on them.
 
 The thematic map's quadrants (motor, basic, niche, emerging or declining themes) are descriptions
 of clusters' centrality and density in this network. They do not tell which themes are important

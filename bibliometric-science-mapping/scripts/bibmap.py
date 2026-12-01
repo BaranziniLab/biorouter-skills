@@ -28,7 +28,8 @@ csv.field_size_limit(1 << 20)
 SEP = "; "
 FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
 
-MERGED_COLUMNS = ["doi", "title", "year", "authors", "source", "keywords", "cited_by", "ids", "databases"]
+MERGED_COLUMNS = ["doi", "title", "year", "authors", "source", "keywords", "cited_by_wos", "cited_by_scopus", "ids",
+                  "databases"]
 
 WOS_MAP = {"doi": "DI", "title": "TI", "year": "PY", "authors": "AU", "source": "SO",
            "keywords": "DE", "cited_by": "TC", "ids": "UT"}
@@ -170,12 +171,16 @@ def cmd_merge(args):
         else:
             both += 1
         first = lambda key: next((r[key] for r in g["recs"] if r[key]), "")
-        cites = [to_int(r["cited_by"]) for r in g["recs"] if to_int(r["cited_by"]) is not None]
+        def cites_in(db):
+            # each database counts citations its own way, so the two are never combined
+            vals = [to_int(r["cited_by"]) for r in g["recs"] if r["db"] == db]
+            vals = [v for v in vals if v is not None]
+            return "" if not vals else max(vals)
         out_rows.append({
             "doi": g["doi"], "title": first("title"), "year": first("year"),
             "authors": first("authors"), "source": first("source"),
             "keywords": first("keywords"),
-            "cited_by": "" if not cites else max(cites),
+            "cited_by_wos": cites_in("wos"), "cited_by_scopus": cites_in("scopus"),
             "ids": " | ".join(sorted({r["ids"] for r in g["recs"] if r["ids"]})),
             "databases": ",".join(dbs),
         })
@@ -408,10 +413,11 @@ def cmd_growth(args):
 
 def cmd_normcite(args):
     rows = read_rows(args.input)
-    need_columns(rows, [args.group_column, "year", "cited_by"], args.input, "input")
+    cc = args.cites_column
+    need_columns(rows, [args.group_column, "year", cc], args.input, "input")
     groups = defaultdict(list)
     for i, r in enumerate(rows):
-        c, y = to_int(r["cited_by"]), to_int(r["year"])
+        c, y = to_int(r[cc]), to_int(r["year"])
         if c is None or y is None:
             continue
         groups[(r[args.group_column].strip(), y)].append((i, c))
@@ -428,15 +434,15 @@ def cmd_normcite(args):
             result[i] = (len(members), "%.3f" % mean, ratio, pct, "small_group" if small else "")
     with open_out(args.out, args.force) as fh:
         wr = csv.writer(fh)
-        wr.writerow(["row", args.group_column, "year", "cited_by", "group_size", "group_mean",
+        wr.writerow(["row", args.group_column, "year", cc, "group_size", "group_mean",
                      "normalised", "percentile", "flag"])
         for i, r in enumerate(rows):
             if i in result:
                 gs, mean, ratio, pct, flag = result[i]
-                wr.writerow([i + 1, safe_cell(r[args.group_column]), r["year"], r["cited_by"], gs, mean,
+                wr.writerow([i + 1, safe_cell(r[args.group_column]), r["year"], r[cc], gs, mean,
                              ratio, pct, flag])
             else:
-                wr.writerow([i + 1, safe_cell(r[args.group_column]), r["year"], r["cited_by"], "", "",
+                wr.writerow([i + 1, safe_cell(r[args.group_column]), r["year"], r[cc], "", "",
                              "", "", "missing_year_or_citations"])
     small = sum(1 for v in result.values() if v[4])
     print(json.dumps({"rows": len(rows), "groups": len(groups), "rows_in_small_groups": small,
@@ -490,8 +496,11 @@ def build_parser():
     g.set_defaults(fn=cmd_growth)
 
     n = sub.add_parser("normcite", help="field and year normalised citations")
-    n.add_argument("--in", dest="input", required=True, help="CSV with year, cited_by and the group column")
+    n.add_argument("--in", dest="input", required=True, help="CSV with year, a citation count column and the group column")
     n.add_argument("--group-column", default="field")
+    n.add_argument("--cites-column", default="cited_by",
+                   help="citation count column; one database's counts only (for a merged file use "
+                        "cited_by_wos or cited_by_scopus, never a mix)")
     n.add_argument("--min-group", type=int, default=10)
     common(n)
     n.set_defaults(fn=cmd_normcite)
