@@ -4,7 +4,7 @@ Biorouter's own additions and changes in this folder are licensed under the Apac
 
 ========================================================================
 exploratory-data-analysis includes material from K-Dense-AI/scientific-agent-skills (skills/exploratory-data-analysis, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
-Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: frontmatter rewritten for Biorouter; text kept. In 1.0.1, scripts/_tabular.py, scripts/_common.py, the tabular command-line tools and SKILL.md were changed so that profiles and the distribution screen omit observed extrema and withhold summaries that could reveal a single value.
+Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: frontmatter rewritten for Biorouter in 1.0.0, the text otherwise kept. In 1.0.1, SKILL.md, references/general_scientific_formats.md and six scripts were changed so that profiles and the distribution screen omit observed extrema, withhold summaries that could reveal a single value, and name data values only by tokens keyed for each run; of 4865 lines taken from the source, 4834 are kept unchanged and 31 changed.
 
 MIT License
 

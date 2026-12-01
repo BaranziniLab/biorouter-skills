@@ -1,7 +1,8 @@
 <!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills, skills/neuropixels-analysis/SKILL.md at commit ec59a29a03d5 (upstream skill version 2.6, last reviewed upstream 2026-10-01).
      Licence: MIT; see LICENSE-UPSTREAM at the skill root. Changes: upstream
      frontmatter replaced by this note; sections removed: Citing Scientific Agent Skills; relative paths
-     rewritten to start at the skill root. -->
+     rewritten to start at the skill root. In 1.1.1, Biorouter rewrote section 6, model-based
+     curation, to load a model only from a local folder checked against a recorded manifest. -->
 
 > Upstream: K-Dense-AI/scientific-agent-skills (`skills/neuropixels-analysis`), MIT. Paths in this guide are relative to the skill folder.
 > Requirements stated upstream: Requires Python 3.10+ with SpikeInterface, ProbeInterface, Neo, NumPy, SciPy, pandas, matplotlib, numba and scikit-learn. Optional sorters and models need separate dependencies and network access.

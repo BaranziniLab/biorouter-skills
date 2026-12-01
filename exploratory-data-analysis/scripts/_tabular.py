@@ -26,7 +26,7 @@ from _common import (
     bounded_integer,
     display_identifier,
     finite_number,
-    stable_token,
+    value_token,
 )
 
 
@@ -280,7 +280,7 @@ class ColumnAccumulator:
         if is_missing(value, missing_tokens):
             self.missing += 1
             return
-        token = stable_token(value, kind="value")
+        token = value_token(value, kind="value")
         if len(self.unique_tokens) < 4096:
             self.unique_tokens.add(token)
         elif token not in self.unique_tokens:
@@ -887,18 +887,18 @@ def audit_missingness_and_leakage(
         group_token: str | None = None
         split_token: str | None = None
         if group_index is not None and not is_missing(row[group_index], missing):
-            group_token = stable_token(row[group_index], kind="group")
+            group_token = value_token(row[group_index], kind="group")
             update_partition(by_group, group_token, row)
         if split_index is not None:
             if is_missing(row[split_index], missing):
                 missing_split_rows += 1
             else:
-                split_token = stable_token(row[split_index], kind="split")
+                split_token = value_token(row[split_index], kind="split")
                 update_partition(by_split, split_token, row)
         if split_token is None:
             return
         if entity_index is not None and not is_missing(row[entity_index], missing):
-            entity_token = stable_token(row[entity_index], kind="entity")
+            entity_token = value_token(row[entity_index], kind="entity")
             if entity_token in entity_splits or len(entity_splits) < MAX_TRACKED_LEAKAGE_KEYS:
                 entity_splits.setdefault(entity_token, set()).add(split_token)
             elif entity_token not in entity_splits:

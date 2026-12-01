@@ -13,14 +13,14 @@ metadata:
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/exploratory-data-analysis, commit ec59a29a03d5), MIT. Changes: frontmatter rewritten for Biorouter; text kept. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/exploratory-data-analysis, commit ec59a29a03d5), MIT. Changes: frontmatter rewritten for Biorouter; in 1.0.1, Biorouter added the tabular disclosure floors and run-keyed value tokens to this file, a reference and the scripts. See LICENSE-UPSTREAM. -->
 
 # Exploratory Data Analysis
 
 ## Scope and non-negotiable boundary
 
 Use this skill to inspect **authorized local data** before modeling or
-confirmatory inference. It provides bounded, deterministic aggregate reports;
+confirmatory inference. It provides bounded aggregate reports;
 it does not certify a file, infer scientific meaning, or support every format
 listed in the domain references.
 
@@ -122,8 +122,12 @@ Every CLI:
 
 `--reveal-identifiers` reveals only bounded sanitized basenames/field names.
 It never reveals full paths, row values, group/entity values, sequence titles,
-EXIF/tag values, OME-XML, or HDF5 attribute values. Deterministic tokens are
-pseudonyms, not anonymization. Treat aggregate output as potentially
+EXIF/tag values, OME-XML, or HDF5 attribute values. Tokens are pseudonyms,
+not anonymization. Tokens of data values (cells, group, split and entity labels,
+sequence titles) are keyed with a secret drawn for each run and never written
+out: they match within one report, differ between runs, and cannot be tested
+against a guessed value. Tokens of names (columns, fields, files) are
+deterministic, so they match across runs. Treat aggregate output as potentially
 identifying. Assess disclosure risk and obtain authorization before generating
 a report or exposing input, context, or output to any model or other recipient.
 
@@ -270,6 +274,10 @@ raw values, paths, and sensitive metadata out of the report.
   distribution screen leaves a subset mean null when it would differ from
   another reported mean by 1 to 9 values, and always leaves the winsorized
   mean null.
+- `most_frequent_value_tokens`, `missingness_by_group` and
+  `missingness_by_split` name values by run-keyed tokens: compare them within
+  one report only. A token never reveals its value, even for a column whose
+  rows all share one value; the counts beside it still describe the data.
 - These floors stop a summary from equalling one row's value or the value
   every row shares. They are not deidentification: other aggregates, tokens,
   linked data or repeated runs on changed data can still reveal values.

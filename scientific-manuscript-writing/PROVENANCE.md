@@ -17,7 +17,7 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: Version 1.0.0: K-Dense-AI/scientific-agent-skills: renamed from scientific-writing; frontmatter rewritten for Biorouter; text kept. timholy/claude_config: write-methods copied as a reference; slash commands of skills not shipped here removed. Version 1.0.1 runs the bundled scripts as python3 -I from the installed skill folder: each script loads its helpers from its own folder, and SKILL.md and the guides call the scripts by absolute path.
+Changes for Biorouter: Version 1.0.0: K-Dense-AI/scientific-agent-skills: renamed from scientific-writing; frontmatter rewritten for Biorouter; the text was otherwise kept. timholy/claude_config: write-methods copied as a reference; slash commands of skills not shipped here removed. Version 1.0.1 edits SKILL.md, the eight bundled scripts and seven reference and asset files so that the scripts run as python3 -I from the installed skill folder: each script loads its helpers from its own folder, and the docs call the scripts by absolute path. Counted on version 1.0.1: of 4432 lines taken from its sources, 4399 are kept unchanged and 33 changed; 80 lines are written for Biorouter.
 
 ## Contributors
 

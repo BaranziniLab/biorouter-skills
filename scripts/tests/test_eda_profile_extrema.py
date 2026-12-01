@@ -3,11 +3,14 @@
 Every table is invented. The checks cover the profile (through its three entry
 points, CSV and TSV) and the distribution screen: no observed extrema, no mean,
 spread or quantile for a column too small or too uniform to summarize without
-revealing a value, quantiles that are means of ten neighbouring values, and no
-pair of nested subset means that differ by only a few values.
+revealing a value, quantiles that are means of ten neighbouring values, no
+pair of nested subset means that differ by only a few values, and value tokens
+that nobody can test a guessed value against.
 """
 
+import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,6 +22,23 @@ SKILL_SCRIPTS = (
     Path(__file__).resolve().parents[2] / "exploratory-data-analysis" / "scripts"
 )
 ORDER = [17, 3, 29, 11, 24, 6, 30, 14, 1, 21, 9, 27, 5, 19, 12, 26, 8, 2, 23, 15, 28, 10, 4, 20, 13, 25, 7, 18, 22, 16]
+
+VALUE_TOKEN = re.compile(r"\b(value|group|split|entity)_[0-9a-f]{16}\b")
+
+
+def without_value_tokens(text):
+    """Run-keyed tokens differ between runs; everything else must not."""
+    return VALUE_TOKEN.sub(r"\1_<run-token>", text)
+
+
+def unkeyed_tokens(kind, candidates):
+    """Tokens a reader could compute from guessed values without a key."""
+    tokens = set()
+    for candidate in candidates:
+        for framing in (f"eda-v1.1\0{kind}\0{candidate}", f"{kind}\0{candidate}", candidate):
+            digest = hashlib.blake2s(framing.encode("utf-8"), digest_size=8).hexdigest()
+            tokens.add(f"{kind}_{digest}")
+    return tokens
 
 
 def profile_fixture():
@@ -131,7 +151,10 @@ class EdaValueSummaryFloorTest(unittest.TestCase):
                         args = [source.name, "--root", str(root), *format_args]
                         stdout = run(script, *args)
                         run(script, *args, "--output", output_name)
-                        self.assertEqual((root / output_name).read_text(), stdout)
+                        self.assertEqual(
+                            without_value_tokens((root / output_name).read_text()),
+                            without_value_tokens(stdout),
+                        )
                         if output_name.endswith(".md"):
                             self.assertIn("before generating output", stdout)
                             payload = stdout.split("```json\n", 1)[1].split("\n```", 1)[0]
@@ -204,6 +227,50 @@ class EdaValueSummaryFloorTest(unittest.TestCase):
             self.assertEqual(column["numeric_count"], 4100)
             self.assertEqual(column["withheld_reason"], "sample_omits_fewer_than_10_values")
 
+
+    def test_value_tokens_cannot_be_tested_against_guesses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            rows = [["5", str(ORDER[i]), "A" if i % 2 else "B", "train" if i < 20 else "test"]
+                    for i in range(30)]
+            write_table(root, "tokens.csv", ["constant", "distinct", "site", "split"], rows)
+            guesses = [str(v) for v in range(-100, 1001)] + ["5.0", " 5", "A", "B", "train", "test"]
+            reports = [
+                json.loads(run("tabular_profile.py", "tokens.csv", "--root", str(root)))
+                for _ in range(2)
+            ]
+            first_tokens = []
+            for report in reports:
+                constant, distinct = report["analysis"]["columns"][:2]
+                self.assertEqual(constant["numeric_aggregates"]["withheld_reason"], "single_repeated_value")
+                # Within one run, equal values share a token, so counts still work.
+                self.assertEqual(
+                    [entry["count"] for entry in constant["most_frequent_value_tokens"]], [30]
+                )
+                distinct_tokens = [entry["value_token"] for entry in distinct["most_frequent_value_tokens"]]
+                self.assertEqual(len(set(distinct_tokens)), 5)
+                emitted = {constant["most_frequent_value_tokens"][0]["value_token"], *distinct_tokens}
+                self.assertFalse(emitted & unkeyed_tokens("value", guesses))
+                first_tokens.append(constant["most_frequent_value_tokens"][0]["value_token"])
+            # A fresh key each run: the same value gets a different token.
+            self.assertNotEqual(first_tokens[0], first_tokens[1])
+
+            audits = [
+                json.loads(run(
+                    "missingness_leakage_audit.py", "tokens.csv", "--root", str(root),
+                    "--group-column", "site", "--split-column", "split", "--entity-column", "distinct",
+                ))["analysis"]
+                for _ in range(2)
+            ]
+            group_tokens = []
+            for audit in audits:
+                groups = {entry["group_token"] for entry in audit["missingness_by_group"]}
+                splits = {entry["split_token"] for entry in audit["missingness_by_split"]}
+                self.assertEqual((len(groups), len(splits)), (2, 2))
+                self.assertFalse(groups & unkeyed_tokens("group", guesses))
+                self.assertFalse(splits & unkeyed_tokens("split", guesses))
+                group_tokens.append(groups)
+            self.assertFalse(group_tokens[0] & group_tokens[1])
 
 if __name__ == "__main__":
     unittest.main()

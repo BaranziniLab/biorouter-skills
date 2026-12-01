@@ -6,6 +6,7 @@ and hard-link cycles, and never open the files a link points to.
 """
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,13 @@ except ImportError:  # pragma: no cover - depends on the machine
 
 BUNDLE = Path(__file__).resolve().parents[2] / "bio-skills" / "single-cell"
 GUARD = BUNDLE / "data-io" / "scripts" / "check_hdf5_input.py"
+GUARD_POINTER = "$SKILL_DIR/../data-io/scripts/check_hdf5_input.py"
+# Calls that read an HDF5 file (.h5ad, .h5mu, .loom, 10x .h5) in the bundle's
+# Python and R examples and guides.
+HDF5_READ = re.compile(
+    r"read_h5ad|read_10x_h5|read_h5mu|read_loom|\bmu\.read\(|\bscv\.read\(|\bsc\.read\("
+    r"|anndata\.read|\bad\.read|Read10X_h5|LoadH5Seurat|readH5AD|h5py\.File\("
+)
 
 
 @unittest.skipIf(h5py is None, "h5py and numpy are needed to build the fixtures")
@@ -127,6 +135,38 @@ class Hdf5GuardTest(unittest.TestCase):
             with self.subTest(skill=skill.parent.name):
                 self.assertIn("data-io/scripts/check_hdf5_input.py", skill.read_text(encoding="utf-8"))
 
+
+class GuardWiringTest(unittest.TestCase):
+    """Every way into the bundle that reads HDF5 is told to run the guard first."""
+
+    def components(self):
+        return sorted(p.parent for p in BUNDLE.glob("*/SKILL.md"))
+
+    def test_every_component_that_reads_hdf5_points_to_the_guard(self):
+        readers = {}
+        for component in self.components():
+            for path in sorted(component.rglob("*")):
+                if path.is_file() and path.suffix in {".md", ".py", ".R", ".r"}:
+                    if HDF5_READ.search(path.read_text(encoding="utf-8")):
+                        readers.setdefault(component.name, []).append(path.relative_to(BUNDLE))
+        # The examples read .h5ad, .h5mu, .loom and 10x .h5 files in at least these.
+        for name in ("data-io", "trajectory-inference", "differential-abundance",
+                     "hashing-demultiplexing", "multimodal-integration"):
+            self.assertIn(name, readers)
+        for name, paths in readers.items():
+            with self.subTest(component=name, reads=[str(p) for p in paths]):
+                text = (BUNDLE / name / "SKILL.md").read_text(encoding="utf-8")
+                self.assertTrue(GUARD_POINTER in text, f"{name}/SKILL.md does not point to the guard")
+
+    def test_every_component_points_to_the_guard(self):
+        components = self.components()
+        self.assertEqual(len(components), 15)
+        for component in components:
+            with self.subTest(component=component.name):
+                text = (component / "SKILL.md").read_text(encoding="utf-8")
+                self.assertTrue(GUARD_POINTER in text, f"{component.name}/SKILL.md does not point to the guard")
+                self.assertTrue("## Untrusted HDF5 Input" in text, f"{component.name}/SKILL.md has no guard section")
+        self.assertIn("data-io/scripts/check_hdf5_input.py", (BUNDLE / "README.md").read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     unittest.main()
