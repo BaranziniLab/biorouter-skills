@@ -6,7 +6,7 @@ A search on a broken measurement is worse than none: it improves an artifact of 
 
 From the baseline at the repeat count you will actually use, put three numbers in front of the person:
 
-- **Noise floor.** Repeat the unchanged baseline at least three times (more if cheap) and run `noise`. For a pass rate over n cases and R repeats, a rough floor is about one over the square root of n times R: 25 cases at 2 repeats is near plus or minus 14 points, 100 at 2 is near 7.
+- **Noise floor.** Repeat the unchanged baseline at least three times (more if cheap) and run `noise`. The floor becomes the margin on held-out gate scores, so repeat the held-out evaluator and pass `"evaluator": "held_out"`; the baseline is unchanged, so these runs teach nothing about candidates, but report how many there were. If the held-out set is too costly to repeat, repeat the development evaluator, pass `"evaluator": "dev"` with a `gate_scale` of at least 1 that covers the held-out set being smaller or noisier, and say in the report how you chose it. Repeats with no spread at all give a floor of 0: check that the evaluator is not coarse or deterministic, and set `min_gain` from the metric's resolution. For a pass rate over n cases and R repeats, a rough floor is about one over the square root of n times R: 25 cases at 2 repeats is near plus or minus 14 points, 100 at 2 is near 7.
 - **Headroom.** The ceiling minus the baseline, in the metric's direction.
 - **Smallest gain worth acting on.** The person's number, not yours.
 

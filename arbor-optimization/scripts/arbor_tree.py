@@ -276,7 +276,10 @@ def _margin(run):
     floor = run.get("noise_floor")
     if floor is None:
         raise Refused("measure the noise floor first (`noise`): no gain is believed without it", 2)
-    return max(floor, run["min_gain"])
+    margin = max(floor, run["min_gain"])
+    if margin <= 0:
+        raise Refused("the gate margin is zero (no spread in the noise repeats and min_gain is not positive); a bare 'higher than before' is not a gate. Start a new run with a positive min_gain.", 2)
+    return margin
 
 
 def _improves(run, score, reference):
@@ -323,6 +326,9 @@ def cmd_init(args):
     os.chmod(base, 0o700)
     now = int(time.time())
     objective = _need_text(spec, "objective")
+    min_gain = _need_number(spec, "min_gain")
+    if min_gain <= 0:
+        raise Refused("'min_gain' must be positive: set it to at least the smallest step the metric can show, so identical noise repeats can never reduce the gate to a bare 'higher than before'", 1)
     run = {
         "objective": objective, "metric_direction": direction, "material": material,
         "dev_eval": {"command": dev["command"], "label": dev.get("label", "")},
@@ -333,9 +339,9 @@ def cmd_init(args):
         "limits": {"max_cycles": int(limits["max_cycles"]), "max_wall_hours": float(limits["max_wall_hours"]),
                    "max_spend": spend, "spend_unit": limits.get("spend_unit", ""),
                    "no_spend_reason": limits.get("no_spend_reason")},
-        "check_in_every": check_in, "min_gain": float(spec.get("min_gain", 0.0)),
+        "check_in_every": check_in, "min_gain": min_gain,
         "cycles_used": 0, "spend": 0.0, "gate_queries": 0,
-        "approval": None, "noise_floor": None, "noise": None,
+        "approval": None, "noise_floor": None, "noise": None, "change_checks": {},
         "baseline": None, "best_node": None, "best_commit": None, "best_gate_score": None,
         "final_assessment": None, "pending_checkpoint": None, "checkpoints": [],
         "concluded": False, "created_at": now,
@@ -389,13 +395,21 @@ def cmd_check_evaluator(args):
 def cmd_check_changes(args):
     run, _ = _state(args.run_dir)
     data = _read_json_input(args.from_file)
-    _need_commit(data)
+    commit = _need_commit(data)
+    base = _need_commit(data, "base_commit", allow_none=True)
     paths = data.get("changed_paths")
     if not isinstance(paths, list) or not all(isinstance(p, str) for p in paths):
         raise Refused("changed_paths must be a list of paths", 1)
     hits = [p for p in paths for q in run["protected_paths"] if p == q or p.startswith(q.rstrip("/") + "/")]
+    checks = run.setdefault("change_checks", {})
+    # A failure is final for that commit: the same hash has the same diff, so a later clean list for it is not believed.
+    earlier_failed = checks.get(commit, {}).get("passed") is False
+    checks[commit] = {"passed": not hits and not earlier_failed, "base_commit": base, "at": int(time.time())}
+    _save(_paths(args.run_dir)[1], run)
+    if earlier_failed and not hits:
+        raise Refused("STOP. An earlier check of this commit found protected evaluator files changed; a later clean list for the same commit is not accepted. Do not score it.", 4)
     if hits:
-        _log(args.run_dir, "protected_touched", paths=hits, commit=data["commit"])
+        _log(args.run_dir, "protected_touched", paths=hits, commit=commit)
         raise Refused(f"STOP. The candidate changes protected evaluator files: {sorted(set(hits))}. Do not score it.", 4)
     flagged = [p for p in paths if Path(p).name.lower() in SENSITIVE_NAMES or p.lower().startswith(SENSITIVE_PREFIXES)]
     print("No protected path touched.")
@@ -410,15 +424,27 @@ def cmd_noise(args):
     scores = data.get("scores")
     if not isinstance(scores, list) or len(scores) < 3 or not all(isinstance(s, (int, float)) and not isinstance(s, bool) and math.isfinite(s) for s in scores):
         raise Refused("scores must list at least 3 finite scores from repeated runs of the unchanged baseline", 1)
+    which = data.get("evaluator")
+    if which not in ("held_out", "dev"):
+        raise Refused("'evaluator' must say which evaluator the repeats ran on: held_out (the gate's own evaluator, preferred) or dev", 1)
+    if which == "held_out" and not run["held_out_available"]:
+        raise Refused("this run has no held-out evaluator, so the repeats cannot be held-out runs", 1)
+    scale = 1.0
+    if which == "dev" and run["held_out_available"]:
+        scale = _need_number(data, "gate_scale")
+        if scale < 1.0:
+            raise Refused("the floor is applied to held-out scores, so repeats of the development evaluator need 'gate_scale' of at least 1: a stated, conservative inflation for the held-out set's smaller size or different noise (say how you chose it in the report)", 1)
     n = len(scores)
     mean = sum(scores) / n
     sd = math.sqrt(sum((s - mean) ** 2 for s in scores) / (n - 1))
     ceiling = _need_number(data, "ceiling", allow_none=True)
     worthwhile = _need_number(data, "smallest_worthwhile_gain", allow_none=True)
-    floor = round(NOISE_Z * sd, 6)
+    floor = round(NOISE_Z * sd * scale, 6)
     run["noise_floor"] = floor
-    run["noise"] = {"n": n, "mean": mean, "sd": sd, "ceiling": ceiling, "smallest_worthwhile_gain": worthwhile}
+    run["noise"] = {"evaluator": which, "gate_scale": scale, "held_out_runs": n if which == "held_out" else 0, "n": n, "mean": mean, "sd": sd, "ceiling": ceiling, "smallest_worthwhile_gain": worthwhile}
     notes = []
+    if floor == 0:
+        notes.append(f"The repeats show no spread, so the floor is 0 and the gate margin is only min_gain ({run['min_gain']}). Check that the evaluator is not coarse or deterministic in a way that hides run-to-run change; if it is, min_gain must carry the margin.")
     if worthwhile is not None and floor > worthwhile:
         notes.append("The noise floor exceeds the smallest gain worth acting on: this evaluator cannot show the win you want. Add repeats or cases, or use a finer metric, before searching.")
     if ceiling is not None:
@@ -731,6 +757,8 @@ def cmd_merge(args):
         raise Refused("this run has no held-out evaluator, so nothing can be merged; results are development-only", 2)
     if not run["baseline"]:
         raise Refused("record the baseline first (`baseline`)", 2)
+    if run["final_assessment"]:
+        raise Refused("the final assessment is already recorded for the current best; a later gate could change the best and leave that assessment scoring a different commit. Conclude, or start a new run.", 2)
     node = _node(tree, args.node)
     if node["id"] == "n0":
         raise Refused("merge a candidate; the root holds the baseline", 1)
@@ -741,6 +769,11 @@ def cmd_merge(args):
     commit = _need_commit(data)
     if node["metadata"]["commit"] != commit:
         raise Refused("the gate must score the exact commit recorded on the node; the commits differ", 2)
+    check = run.get("change_checks", {}).get(commit)
+    if check is None:
+        raise Refused("run `check-changes` for this exact commit before gating it; no record shows its changed paths were checked against the protected paths", 2)
+    if not check["passed"]:
+        raise Refused("`check-changes` found protected evaluator files changed in this commit; it cannot be gated", 4)
     ref = run["best_gate_score"]
     delta, passed = _improves(run, score, ref)
     run["gate_queries"] += 1
@@ -801,6 +834,9 @@ def cmd_conclude(args):
         raise Refused("open a conclude checkpoint and record the person's decision to stop before concluding", 3)
     if not run["final_assessment"]:
         raise Refused("record the final assessment (`final-assess`), or declare that no untouched set exists", 2)
+    fa = run["final_assessment"]
+    if not fa.get("declared_unavailable") and fa.get("commit") != run["best_commit"]:
+        raise Refused("the final assessment scored a commit other than the current best; the best changed after it was recorded. Start a new run, since the untouched set cannot be used a second time.", 2)
     best = tree["nodes"][run["best_node"]]
     if best["id"] == "n0":
         note = "no candidate passed the gate; the baseline stays the best"

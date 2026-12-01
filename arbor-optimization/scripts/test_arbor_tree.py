@@ -50,12 +50,13 @@ class Run:
         self.call("approve", data={
             "approved_by_person": True, "outbound_calls_reviewed": [],
             "dev_command": "python3 eval/score.py --split dev", "test_command": "python3 eval/score.py --split test"})
-        self.call("noise", data={"scores": [10.0, 10.2, 9.8, 10.1], "ceiling": 20.0, "smallest_worthwhile_gain": 1.0})
+        self.call("noise", data={"evaluator": "held_out", "scores": [10.0, 10.2, 9.8, 10.1], "ceiling": 20.0, "smallest_worthwhile_gain": 1.0})
         self.call("baseline", data={"gate_score": 10.0, "commit": C1})
 
     def candidate(self, hypothesis="add a filter", dev=12.0, commit=C2):
         self.call("add-node", "--parent", "n0", data={"hypothesis": hypothesis})
         self.call("set-evidence", "--node", "n1", data={"dev_score": dev, "result": "ok", "commit": commit, "insight": "x"})
+        self.call("check-changes", data={"commit": commit, "base_commit": C1, "changed_paths": ["src/model.py"]})
 
 
 class ArborTreeTests(unittest.TestCase):
@@ -124,7 +125,7 @@ class ArborTreeTests(unittest.TestCase):
         r.call("check-changes", data={"commit": C2, "changed_paths": ["src/model.py"]})
         out = r.call("check-changes", data={"commit": C2, "changed_paths": ["src/model.py", "eval/score.py"]}, expect=4)
         self.assertIn("eval/score.py", out)
-        out = r.call("check-changes", data={"commit": C2, "changed_paths": ["pyproject.toml", ".github/workflows/x.yml"]})
+        out = r.call("check-changes", data={"commit": C3, "changed_paths": ["pyproject.toml", ".github/workflows/x.yml"]})
         self.assertIn("pyproject.toml", out)
 
     def test_the_noise_floor_is_needed_and_sets_the_margin(self):
@@ -133,8 +134,8 @@ class ArborTreeTests(unittest.TestCase):
         r.call("approve", data={"approved_by_person": True, "outbound_calls_reviewed": [],
                                 "dev_command": "python3 eval/score.py --split dev", "test_command": "python3 eval/score.py --split test"})
         r.call("baseline", data={"gate_score": 10.0, "commit": C1}, expect=2)
-        r.call("noise", data={"scores": [1.0, 2.0]}, expect=1)
-        out = r.call("noise", data={"scores": [10.0, 10.2, 9.8, 10.1], "ceiling": 10.5, "smallest_worthwhile_gain": 0.1})
+        r.call("noise", data={"evaluator": "held_out", "scores": [1.0, 2.0]}, expect=1)
+        out = r.call("noise", data={"evaluator": "held_out", "scores": [10.0, 10.2, 9.8, 10.1], "ceiling": 10.5, "smallest_worthwhile_gain": 0.1})
         self.assertIn("WARNING", out)
 
     def test_the_gate_uses_a_margin_and_the_recorded_commit(self):
@@ -146,6 +147,7 @@ class ArborTreeTests(unittest.TestCase):
         self.assertIn("REJECTED", out)
         r.call("add-node", "--parent", "n0", data={"hypothesis": "second"})
         r.call("set-evidence", "--node", "n2", data={"dev_score": 13, "commit": C3})
+        r.call("check-changes", data={"commit": C3, "changed_paths": ["src/b.py"]})
         out = r.call("merge", "--node", "n2", data={"test_score": 13.0, "commit": C3})
         self.assertIn("PASSED", out)
         self.assertIn("beats the best", out)
@@ -268,11 +270,98 @@ class ArborTreeTests(unittest.TestCase):
         r.call("init", data=r.spec(test_eval=None))
         r.call("approve", data={"approved_by_person": True, "outbound_calls_reviewed": [],
                                 "dev_command": "python3 eval/score.py --split dev"})
-        r.call("noise", data={"scores": [1.0, 1.1, 0.9]})
+        r.call("noise", data={"evaluator": "dev", "scores": [1.0, 1.1, 0.9]})
         r.call("baseline", data={"gate_score": 1.0, "commit": C1})
         r.call("add-node", "--parent", "n0", data={"hypothesis": "h"})
         r.call("set-evidence", "--node", "n1", data={"dev_score": 5, "commit": C2})
+        r.call("check-changes", data={"commit": C2, "changed_paths": ["src/a.py"]})
         r.call("merge", "--node", "n1", data={"test_score": 5, "commit": C2}, expect=2)
+
+    def test_conclude_refuses_a_final_assessment_of_a_commit_that_is_not_the_best(self):
+        r = Run(self)
+        r.ready()
+        r.candidate()
+        r.call("merge", "--node", "n1", data={"test_score": 12.0, "commit": C2})
+        r.call("final-assess", data={"score": 12.1, "commit": C2, "untouched": True})
+        # a later gate cannot replace the best once the assessment exists
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "second"})
+        r.call("set-evidence", "--node", "n2", data={"dev_score": 20, "commit": C3})
+        r.call("check-changes", data={"commit": C3, "changed_paths": ["src/b.py"]})
+        out = r.call("merge", "--node", "n2", data={"test_score": 20.0, "commit": C3}, expect=2)
+        self.assertIn("final assessment is already recorded", out)
+        # and a state edited to the stale case is still refused at conclude
+        path = r.run_dir / "run.json"
+        run = json.loads(path.read_text())
+        run["best_commit"], run["best_node"] = C3, "n2"
+        path.write_text(json.dumps(run))
+        tpath = r.run_dir / "tree.json"
+        tree = json.loads(tpath.read_text())
+        tree["nodes"]["n2"]["status"] = "merged"
+        tpath.write_text(json.dumps(tree))
+        r.call("checkpoint", "--kind", "conclude", data={"summary": "done"})
+        r.call("resolve", data={"decision": "stop", "person_reply": "stop"})
+        out = r.call("conclude", expect=2)
+        self.assertIn("other than the current best", out)
+
+    def test_a_declared_unavailable_assessment_still_blocks_a_later_merge(self):
+        r = Run(self)
+        r.ready()
+        r.candidate()
+        r.call("final-assess", data={"declared_unavailable": True, "reason": "no spare cases"})
+        r.call("merge", "--node", "n1", data={"test_score": 12.0, "commit": C2}, expect=2)
+
+    def test_a_zero_margin_is_refused(self):
+        r = Run(self)
+        r.call("init", data=r.spec(min_gain=0), expect=1)
+        r.call("init", data=r.spec(min_gain=None), expect=1)
+        spec = r.spec()
+        del spec["min_gain"]
+        r.call("init", data=spec, expect=1)
+        r.call("init", data=r.spec(min_gain=0.05))
+        r.call("approve", data={"approved_by_person": True, "outbound_calls_reviewed": [],
+                                "dev_command": "python3 eval/score.py --split dev", "test_command": "python3 eval/score.py --split test"})
+        out = r.call("noise", data={"evaluator": "held_out", "scores": [5.0, 5.0, 5.0]})
+        self.assertIn("no spread", out)
+        r.call("baseline", data={"gate_score": 5.0, "commit": C1})
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "h"})
+        r.call("set-evidence", "--node", "n1", data={"dev_score": 5, "commit": C2})
+        r.call("check-changes", data={"commit": C2, "changed_paths": ["src/a.py"]})
+        out = r.call("merge", "--node", "n1", data={"test_score": 5.0001, "commit": C2})
+        self.assertIn("REJECTED", out)
+        # a state with a zero margin (edited by hand) is refused outright
+        path = r.run_dir / "run.json"
+        run = json.loads(path.read_text())
+        run["min_gain"] = 0.0
+        path.write_text(json.dumps(run))
+        r.call("merge", "--node", "n1", data={"test_score": 5.0001, "commit": C2}, expect=2)
+
+    def test_noise_must_name_its_evaluator_and_scale_dev_repeats(self):
+        r = Run(self)
+        r.call("init", data=r.spec())
+        r.call("noise", data={"scores": [1.0, 1.1, 0.9]}, expect=1)
+        r.call("noise", data={"evaluator": "dev", "scores": [1.0, 1.1, 0.9]}, expect=1)
+        r.call("noise", data={"evaluator": "dev", "gate_scale": 0.5, "scores": [1.0, 1.1, 0.9]}, expect=1)
+        r.call("noise", data={"evaluator": "dev", "gate_scale": 2.0, "scores": [1.0, 1.1, 0.9]})
+        scaled = json.loads((r.run_dir / "run.json").read_text())["noise_floor"]
+        r.call("noise", data={"evaluator": "held_out", "scores": [1.0, 1.1, 0.9]})
+        plain = json.loads((r.run_dir / "run.json").read_text())["noise_floor"]
+        self.assertAlmostEqual(scaled, 2 * plain, places=4)
+        r2 = Run(self)
+        r2.call("init", data=r2.spec(test_eval=None))
+        r2.call("noise", data={"evaluator": "held_out", "scores": [1.0, 1.1, 0.9]}, expect=1)
+
+    def test_merge_needs_a_passing_check_changes_for_the_exact_commit(self):
+        r = Run(self)
+        r.ready()
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "h"})
+        r.call("set-evidence", "--node", "n1", data={"dev_score": 12, "commit": C2})
+        out = r.call("merge", "--node", "n1", data={"test_score": 15.0, "commit": C2}, expect=2)
+        self.assertIn("check-changes", out)
+        r.call("check-changes", data={"commit": C2, "changed_paths": ["eval/score.py"]}, expect=4)
+        r.call("merge", "--node", "n1", data={"test_score": 15.0, "commit": C2}, expect=4)
+        # a later clean list for the same failed commit is not believed
+        r.call("check-changes", data={"commit": C2, "changed_paths": ["src/a.py"]}, expect=4)
+        r.call("merge", "--node", "n1", data={"test_score": 15.0, "commit": C2}, expect=4)
 
     def test_state_files_are_private(self):
         r = Run(self)

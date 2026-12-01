@@ -2,7 +2,7 @@
 
 ## The held-out gate
 
-A candidate becomes the best only when its held-out score beats the current best by more than the margin. The margin is the larger of the measured noise floor and the agreed minimum gain. The gate is a statement about one commit, so it scores the exact hash recorded on the node, in a fresh worktree, with the evaluator from the pinned copy. Run `check-evaluator` and `check-changes` before it. If the evaluator or a protected path changed, stop.
+A candidate becomes the best only when its held-out score beats the current best by more than the margin. The margin is the larger of the measured noise floor and the agreed minimum gain. The gate is a statement about one commit, so it scores the exact hash recorded on the node, in a fresh worktree, with the evaluator from the pinned copy. Run `check-evaluator` and `check-changes` for that commit before it; `merge` refuses a commit with no passing `check-changes` record. The margin is never zero: `min_gain` must be positive. If the evaluator or a protected path changed, stop.
 
 Do not read the gate as a significance test. It is a noise-aware margin on a single set. Repeated queries make the set selection data, so each is counted, a separate final assessment is recorded once on data no query touched, and the report says how many queries were made. When no untouched set exists, the report says the result was selected by repeated gate feedback.
 
