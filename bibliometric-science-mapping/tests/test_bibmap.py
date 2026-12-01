@@ -41,6 +41,23 @@ class Merge(unittest.TestCase):
         self.assertEqual(r["merged_records"], 7)
         self.assertEqual(r["same_title_year_different_doi_kept_apart"], 1)
 
+    def test_duplicates_within_database_reported(self):
+        r = self.report
+        self.assertEqual(r["duplicates_within_database"], {"wos": 0, "scopus": 0})
+        self.assertEqual(sum(r["input_records"].values()) - sum(r["duplicates_within_database"].values())
+                         - r["matched_across_databases"], r["merged_records"])
+        dup = os.path.join(self.tmp.name, "dup.csv")
+        with open(os.path.join(FX, "scopus_invented.csv"), encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+        with open(dup, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines + [lines[1]]) + "\n")
+        out = os.path.join(self.tmp.name, "d.csv")
+        r2 = json.loads(run("merge", "--scopus", dup, "--out", out).stdout)
+        self.assertEqual(r2["input_records"], {"scopus": 7})
+        self.assertEqual(r2["duplicates_within_database"], {"scopus": 1})
+        self.assertEqual(r2["merged_records"], 6)
+        self.assertEqual(r2["input_records"]["scopus"] - 1 - r2["matched_across_databases"], r2["merged_records"])
+
     def test_doi_normalised_and_max_citations(self):
         by = {r["doi"]: r for r in rows(self.out) if r["doi"]}
         self.assertIn("10.1000/toy.002", by)

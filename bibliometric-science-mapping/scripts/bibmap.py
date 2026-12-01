@@ -157,8 +157,14 @@ def cmd_merge(args):
     out_rows = []
     unique = Counter()
     both = 0
+    within_dups = Counter({d: 0 for d in in_counts})
+    cross_matches = 0
     for g in groups:
-        dbs = sorted({r["db"] for r in g["recs"]})
+        per_db = Counter(r["db"] for r in g["recs"])
+        for d, n in per_db.items():
+            within_dups[d] += n - 1
+        cross_matches += len(per_db) - 1
+        dbs = sorted(per_db)
         if len(dbs) == 1:
             unique[dbs[0]] += 1
         else:
@@ -186,6 +192,8 @@ def cmd_merge(args):
 
     report = {
         "input_records": dict(in_counts),
+        "duplicates_within_database": dict(within_dups),
+        "matched_across_databases": cross_matches,
         "merged_records": len(out_rows),
         "in_both_databases": both,
         "only_in": dict(unique),
@@ -193,6 +201,8 @@ def cmd_merge(args):
         "share_missing_doi": {d: share_empty(d, "doi") for d in in_counts},
         "share_missing_keywords": {d: share_empty(d, "keywords") for d in in_counts},
         "share_missing_year": {d: share_empty(d, "year") for d in in_counts},
+        "arithmetic": "input_records minus duplicates_within_database minus "
+                      "matched_across_databases equals merged_records.",
         "note": "Overlap is measured on DOI, then on normalised title and year. "
                 "Records with neither can only be matched by hand.",
     }

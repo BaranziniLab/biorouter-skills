@@ -66,7 +66,7 @@ before counting, or counts are inflated and networks split.
 5. **Choose, per field, which source wins** and write it down. A reasonable default: the larger
    citation count is shown with its source, keywords come from the record that has them, and the
    source of every merged record is kept.
-6. **Report the overlap**: records in both, only in one, and the share of each missing key fields.
+6. **Report the overlap**: duplicates removed within each database, records matched across databases, records in both, only in one, and the share of each missing key fields. Input minus within-database duplicates minus cross-database matches equals the merged count.
    The overlap is itself a coverage result.
 7. **Do not merge citation counts as if they were additive.** Each database counts citations from
    its own universe. Use one source's counts in one analysis, or keep them in separate columns.
