@@ -4,10 +4,11 @@ description: "Use when developing R packages that need to handle errors, warning
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
-  origin: "adapted"
+  version: "1.0.1"
+  origin: "third-party"
   upstream: "jsperger/llm-r-skills/skills/rlang-conditions@7a10126fafd6d19b340da2661c7559b120264ffb"
-  upstream_licence: "MIT"
+  credit: "From llm-r-skills by John Sperger (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from jsperger/llm-r-skills (skills/rlang-conditions, commit 7a10126fafd6), MIT. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); body text kept as published. See LICENSE-UPSTREAM. -->

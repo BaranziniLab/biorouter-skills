@@ -1,33 +1,18 @@
 # Search Strategies
 
-Google Scholar and PubMed query construction: operators, field tags, MeSH terms,
+OpenAlex and PubMed query construction: operators, field tags, MeSH terms,
 date and publication-type filters, and worked query examples.
 
 ## Search Strategies
 
-### Google Scholar Best Practices
+### OpenAlex Search
 
-Use [Google Scholar's documented search controls](https://scholar.google.com/intl/en/scholar/help.html):
-quoted titles/phrases, `author:`, exclusion terms, and the Advanced Search
-publication/title/date fields. Use year controls or script arguments rather
-than `2020..2024`; Scholar does not offer a global `sort:citations` operator.
-Citation counts reflect age, field, and database coverage; they are discovery
-signals, not evidence-quality thresholds.
+Use a focused topic query and apply year or work-type filters as needed.
 
 ```bash
-# Find recent reviews; examples are illustrative searches.
-python scripts/search_google_scholar.py 'CRISPR review' --year-start 2023 --year-end 2024
-
-# Author and topic
-python scripts/search_google_scholar.py 'author:Church "synthetic biology"'
-
-# Citation sorting applies only to the retrieved sample.
-python scripts/search_google_scholar.py '"deep learning"' \
-  --year-start 2012 --year-end 2015 --sort-by citations --limit 50
+python scripts/search_openalex.py 'sleep and memory' \
+  --year-start 2023 --year-end 2024 --type review
 ```
-
-For global citation-count ordering over API search matches, use the bundled
-OpenAlex client (`--sort-by citations`); document the different database coverage.
 
 ### PubMed Best Practices
 

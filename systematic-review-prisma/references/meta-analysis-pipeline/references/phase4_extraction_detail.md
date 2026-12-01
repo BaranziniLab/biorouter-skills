@@ -79,8 +79,8 @@ The failure it prevents: an AI-drafted directive presents a study as a two-arm c
 #### 4.0.1 AI-assisted extraction suggestions (optional, suggestions not decisions)
 
 To scaffold (not replace) manual extraction from a full-text paper, use the
-deterministic helper `scripts/extract_assist.py`. It scans a Markdown full text
-(e.g. `/fulltext-retrieval`'s PDF→MD output) for schema-defined fields and emits
+deterministic helper `scripts/extract_assist.py`. It scans local full-text Markdown
+with page markers for schema-defined fields and emits
 **candidate values, each with a `source_page_ref` and a verbatim source quote** —
 the extraction-stage analog of the screening-stage `ai_pre_screening_template.py`.
 
