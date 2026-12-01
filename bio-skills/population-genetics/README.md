@@ -2,7 +2,7 @@
 
 ## Overview
 
-Decision-grade population and statistical genetics from genotypes: allele-aware data management and QC, linkage disequilibrium, population structure, single-variant and rare-variant association, and selection scans. The category emphasizes the choices that silently change results - effect-allele bookkeeping, FST estimator and aggregation, PC-covariates vs mixed models, the mask that defines a gene-based test, and the demography confound in selection statistics.
+Decision-grade population and statistical genetics from genotypes (research use only): allele-aware data management and QC, linkage disequilibrium, population structure, single-variant and rare-variant association, and selection scans. The category emphasizes the choices that silently change results - effect-allele bookkeeping, FST estimator and aggregation, PC-covariates vs mixed models, the mask that defines a gene-based test, and the demography confound in selection statistics.
 
 **Tool type:** mixed | **Primary tools:** PLINK 1.9/2.0, BOLT-LMM, SAIGE, regenie, ADMIXTURE, smartpca, SKAT, scikit-allel
 
@@ -17,6 +17,7 @@ Decision-grade population and statistical genetics from genotypes: allele-aware 
 | rare-variant-association | Gene/region-based aggregation: burden, SKAT, SKAT-O, ACAT, STAAR via SAIGE-GENE+/regenie/SKAT R, with variant masks (functional class x MAF) as the hypothesis |
 | selection-statistics | SFS-based (Tajima's D, Fay-Wu H), haplotype-based (iHS, XP-EHH, nSL, H12), and differentiation-based (FST, PBS) scans, with the demography confound and polarization requirements |
 | scikit-allel-analysis | Python array-based population genetics (GenotypeArray/AlleleCountsArray), accessibility-masked diversity, ratio-of-sums FST and f-statistics, dask/zarr scaling, sgkit successor |
+| prs-reporting-gate | Written for Biorouter: a deterministic gate on ONE computed polygenic score and ONE person (ancestry match, sample overlap, reporting limits, no clinical use) that returns SUPPORTED, RAW_ONLY or ABSTAIN before any percentile is shown; research use only |
 
 ## Method Selection
 
@@ -27,6 +28,7 @@ Decision-grade population and statistical genetics from genotypes: allele-aware 
 | Rare-variant signal | single carriers underpowered per-variant -> aggregate by gene/region; burden (one direction) vs SKAT (mixed) vs SKAT-O (unknown) | rare-variant-association |
 | Differentiation estimate | combine per-SNP FST as ratio-of-averages; Hudson under sample-size asymmetry | population-structure, scikit-allel-analysis |
 | Selection scan | incomplete/ongoing sweep -> iHS/nSL; fixed/near-fixed -> XP-EHH/Rsb; always use empirical outliers + multiple signals | selection-statistics |
+| Showing a polygenic score percentile for one person | percentile needs a stable ancestry placement, an evaluation in that group, no sample overlap and a reference that does not drive the answer; otherwise show the raw score or nothing | prs-reporting-gate |
 | Variant set for PCA/relatedness | LD-prune and exclude long-range-LD regions by coordinate first | linkage-disequilibrium, plink-basics |
 
 ## Example Prompts
@@ -42,6 +44,7 @@ Decision-grade population and statistical genetics from genotypes: allele-aware 
 - "Build LoF and LoF+missense masks and run SAIGE-GENE+ across genes"
 - "Compute iHS and XP-EHH and explain which sweeps each detects"
 - "Calculate accessibility-masked nucleotide diversity in windows with scikit-allel"
+- "May I show this polygenic score percentile for this person, given their ancestry and the cohorts the score was built on?"
 
 ## Requirements
 
