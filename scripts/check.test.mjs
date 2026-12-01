@@ -255,3 +255,13 @@ test('a superseded component keeps its folder only as the generated redirect stu
     ['components:inactive-two:gamma'],
   );
 });
+
+test('a_real_stub_has_the_shape_the_app_reads', () => {
+  // The app (J-P06, skill_catalog.rs) carries a saved choice from the stub's
+  // `name` to the target named in `metadata.status`, so both must be exact.
+  const file = new URL('../bio-skills/machine-learning/causal-ml-dml/SKILL.md', import.meta.url);
+  const text = fs.readFileSync(file, 'utf8');
+  assert.match(text, /^name: machine-learning-causal-ml-dml$/m);
+  assert.match(text, /^ {2}status: "superseded_by:causal-heterogeneity-policy-learning"$/m);
+  assert.match(text, /^description: "Moved: /m);
+});
