@@ -112,8 +112,8 @@ and the date.
   scientific resources by domain. They are pointers: confirm the page is still public and read each
   resource's own card; being listed there is not a review.
 - `references/kaggle-read-only.md` covers Kaggle datasets and models, read only.
-- For papers cited by a model card, `citation-temporal-integrity`; for benchmark code,
-  `replication-package-audit`; for how a claim relates to its evidence, `claim-evidence-integrity`.
+- For papers cited by a model card and for how a claim relates to its evidence,
+  `claim-evidence-integrity`; for benchmark code, `replication-package-audit`.
 
 ## Guides in this skill
 
