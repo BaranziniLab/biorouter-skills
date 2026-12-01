@@ -1,0 +1,139 @@
+Third-party notices for the Biorouter skill "ml-experiment-campaign"
+============================================================
+
+SKILL.md, most of the scripts, the tests, the examples and the harness lessons are
+Biorouter-written text and code, Copyright 2026 Baranzini Lab, University of
+California, San Francisco, licensed under the Apache License, Version 2.0.
+
+Three upstream projects supplied structure, wording or code that was rewritten
+for Biorouter. Each is MIT-licensed; its copyright line and licence text follow.
+
+- references/plan-and-claims.md, references/review-before-gpu-time.md,
+  references/execution-and-monitoring.md, references/ablations-and-sweeps.md and
+  the constants of scripts/plan_check.py
+  Source: https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/da5ccc2a6bdf560631c0236c4902797a5a30c37a (skills/experiment-plan, skills/experiment-bridge, skills/ablation-planner, skills/monitor-experiment, skills/result-to-claim, skills/experiment-queue, skills/run-experiment and skills/shared-references/experiment-integrity.md)
+  Licence: MIT
+  Copyright: Copyright (c) 2026 wanshuiyin
+  Changes: rewritten and reorganised as guidance for an agent working with a
+  person on their own compute. The reviewer routing, the vendor model and
+  effort settings, the notification hooks, the screen-session and remote
+  login commands and the rule to keep going without asking are not carried
+  over. Every submission needs approval of the exact command; failures from the
+  environment go back to the person; monitoring runs only on agreed,
+  machine-checkable stop rules and never ends a job outside them; the
+  evaluation types, the repair budget, the milestone gates and the claim
+  ceilings are kept in Biorouter's words and checked by a script.
+
+- references/records-and-reports.md
+  Source: https://github.com/Galaxy-Dawn/claude-scholar/tree/1cb9760c21f5075e30d69592edb3e7c8d4d907e1 (skills/results-report and skills/results-analysis)
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Gaorui Zhang
+  Changes: the report sections, the decision-oriented closing, the statistical
+  completeness rules and the unit-of-analysis rules are rewritten in English
+  prose for ML campaigns. The normality and variance pre-tests, the note
+  vault conventions and the file naming scheme are dropped; a paired
+  comparison with a seed spread, a bootstrap interval and Holm adjustment are
+  added.
+
+- references/tool-selection-comparison.md and scripts/record_run.py
+  Source: https://github.com/glebis/claude-skills/tree/6ad40256007c8085389440616fb3bfdc63cdbe61 (research-to-integration)
+  Licence: MIT
+  Copyright: Copyright (c) 2025-2026 Gleb Kalinin
+  Changes: the contract-first comparison, the evidence labels and the delivery
+  contract are shortened and rewritten; running candidate code now needs a
+  sandbox or a per-item approval whatever the autonomy setting; settings may
+  only lower limits; data that must stay inside is kept on approved compute
+  with the network off. The recorder adds signal handling that stops the whole
+  process group, a sweep and kill of survivors after every exit, an isolated
+  home and cache environment, a resolved first word with batch files refused,
+  a log size cap and minimal printed output.
+
+Ideas only. No text or code from these was copied; they are credited in
+PROVENANCE.md and carry no licence obligation here:
+  Orchestra-Research/AI-Research-SKILLs (MIT, Copyright (c) 2025 Claude AI
+  Research Skills Contributors): the method of a fast run loop and a slower
+  reflection loop, a protocol written before the run, confirmatory and
+  exploratory labels, and a findings file with lessons.
+  ChenLiu-1996/figures4papers (CC BY-NC 4.0): showing a post-training curve per
+  method against a dashed starting-model reference line.
+  jihe520/MathModelAgent (no licence; personal use only): how a pipeline can
+  turn a retry limit, a lenient parse or a failed summary into something that
+  looks like a result.
+
+------------------------------------------------------------
+MIT licence (applies to: ARIS)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 wanshuiyin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: claude-scholar)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Gaorui Zhang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: research-to-integration)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

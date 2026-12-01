@@ -1,0 +1,105 @@
+{
+  "title": "Gated adapter for few-shot variant-effect prediction (invented example)",
+  "frozen_at": "example-commit-0000000, 2026-12-01",
+  "budget_gpu_hours": 40,
+  "claims": [
+    {
+      "id": "C1",
+      "text": "The gated adapter improves AUROC over the strongest baseline on the held-out gene families.",
+      "minimum_evidence": "A paired gain of at least 0.02 AUROC over the baseline on at least 8 of 10 held-out families, with a gap larger than the seed spread.",
+      "failure_reading": "If the gain is under 0.01 or inside the seed spread, the adapter is not worth its complexity on this task."
+    },
+    {
+      "id": "C2",
+      "text": "The gate is what produces the gain.",
+      "minimum_evidence": "Removing the gate loses at least half of the gain from C1.",
+      "failure_reading": "If the ungated adapter matches the gated one, the gate is decoration and C1 is about the adapter."
+    }
+  ],
+  "anti_claim": "The gain comes from the extra parameters of the adapter, not from the gate.",
+  "blocks": [
+    {
+      "id": "B1",
+      "kind": "anchor",
+      "claim": "C1",
+      "priority": "must",
+      "eval_type": "real_gt",
+      "ground_truth_source": "the dataset's labels and its official evaluation script",
+      "success_criterion": "paired AUROC gain of 0.02 or more on 8 of 10 families",
+      "failure_interpretation": "no worthwhile gain on the target task",
+      "gpu_hours": 12,
+      "seeds": 3
+    },
+    {
+      "id": "B2",
+      "kind": "deletion_study",
+      "claim": "C2",
+      "priority": "must",
+      "eval_type": "real_gt",
+      "ground_truth_source": "the dataset's labels and its official evaluation script",
+      "success_criterion": "the ungated variant keeps under half of the gain",
+      "failure_interpretation": "the gate is not the source of the gain",
+      "gpu_hours": 10,
+      "seeds": 3
+    },
+    {
+      "id": "B3",
+      "kind": "necessity_check",
+      "claim": "C2",
+      "priority": "must",
+      "eval_type": "real_gt",
+      "ground_truth_source": "the dataset's labels and its official evaluation script",
+      "simpler_alternative": "a parameter-matched plain adapter with no gate",
+      "success_criterion": "the gated adapter beats the plain adapter with the same parameter count",
+      "failure_interpretation": "the structure adds nothing beyond parameters",
+      "gpu_hours": 8,
+      "seeds": 3
+    },
+    {
+      "id": "B4",
+      "kind": "failure_analysis",
+      "claim": "C1",
+      "priority": "nice",
+      "eval_type": "real_gt",
+      "ground_truth_source": "the dataset's labels",
+      "success_criterion": "errors by family and by variant type are tabulated and a sample is read",
+      "failure_interpretation": "unexplained failures limit what can be claimed",
+      "gpu_hours": 2,
+      "seeds": 1
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "goal": "sanity: metric on a trivial case, one small overfit",
+      "gate": "AUROC of a constant predictor is 0.5 and a tiny set is overfit",
+      "blocks": []
+    },
+    {
+      "id": "M1",
+      "goal": "reproduce the strongest baseline",
+      "gate": "within the tolerance below, else stop",
+      "tolerance": "within 0.01 AUROC of the earlier measured value",
+      "reference": "0.812 AUROC measured in the lab's previous run (invented number)",
+      "blocks": []
+    },
+    {
+      "id": "M2",
+      "goal": "main run",
+      "gate": "results written for all seeds; failures listed",
+      "blocks": [
+        "B1"
+      ]
+    },
+    {
+      "id": "M3",
+      "goal": "ablations",
+      "gate": "each ablation has its predicted outcome written first",
+      "blocks": [
+        "B2",
+        "B3",
+        "B4"
+      ]
+    }
+  ]
+}
