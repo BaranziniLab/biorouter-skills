@@ -240,6 +240,22 @@ def _live(run):
             f"a {cp['kind']} checkpoint is open ({cp['summary']}). Ask the person, then record the reply with `resolve`.", 3)
 
 
+def _working(run):
+    """Guard for commands that start or extend search work: live, not stopped, setup gate met."""
+    _live(run)
+    if run.get("stopped"):
+        raise Refused("the person chose to stop at a checkpoint. Do no further search work; to carry on, open a checkpoint and record a continue or change reply with `resolve`, or wrap up with a conclude checkpoint.", 2)
+    if not run.get("approval"):
+        raise Refused("the setup gate is not met: the person has not approved the evaluator (`approve`)", 2)
+    problems = _check_evaluator(run)
+    if problems:
+        raise Refused("; ".join(problems), 4)
+    if run.get("noise_floor") is None:
+        raise Refused("the setup gate is not met: measure the noise floor first (`noise`)", 2)
+    if not run.get("baseline"):
+        raise Refused("the setup gate is not met: record the baseline first (`baseline`)", 2)
+
+
 def _wall_hours(run):
     return (time.time() - run["created_at"]) / 3600.0
 
@@ -343,7 +359,7 @@ def cmd_init(args):
         "cycles_used": 0, "spend": 0.0, "gate_queries": 0,
         "approval": None, "noise_floor": None, "noise": None, "change_checks": {},
         "baseline": None, "best_node": None, "best_commit": None, "best_gate_score": None,
-        "final_assessment": None, "pending_checkpoint": None, "checkpoints": [],
+        "final_assessment": None, "pending_checkpoint": None, "stopped": False, "checkpoints": [],
         "concluded": False, "created_at": now,
     }
     tree = {"_counter": 0, "root": "n0", "nodes": {"n0": _new_node("n0", None, 0, objective, "root")}}
@@ -541,7 +557,7 @@ def cmd_executor_view(args):
 
 def cmd_add_node(args):
     run, tree = _state(args.run_dir)
-    _live(run)
+    _working(run)
     parent = _node(tree, args.parent)
     if parent["status"] == "pruned":
         raise Refused("that parent is pruned", 1)
@@ -653,7 +669,7 @@ def cmd_spend(args):
 
 def cmd_cycle(args):
     run, _ = _state(args.run_dir)
-    _live(run)
+    _working(run)
     problem = _limit_problem(run)
     if problem:
         raise Refused(f"STOP: {problem}. Report and ask the person; a higher limit is a budget-change checkpoint.", 2)
@@ -709,6 +725,10 @@ def cmd_resolve(args):
     if cp["kind"] == "conclude" and decision == "stop":
         record["provisional_review_accepted"] = data.get("provisional_review_accepted") is True
     run["checkpoints"].append(record)
+    if decision == "stop" and cp["kind"] != "conclude":
+        run["stopped"] = True
+    elif decision in ("continue", "change"):
+        run["stopped"] = False
     run["pending_checkpoint"] = None
     _save(_paths(args.run_dir)[1], run)
     _log(args.run_dir, "checkpoint_close", kind=cp["kind"], decision=decision)
@@ -749,6 +769,8 @@ def cmd_review(args):
 def cmd_merge(args):
     run, tree = _state(args.run_dir)
     _live(run)
+    if run.get("stopped"):
+        raise Refused("the person chose to stop at a checkpoint; nothing is promoted until a continue or change reply is recorded", 2)
     problems = _check_evaluator(run)
     if problems:
         _log(args.run_dir, "evaluator_changed", problems=problems)

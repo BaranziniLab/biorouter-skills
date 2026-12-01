@@ -106,8 +106,8 @@ class ArborTreeTests(unittest.TestCase):
         run["dev_eval"]["command"] = "python3 evil.py"
         (r.run_dir / "run.json").write_text(json.dumps(run))
         r.call("check-evaluator", expect=4)
-        r.call("cycle", expect=0)
-        r.candidate()
+        r.call("cycle", expect=4)
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "h"}, expect=4)
         r.call("merge", "--node", "n1", data={"test_score": 99, "commit": C2}, expect=4)
 
     def test_approval_refuses_unconfirmed_or_mismatched_commands(self):
@@ -178,6 +178,32 @@ class ArborTreeTests(unittest.TestCase):
         r.call("cycle")
         out = r.call("cycle", expect=2)
         self.assertIn("cycle limit", out)
+
+    def test_a_persons_stop_at_a_checkpoint_blocks_further_work(self):
+        r = Run(self)
+        r.ready()
+        r.call("cycle")
+        r.call("cycle", expect=3)
+        r.call("resolve", data={"decision": "stop", "person_reply": "stop now"})
+        r.call("cycle", expect=2)
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "h"}, expect=2)
+        r.call("checkpoint", "--kind", "budget_change", data={"summary": "carry on?"})
+        r.call("resolve", data={"decision": "continue", "person_reply": "carry on"})
+        r.call("cycle")
+
+    def test_the_setup_gate_is_enforced_before_any_search_work(self):
+        r = Run(self)
+        r.call("init", data=r.spec())
+        r.call("cycle", expect=2)
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "h"}, expect=2)
+        r.call("approve", data={
+            "approved_by_person": True, "outbound_calls_reviewed": [],
+            "dev_command": "python3 eval/score.py --split dev", "test_command": "python3 eval/score.py --split test"})
+        r.call("cycle", expect=2)
+        r.call("noise", data={"evaluator": "held_out", "scores": [10.0, 10.2, 9.8, 10.1], "ceiling": 20.0, "smallest_worthwhile_gain": 1.0})
+        r.call("cycle", expect=2)
+        r.call("baseline", data={"gate_score": 10.0, "commit": C1})
+        r.call("cycle")
 
     def test_spend_over_the_limit_stops_further_cycles(self):
         r = Run(self)
