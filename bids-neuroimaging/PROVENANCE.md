@@ -16,7 +16,7 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: SKILL.md, scripts/bids_lint.py and its tests are written for Biorouter. The six reference pages are rewritten from the K-Dense bids skill (Yaroslav Halchenko, CC BY 4.0): reorganised, shortened and extended with a privacy and consent page and a pre-deposit checklist. The BIDS schema snapshot, the list of BIDS Extension Proposals, the schema updater and the long conversion-tool listings of the source were not taken.
+Changes for Biorouter: Made by the Baranzini Lab (Wanjun Gu, UCSF). SKILL.md, scripts/bids_lint.py and its tests are written for Biorouter. The six reference pages are rewritten from the K-Dense bids skill (Yaroslav Halchenko, CC BY 4.0): reorganised, shortened and extended with a privacy and consent page and a pre-deposit checklist. The BIDS schema snapshot, the list of BIDS Extension Proposals, the schema updater and the long conversion-tool listings of the source were not taken.
 
 ## References
 
@@ -24,7 +24,7 @@ Changes for Biorouter: SKILL.md, scripts/bids_lint.py and its tests are written 
 
 ## Contributors
 
-- Wanjun Gu, Baranzini Lab, UCSF: adapted it for Biorouter
+- Wanjun Gu, Baranzini Lab, UCSF: wrote and adapted it for Biorouter
 
 ## Licences
 

@@ -32,12 +32,21 @@ def parse_time(s: str) -> datetime:
     raise ValueError(f"unrecognised timestamp {s!r}; use ISO 8601 without a timezone suffix, or convert first")
 
 
-def step(t: datetime, freq: str) -> datetime:
+def month_length(year: int, month: int) -> int:
+    nxt = datetime(year + month // 12, month % 12 + 1, 1)
+    return (nxt - timedelta(days=1)).day
+
+
+def step(t: datetime, freq: str, day: int | None = None) -> datetime:
+    """Next grid point. For month-based grids the day of month is `day` (default: t's own),
+    clamped to the length of the target month, so a month-end series steps 31 Jan, 29 Feb, 31 Mar."""
     if freq in FIXED:
         return t + FIXED[freq]
     k = MONTHS[freq]
     m0 = t.year * 12 + (t.month - 1) + k
-    return t.replace(year=m0 // 12, month=m0 % 12 + 1)
+    year, month = m0 // 12, m0 % 12 + 1
+    d = min(day if day is not None else t.day, month_length(year, month))
+    return t.replace(year=year, month=month, day=d)
 
 
 def check(times: list[datetime], freq: str) -> dict:
@@ -53,10 +62,11 @@ def check(times: list[datetime], freq: str) -> dict:
     seen = set(ordered)
     if ordered and not problems_blocking(problems):
         t = ordered[0]
+        anchor = ordered[0].day
         while t <= ordered[-1]:
             if t not in seen:
                 missing.append(t)
-            t = step(t, freq)
+            t = step(t, freq, anchor)
         off = [x for x in ordered if not on_grid(x, ordered[0], freq)]
         if off:
             problems.append(f"{len(off)} timestamp(s) are off the {freq} grid, first {off[0].isoformat()}")
@@ -73,8 +83,9 @@ def on_grid(t: datetime, start: datetime, freq: str) -> bool:
     cur = start
     if freq in FIXED:
         return (t - start) % FIXED[freq] == timedelta(0)
+    anchor = start.day
     while cur < t:
-        cur = step(cur, freq)
+        cur = step(cur, freq, anchor)
     return cur == t
 
 
@@ -95,7 +106,11 @@ def main(argv=None) -> int:
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    res = check(times, args.freq)
+    try:
+        res = check(times, args.freq)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     if args.value_col:
         bad = 0
         for r in rows:

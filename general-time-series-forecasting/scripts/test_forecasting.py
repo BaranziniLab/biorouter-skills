@@ -254,6 +254,12 @@ class Intermittent(unittest.TestCase):
 
 
 class Grid(unittest.TestCase):
+    def test_month_end_dates_do_not_crash(self):
+        t = [datetime(2020, 1, 31), datetime(2020, 2, 29), datetime(2020, 3, 31), datetime(2020, 5, 31)]
+        res = cg.check(t, "MS")
+        self.assertEqual(res["missing"], ["2020-04-30T00:00:00"])
+        self.assertNotIn("off the", " ".join(res["problems"]))
+
     def test_month_start_grid(self):
         t = [datetime(2020, m, 1) for m in (1, 2, 3, 5)]
         res = cg.check(t, "MS")

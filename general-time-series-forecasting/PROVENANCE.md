@@ -17,7 +17,7 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: SKILL.md, the backtesting, interval, hierarchical, intermittent-demand and bounds references and the scripts are written for Biorouter. references/foundation-models.md and references/aeon.md are rewritten from the K-Dense timesfm-forecasting and aeon skills: reorganised, shortened, the TimesFM 3.0 loading code, hardware notes, helper CSV script and examples left out, and the aeon method catalogues left out. The scripts check_grid.py, backtest.py, tsmetrics.py, reconcile.py and intermittent.py contain no upstream code.
+Changes for Biorouter: Made by the Baranzini Lab (Wanjun Gu, UCSF). SKILL.md, the backtesting, interval, hierarchical, intermittent-demand and bounds references and the scripts are written for Biorouter. references/foundation-models.md and references/aeon.md are rewritten from the K-Dense timesfm-forecasting and aeon skills: reorganised, shortened, the TimesFM 3.0 loading code, hardware notes, helper CSV script and examples left out, and the aeon method catalogues left out. The scripts check_grid.py, backtest.py, tsmetrics.py, reconcile.py and intermittent.py contain no upstream code.
 
 ## References
 
@@ -30,7 +30,7 @@ Changes for Biorouter: SKILL.md, the backtesting, interval, hierarchical, interm
 
 ## Contributors
 
-- Wanjun Gu, Baranzini Lab, UCSF: adapted it for Biorouter
+- Wanjun Gu, Baranzini Lab, UCSF: wrote and adapted it for Biorouter
 
 ## Licences
 

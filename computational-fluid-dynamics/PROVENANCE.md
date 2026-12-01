@@ -17,7 +17,7 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: SKILL.md, verification-and-validation.md, mesh-and-wall-treatment.md, hemodynamics.md and the scripts are written for Biorouter. references/piv-comparison.md is rewritten from the K-Dense openpiv skill (call sequence kept, runner script and advanced-algorithms page left out, comparison with simulation added) and references/fluidsim.md from the K-Dense fluidsim skill (workflow only; its scripts, solver registry and installation notes left out).
+Changes for Biorouter: Made by the Baranzini Lab (Wanjun Gu, UCSF). SKILL.md, verification-and-validation.md, mesh-and-wall-treatment.md, hemodynamics.md and the scripts are written for Biorouter. references/piv-comparison.md is rewritten from the K-Dense openpiv skill (call sequence kept, runner script and advanced-algorithms page left out, comparison with simulation added) and references/fluidsim.md from the K-Dense fluidsim skill (workflow only; its scripts, solver registry and installation notes left out).
 
 ## References
 
@@ -27,7 +27,7 @@ Changes for Biorouter: SKILL.md, verification-and-validation.md, mesh-and-wall-t
 
 ## Contributors
 
-- Wanjun Gu, Baranzini Lab, UCSF: adapted it for Biorouter
+- Wanjun Gu, Baranzini Lab, UCSF: wrote and adapted it for Biorouter
 
 ## Licences
 
