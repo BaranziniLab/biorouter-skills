@@ -312,6 +312,14 @@
         {
           "id": "empirical-research-router",
           "boundary": "is the reproducibility gate at the end; empirical-research-router routes the whole analysis stage and calls this skill last"
+        },
+        {
+          "id": "scientific-manuscript-writing",
+          "boundary": "replication-package-audit verifies that a research package reruns and reproduces the paper’s results; scientific-manuscript-writing drafts and revises the paper"
+        },
+        {
+          "id": "manuscript-peer-review",
+          "boundary": "replication-package-audit checks whether code and data reproduce the reported results and whether reporting disclosures are complete; manuscript-peer-review evaluates the manuscript and drafts referee reports or responses to reviewers"
         }
       ],
       "source": {
@@ -29334,8 +29342,8 @@
           "boundary": "empirical-paper-submission-rr prepares social-science submissions and registered reports; manuscript-peer-review reviews manuscripts and answers reviewers"
         },
         {
-          "id": "open-science-review",
-          "boundary": "open-science-review checks data, code and preregistration openness; manuscript-peer-review assesses the science and writes the report"
+          "id": "replication-package-audit",
+          "boundary": "replication-package-audit checks whether code and data reproduce the reported results and whether reporting disclosures are complete; manuscript-peer-review evaluates the manuscript and drafts referee reports or responses to reviewers"
         }
       ],
       "notice_file": "LICENSE-UPSTREAM",
@@ -30791,6 +30799,10 @@
         {
           "id": "manuscript-peer-review",
           "boundary": "manuscript-peer-review assesses a finished manuscript and plans responses to reviewers; scientific-manuscript-writing drafts it"
+        },
+        {
+          "id": "replication-package-audit",
+          "boundary": "replication-package-audit verifies that a research package reruns and reproduces the paper’s results; scientific-manuscript-writing drafts and revises the paper"
         }
       ],
       "notice_file": "LICENSE-UPSTREAM",
