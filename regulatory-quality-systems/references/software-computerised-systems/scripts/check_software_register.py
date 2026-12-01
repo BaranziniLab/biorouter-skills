@@ -147,11 +147,13 @@ def validate(data: dict[str, Any]) -> tuple[list[dict[str, str]], dict[str, int]
             if not named(system.get(key)):
                 add("TEXT_REQUIRED", f"{p}.{key}", "requires non-placeholder text")
         roles = system.get("roles")
-        if not (isinstance(roles, list) and roles and all(r in ROLES for r in roles)):
+        if not (isinstance(roles, list) and roles
+                and all(isinstance(r, str) and r in ROLES for r in roles)):
             add("ROLE_INVALID", f"{p}.roles", f"non-empty list of: {', '.join(sorted(ROLES))}")
             roles = []
         for key in ("records_regulated", "electronic_signatures", "glp_study_data"):
-            if system.get(key) not in YES_NO:
+            value = system.get(key)
+            if not (isinstance(value, str) and value in YES_NO):
                 add("CHOICE_INVALID", f"{p}.{key}", "must be yes or no (fail closed: use yes when unsure)")
         if not named(system.get("classified_by")):
             add("CLASSIFIER_REQUIRED", f"{p}.classified_by",
@@ -179,7 +181,7 @@ def validate(data: dict[str, Any]) -> tuple[list[dict[str, str]], dict[str, int]
                     "research_only conflicts with regulated records or GLP study data")
         if USABILITY_ROLE in roles:
             cls = system.get("safety_class")
-            if cls not in CLASS_EXTRA:
+            if not (isinstance(cls, str) and cls in CLASS_EXTRA):
                 add("CHOICE_INVALID", f"{p}.safety_class", "must be A, B or C for device software")
             else:
                 if not named(system.get("safety_class_rationale")):
@@ -194,8 +196,14 @@ def validate(data: dict[str, Any]) -> tuple[list[dict[str, str]], dict[str, int]
             need(GLP_EXTRA, ev, f"{p}.evidence", "GLP study data")
         if system.get("records_regulated") == "yes":
             need(PART11_BASE, p11, f"{p}.part11_controls", "regulated electronic records")
-            if system.get("electronic_signatures") == "yes":
-                need(PART11_SIGNATURE, p11, f"{p}.part11_controls", "electronic signatures")
+        if system.get("electronic_signatures") == "yes":
+            # Signatures are checked on their own: a system that declares signatures is
+            # never passed because it did not also declare regulated records.
+            need(PART11_SIGNATURE, p11, f"{p}.part11_controls", "electronic signatures")
+            if system.get("records_regulated") == "no":
+                add("ROLE_CONFLICT", f"{p}.electronic_signatures",
+                    "signatures declared with records_regulated no; signed records are records, "
+                    "so confirm records_regulated (fail closed: use yes when unsure)")
     return findings, {"systems": len(systems)}
 
 
@@ -204,7 +212,12 @@ def main() -> int:
     parser.add_argument("input", help="register JSON file")
     parser.add_argument("--compact", action="store_true", help="emit compact JSON")
     args = parser.parse_args()
-    findings, metrics = validate(load(args.input))
+    try:
+        findings, metrics = validate(load(args.input))
+    except InputError:
+        raise
+    except Exception as exc:  # malformed shape: input refused (exit 2), never the gaps code
+        raise InputError(f"unexpected input shape: {type(exc).__name__}") from exc
     findings.sort(key=lambda f: (f["path"], f["code"], f["message"]))
     report = {
         "tool": "check_software_register",

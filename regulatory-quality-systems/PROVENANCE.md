@@ -17,11 +17,11 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: SKILL.md is written for Biorouter; edited: references/analytical-method-validation.md and references/iso-standards-readiness.md; 2 files renamed from their source names; written for Biorouter: references/software-computerised-systems.md, the guides device-software-lifecycle.md, electronic-records-and-validation.md, glp-computerised-systems.md and source-ledger.md under references/software-computerised-systems/references/, the register template under references/software-computerised-systems/assets/ and the script check_software_register.py under references/software-computerised-systems/scripts/ (structure and clause pointers only; no standard or guidance text is reproduced). Of 9686 lines taken from its sources, 9635 are kept unchanged and 51 changed.
+Changes for Biorouter: SKILL.md is written for Biorouter; edited: references/analytical-method-validation.md and references/iso-standards-readiness.md; 2 files renamed from their source names; written for Biorouter: references/software-computerised-systems.md, the guides device-software-lifecycle.md, electronic-records-and-validation.md, glp-computerised-systems.md and source-ledger.md under references/software-computerised-systems/references/, the register template under references/software-computerised-systems/assets/ and the script check_software_register.py under references/software-computerised-systems/scripts/ (structure and clause pointers only; no standard or guidance text is reproduced). Made by the Baranzini Lab (Wanjun Gu, UCSF): the software and computerised-systems lane. Of 9686 lines taken from its sources, 9635 are kept unchanged and 51 changed.
 
 ## Contributors
 
-- Wanjun Gu, Baranzini Lab, UCSF: adapted it for Biorouter
+- Wanjun Gu, Baranzini Lab, UCSF: adapted it for Biorouter and made the software and computerised-systems lane
 
 ## Licences
 
