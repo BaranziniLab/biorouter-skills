@@ -18,7 +18,7 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: SKILL.md is written for Biorouter; edited: references/citation-management.md, references/pyzotero.md and the guides under references/citation-management/references/ and references/pyzotero/references/ (lookup rules, example DOIs moved to the Crossref test prefix, author-list and Zotero safety rules, a search flag removed); 2 files renamed from their source names; written for Biorouter: references/citation-restyle.md, references/bib-repair.md, references/zotero-workflows.md, references/identifiers-and-in-text-use.md and the scripts cite_inventory.py, bib_repair.py and bib_export.py.
+Changes for Biorouter: SKILL.md is written for Biorouter; edited: references/citation-management.md, references/pyzotero.md and the guides under references/citation-management/references/ and references/pyzotero/references/ (lookup rules, the invented BibTeX examples use the Crossref test prefix 10.5555 (real DOIs stay only as lookup inputs), author-list and Zotero safety rules, a search flag removed); 2 files renamed from their source names; written for Biorouter: references/citation-restyle.md, references/bib-repair.md, references/zotero-workflows.md, references/identifiers-and-in-text-use.md and the scripts cite_inventory.py, bib_repair.py and bib_export.py.
 
 ## Ideas
 

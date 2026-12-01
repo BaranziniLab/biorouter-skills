@@ -444,7 +444,7 @@ is separate from the retired PMC OA Web Service.
 **Example**:
 ```bibtex
 @inproceedings{Vaswani2017,
-  author    = {Vaswani, Ashish and Shazeer, Noam and others},
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
   title     = {Attention is All You Need},
   booktitle = {Advances in Neural Information Processing Systems},
   year      = {2017},
@@ -680,14 +680,14 @@ python scripts/extract_metadata.py \
 ```bibtex
 % Example publisher citation; do not infer an arXiv-to-DOI mapping from this template.
 % Published as:
-@article{Jumper2021,
-  author  = {Jumper, John and Evans, Richard and others},
-  title   = {Highly Accurate Protein Structure Prediction with {AlphaFold}},
-  journal = {Nature},
+@article{Example2021,
+  author  = {Example, Alice and Sample, Bruno and Placeholder, Chen},
+  title   = {An Example Article Title for a Journal Entry},
+  journal = {Journal of Examples},
   year    = {2021},
-  volume  = {596},
-  pages   = {583--589},
-  doi     = {10.1038/s41586-021-03819-2}
+  volume  = {12},
+  pages   = {101--110},
+  doi     = {10.5555/example.2021.001}
 }
 ```
 
@@ -697,12 +697,12 @@ python scripts/extract_metadata.py \
 
 **BibTeX practice**:
 - Preserve the complete author list from the verified source.
-- Let the bibliography style truncate display names; use `and others` only when the source or style requires it.
+- Let the bibliography style truncate display names; write `and others` only when the registry record itself lists no more names.
 
 **Example**:
 ```bibtex
 @article{LargeCollaboration2024,
-  author = {First, Author and Second, Author and Third, Author and others},
+  author = {First, Author and Second, Author and Third, Author and Fourth, Author and Fifth, Author and Sixth, Author},
   ...
 }
 ```

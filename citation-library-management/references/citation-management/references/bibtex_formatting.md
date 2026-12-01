@@ -50,15 +50,15 @@ This guide covers all common entry types and formatting rules.
 
 **Example**:
 ```bibtex
-@article{Jumper2021,
-  author  = {Jumper, John and Evans, Richard and Pritzel, Alexander and others},
-  title   = {Highly Accurate Protein Structure Prediction with {AlphaFold}},
-  journal = {Nature},
+@article{Example2021,
+  author  = {Example, Alice and Sample, Bruno and Placeholder, Chen},
+  title   = {An Example Article Title for a Journal Entry},
+  journal = {Journal of Examples},
   year    = {2021},
-  volume  = {596},
-  number  = {7873},
-  pages   = {583--589},
-  doi     = {10.1038/s41586-021-03819-2}
+  volume  = {12},
+  number  = {3},
+  pages   = {101--110},
+  doi     = {10.5555/example.2021.001}
 }
 ```
 
@@ -143,7 +143,7 @@ This guide covers all common entry types and formatting rules.
 **Example**:
 ```bibtex
 @inproceedings{Vaswani2017,
-  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and others},
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
   title     = {Attention is All You Need},
   booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
   year      = {2017},
@@ -817,15 +817,15 @@ doi = {10.5555/example.nature1}
 
 ```bibtex
 % Journal article
-@article{Jumper2021,
-  author  = {Jumper, John and Evans, Richard and Pritzel, Alexander and others},
-  title   = {Highly Accurate Protein Structure Prediction with {AlphaFold}},
-  journal = {Nature},
+@article{Example2021,
+  author  = {Example, Alice and Sample, Bruno and Placeholder, Chen},
+  title   = {An Example Article Title for a Journal Entry},
+  journal = {Journal of Examples},
   year    = {2021},
-  volume  = {596},
-  number  = {7873},
-  pages   = {583--589},
-  doi     = {10.1038/s41586-021-03819-2}
+  volume  = {12},
+  number  = {3},
+  pages   = {101--110},
+  doi     = {10.5555/example.2021.001}
 }
 
 % Book
@@ -841,7 +841,7 @@ doi = {10.5555/example.nature1}
 
 % Conference paper
 @inproceedings{Vaswani2017,
-  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and others},
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
   title     = {Attention is All You Need},
   booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
   year      = {2017},
