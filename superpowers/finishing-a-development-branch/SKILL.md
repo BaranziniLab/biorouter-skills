@@ -4,9 +4,11 @@ description: Use when implementation is complete, all tests pass, and you need t
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.2.0"
+  origin: "third-party"
   upstream: "obra/superpowers/skills/finishing-a-development-branch@22f0b463e7a5e579904dd6211a520321035526f7 (v7.0.2)"
+  credit: "From superpowers by Jesse Vincent (MIT) and 1 more, packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Finishing a Development Branch
@@ -207,6 +209,14 @@ Carry out the choice, then remove the worktree.
 
 **Otherwise:** The host environment owns this workspace — leave it in
 place. If your platform provides a workspace-exit tool, use it.
+
+## If subagents did part of the work
+
+When some of the branch came from subagents working in their own copies, check that work before it joins the branch: [delegated-work.md](delegated-work.md) has the checklist (brief, collect, review the diff before running its code, rerun the checks, report, clean up).
+
+## Four lines after it ships
+
+When a feature has shipped, write four lines in a retro file next to its design doc, and nothing more: what slowed the work, what caught a real bug, which document or step was never used, and what will be deleted before the next feature. That is the whole improvement loop at a small scale. Do not add counters, dashboards or usage tracking.
 
 ## Quick Reference
 

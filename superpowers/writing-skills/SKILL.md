@@ -4,9 +4,11 @@ description: Use when creating new skills, editing existing skills, or verifying
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.2.0"
+  origin: "third-party"
   upstream: "obra/superpowers/skills/writing-skills@22f0b463e7a5e579904dd6211a520321035526f7 (v7.0.2)"
+  credit: "From superpowers by Jesse Vincent (MIT) and 1 more, packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 > **In Biorouter:** the built-in `develop-biorouter-skill` owns the skill format (frontmatter, where skills live, supporting files, packaging and trigger tests). Load it alongside this skill; this skill adds the test-first discipline for writing one.
@@ -317,6 +319,16 @@ Micro-tests verify wording; they do not replace pressure scenarios for disciplin
 - Pressure types (time, sunk cost, authority, exhaustion)
 - Plugging holes systematically
 - Meta-testing techniques
+
+## Rewriting a skill without losing its beams
+
+A tidy-up, a polish pass or a model rewrite rewards smooth prose and quietly deletes the sentences that make a skill work. Before you keep a rewrite of an existing skill:
+
+1. List every sentence in the original that contains a strong cue: must, required, never, do not, only, stop, before, after, or a numeric cap.
+2. Confirm each one survives in the candidate. Rewording is fine. Deletion is not.
+3. Reject the candidate if it drops several, even when it reads better.
+
+Judge each sentence by reading it. A similarity score does not tell you whether a stop rule survived.
 
 ## Anti-Patterns
 

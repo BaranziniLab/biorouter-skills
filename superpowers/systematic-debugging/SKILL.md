@@ -4,9 +4,11 @@ description: Use when encountering any bug, test failure, or unexpected behavior
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.2.0"
+  origin: "third-party"
   upstream: "obra/superpowers/skills/systematic-debugging@22f0b463e7a5e579904dd6211a520321035526f7 (v7.0.2)"
+  credit: "From superpowers by Jesse Vincent (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Systematic Debugging
@@ -72,6 +74,8 @@ You MUST complete each phase before proceeding to the next.
    - Git diff, recent commits
    - New dependencies, config changes
    - Environmental differences
+
+   - If the failure comes from a tool or dependency other people also run, search its issue tracker and release notes for the same error before you patch (see `prior-reports.md`). Record what you searched and what you found.
 
 4. **Gather Evidence in Multi-Component Systems**
 
@@ -287,3 +291,4 @@ These techniques are part of systematic debugging and available in this director
 - **`root-cause-tracing.md`** - Trace bugs backward through call stack to find original trigger
 - **`defense-in-depth.md`** - Add validation at multiple layers after finding root cause
 - **`condition-based-waiting.md`** - Replace arbitrary timeouts with condition polling
+- **`prior-reports.md`** - Search issue trackers and release notes for reports of the same failure before you patch, and record what was tried
