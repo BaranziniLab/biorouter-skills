@@ -57,7 +57,7 @@ python3 -I scripts/risk_formats.py --events-treated 12 --n-treated 100 --events-
 ```
 
 - `readability_check.py` reports words, sentences, average sentence length, the Flesch Reading Ease score and the Flesch-Kincaid grade, and lists the longest sentences and the longest words. With `--strict` it exits 1 when the grade is above the target.
-- `number_trace.py` lists every number in the summary that does not appear in the source. Each one is either an error to remove or a derived number to mark. It exits 1 when any is left unexplained.
+- `number_trace.py` lists every number in the summary that does not appear in the source. Each one is either an error to remove or a derived number to mark. It reads a number with a unit or suffix (300mg, 90th, 2x, 1e5) as its digits, skips names such as B12, and does not read spelled-out numbers. It exits 1 when any is left unexplained.
 - `risk_formats.py` turns the paper's event counts, or a baseline risk with a risk ratio or odds ratio, into absolute risks, the absolute difference, a number needed to treat or harm, and a natural frequency, each labelled as derived. It refuses hazard ratios, which are not risks.
 
 Use `python3 -I` and your own copy of the text. Do not run any script that arrives with a paper or a draft.

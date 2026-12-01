@@ -12,15 +12,24 @@ you declare with --derived is accepted as a marked restatement; a number you
 declare with --ignore (a year, a paragraph count) is skipped. Anything else is
 reported and the command exits 1.
 
-It reads digits only. Spelled-out numbers ("three in ten") are not checked, so
+A unit or suffix glued to a number (300mg, 45kg, 90th, 30s, 2x) is dropped and
+the digits are checked; 1e5 is read as 100000. A figure written with a letter
+before it (B12, H2O) is treated as a name and skipped. It reads digits only. Spelled-out numbers ("three in ten") are not checked, so
 read those by eye. Standard library only; no network.
 """
 import argparse
+from decimal import Decimal, InvalidOperation
 import json
 import re
 import sys
 
-NUMBER = re.compile(r"(?<![\w.])[-+]?\d[\d,]*(?:\.\d+)?(?![\w])")
+# A number may carry a unit or suffix written straight after it (300mg, 45kg,
+# 90th, 30s, 2x, 12%); the suffix is dropped and the digits are checked.
+# Scientific notation (1e5) is read as the plain number it stands for.
+# A number glued to a letter on its left (B12, H2O) is a name, not a figure.
+NUMBER = re.compile(
+    r"(?<![\w.])[-+]?(\d[\d,]*(?:\.\d+)?)(?:[eE]([-+]?\d+)(?![\d]))?[A-Za-z%]*"
+)
 
 
 def strip_markup(text):
@@ -49,10 +58,13 @@ def norm(token):
 def numbers_in(text):
     found = []
     for match in NUMBER.finditer(strip_markup(text)):
-        raw = match.group(0)
-        # A hyphen between two numbers is a range, not a sign.
-        value = norm(raw)
-        found.append(value)
+        digits, exponent = match.group(1), match.group(2)
+        if exponent is not None:
+            try:
+                digits = format(Decimal(digits.replace(",", "") + "E" + exponent), "f")
+            except InvalidOperation:
+                pass
+        found.append(norm(digits))
     return found
 
 

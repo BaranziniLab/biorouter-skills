@@ -121,6 +121,24 @@ class NumberTrace(Files):
         self.assertEqual(report["declared_derived"], ["7", "100"])
         self.assertEqual(report["declared_ignored"], ["2026"])
 
+    def test_numbers_with_units_and_suffixes_are_checked(self):
+        text = "Doses of 300mg, 45kg, the 90th percentile, 30s, 2x more and 1e5 cells."
+        code, out, _ = self.trace(text)
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            json.loads(out)["not_in_source"], ["300", "45", "90", "30", "2", "100000"]
+        )
+
+    def test_unit_attached_numbers_in_the_source_pass(self):
+        s = self.write("src2.txt", "Patients took 5mg for 12wk; 3x daily.")
+        d = self.write("sum2.md", "They took 5 mg for 12 weeks, 3x a day.")
+        code, out, _ = run(number_trace, ["--source", s, "--summary", d, "--json"])
+        self.assertEqual(code, 0)
+
+    def test_names_with_a_letter_before_the_digits_are_skipped(self):
+        code, _, _ = self.trace("Vitamin B12 and H2O. 14% fell.")
+        self.assertEqual(code, 0)
+
     def test_heading_marks_and_numbered_lists_are_not_numbers(self):
         code, _, _ = self.trace("1. 14% fell.\n2. 21% fell.\n")
         self.assertEqual(code, 0)
