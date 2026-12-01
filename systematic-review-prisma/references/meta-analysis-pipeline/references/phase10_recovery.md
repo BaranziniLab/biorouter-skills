@@ -67,9 +67,10 @@ Re-emit (do not patch):
 
 ## 10.6 Figure Regeneration
 
-Regenerate forest plots, funnel plots, subgroup plots, and the PRISMA flow via
-`/make-figures`. Re-embed at the original manuscript positions. Confirm figure captions
-match the new values (captions often contain pooled estimates).
+Regenerate forest, funnel, and subgroup plots from the updated analysis outputs.
+Update the PRISMA 2020 diagram from the reconciled flow counts. Re-embed at the
+original manuscript positions. Confirm figure captions match the new values,
+including any pooled estimates.
 
 ## 10.7 Change Summary
 

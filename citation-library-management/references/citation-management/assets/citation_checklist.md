@@ -252,7 +252,7 @@ If you discover issues at the last minute:
 # https://www.crossref.org/
 
 # Option 2: Search on publisher website
-# Option 3: Google Scholar
+# Option 3: A person can look it up in Google Scholar in a browser
 
 # Re-extract metadata
 python scripts/extract_metadata.py --doi CORRECT_DOI

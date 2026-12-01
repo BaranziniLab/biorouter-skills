@@ -9,12 +9,11 @@ brace, so it truncates every title that protects a capitalised term --
 ``{Highly accurate prediction with {AlphaFold}}`` -- and writing the truncated
 value back out produces a ``.bib`` file with unbalanced braces that no BibTeX
 engine will read. Capitalisation protection is routine in real bibliographies,
-and ``extract_metadata.py`` emits it deliberately, so the naive form corrupts
-this skill's own output.
+so the naive form corrupts this skill's own output.
 
 Every producer in this skill renders through :func:`render_entry` and keys
-through :func:`citation_key`, so entries from Crossref, PubMed, OpenAlex, and
-Scholar are directly comparable and deduplication works across sources.
+through :func:`citation_key`, so entries from Crossref, PubMed and OpenAlex are
+directly comparable and deduplication works across sources.
 """
 
 from __future__ import annotations
@@ -39,7 +38,11 @@ FIELD_ORDER = [
 # @string, @comment and @preamble are not bibliography entries.
 _NON_ENTRY_TYPES = {'string', 'comment', 'preamble'}
 
-_FIELD_NAME = re.compile(r'\s*([A-Za-z][A-Za-z0-9_+:.-]*)\s*=\s*(.*)$', re.DOTALL)
+_ENTRY_TYPE = re.compile(r'[A-Za-z][A-Za-z0-9_-]*')
+_CITATION_KEY = re.compile(r'[A-Za-z0-9_:+./-]+')
+_FIELD_TOKEN = r'[A-Za-z][A-Za-z0-9_+:.-]*'
+
+_FIELD_NAME = re.compile(rf'\s*({_FIELD_TOKEN})\s*=\s*(.*)$', re.DOTALL)
 
 
 def _is_outer_braced(value: str) -> bool:
@@ -170,7 +173,9 @@ def parse_bibtex(content: str) -> List[Dict]:
             match = _FIELD_NAME.match(chunk)
             if not match:
                 continue
-            fields[match.group(1).lower()] = _unwrap(match.group(2))
+            name = match.group(1).lower()
+            value = _unwrap(match.group(2))
+            fields[name] = _decode_identifier(name, value)
 
         entries.append({
             'type': entry_type,
@@ -195,9 +200,17 @@ def parse_bibtex_file(filepath: str) -> List[Dict]:
 def render_entry(entry_type: str, key: str, fields: Dict[str, str]) -> str:
     """Render one entry with fields in a stable order and aligned values.
 
-    Empty values are dropped, so callers can pass a dictionary built from
-    metadata that may or may not have been populated.
+    Field values are literal text with a fixed set of BibTeX/TeX escapes.
+    Empty values are dropped. Invalid structural tokens raise ValueError.
     """
+    if not _ENTRY_TYPE.fullmatch(entry_type) or entry_type.lower() in _NON_ENTRY_TYPES:
+        raise ValueError(f'Invalid BibTeX entry type: {entry_type!r}')
+    if not _CITATION_KEY.fullmatch(key):
+        raise ValueError(f'Invalid BibTeX citation key: {key!r}')
+    for name in fields:
+        if not re.fullmatch(_FIELD_TOKEN, name):
+            raise ValueError(f'Invalid BibTeX field name: {name!r}')
+
     present = OrderedDict()
     for name in FIELD_ORDER:
         value = fields.get(name)
@@ -212,7 +225,10 @@ def render_entry(entry_type: str, key: str, fields: Dict[str, str]) -> str:
 
     width = max(len(name) for name in present)
     lines = [f'@{entry_type}{{{key},']
-    rendered = [f'  {name.ljust(width)} = {{{value}}}' for name, value in present.items()]
+    rendered = [
+        f'  {name.ljust(width)} = {{{_render_field(name, value)}}}'
+        for name, value in present.items()
+    ]
     lines.append(',\n'.join(rendered))
     lines.append('}')
     return '\n'.join(lines)
@@ -275,7 +291,7 @@ def citation_key(authors: str, year: str, title: str) -> str:
 
     ``<FirstAuthorSurname><Year><FirstSubstantiveTitleWord>``, ASCII-folded and
     stripped of anything outside ``[A-Za-z0-9]``. Sharing one scheme across
-    Crossref, PubMed, OpenAlex, and Scholar output is what makes the
+    Crossref, PubMed and OpenAlex output is what makes the
     deduplication in ``format_bibtex.py`` and ``validate_citations.py`` able to
     see the same paper twice.
     """
@@ -329,3 +345,71 @@ def protect_title(title: str) -> str:
             title,
         )
     return title
+
+
+_TEXT_ESCAPES = {
+    '\\': r'\textbackslash{}',
+    '{': r'\textbraceleft{}',
+    '}': r'\textbraceright{}',
+    '&': r'\&',
+    '%': r'\%',
+    '$': r'\$',
+    '#': r'\#',
+    '_': r'\_',
+    '^': r'\textasciicircum{}',
+    '~': r'\textasciitilde{}',
+}
+_LITERAL_ESCAPES = '|'.join(re.escape(value) for value in _TEXT_ESCAPES.values())
+_TITLE_GROUPS = '|'.join(re.escape('{' + term + '}') for term in PROTECTED_TERMS)
+_FIELD_PIECES = re.compile(rf'{_LITERAL_ESCAPES}|.', re.DOTALL)
+_TITLE_PIECES = re.compile(rf'{_LITERAL_ESCAPES}|{_TITLE_GROUPS}|.', re.DOTALL)
+
+
+def _literal_field(name: str, value: str) -> str:
+    # Accept only complete, fixed escape tokens so format passes are idempotent.
+    title = name.lower() == 'title'
+    pieces = _TITLE_PIECES if title else _FIELD_PIECES
+    literal = ''.join(
+        _TEXT_ESCAPES.get(piece, piece) if piece.isprintable() else ' '
+        for piece in pieces.findall(value)
+    )
+    return protect_title(literal) if title else literal
+
+
+# Keep registry identifiers distinct from prose. Escape only the TeX-sensitive
+# characters admitted by these lexical grammars, and recover them on parse.
+_URI_CHAR = r"(?:[A-Za-z0-9._~!$&'()*+,;=:@-]|%[0-9A-Fa-f]{2})"
+_URL_PATH = rf'(?:{_URI_CHAR}|/)*'
+_URL_QUERY = rf'(?:{_URI_CHAR}|[/?])*'
+_URL_AUTHORITY = r'(?:[A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(?::[0-9]{1,5})?'
+_IDENTIFIER_FORMATS = {
+    'doi': re.compile(r"10\.[0-9]{4,}(?:\.[0-9]+)*/[A-Za-z0-9._;()/:+!$&'*,=?<>@#%~-]+"),
+    'url': re.compile(
+        rf'https?://{_URL_AUTHORITY}(?:/{_URL_PATH})?(?:\?{_URL_QUERY})?(?:#{_URL_QUERY})?',
+        re.IGNORECASE | re.ASCII,
+    ),
+    'isbn': re.compile(r'(?:[0-9][ -]?){9}[0-9Xx]|(?:[0-9][ -]?){12}[0-9]'),
+    'issn': re.compile(r'[0-9]{4}[ -]?[0-9]{3}[0-9Xx]'),
+}
+_IDENTIFIER_ESCAPES = {_TEXT_ESCAPES[char]: char for char in '$&%#_~'}
+_IDENTIFIER_ESCAPE = re.compile('|'.join(re.escape(token) for token in _IDENTIFIER_ESCAPES))
+_IDENTIFIER_ENCODE = str.maketrans({char: token for token, char in _IDENTIFIER_ESCAPES.items()})
+
+
+def _decode_identifier(name: str, value: str) -> str:
+    pattern = _IDENTIFIER_FORMATS.get(name)
+    if pattern is None:
+        return value
+
+    decoded = _IDENTIFIER_ESCAPE.sub(lambda match: _IDENTIFIER_ESCAPES[match[0]], value)
+    return decoded if pattern.fullmatch(decoded) else value
+
+
+def _render_field(name: str, value: str) -> str:
+    pattern = _IDENTIFIER_FORMATS.get(name.lower())
+    if pattern is None:
+        return _literal_field(name, value)
+
+    if not pattern.fullmatch(value):
+        raise ValueError(f'Unsupported BibTeX {name} identifier: {value!r}')
+    return value.translate(_IDENTIFIER_ENCODE)
