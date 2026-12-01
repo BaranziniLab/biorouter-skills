@@ -925,6 +925,20 @@ class LintTests(unittest.TestCase):
     def test_log_path_without_job_id(self):
         self.assertIn("SB2", self.rules(self.GOOD.replace("%x_%j", "run")))
 
+    def test_short_log_options_are_checked(self):
+        for opt in ("-o", "-e"):
+            t = self.GOOD.replace("--output=logs/%x_%j.out", f"{opt} logs/run.txt")
+            r = self.rules(t)
+            self.assertIn("SB2", r, opt)
+            self.assertIn("SB5", r, opt)
+        ok = self.GOOD.replace("--output=logs/%x_%j.out", "-e logs/%x_%j.err")
+        self.assertNotIn("SB2", self.rules(ok))
+        self.assertIn("SB5", self.rules(ok))
+
+    def test_checkpoint_template_traps_term_and_usr1(self):
+        with open(os.path.join(TEMPLATES, "checkpoint-requeue.sbatch"), encoding="utf-8") as f:
+            self.assertIn("trap on_warning USR1 TERM", f.read())
+
     def test_array_rules(self):
         t = self.GOOD.replace("#SBATCH --time", "#SBATCH --array=0-9\n#SBATCH --time")
         r = self.rules(t)

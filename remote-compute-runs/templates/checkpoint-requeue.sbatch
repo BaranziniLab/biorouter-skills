@@ -20,8 +20,11 @@ if [ "${SLURM_RESTART_COUNT:-0}" -gt "$MAX_RESTARTS" ]; then
   exit 1
 fi
 
-# Slurm sends USR1 300 seconds before the time limit. The trap asks the program to save,
-# then requeues this same job id. The program must write checkpoints/latest atomically.
+# Slurm sends USR1 300 seconds before the walltime limit (it does not do so for a preemption).
+# A preempted job gets SIGTERM when the site's GraceTime starts, so TERM is trapped too; the
+# grace period may be short and the site's preempt mode decides whether the job is requeued.
+# The trap asks the program to save, then requeues this same job id. The program must write
+# checkpoints/latest atomically.
 on_warning() {
   echo "warning received; saving"
   kill -USR1 "$PID" 2>/dev/null || true
@@ -29,7 +32,7 @@ on_warning() {
   scontrol requeue "$SLURM_JOB_ID"
   exit 0
 }
-trap on_warning USR1
+trap on_warning USR1 TERM
 
 # The program resumes from checkpoints/latest when it exists.
 <the command> --resume-from checkpoints/latest &

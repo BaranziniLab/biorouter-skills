@@ -96,8 +96,13 @@ first one runs, record each id with `job_records.py submitted`, and give every j
 Use it for long jobs on partitions that preempt, or whose walltime is shorter than the work.
 
 - `#SBATCH --requeue` allows Slurm to restart the job. `#SBATCH --signal=B:USR1@300` sends `USR1` to
-  the batch shell 300 seconds before the time limit or a preemption.
-- The script traps the signal, asks the program to save, and runs `scontrol requeue $SLURM_JOB_ID`.
+  the batch shell 300 seconds before the walltime limit. It is a walltime warning only: Slurm does not
+  send it ahead of a preemption.
+- A preempted job is handled by the site's own preempt mode and `GraceTime`: Slurm sends `SIGCONT` and
+  `SIGTERM`, then kills the job when the grace period ends. To save on preemption the script must also trap
+  `TERM`, and the grace period may be short. Ask the person, or read `scontrol show partition <name>`, to
+  confirm what the site does (requeue, cancel or suspend) before relying on it.
+- The script traps the signals, asks the program to save, and runs `scontrol requeue $SLURM_JOB_ID`.
   `templates/checkpoint-requeue.sbatch` shows the shape, including a bound on restarts using
   `SLURM_RESTART_COUNT` so a job that always fails does not loop.
 - The program writes its checkpoint to a temporary file and renames it, so a kill during the save leaves the

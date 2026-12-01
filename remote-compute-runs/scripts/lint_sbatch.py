@@ -38,6 +38,12 @@ def option_value(body: str, name: str) -> str | None:
     return m.group(1) if m else None
 
 
+def short_option_value(body: str, letter: str) -> str | None:
+    """Value of a short option: '-o file', '-o=file' or '-ofile'."""
+    m = re.match(rf"^-{letter}(?:=|\s+)?(\S+)", body)
+    return m.group(1) if m else None
+
+
 def lint(text: str) -> list[dict]:
     lines = text.splitlines()
     found: list[dict] = []
@@ -62,7 +68,7 @@ def lint(text: str) -> list[dict]:
         if first_command is not None and n > first_command:
             add("SB8", n, "this #SBATCH line comes after the first command and Slurm ignores it")
         for name in ("output", "error"):
-            v = option_value(body, name) or (option_value(body, name[0]) if name == "output" and body.startswith("-o") else None)
+            v = option_value(body, name) or short_option_value(body, name[0])
             if v:
                 outputs.append((n, v))
         arr = option_value(body, "array") or (re.match(r"^-a\s+(\S+)", body).group(1) if re.match(r"^-a\s+(\S+)", body) else None)
