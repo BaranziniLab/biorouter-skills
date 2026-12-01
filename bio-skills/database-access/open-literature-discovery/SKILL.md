@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: openalex
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   source: "Biorouter original"
 ---
 
@@ -20,7 +20,7 @@ Use this skill when a research question needs current, verified literature.
 - Record query, date, database, and filters.
 - Separate peer-reviewed articles, preprints, reviews, guidelines, and datasets.
 - Verify title, authors, year, and venue before citing.
-- Use `citation-temporal-integrity` for final citation checks.
+- Use `claim-evidence-integrity` for final citation checks.
 
 ## Workflow
 
@@ -42,6 +42,6 @@ Do not invent a citation to fill a gap; report the gap.
 
 ## Related Skills
 
-- `citation-temporal-integrity`
+- `claim-evidence-integrity`
 - `scientific-research`
 - `database-access/entrez-search`

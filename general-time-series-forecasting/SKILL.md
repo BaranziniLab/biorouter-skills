@@ -4,7 +4,7 @@ description: Plan and review general time-series forecasting with classical mode
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: native
   upstream: "none (native rewrite, no upstream text copied)"
 ---
@@ -34,7 +34,7 @@ Collect:
 - Use ML when feature history and panel size justify it: gradient boosting, random forests, neural nets.
 - Use deep/foundation models only after checking horizon, frequency, scaling, covariate availability, and license.
 - Use causal methods when the task asks about interventions, not just forecasts.
-- Use `financial-accounting-econometrics` for market/event-study tasks and `clinical-decision-support-review` for patient-impacting forecasts.
+- Use `econometrics-toolkit` for market/event-study tasks and `clinical-ai-modeling` for patient-impacting forecasts.
 
 ## Backtesting Gates
 

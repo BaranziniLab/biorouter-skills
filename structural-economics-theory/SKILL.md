@@ -4,13 +4,13 @@ description: "Retired: it was an empty template, and no permissively licensed so
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   status: "retired"
 ---
 
 # Structural Economics and Theory is retired
 
-it was an empty template, and no permissively licensed source with real content was found.
+It was an empty template, and no permissively licensed source with real content was found.
 
 - Use the `econometrics-toolkit` skill instead. If it is installed, load it now and follow it.
 - If `econometrics-toolkit` is not installed, tell the person how to add it: in Biorouter, open Skills, choose Browse, search for "Econometrics Toolkit" (a search for "structural-economics-theory" finds it too), and add it.

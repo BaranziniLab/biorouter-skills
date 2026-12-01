@@ -4,7 +4,7 @@ description: Handle radiology and pathology images for research, from reading, i
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: adapted
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/pydicom, skills/imaging-data-commons, skills/pathml, skills/histolab)"
 ---
@@ -24,7 +24,7 @@ adapted from K-Dense Scientific Agent Skills (see `LICENSE-UPSTREAM`).
 | Find and download public cancer imaging (TCIA collections, CT, MR, PET, slide microscopy), query metadata with SQL, check licences and citations | NCI Imaging Data Commons through IDCAgent or `idc-index` | `references/imaging-data-commons.md` |
 | Inspect whole-slide images, build tissue masks, extract tiles (random, grid, score-based), normalise H&E stains | Histolab with OpenSlide | `references/histolab.md` |
 | Whole-slide pipelines with QC, h5path storage, multiplex immunofluorescence (CODEX, Vectra) quantification, cell graphs, HoVer-Net or HACTNet inference | PathML | `references/pathml.md` |
-| Images held on a lab OMERO server | OMEROAgent, when installed and configured for that server | none |
+| Images held on a lab OMERO server | omero-py (the OMERO Python client) or the server's web API, with the person's own sign-in; check the server's access rules first | none |
 
 Route elsewhere for:
 

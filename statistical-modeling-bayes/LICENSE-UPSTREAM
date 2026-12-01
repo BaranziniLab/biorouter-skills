@@ -25,11 +25,13 @@ excluded were not copied.
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/statsmodels
   Licence: BSD-3-Clause
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under BSD-3-Clause; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 - references/pymc.md and references/pymc/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/pymc
   Licence: Apache-2.0
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under Apache-2.0; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 - references/r-bayes-brms.md and references/r-bayes-brms/
   Source: https://github.com/ab604/claude-code-r-skills/tree/529de4fcfe68fcc7c30cc56388bb625e8ddf37f0/.claude/skills/r-bayes
@@ -223,7 +225,7 @@ Copyright (c) 2025 K-Dense Inc.
    END OF TERMS AND CONDITIONS
 
 ------------------------------------------------------------
-MIT licence (applies to: statistical-analysis, statistical-power)
+MIT licence (K-Dense Scientific Agent Skills repository; covers K-Dense's text in every entry above and applies in full to: statistical-analysis, statistical-power)
 ------------------------------------------------------------
 
 Copyright (c) 2025 K-Dense Inc.
@@ -248,7 +250,7 @@ SOFTWARE.
 
 
 ------------------------------------------------------------
-MIT licence (applies to: r-bayes-brms)
+MIT licence (K-Dense Scientific Agent Skills repository; covers K-Dense's text in every entry above and applies in full to: r-bayes-brms)
 ------------------------------------------------------------
 
 Copyright (c) 2025

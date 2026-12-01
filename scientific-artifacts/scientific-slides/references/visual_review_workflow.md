@@ -1,4 +1,4 @@
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills skills/scientific-slides (MIT, commit ec59a29; see ../../LICENSE-UPSTREAM). `scripts/pdf_to_images.py` is not included, because it needs PyMuPDF (AGPL-3.0): render pages with `pdftoppm -png -r 110 deck.pdf page` (Poppler) or LibreOffice instead. Paths written as `skills/scientific-slides/scripts/` mean `$SKILL_DIR/scientific-slides/scripts/`. The `research-lookup` skill it names is not part of Biorouter; use LiteratureAgent or `scientific-research`. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills skills/scientific-slides (MIT, commit ec59a29; see ../../LICENSE-UPSTREAM). `scripts/pdf_to_images.py` is not included, because it needs PyMuPDF (AGPL-3.0): render pages with `pdftoppm -png -r 110 deck.pdf page` (Poppler) or LibreOffice instead. Paths written as `skills/scientific-slides/scripts/` mean `$SKILL_DIR/scientific-slides/scripts/`. The `research-lookup` skill it names is not part of Biorouter; use LiteratureAgent or `scientific-research`. Changes for Biorouter 2026-12: the conversion section and tool list now use `pdftoppm` and no longer describe the PyMuPDF script or install PyMuPDF. -->
 
 # Visual Review Workflow for Presentations
 
@@ -8,7 +8,7 @@ Visual review is a critical quality assurance step for presentations, allowing y
 
 ## Render for layout; extract text for content checks
 
-Render every slide with `pdf_to_images.py` to inspect layout, cropping, and labels.
+Render every slide with `pdftoppm` to inspect layout, cropping, and labels.
 Use PDF text extraction separately to check citations and wording; it cannot detect
 visual overlap. Work in page batches if tool/image limits require it. A past tool buffer
 failure is not a property of all PDFs and does not prohibit direct PDF inspection.
@@ -52,50 +52,43 @@ failure is not a property of all PDFs and does not prohibit direct PDF inspectio
 
 ## Conversion: PDF to Images
 
-### Method 1: Using pdf_to_images.py Script (Recommended)
+### Method 1: Using pdftoppm (Recommended)
 
-**No External Dependencies Required**:
-The script uses PyMuPDF, a self-contained Python library - no poppler or other system software needed.
-
-**Installation**:
-```bash
-# Install in your task environment (the repository environment omits scientific dependencies)
-uv pip install pymupdf
-```
+`pdftoppm` ships with Poppler and renders each PDF page to an image. Install Poppler with your
+package manager if it is missing (`brew install poppler` on macOS, `apt-get install poppler-utils`
+on Debian and Ubuntu).
 
 **Basic Conversion**:
 ```bash
-# Convert all slides to JPEG images
-python skills/scientific-slides/scripts/pdf_to_images.py presentation.pdf slide --dpi 150
+# Convert all slides to PNG images at 150 DPI
+pdftoppm -png -r 150 presentation.pdf slide
 
-# Creates: slide-001.jpg, slide-002.jpg, slide-003.jpg, ...
+# Creates: slide-01.png, slide-02.png, slide-03.png, ... (zero padded to the page count)
 ```
 
 **High-Resolution Conversion**:
 ```bash
 # Higher quality for detailed inspection (300 DPI)
-python skills/scientific-slides/scripts/pdf_to_images.py presentation.pdf slide --dpi 300
+pdftoppm -png -r 300 presentation.pdf slide
 
-# PNG format (lossless, larger files)
-python skills/scientific-slides/scripts/pdf_to_images.py presentation.pdf slide --dpi 150 --format png
+# JPEG instead of PNG (smaller files)
+pdftoppm -jpeg -r 150 presentation.pdf slide
 ```
 
 **Convert Specific Slides**:
 ```bash
 # Slides 5-10 only
-python skills/scientific-slides/scripts/pdf_to_images.py presentation.pdf slide --dpi 150 --first 5 --last 10
+pdftoppm -png -r 150 -f 5 -l 10 presentation.pdf slide
 
 # Single slide
-python skills/scientific-slides/scripts/pdf_to_images.py presentation.pdf slide --dpi 150 --first 3 --last 3
+pdftoppm -png -r 150 -f 3 -l 3 presentation.pdf slide
 ```
 
 **Output Options**:
 ```bash
-# Different output directory
-python skills/scientific-slides/scripts/pdf_to_images.py presentation.pdf review/slide --dpi 150
-
-# Custom naming
-python skills/scientific-slides/scripts/pdf_to_images.py presentation.pdf output/presentation --dpi 150
+# Different output directory (create it first)
+mkdir -p review
+pdftoppm -png -r 150 presentation.pdf review/slide
 ```
 
 ### Method 2: Exporting PowerPoint Through LibreOffice
@@ -104,7 +97,7 @@ For PowerPoint presentations, export to PDF with LibreOffice, then render as in 
 
 ```bash
 soffice --headless --convert-to pdf --outdir review presentation.pptx
-python skills/scientific-slides/scripts/pdf_to_images.py review/presentation.pdf review/slide --dpi 150
+pdftoppm -png -r 150 review/presentation.pdf review/slide
 ```
 
 LibreOffice substitutes fonts that are not installed, so confirm final text fit in PowerPoint.
@@ -126,7 +119,7 @@ sudo apt-get install imagemagick
 brew install imagemagick
 ```
 
-**Conversion** (PDF reading also requires Ghostscript and an enabled PDF security policy; prefer PyMuPDF if unavailable):
+**Conversion** (PDF reading also requires Ghostscript and an enabled PDF security policy; prefer `pdftoppm` if unavailable):
 ```bash
 # Convert PDF to images
 magick -density 150 presentation.pdf slide.jpg
@@ -138,26 +131,19 @@ magick -density 300 presentation.pdf slide.jpg
 magick -density 150 presentation.pdf slide.png
 ```
 
-### Method 4: Using Python (Programmatic)
+### Method 4: Calling pdftoppm from Python (Programmatic)
 
 ```python
-import pymupdf as fitz  # PyMuPDF
+import subprocess
+from pathlib import Path
 
-# Open PDF
-doc = fitz.open('presentation.pdf')
+Path('review').mkdir(exist_ok=True)
 
-# Convert each page to image
-for i, page in enumerate(doc, start=1):
-    pixmap = page.get_pixmap(dpi=200)
-    pixmap.save(f'slide-{i:03d}.jpg', output='jpeg')
-
-doc.close()
-```
-
-**Install PyMuPDF**:
-```bash
-uv pip install pymupdf
-# No external dependencies needed!
+# Render every page at 200 DPI as PNG: review/slide-01.png, review/slide-02.png, ...
+subprocess.run(
+    ['pdftoppm', '-png', '-r', '200', 'presentation.pdf', 'review/slide'],
+    check=True,
+)
 ```
 
 ## Systematic Visual Inspection
@@ -686,8 +672,7 @@ Its filenames must match the renderer's zero padding (for example `slide-001.jpg
 ### Recommended Software
 
 **PDF to Image Conversion**:
-- **PyMuPDF** (Python): Fast, no external dependencies (recommended)
-- **pdf_to_images.py script**: Wrapper for easy CLI usage
+- **pdftoppm** (Poppler): Fast command line renderer (recommended)
 - **ImageMagick**: Flexible, many options (optional)
 
 **Image Viewing**:

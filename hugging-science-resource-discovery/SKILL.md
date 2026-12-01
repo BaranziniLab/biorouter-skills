@@ -4,7 +4,7 @@ description: Find and evaluate Hugging Face scientific models, datasets, Spaces,
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: native
   upstream: "none (native rewrite, no upstream text copied)"
 ---
@@ -42,8 +42,8 @@ For each candidate resource, capture:
 ## Biorouter Routes
 
 - Use `scientific-machine-learning` for training/evaluation plans.
-- Use `drug-discovery-benchmarks`, `materials-informatics`, `geospatial-science`, or `biomedical-imaging-pathology` for domain-specific evaluation.
-- Use `citation-temporal-integrity` when model cards cite papers.
+- Use `chemoinformatics`, `materials-informatics`, `geospatial-science`, or `biomedical-imaging-pathology` for domain-specific evaluation.
+- Use `claim-evidence-integrity` when model cards cite papers.
 - Use `replication-package-audit` before trusting published benchmark code.
 
 ## Selection Gates

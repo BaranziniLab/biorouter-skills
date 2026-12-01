@@ -15,16 +15,19 @@ excluded were not copied.
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/scikit-learn
   Licence: BSD-3-Clause
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under BSD-3-Clause; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 - references/pytorch-lightning.md and references/pytorch-lightning/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/pytorch-lightning
   Licence: Apache-2.0
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under Apache-2.0; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 - references/transformers.md and references/transformers/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/transformers
   Licence: Apache-2.0
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under Apache-2.0; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 - references/torch-geometric.md and references/torch-geometric/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/torch-geometric
@@ -223,7 +226,7 @@ Copyright (c) 2025 K-Dense Inc.
    END OF TERMS AND CONDITIONS
 
 ------------------------------------------------------------
-MIT licence (applies to: shap, torch-geometric)
+MIT licence (K-Dense Scientific Agent Skills repository; covers K-Dense's text in every entry above and applies in full to: shap, torch-geometric)
 ------------------------------------------------------------
 
 Copyright (c) 2025 K-Dense Inc.

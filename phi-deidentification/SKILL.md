@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.9 or later, standard library only; openpyxl for .xlsx files. Runs locally and makes no network calls."
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   origin: "adapted"
   upstream: "Aperivue/medsci-skills/skills/deidentify@7e9d133dd0216c29b0e030729e3719c3db5e0973"
   upstream_licence: "MIT"

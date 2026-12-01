@@ -487,7 +487,7 @@ test("NOTICE: an Apache source's NOTICE is said to ship only with the items whos
 // Stubs
 
 const MOVED_STUB_TODAY = '---\nname: beta\ndescription: "Moved: this skill is now part of Alpha (alpha). Use alpha instead."\nlicense: Apache-2.0\nuser-invocable: true\nmetadata:\n  version: "1.1.0"\n  status: "superseded_by:alpha"\n---\n\n# Beta has moved\n\nThis skill is now part of **Alpha** (`alpha`).\n\n- Use the `alpha` skill for this work. If it is installed, load it now and follow it.\n- If `alpha` is not installed, tell the person how to add it: in Biorouter, open Skills, choose Browse, search for "Alpha" (a search for "beta" finds it too), and add it.\n- If an older copy of `beta` is still installed next to `alpha`, `alpha` is the current version of its content and wins.\n- This copy is only a pointer and can be removed.\n';
-const RETIRED_STUB_TODAY = '---\nname: gone\ndescription: "Retired: it was an empty template. Use Biorouter\'s built-in develop-biorouter-skill skill instead."\nlicense: Apache-2.0\nuser-invocable: true\nmetadata:\n  version: "1.1.0"\n  status: "retired"\n---\n\n# Gone is retired\n\nit was an empty template.\n\n- Use the built-in `develop-biorouter-skill` skill instead. Load it now and follow it.\n- If `develop-biorouter-skill` is missing, this copy of Biorouter is older than the skill; tell the person to update Biorouter.\n- Nothing is wrong.\n- This copy is only a notice and can be removed.\n';
+const RETIRED_STUB_TODAY = '---\nname: gone\ndescription: "Retired: it was an empty template. Use Biorouter\'s built-in develop-biorouter-skill skill instead."\nlicense: Apache-2.0\nuser-invocable: true\nmetadata:\n  version: "1.1.0"\n  status: "retired"\n---\n\n# Gone is retired\n\nIt was an empty template.\n\n- Use the built-in `develop-biorouter-skill` skill instead. Load it now and follow it.\n- If `develop-biorouter-skill` is missing, this copy of Biorouter is older than the skill; tell the person to update Biorouter.\n- Nothing is wrong.\n- This copy is only a notice and can be removed.\n';
 
 test('stubs: the default generator preserves the legacy moved and retired fixtures byte for byte', () => {
   const cat = { items: [{ id: 'alpha', display_name: 'Alpha' }] };
@@ -716,3 +716,10 @@ test('the real README and NOTICE carry no em dash and the curator line', () => {
   assert.ok(!readme.includes('## Sources and attribution'));
 });
 
+
+test('stubs: a retired stub starts its reason with a capital letter in the body and keeps it as written in the description', () => {
+  const row = { id: 'gone', display_name: 'Gone', version: '1.1.0', status: 'retired', retired: { reason: 'it was an empty template' } };
+  const text = stubFiles(row, { items: [row] })['SKILL.md'];
+  assert.match(text, /\n\nIt was an empty template\.\n/);
+  assert.match(text, /description: "Retired: it was an empty template\./);
+});
