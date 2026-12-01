@@ -4,9 +4,11 @@ description: Design, train, evaluate and explain machine-learning models for sci
 user-invocable: true
 license: Apache-2.0 AND MIT AND BSD-3-Clause
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.2.0"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/scikit-learn, skills/pytorch-lightning, skills/transformers, skills/torch-geometric, skills/shap)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (BSD-3-Clause, Apache-2.0, MIT) and 1 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Scientific Machine Learning
@@ -14,7 +16,8 @@ metadata:
 This skill keeps machine learning on scientific data honest: the split matches how the model
 will be used, the baseline is beaten fairly, and explanations are not mistaken for mechanisms.
 Framework detail lives in five guides under `references/`, adapted from K-Dense Scientific
-Agent Skills (licences in `LICENSE-UPSTREAM`).
+Agent Skills (licences in `LICENSE-UPSTREAM`). Three further guides cover benchmark and ablation
+discipline, the statistics of comparing runs, and a cosine-similarity check for embeddings.
 
 ## Frame the task first
 
@@ -77,6 +80,18 @@ Run through it before trusting any number:
   variation is not a difference.
 - Save the fitted pipeline, the split indices, the random seeds and the package versions.
 
+## Benchmarks, ablations and comparisons
+
+A score is a claim, so check the harness before the method.
+
+- Score a constant output, an untrained model and a label-shuffled run first. If any of them scores well,
+  stop and repair the harness (`references/evaluation-harness.md`).
+- Reproduce one published baseline number before reporting an improvement over it, and read the held-out split once.
+- Compare methods as paired differences over the same independent units, with an interval, several seeds and the
+  smallest gain the units could detect (`references/comparing-runs.md`, `scripts/compare_runs.py`).
+- Before calling a cosine similarity between embeddings high, or two conditions equal, measure the floor that
+  unrelated pairs score and centre the vectors (`references/embedding-anisotropy-check.md`).
+
 ## Explanations are about the model
 
 SHAP values describe how this model uses features, not how the biology works. Use them to find
@@ -89,7 +104,9 @@ validation.
 ## In Biorouter
 
 - Train and evaluate with the Developer shell in a pinned environment; the guides include
-  runnable templates (`references/scikit-learn/scripts/classification_pipeline.py`,
+  runnable templates (`references/comparing-runs/scripts/compare_runs.py`,
+  `references/embedding-anisotropy-check/scripts/anisotropy_check.py`,
+  `references/scikit-learn/scripts/classification_pipeline.py`,
   `references/pytorch-lightning/scripts/template_lightning_module.py`,
   `references/shap/scripts/tabular_report.py`).
 - Long or GPU training runs go to Wynton through `ucsf-hpc`.
@@ -105,3 +122,6 @@ validation.
 | `references/transformers.md` | Pipelines, model loading, tokenizers, generation, Trainer fine-tuning, v5 changes |
 | `references/torch-geometric.md` | Data and HeteroData, message passing, node, link and graph tasks, scaling, explainability |
 | `references/shap.md` | Explainer and masker choice, Explanation objects, plots, multiclass, troubleshooting |
+| `references/evaluation-harness.md` | Null models, positive controls, reproducing a baseline, held-out discipline, experiment-loop gates, seed variance, testing guards |
+| `references/comparing-runs.md` | Paired comparisons, bootstrap and permutation intervals, cross-validation correction, many comparisons, reporting |
+| `references/embedding-anisotropy-check.md` | The floor and centring check for cosine similarities over embeddings, with a runnable script and invented demo data |
