@@ -108,7 +108,7 @@ validators:
 | `scripts/post_solve_audit.py` | Rechecks a claimed linear solution against bounds, integrality and every constraint; ignores the solver status; exit status 1 on any violation |
 | `scripts/sweep_loop.py` | Resumable logged sweep of a command-line program with a tested parser, replicates and a held-out check |
 | `scripts/sobol_indices.py` | Sobol first- and total-order indices with bootstrap intervals and a convergence table (NumPy) |
-| `scripts/ask_tell_bo.py` | Ask, approve, tell Bayesian optimisation loop that refuses a result for an unapproved proposal (NumPy) |
+| `scripts/ask_tell_bo.py` | Ask, approve, tell Bayesian optimisation loop that refuses a result for an unapproved proposal and records failed or withdrawn runs (NumPy) |
 | `references/simpy/scripts/validate_simulation_config.py`, `references/pymoo/scripts/multi_objective_example.py` | SimPy and pymoo checks and examples |
 
 Each script has a `selftest` command and prints its usage with no arguments. Many replications

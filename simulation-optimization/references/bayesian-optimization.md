@@ -113,7 +113,7 @@ rules:
 8. **An agent never approves.** An approval given by anything but the person responsible for
    the experiment is not an approval.
 
-`scripts/ask_tell_bo.py` implements the gate as three separate commands so the gate cannot
+`scripts/ask_tell_bo.py` implements the gate as separate commands so the gate cannot
 be skipped by accident:
 
 ```bash
@@ -127,10 +127,16 @@ python3 -I scripts/ask_tell_bo.py approve state.json --ids 1,2 --by "Name of the
 # after the experiment is done: record the measured value (refused unless approved)
 python3 -I scripts/ask_tell_bo.py tell state.json --id 1 --value 0.81
 python3 -I scripts/ask_tell_bo.py tell state.json --id 2 --value 0.64
+# a run that failed or was invalid is recorded with its reason, never imputed (refused unless approved)
+python3 -I scripts/ask_tell_bo.py fail state.json --id 3 --reason "sample contaminated"
+# a proposal that was never run is withdrawn with its reason
+python3 -I scripts/ask_tell_bo.py withdraw state.json --ids 4 --reason "step cancelled"
 python3 -I scripts/ask_tell_bo.py status state.json     # lists everything; best is the lowest value
 ```
 
-A new `ask` is refused while earlier proposals are unapproved or unmeasured. The script
+A new `ask` is refused while earlier proposals are unapproved or unmeasured; a proposal
+that is told, failed or withdrawn counts as finished. Failed and withdrawn proposals stay in
+the file and are left out of the model fit. The script
 minimises: record a loss, or negate a yield. This is an accident-prevention gate for a
 cooperating team, not a security control; a determined user can edit the state file, so keep
 the approval record in the lab notebook or ELN as well.

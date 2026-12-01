@@ -9,6 +9,11 @@ shape of a closed loop around a real experiment:
   approve  is run by the PERSON, who reads the proposed settings and the physical step first.
            An agent must not run it, and the lab step is not started until it is done.
   tell     records a measured value, and only for an approved proposal.
+  fail     records that an approved run failed or was invalid (contamination, instrument fault),
+           with its reason. The proposal is kept, never deleted and never given an imputed value,
+           and it is left out of the model fit.
+  withdraw drops a proposal that was never run (awaiting approval, or approved but not started),
+           with its reason, so that a new ask is possible. It is kept in the file as withdrawn.
 
 For integer or categorical inputs, constraints, noise models, batches or many dimensions use
 BoTorch or Ax (references/bayesian-optimization.md); keep the same ask, approve, tell gate.
@@ -18,6 +23,8 @@ Usage:
   python3 -I ask_tell_bo.py ask     state.json [--n 2] [--bounds-file bounds.json] [--seed 0]
   python3 -I ask_tell_bo.py approve state.json --ids 1,2 --by "Name"
   python3 -I ask_tell_bo.py tell    state.json --id 1 --value 0.83
+  python3 -I ask_tell_bo.py fail    state.json --id 1 --reason "sample contaminated"
+  python3 -I ask_tell_bo.py withdraw state.json --ids 2,3 --reason "step cancelled"
   python3 -I ask_tell_bo.py status  state.json
   python3 -I ask_tell_bo.py selftest
 
@@ -97,7 +104,7 @@ def ask(state_path, n, bounds_file, seed):
     d = len(names)
     unfinished = [q for q in st["proposals"] if q["status"] in ("awaiting_approval", "approved")]
     if unfinished:
-        raise SystemExit(f"{len(unfinished)} proposal(s) are not finished (ids {[q['id'] for q in unfinished]}); tell their results or "
+        raise SystemExit(f"{len(unfinished)} proposal(s) are not finished (ids {[q['id'] for q in unfinished]}); tell their results, record them as failed, or "
                          "withdraw them before asking for more")
     rng = np.random.default_rng(seed + st["asks"])
     done = [q for q in st["proposals"] if q["status"] == "measured"]
@@ -161,11 +168,44 @@ def tell(state_path, pid, value):
     raise SystemExit(f"no proposal with id {pid}")
 
 
+def fail(state_path, pid, reason):
+    if not reason.strip():
+        raise SystemExit("--reason must say what went wrong")
+    st = _load(state_path)
+    for q in st["proposals"]:
+        if q["id"] == pid:
+            if q["status"] != "approved":
+                raise SystemExit(f"id {pid} is {q['status']}; only an approved (run) proposal can be recorded as failed")
+            q.update(status="failed", reason=reason, failed_at=time.strftime("%Y-%m-%dT%H:%M:%S"))
+            _save(state_path, st)
+            print(f"recorded id {pid} as failed: {reason}")
+            return
+    raise SystemExit(f"no proposal with id {pid}")
+
+
+def withdraw(state_path, ids, reason):
+    if not reason.strip():
+        raise SystemExit("--reason must say why the proposal is withdrawn")
+    st = _load(state_path)
+    missing = set(ids) - {q["id"] for q in st["proposals"]}
+    if missing:
+        raise SystemExit(f"no proposal with id {sorted(missing)}")
+    for q in st["proposals"]:
+        if q["id"] in ids and q["status"] not in ("awaiting_approval", "approved"):
+            raise SystemExit(f"id {q['id']} is {q['status']}; only a proposal that was not run can be withdrawn "
+                             "(a run that failed is recorded with fail)")
+    for q in st["proposals"]:
+        if q["id"] in ids:
+            q.update(status="withdrawn", reason=reason, withdrawn_at=time.strftime("%Y-%m-%dT%H:%M:%S"))
+    _save(state_path, st)
+    print(f"withdrew {sorted(ids)}: {reason}")
+
+
 def status(state_path):
     st = _load(state_path)
     done = [q for q in st["proposals"] if q["status"] == "measured"]
     for q in st["proposals"]:
-        print(q["id"], q["status"], q["settings"], q.get("value", ""))
+        print(q["id"], q["status"], q["settings"], q.get("value", q.get("reason", "")))
     if done:
         b = min(done, key=lambda q: q["value"])
         print("best so far:", b["value"], b["settings"])
@@ -204,13 +244,35 @@ def selftest():
             if len([q for q in _load(sp)["proposals"] if q["status"] == "measured"]) >= 16:
                 break
             ask(sp, 1, None, 0)
+        # a failed run and a withdrawn proposal both unblock ask, stay in the file and stay out of the fit
+        pend = [q for q in _load(sp)["proposals"] if q["status"] == "awaiting_approval"]
+        assert len(pend) == 1, "the loop should leave one open proposal"
+        ask_again = pend[0]
+        try:
+            fail(sp, ask_again["id"], "x")
+        except SystemExit as e:
+            assert "approved" in str(e)
+        else:
+            raise AssertionError("an unapproved proposal was recorded as failed")
+        approve(sp, [ask_again["id"]], "selftest person")
+        fail(sp, ask_again["id"], "sample contaminated")
+        ask(sp, 1, None, 0)
+        w = _load(sp)["proposals"][-1]
+        withdraw(sp, [w["id"]], "step cancelled")
+        recs = {q["id"]: q for q in _load(sp)["proposals"]}
+        assert recs[ask_again["id"]]["status"] == "failed" and "value" not in recs[ask_again["id"]]
+        assert recs[w["id"]]["status"] == "withdrawn"
+        ask(sp, 1, None, 0)
+        last = _load(sp)["proposals"][-1]
+        approve(sp, [last["id"]], "selftest person")
+        tell(sp, last["id"], lab(last["settings"]))
         done = [q for q in _load(sp)["proposals"] if q["status"] == "measured"]
         best = min(q["value"] for q in done)
         assert best < 0.02, f"BO did not get close in {len(done)} evaluations: best {best}"
         rng = np.random.default_rng(1)
         rand = [lab({"a": 10 + 10 * u, "b": 5 * v}) for u, v in rng.random((len(done), 2))]
         print(f"best after {len(done)} evaluations: BO {best:.4f}, random search {min(rand):.4f}")
-    print("selftest: 4 checks passed")
+    print("selftest: 7 checks passed")
 
 
 if __name__ == "__main__":
@@ -224,6 +286,7 @@ if __name__ == "__main__":
     ap.add_argument("--by", default="")
     ap.add_argument("--id", type=int)
     ap.add_argument("--value", type=float)
+    ap.add_argument("--reason", default="")
     a = ap.parse_args()
     if a.cmd == "selftest":
         selftest()
@@ -233,6 +296,10 @@ if __name__ == "__main__":
         approve(a.state, {int(t) for t in a.ids.split(",")}, a.by)
     elif a.cmd == "tell" and a.state and a.id is not None and a.value is not None:
         tell(a.state, a.id, a.value)
+    elif a.cmd == "fail" and a.state and a.id is not None:
+        fail(a.state, a.id, a.reason)
+    elif a.cmd == "withdraw" and a.state and a.ids:
+        withdraw(a.state, {int(t) for t in a.ids.split(",")}, a.reason)
     elif a.cmd == "status" and a.state:
         status(a.state)
     else:

@@ -38,11 +38,52 @@ def _fail(msg):
     raise SystemExit(f"problem file error: {msg}")
 
 
-def audit(problem):
-    """Return (rows, summary_lines, ok)."""
+def _num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def _need_num(x, what):
+    if not _num(x):
+        _fail(f"{what} must be a finite number, got {x!r}")
+
+
+def _validate(problem):
+    """Reject inputs the audit cannot judge honestly, before any arithmetic."""
     for key in ("variables", "objective", "constraints", "solution"):
         if key not in problem:
             _fail(f"missing '{key}'")
+    seen = set()
+    for v in problem["variables"]:
+        if v["name"] in seen:
+            _fail(f"duplicate variable name '{v['name']}'")
+        seen.add(v["name"])
+        for k in ("lower", "upper"):
+            if v.get(k) is not None:
+                _need_num(v[k], f"variable {v['name']} {k}")
+    obj = problem["objective"]
+    if obj.get("sense") not in ("min", "max"):
+        _fail(f"objective sense must be 'min' or 'max', got {obj.get('sense')!r}")
+    for k, c in obj.get("coefficients", {}).items():
+        _need_num(c, f"objective coefficient for '{k}'")
+    _need_num(obj.get("constant", 0), "objective constant")
+    for k in ("claimed_value", "dual_bound"):
+        if obj.get(k) is not None:
+            _need_num(obj[k], f"objective {k}")
+    cnames = set()
+    for c in problem["constraints"]:
+        if c["name"] in cnames:
+            _fail(f"duplicate constraint name '{c['name']}'")
+        cnames.add(c["name"])
+        if c.get("sense") not in ("<=", ">=", "=="):
+            _fail(f"constraint {c.get('name')}: sense must be <=, >= or ==")
+        _need_num(c.get("rhs"), f"constraint {c['name']} rhs")
+        for k, v in c["coefficients"].items():
+            _need_num(v, f"constraint {c['name']} coefficient for '{k}'")
+
+
+def audit(problem):
+    """Return (rows, summary_lines, ok)."""
+    _validate(problem)
     sol = problem["solution"]
     names = []
     rows = []
@@ -99,6 +140,8 @@ def audit(problem):
             slack = -abs(lhs - rhs)
         else:
             _fail(f"constraint {c.get('name')}: sense must be <=, >= or ==")
+        if not math.isfinite(slack):
+            _fail(f"constraint {c.get('name')}: slack is not finite")
         good = slack >= -FEAS_TOL * (1 + abs(rhs))
         is_active = abs(slack) <= ACTIVE_TOL * (1 + abs(rhs))
         if good and is_active:
@@ -160,7 +203,26 @@ def selftest():
         "bound on the wrong side": lambda p: p["objective"].update(dual_bound=10.0),
         "missing variable": lambda p: p["solution"].pop("n"),
     }
+    # inputs the audit must refuse outright rather than judge
+    refused = {
+        "misspelt objective sense": lambda p: p["objective"].update(sense="maximize"),
+        "missing objective sense": lambda p: p["objective"].pop("sense"),
+        "NaN dual bound": lambda p: p["objective"].update(dual_bound=float("nan")),
+        "infinite rhs": lambda p: p["constraints"][1].update(rhs=float("inf")),
+        "NaN coefficient": lambda p: p["objective"]["coefficients"].update(x=float("nan")),
+        "duplicate variable name": lambda p: p["variables"].append(dict(p["variables"][0])),
+        "duplicate constraint name": lambda p: p["constraints"].append(dict(p["constraints"][0])),
+        "unknown constraint sense": lambda p: p["constraints"][0].update(sense="<"),
+    }
     import copy
+    for label, mutate in refused.items():
+        p = copy.deepcopy(base)
+        mutate(p)
+        try:
+            audit(p)
+        except SystemExit:
+            continue
+        raise AssertionError(f"audit accepted an input it must refuse: {label}")
     for label, mutate in cases.items():
         p = copy.deepcopy(base)
         mutate(p)
@@ -171,7 +233,7 @@ def selftest():
         f = Path(d) / "p.json"
         f.write_text(json.dumps(base))
         assert audit(json.loads(f.read_text()))[2]
-    print("selftest: 7 checks passed")
+    print("selftest: 16 checks passed")
 
 
 def main(argv):
