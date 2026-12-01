@@ -1,0 +1,7 @@
+{
+  "schema": "hsrp-state/1",
+  "study_label": "demo-pending",
+  "determination_status": "received",
+  "submitted_on": "2026-11-01",
+  "documents": {"protocol": "complete", "consent": "complete", "data_security_plan": "complete", "recruitment_materials": "complete"}
+}

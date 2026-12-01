@@ -1,0 +1,13 @@
+{
+  "schema": "hsrp-state/1",
+  "study_label": "demo-ready",
+  "determination_status": "received",
+  "submitted_on": "2026-03-01",
+  "documents": {"protocol": "complete", "consent": "complete", "data_security_plan": "complete", "recruitment_materials": "not_applicable"},
+  "approval": {"number": "DEMO-0001", "date": "2026-04-10", "expires": "2027-04-09", "statement": "The person said: approved as DEMO-0001 on 2026-04-10."},
+  "amendments": [{"id": "am1", "status": "implemented", "approved_on": "2026-06-01", "implemented_on": "2026-06-05"}],
+  "counts": {"screened": 40, "not_eligible": 10, "eligible": 30, "declined": 6, "consented": 24, "enrolled": 24, "withdrawn": 2, "lost_to_follow_up": 1, "completed": 21},
+  "excluded_reasons": {"age": 6, "no_device": 4},
+  "events": [{"id": "ev1", "kind": "deviation", "status": "closed", "opened_on": "2026-07-01"}],
+  "data_lock": {"deviations_classified": true, "open_queries": 0, "analysis_plan_finalized": true, "backup_verified": true, "authorised_on": "2026-11-20", "authorisation_statement": "The person said: lock the demo data on 2026-11-20."}
+}

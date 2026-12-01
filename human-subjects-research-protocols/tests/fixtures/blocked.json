@@ -1,0 +1,10 @@
+{
+  "schema": "hsrp-state/1",
+  "study_label": "demo-blocked",
+  "determination_status": "received",
+  "documents": {"protocol": "complete", "consent": "draft", "data_security_plan": "complete", "recruitment_materials": "complete"},
+  "approval": {"number": "DEMO-0002", "date": "2025-01-10", "expires": "2026-01-09", "statement": "The person said: approved as DEMO-0002 on 2025-01-10."},
+  "amendments": [{"id": "am1", "status": "implemented", "approved_on": "2026-05-10", "implemented_on": "2026-05-01"}],
+  "counts": {"screened": 10, "eligible": 12, "enrolled": 3, "consented": 2},
+  "events": [{"id": "ev1", "kind": "adverse_event", "status": "open", "opened_on": "2026-09-01"}]
+}
