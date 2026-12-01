@@ -163,7 +163,7 @@ R users: `OmnipathR` (Bioconductor) is more ergonomic than raw HTTP.
 | BioGRID | Free, but registration required for bulk | Academic and commercial |
 | IntAct | CC-BY (PSI-MI) | Permissive |
 | SIGNOR | CC-BY-SA | Share-alike |
-| Reactome | CC-BY | Permissive |
+| Reactome | CC0 1.0 (public-domain dedication) | Permissive; citing Reactome is still expected |
 | HuRI / HuMAP | CC-BY | Permissive |
 | OmniPath | Per-source (mostly permissive) | Check individual sources for commercial use |
 | ConsensusPathDB | **Academic only** | Cannot use commercially |

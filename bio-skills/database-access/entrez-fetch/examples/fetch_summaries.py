@@ -3,7 +3,11 @@
 from Bio import Entrez
 import time
 
-Entrez.email = 'your.email@example.com'
+import os
+import sys
+
+Entrez.email = os.environ.get('NCBI_EMAIL') or sys.exit(
+    'Set NCBI_EMAIL to your own contact address first; NCBI requires one.')
 DELAY = 0.34
 CHUNK = 500  # ESummary supports up to 10K; 500 stays well under URL length cap
 

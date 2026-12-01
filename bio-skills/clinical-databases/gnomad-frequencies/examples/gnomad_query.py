@@ -56,7 +56,7 @@ def grpmax_faf95(payload):
     Bottleneck groups (AMI, ASJ, FIN, REMAINING) are excluded by design.
     '''
     if payload is None:
-        return {'faf95': 0.0, 'grpmax_ancestry': None, 'source': 'absent'}
+        return {'faf95': None, 'grpmax_ancestry': None, 'source': 'absent'}
     exome = payload.get('exome')
     if exome and exome.get('faf95') and exome['faf95'].get('popmax') is not None:
         return {
@@ -73,7 +73,7 @@ def grpmax_faf95(payload):
             'source': 'genome',
             'pass': 'PASS' in (genome.get('filters') or []) or not genome.get('filters')
         }
-    return {'faf95': 0.0, 'grpmax_ancestry': None, 'source': 'absent'}
+    return {'faf95': None, 'grpmax_ancestry': None, 'source': 'absent'}
 
 
 def max_credible_af(prevalence, max_allelic_contribution=1.0, max_genetic_contribution=1.0,
@@ -100,8 +100,10 @@ def apply_acmg_freq_codes(faf95_val, max_credible, ba1_threshold=0.05):
     BS1: gene-specific max-credible-AF via Whiffin formula.
     PM2_Supporting: absent or ultra-rare (downgraded from PM2_Moderate in SVI 2020).
     '''
-    if faf95_val is None or faf95_val == 0.0:
-        return 'PM2_Supporting'
+    if faf95_val is None:
+        return 'PM2_Supporting'  # absent from gnomAD, or no FAF95 reported
+    if faf95_val == 0.0:
+        return 'PM2_Supporting'  # observed, but the filtering AF rounds to zero
     if faf95_val > ba1_threshold:
         return 'BA1'
     if faf95_val > max_credible:

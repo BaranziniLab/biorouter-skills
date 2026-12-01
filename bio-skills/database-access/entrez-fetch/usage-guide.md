@@ -11,9 +11,10 @@ pip install biopython
 ```
 
 ```python
+import os
 from Bio import Entrez, SeqIO
-Entrez.email = 'researcher@institution.edu'
-Entrez.api_key = 'optional_api_key'  # raises rate to 10 req/sec
+Entrez.email = os.environ['NCBI_EMAIL']  # your own address; NCBI requires one
+Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit from 3 to 10 requests a second
 ```
 
 ## Quick Start

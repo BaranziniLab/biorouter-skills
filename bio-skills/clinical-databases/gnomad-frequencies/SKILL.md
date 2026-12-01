@@ -183,22 +183,21 @@ def query_variant(chrom, pos, ref, alt, dataset='gnomad_r4'):
 
 
 def grpmax_faf95(payload):
-    '''Extract the grpmax FAF95; the ACMG-grade frequency. Excludes bottleneck groups.'''
-    exome = payload.get('exome') if payload else None
-    if exome and exome.get('faf95'):
-        return {
-            'faf95': exome['faf95'].get('popmax'),
-            'grpmax_ancestry': exome['faf95'].get('popmax_population'),
-            'source': 'exome'
-        }
-    genome = payload.get('genome') if payload else None
-    if genome and genome.get('faf95'):
-        return {
-            'faf95': genome['faf95'].get('popmax'),
-            'grpmax_ancestry': genome['faf95'].get('popmax_population'),
-            'source': 'genome'
-        }
-    return {'faf95': 0.0, 'grpmax_ancestry': None, 'source': 'absent'}
+    '''Extract the grpmax FAF95; the ACMG-grade frequency. Excludes bottleneck groups.
+
+    Returns faf95=None when gnomAD holds no usable value (variant absent, or no FAF95 for it).
+    None is not 0.0: a downstream rule must read "absent" as absent, never as a measured zero.
+    '''
+    for source in ('exome', 'genome'):
+        block = payload.get(source) if payload else None
+        faf = block.get('faf95') if block else None
+        if faf and faf.get('popmax') is not None:
+            return {
+                'faf95': faf['popmax'],
+                'grpmax_ancestry': faf.get('popmax_population'),
+                'source': source
+            }
+    return {'faf95': None, 'grpmax_ancestry': None, 'source': 'absent'}
 ```
 
 ## ACMG BS1/BA1 Application

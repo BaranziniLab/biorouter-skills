@@ -41,9 +41,10 @@ pip install biopython GEOparse pandas
 ```
 
 ```python
+import os
 from Bio import Entrez
-Entrez.email = 'researcher@institution.edu'
-Entrez.api_key = 'optional'
+Entrez.email = os.environ['NCBI_EMAIL']  # your own address; NCBI requires one
+Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit from 3 to 10 requests a second
 ```
 
 ## GEO record taxonomy
@@ -142,10 +143,11 @@ For new workflows, use BioStudies. For legacy ArrayExpress URLs in old papers, r
 
 **Reference (BioPython 1.83+):**
 ```python
+import os
 from Bio import Entrez
 import time
 
-Entrez.email = 'researcher@institution.edu'
+Entrez.email = os.environ['NCBI_EMAIL']  # your own address; NCBI requires one
 
 
 def search_geo(term, study_type='gse', organism=None, max_results=50):
@@ -176,11 +178,14 @@ for s in search_geo('breast cancer RNA-seq', organism='Homo sapiens', max_result
 
 ```python
 import gzip
+import re
 import urllib.request
 
 
 def check_super_or_sub_series(gse):
-    prefix = gse[:-3] + 'nnn'
+    if not re.fullmatch(r'GSE[0-9]+', gse):
+        raise ValueError(f'not a GEO series accession: {gse!r}')
+    prefix = re.sub(r'[0-9]{1,3}$', 'nnn', gse)
     url = f'https://ftp.ncbi.nlm.nih.gov/geo/series/{prefix}/{gse}/soft/{gse}_family.soft.gz'
     urllib.request.urlretrieve(url, f'{gse}.soft.gz')
     super_of = []
@@ -203,19 +208,45 @@ print(check_super_or_sub_series('GSE122288'))
 
 ### Download series matrix with submitter caveat
 
+A series matrix repeats some header keys. `!Sample_characteristics_ch1` appears once per
+characteristic (tissue, age, treatment, ...), so a dict that stores one row per key keeps only
+the last characteristic. The parser below keeps every row, in file order.
+
 ```python
 import gzip
+import re
+import urllib.request
+
 import pandas as pd
+
+GSE_PATTERN = re.compile(r'GSE[0-9]+')
+
+
+def check_gse(gse):
+    """Accept only a plain GSE accession before it reaches a URL or a file name."""
+    if not isinstance(gse, str) or not GSE_PATTERN.fullmatch(gse):
+        raise ValueError(f'not a GEO series accession: {gse!r}')
+    return gse
+
+
+def series_directory(gse):
+    """GEO groups series in folders named by replacing the last three digits with nnn."""
+    check_gse(gse)
+    return re.sub(r'[0-9]{1,3}$', 'nnn', gse)
 
 
 def download_series_matrix(gse):
-    prefix = gse[:-3] + 'nnn'
-    url = f'https://ftp.ncbi.nlm.nih.gov/geo/series/{prefix}/{gse}/matrix/{gse}_series_matrix.txt.gz'
-    urllib.request.urlretrieve(url, f'{gse}_matrix.txt.gz')
-    return f'{gse}_matrix.txt.gz'
+    check_gse(gse)
+    url = (f'https://ftp.ncbi.nlm.nih.gov/geo/series/{series_directory(gse)}/{gse}/matrix/'
+           f'{gse}_series_matrix.txt.gz')
+    path = f'{gse}_matrix.txt.gz'
+    urllib.request.urlretrieve(url, path)
+    return path
 
 
 def parse_series_matrix(path):
+    """Return (metadata, expression). metadata maps each header key to a LIST of rows,
+    one per occurrence, so repeated keys such as !Sample_characteristics_ch1 all survive."""
     metadata = {}
     with gzip.open(path, 'rt') as f:
         for line in f:
@@ -223,16 +254,18 @@ def parse_series_matrix(path):
                 break
             if line.startswith('!'):
                 key, *vals = line.rstrip('\n').split('\t')
-                metadata[key] = [v.strip('"') for v in vals]
+                metadata.setdefault(key, []).append([v.strip('"') for v in vals])
         expr = pd.read_csv(f, sep='\t', index_col=0, comment='!')
-    # Series matrix values are whatever submitter chose -- check metadata['!Sample_data_processing']
+    # Series matrix values are whatever submitter chose -- check the data-processing rows
     return metadata, expr
 
 
 meta, expr = parse_series_matrix(download_series_matrix('GSE123456'))
 print('Sample-level data processing notes:')
-for note in set(meta.get('!Sample_data_processing', [])):
-    print(f'  - {note}')
+for row in meta.get('!Sample_data_processing', []):
+    for note in sorted(set(row)):
+        print(f'  - {note}')
+print(f"{len(meta.get('!Sample_characteristics_ch1', []))} characteristics rows kept")
 ```
 
 ### Link GEO Series to SRA runs (preferred path: pysradb)

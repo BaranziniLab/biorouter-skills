@@ -7,8 +7,12 @@ import random
 import time
 from pathlib import Path
 
-Entrez.email = 'your.email@example.com'
-# Entrez.api_key = 'your_api_key'
+import os
+import sys
+
+Entrez.email = os.environ.get('NCBI_EMAIL') or sys.exit(
+    'Set NCBI_EMAIL to your own contact address first; NCBI requires one.')
+# Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit from 3 to 10 requests a second
 
 
 def truncate_to_last_newline(path):
