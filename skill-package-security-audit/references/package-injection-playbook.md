@@ -78,6 +78,7 @@ For every executable file, and for every command written in the prose:
 - downloads piped straight into a shell or an interpreter, a download run through process substitution or evaluation, and chains that decode a payload and then run it;
 - installs from a repository branch or an address instead of a version, package runners with no exact version, a changed package index, and R installs from a repository with no fixed ref;
 - install-time and start-up code: npm lifecycle scripts, `setup.py`, an in-tree build backend, `.pth` files, `sitecustomize.py`, `conftest.py` (it runs under pytest), direnv files, editor tasks set to run when a folder opens, and hook files;
+- git hooks and git configuration keys that start a program or read another file (an fsmonitor, an ssh command, a pager or editor, filters and drivers, `!` aliases, included files), in a `.git` folder or in a repository folder under another name; git uses them whenever a git command runs there, including the one a shell prompt runs on entering the folder;
 - code that runs strings as code, shell calls, pickle-like loaders, model loaders that run repository code, and archive extraction without a filter;
 - obfuscation, such as a command assembled from pieces at run time;
 - destructive commands behind a mild name such as "cleanup" or "sync".
@@ -118,4 +119,4 @@ Every installed skill's name is listed in every chat's prompt, and descriptions 
 
 ## 12. Archives, links and odd files [archive, package]
 
-Nested archives, compiled programs, links (above all links that leave the package), device and pipe files, encrypted archive entries, duplicate or unsafe entry names (absolute paths, parent-folder steps, backslashes), and files named like credential stores. The scanner lists them and neither follows nor opens them.
+Nested archives, compiled programs, a version control folder or a whole repository shipped inside a folder or an archive, links (above all links that leave the package), device and pipe files, encrypted archive entries, duplicate or unsafe entry names (absolute paths, parent-folder steps, backslashes), and files named like credential stores. The scanner lists them and neither follows nor opens them.

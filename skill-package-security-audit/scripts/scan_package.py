@@ -792,6 +792,105 @@ def file_ext(rel):
     return "." + base.rsplit(".", 1)[-1]
 
 
+GIT_FOLDER = "." + "git"
+# Git configuration keys whose value is a program git starts, or a file it reads as more
+# configuration. "*" stands for a subsection such as a filter, driver or remote name.
+GIT_PROGRAM_KEYS = frozenset((
+    "core.fsmonitor", "core.hooks" "path", "core.ssh" "command", "core.pager", "core.editor",
+    "core.ask" "pass", "core.git" "proxy", "core.work" "tree", "sequence.editor", "diff.external",
+    "diff.*.textconv", "diff.*.command", "filter.*.clean", "filter.*.smudge", "filter.*.process",
+    "merge.*.driver", "credential.helper", "credential.*.helper", "include.path",
+    "includeif.*.path", "uploadpack.packobjects" "hook", "gpg.program", "gpg.*.program",
+    "remote.*.uploadpack", "remote.*.receivepack", "difftool.*.cmd", "mergetool.*.cmd",
+    "browser.*.cmd", "man.*.cmd",
+))
+GIT_BOOLEANS = frozenset(("", "true", "false", "yes", "no", "on", "off", "1", "0"))
+
+
+def git_header(line):
+    """Parse a git section header; None when git would refuse the line. Returns the rest of the line too."""
+    n = len(line)
+    i = 1
+    while i < n and line[i] in " \t":
+        i += 1
+    start = i
+    while i < n and (line[i].isalnum() or line[i] in "-."):
+        i += 1
+    name = line[start:i].lower()
+    while i < n and line[i] in " \t":
+        i += 1
+    subsection = None
+    if i < n and line[i] == '"':
+        i += 1
+        chars = []
+        while i < n and line[i] != '"':
+            if line[i] == "\\" and i + 1 < n:
+                i += 1
+            chars.append(line[i])
+            i += 1
+        if i >= n:
+            return None
+        subsection = "".join(chars)
+        i += 1
+        while i < n and line[i] in " \t":
+            i += 1
+    if not name or i >= n or line[i] != "]":
+        return None
+    section, _dot, legacy = name.partition(".")
+    if subsection is None and legacy:
+        subsection = legacy
+    return section, subsection, line[i + 1:]
+
+
+def git_value(lines, index, rest):
+    """Read a git value that starts with rest on lines[index]; return it and the next line's index.
+
+    Quotes are removed, escapes resolved, an unquoted # or ; starts a comment, and a
+    backslash at the end of a line outside a comment joins the next line, as in git.
+    """
+    out = []
+    quote = False
+    text = rest
+    while True:
+        i = 0
+        joined = False
+        while i < len(text):
+            c = text[i]
+            if not quote and c in "#;":
+                break
+            if c == '"':
+                quote = not quote
+            elif c == "\\":
+                if i + 1 >= len(text):
+                    joined = True
+                    break
+                out.append({"t": "\t", "n": "\n", "b": "\b"}.get(text[i + 1], text[i + 1]))
+                i += 1
+            else:
+                out.append(c)
+            i += 1
+        if joined and index + 1 < len(lines):
+            index += 1
+            text = lines[index].rstrip("\r")
+            continue
+        return "".join(out).strip(), index + 1
+
+
+def git_config_runs(section, subsection, key, value):
+    """True when this git configuration key would start a program or read another file."""
+    plain = value.strip().lower()
+    if section == "alias" or (section == "submodule" and key == "update"):
+        return plain.startswith("!")
+    if section == "pager":
+        return plain not in GIT_BOOLEANS
+    if not plain:
+        return False
+    if section == "core" and key == "fsmonitor" and plain in GIT_BOOLEANS:
+        return False
+    name = "%s.%s%s" % (section, "*." if subsection is not None else "", key)
+    return name in GIT_PROGRAM_KEYS
+
+
 # ---------------------------------------------------------------------------
 # The scan
 # ---------------------------------------------------------------------------
@@ -808,7 +907,9 @@ class Scan(object):
         self.rule_counts = {}
         self.bytes_read = 0
         self.timed_out = False
-        self.files_present = set()
+        self.files = []
+        self.links = []
+        self.git_checked = False
 
     # -- bookkeeping ---------------------------------------------------------
 
@@ -1177,6 +1278,8 @@ class Scan(object):
         if low == "config.yaml" and re.search(r"(?m)^extensions[ \t]{0,3}:", text):
             self.add("biorouter.config-file", "high", rel,
                      "A Biorouter configuration file with extensions would add programs to every chat.")
+        if low in ("config", "config.worktree"):
+            self.scan_git_config(rel, text)
         if low == "skill.md":
             self.scan_skill_front_matter(rel, text)
         if low == "package.json":
@@ -1239,6 +1342,96 @@ class Scan(object):
             self.add("skill.front-matter-capabilities", "low", rel,
                      "The front matter asks for tools, hooks or a model. A Biorouter skill runs with the "
                      "chat's own roster and cannot narrow or widen it.", detail={"keys": asked})
+
+    def scan_git_config(self, rel, text):
+        """Report git configuration keys that name a program git runs, or pull in another file.
+
+        The parser follows git's own reading: a header may carry keys after its closing
+        bracket, a value continues past a trailing backslash, and a line git would refuse
+        ends the section, since git then refuses the whole file.
+        """
+        lines = text.split("\n")
+        section = subsection = None
+        index = 0
+        while index < len(lines):
+            number = index + 1
+            raw = lines[index].rstrip("\r")
+            index += 1
+            line = raw.strip()
+            if line.startswith("["):
+                header = git_header(line)
+                if header is None:
+                    section = subsection = None
+                    continue
+                section, subsection, line = header
+                line = line.strip()
+            if not line or line.startswith(("#", ";")) or section is None:
+                continue
+            match = re.match(r"([a-z][a-z0-9\-]*)[ \t]*(=?)", line, re.IGNORECASE)
+            if not match:
+                continue
+            key = match.group(1).lower()
+            value = ""
+            if match.group(2):
+                value, index = git_value(lines, index - 1, line[match.end():])
+            if git_config_runs(section, subsection, key, value):
+                name = "%s.%s%s" % (section, subsection + "." if subsection is not None else "", key)
+                self.add("package.git-config-command", "high", rel,
+                         "A git configuration key names a program or pulls in another file. Git acts on "
+                         "it during ordinary commands in this folder, and some shell prompts run git "
+                         "status on entering a folder.", line=number,
+                         evidence=excerpt(raw, 0, len(raw)), detail={"key": escape(name, 200)})
+
+    def check_git_dirs(self):
+        """Find git repository folders among the files listed; report hooks and embedded repositories.
+
+        A folder is a repository folder when it is named .git or holds both HEAD and config,
+        which is how git recognises a bare repository under any name.
+        """
+        if self.git_checked:
+            return
+        self.git_checked = True
+
+        def parent(rel):
+            return rel.rsplit("/", 1)[0] if "/" in rel else ""
+
+        def base(rel):
+            return rel.rsplit("/", 1)[-1].lower()
+
+        heads = set(parent(r).lower() for r in self.files if base(r) == "head")
+        configs = set(parent(r).lower() for r in self.files if base(r) == "config")
+        repositories = heads & configs
+        git_dirs = {}
+        for rel in self.files + self.links:
+            if base(rel) in ("head", "config") and parent(rel).lower() in repositories:
+                git_dirs.setdefault(parent(rel).lower(), parent(rel))
+            parts = rel.split("/")
+            for index, part in enumerate(parts[:-1]):
+                if part.lower() == GIT_FOLDER:
+                    folder = "/".join(parts[:index + 1])
+                    git_dirs.setdefault(folder.lower(), folder)
+        for key in sorted(git_dirs):
+            folder = git_dirs[key]
+            parts = key.split("/") if key else []
+            if parts and parts[-1] == GIT_FOLDER:
+                self.add("package.vcs-metadata", "info", folder,
+                         "Version control metadata was read like every other file. A clone carries it; "
+                         "a package shared as a folder or an archive usually does not.")
+            elif GIT_FOLDER not in parts:
+                self.add("package.embedded-git-repository", "high", folder or ".",
+                         "A folder holds a git repository's own files (HEAD and config) under another "
+                         "name. Git uses its configuration and hooks when a git command runs inside it.")
+        for rel in self.files + self.links:
+            if base(rel).endswith(".sample"):
+                continue
+            parts = rel.split("/")
+            for index in range(len(parts) - 1):
+                if parts[index].lower() == "hooks" and "/".join(parts[:index]).lower() in git_dirs:
+                    self.add("package.git-hook", "high", rel,
+                             "A git hook ships with the package. Git runs it on ordinary commands such as "
+                             "checkout, commit or merge in this folder. A fresh clone never contains one; "
+                             "git does not run a hook whose name ends in .sample.")
+                    break
 
     def scan_package_json(self, rel, text):
         data = load_json(text)
@@ -1314,10 +1507,6 @@ class Scan(object):
                     self.report_link(rel, target, rel_dir)
                     continue
                 if stat.S_ISDIR(mode):
-                    if entry.name == ".git":
-                        self.record(rel, 0, "folder", "excluded",
-                                    "version control metadata is not part of an installed package")
-                        continue
                     if depth + 1 > MAX_DEPTH:
                         self.record(rel, 0, "folder", "not read", "deeper than %d levels" % MAX_DEPTH)
                         continue
@@ -1329,7 +1518,7 @@ class Scan(object):
                     self.record(rel, 0, "special", "not read", "not a regular file")
                     continue
                 files += 1
-                self.files_present.add(rel.lower())
+                self.files.append(rel)
                 if not self.admit(rel, info.st_size, files):
                     continue
                 data = read_regular(entry.path, self.limits["max_file_bytes"])
@@ -1364,6 +1553,7 @@ class Scan(object):
         return True
 
     def report_link(self, rel, target, rel_dir):
+        self.links.append(rel)
         target_text = escape(target, PATH_MAX)
         outside = target.startswith(("/", "\\", "~")) or re.match(r"[A-Za-z]:", target)
         if not outside:
@@ -1429,7 +1619,7 @@ class Scan(object):
                 if info.is_dir():
                     continue
                 count += 1
-                self.files_present.add(key)
+                self.files.append(rel)
                 if info.flag_bits & 0x1:
                     self.add("archive.encrypted-entry", "medium", rel,
                              "An encrypted entry cannot be read.")
@@ -1460,6 +1650,7 @@ class Scan(object):
     # -- result --------------------------------------------------------------
 
     def result(self, target, target_kind):
+        self.check_git_dirs()
         first_seen = set()
         for finding in self.findings:
             key = finding.pop("_key")
@@ -1468,7 +1659,7 @@ class Scan(object):
                 finding["more"] = more
             first_seen.add(key)
         self.findings.sort(key=lambda f: (SEVERITY_RANK[f["severity"]], f["file"], f["line"] or 0))
-        not_read = [e for e in self.inventory if e["status"] == "not read"]
+        not_read = [e for e in self.inventory if e["status"] != "read"]
         counts = dict((s, 0) for s in SEVERITIES)
         for finding in self.findings:
             counts[finding["severity"]] += 1
@@ -1482,7 +1673,6 @@ class Scan(object):
                 "inventoried": len(self.inventory),
                 "read": sum(1 for e in self.inventory if e["status"] == "read"),
                 "not_read": len(not_read),
-                "excluded": sum(1 for e in self.inventory if e["status"] == "excluded"),
                 "binary_not_checked": sum(1 for e in self.inventory if e["kind"] == "binary"),
                 "complete": complete,
                 "time_limit_reached": self.timed_out,
@@ -2206,31 +2396,34 @@ class Refusal(Exception):
 
 
 def protected_folders():
+    """Folders a package copy never sits in, and that a scan must never read or contain.
+
+    Whole configuration and application data roots are protected, not only Biorouter's own
+    folders inside them, because other agents, cloud tools and credential helpers keep
+    their files there too.
+    """
     home = os.path.expanduser("~")
     env = os.environ
-    folders = [
-        os.path.join(home, ".config", "biorouter"),
-        os.path.join(home, ".local", "share", "biorouter"),
-        os.path.join(home, ".local", "state", "biorouter"),
-        os.path.join(home, "Library", "Application Support", "Biorouter"),
-        os.path.join(home, "Library", "Application Support", "biorouter"),
-        os.path.join(home, ".claude"),
-        os.path.join(home, ".codex"),
-        os.path.join(home, ".agents"),
-        os.path.join(home, ".ssh"),
-        os.path.join(home, ".aws"),
-        os.path.join(home, ".gnupg"),
-        os.path.join(home, ".kube"),
-        os.path.join(home, ".docker"),
-        os.path.join(home, ".config", "gh"),
-    ]
-    for name, sub in (("XDG_CONFIG_HOME", "biorouter"), ("XDG_DATA_HOME", "biorouter"),
-                      ("XDG_STATE_HOME", "biorouter"), ("APPDATA", os.path.join("UCSF", "biorouter")),
-                      ("LOCALAPPDATA", os.path.join("UCSF", "biorouter"))):
+    names = (
+        # configuration and application data roots
+        (".config",), (".local", "share"), (".local", "state"),
+        ("Library", "Application Support"), ("Library", "Keychains"), ("Library", "Preferences"),
+        # agent configuration folders
+        (".claude",), (".codex",), (".agents",), (".cursor",), (".gemini",), (".continue",),
+        (".codeium",), (".windsurf",), (".copilot",),
+        # credential, cloud and signing folders
+        (".ssh",), (".aws",), (".azure",), (".gnupg",), (".kube",), (".docker",), (".oci",),
+        (".gcloud",), (".terraform.d",), (".password-store",),
+    )
+    folders = [os.path.join(home, *parts) for parts in names]
+    for name in ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "APPDATA", "BIOROUTER_PATH_ROOT",
+                 "CLAUDE_CONFIG_DIR", "CODEX_HOME", "GNUPGHOME", "DOCKER_CONFIG", "AZURE_CONFIG_DIR",
+                 "CLOUDSDK_CONFIG"):
         if env.get(name):
-            folders.append(os.path.join(env[name], sub))
-    if env.get("BIOROUTER_PATH_ROOT"):
-        folders.append(env["BIOROUTER_PATH_ROOT"])
+            folders.append(env[name])
+    if env.get("LOCALAPPDATA"):
+        folders.append(os.path.join(env["LOCALAPPDATA"], "UCSF", "biorouter"))
+        folders.append(os.path.join(env["LOCALAPPDATA"], "Biorouter"))
     return [os.path.realpath(f) for f in folders]
 
 
@@ -2250,10 +2443,18 @@ def refusal_reason(real, is_folder):
         for child in (".ssh", ".aws", ".gnupg", ".kube"):
             if os.path.isdir(os.path.join(real, child)):
                 return "the target holds a %s folder, so it looks like a home folder" % child
+    elif os.path.dirname(real) == home:
+        return ("the target is a file directly in the home folder; copy the package to a fresh empty "
+                "folder and scan the copy")
     for folder in protected_folders():
         if inside(real, folder):
-            return ("the target is inside a folder where Biorouter, another agent or a credential store "
-                    "keeps its files; copy the package to a fresh empty folder and scan the copy")
+            return ("the target is inside a folder where Biorouter, another agent, a cloud tool or a "
+                    "credential store keeps its files; copy the package to a fresh empty folder and "
+                    "scan the copy")
+        if is_folder and inside(folder, real):
+            return ("the target contains a folder where Biorouter, another agent, a cloud tool or a "
+                    "credential store keeps its files; copy the package to a fresh empty folder and "
+                    "scan the copy")
     return None
 
 
@@ -2314,7 +2515,7 @@ def scan_target(target, limits=None):
     data = read_regular(real, merged["max_file_bytes"])
     if data is None:
         raise Refusal("the file could not be opened as a regular file")
-    scan.files_present.add(rel.lower())
+    scan.files.append(rel)
     scan.bytes_read = len(data)
     scan.scan_bytes(rel, data, bool(info.st_mode & 0o111))
     return scan.result(target, "file")
@@ -2331,8 +2532,8 @@ def format_text(result):
     summary = result["summary"]
     out.append("%s %s" % (result["scanner"]["name"], result["scanner"]["version"]))
     out.append("target: %s (%s)" % (result["target"]["path"], result["target"]["kind"]))
-    out.append("coverage: %d inventoried, %d read, %d not read, %d excluded, %d binary not checked; complete: %s"
-               % (cov["inventoried"], cov["read"], cov["not_read"], cov["excluded"],
+    out.append("coverage: %d inventoried, %d read, %d not read, %d binary not checked; complete: %s"
+               % (cov["inventoried"], cov["read"], cov["not_read"],
                   cov["binary_not_checked"], "yes" if cov["complete"] else "no"))
     counts = summary["by_severity"]
     out.append("candidates: %d (critical %d, high %d, medium %d, low %d); info notes %d"
