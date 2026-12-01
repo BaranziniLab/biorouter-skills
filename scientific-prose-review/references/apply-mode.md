@@ -31,6 +31,11 @@ an editor's merge view or with git. Use it when the author says "apply these",
    a source that already has conflict markers.
 5. **Report what did not match.** An edit whose original text is not in the
    file is reported as unmatched, with its text. Do not guess where it goes.
+   An edit whose text is in the file but whose line already belongs to an
+   earlier edit is reported as overlapping, not unmatched: a block wraps whole
+   lines, so only one edit can land on a line. Tell the author, who can apply
+   that edit by hand after resolving the first block, or run the script again
+   once it is resolved.
 6. **Check before you hand over.** Run the marker count against the number of
    edits applied, and confirm that resolving every block as "original"
    gives back the source exactly (the script's own test does this).
@@ -63,7 +68,8 @@ python3 -I scripts/apply_conflict_markers.py REPORT.md SOURCE.md --dry-run
 
 `--section` takes a Quarto-style `{#label}` or the exact heading text and
 limits the edits to that section. The script prints a short JSON summary:
-pairs in the report, blocks written, unmatched originals, originals found
+pairs in the report, blocks written, unmatched originals, originals skipped because an earlier edit took
+their line (`overlapping`), originals found
 only inside code, math or comments (`skipped_protected`), matches left
 outside the section, and the file written.
 

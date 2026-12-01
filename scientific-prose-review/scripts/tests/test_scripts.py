@@ -249,6 +249,16 @@ class Apply(unittest.TestCase):
         self.assertEqual(applied, 2)
         self.assertLess(out.index("One."), out.index("Two."))
 
+    def test_second_edit_on_one_line_is_overlapping_not_unmatched(self):
+        src = "We saw it due to the fact that the data was noisy. The results shows a gain.\n"
+        pairs = [("due to the fact that", "because"),
+                 ("The results shows a gain.", "The results show a gain.")]
+        stats = {}
+        out, applied, unmatched, _ = am.apply(src, pairs, stats=stats)
+        self.assertEqual((applied, unmatched), (1, []))
+        self.assertEqual(stats["overlapping"], [pairs[1][0]])
+        self.assertEqual(out.count("<<<<<<<"), 1)
+
     def test_cli_writes_a_copy_and_refuses_in_place_outside_git(self):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)

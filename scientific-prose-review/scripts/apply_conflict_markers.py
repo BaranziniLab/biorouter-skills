@@ -163,12 +163,15 @@ def apply(source: str, pairs, section: str | None = None, latex: bool = False,
     """Return (new_text, applied, unmatched, outside).
 
     latex turns on the percent-comment rule. If stats is a dict it receives
-    "skipped_protected": originals found only inside protected spans."""
+    "skipped_protected": originals found only inside protected spans, and
+    "overlapping": originals found but not applied because an earlier edit
+    already took their line (a block always wraps whole lines)."""
     if MARKER_LINE.search(source):
         raise ValueError("the source already contains conflict markers; resolve them first")
     source = source.replace("\r\n", "\n")
     spans = protected_spans(source, latex)
     skipped_protected: list[str] = []
+    overlapping: list[str] = []
     scope = (0, len(source))
     if section:
         scope = section_range(source, section)
@@ -196,9 +199,11 @@ def apply(source: str, pairs, section: str | None = None, latex: bool = False,
         # the occurrences in order
         chosen = inside if counts[orig] == 1 else inside[k:k + 1]
         done = False
+        overlapped = False
         for a, b in chosen:
             la, lb = expand_to_lines(source, a, b)
             if any(la < e and lb > s for s, e in taken):
+                overlapped = True
                 continue
             old = source[la:lb]
             new = source[la:a] + rec + source[b:lb]
@@ -206,13 +211,16 @@ def apply(source: str, pairs, section: str | None = None, latex: bool = False,
             taken.append((la, lb))
             applied += 1
             done = True
-        if not done and not (occ and not inside):
+        if not done and overlapped:
+            overlapping.append(orig)
+        elif not done and not (occ and not inside):
             if found and not occ:
                 skipped_protected.append(orig)
             else:
                 unmatched.append(orig)
     if stats is not None:
         stats["skipped_protected"] = skipped_protected
+        stats["overlapping"] = overlapping
     out = source
     for la, lb, old, new in sorted(claimed, reverse=True):
         out = out[:la] + f"{OUR}\n{old}\n{MID}\n{new}\n{THEIR}" + out[lb:]
@@ -281,6 +289,7 @@ def main(argv=None) -> int:
         "conflict_blocks_written": applied,
         "unmatched": unmatched,
         "skipped_protected": stats["skipped_protected"],
+        "overlapping": stats["overlapping"],
         "left_outside_section": outside,
         "written_to": None if args.dry_run or not applied else str(target),
     }, sys.stdout, indent=2, ensure_ascii=False)
