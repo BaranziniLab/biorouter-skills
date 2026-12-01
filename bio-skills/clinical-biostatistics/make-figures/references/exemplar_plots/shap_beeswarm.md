@@ -54,7 +54,5 @@ features on one model*. Synthetic — describes what each element must show, not
   what this figure most often drops, and what turns a decorative cloud into evidence. A bare,
   unannotated beeswarm is among the most over-read figures in a medical-AI paper: it looks
   quantitative and states nothing about what was explained. Cross-reference
-  `critic_rubrics/data_plot.md` §G, `analyze-stats`
-  `references/table-standards/table-types/model_comparison.md`, `design-study`
-  `references/multi_model_comparison_design.md`, and `radiomics-ml`
-  `references/radiomics_ml_guide.md`, whose tabular counterpart frames SHAP as association.
+  `critic_rubrics/data_plot.md` §G and the `analyze-stats`
+  `references/table-standards/table-types/model_comparison.md` reference.

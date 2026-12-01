@@ -13,7 +13,7 @@
 #   <prefix>.png            ~300 dpi review copy (width 2400)
 #   <prefix>_600.png        600 dpi RSNA/Eur Radiol line-art
 #
-# YAML schema (see references/exemplar_diagrams/<type>/example_input.yaml):
+# YAML schema (see references/flow_diagram_recipe.md):
 #   title: "Optional title"
 #   rankdir: TB            # or LR
 #   nodes:
@@ -123,7 +123,6 @@ main <- function() {
   a <- parse_args()
   cfg <- yaml::read_yaml(a$config)
   # Type is informational for now (same style applies).
-  # Future: load type-specific defaults from references/exemplar_diagrams/<type>/template.dot
   dot <- build_dot(cfg)
   out <- render(dot, a$out)
   cat(sprintf("[%s] rendered: %s + %s + %s\n",

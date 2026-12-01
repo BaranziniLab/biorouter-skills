@@ -4,7 +4,7 @@ A worked **anatomy model** for the figure that carries a fair **model-vs-model**
 architectures / families ranked **on the same test cohort**. It is the mirror of
 `external_validation_comparison.md` — that one is **one model across cohorts**; this one is **many
 models on one cohort** — and it is the visual proof that the comparison was fair rather than a "we
-beat everyone" table. Pairs `design-study/references/multi_model_comparison_design.md`,
+beat everyone" table. Pairs with
 `calc-sample-size/references/multi_model_comparison_sample_size.md`, and the `analyze-stats`
 `table-standards/table-types/model_comparison.md`. Synthetic — describes *what each element must
 show* and the errors to avoid; not an image to copy, no real citations.
