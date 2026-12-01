@@ -111,4 +111,4 @@ Before submission, compare:
 - registration and protocol ↔ manuscript;
 - in-text citations ↔ source manifest ↔ reference list.
 
-Run `scripts/check_consistency.py` and complete a manual scientific review.
+Run the consistency command in [Local CLI Reference](cli_reference.md) and complete a manual scientific review.

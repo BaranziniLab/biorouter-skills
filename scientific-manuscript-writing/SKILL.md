@@ -97,12 +97,16 @@ sufficient.
 
 ## Workflow
 
+Set `SKILL_DIR` to the absolute installed skill directory Biorouter lists when
+this skill loads. Run the commands from your manuscript workspace through the
+Developer shell. Relative input and output paths refer to your workspace.
+
 ### 1. Establish the local workspace
 
 For a new draft, optionally generate fail-closed Markdown, JSON, and CSV scaffolds:
 
 ```bash
-python3 scripts/scaffold_manuscript.py \
+python3 -E -s "$SKILL_DIR/scripts/scaffold_manuscript.py" \
   --output-dir ./draft-workspace \
   --document-id local-draft \
   --study-design randomized_trial \
@@ -118,7 +122,7 @@ Choose by actual design and article type, then open the current official stateme
 checklist, explanation document, extensions, and target-journal instructions.
 
 ```bash
-python3 scripts/select_reporting_guidelines.py select \
+python3 -E -s "$SKILL_DIR/scripts/select_reporting_guidelines.py" select \
   --study-design randomized_trial
 ```
 
@@ -185,7 +189,7 @@ alternative structures depend on study design and venue. See
 Record repeated numeric facts and method-result mappings, then run:
 
 ```bash
-python3 scripts/check_consistency.py consistency_manifest.json
+python3 -E -s "$SKILL_DIR/scripts/check_consistency.py" consistency_manifest.json
 ```
 
 Resolve every mismatch manually. A changed value may be a legitimate analysis-set
@@ -194,10 +198,10 @@ difference, but that difference must be named rather than silently normalized.
 ### 7. Verify citations and claims
 
 ```bash
-python3 scripts/validate_manifest.py source_manifest.json \
+python3 -E -s "$SKILL_DIR/scripts/validate_manifest.py" source_manifest.json \
   --kind source --require-verified
-python3 scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
-python3 scripts/check_references.py source_manifest.json
+python3 -E -s "$SKILL_DIR/scripts/audit_claims.py" manuscript.md claims.csv source_manifest.json
+python3 -E -s "$SKILL_DIR/scripts/check_references.py" source_manifest.json
 ```
 
 The reference checker validates syntax and duplicate identifiers without network
@@ -215,7 +219,7 @@ purpose according to current journal and publisher policy. ICMJE's January 2026
 Recommendations require transparency and retain human accountability [SW-S01, SW-S02].
 
 ```bash
-python3 scripts/validate_authorship.py authorship.json
+python3 -E -s "$SKILL_DIR/scripts/validate_authorship.py" authorship.json
 ```
 
 The local validator implements ICMJE-style authorship gates and a local guarantor
@@ -261,7 +265,7 @@ Record each bundled high-level topic as addressed, not applicable with rationale
 missing:
 
 ```bash
-python3 scripts/select_reporting_guidelines.py check reporting_coverage.json
+python3 -E -s "$SKILL_DIR/scripts/select_reporting_guidelines.py" check reporting_coverage.json
 ```
 
 Then complete the official checklist using actual manuscript locations. Never claim
@@ -270,8 +274,8 @@ adherence merely because the local coverage file passes.
 ### 12. Lint and approve
 
 ```bash
-python3 scripts/validate_manifest.py manuscript_manifest.json --kind manuscript
-python3 scripts/lint_manuscript.py manuscript.md \
+python3 -E -s "$SKILL_DIR/scripts/validate_manifest.py" manuscript_manifest.json --kind manuscript
+python3 -E -s "$SKILL_DIR/scripts/lint_manuscript.py" manuscript.md \
   --manifest manuscript_manifest.json
 ```
 

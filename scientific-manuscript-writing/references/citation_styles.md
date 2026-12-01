@@ -89,6 +89,6 @@ Before submission:
 Run:
 
 ```bash
-python3 scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
-python3 scripts/check_references.py source_manifest.json
+python3 -E -s "$SKILL_DIR/scripts/audit_claims.py" manuscript.md claims.csv source_manifest.json
+python3 -E -s "$SKILL_DIR/scripts/check_references.py" source_manifest.json
 ```
