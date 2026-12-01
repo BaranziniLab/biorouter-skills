@@ -3,7 +3,8 @@
      Copyright 2026 InkVell Inc., Synthetic Sciences; authors Ishaan Gangwani and ishaan1124). Licence texts are in
      LICENSE-UPSTREAM at the skill root. Changes: edited and reordered, with many passages kept close to the source; the worked example and every
      number in it are placeholders; set-level readings need the person's agreement and run locally; the rule on overlapping
-     error bars was added and is stated correctly; four rules were folded into the checklist. -->
+     error bars was added and is stated correctly; the checklist was reworded, with the set-level reading made conditional
+     on the person's agreement and a last item against unsupported numbers. No text from other sources was folded in. -->
 
 # Reporting conventions: choose and report tests the way a careful referee expects
 

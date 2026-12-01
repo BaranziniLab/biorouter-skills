@@ -196,6 +196,24 @@ class NofOne(unittest.TestCase):
         finally:
             tmp.unlink()
 
+    def _lint_text(self, text):
+        tmp = pathlib.Path(__file__).resolve().parent / "_tmp_probe.py"
+        tmp.write_text(text, encoding="utf-8")
+        try:
+            return [c for c, m in lint.lint_script(str(tmp))]
+        finally:
+            tmp.unlink()
+
+    def test_linter_accepts_the_wording_the_reference_recommends(self):
+        codes = self._lint_text('"""Pre-registration block: m = 4\n"""\nfrom perm_stats import exact_circ_p\nexact_circ_p(a, b)\n')
+        self.assertNotIn("L1", codes)
+        self.assertNotIn("L3b", codes)
+
+    def test_linter_l3b_needs_a_real_shift_loop(self):
+        head = '"""Pre-registered. m = 1."""\nimport numpy as np\n'
+        self.assertIn("L3b", self._lint_text(head + "for i in range(len(rows)):\n    pass\n"))
+        self.assertNotIn("L3b", self._lint_text(head + "for k in range(len(y)):\n    z = np.roll(y, k)\n"))
+
 
 @unittest.skipUnless(shutil.which("Rscript"), "Rscript not installed")
 class RScripts(unittest.TestCase):

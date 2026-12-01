@@ -14,7 +14,7 @@ It reads the files and never runs them.
   L1  the module docstring holds a pre-registration block with a declared family size
   L2  every bh() call gets its family size as a literal number, not len(tests) or a variable
   L3  no sampled shift or shuffle permutation test (loops over np.roll, permutation, shuffle)
-  L3b the script uses exact enumeration (perm_stats functions or its own loop over all shifts)
+  L3b the script uses exact enumeration (it calls a perm_stats function, or has its own loop over every shift that calls roll)
   L4  the results file lists caveats
   L5  the results file lists tests with p and n, or says descriptive_only
   L6  no sentence-length text outside prose keys (a guard against copying raw diary or
@@ -69,7 +69,8 @@ def lint_script(path):
     except SyntaxError as e:
         return [("L0", f"script does not parse: {e}")]
     doc = ast.get_docstring(tree) or ""
-    if not re.search(r"pre-?registered", doc, re.I) or re.search(r"not\s+pre-?registered", doc, re.I):
+    prereg = r"pre-?regist(?:ration|ered|er)"
+    if not re.search(prereg, doc, re.I) or re.search(r"\bnot\s+" + prereg, doc, re.I):
         findings.append(("L1", "no pre-registration block in the module docstring: write hypotheses, tests and the family size before the first run"))
     elif not re.search(r"\bm\s*=\s*\d+", doc):
         findings.append(("L1", "the pre-registration block does not declare the family size as m = <number>"))
@@ -90,9 +91,13 @@ def lint_script(path):
             sampled = True
     if sampled:
         findings.append(("L3", "a loop draws random shuffles or shifts a fixed number of times; enumerate every circular shift instead"))
-    names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} | {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
-    own_loop = any(isinstance(l, ast.For) and _range_arg_is_len(l) for l in _loops(tree))
-    if not (names & EXACT_NAMES) and not own_loop:
+    called = {_call_name(n) for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    own_loop = any(
+        isinstance(l, ast.For) and _range_arg_is_len(l)
+        and any(isinstance(n, ast.Call) and _call_name(n) == "roll" for n in ast.walk(l))
+        for l in _loops(tree)
+    )
+    if not (called & EXACT_NAMES) and not own_loop:
         findings.append(("L3b", "no exact enumeration found: import the perm_stats functions or loop over every shift"))
     fam = re.findall(r"\bm\s*=\s*(\d+)", doc)
     declared = {int(v) for v in fam}
