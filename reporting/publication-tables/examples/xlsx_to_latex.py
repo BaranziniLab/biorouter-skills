@@ -12,8 +12,9 @@ LaTeX, makes no network call and never overwrites a file.
 The conversion keeps visible rows and columns of the named sheet only. It refuses, with a message, when:
 the sheet is hidden; a formula cell has no stored value; a number format is outside the supported few
 (General, fixed decimals, thousands separator, percent, text); a merged range runs down more than one
-row; or a header names a personal identifier (MRN, date of birth, name, address, phone, SSN) and
---screened was not given. Every cell is LaTeX-escaped, so a cell can never inject LaTeX.
+row; a --bold-best entry is malformed or names a column outside the visible ones; or a header names a
+personal identifier (MRN, date of birth, name, address, phone, SSN) and --screened was not given (the first
+visible row is screened even with --header-rows 0). Every cell is LaTeX-escaped, so a cell can never inject LaTeX.
 """
 import argparse
 import re
@@ -162,9 +163,14 @@ def convert(path, sheet, header_rows, bold_best, screened):
     col_ids = sorted({c for r in row_ids for c in data["rows"][r]} - data["hidden_cols"])
     if not row_ids or not col_ids:
         raise Refusal("the sheet has no visible cells")
+    if header_rows < 0:
+        raise Refusal("--header-rows cannot be negative")
     if header_rows >= len(row_ids):
         raise Refusal("--header-rows is as large as the table")
-    header_text = " ".join(data["rows"][r].get(c, {"text": ""})["text"] for r in row_ids[:header_rows] for c in col_ids)
+    # The identifier screen always reads at least the first visible row, so a table with no header
+    # rows (--header-rows 0) still has its first row checked for MRN, date of birth, name and so on.
+    screen_rows = row_ids[:max(header_rows, 1)]
+    header_text = " ".join(data["rows"][r].get(c, {"text": ""})["text"] for r in screen_rows for c in col_ids)
     if ID_WORDS.search(header_text) and not screened:
         raise Refusal("a header names a personal identifier; remove those columns or send the table to "
                       "phi-deidentification, then pass --screened")
@@ -181,11 +187,17 @@ def convert(path, sheet, header_rows, bold_best, screened):
         numeric.append(bool(body) and all(x["num"] is not None for x in body))
     best = {}
     for spec in filter(None, (bold_best or "").split(",")):
-        idx, how = spec.split(":")
-        vals = [data["rows"][r][col_ids[int(idx) - 1]]["num"] for r in row_ids[header_rows:]
-                if col_ids[int(idx) - 1] in data["rows"][r] and data["rows"][r][col_ids[int(idx) - 1]]["num"] is not None]
+        idx, sep, how = spec.partition(":")
+        if not sep or not idx.strip().isdigit() or how not in ("max", "min"):
+            raise Refusal(f"--bold-best entry {spec!r} must look like 3:max or 4:min")
+        idx = int(idx)
+        if not 1 <= idx <= len(col_ids):
+            raise Refusal(f"--bold-best column {idx} is outside the {len(col_ids)} visible columns")
+        col = col_ids[idx - 1]
+        vals = [data["rows"][r][col]["num"] for r in row_ids[header_rows:]
+                if col in data["rows"][r] and data["rows"][r][col]["num"] is not None]
         if vals:
-            best[int(idx) - 1] = (max(vals) if how == "max" else min(vals))
+            best[idx - 1] = (max(vals) if how == "max" else min(vals))
     lines = [r"\begin{tabular}{" + "".join("r" if n else "l" for n in numeric) + "}", r"\toprule"]
     for pos, r in enumerate(row_ids):
         cells = []

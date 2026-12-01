@@ -16,7 +16,7 @@ The script drops hidden rows and columns, and refuses a hidden sheet. If the per
 
 ## 2. Screen for identifiers
 
-Read the header row. A column named for a medical record number, date of birth, name, address, phone number or social security number does not belong in a publication table. The script refuses such headers until `--screened` is passed. Do not pass it to get past the refusal: remove the columns or send the table to phi-deidentification first. Small cells are a second risk, so check counts under the journal's or data holder's disclosure threshold before the table leaves the project.
+Read the header row (the first visible row is read even with `--header-rows 0`). A column named for a medical record number, date of birth, name, address, phone number or social security number does not belong in a publication table. The script refuses such headers until `--screened` is passed. Do not pass it to get past the refusal: remove the columns or send the table to phi-deidentification first. Small cells are a second risk, so check counts under the journal's or data holder's disclosure threshold before the table leaves the project.
 
 ## 3. Read stored values, never recompute
 

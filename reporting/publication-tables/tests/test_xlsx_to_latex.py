@@ -126,6 +126,24 @@ class XlsxTest(unittest.TestCase):
         header = [l for l in out.splitlines() if "Model A" in l][0]
         self.assertEqual(header.count("&"), 0)
 
+    def test_identifier_screen_covers_first_row_when_no_header_rows(self):
+        build(self.path, [("Results", "visible", sheet_xml([[s("A1", "MRN"), s("B1", "x")], [n("A2", "1"), n("B2", "2")]]))])
+        with self.assertRaises(x.Refusal):
+            self.convert(header_rows=0)
+        self.assertIn("MRN", self.convert(header_rows=0, screened=True))
+
+    def test_negative_header_rows_refused(self):
+        build(self.path, [("Results", "visible", sheet_xml([[s("A1", "a")], [n("A2", "1")]]))])
+        with self.assertRaises(x.Refusal):
+            self.convert(header_rows=-1)
+
+    def test_bad_bold_best_refused(self):
+        build(self.path, [("Results", "visible", sheet_xml([[s("A1", "a"), s("B1", "b")], [n("A2", "1"), n("B2", "2")]]))])
+        for spec in ("9:max", "0:max", "x:max", "1", "1:best"):
+            with self.assertRaises(x.Refusal, msg=spec):
+                self.convert(bold_best=spec)
+        self.assertIn(r"\textbf{2}", self.convert(bold_best="2:max"))
+
     def test_cli_list_and_no_overwrite(self):
         build(self.path, [("Results", "visible", sheet_xml([[s("A1", "a")], [n("A2", "1")]]))])
         out = os.path.join(self.d, "o.tex")
