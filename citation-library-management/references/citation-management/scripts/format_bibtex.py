@@ -78,13 +78,12 @@ class BibTeXFormatter:
 
         # Fix DOI (remove URL prefix if present)
         if 'doi' in fields:
-            doi = fields['doi']
-            doi = doi.replace('https://doi.org/', '')
-            doi = doi.replace('http://doi.org/', '')
-            doi = doi.replace('https://dx.doi.org/', '')
-            doi = doi.replace('http://dx.doi.org/', '')
-            doi = doi.replace('doi:', '')
-            fields['doi'] = doi.strip()
+            fields['doi'] = re.sub(
+                r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)',
+                '',
+                fields['doi'].strip(),
+                flags=re.IGNORECASE,
+            )
 
         # Fix author separators (semicolon or ampersand to 'and')
         if 'author' in fields:

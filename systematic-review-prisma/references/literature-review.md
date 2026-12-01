@@ -63,7 +63,17 @@ review is in [references/literature-review/references/example_workflow.md](refer
 7. **Verify retrieved content**: Extraction can be incomplete; obtain the actual full report, or record it as not retrieved
 
 ### Records, Reports, and Studies
-1. **Deduplicate records, then link reports**: DOI/title deduplication removes repeated search hits; it does not identify every paper from the same study. Link preprints, journal articles, protocols, and follow-up reports using trial IDs, cohort descriptions, sites, and recruitment dates.
+1. **Deduplicate records, then link reports.** Preserve each raw export and source record ID.
+   Compare normalized DOIs, PMIDs and other source identifiers within the same namespace.
+   Flag matches by normalized title, author and year for manual confirmation when identifiers
+   are missing or disagree. Use publication venue, volume, pages or article number to help
+   resolve ambiguity. Record the retained ID, the source IDs it represents, and the reason for
+   each merge. The bundled `search_databases.py --deduplicate` keeps the first record per
+   normalized DOI and falls back to exact titles after trimming and lowercasing only among
+   records without a DOI. Review these candidate groups from the raw exports and check records
+   with conflicting or missing identifiers separately. Link distinct reports to their underlying
+   studies using identifiers and study descriptions. Preserve separate report IDs for protocols,
+   follow-ups, and other distinct reports.
 2. **Keep a study-to-report map**: Preserve each source and explain which report supplies each outcome; do not count overlapping participants twice in a meta-analysis.
 3. **Reconcile PRISMA counts**: Track records screened, reports sought/not retrieved/assessed, reports excluded with reasons, and included studies separately. Report counts can exceed study counts. See the [Cochrane selection guidance](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04).
 
