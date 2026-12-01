@@ -1,0 +1,5 @@
+PT	AU	TI	SO	DE	PY	DI	TC	UT
+J	Alder, A; Birch, B	Gut flora and mood: a toy study	Journal of Invented Science	microbiome; depression	2019	10.1000/toy.001	12	WOS:000001
+J	Cedar, C	Vagus signalling in a toy model	Journal of Invented Science	vagus nerve; microbiome	2020	https://doi.org/10.1000/TOY.002	7	WOS:000002
+J	Dogwood, D	No DOI record about sleep	Invented Letters	sleep; microbiome	2021		3	WOS:000003
+J	Elm, E	=SUM(1+1) injection title	Invented Letters	sleep	2021	10.1000/toy.004	0	WOS:000004
