@@ -39,7 +39,6 @@ extensions = [
     "sphinx.ext.doctest",        # Test code examples
 
     # Scientific Python extensions
-    "sphinx.ext.napoleon",       # NumPy/Google docstrings support
     "sphinx.ext.mathjax",        # Math rendering
     "numpydoc",                  # NumPy documentation style
     "sphinx_autodoc_typehints",  # Type hint integration
@@ -103,24 +102,6 @@ autodoc_default_options = {
     "exclude-members": "__weakref__",
     "show-inheritance": True,
 }
-
-# -- Napoleon Configuration --------------------------------------------------
-
-# Configure support for NumPy-style docstrings
-napoleon_google_docstring = False
-napoleon_numpy_docstring = True
-napoleon_include_init_with_doc = True
-napoleon_include_private_with_doc = False
-napoleon_include_special_with_doc = True
-napoleon_use_admonition_for_examples = False
-napoleon_use_admonition_for_notes = False
-napoleon_use_admonition_for_references = False
-napoleon_use_ivar = False
-napoleon_use_param = True
-napoleon_use_rtype = True
-napoleon_use_keyword = True
-napoleon_type_aliases = None
-napoleon_attr_annotations = True
 
 # -- Intersphinx Configuration -----------------------------------------------
 
