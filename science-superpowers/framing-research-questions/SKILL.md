@@ -20,7 +20,7 @@ Help turn a fuzzy research interest into a precise, falsifiable question with ex
 Start by understanding the context (the data on hand, the domain, what your human partner already knows), then ask questions one at a time to sharpen the interest. Once you understand what is being investigated, present the framing and get approval.
 
 <HARD-GATE>
-Do NOT load the dataset, compute any statistic, fit any model, plot any outcome, or invoke any execution skill until you have presented a research framing and your human partner has approved it. This applies to EVERY investigation regardless of perceived simplicity.
+Do NOT compute any outcome statistic, test any outcome-by-predictor relationship, fit any model, plot any outcome, or invoke any execution skill until you have presented a research framing and your human partner has approved it. This applies to EVERY confirmatory investigation regardless of perceived simplicity. Loading a file to profile its structure and provenance (columns, types, row counts, missingness) is allowed first, as the exploration paragraph below describes.
 
 **Why this gate is strict for science specifically:** Looking at outcomes before the question and predictions are fixed contaminates a confirmatory analysis. Once you have seen the data, you cannot un-see it, and every later choice (which test, which subgroup, which cutoff) becomes suspect. Framing first is what keeps a result confirmatory rather than a story told after the fact.
 
