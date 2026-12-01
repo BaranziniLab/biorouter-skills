@@ -15,6 +15,7 @@ Functional enrichment of gene lists and ranked gene vectors against curated gene
 | kegg-pathways | KEGG pathway/module enrichment with enrichKEGG/enrichMKEGG/gseKEGG and pathway-topology analysis (SPIA/graphite); live DB and reproducibility pinning, prokaryotes, multi-condition |
 | reactome-pathways | Reactome curated-pathway ORA and GSEA with ReactomePA; reaction-level detail, the nested-hierarchy double-count, ENTREZ IDs, reproducible local DB |
 | wikipathways | WikiPathways enrichment with enrichWP/rWikiPathways; community curation, broad species, the live-snapshot reproducibility pin (dated GMT) |
+| gene-set-interpretation | Names what a small gene list does and checks each claim against saved g:Profiler evidence with an independent read-only subagent; no-R route, database version recorded |
 | enrichment-visualization | enrichplot dot/bar/cnet/emap/tree/GSEA plots; the figure-is-a-modeling-choice and redundancy-collapse decision, encoding choices, required pre-steps |
 
 ## Choosing a Method
@@ -39,6 +40,7 @@ Null caveat: ORA and every clusterProfiler/fgsea preranked GSEA test a COMPETITI
 | RNA-seq with gene length bias | GOseq | go-enrichment |
 | Reaction-level, peer-reviewed, offline-reproducible | Reactome ORA/GSEA | reactome-pathways |
 | Community-curated, broad species coverage | WikiPathways | wikipathways |
+| Small gene list that needs a named process with each claim checked | Verified interpretation cascade (python, no R) | gene-set-interpretation |
 
 ## Trustworthy-Result Checklist
 
@@ -77,6 +79,8 @@ Run before reporting any enrichment; each item maps to a documented failure (Wij
 - "Make an enrichment map showing term relationships"
 - "Show a gene-concept network for top pathways"
 - "Create a GSEA running score plot"
+- "Name what this gene module does, and check every claim against g:Profiler"
+- "Fact-check this gene-set summary with a read-only subagent"
 
 ## Requirements
 
@@ -88,6 +92,8 @@ BiocManager::install('goseq')
 # For KEGG pathway-topology analysis (SPIA):
 BiocManager::install(c('SPIA', 'graphite'))
 ```
+
+gene-set-interpretation needs no R: Python 3 with the standard library, and a network connection only for its `fetch` step, which sends gene symbols to g:Profiler after the person confirms.
 
 ## Related Skills
 
