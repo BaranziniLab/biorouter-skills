@@ -73,7 +73,8 @@ def grpmax_faf95(payload):
             'source': 'genome',
             'pass': 'PASS' in (genome.get('filters') or []) or not genome.get('filters')
         }
-    return {'faf95': None, 'grpmax_ancestry': None, 'source': 'absent'}
+    # gnomAD holds the variant but reports no FAF95: not the same as absent (no PM2)
+    return {'faf95': None, 'grpmax_ancestry': None, 'source': 'no_faf95'}
 
 
 def max_credible_af(prevalence, max_allelic_contribution=1.0, max_genetic_contribution=1.0,
@@ -92,16 +93,18 @@ def max_credible_af(prevalence, max_allelic_contribution=1.0, max_genetic_contri
     return (prevalence * max_genetic_contribution * max_allelic_contribution) / (penetrance * 2)
 
 
-def apply_acmg_freq_codes(faf95_val, max_credible, ba1_threshold=0.05):
+def apply_acmg_freq_codes(faf95_val, max_credible, ba1_threshold=0.05, source='absent'):
     '''Apply ClinGen SVI BS1/BA1/PM2_Supporting criteria from grpmax_faf95.
 
     BA1 (stand-alone benign): default 5% in non-bottleneck group. VCEPs override
     (Hearing Loss = 0.5% AR). Check the relevant VCEP CSpec.
     BS1: gene-specific max-credible-AF via Whiffin formula.
     PM2_Supporting: absent or ultra-rare (downgraded from PM2_Moderate in SVI 2020).
+    Pass grpmax_faf95()['source'] as `source`: PM2 needs true absence ('absent'). A variant
+    gnomAD holds without a FAF95 ('no_faf95') gets no code; check its AC and AN directly.
     '''
     if faf95_val is None:
-        return 'PM2_Supporting'  # absent from gnomAD, or no FAF95 reported
+        return 'PM2_Supporting' if source == 'absent' else None
     if faf95_val == 0.0:
         return 'PM2_Supporting'  # observed, but the filtering AF rounds to zero
     if faf95_val > ba1_threshold:
@@ -194,7 +197,7 @@ if __name__ == '__main__':
     hcm_threshold = max_credible_af(prevalence=1/500, max_genetic_contribution=0.30,
                                      max_allelic_contribution=0.10, penetrance=0.80)
     print(f'HCM gene-specific max-credible-AF (MYH7-like): {hcm_threshold:.6f}')
-    code = apply_acmg_freq_codes(grpmax_info['faf95'], hcm_threshold)
+    code = apply_acmg_freq_codes(grpmax_info['faf95'], hcm_threshold, source=grpmax_info['source'])
     print(f'ACMG frequency code: {code}')
 
     scn2a_constraint = query_gene_constraint_v4('SCN2A')
