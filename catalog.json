@@ -30128,7 +30128,7 @@
       "kind": "bundle",
       "category": "developer",
       "path": "r-package-development",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "job": "r.package-development",
       "source": {
@@ -30241,7 +30241,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "posit-dev/skills: frontmatter rewritten for Biorouter (name, licence, version metadata); text kept. jsperger/llm-r-skills: frontmatter rewritten for Biorouter; references to skills not in this bundle removed from the description.",
+        "changes": "posit-dev/skills: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air. jsperger/llm-r-skills: frontmatter rewritten for Biorouter; references to skills not in this bundle removed from the description.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -30250,6 +30250,11 @@
           "version": "1.0.0",
           "date": "2026-11-22",
           "note": "first release"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-11-30",
+          "note": "Use Air formatting only for packages that use Air."
         }
       ],
       "card": {
@@ -31411,7 +31416,7 @@
       "kind": "bundle",
       "category": "developer",
       "path": "scientific-python-development",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "job": "python.packaging-testing-docs",
       "source": {
@@ -31610,7 +31615,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "uw-ssec/savvy: frontmatter rewritten for Biorouter; two components renamed with a python- prefix and cross-references updated; text otherwise kept.",
+        "changes": "uw-ssec/savvy: frontmatter rewritten for Biorouter; two components renamed with a python- prefix and cross-references updated; Sphinx templates and the full documentation example omit Napoleon where numpydoc is enabled; the Python packaging sample pins its GitHub Actions to full commit SHAs.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND BSD-3-Clause",
@@ -31619,6 +31624,11 @@
           "version": "1.0.0",
           "date": "2026-11-22",
           "note": "first release"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-11-30",
+          "note": "Use numpydoc without Napoleon in the Sphinx examples and pin the Python packaging sample’s GitHub Actions to full commit SHAs."
         }
       ],
       "card": {

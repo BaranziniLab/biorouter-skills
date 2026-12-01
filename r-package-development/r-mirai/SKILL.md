@@ -4,12 +4,12 @@ description: "Help users write correct R code for async, parallel, and distribut
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
-  origin: "adapted"
+  version: "1.0.1"
+  origin: "third-party"
   upstream: "posit-dev/skills/r-lib/r-mirai@951959403f4ecc9d0274adf35538fc67153b6f31"
-  upstream_licence: "MIT"
-  upstream_author: "Charlie Gao (@shikokuchuo)"
   upstream_version: "1.2"
+  credit: "From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from posit-dev/skills (r-lib/r-mirai, commit 951959403f4e), MIT. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); body text kept as published. See LICENSE-UPSTREAM. -->

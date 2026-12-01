@@ -1,10 +1,10 @@
-r-package-development 1.0.0: upstream notices
+r-package-development 1.0.1: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
 
 ========================================================================
 r-package-development includes material from posit-dev/skills (r-lib/r-package-development, r-lib/r-testthat, r-lib/r-cli, r-lib/r-lifecycle, r-lib/r-cran-extrachecks, r-lib/r-mirai, commit 951959403f4ecc9d0274adf35538fc67153b6f31),
-Copyright (c) 2025 Posit PBC, licensed under MIT. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); text kept.
+Copyright (c) 2025 Posit PBC, licensed under MIT. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air.
 
 MIT License
 

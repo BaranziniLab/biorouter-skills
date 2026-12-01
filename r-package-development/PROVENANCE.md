@@ -1,0 +1,110 @@
+# Provenance and credits: R Package Development
+
+<!-- Generated from catalog.json by scripts/render-readme.mjs. Do not edit by hand. -->
+
+From posit-dev/skills by Posit PBC (MIT) and 1 more, packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+## Sources
+
+| Source | Commit or version | Licence | Credit and people | Use and what | Files | Via |
+|---|---|---|---|---|---|---|
+| [posit-dev/skills](https://github.com/posit-dev/skills): `r-lib/r-package-development, r-lib/r-testthat, r-lib/r-cli, r-lib/r-lifecycle, r-lib/r-cran-extrachecks, r-lib/r-mirai` | commit `951959403f4e`, taken 2026-11-22 | MIT; Copyright (c) 2025 Posit PBC | Posit PBC; people: Garrick Aden-Buie, Simon P. Couch, Charlie Gao, Christophe Dervieux | text: r-lib/r-package-development, r-lib/r-testthat, r-lib/r-cli, r-lib/r-lifecycle, r-lib/r-cran-extrachecks, r-lib/r-mirai at 9519594, as this item's r-cli/SKILL.md, r-cli/references/ansi-operations.md, r-cli/references/conditions.md and 14 more files | `r-cli/SKILL.md`, `r-cli/references/ansi-operations.md`, `r-cli/references/conditions.md`, `r-cli/references/inline-markup.md`, `r-cli/references/progress.md`, `r-cli/references/themes.md`, `r-cran-extrachecks/SKILL.md`, `r-lifecycle/SKILL.md`, `r-lifecycle/references/lifecycle-stages.md`, `r-mirai/SKILL.md`, `r-package-workflow/SKILL.md`, `r-testthat/SKILL.md`, `r-testthat/references/advanced.md`, `r-testthat/references/bdd.md`, `r-testthat/references/fixtures.md`, `r-testthat/references/mocking.md`, `r-testthat/references/snapshots.md` |  |
+| [llm-r-skills](https://github.com/jsperger/llm-r-skills): `jsperger/llm-r-skills`, `skills/tidy-evaluation, skills/rlang-conditions` | commit `7a10126fafd6`, taken 2026-11-22 | MIT; Copyright (c) 2026 John Sperger | John Sperger | text: skills/tidy-evaluation, skills/rlang-conditions at 7a10126, as this item's rlang-conditions/SKILL.md, rlang-conditions/references/customisation.md, rlang-conditions/references/error-chaining.md and 1 more file | `rlang-conditions/SKILL.md`, `rlang-conditions/references/customisation.md`, `rlang-conditions/references/error-chaining.md`, `tidy-evaluation/SKILL.md` |  |
+
+Changes for Biorouter: posit-dev/skills: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air. jsperger/llm-r-skills: frontmatter rewritten for Biorouter; references to skills not in this bundle removed from the description.
+
+## Written for Biorouter
+
+### r-cli (`r-cli`)
+
+From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `posit-dev/skills:r-lib/r-cli`.
+
+Sources: [posit-dev/skills](https://github.com/posit-dev/skills).
+
+### r-cran-extrachecks (`r-cran-extrachecks`)
+
+From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `posit-dev/skills:r-lib/r-cran-extrachecks`.
+
+Sources: [posit-dev/skills](https://github.com/posit-dev/skills).
+
+### r-lifecycle (`r-lifecycle`)
+
+From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `posit-dev/skills:r-lib/r-lifecycle`.
+
+Sources: [posit-dev/skills](https://github.com/posit-dev/skills).
+
+### r-mirai (`r-mirai`)
+
+From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `posit-dev/skills:r-lib/r-mirai`.
+
+Sources: [posit-dev/skills](https://github.com/posit-dev/skills).
+
+### r-package-workflow (`r-package-workflow`)
+
+From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `posit-dev/skills:r-lib/r-package-development`.
+
+Sources: [posit-dev/skills](https://github.com/posit-dev/skills).
+
+### r-testthat (`r-testthat`)
+
+From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `posit-dev/skills:r-lib/r-testthat`.
+
+Sources: [posit-dev/skills](https://github.com/posit-dev/skills).
+
+### rlang-conditions (`rlang-conditions`)
+
+From llm-r-skills by John Sperger (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `jsperger/llm-r-skills:skills/rlang-conditions`.
+
+Sources: [llm-r-skills](https://github.com/jsperger/llm-r-skills).
+
+### tidy-evaluation (`tidy-evaluation`)
+
+From llm-r-skills by John Sperger (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `jsperger/llm-r-skills:skills/tidy-evaluation`.
+
+Sources: [llm-r-skills](https://github.com/jsperger/llm-r-skills).
+
+## Contributors
+
+- Wanjun Gu, Baranzini Lab, UCSF: packaged it for Biorouter
+
+## Licences
+
+The archive's LICENSE file is the Apache License 2.0; it covers Biorouter's own text in this folder. Copyright 2026 Baranzini Lab, University of California, San Francisco.
+The item as a whole is licensed under Apache-2.0 AND MIT.
+The copyright lines and licence texts of its sources are in LICENSE-UPSTREAM.
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
