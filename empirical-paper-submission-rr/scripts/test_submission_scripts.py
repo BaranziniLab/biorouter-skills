@@ -126,6 +126,15 @@ class AnonymityScan(unittest.TestCase):
             self.assertEqual(anon.main([os.path.join(tmp, "missing.md")]), 2)
 
 
+class LatexTitleBlock(unittest.TestCase):
+    def test_bare_title_macros_are_found_only_through_terms(self):
+        tex = "\\author{Jane Roe}\n\\affiliation{Quux Institute}\n\\date{May 2026}\nA sentence.\n"
+        self.assertEqual(anon.scan(tex), [])
+        layers = {f["layer"] for f in anon.scan(tex, terms=["Jane Roe", "Quux Institute"])}
+        self.assertEqual(layers, {"terms"})
+        self.assertTrue(any(f["layer"] == "ack" for f in anon.scan("\\author{Jane\\thanks{Funded by X}}\n")))
+
+
 class PreflightCounts(unittest.TestCase):
     def test_sections_and_counts(self):
         abstract, body, refs = pre.split_sections(MANUSCRIPT)
@@ -163,9 +172,28 @@ class PreflightCounts(unittest.TestCase):
         tex = ("\\begin{abstract}Four words in here.\\end{abstract}\n"
                "\\section{Intro}\nBody text of six plain words. % hidden comment words\n"
                "\\begin{thebibliography}{9}\\bibitem{a} Ref words here.\\end{thebibliography}\n")
-        report = pre.build_report(tex)
+        report = pre.build_report(tex, source="paper.tex")
         self.assertEqual(report["abstract_words"], 4)
         self.assertEqual(report["body_words"], 7)
+
+    def test_percent_and_dollar_signs_are_counted_outside_latex(self):
+        pct = "Abstract\n\nShort one.\n\n# Body\n\nAbout 5% of patients improved and we kept counting these words.\n\n# References\n\n1. x\n"
+        for name in ("a.md", "a.txt", "a.docx", ""):
+            self.assertEqual(pre.build_report(pct, source=name)["body_words"], 12, name)
+        money = "Costs were $5 million and $10 million in the two arms of this study.\n"
+        for name in ("a.md", "a.txt", "a.docx"):
+            self.assertEqual(pre.count_words(money, name), 14, name)
+        self.assertEqual(pre.count_words(money, "a.tex"), 11)  # in LaTeX an unescaped $ opens math
+        self.assertEqual(pre.count_words("Four words and 5% hidden here\n", "a.tex"), 4)
+        self.assertEqual(pre.count_words("Inline $x+y$ math stays out here\n", "a.qmd"), 5)
+
+    def test_cli_counts_percent_in_markdown_and_docx(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            md = write(tmp, "p.md", "# Body\n\nAbout 5% of patients improved.\n")
+            self.assertEqual(pre.main([md, "--word-limit", "5"]), 1)
+            dx = os.path.join(tmp, "p.docx")
+            make_docx(dx, ["About 5% of patients improved."])
+            self.assertEqual(pre.main([dx, "--word-limit", "5"]), 1)
 
     def test_plain_text_and_docx_abstract_ends_at_heading_by_shape(self):
         paras = ["Abstract", "We study one made-up outcome in a made-up sample of people.", "Keywords: made-up, sample",

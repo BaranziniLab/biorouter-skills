@@ -92,7 +92,9 @@ python3 -I scripts/preflight_counts.py MANUSCRIPT --abstract-limit 250 --word-li
   references to a prior submission or its reviews, and internal links, addresses and file paths.
   For `.docx` it also reads the author and last-modified-by properties. A hit is a finding for the
   authors to judge; the scan never rewrites anything. PDF properties and image metadata are not
-  read: check them by hand (`references/desk-rejection-screen.md`).
+  read: check them by hand (`references/desk-rejection-screen.md`). In `.tex` sources the title-page
+  macros (`\author`, `\affiliation`, `\date`) are found only through your `--terms` file, so list
+  every author name and affiliation there.
 - `preflight_counts.py` counts the body, abstract and references separately against the limits you
   give, lists leftover placeholders and revision markers (`TODO`, `FILL`, `XXX`, `\todo{}`,
   `\textcolor{red}`), and reports figure and table callouts that have no caption and captions that

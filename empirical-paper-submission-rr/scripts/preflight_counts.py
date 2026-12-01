@@ -5,8 +5,9 @@ Reports the abstract and body word counts against limits you give, leftover plac
 revision markers, and figure and table callouts that have no caption (and captions nothing cites).
 It reads one file, makes no network calls and changes nothing.
 
-How words are counted: runs of letters, digits, apostrophes and hyphens, after removing comments,
-LaTeX commands (their text arguments stay), math, code fences, front matter and URLs. The body
+How words are counted: runs of letters, digits, apostrophes and hyphens, after removing LaTeX commands
+(their text arguments stay), code fences, front matter and URLs, plus comments in .tex files and
+$...$ math in .tex and .qmd files only (a % or $ elsewhere is a unit or a currency sign and is counted). The body
 excludes the abstract and the references section; headings and captions are counted. A callout
 like "Figures 2 and 3" or "Figure 2-3" is checked by its first number only. Venues count differently, so confirm against the
 venue's rules.
@@ -70,10 +71,23 @@ def kind_of(word):
     return "Table" if word.lower().startswith("tab") else "Figure"
 
 
-def strip_markup(text):
+TEX_SUFFIXES = (".tex",)
+MATH_SUFFIXES = (".tex", ".qmd")
+
+
+def strip_markup(text, source=""):
+    """Remove what venues do not count. `source` is the file name or suffix of the manuscript.
+
+    A percent sign starts a comment only in .tex; in Markdown, Word and plain text it is a unit
+    ("5% of patients"). Dollar signs delimit math only in .tex and .qmd; elsewhere they are currency.
+    """
+    source = str(source).lower()
     text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
-    text = re.sub(r"(?m)(?<!\\)%.*$", " ", text)
-    text = re.sub(r"\$\$.*?\$\$|\$[^$\n]*\$|\\\[.*?\\\]|\\\(.*?\\\)", " ", text, flags=re.DOTALL)
+    if source.endswith(TEX_SUFFIXES):
+        text = re.sub(r"(?m)(?<!\\)%.*$", " ", text)
+    if source.endswith(MATH_SUFFIXES):
+        text = re.sub(r"\$\$.*?\$\$|\$[^$\n]*\$", " ", text, flags=re.DOTALL)
+    text = re.sub(r"\\\[.*?\\\]|\\\(.*?\\\)", " ", text, flags=re.DOTALL)
     text = re.sub(r"\\begin\{(?:equation|align|eqnarray)\*?\}.*?\\end\{(?:equation|align|eqnarray)\*?\}", " ", text, flags=re.DOTALL)
     text = re.sub(r"https?://\S+", " ", text)
     text = re.sub(r"\\(?:cite|citep|citet|ref|autoref|cref|label|bibliography|bibliographystyle|input|include|usepackage)\*?(?:\[[^\]]*\])*\{[^}]*\}", " ", text)
@@ -81,8 +95,8 @@ def strip_markup(text):
     return re.sub(r"[{}\\]", " ", text)
 
 
-def count_words(text):
-    return len(WORD.findall(strip_markup(text)))
+def count_words(text, source=""):
+    return len(WORD.findall(strip_markup(text, source)))
 
 
 def drop_front_matter(lines):
@@ -186,11 +200,11 @@ def callouts(text):
     return out if out["checked"] else None
 
 
-def build_report(text, abstract_limit=None, word_limit=None):
+def build_report(text, abstract_limit=None, word_limit=None, source=""):
     abstract, body, refs_seen = split_sections(text)
     report = {
-        "abstract_words": count_words(abstract) if abstract is not None else None,
-        "body_words": count_words(body),
+        "abstract_words": count_words(abstract, source) if abstract is not None else None,
+        "body_words": count_words(body, source),
         "references_found": refs_seen,
         "abstract_limit": abstract_limit,
         "word_limit": word_limit,
@@ -227,7 +241,7 @@ def main(argv=None):
         text, _ = read_manuscript(args.manuscript)
     except (UnreadableFile, OSError) as err:
         return die(str(err))
-    report = build_report(text, args.abstract_limit, args.word_limit)
+    report = build_report(text, args.abstract_limit, args.word_limit, args.manuscript)
     if args.json:
         print(json.dumps(report, indent=2))
     else:
