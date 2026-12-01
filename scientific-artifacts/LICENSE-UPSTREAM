@@ -607,3 +607,91 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+------------------------------------------------------------------------------
+wanshuiyin/Auto-claude-code-research-in-sleep
+Source: https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep (skills/paper-poster-html, skills/paper-slides, skills/paper-talk, skills/slides-polish)
+Commit: da5ccc2a6bdf560631c0236c4902797a5a30c37a
+Licence: MIT
+Used in: html-posters/GUIDE.md and scientific-slides/references/talk-assurance.md, rewritten in Biorouter's words (the workflow, the gate order, the closed list of fixes, the claim audit, the assurance levels and the polish pitfalls). html-posters/scripts/run_gates.py, html-posters/assets/* and scientific-slides/scripts/deck_tools.py are new code and copy no ARIS file.
+Changes: ARIS's reviewer routing, model names and notification steps are left out; PyMuPDF is replaced by Poppler or pypdfium2; a gate that could not run now counts as not passed (ARIS counted it as skipped). ARIS's own NOTICE.md asks that its posterly-derived files be re-synced from posterly; that rule was not followed, and nothing was taken from posterly's repository.
+
+MIT License
+
+Copyright (c) 2026 wanshuiyin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Chenruishuo/posterly, as vendored by wanshuiyin/Auto-claude-code-research-in-sleep
+Source: the copies in skills/paper-poster-html at ARIS commit da5ccc2a6bdf560631c0236c4902797a5a30c37a (scripts/poster_check.py, scripts/render_preview.py, scripts/_posterly/, and the templates derived from posterly's neutral templates), with ARIS's LICENSES/posterly-MIT.txt
+Licence: MIT, as ARIS carries it
+Used in: the idea of measuring a print-emulated poster (column bottoms, the gap above the footer, clipped content, math errors) in html-posters/GUIDE.md and html-posters/scripts/run_gates.py, which is new code. No posterly file is included. posterly's own repository changed its licence in June 2026 and was not read or used.
+
+MIT License
+
+Copyright (c) 2026 Ruishuo Chen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+zouchenzhen/thesis-defense-pptx-skill
+Source: https://github.com/zouchenzhen/thesis-defense-pptx-skill (skills/thesis-defense-pptx/SKILL.md, references/pptx_quality_gate.md and the scripts as a model)
+Commit: 7cf83b6fe264410aec39ab73d8cfa48f1c9a73bb
+Licence: Apache-2.0
+Used in: scientific-slides/references/template-decks.md (the template-first workflow, the quality gate, dump before replacing) and the ideas behind scientific-slides/scripts/deck_tools.py, which is new code written with the standard library only.
+Changes: rewritten in Biorouter's words; the three PowerShell automation scripts and the PyMuPDF dependency were not taken; the PowerPoint file work goes through the office-powerpoint skill or BiorOffice.
+
+The Apache License, Version 2.0, whose full text is reproduced above under K-Dense-AI/scientific-agent-skills, applies to this material.
+
+Copyright 2026 zouchenzhen
+
+NOTICE file of zouchenzhen/thesis-defense-pptx-skill, as it reads at commit 7cf83b6:
+
+Thesis Defense PPTX Skill
+Copyright 2026 zouchenzhen
+
+This product includes software developed by zouchenzhen.
+
+------------------------------------------------------------------------------
+anthropics/financial-services
+Source: https://github.com/anthropics/financial-services (plugins/vertical-plugins/financial-analysis/skills/ib-check-deck: SKILL.md, references/report-format.md, scripts/extract_numbers.py)
+Commit: 3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f
+Licence: Apache-2.0
+Copyright Anthropic, PBC (the upstream licence file leaves the copyright line as the template and names no holder; the holder is taken to be the repository owner). The plugin manifest names the author "Anthropic FSI". The skill's authors in the commit history are Nicholas Lin and Vinitra Rangan.
+Used in: the number-consistency, narrative-against-data and severity checks of scientific-slides/references/talk-assurance.md, rewritten in Biorouter's words, and the idea behind the numbers command of scientific-slides/scripts/deck_tools.py. The upstream number script was not copied; deck_tools.py is new code and does not carry its fixed temporary file, its percentage tolerance or its substring unit match.
+There is no upstream NOTICE file.
+
+The Apache License, Version 2.0, whose full text is reproduced above under K-Dense-AI/scientific-agent-skills, applies to this material.

@@ -314,7 +314,7 @@ Use colorblind-friendly color combinations:
 - Less flexible than tikzposter
 - Can be verbose
 
-**Template**: `assets/posters/beamerposter_academic.tex`
+**Template**: `../assets/beamerposter_academic.tex` (in this folder)
 
 **Example Usage**:
 ```latex
@@ -595,9 +595,9 @@ The [qrcode package](https://ctan.org/pkg/qrcode) generates a static code locall
 ## Resources
 
 ### LaTeX Templates
-- `assets/posters/beamerposter_academic.tex`
+- `../assets/beamerposter_academic.tex`
 
-This is the only poster template bundled with the skill. `tikzposter` and `baposter` remain possible external authoring packages, but no local templates are provided for them.
+This is the only LaTeX poster template bundled with this skill. `tikzposter` and `baposter` remain possible external authoring packages, but no local templates are provided for them.
 
 ### Online Resources
 - Better Posters Blog: https://betterposters.blogspot.com/

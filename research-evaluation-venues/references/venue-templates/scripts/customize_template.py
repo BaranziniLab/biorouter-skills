@@ -27,7 +27,7 @@ def find_template(template_name):
     assets_path = skill_path / "assets"
     
     # Search in all subdirectories
-    for subdir in ["journals", "posters", "grants"]:
+    for subdir in ["journals", "grants"]:
         template_path = assets_path / subdir / template_name
         if template_path.is_file():
             return template_path
@@ -104,7 +104,7 @@ def interactive_mode():
     
     print("Available templates:\n")
     templates = []
-    for i, subdir in enumerate(["journals", "posters", "grants"], 1):
+    for i, subdir in enumerate(["journals", "grants"], 1):
         subdir_path = assets_path / subdir
         if subdir_path.exists():
             print(f"{subdir.upper()}:")
@@ -192,7 +192,7 @@ Examples:
         print(f"Error: Template '{args.template}' not found")
         print("\nSearched in:")
         skill_path = get_skill_path()
-        for subdir in ["journals", "posters", "grants"]:
+        for subdir in ["journals", "grants"]:
             print(f"  - {skill_path}/assets/{subdir}/")
         return 2
     

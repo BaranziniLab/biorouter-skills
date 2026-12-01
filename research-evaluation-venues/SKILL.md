@@ -4,9 +4,11 @@ description: Choose where to publish or present work and prepare it to the venue
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/scholar-evaluation, skills/venue-templates)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Research Evaluation and Venues
@@ -40,7 +42,8 @@ revise-and-resubmit belongs to `empirical-paper-submission-rr`.
 | Task | Guide |
 | --- | --- |
 | Find the exact current instructions and template for a venue, then check page limits, anonymity, figures and references | `references/venue-templates.md` |
-| Start from a scaffold: Nature article, PLOS ONE, NeurIPS wrapper, NIH Specific Aims, NSF proposal, academic poster | `references/venue-templates.md` (bundled under `references/venue-templates/assets/`) |
+| Start from a scaffold: Nature article, PLOS ONE, NeurIPS wrapper, NIH Specific Aims, NSF proposal | `references/venue-templates.md` (bundled under `references/venue-templates/assets/`) |
+| A LaTeX academic poster | the `scientific-artifacts` skill, `latex-posters/GUIDE.md` (the poster scaffold and guidelines moved there) |
 | Inspect a compiled PDF for page count, fonts and margins before upload | `references/venue-templates/scripts/validate_format.py` |
 | Venue-specific writing patterns and examples (abstracts, introductions) | `references/venue-templates/assets/examples/` and the guide's references |
 
@@ -82,5 +85,5 @@ of work, never to rank or make decisions about people.
 
 | Guide | Covers |
 | --- | --- |
-| `references/venue-templates.md` | Currency rule, verification-first workflow, journal, conference, grant and poster scaffolds, helper scripts, final compliance checklist |
+| `references/venue-templates.md` | Currency rule, verification-first workflow, journal, conference and grant scaffolds, where the poster scaffold went, helper scripts, final compliance checklist |
 | `references/scholar-evaluation.md` | Responsible developmental evaluation, rubric design and validation, evidence records, independent rating, agreement, reporting |

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "paper": "paper.pdf",
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/figure1.png",
+      "source_document": "paper.pdf",
+      "page": 3,
+      "bbox_pt": [72, 120, 520, 400],
+      "dpi": 300,
+      "sha256": "fill with: shasum -a 256 assets/figure1.png",
+      "claim_supported": "Which poster claim this figure backs"
+    }
+  ]
+}
