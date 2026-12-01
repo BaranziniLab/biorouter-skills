@@ -1,0 +1,5 @@
+[Tue Dec  1 10:15:00 2026]
+rule align:
+    input: sample1.fq
+    output: sample1.bam
+12 of 40 steps (30%) done
