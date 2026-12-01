@@ -184,6 +184,8 @@ GUM factor only, not MC sampling. A small-sample t input needs a separate justif
 
 The expression is parsed into an abstract syntax tree and reduced by an explicit walk
 over `+ - * / **` and a fixed list of functions. It is never compiled or executed.
+Exponents must be numeric literals from `-64` through `64`, optionally with a leading
+sign. Each power must have a base and exponent that contain no other power.
 
 The report gives the estimate, `u_c`, sensitivity coefficients, the budget in percent,
 effective degrees of freedom, `k`, `U`, both Monte Carlo coverage intervals, and the
