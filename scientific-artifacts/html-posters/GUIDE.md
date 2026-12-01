@@ -66,8 +66,8 @@ The five gates run in this order, and all of them report, so you see the whole l
 
 | Gate | What it checks |
 |---|---|
-| source | one `.poster`, an `@page` size with a unit, `data-role` column, card and footer elements, no remote address, every referenced file present, no TODO or leftover `\ref{` |
-| style | no hex colour outside `:root`, no inline style, no colour outside the token pack, at most 12 colours |
+| source | one `.poster`, an `@page` size with a unit, `data-role` column, card and footer elements, no remote address in a loaded resource (img, script, link, source, CSS `url()` or `@import`; an ordinary `<a href>` paper link is allowed), every referenced file present, no TODO or leftover `\ref{` |
+| style | no colour written outside `:root` (hex of 3, 4, 6 or 8 digits, `rgb()`, `hsl()`, `oklch()` and similar, or a colour name), no inline style, no `:root` colour outside the token pack, at most 12 colours |
 | assets | each paper figure is in the manifest with page and resolution, its file hash matches, at least two figures |
 | measure | print-emulated in a browser: column bottoms within 5 px, gap above the footer 30 to 50 px, poster box equal to the page size within 2 px, no clipped text, no math error |
 | pdf | one page, the page size matches `@page` within 0.5 percent, 20 MB or less |

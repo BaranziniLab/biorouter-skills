@@ -171,10 +171,18 @@ def cmd_scan(deck, a):
     if not terms:
         raise DeckError("give --bad or --bad-file: a scan with no terms checks nothing")
     hits = []
+    norm = lambda x: re.sub(r"\s+", " ", x).strip().lower()
+    wanted = [(t, norm(t)) for t in terms]
     for part in all_text_parts(deck):
-        text = " ".join(t.text or "" for t in deck.xml(part).iter() if t.text and t.text.strip())
-        for term in terms:
-            if term.lower() in text.lower():
+        root = deck.xml(part)
+        # A phrase is often split across runs ("Old " + "Project Name"), so join the
+        # runs of each paragraph with no separator before matching.
+        chunks = ["".join(t.text or "" for t in p.iter(f"{{{A}}}t")) for p in root.iter(f"{{{A}}}p")]
+        # Parts with no DrawingML paragraphs (properties, comments) are read element by element.
+        chunks.append(" ".join(t.text for t in root.iter() if t.text and t.text.strip()))
+        text = "\n".join(norm(c) for c in chunks)
+        for term, nterm in wanted:
+            if nterm and nterm in text:
                 hits.append(f"{part}: {term!r}")
     print(f"scanned {len(all_text_parts(deck))} parts (slides, notes, layouts, masters, properties) for {len(terms)} term(s)")
     print("\n".join(hits) if hits else "no stale terms found")
@@ -322,6 +330,7 @@ def self_test():
         "ppt/slides/_rels/slide1.xml.rels": rel(['<Relationship Id="rId1" Type="x/notesSlide" Target="../notesSlides/notesSlide1.xml"/>']),
         "ppt/notesSlides/notesSlide1.xml": notes("Say the 12 percent figure comes from the invented cohort."),
         "ppt/slideMasters/slideMaster1.xml": part(0, sp("Footer", None, [["Old Project Name"]])),
+        "ppt/slideLayouts/slideLayout1.xml": part(0, sp("Footer", None, [["Legacy ", "Lab  Name"]])),
     }
     ok = True
     def expect(label, got, want):
@@ -344,6 +353,7 @@ def self_test():
                     return 2
         expect("titles flags the label 'Results'", run("titles"), 1)
         expect("scan finds TODO and master text", CMDS["scan"](deck, argparse.Namespace(bad="old project name,TODO", bad_file=None)), 1)
+        expect("scan finds a term split across runs", CMDS["scan"](deck, argparse.Namespace(bad="legacy lab name", bad_file=None)), 1)
         expect("scan with a clean term is 0", CMDS["scan"](deck, argparse.Namespace(bad="zzz-not-there", bad_file=None)), 0)
         expect("scan with no terms is refused", run("scan"), 2)
         expect("numbers finds 12% vs 14%", run("numbers"), 1)

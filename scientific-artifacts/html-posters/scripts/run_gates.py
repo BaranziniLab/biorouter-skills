@@ -109,6 +109,50 @@ def page_size_in(css: str):
     return float(m[1]) * UNITS_IN[m[2]], float(m[3]) * UNITS_IN[m[4]]
 
 
+
+NAMED_COLOURS = set("""aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown
+burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod
+darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen
+darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue
+firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew
+hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan
+lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray
+lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid
+mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream
+mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen
+paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue
+saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen
+steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen""".split())
+COLOUR_FUNCS = r"(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)\s*\("
+HEX_RE = re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_-])")
+SKIP_PROPS = {"font-family", "font", "content", "grid-area", "grid-template-areas", "animation-name", "animation",
+              "transition-property", "will-change", "src", "counter-reset", "counter-increment", "quotes"}
+
+
+def norm_hex(h):
+    h = h.lower().lstrip("#")
+    if len(h) in (3, 4):
+        h = "".join(c * 2 for c in h)
+    return "#" + (h[:6] if len(h) == 8 and h[6:] == "ff" else h)
+
+
+def declarations(body):
+    for m in re.finditer(r"([\w-]+)\s*:\s*([^;{}]+)", body):
+        yield m[1].lower(), m[2]
+
+
+def colours_in(value, prop):
+    """Return (hexes, others): normalised hex literals and any other colour syntax in one value."""
+    v = re.sub(r"url\([^)]*\)", " ", value)
+    v = re.sub(r"(['\"]).*?\1", " ", v)
+    hexes = {norm_hex(h) for h in HEX_RE.findall(v)}
+    others = [m.group(0).strip(" (").lower() for m in re.finditer(COLOUR_FUNCS, v, re.I)]
+    if prop not in SKIP_PROPS:
+        for w in re.findall(r"(?<![\w#.-])[a-zA-Z]+(?![\w(-])", HEX_RE.sub(" ", v)):
+            if w.lower() in NAMED_COLOURS:
+                others.append(w.lower())
+    return hexes, others
+
 # ------------------------------------------------------------------ gates
 def gate_source(html: Path, s: Scan):
     problems, css = [], "".join(s.css)
@@ -118,13 +162,23 @@ def gate_source(html: Path, s: Scan):
         problems.append("expected exactly one element with class poster")
     if "column" not in s.roles or "footer" not in s.roles or "card" not in s.roles:
         problems.append('need data-role="column", "card" and "footer" elements')
-    for tag, k, v in s.refs:
-        if re.match(r"(https?:)?//", v):
-            problems.append(f"remote {k} on <{tag}>: {v[:60]} (use a local copy)")
-        elif not v.startswith(("#", "data:", "mailto:")) and not (html.parent / v.split("?")[0]).exists():
-            problems.append(f"missing file for {k}={v[:60]}")
+    loading = {"img": ("src", "srcset"), "script": ("src",), "source": ("src", "srcset"), "video": ("src", "poster"),
+               "audio": ("src",), "iframe": ("src",), "embed": ("src",), "object": ("data",), "track": ("src",),
+               "input": ("src",), "link": ("href",), "image": ("href", "xlink:href"), "use": ("href", "xlink:href")}
+    for tag, a in s.tags:
+        for k in loading.get(tag, ()):
+            v = (a.get(k) or "").strip()
+            if not v:
+                continue
+            if re.search(r"(?:^|[\s,])(?:https?:)?//", v):
+                problems.append(f"remote {k} on <{tag}>: {v[:60]} (use a local copy)")
+            elif k != "srcset" and not v.startswith(("#", "data:")) and not (html.parent / v.split("?")[0]).exists():
+                problems.append(f"missing file for {k}={v[:60]}")
+    # Ordinary <a href> links (a paper DOI, a lab page) are text, not resources: they are allowed.
     if re.search(r"url\(\s*['\"]?(https?:)?//", css):
         problems.append("remote url() in CSS")
+    if re.search(r"@import\s+(?:url\(\s*)?['\"]?\s*(https?:)?//", css, re.I):
+        problems.append("remote @import in CSS")
     body = " ".join(s.text)
     for pat in (r"\bTODO\b", r"\bFIXME\b", r"\\ref\{", r"\[\?\]", r"\bLorem ipsum\b"):
         if re.search(pat, body):
@@ -134,26 +188,42 @@ def gate_source(html: Path, s: Scan):
 
 def gate_style(s: Scan, tokens_path):
     problems, css = [], "".join(s.css)
-    root = re.search(r":root\s*\{(.*?)\}", css, re.S)
-    outside = css.replace(root[0], "") if root else css
-    found = {h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b", outside)}
-    if found:
-        problems.append(f"hex colours outside :root tokens: {sorted(found)[:6]}")
+    roots = list(re.finditer(r":root\s*\{(.*?)\}", css, re.S))
+    outside = css
+    for r in roots:
+        outside = outside.replace(r[0], "")
+    out_hex, out_other = set(), set()
+    for body in re.findall(r"\{([^{}]*)\}", outside):
+        for prop, val in declarations(body):
+            h, o = colours_in(val, prop)
+            out_hex |= h
+            out_other |= set(o)
+    if out_hex:
+        problems.append(f"hex colours outside :root tokens: {sorted(out_hex)[:6]}")
+    if out_other:
+        problems.append(f"colours written other than as :root tokens (rgb(), hsl(), a colour name and so on): {sorted(out_other)[:6]}")
     if s.inline_styles:
         problems.append(f"{s.inline_styles} inline style attribute(s)")
     allowed = None
     if tokens_path:
         try:
             tok = json.loads(Path(tokens_path).read_text(encoding="utf-8"))
-            allowed = {v.lower() for v in tok.values() if isinstance(v, str) and v.startswith("#")}
-        except (OSError, ValueError) as e:
+            allowed = {norm_hex(v) for v in tok.values() if isinstance(v, str) and HEX_RE.fullmatch(v)}
+        except (OSError, ValueError, AttributeError) as e:
             return result(NOT_RUN, reason=f"token file unreadable: {e}")
-    if root and allowed is not None:
-        used = {h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}\b", root[1])}
+    used, root_other = set(), set()
+    for r in roots:
+        for prop, val in declarations(r[1]):
+            h, o = colours_in(val, prop)
+            used |= h
+            root_other |= set(o)
+    if root_other:
+        problems.append(f"colours in :root not written as hex tokens: {sorted(root_other)[:6]}")
+    if allowed is not None and used:
         extra = used - allowed
         if extra:
             problems.append(f"colours in :root not in the token pack: {sorted(extra)}")
-    if root and len({h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}\b", root[1])}) > 12:
+    if len(used) + len(root_other) > 12:
         problems.append("more than 12 distinct colours in :root")
     return result(FAIL if problems else PASS, problems=problems)
 
@@ -387,6 +457,37 @@ def self_test():
     r = gate_measure(Path("/nonexistent/poster.html"), None, a, {})
     ok &= r["status"] == NOT_RUN
     print(f"self-test unknown canvas       want {NOT_RUN} got {r['status']}")
+    # style and source gates must refuse what the guide says they refuse
+    import tempfile
+    def poster(css, body=""):
+        return ('<style>@page{size:10in 5in}' + css + '</style><div class="poster"><div data-role="column">'
+                '<div data-role="card">x</div></div><div data-role="footer">f' + body + '</div></div>')
+    def gates(css, body="", tokens=None):
+        with tempfile.TemporaryDirectory() as d:
+            h = Path(d) / "p.html"; h.write_text(poster(css, body), encoding="utf-8")
+            sc = scan(h)
+            return gate_source(h, sc)["status"], gate_style(sc, tokens)["status"]
+    root = ":root{--a:#1f2933;--b:#fff}"
+    for name, css, body, want in [
+        ("clean poster", root + "p{color:var(--a)}", "", (PASS, PASS)),
+        ("8-digit hex outside", root + "p{color:#1f2933ff}", "", (PASS, FAIL)),
+        ("rgb() outside", root + "p{color:rgb(255,0,0)}", "", (PASS, FAIL)),
+        ("hsl() outside", root + "p{background:hsl(0 50% 50%)}", "", (PASS, FAIL)),
+        ("named colour outside", root + "p{border:1px solid red}", "", (PASS, FAIL)),
+        ("3-digit hex in root, 13 colours", ":root{" + "".join(f"--c{i}:#{i:x}{i:x}{i:x};" for i in range(13)) + "}", "", (PASS, FAIL)),
+        ("rgb() in root", ":root{--a:rgb(1,2,3)}", "", (PASS, FAIL)),
+        ("remote @import", root + '@import "https://x.test/a.css";', "", (FAIL, PASS)),
+        ("remote link href", root, '<link rel="stylesheet" href="https://x.test/a.css">', (FAIL, PASS)),
+        ("paper link in footer", root, '<a href="https://doi.org/10.1/x">paper</a>', (PASS, PASS)),
+    ]:
+        got = gates(css, body)
+        ok &= got == want
+        print(f"self-test {name:32s} want {want} got {got}")
+    with tempfile.TemporaryDirectory() as d:
+        t = Path(d) / "t.json"; t.write_text(json.dumps({"ink": "#1F2933", "paper": "#ffffff"}))
+        got = gates(root, "", str(t))[1]
+        ok &= got == PASS
+        print(f"self-test short hex vs token pack   want {PASS} got {got}")
     return 0 if ok else 1
 
 
