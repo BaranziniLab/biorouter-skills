@@ -1,0 +1,151 @@
+Third-party notices for the Biorouter skill "psychometrics-sem-measurement"
+==========================================================================
+
+SKILL.md and the scripts are Biorouter-original text and code, Copyright 2026
+Baranzini Lab, University of California, San Francisco, licensed under the Apache
+License, Version 2.0. The guides under references/ are Biorouter text that adapts
+the MIT-licensed upstream work listed below, rewritten and corrected for Biorouter.
+No upstream file was copied unchanged, and no upstream code was run or taken.
+
+- references/instrument-development.md
+  Sources: https://github.com/HosungYou/Diverga/tree/2d3013f01c2df5b968dcfea89abbec25d2c8d9d9/skills/d4 ;
+  https://github.com/Marazii/research-co-pilot/tree/404dd5836da5f9e2febe7bb8360754727068dc99/skills/survey-design ;
+  https://github.com/wentorai/research-plugins/tree/bf44b3cd617fa94c8a1b254c5d1987142ca3d631/skills/analysis/wrangling/questionnaire-design-guide
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Hosung You; Copyright (c) 2026 Maya Arazi; Copyright (c) 2026 Wentor AI
+  What was taken: the staged scale development process of d4 (construct, item pool,
+  expert review, cognitive interviews, pilot, validation) and its content validity
+  steps; the item-writing checklist and pitfall table of survey-design; the scale
+  construction steps and coding practice of the questionnaire guide. The text was
+  rewritten. Corrections: Lawshe's critical values depend on panel size (the source's
+  single value for seven experts was wrong), Kaiser's eigenvalue rule is replaced by
+  parallel analysis, and the reverse-keyed versus contrast item rule was added.
+
+- references/process-models.md and scripts/process_models.R
+  Source: https://github.com/phdemotions/research-methods/tree/08aa5c418f3e5f465a6b330679dbf7588033c5c2/.claude/skills/process-model
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Josh Gonzales / Opus Vita
+  What was taken: the idea of writing Hayes model numbers as explicit lavaan syntax,
+  the list of models and the reporting checklist. The syntax was rewritten and
+  corrected: product terms are data columns, conditional effects are defined with
+  `:=`, the index of moderated mediation is defined for each model, intervals are
+  percentile bootstrap intervals, and the script was run on invented data. The model
+  numbering is Hayes's; his PROCESS macro and book are separate works and no part of
+  them is copied.
+
+- references/validity-evidence.md and references/irt-cat-dif.md
+  Source: https://github.com/wentorai/research-plugins/tree/bf44b3cd617fa94c8a1b254c5d1987142ca3d631/skills/domains/education/assessment-design-guide
+  and the validity sections of the Diverga d4 skill named above
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Wentor AI; Copyright (c) 2026 Hosung You
+  What was taken: the five sources of validity evidence in the AERA, APA and NCME
+  standards as the d4 and assessment guides lay them out, the IRT model comparison
+  table, and the shape of the adaptive testing section. The code and the DIF workflow
+  were written for Biorouter.
+
+- references/patient-reported-outcomes.md
+  Written for Biorouter from the published COSMIN and PROMIS documentation. It takes
+  its IRT and item-bank outline from the Wentor AI assessment-design guide named above.
+
+Ideas only (CC BY-NC 4.0, original wording, no text taken): the distinction between a
+true reverse-keyed item and a contrast item, and event-anchored recall periods, from
+the psychometric terminology glossary of Imbad0202/academic-research-skills-codex
+(Cheng-I Wu, commit d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b). Its licence does not allow
+copying into Apache-2.0 or MIT material, so none was.
+
+------------------------------------------------------------
+MIT licence (Hosung You (Diverga))
+------------------------------------------------------------
+
+Copyright (c) 2026 Hosung You
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (Maya Arazi (research-co-pilot))
+------------------------------------------------------------
+
+Copyright (c) 2026 Maya Arazi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (Josh Gonzales / Opus Vita (research-methods))
+------------------------------------------------------------
+
+Copyright (c) 2026 Josh Gonzales / Opus Vita
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (Wentor AI (research-plugins))
+------------------------------------------------------------
+
+Copyright (c) 2026 Wentor AI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
