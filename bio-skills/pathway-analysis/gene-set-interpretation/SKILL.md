@@ -73,18 +73,20 @@ Each claim line carries: a claim id, the genes, the function or term, and the te
 
 ### 4. Verify with a read-only subagent
 
-Spawn the verifier with the `subagent` tool and a preset, so that it cannot change anything and cannot reach anything the evidence did not give it:
+Spawn the verifier with the `subagent` tool and a preset, so that it cannot change anything. The presets differ in what they still let it read:
 
-| Preset | Use when |
-|---|---|
-| `no_tools` | `claims.md` and `evidence.json` are short enough to paste into the instructions. The verifier has no tool at all. |
-| `read_only` | The evidence is larger; the verifier reads the files in the working folder with Developer's file viewer (the chat needs Developer loaded). It cannot run a shell or write a file. |
+| Preset | What it can still do | Use when |
+|---|---|---|
+| `no_tools` | Nothing: it has no tool at all, so it sees only the text in its instructions. This is the one preset that isolates it from the working folder. | `claims.md` and `evidence.json` are short enough to paste into the instructions. Prefer it whenever they fit. |
+| `read_only` | It cannot run a shell, write a file, or use the web or the browser, but it keeps Developer's file viewer over the filesystem, plus read-only lookups such as Chat Recall and Skills. It can open any file it can name, `draft.md` and `response.json` included, and a lookup could surface the drafting conversation. | The evidence is larger than fits in the instructions. |
+
+For `read_only`, make the isolation yourself. Copy only `claims.md` and `evidence.json` into a separate empty folder (for example `verify/`) and use that folder as the verifier's working folder. Give it the paths of those two files, and tell it in the brief to open nothing else and to use no lookup. This reduces what it is likely to see; it does not remove the ability, so say in the report which preset and folder were used.
 
 Give the verifier only `claims.md` and the evidence (the file paths for `read_only`, the pasted text for `no_tools`), and the brief in `references/verification-cascade.md`. **Do not give it `draft.md`**: it must not inherit the draft's reasoning. It answers with one verdict per claim: `supported`, `partly supported`, `refuted` or `unverifiable`, with the evidence id or the reason.
 
 Things to know:
 
-- `read_only` removes Web & Documents, the browser and the shell, so the verifier cannot look anything up. That is the design: the evidence file is the whole world.
+- Both presets keep the verifier from writing, running a shell or reaching the web, so it cannot look anything up outside what it is handed. The evidence file is the only source the brief allows it to use; only `no_tools` makes that a fact rather than an instruction.
 - The result of a `read_only` run carries a working-folder check (which files changed while it ran). Read it. A reported change means something other than the verifier wrote to the folder; do not trust the run until you know what.
 - The `subagent` tool is offered only in Completely Autonomous mode with at least one other extension loaded. If it is not offered, check the claims yourself in a separate pass, state in the report that **the check was not independent**, and do not call the result verified.
 - For a mechanical cross-check of a claim's genes against a term, run `gprofiler_route.py check --evidence evidence.json --term GO:0007165 --genes QA1,QB2`. It answers `all_genes_in_term`, `some_genes_not_in_term`, `genes_outside_the_query` or `term_not_in_evidence`. It is a lookup, not a judgement.
@@ -109,7 +111,7 @@ Deliver, in this order: the process name; the narrative with its evidence ids; a
 - Annotation is uneven: well-studied genes and common pathways dominate. A set of poorly studied genes may return nothing; say so and stop rather than inventing a name.
 - Each source has its own terms (GO, KEGG, Reactome, WikiPathways and others); check them before reusing result tables commercially.
 - Small lists have little statistical power, and g:Profiler's multiple-testing correction (g:SCS) is the only filter. Read the overlap and term size next to every p-value.
-- A verifier is also a model. The preset removes its tools; it does not make its reading perfect. Spot-check `supported` verdicts for the claims the conclusion rests on.
+- A verifier is also a model. The preset removes its writing and shell tools and, for `no_tools`, all its tools; it does not make its reading perfect. Spot-check `supported` verdicts for the claims the conclusion rests on.
 
 ## Credits
 
