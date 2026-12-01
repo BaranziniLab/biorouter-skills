@@ -72,6 +72,24 @@ evidence is named, not that it is adequate, and it never decides applicability.
 python3 -I references/software-computerised-systems/scripts/check_software_register.py register.json
 ```
 
+### Evidence keys the checker can require
+
+Each key names a record in the register (a document number, report or procedure id). The
+template shows a device system (SYS-001) and a GLP system with signatures (SYS-002).
+
+| Key | When required | Meaning |
+|---|---|---|
+| `lifecycle_plan`, `requirements`, `risk_link`, `system_test`, `release_record`, `change_and_problem_procedure` | Device software function, any class | Lifecycle plan, software requirements, link to the risk file, system-level test report, release record, change and problem-resolution procedure |
+| `architecture`, `detailed_design`, `unit_verification`, `integration_test`, `soup_list` | Device software class B and C | Architecture, detailed design, unit verification, integration test report, list of software of unknown provenance |
+| `unit_acceptance_criteria` | Device software class C | Documented acceptance criteria applied to each software unit |
+| `usability_file` | Any device software function | Usability engineering file |
+| `lifecycle_plan`, `requirements`, `validation_summary`, `change_and_problem_procedure`, `release_record` | Production, quality or laboratory and study data systems | Validation evidence for a controlled computerised system |
+| `backup_restore_test` | `glp_study_data` is yes | Record of a tested backup and restore |
+| `qa_unit_coverage` | `glp_study_data` is yes | Evidence that quality assurance covers the system |
+| `archive_statement` | `glp_study_data` is yes | Statement of how study data are archived and retrieved |
+| `access_control`, `audit_trail`, `record_copies`, `retention_and_retrieval`, `training` (under `part11_controls`) | `records_regulated` is yes | Controls for regulated electronic records |
+| `signature_manifestation`, `signature_record_link` (under `part11_controls`) | `electronic_signatures` is yes | Signed-record display of name, date and meaning, and the link between signature and record |
+
 Exit codes: 0 no structural gaps, 1 gaps found, 2 input refused. The required-evidence tables
 inside the script are a starting profile written for Biorouter. The quality owner confirms or
 edits them against the licensed standards before relying on them.

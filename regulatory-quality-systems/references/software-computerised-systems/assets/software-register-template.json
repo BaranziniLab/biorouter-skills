@@ -4,9 +4,15 @@
     "register_id": "EXAMPLE-SW-REGISTER-001",
     "review_date": "2026-01-15",
     "owner": "Example quality owner",
-    "jurisdictions": ["US"],
+    "jurisdictions": [
+      "US"
+    ],
     "source_checks": [
-      {"source": "21 CFR Part 11 (eCFR)", "checked_on": "2026-01-10", "note": "text read on this date"}
+      {
+        "source": "21 CFR Part 11 (eCFR)",
+        "checked_on": "2026-01-10",
+        "note": "text read on this date"
+      }
     ]
   },
   "systems": [
@@ -15,7 +21,9 @@
       "name": "Example risk-score service",
       "version": "2.3.1",
       "owner": "Example engineering lead",
-      "roles": ["device_software_function"],
+      "roles": [
+        "device_software_function"
+      ],
       "role_rationale": "Intended use claims a patient-level score shown to clinicians.",
       "classified_by": "Example regulatory lead",
       "safety_class": "B",
@@ -44,6 +52,39 @@
         "record_copies": "SOP-21",
         "retention_and_retrieval": "REP-211",
         "training": "TRN-5"
+      }
+    },
+    {
+      "id": "SYS-002",
+      "name": "Example study data capture system",
+      "version": "5.0",
+      "owner": "Example laboratory manager",
+      "roles": [
+        "laboratory_or_study_data_system"
+      ],
+      "role_rationale": "Holds raw data for a nonclinical study run under GLP.",
+      "classified_by": "Example quality owner",
+      "records_regulated": "yes",
+      "electronic_signatures": "yes",
+      "glp_study_data": "yes",
+      "evidence": {
+        "lifecycle_plan": "DOC-201",
+        "requirements": "DOC-202",
+        "validation_summary": "REP-301",
+        "change_and_problem_procedure": "SOP-31",
+        "release_record": "REL-5.0",
+        "backup_restore_test": "REP-302",
+        "qa_unit_coverage": "QA-AUDIT-9",
+        "archive_statement": "SOP-32"
+      },
+      "part11_controls": {
+        "access_control": "SOP-33",
+        "audit_trail": "DOC-210",
+        "record_copies": "SOP-34",
+        "retention_and_retrieval": "REP-303",
+        "training": "TRN-8",
+        "signature_manifestation": "DOC-211",
+        "signature_record_link": "DOC-212"
       }
     }
   ]
