@@ -17,7 +17,7 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: biomart-queries/SKILL.md, geo-data/SKILL.md and sra-data/SKILL.md. Of 9146 lines taken from its sources, 9146 are kept unchanged and 0 changed; 32 lines are written for Biorouter. Version 1.1.1 edits ontology-term-resolution/SKILL.md (shorter description, Version Compatibility and Related Skills sections) and open-literature-discovery/SKILL.md (claim-evidence-integrity for citation checks).
+Changes for Biorouter: Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: biomart-queries/SKILL.md, geo-data/SKILL.md, ontology-term-resolution/SKILL.md and sra-data/SKILL.md. Of 9147 lines taken from its sources, 9147 are kept unchanged and 0 changed; 44 lines are written for Biorouter. Version 1.1.1 edits ontology-term-resolution/SKILL.md (shorter description, Version Compatibility and Related Skills sections) and open-literature-discovery/SKILL.md (claim-evidence-integrity for citation checks).
 
 Maintained in this repository: the copy is not resynced from its source.
 
