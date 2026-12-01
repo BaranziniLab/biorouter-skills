@@ -103,6 +103,12 @@ def main():
         # no names supplied -> not_checked, exit 3
         rc, r = run(SCAN, p("blind.docx"))
         expect(rc == 3 and status(r, 0, "author_names_in_text") == "not_checked", "no names means not_checked and exit 3")
+        # people.xml residue (w15:author, w15:userId) with no tracked change left
+        docx(p("people.docx"), paras=("Title: x",))
+        with zipfile.ZipFile(p("people.docx"), "a") as z:
+            z.writestr("word/people.xml", '<w15:people xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml"><w15:person w15:author="Jane Roe"><w15:presenceInfo w15:providerId="None" w15:userId="Jane Roe"/></w15:person></w15:people>')
+        rc, r = run(SCAN, p("people.docx"))
+        expect(rc == 1 and status(r, 0, "docx_revision_and_comment_authors") == "found", "people.xml author must be found")
         # DTD part is refused and reported, never clean
         docx(p("dtd.docx"), dtd=True, paras=("Title: x",))
         rc, r = run(SCAN, p("dtd.docx"), "--names", "Jane Roe")

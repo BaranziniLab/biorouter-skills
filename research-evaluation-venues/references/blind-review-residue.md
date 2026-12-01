@@ -11,7 +11,7 @@ A double-blind venue asks for a copy with nothing that names the authors. The us
 | PDF Info author | the `/Author` entry, in the file and inside inflated streams (older saved revisions can hold a different value) |
 | PDF XMP | `dc:creator`, `dc:contributor` and `pdf:Author` in each XMP packet |
 | DOCX properties | `dc:creator` and `lastModifiedBy` in `docProps/core.xml`, `Company` and `Manager` in `docProps/app.xml` |
-| DOCX revisions and comments | the author of every tracked insertion, deletion and move, and every comment author and initials, in every Word part |
+| DOCX revisions and comments | the author of every tracked insertion, deletion and move, and every comment author and initials, in every Word part, including the `author` and `userId` values in `word/people.xml` |
 | Acknowledgements | a heading for acknowledgements in the text |
 | Self-citation phrasing | phrases such as "our previous work" or "we previously showed" |
 | Author names | names you pass with `--names`, in the text (deleted text, headers, footers, footnotes and comments included for a DOCX) and in the file name |

@@ -38,6 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _manuscript_files as mf  # noqa: E402
 
 DEFAULT_PLACEHOLDERS = ("anonymous", "anon", "author", "authors", "blinded", "redacted", "reviewer")
+WORD_MS_NS = "http://schemas.microsoft.com/office/word/"
 MAX_OBSERVED = 50
 MAX_LEN = 200
 
@@ -165,7 +166,6 @@ def scan_docx(data: bytes, patterns, supplied_names: bool, allowed) -> list[dict
     authors: list[str] = []
     skipped: list[str] = []
     paragraphs: list[str] = []
-    wattr = "{%s}author" % mf.W_NS
     for name in docx.word_parts():
         try:
             root = mf.parse_xml(docx.part(name) or b"", name)
@@ -173,12 +173,16 @@ def scan_docx(data: bytes, patterns, supplied_names: bool, allowed) -> list[dict
             skipped.append(str(exc))
             continue
         for el in root.iter():
-            who = el.attrib.get(wattr)
-            if who and who.strip() and not is_placeholder(who, allowed):
-                authors.append(f"{name} <{mf.local(el.tag)}>: {who.strip()}")
-            ini = el.attrib.get("{%s}initials" % mf.W_NS)
-            if ini and ini.strip() and mf.local(el.tag) == "comment" and not is_placeholder(ini, allowed):
-                authors.append(f"{name} comment initials: {ini.strip()}")
+            for key, val in el.attrib.items():
+                if not val.strip() or is_placeholder(val, allowed):
+                    continue
+                ns, _, attr = key[1:].partition("}") if key.startswith("{") else ("", "", key)
+                if not (ns == mf.W_NS or ns.startswith(WORD_MS_NS)):
+                    continue
+                if attr == "author" or attr == "userId":
+                    authors.append(f"{name} <{mf.local(el.tag)}> {attr}: {val.strip()}")
+                elif attr == "initials" and mf.local(el.tag) == "comment":
+                    authors.append(f"{name} comment initials: {val.strip()}")
         if name == "word/document.xml":
             paragraphs = mf.docx_paragraphs(root, include_deleted=True)
     if authors:
