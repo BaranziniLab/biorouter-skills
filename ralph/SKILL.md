@@ -4,7 +4,7 @@ description: Plan a feature end-to-end for the Ralph autonomous agent loop. Use 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   origin: adapted
   upstream: "snarktank/ralph@6c53cb0b831ebe8739c6a003e22af14902d8b0b5"
 ---
@@ -385,3 +385,9 @@ Ralph stops automatically when every story is `passes: true`.
   when the feature itself is still unclear.
 - `superpowers` → `verification-before-completion` and `test-driven-development` are the
   habits each Ralph iteration should follow before it marks a story `passes: true`.
+- `independent-review-loop` revises research, a manuscript or code until an independent
+  reviewer judges it ready. Ralph's `passes: true` records that a story's checks ran,
+  which a machine can answer. It does not say the work is sound. When a story's
+  acceptance depends on judgment of merit, run that loop on the result. It also carries
+  the stall rule Ralph lacks: after two flat rounds change the frame, after four stop
+  and ask the person.
