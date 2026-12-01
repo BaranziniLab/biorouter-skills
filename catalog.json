@@ -30121,7 +30121,7 @@
       "release": {
         "tag": "skill-r-package-development",
         "asset": "r-package-development.zip",
-        "sha256": "2544bbca1c391edbefff00a290d2ee105d53ec2d81f04d9b29e07178a1555e77"
+        "sha256": "8d97b0ab81740d680cb50eefe71e26b34536e7a910f4b4840b51baa28f006c34"
       },
       "id": "r-package-development",
       "display_name": "R Package Development",
@@ -31409,7 +31409,7 @@
       "release": {
         "tag": "skill-scientific-python-development",
         "asset": "scientific-python-development.zip",
-        "sha256": "b485bceac73ee0a0630cbce701a01287013494803cbb613bc9e3a54906fefb10"
+        "sha256": "4c158c334e67b0bc1ad87a31a97b9538b9d5b172a890017907353edd94f1871c"
       },
       "id": "scientific-python-development",
       "display_name": "Scientific Python Development",
