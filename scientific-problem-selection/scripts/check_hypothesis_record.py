@@ -65,7 +65,7 @@ def check(rec):
         err("research_question needs a statement")
     else:
         qtype = rq.get("question_type")
-        if qtype not in QUESTION_TYPES:
+        if not isinstance(qtype, str) or qtype not in QUESTION_TYPES:
             err("research_question.question_type must be one of " + ", ".join(sorted(QUESTION_TYPES)))
 
     # Hypotheses: three to five rivals, from at least two explanatory classes.
@@ -90,13 +90,13 @@ def check(rec):
             hyp_ids.append(hid)
         if not text(h.get("statement")):
             err(f"{hid or i}: statement is empty")
-        if h.get("status") not in STATUSES:
+        if not isinstance(h.get("status"), str) or h.get("status") not in STATUSES:
             err(f"{hid or i}: status must be one of " + ", ".join(sorted(STATUSES)))
         if not text(h.get("explanatory_class")):
             err(f"{hid or i}: explanatory_class is empty")
         else:
             classes.add(h["explanatory_class"].strip().lower())
-        if qtype in QUESTION_TYPES and qtype != "causal" and text(h.get("statement")) and CAUSAL_WORDS.search(h["statement"]):
+        if isinstance(qtype, str) and qtype in QUESTION_TYPES and qtype != "causal" and text(h.get("statement")) and CAUSAL_WORDS.search(h["statement"]):
             note(f"{hid or i}: causal wording in this {qtype} record; check that the design supports it")
     if hyps and len(classes) < 2:
         err("the rivals come from one explanatory class; add a rival of a different kind (artifact, confounding, selection, reverse direction, context or chance)")
@@ -161,7 +161,7 @@ def check(rec):
     else:
         for g in GATE_NAMES:
             v = gates.get(g)
-            if v not in GATE_VALUES:
+            if not isinstance(v, str) or v not in GATE_VALUES:
                 err(f"gates.{g} must be one of " + ", ".join(sorted(GATE_VALUES)))
             elif v == "undetermined":
                 undetermined.append(g)
