@@ -175,8 +175,22 @@ def gate_source(html: Path, s: Scan):
             elif k != "srcset" and not v.startswith(("#", "data:")) and not (html.parent / v.split("?")[0]).exists():
                 problems.append(f"missing file for {k}={v[:60]}")
     # Ordinary <a href> links (a paper DOI, a lab page) are text, not resources: they are allowed.
-    if re.search(r"url\(\s*['\"]?(https?:)?//", css):
-        problems.append("remote url() in CSS")
+    remote_css = r"(?:https?:)?//"
+    for m in re.finditer(r"url\(\s*(['\"]?)([^'\")]*)\1\s*\)", css, re.I):
+        target = m[2].strip()
+        if re.match(remote_css, target, re.I):
+            problems.append(f"remote url() in CSS: {target[:60]}")
+        elif target and not target.startswith(("#", "data:")) and not re.match(r"(?i)(var|attr)\(", target) \
+                and not (html.parent / target.split("?")[0].split("#")[0]).exists():
+            problems.append(f"missing file for CSS url({target[:60]})")
+    # image-set() and -webkit-image-set() may take a bare quoted string instead of url().
+    for m in re.finditer(r"image-set\(((?:[^()]|\([^()]*\))*)\)", css, re.I):
+        for q in re.finditer(r"(['\"])(.*?)\1", m[1]):
+            target = q[2].strip()
+            if re.match(remote_css, target, re.I):
+                problems.append(f"remote image-set() string in CSS: {target[:60]}")
+            elif target and not target.startswith(("#", "data:")) and not (html.parent / target.split("?")[0]).exists():
+                problems.append(f"missing file for CSS image-set({target[:60]})")
     if re.search(r"@import\s+(?:url\(\s*)?['\"]?\s*(https?:)?//", css, re.I):
         problems.append("remote @import in CSS")
     body = " ".join(s.text)
@@ -198,6 +212,15 @@ def gate_style(s: Scan, tokens_path):
             h, o = colours_in(val, prop)
             out_hex |= h
             out_other |= set(o)
+    # Colour written as a presentation attribute (inline SVG fill="#f00", a bgcolor) is outside :root too.
+    colour_attrs = ("fill", "stroke", "color", "bgcolor", "text", "link", "vlink", "alink", "stop-color",
+                    "flood-color", "lighting-color", "text-decoration-color")
+    for tag, a in s.tags:
+        for k in colour_attrs:
+            if a.get(k):
+                h, o = colours_in(a[k], k)
+                out_hex |= h
+                out_other |= set(o)
     if out_hex:
         problems.append(f"hex colours outside :root tokens: {sorted(out_hex)[:6]}")
     if out_other:
@@ -225,7 +248,11 @@ def gate_style(s: Scan, tokens_path):
             problems.append(f"colours in :root not in the token pack: {sorted(extra)}")
     if len(used) + len(root_other) > 12:
         problems.append("more than 12 distinct colours in :root")
-    return result(FAIL if problems else PASS, problems=problems)
+    if problems:
+        return result(FAIL, problems=problems)
+    if allowed is None:
+        return result(NOT_RUN, reason="no --tokens given; the check that :root colours come from the token pack was not run")
+    return result(PASS, problems=problems)
 
 
 def sha256(p: Path) -> str:
@@ -342,6 +369,10 @@ def gate_measure(html: Path, canvas, args, state):
             return result(NOT_RUN, reason=str(e))
         evidence = "live"
     status, problems, nums = evaluate_geometry(geom, cpx, lim)
+    if evidence == "supplied" and status == PASS:
+        # Supplied numbers were never measured by a browser, so they cannot pass the gate.
+        return result(NOT_RUN, reason="geometry was supplied, not measured; the gate logic accepted it but the poster is unmeasured",
+                      problems=problems, evidence=evidence, logic_status=PASS, **nums)
     return result(status, problems=problems, evidence=evidence, **nums)
 
 
@@ -462,9 +493,15 @@ def self_test():
     def poster(css, body=""):
         return ('<style>@page{size:10in 5in}' + css + '</style><div class="poster"><div data-role="column">'
                 '<div data-role="card">x</div></div><div data-role="footer">f' + body + '</div></div>')
+    NO_TOKENS = object()
     def gates(css, body="", tokens=None):
         with tempfile.TemporaryDirectory() as d:
             h = Path(d) / "p.html"; h.write_text(poster(css, body), encoding="utf-8")
+            if tokens is None:
+                (Path(d) / "tokens.json").write_text(json.dumps({"ink": "#1f2933", "paper": "#ffffff"}))
+                tokens = str(Path(d) / "tokens.json")
+            elif tokens is NO_TOKENS:
+                tokens = None
             sc = scan(h)
             return gate_source(h, sc)["status"], gate_style(sc, tokens)["status"]
     root = ":root{--a:#1f2933;--b:#fff}"
@@ -479,10 +516,33 @@ def self_test():
         ("remote @import", root + '@import "https://x.test/a.css";', "", (FAIL, PASS)),
         ("remote link href", root, '<link rel="stylesheet" href="https://x.test/a.css">', (FAIL, PASS)),
         ("paper link in footer", root, '<a href="https://doi.org/10.1/x">paper</a>', (PASS, PASS)),
+        ("uppercase remote url()", root + "p{background:URL(HTTPS://x.test/a.png)}", "", (FAIL, PASS)),
+        ("protocol-relative url()", root + "p{background:url(//x.test/a.png)}", "", (FAIL, PASS)),
+        ("missing local url()", root + "p{background:url(nope/a.png)}", "", (FAIL, PASS)),
+        ("data url()", root + "p{background:url(data:image/png;base64,AAAA)}", "", (PASS, PASS)),
+        ("remote image-set string", root + 'p{background:image-set("https://x.test/a.png" 1x)}', "", (FAIL, PASS)),
+        ("remote -webkit-image-set", root + 'p{background:-webkit-image-set("//x.test/a.png" 1x)}', "", (FAIL, PASS)),
+        ("svg fill hex attribute", root, '<svg><rect fill="#ff0000"/></svg>', (PASS, FAIL)),
+        ("svg stroke name attribute", root, '<svg><rect stroke="red"/></svg>', (PASS, FAIL)),
+        ("svg currentColor", root, '<svg><rect fill="currentColor" stroke="none"/></svg>', (PASS, PASS)),
+        ("no token file", root, "", "NO_TOKENS"),
     ]:
+        if want == "NO_TOKENS":
+            got, want = gates(css, body, NO_TOKENS), (PASS, NOT_RUN)
+            ok &= got == want
+            print(f"self-test {name:32s} want {want} got {got}")
+            continue
         got = gates(css, body)
         ok &= got == want
         print(f"self-test {name:32s} want {want} got {got}")
+    # supplied geometry is never a pass, even when its numbers are good
+    with tempfile.TemporaryDirectory() as d:
+        gj = Path(d) / "g.json"; gj.write_text(json.dumps(good))
+        a2 = argparse.Namespace(geometry_json=str(gj), allow_supplied_geometry=True, channel=None,
+                                max_spread=5, min_gap=30, max_gap=50)
+        r = gate_measure(Path(d) / "p.html", (1000 / DPI, 500 / DPI), a2, {})
+        ok &= r["status"] == NOT_RUN and r.get("logic_status") == PASS
+        print(f"self-test supplied geometry     want {NOT_RUN} got {r['status']}")
     with tempfile.TemporaryDirectory() as d:
         t = Path(d) / "t.json"; t.write_text(json.dumps({"ink": "#1F2933", "paper": "#ffffff"}))
         got = gates(root, "", str(t))[1]

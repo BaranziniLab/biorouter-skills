@@ -66,15 +66,15 @@ The five gates run in this order, and all of them report, so you see the whole l
 
 | Gate | What it checks |
 |---|---|
-| source | one `.poster`, an `@page` size with a unit, `data-role` column, card and footer elements, no remote address in a loaded resource (img, script, link, source, CSS `url()` or `@import`; an ordinary `<a href>` paper link is allowed), every referenced file present, no TODO or leftover `\ref{` |
-| style | no colour written outside `:root` (hex of 3, 4, 6 or 8 digits, `rgb()`, `hsl()`, `oklch()` and similar, or a colour name), no inline style, no `:root` colour outside the token pack, at most 12 colours |
+| source | one `.poster`, an `@page` size with a unit, `data-role` column, card and footer elements, no remote address in a loaded resource (img, script, link, source, CSS `url()`, `image-set()` or `@import`, in any letter case; an ordinary `<a href>` paper link is allowed), every referenced file present, including local CSS `url()` targets, no TODO or leftover `\ref{` |
+| style | no colour written outside `:root` (hex of 3, 4, 6 or 8 digits, `rgb()`, `hsl()`, `oklch()` and similar, or a colour name), no inline style, no colour in an SVG or HTML presentation attribute (`fill`, `stroke`, `color`, `bgcolor` and similar; use `currentColor` or a CSS class), no `:root` colour outside the token pack, at most 12 colours. Without `--tokens` the pack check cannot run, so this gate is NOT_RUN |
 | assets | each paper figure is in the manifest with page and resolution, its file hash matches, at least two figures |
 | measure | print-emulated in a browser: column bottoms within 5 px, gap above the footer 30 to 50 px, poster box equal to the page size within 2 px, no clipped text, no math error |
 | pdf | one page, the page size matches `@page` within 0.5 percent, 20 MB or less |
 
 The limits are starting values from ARIS; set them with `--max-spread`, `--min-gap`, `--max-gap`, `--max-mb` for a very small or very large canvas. Do not move to a visual review while any gate is FAIL or NOT_RUN. Balance a short column with content from the paper, never with empty space.
 
-`python3 -I run_gates.py --self-test` runs the gate logic on invented measurements and prints one line per case. `--geometry-json` with `--allow-supplied-geometry` checks measurements made elsewhere; the report then says the evidence was supplied, and without the second flag that gate is NOT_RUN. A poster is verified only when the browser measured it.
+`python3 -I run_gates.py --self-test` runs the gate logic on invented measurements and prints one line per case. `--geometry-json` with `--allow-supplied-geometry` checks measurements made elsewhere; the measure gate is then NOT_RUN whatever the numbers say (a failing set of numbers is still FAIL), the report records `evidence: supplied` and `logic_status`, and the script exits 3. Without the second flag the gate is NOT_RUN too. A poster is verified only when the browser measured it.
 
 ### 5. Visual review, with a closed list of fixes
 

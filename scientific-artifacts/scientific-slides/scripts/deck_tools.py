@@ -317,7 +317,9 @@ def self_test():
         return (f'<?xml version="1.0"?><p:sld xmlns:a="{A}" xmlns:p="{P}"><p:cSld><p:spTree>{body}</p:spTree></p:cSld></p:sld>')
     def sp(name, ph, paras):
         phx = f'<p:ph type="{ph}"/>' if ph else ""
-        ps = "".join(f"<a:p>{''.join(f'<a:r><a:rPr b=\"1\"/><a:t>{escape(r)}</a:t></a:r>' for r in p)}</a:p>" for p in paras)
+        def run(r):
+            return '<a:r><a:rPr b="1"/><a:t>' + escape(r) + '</a:t></a:r>'
+        ps = "".join("<a:p>" + "".join(run(r) for r in p) + "</a:p>" for p in paras)
         return f'<p:sp><p:nvSpPr><p:cNvPr id="2" name="{name}"/><p:cNvSpPr/><p:nvPr>{phx}</p:nvPr></p:nvSpPr><p:txBody>{ps}</p:txBody></p:sp>'
     def notes(text):
         return f'<?xml version="1.0"?><p:notes xmlns:a="{A}" xmlns:p="{P}"><p:cSld><p:spTree>{sp("n", None, [[text]])}</p:spTree></p:cSld></p:notes>'
