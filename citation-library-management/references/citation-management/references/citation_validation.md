@@ -777,7 +777,7 @@ title = {Study of H\textsubscript{2}O}  % H₂O
 5. **Try alternative metadata sources**:
    - CrossRef API (via DOI): Most reliable for volume/pages
    - PubMed (via PMID): Good for biomedical papers
-   - Google Scholar: Fallback for hard-to-find papers
+   - Google Scholar: Manual browser fallback for hard-to-find papers
    - Publisher website: Last resort
 
 6. **Update the BibTeX entry** with the found metadata and log:

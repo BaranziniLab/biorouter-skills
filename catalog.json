@@ -1060,7 +1060,7 @@
       "kind": "skill",
       "category": "core",
       "path": "claim-evidence-integrity",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "aliases": [
         "citation-temporal-integrity",
@@ -1199,7 +1199,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "SKILL.md is mostly written for Biorouter (74 of its 79 lines); edited: references/claim-fidelity-workflow.md, references/manual-checkpoints.md, references/reference-verifier.md and 1 more file; 3 files renamed from their source names. Of 2811 lines taken from its sources, 2793 are kept unchanged and 18 changed; 96 lines are written for Biorouter.",
+        "changes": "In the initial Biorouter adaptation, 74 of the 79 lines in SKILL.md were written for Biorouter, and references/claim-fidelity-workflow.md, references/manual-checkpoints.md, references/reference-verifier.md and 1 more file were edited. Three files were renamed from their source names. The adaptation retained 2793 of 2811 upstream lines unchanged, changed 18 and added 96 lines for Biorouter. The reference verifier now parses locally by default. Explicit lookup modes let users send public identifiers alone or include reference titles, and both require a recognized reference heading for prose inputs.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -1219,6 +1219,11 @@
           "version": "1.1.0",
           "date": "2026-11-22",
           "note": "absorbs citation-temporal-integrity; adds the medsci-skills verify-refs reference verifier and claim-fidelity checker"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "Parse references locally by default and require explicit opt-in for identifier or title lookups"
         }
       ],
       "contributors": [
@@ -5796,7 +5801,7 @@
       "kind": "skill",
       "category": "core",
       "path": "citation-library-management",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "aliases": [],
       "job": "references.citation-library-and-bibtex",
@@ -5892,7 +5897,6 @@
               "references/citation-management/references/citation_validation.md",
               "references/citation-management/references/core_workflow.md",
               "references/citation-management/references/example_workflows.md",
-              "references/citation-management/references/google_scholar_search.md",
               "references/citation-management/references/metadata_extraction.md",
               "references/citation-management/references/pubmed_search.md",
               "references/citation-management/references/script_reference.md",
@@ -5901,7 +5905,6 @@
               "references/citation-management/scripts/doi_to_bibtex.py",
               "references/citation-management/scripts/extract_metadata.py",
               "references/citation-management/scripts/format_bibtex.py",
-              "references/citation-management/scripts/search_google_scholar.py",
               "references/citation-management/scripts/search_openalex.py",
               "references/citation-management/scripts/search_pubmed.py",
               "references/citation-management/scripts/validate_citations.py"
@@ -6016,6 +6019,11 @@
           "version": "1.1.0",
           "date": "2026-11-22",
           "note": "rebuilt from template: citation-management and pyzotero guides adapted from K-Dense (MIT); names ZoteroAgent and LiteratureAgent"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "Escapes untrusted BibTeX field text, validates bibliography identifiers, and retires the automated Google Scholar scraper in favor of the bundled OpenAlex and PubMed searches."
         }
       ],
       "work_package": "WP-16b",
@@ -6440,7 +6448,7 @@
       "kind": "skill",
       "category": "core",
       "path": "systematic-review-prisma",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "aliases": [
         "meta-analysis",
@@ -6705,9 +6713,15 @@
         ],
         "ideas_from": [],
         "data_and_services": [],
-        "references": [],
+        "references": [
+          {
+            "url": "https://www.prisma-statement.org/prisma-2020-flow-diagram",
+            "credit": "PRISMA Statement",
+            "what": "Official PRISMA 2020 flow diagram templates for different search sources and for new or updated reviews"
+          }
+        ],
         "refused_sources": [],
-        "changes": "SKILL.md is written for Biorouter; edited: references/literature-review.md, references/meta-analysis-bayesian.md, references/meta-analysis-pipeline.md and 2 more files; 5 files renamed from their source names. Of 7351 lines taken from its sources, 7311 are kept unchanged and 40 changed; 179 lines are written for Biorouter.",
+        "changes": "The initial Biorouter adaptation wrote SKILL.md, edited references/literature-review.md, references/meta-analysis-bayesian.md, references/meta-analysis-pipeline.md and 2 more files, and renamed 5 files. It retained 7311 of 7351 upstream lines unchanged, changed 40 and added 179 lines for Biorouter. This release updates the guidance for recording screening and full-text retrieval, reconciling PRISMA 2020 flow counts and finding the available figure workflow.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -6727,6 +6741,11 @@
           "version": "1.1.0",
           "date": "2026-11-22",
           "note": "rebuilt from template: K-Dense literature-review (MIT), Aperivue medsci-skills meta-analysis (MIT) and choxos BiostatAgent frequentist and Bayesian meta-analysis (MIT); display name now Systematic Review and Meta-analysis; names LiteratureAgent"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "Clarify PRISMA 2020 flow counts and full-text retrieval and point to the available figure workflow"
         }
       ],
       "work_package": "WP-16b",

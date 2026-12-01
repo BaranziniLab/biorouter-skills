@@ -4,7 +4,7 @@ description: Find papers, pull accurate metadata from DOIs, PMIDs and arXiv ids,
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: adapted
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/citation-management, skills/pyzotero)"
 ---
@@ -29,7 +29,7 @@ leave it out or mark it unverified; do not reconstruct authors, year or pages.
 | Search for papers by topic, author or title | LiteratureAgent (OpenAlex, Crossref, PubMed, Semantic Scholar) when installed, else the guide's search scripts | `references/citation-management.md` |
 | DOI, PMID or arXiv id to a BibTeX entry | Registry lookup (`doi_to_bibtex.py`, `extract_metadata.py`) | `references/citation-management.md` |
 | Check a whole reference list or `.bib` file for errors, missing DOIs, retractions or fabricated entries | `validate_citations.py`, then a manual pass on flagged entries | `references/citation-management/references/citation_validation.md` |
-| Format and clean BibTeX: keys, capitalisation braces, duplicates, field order | `format_bibtex.py` | `references/citation-management/references/bibtex_formatting.md` |
+| Format and clean BibTeX: keys, duplicates, field order, literal text rendering | `format_bibtex.py` | `references/citation-management/references/bibtex_formatting.md` |
 | Read, search, tag or organise a Zotero library, export a collection | ZoteroAgent when installed; otherwise pyzotero (web API with a key, or the local API of Zotero 7 or later) | `references/pyzotero.md` |
 | Write to Zotero (create items, add notes, move into collections) | ZoteroAgent or pyzotero write API, after the person confirms the change | `references/pyzotero/references/write-api.md` |
 
@@ -50,8 +50,16 @@ leave it out or mark it unverified; do not reconstruct authors, year or pages.
 ## BibTeX that survives a journal's build
 
 - Stable, readable keys (`smith2024tumor`), unique across the file.
-- Protect capitalisation that must survive styles with braces: `{RNA}`, `{T} cells`,
-  `{Alzheimer}'s`.
+- The renderer protects a fixed list of terms such as `{RNA}` and treats other
+  braces and TeX markup in field values as literal text. The formatter preserves
+  printable Unicode and uses spaces for control characters. Keep the original
+  bibliography if it contains custom markup.
+- DOI, HTTP(S) URL, ISBN and ISSN fields use identifier-specific validation.
+  The parser recovers the original identifier when the renderer escapes TeX
+  punctuation. Unsupported values are rejected. Supply URLs with an ASCII host
+  and percent-encode Unicode and spaces in the rest of the URL before passing it
+  to the parser, which rejects raw Unicode and spaces. Use registry metadata to fix
+  identifiers that contain unsupported punctuation.
 - One entry type per kind of work (`@article`, `@inproceedings`, `@misc` for preprints and
   datasets with `eprint` or `howpublished`), DOIs in the `doi` field without the URL prefix.
 - No duplicates: deduplicate by DOI, then by normalised title.
@@ -69,8 +77,9 @@ text written into files.
 - LiteratureAgent is the scholarly search extension; this skill is the method for turning its
   results into verified references. ZoteroAgent holds the Zotero tools, and its bundled skill
   defers here for method.
-- Run the guide's scripts with the Developer shell (`references/citation-management/scripts/`);
-  they need network access to the registries.
+- Run the guide's scripts with the Developer shell (`references/citation-management/scripts/`).
+  Searching and extracting use registry APIs. Formatting and basic validation work locally.
+  Pass `--check-dois` to validation to also resolve DOIs over the network.
 - After references are clean, `claim-evidence-integrity` checks that each cited source supports
   the sentence that cites it. Systematic searches with screening logs belong to
   `systematic-review-prisma`.

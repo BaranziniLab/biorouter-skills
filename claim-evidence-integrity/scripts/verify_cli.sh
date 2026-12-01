@@ -2,10 +2,10 @@
 # verify-refs CLI wrapper — thin shell in front of verify_refs.py for use by
 # the pre-submission hook and ad-hoc manual runs.
 #
-# Usage:   verify_cli.sh <manuscript.docx|.md|.bib|.txt|.tsv> [--offline]
-# Exit:    0 = submission-safe (no FABRICATED/MISMATCH)
-#          1 = FABRICATED or MISMATCH found -> hook should block
-#          2 = input missing / usage error
+# Usage:   verify_cli.sh <manuscript.docx|.md|.bib|.txt|.tsv> [--offline | --ids-only | --online] [--strict]
+# Exit:    0 = no blocking audit findings
+#          1 = blocking findings, including UNVERIFIED in strict mode
+#          2 = missing input, usage error, or missing heading for online prose
 #          3 = no references detected (unusual; treated as non-blocking)
 #
 # Project root resolution: the first ancestor directory containing a
@@ -16,7 +16,7 @@
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
-  echo "Usage: verify_cli.sh <manuscript> [--offline]" >&2
+  echo "Usage: verify_cli.sh <manuscript> [--offline | --ids-only | --online] [--strict]" >&2
   exit 2
 fi
 

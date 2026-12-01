@@ -1,10 +1,10 @@
 ---
 name: claim-evidence-integrity
-description: "Check that a manuscript, report, grant, slide deck or analysis summary has every major claim, number, table, figure and citation grounded in evidence, and that every citation is real, supports its sentence and is current enough for the claim. Runs a reference verifier against PubMed, CrossRef and OpenAlex that flags fabricated or mismatched references. Use before finalizing research prose, when auditing consistency between results and text, or when fabricated or stale references would be harmful."
+description: "Check that a manuscript, report, grant, slide deck or analysis summary has every major claim, number, table, figure and citation grounded in evidence, and that every citation is real, supports its sentence and is current enough for the claim. The reference verifier parses locally by default. With the user's approval, opt in to look up public DOI and PMID identifiers alone or include public reference titles. Use before finalizing research prose, when auditing consistency between results and text, or when fabricated or stale references would be harmful."
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: adapted
   upstream: "Aperivue/medsci-skills/skills/verify-refs@7e9d133dd0216c29b0e030729e3719c3db5e0973"
 ---
@@ -70,13 +70,14 @@ The scripts in `scripts/` are standard-library Python 3 and need no install. Set
 
 ```bash
 python3 "$SKILL_DIR/scripts/verify_refs.py" manuscript.md --project-root .
-"$SKILL_DIR/scripts/verify_cli.sh" refs.bib --strict      # before submission
-"$SKILL_DIR/scripts/verify_cli.sh" refs.bib --offline     # parse and classify only, no network
+"$SKILL_DIR/scripts/verify_cli.sh" refs.bib --offline
+# Only after approval to share the public identifiers in this file:
+"$SKILL_DIR/scripts/verify_cli.sh" refs.bib --ids-only --strict
 ```
 
-Inputs: `.md`, `.docx` (needs `python-docx`), `.bib`, `.txt` or `.tsv`. Output: `qc/reference_audit.json`, with one record per reference whose `status` is `OK`, `MISMATCH` (the work exists, the citation is wrong), `FABRICATED` (the identifier does not exist and nothing found the work) or `UNVERIFIED` (nothing confirmed or refuted it). Every verdict comes from that file; never mark a row `OK` yourself. The verifier never edits the bibliography.
+Inputs include `.md`, `.qmd`, `.docx`, `.bib`, `.txt` and `.tsv`. Output: `qc/reference_audit.json`, with one record per reference whose `status` is `OK`, `MISMATCH` (the work exists, the citation is wrong), `FABRICATED` (the identifier does not exist and nothing found the work) or `UNVERIFIED` (nothing confirmed or refuted it). Every verdict comes from that file; never mark a row `OK` yourself. The verifier never edits the bibliography.
 
-The verifier sends each identifier and title to PubMed, CrossRef, doi.org and OpenAlex. It sends no manuscript text. A contact address for those services is optional (`MEDSCI_CONTACT_EMAIL` or `NCBI_EMAIL`); without one it sends a generic placeholder, and `NCBI_API_KEY` raises the PubMed rate limit. Do not set a person's address without asking them.
+By default, the verifier parses and classifies references locally. Keep private and unpublished citation metadata offline. Use `--ids-only` only with the user's approval to send public DOIs or PMIDs to the lookup services. Use `--online` only with approval to send both public identifiers and reference titles. Both modes require a recognized reference heading for prose inputs. Check the input before opting in because a parsed title may contain text from a reference entry. See the reference verifier guide for the services and optional contact settings.
 
 Quality gates:
 

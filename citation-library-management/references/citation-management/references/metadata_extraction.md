@@ -34,7 +34,7 @@ Accurate metadata is essential for proper citations. This guide covers:
 **Where to find**:
 - First page of article
 - Article webpage
-- CrossRef, Google Scholar, PubMed
+- Crossref, OpenAlex, PubMed
 - Usually prominent on publisher site
 
 ### PMID (PubMed ID)
