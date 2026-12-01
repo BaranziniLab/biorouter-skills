@@ -10353,7 +10353,7 @@
       "kind": "skill",
       "category": "core",
       "path": "ggplot-visualization",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "status": "active",
       "aliases": [],
       "job": "figures.r-style",
@@ -10514,6 +10514,11 @@
           "version": "1.1.1",
           "date": "2026-11-30",
           "note": "corrects the copyright holder for the lab’s material in LICENSE-UPSTREAM and adds the full provenance record"
+        },
+        {
+          "version": "1.1.2",
+          "date": "2026-11-30",
+          "note": "clarifies palette choice by data type and uses one Set2 scale for subgroup box fill and point colour"
         }
       ],
       "contributors": [
@@ -28186,7 +28191,7 @@
       "kind": "skill",
       "category": "core",
       "path": "figure-qa",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "job": "figures.rendered-qa",
       "source": {
@@ -28372,6 +28377,11 @@
           "version": "1.0.0",
           "date": "2026-11-22",
           "note": "first release"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-11-30",
+          "note": "records savefig export settings as observations, keeps journal font-size findings blocking, and adds semantic label and group checks"
         }
       ],
       "card": {
@@ -28396,7 +28406,7 @@
           "publication-checklist"
         ],
         "data-license": "Apache-2.0 AND MIT AND BSD-3-Clause",
-        "data-version": "1.0.0",
+        "data-version": "1.0.1",
         "data-tags": "figure-qa figure-check dpi font-embedding type-42 palette colour-blind ocr alt-text journal-specs publication-checklist",
         "download": "https://github.com/BaranziniLab/biorouter-skills/releases/download/skill-figure-qa/figure-qa.zip"
       },
