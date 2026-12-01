@@ -88,21 +88,42 @@ def main():
     for name, vals in zip(head, cols):
         present = [v for v in vals if v.lower() not in MISSING]
         miss = len(vals) - len(present)
-        miss_txt = "0" if miss == 0 else (str(miss) if miss >= t else "<%d" % t)
         distinct = Counter(present)
         k = kind(present)
+        listed = k in ("text", "integer") and 0 < len(distinct) <= a.max_levels and not ID_NAME.search(name)
+        pool = []
+        rest = []
+        pool_total = 0
+        if listed:
+            # Cells are the levels and, when present, the missing values. Every cell below the
+            # threshold goes into one pool. The pool must hold at least two cells and reach the
+            # threshold, otherwise "rows" minus the shown counts would give a hidden count exactly,
+            # so the smallest shown cells are folded in until it does.
+            cells = [(c, lv) for lv, c in distinct.items()]
+            if miss > 0:
+                cells.append((miss, None))
+            cells.sort(key=lambda x: (x[0], str(x[1])))
+            pool = [x for x in cells if x[0] < t]
+            rest = [x for x in cells if x[0] >= t]
+            while pool and (len(pool) < 2 or sum(x[0] for x in pool) < t) and rest:
+                pool.append(rest.pop(0))
+            pool_total = sum(x[0] for x in pool)
+            if miss == 0:
+                miss_txt = "0"
+            elif any(x[1] is None for x in pool):
+                miss_txt = "counted in the combined line below"
+            else:
+                miss_txt = str(miss)
+        else:
+            miss_txt = "0" if miss == 0 else (str(miss) if miss >= t else "<%d" % t)
         flag = "  [name looks like an identifier or location: do not stratify or print it]" if ID_NAME.search(name) else ""
         print("- %s: %s; missing %s; %d distinct%s" % (name, k, miss_txt, len(distinct), flag))
-        if k in ("text", "integer") and 0 < len(distinct) <= a.max_levels and not ID_NAME.search(name):
-            shown = sorted(((lv, c) for lv, c in distinct.items() if c >= t), key=lambda x: (-x[1], x[0]))
-            small = [c for c in distinct.values() if c < t]
+        if listed:
+            shown = sorted(((lv, c) for c, lv in rest if lv is not None), key=lambda x: (-x[1], x[0]))
             for lv, c in shown:
                 print("    %s: %d" % (lv, c))
-            if small:
-                # The small levels and the missing values are reported together so that
-                # neither can be recovered by subtraction from the rows and the shown levels.
-                comb = sum(small) + miss
-                print("    other levels and missing, combined: %s" % (str(comb) if comb >= t else "<%d" % t))
+            if pool:
+                print("    other levels and missing, combined: %s" % (str(pool_total) if pool_total >= t else "<%d" % t))
         elif k in ("number", "date"):
             print("    values, range and quantiles withheld")
 

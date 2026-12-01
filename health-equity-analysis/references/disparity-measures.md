@@ -27,8 +27,11 @@ Order from most to least disadvantaged. `equity_table.py --ordered` prints:
 - **Slope index of inequality (SII):** the fitted rate difference between the least and most
   disadvantaged ends, from a regression of group rates on their ranked midpoints, weighted by
   group size. A negative value means the rate is higher in the more disadvantaged groups.
-- **Relative index of inequality (RII):** the same contrast as a ratio of fitted rates, the most
-  disadvantaged end over the least when below 1 here.
+- **Relative index of inequality (RII):** the same contrast as a ratio of fitted rates: the fitted
+  rate at the least disadvantaged end divided by the fitted rate at the most disadvantaged end. A
+  value below 1 means the rate is higher among the disadvantaged (it agrees in direction with a
+  negative SII); above 1 means it is lower. Some papers define RII the other way round, so state
+  which one you report.
 - **Concentration index:** the area between the line of equality and the curve of the outcome
   against the cumulative share of the population ranked by advantage. Here a negative value means
   the outcome is concentrated among the disadvantaged. For a bounded binary outcome, note that

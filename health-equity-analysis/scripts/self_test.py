@@ -116,6 +116,37 @@ def test_scripts(tmp):
     rc, out, err = run("profile_columns.py", pf)
     check(rc == 0 and "SENTINEL" not in out and "99" not in out.replace("rows: 41", ""), "profile printed a row value")
     check("identifier" in out, "identifier-like column was not flagged")
+    # profile tool: no hidden count can be computed from the printed output
+    import re
+    for cols in ([("A", 40), ("B", 2), ("C", 1), ("", 0)], [("A", 40), ("B", 30), ("", 3)],
+                 [("A", 40), ("B", 30), ("C", 2), ("", 0)], [("A", 40), ("B", 30), ("", 0)],
+                 [("A", 25), ("B", 20), ("C", 15), ("", 5)], [("A", 40), ("B", 5), ("", 5)]):
+        fp = os.path.join(tmp, "q.csv")
+        with open(fp, "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["grp"])
+            for lv, c in cols:
+                w.writerows([[lv]] * c)
+        rc, out, err = run("profile_columns.py", fp)
+        check(rc == 0, "profile run failed: " + err)
+        n = int(re.search(r"rows: (\d+)", out).group(1))
+        lines = out.split("- grp:")[1].splitlines()
+        shown = [int(x.rsplit(": ", 1)[1]) for x in lines[1:] if x.startswith("    ") and "combined" not in x]
+        comb = [x.rsplit(": ", 1)[1] for x in lines[1:] if "combined" in x]
+        head = lines[0]
+        miss = re.search(r"missing (\S+)", head).group(1)
+        remainder = n - sum(shown) - (int(miss) if miss.isdigit() else 0)
+        hidden_cells = [c for lv, c in cols if lv == "" and c > 0 or lv != "" and c < 11]
+        if comb and comb[0].isdigit():
+            check(int(comb[0]) == remainder and int(comb[0]) >= 11, "combined line is not the exact pool, or is below the threshold")
+        elif comb:
+            check(False, "a combined pool below the threshold was printed with levels shown: " + out)
+        else:
+            check(remainder == 0, "a count is hidden but no combined line explains it")
+        if miss == "counted":
+            check(len(comb) == 1, "missing hidden without a combined line")
+        # whatever the pool holds, it holds at least two cells, so no single cell equals the remainder
+        check(len(hidden_cells) != 1 or comb, "a lone hidden cell is derivable")
     # inequality tool never prints a min or max and refuses a tiny pooled remainder
     iq = os.path.join(tmp, "inc.csv")
     rng = random.Random(3)

@@ -305,7 +305,8 @@ def main():
                 sys.stderr.write("indices not computed: a group is suppressed or too few groups; coarsen the ordered categories\n")
             else:
                 slope, rii, conc = idx
-                sys.stderr.write("SII (rate difference, least vs most disadvantaged, per 100): %s; RII: %s; "
+                sys.stderr.write("SII (rate difference, least vs most disadvantaged, per 100): %s; "
+                                 "RII (least over most disadvantaged; below 1 means higher among the disadvantaged): %s; "
                                  "concentration index: %s\n"
                                  % (fmt(slope * 100), fmt(rii), fmt(conc, 3)))
 
