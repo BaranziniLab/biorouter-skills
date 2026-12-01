@@ -4,13 +4,15 @@ description: "Use when you have an approved research question and need a concret
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
-  origin: "adapted"
+  version: "1.1.0"
+  origin: "third-party"
   upstream: "K-Dense-AI/science-superpowers/skills/designing-the-analysis@0374bdf82c2372bdf1667e3c762146c3a29215f5"
-  upstream_licence: "MIT"
+  credit: "From science-superpowers by K-Dense, Inc. (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/science-superpowers (skills/designing-the-analysis, commit 0374bdf82c23), MIT. Changes: dispatcher and subagent-orchestration skills dropped; references to them and Claude Code tool names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- 1.1.0: one paragraph on causal wording and one on registering the code; Biorouter's own change, no new upstream text. -->
 
 # Designing the Analysis
 
@@ -49,6 +51,10 @@ Before defining steps, map the pipeline. Data flows one direction: **raw → cle
 For each known confound from the survey, state how it is handled: measured and adjusted for, stratified, matched, design-excluded, or explicitly acknowledged as a limitation. "We'll see" is not a plan.
 
 State the threats to validity you are accepting and why.
+
+**Causal wording belongs to the identification argument, not to the plan.** A confound list is not an identification strategy. If the question is causal ("effect of", "because of"), the plan names the estimand and points to the identification argument, which `causal-identification-gates` carries out when that skill is installed. Until that argument is accepted, the plan, its hypotheses and its report say "associated with", not "causes".
+
+**Plan the code with the rule.** The plan names where the analysis code will live and says that it will be run on simulated data before the registration is frozen (see `preregistering-analysis`). A decision rule that has never run is not yet a rule.
 
 ## Power / Sample Size
 

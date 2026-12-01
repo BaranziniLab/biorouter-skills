@@ -4,13 +4,15 @@ description: "Use when an analysis is complete and verified, and you need to dec
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
-  origin: "adapted"
+  version: "1.1.0"
+  origin: "third-party"
   upstream: "K-Dense-AI/science-superpowers/skills/reporting-and-archiving-findings@0374bdf82c2372bdf1667e3c762146c3a29215f5"
-  upstream_licence: "MIT"
+  credit: "From science-superpowers by K-Dense, Inc. (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/science-superpowers (skills/reporting-and-archiving-findings, commit 0374bdf82c23), MIT. Changes: dispatcher and subagent-orchestration skills dropped; references to them and Claude Code tool names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- 1.1.0: worktree and prereg.sh paths follow what Biorouter prints; Biorouter's own change, no new upstream text. -->
 
 # Reporting and Archiving Findings
 
@@ -36,8 +38,9 @@ Use `verifying-results-before-claiming`. **If it doesn't reproduce, stop** — f
 For any confirmatory claim, also run the pre-registration audit and keep its output for the report:
 
 ```bash
-# ships with preregistering-analysis
-<skills root>/preregistering-analysis/prereg.sh audit
+# prereg.sh ships in the preregistering-analysis folder.
+# Package root is the path Biorouter printed when it loaded this skill.
+<Package root>/preregistering-analysis/prereg.sh audit
 ```
 
 **If the audit fails, the confirmatory label is indefensible** — the registration changed after its freeze, or outputs predate it. Relabel the affected analyses exploratory (or pre-register a fresh test on unused data) before reporting.
@@ -154,14 +157,14 @@ WORKTREE_PATH=$(git rev-parse --show-toplevel)
 ```
 
 - `GIT_DIR == GIT_COMMON`: normal repo, nothing to clean up.
-- Worktree under `.worktrees/`, `worktrees/`, or `~/.config/superpowers/worktrees/`: we own it.
+- Worktree under `.worktrees/` or `worktrees/` inside the project, which this analysis created in Step 1 of `setting-up-reproducible-analysis`: we own it.
   ```bash
   MAIN_ROOT=$(git -C "$(git rev-parse --git-common-dir)/.." rev-parse --show-toplevel)
   cd "$MAIN_ROOT"
   git worktree remove "$WORKTREE_PATH"
   git worktree prune
   ```
-- Otherwise: the harness owns it. Don't remove it.
+- Otherwise: the application or your human partner created it. Don't remove it.
 
 ## Report Content
 

@@ -4,13 +4,15 @@ description: "Use when a result is surprising, impossible, contradicts a sanity 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "K-Dense-AI/science-superpowers/skills/investigating-anomalous-results@0374bdf82c2372bdf1667e3c762146c3a29215f5"
-  upstream_licence: "MIT"
+  credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT) and 1 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/science-superpowers (skills/investigating-anomalous-results, commit 0374bdf82c23), MIT. Changes: dispatcher and subagent-orchestration skills dropped; references to them and Claude Code tool names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- 1.1.0: the solutions note is adapted from James-Traina/compound-science (skill workflows-compound, commit 1ddb81fffbd9), MIT, rewritten and shortened; its structure follows the compound-engineering pattern by Every. See LICENSE-UPSTREAM and PROVENANCE.md. -->
 
 # Investigating Anomalous Results
 
@@ -90,6 +92,34 @@ Resolve according to the cause you established:
 - **Real finding:** It is a result, not a defect. Do NOT "fix" it. If it was not what you pre-registered, it is an exploratory finding — report it as such, and pre-register a fresh confirmatory test (ideally on new/held-out data) before claiming it.
 
 **If 3+ adjustments fail:** STOP. The pipeline or the design may be wrong — repeated failures that each reveal a new problem indicate a structural issue, not a series of small bugs. Discuss the design with your human partner before another attempt. Re-opening the design or pre-registration must be documented as a deviation.
+
+## After Resolution: Write a Solutions Note
+
+An anomaly you solved once will turn up again, in this project or in the next. Before you move on, write a short note while the details are fresh, in `docs/science-superpowers/solutions/<category>/YYYY-MM-DD-<slug>.md`. Write it only after the root cause is confirmed by a test, never from a guess.
+
+```markdown
+---
+title: <concise, searchable>
+date: YYYY-MM-DD
+category: <estimation | data | numerical | methodology | replication>
+tags: [<method>, <symptom>]
+severity: <critical | moderate | minor>
+---
+## Symptom
+What was seen: the exact error text, the wrong number, the failure to converge.
+## What did not work
+Each attempted fix and why it failed. This is often the most useful part.
+## Root cause
+The mechanism, with the test that confirmed it.
+## Fix
+The change, with the smallest working code or command.
+## Check next time
+Three things to verify first when the symptom returns.
+## Related
+Links to earlier notes in the same folder or to the method's documentation.
+```
+
+Search the folder for an earlier note on the same symptom before you write a new one, and link or extend it. Three notes on one cause mean a check belongs in the project's pipeline, so add it there. A solutions note records a technical fix. If the fix changed a registered choice, it also needs a row in the deviation ledger of `preregistering-analysis`, and the note does not replace that row.
 
 ## Red Flags - STOP and Investigate
 

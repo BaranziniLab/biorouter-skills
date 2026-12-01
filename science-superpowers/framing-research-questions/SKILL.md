@@ -1,13 +1,14 @@
 ---
 name: framing-research-questions
-description: "You MUST use this before any data analysis or investigation - before exploring a dataset, loading or profiling data, running a model, computing a statistic, or testing an idea, and before any outcome data is touched"
+description: "Use before any confirmatory analysis or any look at outcome data - before running a model, computing a test statistic, plotting an outcome, or testing an idea - whenever no orchestrating skill has already fixed the question and its predictions. Profiling structure and provenance first is allowed. Fires on a direct request to analyse, test or confirm something even when no other research skill is running"
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "K-Dense-AI/science-superpowers/skills/framing-research-questions@0374bdf82c2372bdf1667e3c762146c3a29215f5"
-  upstream_licence: "MIT"
+  credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/science-superpowers (skills/framing-research-questions, commit 0374bdf82c23), MIT. Changes: dispatcher and subagent-orchestration skills dropped; references to them and Claude Code tool names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
@@ -25,6 +26,14 @@ Do NOT load the dataset, compute any statistic, fit any model, plot any outcome,
 
 **What this gate does NOT forbid:** measuring whether the computation can run — assembly size, peak memory, wall clock, iteration counts, convergence behavior. Those are provenance and structure, not outcomes. Resource measurement never contaminates a confirmatory analysis, because the outcome variable is untouched.
 </HARD-GATE>
+
+## When an Orchestrator Is Active, and When None Is
+
+This gate does not wait for a research orchestrator to call it. A direct request such as "test whether X predicts Y", "run the comparison on this file" or "confirm that the effect holds" is a confirmatory analysis with no orchestrator, and it comes here first.
+
+- **No orchestrator running:** frame the question yourself, with this skill, before any outcome is touched. A short framing is enough for a short question.
+- **An orchestrator already fixed the question** (`scientific-research`, `empirical-research-router`, or a plan your human partner approved earlier in this chat): do not frame again. Read its question document, confirm it names the hypotheses, the outcome and what counts as an answer, and go on to `surveying-prior-work` or `designing-the-analysis`. If one of those is missing, add only the missing part.
+- **Exploration that makes no confirmatory claim** (profiling a new file, looking at missingness, counting rows by site) may go ahead without a framing, as long as no outcome-by-predictor relationship is plotted or tested. Say in one line that the work is exploratory and that it will not support a confirmatory claim. Structure and provenance are allowed before framing; outcomes are not.
 
 ## When Feasibility Is Unknown
 
@@ -100,6 +109,12 @@ digraph framing {
 - **Operationalized** — every construct maps to something measurable in the data ("engagement" → what column, computed how)
 - **Scoped** — answerable with one coherent analysis, not five
 
+**Check the question against FINER** before you present it (Hulley et al., *Designing Clinical Research*): is it **F**easible with the data, time and skills available, **I**nteresting to the people who will use the answer, **N**ovel enough that the answer adds something, **E**thical to ask of these data and participants, and **R**elevant to a decision or to the field. A question that fails one letter is not rejected automatically. Say which letter fails and what you would change, and let your human partner decide.
+
+**Sub-questions inherit the parent's scope.** When a question splits into sub-questions or sub-analyses, each one keeps the parent's population, time window, outcome definition and exclusions unless the framing says otherwise in writing. A subgroup, a secondary outcome or a sensitivity question that quietly changes any of those is a new question and needs its own framing line and its own entry in the pre-registration.
+
+**Do not write causal language you cannot defend.** Frame an association as an association. If the question is causal ("does X cause Y", "effect of", "because of"), name the estimand and state that the identification argument is owed; use `causal-identification-gates` for it when that skill is installed, and do not let the hypotheses assume the answer.
+
 **Exploring framings:**
 
 - Propose 2-3 ways to make the question precise (e.g., association vs. causal effect; continuous outcome vs. threshold; population-level vs. subgroup).
@@ -136,6 +151,10 @@ digraph framing {
 **What counts as an answer:** <the confirmatory criterion, stated qualitatively here; exact decision rules come later in pre-registration>
 
 **Scope & exclusions:** <what is explicitly out of scope>
+
+**Sub-questions (each inherits the scope above unless stated):** <none, or list each with any stated difference>
+
+**FINER check:** <feasible / interesting / novel / ethical / relevant, one line each, with any letter that fails>
 
 **Open questions for prior-work survey:** <methods to check, known confounds to look up>
 ```
