@@ -12,7 +12,7 @@ Search strategy, metadata extraction, BibTeX quality, and validation practices.
    - Use synonyms and related terms
 
 2. **Use multiple sources**:
-   - Google Scholar for comprehensive coverage
+   - OpenAlex for multidisciplinary coverage
    - PubMed for biomedical focus
    - arXiv for preprints
    - Combine results for completeness

@@ -12,7 +12,7 @@ workspace.
 
 ## When to run manually
 
-Run `verify-refs --strict` manually at every one of these checkpoints:
+Review citations at each checkpoint. Use the default local mode for private material and run a strict online audit only after the user approves sending the public metadata.
 
 1. **Before first circulation to co-authors.** Catches hallucinations that
    slipped into earlier drafts.
@@ -27,34 +27,33 @@ Run `verify-refs --strict` manually at every one of these checkpoints:
 
 ## Command
 
-From the project root:
+From the project root, with approval to send the public identifiers:
 
 ```bash
 python3 "$SKILL_DIR/scripts/verify_refs.py" \
   manuscript/index.qmd \
   --project-root . \
-  --strict
+  --ids-only --strict
 ```
 
 Or via the wrapper:
 
 ```bash
-"$SKILL_DIR/scripts/verify_cli.sh" manuscript/index.qmd --strict
+"$SKILL_DIR/scripts/verify_cli.sh" manuscript/index.qmd --ids-only --strict
 ```
 
 Docx input is also accepted:
 
 ```bash
 "$SKILL_DIR/scripts/verify_cli.sh" \
-  submission/radiology_ai/manuscript_main.docx --strict
+  submission/radiology_ai/manuscript_main.docx --ids-only --strict
 ```
 
 ## What `--strict` changes
 
 - Exit code is non-zero if `submission_safe: false` (any FABRICATED / MISMATCH).
 - Exit code is non-zero if any UNVERIFIED row remains.
-- Offline verification is not tolerated — the script requires live PubMed /
-  CrossRef reachability.
+- Requires explicit `--ids-only` or `--online`. Use `--online` for title lookups only with approval to send public reference titles. See the [reference verifier guide](reference-verifier.md).
 
 ## Reading the output
 

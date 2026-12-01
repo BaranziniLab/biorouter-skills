@@ -92,10 +92,12 @@ submission, AI first-pass drafts included, cannot be made prospective afterwards
    `/search-lit` (PubMed: MeSH + free text; Embase: Emtree + free text; further databases as the
    protocol specifies). Searching only: selecting records and extracting results belong to
    Phases 3–4, not to `/search-lit`'s own selection and deep-read steps.
-2. **Report per PRISMA-S** (Rethlefsen et al. 2021, PMID:33499930): one section per database with
-   date of search, number of results, and any limits applied.
-3. **Merge and deduplicate** into a single spreadsheet: by DOI first, then PMID. Save raw counts
-   for the PRISMA flow.
+2. **Report per PRISMA-S** (Rethlefsen et al. 2021, PMID:33499930). Log each source and platform,
+   the exact search string as executed, search date, applied limits, and count before deduplication.
+   Keep the search log with the raw exports.
+3. **Merge and deduplicate records** using the [literature review procedure](literature-review.md#records-reports-and-studies).
+   Preserve the mapping from source records to retained records and track removals by reason.
+   Later, link distinct reports to the studies they describe.
 
 ### Phase 3: Screening & Selection
 
@@ -116,12 +118,15 @@ brief confirmation pass → `round3_decision` (plus `round3_reason` only when ov
 Optional AI pre-screening may compress the effort, but **AI suggestions are not decisions**: the
 reviewer independently confirms or overturns every one.
 
-**3d. Round 4 — full text** (`/fulltext-retrieval`) for `round3_decision = INCLUDE`: full-text
-exclusion codes, two independent reviewers, Cohen's κ, consensus or a third reviewer. Flag
-comparative studies for priority extraction.
+**3d. Round 4 — full text.** For `round3_decision = INCLUDE`, follow the
+[retrieval and screening procedure](meta-analysis-pipeline/references/phase3_screening_detail.md#3d-round-4--full-text-screening).
+Track reports sought and unavailable separately. Two independent reviewers assess retrieved
+reports against the protocol, record exclusion reasons, compute Cohen's κ, and resolve
+disagreements by consensus or with a third reviewer. Flag comparative studies for priority extraction.
 
-**3e. PRISMA flow.** Track counts at every stage (R1 → R2 → R3 → R4 → final included); draw it with
-`/make-figures` once final.
+**3e. PRISMA flow.** Reconcile counts by unit and source branch before filling the
+[official PRISMA 2020 template](https://www.prisma-statement.org/prisma-2020-flow-diagram).
+See the [worked example](meta-analysis-r.md#prisma-flow-diagram).
 
 **3f. Post-consensus count reconciliation gate (MANDATORY before Phase 5 write-up).** Reconcile
 counts from the **raw ID sets, never from prose summaries**, into one source-of-truth file:
@@ -281,7 +286,7 @@ Select the tool by meta-analysis type (see table above), then read its checklist
 
 For AI/ML prediction models, also apply PROBAST+AI extensions.
 
-**Output**: Summary table + traffic light plot (use `/make-figures`).
+**Output**: Summary table and traffic light plot. Load `clinical-biostatistics-make-figures` in the `clinical-biostatistics` bundle.
 
 ### Phase 6: Statistical Synthesis
 
@@ -420,8 +425,8 @@ Re-read `references/meta-analysis-pipeline/references/empirical_lessons.md` befo
    them into one total is how they stay invisible.
 2. **Write the manuscript**: `/write-paper` with the meta-analysis type → `manuscript/manuscript.md`.
    Never generate references from memory; use `/search-lit` for all citations.
-3. **Figures** (`/make-figures`): PRISMA flow diagram, forest plots (paired for DTA), SROC curve
-   (DTA), funnel plot (Deeks' for DTA — see DTA pitfalls), RoB summary (traffic light plot).
+3. **Figures** include the PRISMA 2020 flow diagram (§3e), forest plots (paired for DTA), SROC curve
+   (DTA), funnel plot (Deeks' for DTA — see DTA pitfalls), and RoB summary (traffic light plot).
 4. **Tables**: characteristics of included studies; 2x2 data per study (DTA); RoB assessment
    results; Summary of findings / GRADE table (one row per outcome — Phase 7).
 
