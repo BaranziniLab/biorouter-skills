@@ -1,8 +1,8 @@
 <!-- Adapted for Biorouter from Learning-Bayesian-Statistics/baygent-skills, bayesian-workflow/ (SKILL.md and references/priors.md,
      sensitivity.md, model-criticism.md, reporting.md) at commit 18ab0de9b63b5bb03caa96146235e8f1534d45d4. Licence: MIT,
-     Copyright (c) 2026 Learning Bayesian Statistics; author Alexandre Andorra; commits also by Stefan Radev. Licence text is in
+     Copyright (c) 2026 Learning Bayesian Statistics; author Alexandre Andorra; no other commit author touched this folder at the pin. Licence text is in
      LICENSE-UPSTREAM at the skill root. Changes: rewritten in Biorouter's words, with the R route added next to the Python one;
-     three upstream recipes were corrected after checking them numerically (see "What was corrected"); the report template for a
+     upstream recipes were corrected or qualified after checking them numerically (see "What was corrected"); the report template for a
      non-technical reader was written for Biorouter. -->
 
 # Bayesian workflow guardrails
@@ -117,19 +117,26 @@ form; the original has a funnel that causes divergences.
 
 ### What was corrected
 
-Checked with `scripts/check_shrinkage_priors.py` (numpy, prior draws only):
+Checked with `scripts/check_shrinkage_priors.py` (numpy, prior draws only; the figures below are for D = 50, p0 = 5, N = 200, sigma = 2):
 
 1. **The R2-D2 variance must use the likelihood's own sigma.** A free-standing "residual variance"
    parameter that the likelihood does not share makes the implied signal share wrong; with a scale of 1 in
    the prior and a likelihood sigma of 1.7, the signal came out at 0.35 of what the R2 prior promised. The
    check also shows that with the shared sigma, the summed coefficient variance matches `W` in every band of R2.
-2. **The horseshoe's global scale needs sigma.** The recipe `p0 / (D - p0) * sigma / sqrt(N)` gives a prior
+2. **The horseshoe's global scale needs sigma.** The recipe `p0 / (D - p0) * sigma / sqrt(N)` is the
+   Piironen and Vehtari anchor. With tau held fixed at that value and half-Cauchy local scales it gives a prior
    mean of about `p0` effective non-zero coefficients (4.97 against a target of 5 in the check). Dropping
    `sigma` gave 2.6 in the same setting; leave it out only when the outcome is standardised to unit variance.
-3. **The `p0` rule is exact for half-Cauchy local scales.** With half-Student-t(5) local scales (a common
-   choice in templates) the same global scale implied about 0.9 effective non-zero coefficients in the
-   check, far below `p0`. Use `nu = 1` as above, or simulate the implied number of effective coefficients and
-   tune `p0` before fitting.
+3. **The `p0` rule is exact only for half-Cauchy local scales.** With half-Student-t(5) local scales (a common
+   choice in templates, and the upstream's) the same global scale implied about 0.9 effective non-zero
+   coefficients in the check, far below `p0`. The snippet above uses `nu = 1` for the local scales for this reason.
+4. **The snippet's random tau implies more than `p0`.** The anchor above treats tau as fixed. In the PyMC
+   snippet tau is itself drawn, `HalfStudentT(nu=1, sigma=tau0)` (the upstream used `nu=2`; `nu=1` is a
+   deliberate change here). The check measures that prior directly: the mean number of effective coefficients
+   is about 8 against `p0 = 5`, with a median near 5 and a 10th to 90th percentile range of roughly 1 to 21.
+   So `p0` is the centre of a wide prior, not a tight claim. If you want the mean to land near `p0`, lower the
+   scale of tau, or fix tau at `tau0`, then simulate the implied number of effective coefficients for your own `D`,
+   `N` and `sigma` before fitting.
 
 Expected relevant effects can be ranked after fitting by the posterior probability that a coefficient
 exceeds a practically relevant size, not by whether its interval excludes zero.

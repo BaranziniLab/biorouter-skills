@@ -11,8 +11,10 @@ Runs with numpy alone, on simulated prior draws, no sampler needed.
 2. Regularised horseshoe: the global scale tau0 = p0 / (D - p0) * sigma / sqrt(n)
    (Piironen and Vehtari 2017, Electronic Journal of Statistics 11:5018-5051) makes
    the prior mean of the effective number of non-zero coefficients equal p0 when
-   the local scales are half-Cauchy. The check measures that, measures the value
-   under half-Student-t(5) local scales, and shows the cost of dropping sigma.
+   the local scales are half-Cauchy and tau is held fixed at tau0. The check
+   measures that, measures the value under half-Student-t(5) local scales, shows
+   the cost of dropping sigma, and measures the guide's PyMC snippet as written,
+   where tau is itself random, tau ~ HalfStudentT(nu=1, sigma=tau0).
 
 Usage: python3 -I check_shrinkage_priors.py [--seed N]
 Exit status 0 when every check holds.
@@ -63,13 +65,26 @@ def horseshoe_check(rng, D=50, p0=5, n=200, sigma=2.0, draws=400_000):
     m_cauchy = mean_m_eff(cauchy, tau0)
     m_t5 = mean_m_eff(t5, tau0)
     m_forgot_sigma = mean_m_eff(cauchy, p0 / (D - p0) / np.sqrt(n))
+
+    # the PyMC snippet as written: tau = tau0 * |Cauchy| is random. For each tau, the expected m_eff over the
+    # half-Cauchy local scales; the spread across tau shows what the prior implies.
+    tau_rand = tau0 * np.abs(rng.standard_cauchy(5_000))
+    lam_pool = np.abs(rng.standard_cauchy(20_000))
+    m_by_tau = np.array([D * float((1 - 1.0 / (1.0 + n * t**2 * lam_pool**2 / sigma**2)).mean()) for t in tau_rand])
+    m_rand_mean, m_rand_median = float(m_by_tau.mean()), float(np.median(m_by_tau))
+    m_rand_lo, m_rand_hi = (float(x) for x in np.percentile(m_by_tau, [10, 90]))
+
     ok = abs(m_cauchy - p0) / p0 < 0.03          # the recipe gives p0 with half-Cauchy local scales
     ok &= abs(m_forgot_sigma - p0) / p0 > 0.25   # leaving sigma out must be visible
+    ok &= m_rand_mean > 1.3 * p0 and m_rand_lo < p0 / 2 and m_rand_hi > 2 * p0  # a random tau inflates the mean and spreads it widely
     lines = [
         f"  D={D}, p0={p0}, n={n}, sigma={sigma}: tau0 = {tau0:.5f}",
         f"  half-Cauchy local scales: prior mean m_eff = {m_cauchy:.2f} (target {p0})",
         f"  half-Student-t(5) local scales: prior mean m_eff = {m_t5:.2f} (the recipe is exact only for half-Cauchy; "
         f"check the implied value, or tune p0, when you use nu = 5)",
+        f"  random tau ~ HalfStudentT(nu=1, sigma=tau0), as in the PyMC snippet: prior mean m_eff = {m_rand_mean:.2f}, "
+        f"median {m_rand_median:.2f}, 10th to 90th percentile {m_rand_lo:.1f} to {m_rand_hi:.1f} (target {p0}); "
+        f"a random tau pulls the mean above p0 and spreads it widely",
         f"  tau0 without the sigma factor: m_eff = {m_forgot_sigma:.2f}; leave sigma out only when y is standardised to unit variance",
     ]
     return ok, lines
