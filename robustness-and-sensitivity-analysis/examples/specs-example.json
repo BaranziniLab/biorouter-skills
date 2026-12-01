@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "design": "Observational cohort, adjusted difference in a continuous outcome (invented data)",
+  "metric": "adjusted difference",
+  "unit": "score units",
+  "nullValue": 0,
+  "script": "example_analysis.py",
+  "specifications": [
+    {"key": "primary", "label": "Adjusted for the measured confounder, all rows", "risk": "measured confounding",
+     "rationale": "The pre-specified analysis, written before any run.", "seed": 7,
+     "parameters": {"adjust_confounder": true, "trim_outliers": false}, "primary": true},
+    {"key": "unadjusted", "label": "No adjustment", "risk": "how much the measured confounder matters",
+     "rationale": "Shows the size of the adjustment, so a reader can judge what an unmeasured one might do.", "seed": 7,
+     "parameters": {"adjust_confounder": false, "trim_outliers": false}},
+    {"key": "trimmed", "label": "Adjusted, extreme outcomes removed", "risk": "influential outliers",
+     "rationale": "Checks that a few extreme outcome values do not drive the estimate.", "seed": 7,
+     "parameters": {"adjust_confounder": true, "trim_outliers": true}},
+    {"key": "forced-failure", "label": "A run that fails on purpose", "risk": "reporting every specification",
+     "rationale": "Demonstrates that a failed specification stays in the table.", "seed": 7,
+     "parameters": {"adjust_confounder": true, "force_failure": true}}
+  ]
+}
