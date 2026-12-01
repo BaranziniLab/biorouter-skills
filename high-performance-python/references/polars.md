@@ -19,7 +19,7 @@ out = (
       .agg(
           pl.len().alias("n"),
           pl.col("vaf").mean().alias("mean_vaf"),
-          pl.col("vaf").quantile(0.5).alias("median_vaf"),
+          pl.col("vaf").median().alias("median_vaf"),
       )
       .sort("sample")
       .collect()
@@ -81,4 +81,7 @@ pd.testing.assert_frame_equal(polars_out.to_pandas().sort_values("sample").reset
 
 Group order, null handling and the default for sample versus population statistics can differ
 between libraries (for example standard deviation uses `ddof=1` in both by default, but check each
-aggregate you use), so confirm the ones that matter.
+aggregate you use), so confirm the ones that matter. Quantiles are one such case: Polars
+`quantile` defaults to `interpolation="nearest"` while pandas interpolates linearly, so for an
+even group size they differ. Use `median()` for the median, or pass `interpolation="linear"` to
+match pandas.
