@@ -43,7 +43,7 @@ K-Dense-AI/scientific-agent-skills
 Source: https://github.com/K-Dense-AI/scientific-agent-skills (skills/pptx-posters; skills/scientific-slides (references, assets and three rendering and validation scripts); skills/markdown-mermaid-writing)
 Commit: ec59a29a03d5c40f73ab40878df04860bc00e876
 Licence: MIT (pptx-posters, scientific-slides)
-Changes: pptx-posters copied with SKILL.md renamed GUIDE.md and its citation section changed so the model never adds a citation on its own; from scientific-slides, the SKILL.md and every image-generation path (generate_slide_image*.py, generate_schematic*.py, prompt_writing.md, script_reference.md, slide_capabilities.md) removed, and pdf_to_images.py removed because it needs PyMuPDF (AGPL-3.0); the remaining references, assets and two scripts kept with Biorouter notes.
+Changes: pptx-posters copied with SKILL.md renamed GUIDE.md and its citation section removed; from scientific-slides, the SKILL.md and every image-generation path (generate_slide_image*.py, generate_schematic*.py, prompt_writing.md, script_reference.md, slide_capabilities.md) removed, and pdf_to_images.py removed because it needs PyMuPDF (AGPL-3.0); the remaining references, assets and two scripts kept with Biorouter notes.
 
 MIT License
 
