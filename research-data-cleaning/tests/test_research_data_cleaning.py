@@ -168,6 +168,17 @@ class JoinTests(Base):
         self.assertEqual(r["rows_after_left_join"], 3)
         self.assertEqual(r["right_keys_unmatched"], 1)
 
+    def test_unique_side_satisfies_a_many_side_expectation(self):
+        left, right = [("a",), ("b",), ("c",)], [("a",), ("b",), ("c",), ("d",)]
+        self.assertEqual(join_check.analyse(left, right, "many-to-one")["problems"], [])
+        self.assertEqual(join_check.analyse(left, right, "one-to-many")["problems"], [])
+        self.assertEqual(join_check.analyse(left, right, "one-to-one")["problems"], [])
+        r = join_check.analyse(left, [("a",), ("a",)], "many-to-one")
+        self.assertIn("right side", " ".join(r["problems"]))
+        self.assertTrue(join_check.analyse([("a",), ("a",)], right, "one-to-one")["problems"])
+        self.assertTrue(join_check.analyse([("a",), ("a",)], right, "one-to-many")["problems"])
+        self.assertEqual(join_check.analyse([("a",), ("a",)], right, "many-to-one")["problems"], [])
+
     def test_cli_exit_codes(self):
         write_csv(self.p("l.csv"), ["k"], [["a"], ["b"]])
         write_csv(self.p("r.csv"), ["k"], [["a"], ["a"]])
@@ -211,6 +222,24 @@ class CleanTests(Base):
         under18 = next(e for e in steps if e["label"] == "Under 18")
         self.assertEqual(under18["rows_kept_because_value_missing_or_not_comparable"], 1)
         self.assertIn("| **Total** |", result["flow"])
+
+    def test_rerun_with_the_same_log_is_refused_before_appending(self):
+        rc, _, err = self.clean()
+        self.assertEqual(rc, 0, err)
+        n = len(cleaning_log.read_log(self.p("run.jsonl")))
+        for extra in ((), ("--force",)):
+            rc, _, err = self.clean(*extra)
+            self.assertEqual(rc, 2)
+            self.assertIn("new --log path", err)
+            self.assertEqual(len(cleaning_log.read_log(self.p("run.jsonl"))), n)
+        rc, _, err = run("clean_table.py", "--raw", "raw.csv", "--out", "clean2.csv", "--log", "run2.jsonl", "--sentinel-map", "smap.json",
+                         "--exclusions", "excl.json", "--root", self.dir, cwd=self.dir)
+        self.assertEqual(rc, 0, err)
+
+    def test_decisions_before_the_run_do_not_block_it(self):
+        cleaning_log.CleaningLog(self.p("run.jsonl")).decide("D1", "Drop minors", "keep", "protocol")
+        rc, _, err = self.clean()
+        self.assertEqual(rc, 0, err)
 
     def test_output_may_not_replace_raw_or_existing_file(self):
         rc, _, err = run("clean_table.py", "--raw", "raw.csv", "--out", "raw.csv", "--log", "a.jsonl", "--root", self.dir, cwd=self.dir)
@@ -300,6 +329,9 @@ class CodebookTests(Base):
         self.assertIn("mrn is in the data but has no entry", text)
         self.assertIn("mrn has 3 numeric-looking values with a leading zero", text)
         age = next(e for e in entries if e["variable"] == "age")
+        _, ok = make_codebook.build(["mrn", "n"], [["00012", "1"], ["00034", "2"]],
+                                    {"variables": {"mrn": {"type": "text"}, "n": {"type": "text"}}})
+        self.assertEqual(ok, [])
         self.assertEqual((age["n_missing"], age["observed"]), (0, "30 to 200"))
 
 

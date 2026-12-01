@@ -5,6 +5,11 @@ The raw file is never modified: the output must be a new path, the raw file's SH
 recorded before and after, and every step lands in an append-only log with N before and
 after. Exclusions are explicit rules from a JSON file, not judgement made by this script.
 
+Each run needs a new log path: the log is append-only and records one run from start to end,
+so a log that already holds a run is refused before anything is appended. Decisions written
+earlier with cleaning_log.py decide may already be in the log. To rerun on the raw file, give
+the rerun its own log (and a new or --force derived path).
+
 Sentinel map (JSON):  {"age": ["-99", "999"], "sex": ["9"]}      codes are per column only
 Exclusions (JSON list, applied in order):
   [{"label": "Age under 18", "column": "age", "op": "lt", "value": 18, "reason": "protocol 4.2", "decision": "D1"},
@@ -106,6 +111,8 @@ def run(raw, out, log_path, root, sentinel_map, exclusions, max_bytes, max_rows,
         if col not in names:
             raise CliError("Refused: sentinel column %s is not in the header." % clean_label(col))
     log = CleaningLog(log_path)
+    if any(e.get("kind") == "start" for e in log.entries):
+        raise CliError("Refused: the log already records a cleaning run. Use a new --log path for each run; the log is append-only and nothing was written.")
     n = len(rows)
     log.append("start", raw_name=clean_label(os.path.basename(raw_real)), raw_sha256=raw_hash, n_rows=n)
     if sentinel_map:

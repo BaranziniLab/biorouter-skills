@@ -46,7 +46,8 @@ It is a method plus small local commands. The commands print counts and findings
 
 1. **Raw data is never modified.** Read from the raw location, write to a derived path, record the raw
    file's SHA-256 before and after. If the derived folder is deleted, rerunning the commands on the raw
-   file gives the same result.
+   file gives the same result. Give each rerun its own new log path: `clean_table.py` refuses a log that
+   already holds a run.
 2. **Log N before and after every step.** Every step starts at the N the previous step ended at.
 3. **Keep an append-only decision log.** One entry per subjective choice: what, the alternatives, the
    reason, and whether it was pre-specified. Never edit an entry; add a new one.

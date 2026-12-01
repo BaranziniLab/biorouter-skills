@@ -94,7 +94,9 @@ def build(header, rows, meta):
         else:
             observed = ""
         declared = spec.get("type")
-        if declared and declared != inferred and inferred not in ("empty",) and not (declared == "number" and inferred in ("integer", "float")):
+        # A column declared text may hold digits (zero-padded identifiers kept as text on purpose).
+        text_digits = declared == "text" and inferred in ("integer", "float")
+        if declared and declared != inferred and inferred not in ("empty",) and not text_digits and not (declared == "number" and inferred in ("integer", "float")):
             problems.append("%s is declared %s but the data reads as %s." % (clean_label(name), declared, inferred))
         if zero_led and declared != "text":
             problems.append("%s has %d numeric-looking values with a leading zero; declare it as text so identifier padding is kept." % (clean_label(name), zero_led))

@@ -7,8 +7,10 @@ joined file and applies no fix: every normalisation it finds is a proposal with 
   python3 join_check.py --left visits.csv --right sites.csv --left-key site --right-key site_id \
       --expect many-to-one --root .
 
-Expectations are named from the left table: one-to-one, many-to-one (many left rows share
-one right row, the usual lookup join), one-to-many. Exit status: 0 as expected, 1 the
+Expectations are named from the left table: one-to-one, many-to-one (many left rows may share
+one right row, the usual lookup join), one-to-many. An expectation fixes the side that must be
+unique and allows the other to be unique too: many-to-one passes when the right keys are unique,
+one-to-many when the left keys are, one-to-one needs both. Exit status: 0 as expected, 1 the
 expectation or a requirement failed, 2 usage or safety refusal.
 """
 
@@ -109,8 +111,18 @@ def analyse(left, right, expect):
         "rows_with_no_partner_either_way": result["left_rows_unmatched"] - result["left_rows_with_missing_key"] - case_ws - zeros,
     }
     problems = []
-    if expect != "many-to-many" and observed != expect:
-        problems.append("The join is %s, not the expected %s. A repeated key on the side that should be unique multiplies rows." % (observed, expect))
+    # An expectation names the side that must be unique. A side that happens to be unique where
+    # "many" was allowed is fine (a lookup whose left keys are all distinct is still many-to-one).
+    needs_left_unique = expect in ("one-to-one", "one-to-many")
+    needs_right_unique = expect in ("one-to-one", "many-to-one")
+    broken = []
+    if needs_left_unique and not left_one:
+        broken.append("left")
+    if needs_right_unique and not right_one:
+        broken.append("right")
+    if broken:
+        problems.append("The join is %s, not the expected %s: a key is repeated on the %s side, which should be unique, so rows multiply."
+                        % (observed, expect, " and ".join(broken)))
     if result["left_rows_with_missing_key"] or result["right_rows_with_missing_key"]:
         problems.append("Rows with a missing key never match; decide whether they are excluded or repaired.")
     result["problems"] = problems
