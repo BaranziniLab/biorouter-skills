@@ -36,9 +36,9 @@ person allows a run without one (--allow-no-os-sandbox). Before anything else
 runs it also replaces Python's socket entry points with a function that refuses.
 
 Exit codes: 0 every file was written and nothing needs review; 2 refused before
-any file was processed (arguments, paths, limits, the sandbox); 3 the runtime is
-missing or changed; 4 finished, but a file was refused, withheld by the leak
-check or carries a needs-review flag; 5 a file failed with an error.
+any file was processed (arguments, paths, output names, limits, the sandbox); 3
+the runtime is missing or changed; 4 finished, but a file was refused, withheld
+by the leak check or carries a needs-review flag; 5 a file failed with an error.
 
 A finished run is not validated de-identification and not HIPAA
 de-identification. The person checks every output page in their own viewer
@@ -72,6 +72,7 @@ import os  # noqa: E402
 import secrets  # noqa: E402
 import subprocess  # noqa: E402
 import time  # noqa: E402
+import unicodedata  # noqa: E402
 import zlib  # noqa: E402
 from datetime import date, datetime, timezone  # noqa: E402
 from pathlib import Path  # noqa: E402
@@ -244,6 +245,36 @@ def output_name(pos: int, src: Path, root: Path, keep_names: bool) -> str:
         rel = src.relative_to(root)
         return str(rel.with_name(rel.stem + "-redacted.pdf"))
     return f"redacted-{pos:04d}.pdf"
+
+
+def _name_key(part: str) -> str:
+    """One part of an output name as a file system that ignores letter case and Unicode form
+    (macOS, Windows) sees it; Windows also drops trailing dots and spaces. Stricter than any
+    one file system, so a name that might collide is treated as one that does."""
+    return unicodedata.normalize("NFC", unicodedata.normalize("NFC", part).casefold()).rstrip(". ")
+
+
+def check_output_names(files, keep_names: bool) -> None:
+    """Every output gets a name of its own. With --keep-names two sources can map to one
+    name (one file name in two folders, or names that differ only in letter case), and an
+    output file can take the name a folder of other outputs needs. Refused before anything
+    is written, naming positions only, because a source's name can be an identifier."""
+    files_at: dict[tuple[str, ...], int] = {}
+    folders_at: dict[tuple[str, ...], int] = {}
+    for pos, (src, root) in enumerate(files, start=1):
+        key = tuple(_name_key(p) for p in Path(output_name(pos, src, root, keep_names)).parts)
+        if key in files_at:
+            raise Refusal(f"files #{files_at[key]} and #{pos} would get the same output name with --keep-names "
+                          "(names that differ only in letter case count as the same); rename one, run them "
+                          "separately, or leave out --keep-names")
+        files_at[key] = pos
+        for k in range(1, len(key)):
+            folders_at.setdefault(key[:k], pos)
+    for key, pos in files_at.items():
+        if key in folders_at:
+            raise Refusal(f"with --keep-names, the output of file #{pos} would take the name of a folder that the "
+                          f"output of file #{folders_at[key]} needs; rename one, run them separately, or leave "
+                          "out --keep-names")
 
 
 # ---------------------------------------------------------------- reading a PDF
@@ -598,44 +629,52 @@ def process_file(pos: int, src: Path, root: Path, args, out_dir: Path, run_dir: 
         leak_values = detect.leak_values(all_spans)
         pages_with_findings = [i + 1 for i, b in enumerate(rects_by_page) if b]
 
-        # Pass 2: render again, burn, check the burnt page, write it.
+        # Pass 2: render again, burn, check the burnt page, write it. The file is built at
+        # the top of the output folder and moved into place only once it passed every check,
+        # so a file that is withheld or fails creates no folder there.
         name = output_name(pos, src, root, args.keep_names)
         final = out_dir / name
-        final.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        part = final.parent / f".redacting-{pos:04d}-{secrets.token_hex(4)}.part"
+        part = out_dir / f".redacting-{pos:04d}-{secrets.token_hex(4)}.part"
         review = run_dir / "review" / f"review-{pos:04d}.pdf" if args.review_copy else None
         leak = {"pattern_hits": 0, "value_hits": 0, "pages": []}
+        placed: dict = {"folders": [], "claimed": False, "withheld": None}
         try:
             write_pages(pdf, inv["pages"], rects_by_page, pad, part, review, args, year, terms_rx, leak_values, leak)
             problems = check_output(part, inv["pages"])
+            removed = {"text_layer_characters": text_chars, "annotations": inv["annotations"],
+                       "form_fields": inv["form_fields"], "links": inv["links"],
+                       "outline_entries": inv["outline_entries"], "javascript_actions": inv["javascript_actions"],
+                       "metadata_fields": inv["metadata_fields"], "thumbnails": inv["thumbnails"],
+                       "structure_tree": inv["structure_tree"], "xfa": inv["xfa"]}
+            rec.update(found_in_text_layer=dict(sorted(found_layer.items())),
+                       found_by_ocr=dict(sorted(found_ocr.items())),
+                       pages_with_findings=pages_with_findings,
+                       same_value_elsewhere=same_value,
+                       leak_check=leak,
+                       needs_review=[{"flag": k, "pages": v} for k, v in sorted(flags.items())], removed=removed)
+            if problems:
+                _discard(part, review, final, placed)
+                rec.update(status="error", error="rebuilt_file_failed_its_check")
+                return rec
+            if leak["pages"]:
+                (run_dir / "withheld").mkdir(exist_ok=True, mode=0o700)
+                withheld = run_dir / "withheld" / f"withheld-{pos:04d}.pdf"
+                RT.write_private(withheld, part.read_bytes())
+                placed["withheld"] = withheld
+                part.unlink()
+                rec.update(status="withheld", withheld_in_run_folder=f"withheld/withheld-{pos:04d}.pdf")
+                if review:
+                    rec["review_copy_in_run_folder"] = f"review/{review.name}"
+                return rec
+            _make_folders(final.parent, out_dir, placed["folders"])
+            # O_EXCL: claim the name, never replace a file that is already there.
+            os.close(os.open(final, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600))
+            placed["claimed"] = True
+            os.replace(part, final)
         except BaseException:
-            # Nothing half-written stays behind, in the output folder or in the run folder.
-            for leftover in (part, review):
-                if leftover is not None and leftover.exists():
-                    leftover.unlink()
+            # Nothing half-written or unreported stays behind, in the output folder or in the run folder.
+            _discard(part, review, final, placed)
             raise
-        removed = {"text_layer_characters": text_chars, "annotations": inv["annotations"],
-                   "form_fields": inv["form_fields"], "links": inv["links"],
-                   "outline_entries": inv["outline_entries"], "javascript_actions": inv["javascript_actions"],
-                   "metadata_fields": inv["metadata_fields"], "thumbnails": inv["thumbnails"],
-                   "structure_tree": inv["structure_tree"], "xfa": inv["xfa"]}
-        rec.update(found_in_text_layer=dict(sorted(found_layer.items())), found_by_ocr=dict(sorted(found_ocr.items())),
-                   pages_with_findings=pages_with_findings,
-                   same_value_elsewhere=same_value,
-                   leak_check=leak,
-                   needs_review=[{"flag": k, "pages": v} for k, v in sorted(flags.items())], removed=removed)
-        if problems:
-            part.unlink()
-            rec.update(status="error", error="rebuilt_file_failed_its_check")
-            return rec
-        if leak["pages"]:
-            (run_dir / "withheld").mkdir(exist_ok=True, mode=0o700)
-            RT.write_private(run_dir / "withheld" / f"withheld-{pos:04d}.pdf", part.read_bytes())
-            part.unlink()
-            rec.update(status="withheld", withheld_in_run_folder=f"withheld/withheld-{pos:04d}.pdf")
-            return rec
-        os.close(os.open(final, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600))
-        os.replace(part, final)
         # A source's name can itself be an identifier: with --keep-names only the manifest says it.
         rec.update(status="written", output=name if not args.keep_names else "named after its source (see the manifest)")
         rec["_output_name"] = name
@@ -644,6 +683,31 @@ def process_file(pos: int, src: Path, root: Path, args, out_dir: Path, run_dir: 
         return rec
     finally:
         pdf.close()
+
+
+def _make_folders(folder: Path, top: Path, made: list[Path]) -> None:
+    """Creates the folders from `top` down to `folder`, each mode 700, and records in
+    `made` the ones this call created."""
+    for d in reversed([folder, *folder.parents]):
+        if d == top or not _inside(d, top) or d.is_dir():
+            continue
+        d.mkdir(mode=0o700)
+        made.append(d)
+
+
+def _discard(part: Path, review: Path | None, final: Path, placed: dict) -> None:
+    """Removes what a file that did not finish left behind: its partial output, its review
+    copy, a withheld copy, the output name it claimed and the folders it created for that name."""
+    for leftover in (part, review, placed["withheld"]):
+        with contextlib.suppress(FileNotFoundError):
+            if leftover is not None:
+                leftover.unlink()
+    if placed["claimed"]:
+        with contextlib.suppress(FileNotFoundError):
+            final.unlink()
+    for d in reversed(placed["folders"]):
+        with contextlib.suppress(OSError):  # not empty: another file's output is in it
+            d.rmdir()
 
 
 def _create(path: Path):
@@ -743,6 +807,7 @@ def cmd_plan(args) -> int:
     files, skipped_links, folders = _common(args)
     out = Path(args.output_dir).expanduser().resolve() if args.output_dir else None
     check_folders(files, folders, out, None, None)
+    check_output_names(files, args.keep_names)
     total_pages = refused = 0
     for pos, (src, root) in enumerate(files, start=1):
         rec = {"event": "plan", "file": f"#{pos}", "size_mb": round(src.stat().st_size / 1048576, 2)}
@@ -785,6 +850,7 @@ def cmd_run(args) -> int:
     run_dir = Path(args.run_dir).expanduser().resolve() if args.run_dir else RT.runs_dir() / f"{stamp}-{secrets.token_hex(4)}"
     terms_path = Path(args.terms).expanduser().resolve() if args.terms else None
     check_folders(files, folders, out_dir, run_dir, terms_path)
+    check_output_names(files, args.keep_names)
     terms_rx = None
     if terms_path:
         import detect

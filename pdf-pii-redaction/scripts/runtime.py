@@ -27,6 +27,7 @@ set, %APPDATA%\\UCSF\\biorouter\\data on Windows, and $XDG_DATA_HOME/biorouter
 from __future__ import annotations
 
 import base64
+import contextlib
 import csv
 import hashlib
 import io
@@ -113,11 +114,17 @@ def lock_sha256() -> str:
 
 
 def write_private(path: Path, data: bytes) -> None:
-    """Write a new file readable by its owner only; never follow a link, never overwrite."""
+    """Write a new file readable by its owner only; never follow a link, never overwrite.
+    A write that fails removes the file it created, so nothing half-written stays."""
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
     fd = os.open(path, flags, 0o600)
-    with os.fdopen(fd, "wb") as f:
-        f.write(data)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(path)  # O_EXCL created it, so it is this call's own
+        raise
 
 
 def read_runtime_json() -> dict | None:

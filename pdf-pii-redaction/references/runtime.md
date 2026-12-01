@@ -48,8 +48,8 @@ A file over a limit is refused, never cut. A page takes about 3 to 4 seconds at 
 
 ## Files the run writes
 
-- The output folder (mode 700): one PDF per written file, mode 600, named `redacted-0001.pdf` and so on, or after its source with `--keep-names`. It holds nothing else: no manifest, no evidence, no review copy.
-- The run folder (mode 700, outside the output and input folders): `manifest.json` (mode 600) maps each position to its source file and records the settings, the runtime pins and each file's counts; it holds no input hash, no attachment name and no found value. `withheld/` holds files the leak check stopped, and `review/` the outlined copies made with `--review-copy`; both hold original content and are for the person alone.
+- The output folder (mode 700): one PDF per written file, mode 600, named `redacted-0001.pdf` and so on, or after its source with `--keep-names` (in subfolders of mode 700 when the sources were in subfolders). It holds nothing else: no manifest, no evidence, no review copy. A file that is refused, withheld or fails leaves nothing there, not even a folder named after its source. With `--keep-names`, two sources that would get the same output name (one file name in two folders, names that differ only in letter case, or a file named like a folder of other outputs) stop the run before anything is written, and the refusal names their positions only.
+- The run folder (mode 700, outside the output and input folders): `manifest.json` (mode 600) maps each position to its source file and records the settings, the runtime pins and each file's counts; it holds no input hash, no attachment name and no found value. `withheld/` holds files the leak check stopped, and `review/` the outlined copies made with `--review-copy`; both hold original content and are for the person alone. Each file's record names its withheld file and review copy; a file that fails with an error leaves neither.
 - Nothing else: no temporary image files (pages reach Tesseract on its standard input), no cache, no log.
 
 ## Removing it

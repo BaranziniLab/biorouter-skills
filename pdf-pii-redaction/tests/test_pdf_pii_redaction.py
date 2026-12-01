@@ -410,6 +410,123 @@ class EngineTests(unittest.TestCase):
         self.assertIn(b"/DeviceRGB", data)
         self.assertNotIn("4527832", self.ocr_text(self.tmp / "colour" / "Jane_Roe_referral-redacted.pdf"))
 
+    # ------------------------------------------------------------ output names and leftovers
+
+    def _sources(self, label: str, *rel_paths: str) -> Path:
+        """A folder of invented sources: a copy of clean.pdf at each relative path."""
+        base = self.tmp / label
+        for rel in rel_paths:
+            p = base / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(self.fx / "clean.pdf", p)
+        return base
+
+    def _run_args(self, inputs: list[str], out: Path, run: Path, **changes):
+        import argparse
+
+        args = argparse.Namespace(command="run", inputs=inputs, output_dir=str(out), recursive=False, dpi=150,
+                                  color=False, keep_names=False, max_file_mb=100, max_pages=300,
+                                  max_total_pages=2000, allow_no_os_sandbox=False, terms=None, review_copy=True,
+                                  run_dir=str(run))
+        for key, value in changes.items():
+            setattr(args, key, value)
+        args._sandbox = "test"
+        args._pages_left = args.max_total_pages
+        return args
+
+    def test_kept_names_that_would_collide_are_refused_before_anything_is_written(self):
+        b = self._sources("collide", "ca/x.pdf", "cb/x.pdf", "cc/X.pdf", "fa/sub/y.pdf", "fb/sub/y.pdf",
+                          "ff/a.pdf", "ff/a-redacted.pdf/b.pdf")
+        cases = [
+            [str(b / "ca" / "x.pdf"), str(b / "cb" / "x.pdf")],  # one file name in two folders
+            [str(b / "ca" / "x.pdf"), str(b / "cc" / "X.pdf")],  # names that differ only in letter case
+            [str(b / "fa"), str(b / "fb"), "--recursive"],       # one relative path in two input folders
+            [str(b / "ff"), "--recursive"],                      # an output that takes the name of a folder of outputs
+        ]
+        runs = RT.runs_dir()
+        runs_before = sorted(runs.iterdir()) if runs.is_dir() else []
+        for i, case in enumerate(cases):
+            out = self.tmp / f"collide-out-{i}"
+            for command in ("plan", "run"):
+                code, records, stdout = self.run_engine(command, *case, "--output-dir", str(out), "--keep-names")
+                self.assertEqual(code, 2, (command, case, records))
+                self.assertEqual([r["event"] for r in records], ["refused"], (command, case))
+                self.assertEqual(len(re.findall(r"#\d+", records[-1]["reason"])), 2, records)
+                self.assertNotIn(".pdf", stdout.lower())  # positions only, never a source's name
+                self.assertFalse(out.exists(), (command, case))
+        self.assertEqual(sorted(runs.iterdir()) if runs.is_dir() else [], runs_before)  # no run folder either
+        # Positional names never collide.
+        code, records, _ = self.run_engine("plan", *cases[0], "--output-dir", str(self.tmp / "collide-plan"))
+        self.assertEqual(code, 0, records)
+
+    def test_kept_names_in_subfolders_are_placed_in_private_folders(self):
+        b = self._sources("nested", "sub/p.pdf", "sub/q.pdf")
+        out = self.tmp / "nested-out"
+        code, records, _ = self.run_engine("run", str(b), "--recursive", "--keep-names", "--dpi", "150",
+                                           "--output-dir", str(out))
+        self.assertEqual(code, 0, records)
+        self.assertEqual(sorted(p.relative_to(out).as_posix() for p in out.rglob("*")),
+                         ["sub", "sub/p-redacted.pdf", "sub/q-redacted.pdf"])
+        self.assertEqual(stat.S_IMODE((out / "sub").stat().st_mode), 0o700)
+
+    def test_a_withheld_file_creates_no_folder_in_the_output(self):
+        import redact_pdf
+
+        b = self.tmp / "withheld-src"
+        (b / "Jane_Roe").mkdir(parents=True)
+        shutil.copyfile(self.fx / "letter.pdf", b / "Jane_Roe" / "letter.pdf")
+        out, run = self.tmp / "withheld-out", self.tmp / "withheld-run"
+        args = self._run_args([str(b)], out, run, recursive=True, keep_names=True)
+        saved = redact_pdf.merge_boxes
+        redact_pdf.merge_boxes = lambda boxes, pad, w, h: []  # burn nothing
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                code = redact_pdf.cmd_run(args)
+        finally:
+            redact_pdf.merge_boxes = saved
+        rec = json.loads(buf.getvalue().splitlines()[0])
+        self.assertEqual((code, rec["status"]), (4, "withheld"))
+        self.assertEqual(rec["review_copy_in_run_folder"], "review/review-0001.pdf")  # reported, not left unsaid
+        self.assertEqual(list(out.iterdir()), [])  # neither the file nor a folder named after its source
+        self.assertNotIn("jane", buf.getvalue().lower())
+
+    def test_a_file_that_fails_at_its_last_step_leaves_nothing_behind(self):
+        import redact_pdf
+
+        # The output name is already taken when the file is about to be placed.
+        out, run = self.tmp / "last-taken-out", self.tmp / "last-taken-run"
+        out.mkdir(mode=0o700)
+        run.mkdir(mode=0o700)
+        (out / "redacted-0001.pdf").write_bytes(b"not ours")
+        args = self._run_args([str(self.fx / "clean.pdf")], out, run)
+        with self.assertRaises(FileExistsError):
+            redact_pdf.process_file(1, self.fx / "clean.pdf", self.fx, args, out, run, None, YEAR)
+        self.assertEqual(sorted(p.name for p in out.iterdir()), ["redacted-0001.pdf"])
+        self.assertEqual((out / "redacted-0001.pdf").read_bytes(), b"not ours")
+        self.assertEqual([p for p in run.rglob("*") if p.is_file()], [])  # no review copy either
+
+        # The rename fails after the name was claimed: the claim goes too.
+        out, run = self.tmp / "last-rename-out", self.tmp / "last-rename-run"
+        args = self._run_args([str(self.fx / "clean.pdf")], out, run)
+
+        def failing_replace(*_a, **_k):
+            raise OSError("simulated")
+
+        saved = os.replace
+        os.replace = failing_replace
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                code = redact_pdf.cmd_run(args)
+        finally:
+            os.replace = saved
+        rec = json.loads(buf.getvalue().splitlines()[0])
+        self.assertEqual((code, rec["status"], rec["error"]), (5, "error", "OSError"))
+        self.assertEqual(list(out.iterdir()), [])
+        self.assertEqual(sorted(p.relative_to(run).as_posix() for p in run.rglob("*") if p.is_file()),
+                         ["manifest.json"])
+
     def test_plan_reads_surfaces_without_writing(self):
         code, records, _ = self.run_engine("plan", str(self.fx / "letter.pdf"), str(self.fx / "attachment.pdf"),
                                            "--output-dir", str(self.tmp / "plan-out"))

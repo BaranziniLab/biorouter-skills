@@ -54,7 +54,7 @@ Every check must be `ok`. A changed pypdfium2 file, another Tesseract or another
 1. **Ask the person**, without asking them to paste any document text into the chat:
    - the PDF files or folders (paths only), and whether subfolders count (`--recursive`);
    - a new, empty output folder outside every input folder (`--output-dir`);
-   - whether to keep colour (`--color`; grey by default, which is smaller) and whether outputs may carry their source file names (`--keep-names`; by default they are `redacted-0001.pdf` and so on, because a file name can itself be a name);
+   - whether to keep colour (`--color`; grey by default, which is smaller) and whether outputs may carry their source file names (`--keep-names`; by default they are `redacted-0001.pdf` and so on, because a file name can itself be a name; with `--keep-names`, two files that would get the same output name, such as one file name in two folders, stop the run before anything is written);
    - optionally, a terms file the person writes themselves in their own editor, outside the output folder: one name or number a line that must go even without a label (`--terms`). You never write or read it.
 2. **Plan** (reads the files inside the sandbox, writes nothing):
    ```sh
@@ -72,7 +72,7 @@ Every check must be `ok`. A changed pypdfium2 file, another Tesseract or another
 
 ## Reading a result
 
-Exit codes: `0` every file written and nothing flagged; `2` refused before anything was processed (arguments, paths, limits, sandbox); `3` the runtime is missing or changed; `4` finished, but a file was refused, withheld or flagged; `5` a file failed with an error. Exit `0` means the processing completed. It does not mean the output is anonymous.
+Exit codes: `0` every file written and nothing flagged; `2` refused before anything was processed (arguments, paths, output names, limits, sandbox); `3` the runtime is missing or changed; `4` finished, but a file was refused, withheld or flagged; `5` a file failed with an error. Exit `0` means the processing completed. It does not mean the output is anonymous.
 
 - **written**: the output is in the output folder. Its record says what was found and what was removed.
 - **withheld**: the leak check still found an identifier on the burnt page. The file is not in the output folder; it waits in the run folder for the person. Tell them which pages; never open it yourself.
