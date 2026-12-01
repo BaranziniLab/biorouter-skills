@@ -1,0 +1,80 @@
+Third-party notices for the Biorouter skill "computational-fluid-dynamics"
+============================================================
+
+SKILL.md and the scripts in this folder are Biorouter-original, Copyright 2026 Baranzini Lab,
+University of California, San Francisco, licensed under the Apache License, Version 2.0.
+
+The references named below are rewritten from the K-Dense Scientific Agent Skills library. Files not listed are Biorouter-original.
+
+- references/piv-comparison.md
+  Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/c21d13b3cc2894680229ba9959a53281acb9200e/skills/openpiv
+  Licence: BSD-3-Clause (the skill's own front matter; the OpenPIV library has its own licence)
+  Skill author: OpenPIV Team
+  Copyright: Copyright (c) 2025 K-Dense Inc.
+  Changes: rewritten in Biorouter's words; the call sequence follows the upstream example; the command-line runner, scripts and the advanced-algorithms reference were not taken; the comparison-with-simulation guidance is Biorouter's.
+
+- references/fluidsim.md
+  Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/c21d13b3cc2894680229ba9959a53281acb9200e/skills/fluidsim
+  Licence: MIT (applies to the skill text only; the FluidSim library is published under CeCILL-2.1 and none of it is bundled)
+  Skill author: K-Dense Inc.
+  Copyright: Copyright (c) 2025 K-Dense Inc.
+  Changes: the required workflow is rewritten in Biorouter's words; the bundled scripts, solver registry and installation notes were not taken.
+
+Attribution requested by upstream authors:
+  Scientific Agent Skills: Kassis, T., Agarwal, V., He, Y., Patel, D., and Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065.
+
+------------------------------------------------------------
+MIT licence (applies to: fluidsim)
+------------------------------------------------------------
+
+Copyright (c) 2025 K-Dense Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+BSD-3-Clause licence (applies to: openpiv)
+------------------------------------------------------------
+
+Copyright (c) 2025 K-Dense Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
