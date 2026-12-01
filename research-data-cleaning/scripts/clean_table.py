@@ -99,9 +99,14 @@ def run(raw, out, log_path, root, sentinel_map, exclusions, max_bytes, max_rows,
         try:
             header = next(reader)
             rows = []
+            cut_rows = padded_rows = 0
             for row in reader:
                 if len(rows) >= max_rows:
                     raise CliError("Refused: more than --max-rows rows.")
+                if len(row) > len(header):
+                    cut_rows += 1
+                elif len(row) < len(header):
+                    padded_rows += 1
                 rows.append((row + [""] * len(header))[: len(header)])
         except (StopIteration, UnicodeDecodeError, csv.Error):
             raise CliError("Refused: the raw file is empty or not readable UTF-8 delimited text.")
@@ -114,7 +119,8 @@ def run(raw, out, log_path, root, sentinel_map, exclusions, max_bytes, max_rows,
     if any(e.get("kind") == "start" for e in log.entries):
         raise CliError("Refused: the log already records a cleaning run. Use a new --log path for each run; the log is append-only and nothing was written.")
     n = len(rows)
-    log.append("start", raw_name=clean_label(os.path.basename(raw_real)), raw_sha256=raw_hash, n_rows=n)
+    log.append("start", raw_name=clean_label(os.path.basename(raw_real)), raw_sha256=raw_hash, n_rows=n,
+               rows_cut_to_header_width=cut_rows, rows_padded_to_header_width=padded_rows)
     if sentinel_map:
         recoded = {}
         for col, codes in sentinel_map.items():
@@ -167,6 +173,7 @@ def run(raw, out, log_path, root, sentinel_map, exclusions, max_bytes, max_rows,
     log.append("end", out_name=clean_label(os.path.basename(out_path)), out_sha256=sha256_file(out_path), n_rows=len(rows),
                raw_sha256_unchanged=True)
     return {"raw_rows": n, "final_rows": len(rows), "raw_sha256": raw_hash, "raw_unchanged": True,
+            "rows_cut_to_header_width": cut_rows, "rows_padded_to_header_width": padded_rows,
             "output": clean_label(os.path.basename(out_path)), "flow": flow_table(log.entries)}
 
 

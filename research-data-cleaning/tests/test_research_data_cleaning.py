@@ -223,6 +223,16 @@ class CleanTests(Base):
         self.assertEqual(under18["rows_kept_because_value_missing_or_not_comparable"], 1)
         self.assertIn("| **Total** |", result["flow"])
 
+    def test_ragged_rows_are_counted_and_logged(self):
+        with open(self.p("raw.csv"), "w", newline="") as h:
+            h.write("id,age,site\n1,17,a\n2,31,b,EXTRA,MORE\n3\n")
+        rc, out, err = self.clean()
+        self.assertEqual(rc, 0, err)
+        result = json.loads(out)
+        self.assertEqual((result["rows_cut_to_header_width"], result["rows_padded_to_header_width"]), (1, 1))
+        start = next(e for e in cleaning_log.read_log(self.p("run.jsonl")) if e["kind"] == "start")
+        self.assertEqual((start["rows_cut_to_header_width"], start["rows_padded_to_header_width"]), (1, 1))
+
     def test_rerun_with_the_same_log_is_refused_before_appending(self):
         rc, _, err = self.clean()
         self.assertEqual(rc, 0, err)
