@@ -86,6 +86,10 @@ in an example here is invented.
 `scripts/markov_cohort_psa.py` is a standard-library Python template for a three-state cohort
 model (Well, Sick, Dead) with discounting, half-cycle correction, one-way analysis, probabilistic
 analysis, the CEAC and EVPI. `assets/example_model.json` holds invented inputs for it.
+All state costs (including `cost_drug_per_year`) and utilities are annual values: the script
+multiplies each by the cycle length in years, so changing the cycle length does not change the
+yearly price. A one-off cost such as `cost_treatment_start` is added once. To use a per-cycle price,
+multiply it by cycles per year first.
 
 ```
 python3 -I scripts/markov_cohort_psa.py selftest

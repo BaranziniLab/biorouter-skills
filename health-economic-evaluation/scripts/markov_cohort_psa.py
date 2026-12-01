@@ -15,8 +15,10 @@ invented.
     python3 -I scripts/markov_cohort_psa.py psa   assets/example_model.json --draws 2000 --seed 7
 
 Model shape. States are Well, Sick and Dead. A strategy changes the rate of
-Well to Sick by a hazard ratio and adds a per-cycle drug cost. Rates are
-annual. A rate becomes a probability for one cycle with p = 1 - exp(-r * t);
+Well to Sick by a hazard ratio and adds a drug cost. Rates are
+annual, and so are all state costs and utilities, including cost_drug_per_year:
+each is a value per year of time spent in the state, multiplied by the cycle
+length (in years) when it is accrued. cost_treatment_start is a one-off amount. A rate becomes a probability for one cycle with p = 1 - exp(-r * t);
 a probability is never divided by the number of cycles.
 """
 import argparse
@@ -55,8 +57,11 @@ def transition_matrix(par, strategy, cycle_len):
     # Competing risks from Well: split the total event probability by rate share.
     tot_w = r_ws + r_wd
     p_w_any = rate_to_prob(tot_w, cycle_len)
-    p_ws = p_w_any * r_ws / tot_w
-    p_wd = p_w_any * r_wd / tot_w
+    if tot_w > 0:
+        p_ws = p_w_any * r_ws / tot_w
+        p_wd = p_w_any * r_wd / tot_w
+    else:  # no event can happen from Well
+        p_ws = p_wd = 0.0
     p_sd = rate_to_prob(r_sd, cycle_len)
     return [
         [1 - p_ws - p_wd, p_ws, p_wd],
@@ -75,7 +80,7 @@ def run_strategy(par, strategy, horizon_years, cycle_len, disc_cost, disc_eff,
     for _ in range(n_cycles):
         state = [sum(state[i] * P[i][j] for i in range(3)) for j in range(3)]
         trace.append(state[:])
-    drug = par["cost_drug_per_cycle"] if strategy == "treatment" else 0.0
+    drug = par["cost_drug_per_year"] if strategy == "treatment" else 0.0
     cost_by_state = [par["cost_well"] + drug, par["cost_sick"] + drug, 0.0]
     util_by_state = [par["utility_well"], par["utility_sick"], 0.0]
     cost = qaly = 0.0
@@ -269,7 +274,7 @@ def cmd_selftest():
     # Closed form: one absorbing death state, no costs, no discounting.
     # Expected life years over a long horizon approach 1 / rate.
     par = {"rate_well_sick": 0.0, "rate_death_background": 0.1, "rr_death_sick": 1.0,
-           "hr_treatment": 1.0, "cost_well": 0.0, "cost_sick": 0.0, "cost_drug_per_cycle": 0.0,
+           "hr_treatment": 1.0, "cost_well": 0.0, "cost_sick": 0.0, "cost_drug_per_year": 0.0,
            "utility_well": 1.0, "utility_sick": 1.0}
     _, ly, _ = run_strategy(par, "standard", 200, 0.1, 0.0, 0.0)
     check("life years close to 1/rate (10.0)", abs(ly - 10.0) < 0.02)
@@ -288,6 +293,14 @@ def cmd_selftest():
     _, qs, _ = run_strategy(par4, "standard", 20, 1.0, 0.0, 0.0)
     _, qt, _ = run_strategy(par4, "treatment", 20, 1.0, 0.0, 0.0)
     check("hazard ratio below 1 adds QALYs", qt > qs)
+    # Annual costs: one well state, no death, no discounting, no half-cycle. The
+    # drug costs 1000 per year, so 5 years cost 5000 whatever the cycle length.
+    par5 = {"rate_well_sick": 0.0, "rate_death_background": 0.0, "rr_death_sick": 1.0,
+            "hr_treatment": 1.0, "cost_well": 0.0, "cost_sick": 0.0,
+            "cost_drug_per_year": 1000.0, "utility_well": 1.0, "utility_sick": 1.0}
+    for cl in (1.0, 0.25, 1 / 12):
+        c5, _, _ = run_strategy(par5, "treatment", 5, cl, 0.0, 0.0, half_cycle=False)
+        check("drug cost is per year at cycle length %.3f (5000)" % cl, abs(c5 - 5000.0) < 1e-6)
     # Same seed, same PSA draws.
     here = os.path.dirname(os.path.abspath(__file__))
     example = os.path.join(here, "..", "assets", "example_model.json")
