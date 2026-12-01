@@ -5,8 +5,10 @@ user-invocable: true
 license: Apache-2.0 AND BSD-3-Clause
 metadata:
   version: "1.1.1"
-  origin: adapted
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/statsmodels)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (BSD-3-Clause)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Econometrics Toolkit
