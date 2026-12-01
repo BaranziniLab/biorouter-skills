@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate disclosure-controlled tables from bounded aggregate cohort summaries."""
+"""Generate bounded aggregate cohort tables subject to a disclosure threshold."""
 
 from __future__ import annotations
 
@@ -86,6 +86,7 @@ def _build_table(
     if not groups:
         raise InputError("At least one group is required")
     group_map: dict[str, dict[str, Any]] = {}
+    requires_suppression = False
     for index, group in enumerate(groups):
         field = f"groups[{index}]"
         if not isinstance(group, dict):
@@ -102,6 +103,7 @@ def _build_table(
         if identifier in group_map:
             raise InputError(f"Duplicate group id: {identifier}")
         group_map[identifier] = {"label": label, "n": n}
+        requires_suppression |= n < minimum
         headers.append(f"{label} (n={n if n >= minimum else 'SUPP'})")
 
     rows = require_list(document.get("rows"), "rows", maximum=MAX_ROWS)
@@ -134,8 +136,6 @@ def _build_table(
             raise InputError(f"{field}.values must contain exactly all group ids")
 
         cells: dict[str, str] = {}
-        primary_suppressed: set[str] = set()
-        eligible_counts: dict[str, int] = {}
         for group_id, group in group_map.items():
             value = values[group_id]
             cell_field = f"{field}.values.{group_id}"
@@ -164,10 +164,9 @@ def _build_table(
                     or 0 < missing < minimum
                 ):
                     cells[group_id] = "SUPP"
-                    primary_suppressed.add(group_id)
+                    requires_suppression = True
                 else:
                     cells[group_id] = _format_count(count, denominator)
-                    eligible_counts[group_id] = count
             else:
                 summarized_n = nonnegative_int(value.get("n"), f"{cell_field}.n")
                 missing = nonnegative_int(
@@ -183,32 +182,27 @@ def _build_table(
                 )
                 if group_n < minimum or summarized_n < minimum or 0 < missing < minimum:
                     cells[group_id] = "SUPP"
-                    primary_suppressed.add(group_id)
+                    requires_suppression = True
                 else:
                     cells[group_id] = f"{summary}; n={summarized_n}"
 
-        if (
-            row_type == "categorical"
-            and len(primary_suppressed) == 1
-            and eligible_counts
-        ):
-            complementary = min(eligible_counts, key=eligible_counts.get)
-            cells[complementary] = "SUPP-C"
-            notes.append(
-                f"Complementary suppression applied to row {row_index + 1}."
-            )
         output_rows.append([label] + [cells[group_id] for group_id in group_map])
+
+    if requires_suppression:
+        # The input does not describe dependencies between cells and margins.
+        log.errors.append("Table withheld because the disclosure threshold requires suppression.")
+        return log, [], [], []
 
     notes.extend(
         [
-            f"Cells use a minimum threshold of {minimum}. SUPP is primary suppression; SUPP-C is complementary suppression.",
+            f"The table passed the configured minimum cell threshold of {minimum}.",
             "Thresholding is an operational disclosure control, not a HIPAA or privacy determination.",
             "Descriptive aggregate table only; no patient-specific or clinical recommendation output.",
             "Not for patient care or live clinical use.",
         ]
     )
     if log.ok:
-        log.info.append("Disclosure-controlled aggregate table generated")
+        log.info.append("Aggregate table generated")
     return log, headers, output_rows, notes
 
 
@@ -251,7 +245,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Generate a bounded descriptive cohort table from local aggregate JSON "
-            "with primary and complementary disclosure suppression."
+            "and withhold it if any value requires disclosure suppression."
         )
     )
     parser.add_argument("input", help="Local aggregate JSON")

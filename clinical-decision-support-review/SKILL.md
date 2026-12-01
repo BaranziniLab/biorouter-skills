@@ -23,8 +23,8 @@ templates and local, network-free checkers.
   do not interpret an individual's results for care. Treatment-plan work transcribes decisions
   that licensed clinicians already made and verified; it never infers them.
 - **No identifiable data in this workflow** unless the person confirms it is approved for this
-  environment. Prefer aggregate, synthetic or de-identified inputs. Small cells (counts below
-  the threshold the institution sets, often 11) are suppressed in any output.
+  environment. Prefer aggregate, synthetic or de-identified inputs. The aggregate cohort-table
+  helper withholds the full table when it detects a value requiring suppression.
 - **Every artefact is a draft for qualified review.** Outputs carry the intended-use header the
   guides define and are released only after a named reviewer signs off.
 
@@ -33,7 +33,7 @@ templates and local, network-free checkers.
 | Need | Artefact | Guide |
 | --- | --- | --- |
 | Summarise the evidence for a recommendation | GRADE evidence profile with certainty per outcome | `references/clinical-decision-support.md` |
-| Describe a cohort or compare groups | Aggregate cohort table (Table 1) with suppression | `references/clinical-decision-support/references/cohort_evaluation.md` |
+| Describe a cohort or compare groups | Aggregate cohort table (Table 1) with a disclosure threshold | `references/clinical-decision-support/references/cohort_evaluation.md` |
 | Evaluate a rule, score, biomarker or model | Aggregate performance (discrimination, calibration, decision curves) with intended use | `references/clinical-decision-support/references/model_biomarker_evaluation.md` |
 | Document how a rule maps inputs to recommendations | Decision-logic traceability record | `references/clinical-decision-support/references/decision_logic_traceability.md` |
 | Plan survival or time-to-event evaluation | Survival analysis plan | `references/clinical-decision-support.md` |
