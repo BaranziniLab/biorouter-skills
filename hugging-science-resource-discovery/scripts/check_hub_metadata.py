@@ -11,10 +11,11 @@ Usage:
   python3 check_hub_metadata.py --selftest
 
 Exit status: 0 when no gate is blocked, 1 when at least one gate is blocked,
-2 for unreadable input. A warning does not change the status.
+2 for unreadable input or a record with no parseable file list. A warning does not change the status.
 """
 import argparse
 import json
+import re
 import sys
 
 PICKLE_EXT = (".bin", ".pt", ".pth", ".pkl", ".pickle", ".ckpt", ".joblib", ".npy", ".npz")
@@ -27,8 +28,33 @@ OPEN_LICENCES = {
 }
 
 
+SIBLING_REPR = re.compile(r"rfilename\s*=\s*(?:'([^']*)'|\"([^\"]*)\")")
+
+
 def files(rec):
-    return [s.get("rfilename", "") for s in rec.get("siblings") or [] if isinstance(s, dict)]
+    """File names from the siblings list. Accepts the API's dicts, bare name strings, and the
+    str() of a huggingface_hub RepoSibling object (what json.dumps(default=str) writes)."""
+    names = []
+    for s in rec.get("siblings") or []:
+        if isinstance(s, dict):
+            n = s.get("rfilename")
+        elif isinstance(s, str):
+            m = SIBLING_REPR.search(s)
+            n = (m.group(1) or m.group(2)) if m else s
+        else:
+            n = None
+        if n:
+            names.append(n)
+    return names
+
+
+def card_of(rec):
+    """Card header as a dict, from cardData or the library's card_data spelling."""
+    for key in ("cardData", "card_data"):
+        c = rec.get(key)
+        if isinstance(c, dict):
+            return c
+    return {}
 
 
 def tags_of(rec):
@@ -36,7 +62,7 @@ def tags_of(rec):
 
 
 def licence_of(rec):
-    card = rec.get("cardData") or {}
+    card = card_of(rec)
     lic = card.get("license")
     if isinstance(lic, list):
         lic = ", ".join(map(str, lic))
@@ -55,6 +81,8 @@ def check(rec, kind):
         out.append({"level": level, "gate": gate, "message": msg})
 
     names = files(rec)
+    if not names:
+        raise ValueError("no parseable siblings list (file names) in the record; the weights and loading-script gates cannot run. Save the JSON body of the Hub API response, or build siblings as [{'rfilename': ...}]")
     low = [n.lower() for n in names]
     rid = rec.get("id") or rec.get("modelId") or "(no id)"
     sha = rec.get("sha")
@@ -99,7 +127,7 @@ def check(rec, kind):
             add("blocked", "custom-code", "config declares auto_map, so loading needs trust_remote_code=True. Read every listed .py file at the pinned commit first; never set it for an unreviewed repository")
         elif code_files:
             add("warn", "custom-code", "repository carries code files (" + ", ".join(code_files[:4]) + "); do not execute them without review")
-        card = rec.get("cardData") or {}
+        card = card_of(rec)
         base = card.get("base_model") or [t.split(":")[-1] for t in tags_of(rec) if t.startswith("base_model:")]
         data = card.get("datasets") or [t.split(":", 1)[1] for t in tags_of(rec) if t.startswith("dataset:")]
         add("info" if base else "warn", "lineage", "base model: " + (str(base) if base else "not stated"))
@@ -112,7 +140,7 @@ def check(rec, kind):
         add("info" if data_files else "warn", "files", f"{len(data_files)} data file(s) listed")
         if any(l.endswith((".zip", ".tar", ".gz")) for l in low):
             add("warn", "archives", "archives present; hash them before extracting and extract into a folder you created for this purpose")
-        card = rec.get("cardData") or {}
+        card = card_of(rec)
         if not card:
             add("warn", "card", "no structured card metadata; provenance and consent cannot be assessed")
     add("info", "id", f"checked {rid}")
@@ -152,6 +180,19 @@ def selftest():
     ds = {"id": "x/data", "sha": "e" * 40, "cardData": {"license": "cc-by-4.0"},
           "siblings": [{"rfilename": "data.py"}, {"rfilename": "train.parquet"}]}
     assert any(r["gate"] == "loading-script" and r["level"] == "blocked" for r in check(ds, "dataset"))
+    # the library-object path: str(RepoSibling) entries and a card_data key
+    lib = {"id": "x/lib", "sha": "f" * 40, "card_data": {"license": "mit"},
+           "siblings": ["RepoSibling(rfilename='pytorch_model.bin', size=10, blob_id=None, lfs=None)"]}
+    assert any(r["gate"] == "weights" and r["level"] == "blocked" for r in check(lib, "model"))
+    assert not any(r["gate"] == "licence" and r["level"] == "blocked" for r in check(lib, "model"))
+    # no usable file list must refuse, not pass
+    for bad in ({"id": "x/none"}, {"id": "x/e", "siblings": [{"size": 1}, 7]}):
+        try:
+            check(bad, "model")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("an empty file list was accepted")
     print("selftest ok")
 
 
@@ -174,7 +215,11 @@ def main():
     except (OSError, ValueError) as e:
         print(f"cannot read {a.record}: {e}", file=sys.stderr)
         return 2
-    res = check(rec, a.kind)
+    try:
+        res = check(rec, a.kind)
+    except ValueError as e:
+        print(f"cannot check {a.record}: {e}", file=sys.stderr)
+        return 2
     if a.json:
         print(json.dumps(res, indent=2))
     else:

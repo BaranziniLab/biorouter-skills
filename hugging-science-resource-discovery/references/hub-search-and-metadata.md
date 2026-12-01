@@ -53,15 +53,29 @@ print(info.card_data)                # licence, base model, datasets, language, 
 print([(s.rfilename, s.size) for s in info.siblings])
 ```
 
-Dataset: `api.dataset_info("owner/name", files_metadata=True)`. Save the record you reviewed:
+Dataset: `api.dataset_info("owner/name", files_metadata=True)`. Save the record you reviewed. The
+simplest way is the JSON body of the anonymous API response, which is the shape the checker reads:
+
+```bash
+curl -s https://huggingface.co/api/models/owner/name > record.json     # datasets: /api/datasets/owner/name
+```
+
+If you built the record with the library, write an explicit dictionary. Do not dump `info.__dict__`
+with `default=str`: it turns each file entry into a string and the card into an unreadable object.
 
 ```python
 import json, pathlib
-pathlib.Path("record.json").write_text(json.dumps(info.__dict__, default=str, indent=2))
+record = {
+    "id": info.id, "sha": info.sha, "gated": info.gated, "private": info.private,
+    "tags": info.tags, "config": info.config or {},
+    "cardData": info.card_data.to_dict() if info.card_data else {},
+    "siblings": [{"rfilename": s.rfilename, "size": s.size} for s in info.siblings],
+}
+pathlib.Path("record.json").write_text(json.dumps(record, indent=2))
 ```
 
-(Or save the JSON body of the `https://huggingface.co/api/models/owner/name` response.) Then run
-`python3 scripts/check_hub_metadata.py record.json` (add `--kind dataset` for a dataset).
+Then run `python3 scripts/check_hub_metadata.py record.json` (add `--kind dataset` for a dataset).
+The checker exits 2 and says so when the record has no readable file list, rather than passing it.
 
 ## What to read on the card
 
