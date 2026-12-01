@@ -1,15 +1,17 @@
 ---
 name: reporting-quarto-authoring
 description: "Use when the user is explicitly working with Quarto, .qmd files, _quarto.yml, Quarto projects, or Quarto features such as callouts, cross-references, citations, Mermaid diagrams, extensions, websites, books, presentations, and reports. Also use for explicit migration from or comparison with R Markdown, bookdown, blogdown, xaringan, distill, or Jupyter notebooks to Quarto. Do not use for general R Markdown or related-format questions unless Quarto or migration to Quarto is explicitly mentioned."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Quarto
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "posit-dev/skills@9519594"
   upstream_path: "quarto/quarto-authoring"
-  upstream_licence: "MIT"
+  origin: "third-party"
+  credit: "From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Quarto Authoring

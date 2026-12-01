@@ -2,9 +2,11 @@ Upstream notice for this component. The bundle-level LICENSE-UPSTREAM lists ever
 
 Aperivue/medsci-skills (https://github.com/Aperivue/medsci-skills), commit 7e9d133, path skills/make-figures
 
-Changes for Biorouter (W21): Removed the external AI image generator and its invocation
+Changes for Biorouter (version 1.1.1): Removed the external AI image generator and its invocation
 instructions. Repaired references to unshipped files and moved official template downloads
-to the project directory. The upstream credit and licence below apply to the retained material.
+to the project directory. The template downloader now refuses an unknown set name and no
+longer exits with an error after a run that succeeded. The exemplar extractor writes to the
+project folder by default. The upstream credit and licence below apply to the retained material.
 
 MIT License
 

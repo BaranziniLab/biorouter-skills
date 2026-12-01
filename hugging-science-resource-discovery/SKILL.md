@@ -4,9 +4,10 @@ description: Find and evaluate Hugging Face scientific models, datasets, Spaces,
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
-  origin: native
-  upstream: "none (native rewrite, no upstream text copied)"
+  version: "1.1.1"
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from Scientific Agent Skills (K-Dense Inc.)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Hugging Science Resource Discovery
@@ -43,7 +44,7 @@ For each candidate resource, capture:
 
 - Use `scientific-machine-learning` for training/evaluation plans.
 - Use `drug-discovery-benchmarks`, `materials-informatics`, `geospatial-science`, or `biomedical-imaging-pathology` for domain-specific evaluation.
-- Use `citation-temporal-integrity` when model cards cite papers.
+- Use `claim-evidence-integrity` when model cards cite papers.
 - Use `replication-package-audit` before trusting published benchmark code.
 
 ## Selection Gates

@@ -9,6 +9,9 @@
 #   bash scripts/fetch_official_templates.sh                  # fetch all
 #   bash scripts/fetch_official_templates.sh prisma2020       # one target
 #   FORCE=1 bash scripts/fetch_official_templates.sh          # re-download
+#
+# Files go to templates/official/<set>/ under the current folder (the project root),
+# never into the skill folder. An unknown set name exits 64 before any download.
 set -uo pipefail
 
 DEST_ROOT="${PWD}/templates/official"
@@ -47,9 +50,20 @@ case "${WANT}" in
   consort2010) WANT=consort2025 ;;
   spirit2013) WANT=spirit2025 ;;
 esac
+case "${WANT}" in
+  all|prisma2020|consort2025|stard2015|spirit2025) ;;
+  *)
+    echo "Unknown template set: ${WANT}" >&2
+    echo "Use one of: all, prisma2020, consort2025, stard2015, spirit2025" >&2
+    exit 64
+    ;;
+esac
 FORCE="${FORCE:-0}"
 
-declare -a ok_list fail_list skip_list
+# Start empty: under set -u an array declared without a value reads as unset.
+ok_list=()
+fail_list=()
+skip_list=()
 
 for entry in "${TARGETS[@]}"; do
   IFS='|' read -r tid fname url <<<"${entry}"

@@ -1,15 +1,17 @@
 ---
 name: database-access-ontology-term-resolution
-description: "Resolves free-text scientific labels to ontology term IDs and validates existing CURIEs against the EBI Ontology Lookup Service (OLS4). Also looks up prefixes in Bioregistry, resolves compact identifiers via Identifiers.org, maps lab shorthand with ZOOMA, and builds Ontobee term pages. Use whenever an ontology identifier must be produced or checked - annotating tissue, cell type, disease, phenotype, assay, chemical, organism, sex, or developmental stage fields; preparing metadata for GEO, ENA, BioSamples, CELLxGENE, HCA, or ISA-Tab submission; auditing a metadata table of term IDs; checking whether a term is obsolete and what replaced it; or deciding HPO vs HP. Triggers include \"ontology term\", \"ontology ID\", \"CURIE\", \"controlled vocabulary\", \"UBERON\", \"CL:\", \"MONDO\", \"HPO\", \"EFO\", \"ChEBI\", \"NCBITaxon\", \"GO term\", \"PATO\", \"Zooma\", \"Bioregistry\", \"Identifiers.org\", \"Ontobee\", \"annotate this tissue/cell type/disease\", and any request to emit or verify an identifier shaped like PREFIX:0001234."
-license: Apache-2.0 AND MIT
+description: "Resolves free-text scientific labels to ontology term IDs and validates existing CURIEs against the EBI Ontology Lookup Service (OLS4). Also looks up prefixes in Bioregistry, resolves compact identifiers through Identifiers.org, maps lab shorthand with ZOOMA and builds Ontobee term pages. Use whenever an ontology identifier must be produced or checked: annotating tissue, cell type, disease, phenotype, assay, chemical, organism, sex or developmental stage fields; preparing GEO, ENA, BioSamples, CELLxGENE, HCA or ISA-Tab metadata; auditing a table of term IDs; checking whether a term is obsolete and what replaced it; or deciding HPO vs HP. Triggers include ontology term, ontology ID, CURIE, controlled vocabulary, UBERON, CL, MONDO, HPO, EFO, ChEBI, NCBITaxon, GO term, PATO, ZOOMA, Bioregistry, Identifiers.org, Ontobee, and any identifier shaped like PREFIX:0001234."
+license: MIT
 tool_type: python
 primary_tool: OLS4
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29"
   upstream_path: "skills/ontology-term-resolution"
-  upstream_licence: "MIT"
+  origin: "third-party"
+  credit: "From Scientific Agent Skills by K-Dense Inc. (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Ontology Term Resolution
@@ -207,6 +209,23 @@ ontology releases, so a live validation is evidence for that lookup date; preser
 response or exported mapping when an analysis must be reproduced. Fetch `GET https://www.ebi.ac.uk/ols4/api/ontologies/{ontology}` for `config.versionIri`,
 `config.version`, and `loaded`/`updated`; these may be null. A live OLS check does not validate
 against an archive’s pinned ontology release. Use that release and its validator for submission.
+
+## Version Compatibility
+
+The scripts need Python 3.11 or later and only the standard library, so there is nothing to
+install. They call live services: the OLS4 API at `https://www.ebi.ac.uk/ols4/api`, Bioregistry,
+Identifiers.org and ZOOMA. These services change response fields and load new ontology releases
+without notice, so record the lookup date and ontology version as described above. Read the
+options of `resolve_terms.py`, `validate_terms.py`, `lookup_prefix.py` and `map_terms.py` with
+`--help` before a large run. If a response lacks a field a script expects, report the error and
+leave the term unresolved; do not guess an ID.
+
+## Related Skills
+
+- `database-access/geo-data` - GEO series metadata, where sample characteristics need ontology terms
+- `database-access/sra-data` - SRA and ENA run metadata for the same samples
+- `database-access/uniprot-access` - protein accessions, GO annotations and cross-references
+- `single-cell/cell-annotation` - cell-type labels that map to Cell Ontology (CL) terms
 
 ## References
 

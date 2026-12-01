@@ -4,8 +4,7 @@ For a study whose claim is that **one model outperforms others** — several arc
 compared head-to-head on the same task — the sizing question is not single-model precision (Test 15
 for Dice, Test 1 for AUC) but **how many cases separate the models**. A study powered only to
 estimate each model's metric can still be too small to tell whether the ranking is real. This is the
-**size** counterpart to the fair-comparison **design** in
-`design-study/references/multi_model_comparison_design.md`; decide it before data collection.
+**size** counterpart to the fair-comparison **design** (the upstream `design-study` guide is not shipped here); decide it before data collection.
 
 ## Why single-model precision under-sizes a comparison
 
@@ -137,7 +136,7 @@ the multiplicity handling.
 
 ## Cross-links
 
-The fair-comparison design the size serves → `design-study/references/multi_model_comparison_design.md`;
+The fair-comparison design the size serves → settle it by hand (the upstream `design-study` guide is not shipped here);
 the single-metric precision + one A-vs-B Dice contrast → `segmentation_metric_sample_size.md`;
 reader-in-the-loop (AI-vs-reader) sizing → `mrmc_reader_study_sample_size.md` (Test 14); presenting the
 result → `make-figures` `exemplar_plots/model_comparison_leaderboard.md` + `analyze-stats`

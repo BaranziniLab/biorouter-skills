@@ -202,4 +202,4 @@ lesson exists to prevent.
 - `critic_rubrics/flow_diagram.md` — extended critic checklist (rounds T=1…3)
 - `design_principles.md` — communication-first design strategies
 - `figure_specs.md` — journal-specific dimensions and DPI
-- `flow_diagram_recipe.md` — YAML schema and fixed style
+- `flow_diagram_recipe.md`: YAML schema and fixed style

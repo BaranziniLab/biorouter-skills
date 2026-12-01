@@ -1,0 +1,151 @@
+# Provenance and credits: Structural Biology
+
+<!-- Generated from catalog.json by scripts/render-readme.mjs. Do not edit by hand. -->
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+## Sources
+
+| Source | Commit or version | Licence | Credit and people | Use and what | Files | Via |
+|---|---|---|---|---|---|---|
+| [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `structural-biology` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: structural-biology at d91ed3d, as this item's README.md, alphafold-predictions/SKILL.md, alphafold-predictions/examples/download_alphafold.py and 38 more files | `README.md`, `alphafold-predictions/SKILL.md`, `alphafold-predictions/examples/download_alphafold.py`, `alphafold-predictions/usage-guide.md`, `binding-site-detection/SKILL.md`, `binding-site-detection/examples/detect_pockets.py`, `binding-site-detection/usage-guide.md`, `geometric-analysis/SKILL.md`, `geometric-analysis/examples/measure_distance.py`, `geometric-analysis/examples/relative_sasa.py`, `geometric-analysis/examples/superimpose.py`, `geometric-analysis/usage-guide.md`, `interface-analysis/SKILL.md`, `interface-analysis/examples/interface_bsa.py`, `interface-analysis/usage-guide.md`, `modern-structure-prediction/SKILL.md`, `modern-structure-prediction/examples/compare_predictions.py`, `modern-structure-prediction/examples/esmfold_api.py`, `modern-structure-prediction/usage-guide.md`, `structure-io/SKILL.md`, `structure-io/examples/download_structure.py`, `structure-io/examples/extract_chain.py`, `structure-io/examples/parse_pdb.py`, `structure-io/usage-guide.md`, `structure-modification/SKILL.md`, `structure-modification/examples/modify_bfactor.py`, `structure-modification/examples/remove_water.py`, `structure-modification/examples/transform_coords.py`, `structure-modification/usage-guide.md`, `structure-navigation/SKILL.md`, `structure-navigation/examples/enumerate_disorder.py`, `structure-navigation/examples/extract_sequence.py`, `structure-navigation/examples/find_ligands.py`, `structure-navigation/examples/iterate_structure.py`, `structure-navigation/usage-guide.md`, `structure-preparation/SKILL.md`, `structure-preparation/examples/prepare_structure.py`, `structure-preparation/usage-guide.md`, `structure-validation/SKILL.md`, `structure-validation/examples/validate_structure.py`, `structure-validation/usage-guide.md` |  |
+
+Changes for Biorouter: Written for Biorouter: protein-language-models/SKILL.md and protein-language-models/usage-guide.md. Of 3012 lines taken from its sources, 3012 are kept unchanged and 0 changed; 28 lines are written for Biorouter. Version 1.1.1 edits protein-language-models/SKILL.md to link the shipped structure prediction components.
+
+Maintained in this repository: the copy is not resynced from its source.
+
+## Written for Biorouter
+
+### alphafold-predictions (`structural-biology-alphafold-predictions`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/alphafold-predictions`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### binding-site-detection (`structural-biology-binding-site-detection`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/binding-site-detection`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### geometric-analysis (`pdb-geometric-analysis`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/geometric-analysis`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### interface-analysis (`structural-biology-interface-analysis`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/interface-analysis`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### modern-structure-prediction (`structural-biology-modern-structure-prediction`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/modern-structure-prediction`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### molecular-docking-diffdock (`structural-biology-molecular-docking-diffdock`)
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from Scientific Agent Skills (K-Dense Inc.).
+
+Written by the Baranzini Lab. The sources below shaped its design; none of their text or code is included.
+
+Licence: Apache-2.0. Status: merged into `chemoinformatics/ml-docking-rescoring`. Its content now lives in `chemoinformatics/ml-docking-rescoring/references/molecular-docking-diffdock.md`.
+
+Ideas from [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills), a skill by K-Dense Inc. (MIT): the choice of library and the scope of the guide, from its diffdock skill. Ideas only, no text or code taken: read on 2026-11-27: no copied outside text; the pairing to the K-Dense skill rests on names and dates. Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
+
+### protein-language-models (`structural-biology-protein-language-models`)
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
+
+Original work of the Baranzini Lab.
+
+Licence: Apache-2.0. Status: active.
+
+References: [ESM](https://github.com/facebookresearch/esm), by Alexander Rives, Zeming Lin and colleagues, Meta FAIR. Note: which esm package is meant (the archived fair-esm, MIT, or the newer esm) is not pinned.
+
+### structure-io (`pdb-structure-io`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/structure-io`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### structure-modification (`pdb-structure-modification`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/structure-modification`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### structure-navigation (`pdb-structure-navigation`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/structure-navigation`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### structure-preparation (`structural-biology-structure-preparation`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/structure-preparation`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### structure-validation (`structural-biology-structure-validation`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:structural-biology/structure-validation`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+## Contributors
+
+- Wanjun Gu, Baranzini Lab, UCSF: packaged it for Biorouter
+
+## Licences
+
+The archive's LICENSE file is the Apache License 2.0; it covers Biorouter's own text in this folder. Copyright 2026 Baranzini Lab, University of California, San Francisco.
+The item as a whole is licensed under Apache-2.0 AND MIT.
+The copyright lines and licence texts of its sources are in LICENSE-UPSTREAM.
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.

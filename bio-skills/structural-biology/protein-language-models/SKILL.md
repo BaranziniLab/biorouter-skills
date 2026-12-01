@@ -1,13 +1,15 @@
 ---
 name: structural-biology-protein-language-models
 description: Use protein language models such as ESM-style embeddings for sequence representation, variant effect scoring, remote homology, structure-aware annotation, and downstream ML features. Use when a protein sequence task benefits from learned embeddings rather than only alignment or motif rules.
-license: Apache-2.0 AND MIT
+license: Apache-2.0
 tool_type: python
 primary_tool: esm
 user-invocable: false
 metadata:
-  version: "1.1.0"
-  source: "Biorouter original"
+  version: "1.1.1"
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Protein Language Models
@@ -38,6 +40,7 @@ Use this skill for protein sequence representation and variant prioritization wi
 
 ## Related Skills
 
-- `structural-biology/protein-structure-prediction`
+- `structural-biology/modern-structure-prediction`
+- `structural-biology/alphafold-predictions`
 - `sequence-io`
 - `comparative-genomics/ortholog-inference`
