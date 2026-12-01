@@ -66,12 +66,29 @@ def _not_run(check: str, reason: str) -> int:
 def _svg_text(source: str) -> list[str]:
     """Return the text of every <text> element, without parsing XML.
 
-    A regular expression is used on purpose: it needs no XML entity expansion,
-    so a hostile file cannot make this check consume memory.
+    The scan is linear: it uses str.find from the end of the previous element,
+    so an unclosed <text> tag costs one search and ends the scan. There is no
+    XML entity expansion, so a hostile file cannot make this check consume
+    memory through entities either.
     """
+    lowered = source.lower()
     pieces = []
-    for match in re.finditer(r"<text\b[^>]*>(.*?)</text\s*>", source, re.S | re.I):
-        inner = re.sub(r"<[^>]+>", " ", match.group(1))
+    pos = 0
+    while True:
+        start = lowered.find("<text", pos)
+        if start < 0:
+            break
+        after = start + 5
+        if after < len(lowered) and (lowered[after].isalnum() or lowered[after] in "_-:"):
+            pos = after  # <textPath> and similar are not <text>
+            continue
+        open_end = lowered.find(">", after)
+        if open_end < 0:
+            break
+        close = lowered.find("</text", open_end + 1)
+        if close < 0:
+            break
+        inner = re.sub(r"<[^>]+>", " ", source[open_end + 1 : close])
         inner = (
             inner.replace("&amp;", "&")
             .replace("&lt;", "<")
@@ -80,6 +97,7 @@ def _svg_text(source: str) -> list[str]:
             .replace("&apos;", "'")
         )
         pieces.append(inner)
+        pos = close + 6
     return pieces
 
 
