@@ -12,39 +12,18 @@ Citation management follows a systematic process:
 
 **Goal**: Find relevant papers using academic search engines.
 
-#### Google Scholar Search
+#### OpenAlex Search
 
-Google Scholar provides the most comprehensive coverage across disciplines.
+Use the OpenAlex API for interdisciplinary discovery. Combine a specific query
+with a year range when the topic changes quickly.
 
-**Basic Search**:
 ```bash
-# Search for papers on a topic
-python scripts/search_google_scholar.py "CRISPR gene editing" \
-  --limit 50 \
-  --output results.json
-
-# Search with year filter
-python scripts/search_google_scholar.py "machine learning protein folding" \
+python scripts/search_openalex.py "machine learning protein folding" \
   --year-start 2020 \
   --year-end 2024 \
   --limit 100 \
   --output ml_proteins.json
 ```
-
-**Advanced Search Strategies** (see `references/google_scholar_search.md`):
-- Use quotation marks for exact phrases: `"deep learning"`
-- Search by author: `author:LeCun`
-- Search in title: `intitle:"neural networks"`
-- Exclude terms: `machine learning -survey`
-- Use citation counts to inspect the retrieved sample, not as a global Scholar sort
-- Filter by date ranges to get recent work
-
-**Best Practices**:
-- Use specific, targeted search terms
-- Include key technical terms and acronyms
-- Filter by recent years for fast-moving fields
-- Check "Cited by" to find seminal papers
-- Export top results for further analysis
 
 #### PubMed Search
 
@@ -222,12 +201,9 @@ parallel-cli search "crossref DOI metadata FIRST_AUTHOR TITLE" \
   -o sources/search_crossref_CITATIONKEY.json
 ```
 
-**Option D — Search Google Scholar** (fallback for hard-to-find papers):
-```bash
-parallel-cli search "google scholar FIRST_AUTHOR TITLE YEAR complete citation" \
-  --json --max-results 10 \
-  -o sources/search_scholar_CITATIONKEY.json
-```
+**Option D — Manual browser lookup** for hard-to-find papers. Ask the person
+to look up the author and title in Google Scholar and open the publisher or
+repository record to verify the citation.
 
 #### Step 3: Update BibTeX Entries
 

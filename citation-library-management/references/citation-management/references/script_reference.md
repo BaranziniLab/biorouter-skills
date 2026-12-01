@@ -1,7 +1,7 @@
 # Bundled Script Reference
 
 Purpose, arguments, and usage examples for each script in `scripts/`:
-`search_openalex.py`, `search_pubmed.py`, `search_google_scholar.py`,
+`search_openalex.py`, `search_pubmed.py`,
 `extract_metadata.py`, `validate_citations.py`, `format_bibtex.py`, and
 `doi_to_bibtex.py`.
 
@@ -46,41 +46,6 @@ python scripts/search_openalex.py "CRISPR gene editing" \
 ```
 
 Set `OPENALEX_API_KEY` for your account budget; it is sent in the Authorization header. `OPENALEX_EMAIL`/`--email` supplies optional contact information. The client uses the supported 100-record page limit and exits with an error if any requested page fails, preventing a partial bibliography from being reported as complete.
-
-### search_google_scholar.py
-
-Search Google Scholar and export results.
-
-**Features**:
-- Optional unofficial `scholarly` scraper; Google offers no bulk API
-- Pagination support
-- Year range filtering
-- Export to JSON or BibTeX
-- Citation count information
-
-**Usage**:
-```bash
-# Basic search
-python scripts/search_google_scholar.py "quantum computing"
-
-# Advanced search with filters
-python scripts/search_google_scholar.py "quantum computing" \
-  --year-start 2020 \
-  --year-end 2024 \
-  --limit 100 \
-  --sort-by citations \
-  --output quantum_papers.json
-
-# Export directly to BibTeX
-python scripts/search_google_scholar.py "machine learning" \
-  --limit 50 \
-  --format bibtex \
-  --output ml_papers.bib
-```
-
-`--sort-by citations` sorts only the retrieved sample; it is not a global
-Google Scholar sort. Year bounds are passed to `scholarly.search_pubs`.
-Blocked/failed searches return no bibliography.
 
 ### search_pubmed.py
 
