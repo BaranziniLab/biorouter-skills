@@ -109,6 +109,9 @@ INVALID = [
     ("unit not an object", mutate("evaluation.units", [1])),
     ("bad overlap word", mutate("overlap.person_in_development", "maybe")),
     ("bad sex", mutate("person.sex", "unknown")),
+    ("huge int scoreability_r", mutate("harmonisation.scoreability_r", 10 ** 400)),
+    ("huge int stability", mutate("ancestry.stability", 10 ** 400)),
+    ("huge int unit null", mutate("evaluation.units.0.null", 10 ** 400)),
 ]
 for label, doc in INVALID:
     out = gate.decide(doc)
