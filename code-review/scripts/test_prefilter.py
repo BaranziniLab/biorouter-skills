@@ -198,6 +198,24 @@ class Behaviour(unittest.TestCase):
         self.assertTrue(any(s["file"].endswith("__pycache__") for s in result["skipped"]))
         self.assertEqual(pf.exit_code(result), 0)
 
+    def test_nothing_read_is_not_a_clean_run(self):
+        for name, body in ((".env", "KEY=1\n"), ("d.csv", "a,b\n1,2\n")):
+            self.write(name, body)
+            path = os.path.join(self.root, name)
+            result = pf.run([path], pf.load_rules())
+            self.assertEqual(result["files_read"], 0)
+            self.assertEqual(pf.exit_code(result), 3, name)
+        link = os.path.join(self.root, "lnk")
+        os.symlink(os.path.join(self.root, "d.csv"), link)
+        self.assertEqual(pf.exit_code(pf.run([link], pf.load_rules())), 3)
+
+    def test_a_named_file_that_was_skipped_is_not_clean_even_beside_a_read_file(self):
+        self.write("a.py", "x = 1\n")
+        self.write(".env", "KEY=1\n")
+        result = pf.run([os.path.join(self.root, "a.py"), os.path.join(self.root, ".env")], pf.load_rules())
+        self.assertEqual(result["files_read"], 1)
+        self.assertEqual(pf.exit_code(result), 3)
+
     def test_exit_codes_and_clean_run(self):
         self.write("a.py", "print('hello')\n")
         self.assertEqual(pf.exit_code(pf.run([self.root], pf.load_rules())), 0)

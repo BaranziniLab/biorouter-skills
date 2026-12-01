@@ -27,10 +27,12 @@ large, binary, unreadable, a line that was too long, a file that ran out of
 time. "Nothing found" is only worth anything when "not checked" is zero, and
 the exit code says so.
 
-Exit codes: 0 read everything, no candidate; 1 at least one candidate;
-2 usage error or unreadable rules file; 3 no candidate, but something was not
-checked, including a dependency or environment folder (node_modules, venv,
-renv and the like) that was left unread. Every folder left out is listed as
+Exit codes: 0 read at least one file and everything asked for, no candidate;
+1 at least one candidate; 2 usage error or unreadable rules file; 3 no
+candidate, but something was not checked: a limit was hit, a dependency or
+environment folder (node_modules, venv, renv and the like) was left unread,
+a path the caller named was skipped (a credential file, a data file, a symbolic
+link), or no file was read at all. Every folder left out is listed as
 skipped.
 
 Standard library only; Python 3.8 or later.
@@ -241,8 +243,11 @@ def scan_text(text, kind, rules, max_line, deadline, label):
 
 def run(paths, rules, kind_override=None, max_bytes=1000000, seconds=5.0, max_line=2000):
     result = {"files_read": 0, "candidates": [], "not_checked": [], "skipped": []}
+    named = set(paths)
     for path, reason in walk(paths):
         if reason:
+            if path in named:
+                result["named_skipped"] = result.get("named_skipped", 0) + 1
             result["skipped"].append({"file": path, "reason": reason})
             continue
         try:
@@ -283,6 +288,8 @@ def exit_code(result):
     if result["not_checked"]:
         return 3
     if any(item["reason"].endswith(": may hold code") for item in result["skipped"]):
+        return 3
+    if result.get("named_skipped") or (result["files_read"] == 0 and result["skipped"]):
         return 3
     return 0
 
