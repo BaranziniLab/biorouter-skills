@@ -112,15 +112,15 @@ No ACM template is bundled. Use the official ACM Master Article Template and the
 
 Elsevier documents the `elsarticle` class and provides separate CAS single- and double-column templates. The exact journal's Guide for Authors determines word limits, article structure, reference style, highlights, graphical abstracts, and whether PDF-only initial submission is accepted.
 
-Bundled examples:
+No Elsevier class, example or bibliography style file is bundled in this skill. They are published under the LaTeX Project Public License, and this catalog bundles no publisher class or `.bst` file. Download the current `elsarticle` bundle from CTAN and keep it in your own working folder. It holds three example files, one for each citation mode:
 
-| File | Citation mode | Matching bibliography style |
+| Example in the CTAN bundle | Citation mode | Matching bibliography style |
 |---|---|---|
-| `assets/journals/elsarticle-template-num.tex` | numeric | `elsarticle-num.bst` |
-| `assets/journals/elsarticle-template-num-names.tex` | numeric with author names | `elsarticle-num-names.bst` |
-| `assets/journals/elsarticle-template-harv.tex` | author-year | `elsarticle-harv.bst` |
+| `elsarticle-template-num.tex` | numeric | `elsarticle-num.bst` |
+| `elsarticle-template-num-names.tex` | numeric with author names | `elsarticle-num-names.bst` |
+| `elsarticle-template-harv.tex` | author-year | `elsarticle-harv.bst` |
 
-The six bundled Elsevier files match the official CTAN `elsarticle` 3.5 bundle (2026-01-09); their LPPL notices are preserved. `elsarticle-num-names.bst` supports author names with numeric citations; sorting and compression are separate natbib options. The plain numeric style does not provide author metadata for `\citet`; use the numeric-with-names style when textual author citations are required. The current upstream sample repeats the label `fig1` for a table and figure: assign unique labels in your working copy. The class itself is not bundled. Compile with the current class and target journal settings. Elsevier Editorial Manager requires source files at one folder level; confirm journal upload item types, and include a compiled PDF when permitted.
+`elsarticle-num-names.bst` supports author names with numeric citations; sorting and compression are separate natbib options. The plain numeric style does not provide author metadata for `\citet`; use the numeric-with-names style when textual author citations are required. A past release of the upstream sample repeated the label `fig1` for a table and a figure, so give your own labels unique names. Compile with the current class and the target journal's settings. Elsevier Editorial Manager requires source files at one folder level; confirm journal upload item types, and include a compiled PDF when permitted.
 
 Official package: https://ctan.org/pkg/elsarticle
 
@@ -184,7 +184,6 @@ Only these journal-oriented assets are present:
 - `assets/journals/nature_article.tex`
 - `assets/journals/plos_one.tex`
 - `assets/journals/neurips_article.tex`
-- three Elsevier `elsarticle` examples and their `.bst` files
 
 If a template is not in this list, obtain it from the official source. Do not invent a relative asset path.
 

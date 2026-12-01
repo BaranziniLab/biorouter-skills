@@ -5,11 +5,13 @@ SKILL.md is Biorouter-original text, Copyright 2026 Baranzini Lab, University of
 California, San Francisco, licensed under the Apache License, Version 2.0.
 
 The folders and guides under references/ are adapted from the upstream projects
-below. Each upstream SKILL.md became references/<name>.md: its frontmatter was
-replaced by an attribution note, its citation and related-skill sections were
-removed, and its relative paths were rewritten to start at the skill root. Other
-files were copied unchanged unless a line below says otherwise. Files listed as
-excluded were not copied.
+below. For the two K-Dense sources, each upstream SKILL.md became
+references/<name>.md: its frontmatter was replaced by an attribution note, its
+citation and related-skill sections were removed, and its relative paths were
+rewritten to start at the skill root. Other files were copied unchanged unless a
+line below says otherwise. Files listed as excluded were not copied. The two
+other MIT sources (Wentor AI, Regis A. Ely) were rewritten in Biorouter's words,
+as the lines for them say.
 
 - references/scholar-evaluation.md and references/scholar-evaluation/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/scholar-evaluation
@@ -23,6 +25,23 @@ excluded were not copied.
   Excluded: assets/journals/elsarticle-*
   Also changed: the six Elsevier elsarticle files (LPPL) were not copied
 
+- references/journal-metrics-and-legitimacy.md
+  Source: https://github.com/wentorai/research-plugins/tree/bf44b3cd617fa94c8a1b254c5d1987142ca3d631/skills/literature/metadata/journal-metrics-guide
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Wentor AI
+  Changes: rewritten in Biorouter's words from the upstream SKILL.md; the metric table was re-checked and shortened, the code examples were dropped, the advice to check Beall's list was replaced (that list stopped in 2017), and the legitimacy and hijacked-journal checks were added.
+
+- references/venue-shortlist.md
+  Source: https://github.com/regisely/superpapers/tree/805a9a7369d57f01b67732645175ad0b7a8a3f23/skills/journal-selection
+  Licence: MIT
+  Copyright: Copyright (c) 2025 Regis A. Ely
+  Changes: rewritten in Biorouter's words from the upstream SKILL.md; extended with a policy-blocker step, a fallback order and biomedical notes.
+
+Written for Biorouter, with ideas only from a noncommercial source (no text or code taken):
+  references/desk-reject-triage.md, references/blind-review-residue.md and scripts/blind_residue_scan.py
+  were shaped by the idea of a fixed set of blind-review residue checks and by a grouping of
+  desk-rejection causes in Imbad0202/academic-research-skills-codex (CC BY-NC 4.0, Copyright (c) 2026 Cheng-I Wu).
+
 Attribution requested by upstream authors:
   Scientific Agent Skills: Kassis, T., Agarwal, V., He, Y., Patel, D., and Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065.
 
@@ -31,6 +50,54 @@ MIT licence (applies to: scholar-evaluation, venue-templates)
 ------------------------------------------------------------
 
 Copyright (c) 2025 K-Dense Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: journal-metrics-guide, rewritten)
+------------------------------------------------------------
+
+Copyright (c) 2026 Wentor AI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: journal-selection, rewritten)
+------------------------------------------------------------
+
+Copyright (c) 2025 Regis A. Ely
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
