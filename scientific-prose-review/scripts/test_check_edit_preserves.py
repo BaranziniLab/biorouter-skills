@@ -268,6 +268,11 @@ class ClaimStrength(unittest.TestCase):
         r = c.check(a, b)
         self.assertEqual([f["kind"] for f in r["findings"] if f["category"] == "claim"], ["added"])
 
+    def test_short_sentence_with_single_letter_variables_is_an_upgrade(self):
+        r = check("X is associated with Y (p < 0.05) [1-3].", "X causes Y (p < 0.05) [1,2,3].")
+        self.assertTrue(any(f["category"] == "claim" and f["kind"] == "upgraded" and f["severity"] == "error" for f in r["findings"]), r)
+        self.assertEqual(r["status"], 1)
+
     def test_hedged_cause_to_plain_cause(self):
         r = c.check("Salt may cause swelling.", "Salt causes swelling.")
         self.assertEqual(len([f for f in r["findings"] if f["kind"] == "upgraded"]), 1)

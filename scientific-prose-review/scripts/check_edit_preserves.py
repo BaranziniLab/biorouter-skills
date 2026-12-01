@@ -452,6 +452,13 @@ def content_words(sentence):
     return set(w for w in re.findall(r"[a-z][a-z0-9-]{2,}", sentence.lower()))
 
 
+def all_tokens(sentence):
+    """Every word, single letter and digit run of a raw sentence. A sentence
+    made of variables and numbers has no content words, so this is the
+    fallback for pairing it with its original."""
+    return set(re.findall(r"[a-z0-9]+", sentence.lower()))
+
+
 class SentenceIndex(object):
     """Finds the original sentence an edited sentence most resembles.
 
@@ -461,8 +468,9 @@ class SentenceIndex(object):
 
     COMMON = 200
 
-    def __init__(self, sentences):
-        self.words = [content_words(x) for x in sentences]
+    def __init__(self, sentences, words_of=content_words):
+        self.words_of = words_of
+        self.words = [words_of(x) for x in sentences]
         self.exact = {}
         self.postings = {}
         for i, x in enumerate(sentences):
@@ -474,7 +482,7 @@ class SentenceIndex(object):
         hit = self.exact.get(collapse(sentence).lower())
         if hit is not None:
             return hit, 1.0
-        words = content_words(sentence)
+        words = self.words_of(sentence)
         if not words:
             return None, 0.0
         votes = Counter()
@@ -510,11 +518,18 @@ def strength_findings(orig_masked, orig_raw, edit_masked, edit_raw):
     orig_s = split_sentences(orig_masked, orig_raw)
     edit_s = split_sentences(edit_masked, edit_raw)
     index = SentenceIndex([m for m, _ in orig_s])
+    token_index = SentenceIndex([r for _, r in orig_s], all_tokens)
     findings = []
     threshold = 0.3
     for e_sent, e_raw in edit_s:
         e_rung, e_name, e_cue, e_hedged = sentence_strength(e_sent)
         idx, score = index.best(e_sent)
+        if idx is None or score < threshold:
+            # Short sentences of variables, numbers and citation keys share
+            # no content word with their original; pair them by raw tokens.
+            t_idx, t_score = token_index.best(e_raw)
+            if t_idx is not None and t_score >= 0.5 and len(all_tokens(e_raw) & token_index.words[t_idx]) >= 3:
+                idx, score = t_idx, threshold
         if idx is None or score < threshold:
             if e_rung >= 3:
                 findings.append(
