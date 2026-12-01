@@ -237,13 +237,14 @@ predict(res)
 
 ### Interpretation Guidelines
 
-```r
-# I-squared interpretation:
-# 0-25%: Low heterogeneity
-# 25-50%: Moderate heterogeneity
-# 50-75%: Substantial heterogeneity
-# >75%: Considerable heterogeneity
+Report I² and τ² with the effect scale and uncertainty. Interpret them alongside the
+number of studies, their precision, and variation in the direction and magnitude of the
+effects. I² describes relative inconsistency and can be unstable with few studies. τ²
+estimates between-study variance on the model's scale. For a random-effects analysis,
+report a prediction interval when the model and evidence support one, and explain its
+limitations when heterogeneity is poorly estimated.
 
+```r
 # Create heterogeneity summary
 het_summary <- data.frame(
   Statistic = c("Q", "df", "p-value", "I²", "τ²", "τ"),
@@ -639,23 +640,31 @@ het_table <- data.frame(
 
 ### PRISMA Flow Diagram
 
-```r
-library(PRISMAstatement)
+Select the [official PRISMA 2020 flow template](https://www.prisma-statement.org/prisma-2020-flow-diagram)
+according to whether the review is new or an update and whether it searched sources beyond
+databases and registers. Fill it with reconciled counts from the screening and retrieval logs.
+Use report-to-study links to count unique included studies. See the
+[PRISMA 2020 explanation, item 16a](https://www.bmj.com/content/372/bmj.n160).
 
-prisma_flow <- prisma(
-  found = 1000,
-  found_other = 50,
-  no_dupes = 800,
-  screened = 800,
-  screen_exclusions = 600,
-  full_text = 200,
-  full_text_exclusions = 150,
-  qualitative = 50,
-  quantitative = 45
-)
+In this synthetic example of a new review with database and register searches, each record
+that advances from title and abstract screening maps to one distinct report.
 
-prisma_flow
-```
+| Flow entry | Count | Reconciliation |
+| --- | ---: | --- |
+| Records identified | 120 | 110 from databases + 10 from registers |
+| Records removed before screening | 20 | 18 duplicates + 2 removed for other documented reasons |
+| Records screened | 100 | 120 − 20 |
+| Records excluded during title and abstract screening | 70 | Count from screening decisions |
+| Reports sought | 30 | 100 − 70 in this example |
+| Reports not retrieved | 4 | Count from the retrieval log |
+| Reports assessed for eligibility | 26 | 30 − 4 |
+| Reports excluded after assessment | 16 | 9 ineligible designs + 7 ineligible outcomes, one primary reason per report |
+| Reports of included studies | 10 | 26 − 16 |
+| Studies included | 8 | Unique study IDs linked to the 10 included reports |
+
+When the mapping from screened records to reports differs, reconcile it explicitly using
+the IDs. For a review with other sources or with previously included studies, fill the
+applicable branches and reconcile the review totals from the report and study IDs.
 
 ## Key Packages Summary
 
@@ -669,7 +678,6 @@ prisma_flow
 | clubSandwich | Cluster-robust standard errors |
 | mada | Diagnostic test accuracy meta-analysis |
 | brms | Bayesian meta-analysis |
-| PRISMAstatement | PRISMA flow diagrams |
 
 ## Best Practices
 

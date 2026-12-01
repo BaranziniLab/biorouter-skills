@@ -24,11 +24,6 @@ manual alternatives in the PubMed reference are illustrative, not used by the
 bundled client. NCBI E-utilities limits are 3 requests/s without a key or 10/s
 with a key; account for other processes sharing the same IP/key.
 
-Google Scholar has no supported bulk API. `scholarly.search_pubs` is an unofficial
-iterator with `year_low`/`year_high`; `--sort-by citations` only sorts the returned
-sample. Google caps displayed results at 1,000 per query. Follow robots.txt and
-stop on blocking. Proxy support is optional and was not exercised.
-
 ## Verification evidence and limits
 
 Credential-free read-only smoke checks on 2026-09-30 returned HTTP 200 and the
@@ -40,7 +35,7 @@ These checks confirm those responses at that time, not uptime or bulk coverage.
 
 Regression tests mock pagination failures, missing PubMed batches, arXiv error
 feeds/pacing, DOI transport failures, numeric PMC IDs, and CLI input contracts.
-Authenticated quota handling, Scholar/proxies, arbitrary publisher-page metadata,
+Authenticated quota handling, arbitrary publisher-page metadata,
 Zotero exports, and all illustrative search queries were not exercised live.
 
 ## Official sources
@@ -51,5 +46,4 @@ Zotero exports, and all illustrative search queries were not exercised live.
 - [Crossref REST API](https://github.com/CrossRef/rest-api-doc), [current rate-limit distinction](https://community.crossref.org/t/refining-rest-api-limits-for-improved-stability-and-reliability/16137), and [content negotiation](https://www.crossref.org/documentation/retrieve-metadata/content-negotiation/).
 - [DataCite public API](https://support.datacite.org/docs/rest-api) and [singleton schema](https://support.datacite.org/docs/api-get-doi).
 - [arXiv API manual](https://info.arxiv.org/help/api/user-manual.html) and [usage limits](https://info.arxiv.org/help/api/tou.html).
-- [Google Scholar Help](https://scholar.google.com/intl/en/scholar/help.html) and [scholarly API](https://scholarly.readthedocs.io/en/stable/scholarly_user.html).
 - [Pyzotero export types and pagination](https://pyzotero.readthedocs.io/en/latest/).
