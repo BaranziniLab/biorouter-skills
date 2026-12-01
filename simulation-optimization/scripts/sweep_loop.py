@@ -147,8 +147,13 @@ def run_once(cfg, params, split, seed, out_dir, run_id):
 
 
 def evaluate(cfg, log, out_dir, params, design_id, phase, splits):
-    """Run every seed on every split not already in the log. Return (mean, [values], failed)."""
-    vals, failed = [], False
+    """Run every seed on every split not already in the log.
+
+    Return (mean, [values], failed, crashed). failed is true for any crash, timeout, parse
+    failure or constraint violation. crashed is true only for a run that points at the harness
+    (a non-ok status); a constraint violation is a design that is simply not an improvement.
+    """
+    vals, failed, crashed = [], False, False
     for split in splits:
         for seed in cfg["seeds"]:
             row = log.done(params, split, seed)
@@ -159,11 +164,13 @@ def evaluate(cfg, log, out_dir, params, design_id, phase, splits):
                            params=design_key(params), status=status,
                            metric="" if metric is None else repr(metric), feasible=feasible, seconds=secs)
                 log.add(row)
-            if row["status"] != "ok" or row["feasible"] != "yes" or row["metric"] == "":
+            if row["status"] != "ok":
+                failed = crashed = True
+            elif row["feasible"] != "yes" or row["metric"] == "":
                 failed = True
             else:
                 vals.append(float(row["metric"]))
-    return (statistics.fmean(vals) if vals and not failed else None), vals, failed
+    return (statistics.fmean(vals) if vals and not failed else None), vals, failed, crashed
 
 
 def better(cfg, new, old, min_delta):
@@ -186,7 +193,7 @@ def sweep(cfg_path):
     # Step 0: the baseline, first, on the tuning splits.
     base = dict(cfg["baseline"])
     best, best_val = dict(base), None
-    base_mean, base_vals, base_failed = evaluate(cfg, log, out_dir, base, 0, "baseline", cfg["tune_splits"])
+    base_mean, base_vals, base_failed, _ = evaluate(cfg, log, out_dir, base, 0, "baseline", cfg["tune_splits"])
     if base_failed or base_mean is None:
         raise SystemExit("baseline failed or was infeasible; fix the program, the parser or the baseline before searching")
     best_val = base_mean
@@ -217,15 +224,18 @@ def sweep(cfg_path):
                     break
                 seen.add(k)
                 designs += 1
-                mean, vals, failed = evaluate(cfg, log, out_dir, cand, designs, "search", cfg["tune_splits"])
-                if failed:
+                mean, vals, failed, crashed = evaluate(cfg, log, out_dir, cand, designs, "search", cfg["tune_splits"])
+                if crashed:
                     crashes += 1
                     since_gain += 1
                     if crashes >= 3:
-                        stop = "harness suspect: 3 failed designs in a row"
+                        stop = "harness suspect: 3 crashed, timed-out or unparsed designs in a row"
                         break
                     continue
                 crashes = 0
+                if failed:      # a constraint violation: never an improvement, not a harness fault
+                    since_gain += 1
+                    continue
                 if better(cfg, mean, best_val, cfg.get("min_delta", 0.0)):
                     best, best_val, since_gain, changed = cand, mean, 0, True
                 else:
@@ -234,8 +244,8 @@ def sweep(cfg_path):
                 break
 
     # Held-out check: baseline and best, same seeds, splits the search never saw.
-    h_base, hb_vals, hb_failed = evaluate(cfg, log, out_dir, base, 0, "heldout", cfg["heldout_splits"])
-    h_best, hv_vals, hv_failed = evaluate(cfg, log, out_dir, best, designs, "heldout", cfg["heldout_splits"])
+    h_base, hb_vals, hb_failed, _ = evaluate(cfg, log, out_dir, base, 0, "heldout", cfg["heldout_splits"])
+    h_best, hv_vals, hv_failed, _ = evaluate(cfg, log, out_dir, best, designs, "heldout", cfg["heldout_splits"])
     sd = statistics.stdev(base_vals) if len(base_vals) > 1 else float("nan")
     summary = {
         "name": cfg.get("name"), "objective": cfg["objective"], "stopped_because": stop, "designs_tried": designs,
@@ -306,7 +316,17 @@ def selftest():
             assert "characters outside" in str(e)
         else:
             raise AssertionError("an unsafe argument value was accepted")
-    print("selftest: 8 checks passed")
+        # three infeasible designs in a row must not stop the search before a feasible better one
+        toy2 = TOY.replace('x.a < 9', 'x.a == 1 or x.a >= 8').replace('(x.a - 2.5) ** 2', '(x.a - 8) ** 2').replace('if x.a == 0:\n    sys.exit(3)\n', '')
+        (d / "toy2.py").write_text(toy2)
+        inf = dict(cfg, command=[sys.executable, "-I", str(d / "toy2.py"), "--a", "{a}", "--b", "{b}", "--seed", "{seed}", "--split", "{split}"],
+                   parameters={"a": [1, 2, 3, 4, 8], "b": [0.3]}, baseline={"a": 1, "b": 0.3},
+                   seeds=[11], workdir=str(d / "out4"))
+        (d / "inf.json").write_text(json.dumps(inf))
+        s3 = sweep(d / "inf.json")
+        assert s3["best"]["a"] == 8, ("search stopped at infeasible designs", s3["stopped_because"], s3["best"])
+        assert not s3["stopped_because"].startswith("harness"), s3["stopped_because"]
+    print("selftest: 10 checks passed")
 
 
 if __name__ == "__main__":

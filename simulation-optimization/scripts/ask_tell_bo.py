@@ -91,6 +91,32 @@ def _expected_improvement(Xc, X, y, fit):
     return gap * cdf + s * pdf
 
 
+def _validate_spec(spec):
+    """Refuse a malformed bounds file with a plain message before any state is written."""
+    for key in ("names", "bounds"):
+        if key not in spec:
+            raise SystemExit(f"bounds file error: missing '{key}'")
+    names, bounds = spec["names"], spec["bounds"]
+    if not isinstance(names, list) or not names or not all(isinstance(x, str) and x for x in names):
+        raise SystemExit("bounds file error: names must be a non-empty list of non-empty strings")
+    if len(set(names)) != len(names):
+        raise SystemExit("bounds file error: names must be unique")
+    if not isinstance(bounds, list) or len(bounds) != len(names):
+        raise SystemExit(f"bounds file error: {len(names)} names but "
+                         f"{len(bounds) if isinstance(bounds, list) else 'no'} bounds rows; give one [low, high] pair per name")
+    for nm, pair in zip(names, bounds):
+        ok = (isinstance(pair, list) and len(pair) == 2
+              and all(isinstance(v, (int, float)) and not isinstance(v, bool) and np.isfinite(v) for v in pair))
+        if not ok:
+            raise SystemExit(f"bounds file error: bounds for '{nm}' must be a finite [low, high] pair, got {pair!r}")
+        if not pair[0] < pair[1]:
+            raise SystemExit(f"bounds file error: bounds for '{nm}' need low < high, got {pair!r}")
+    initial = spec.get("initial", 4)
+    if isinstance(initial, bool) or not isinstance(initial, int) or initial < 1:
+        raise SystemExit(f"bounds file error: initial must be an integer of at least 1, got {initial!r}")
+    return initial
+
+
 def ask(state_path, n, bounds_file, seed):
     p = Path(state_path)
     if p.exists():
@@ -99,7 +125,8 @@ def ask(state_path, n, bounds_file, seed):
         if not bounds_file:
             raise SystemExit("a new state file needs --bounds-file")
         spec = _load(bounds_file)
-        st = {"names": spec["names"], "bounds": spec["bounds"], "initial": spec.get("initial", 4), "proposals": [], "asks": 0}
+        initial = _validate_spec(spec)
+        st = {"names": spec["names"], "bounds": spec["bounds"], "initial": initial, "proposals": [], "asks": 0}
     names, bounds = st["names"], np.array(st["bounds"], float)
     d = len(names)
     unfinished = [q for q in st["proposals"] if q["status"] in ("awaiting_approval", "approved")]
@@ -272,7 +299,32 @@ def selftest():
         rng = np.random.default_rng(1)
         rand = [lab({"a": 10 + 10 * u, "b": 5 * v}) for u, v in rng.random((len(done), 2))]
         print(f"best after {len(done)} evaluations: BO {best:.4f}, random search {min(rand):.4f}")
-    print("selftest: 7 checks passed")
+    # a malformed bounds file is refused, and no state file is written
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        good = {"names": ["t", "ph"], "bounds": [[20, 40], [6.5, 8.0]], "initial": 2}
+        cases = {
+            "rows": dict(good, bounds=[[40, 20]]),
+            "inverted": dict(good, bounds=[[40, 20], [6.5, 8.0]]),
+            "equal": dict(good, bounds=[[1, 1], [6.5, 8.0]]),
+            "nonfinite": dict(good, bounds=[[0, 1e999], [6.5, 8.0]]),
+            "shape": dict(good, bounds=[[1, 2, 3], [6.5, 8.0]]),
+            "duplicate": dict(good, names=["t", "t"]),
+            "initial0": dict(good, initial=0),
+            "initialfloat": dict(good, initial=1.5),
+        }
+        for label, spec in cases.items():
+            (d / f"{label}.json").write_text(json.dumps(spec))
+            try:
+                ask(d / f"s_{label}.json", 1, str(d / f"{label}.json"), 0)
+            except SystemExit as e:
+                assert "bounds file error" in str(e), (label, str(e))
+            else:
+                raise AssertionError(f"malformed bounds file accepted: {label}")
+            assert not (d / f"s_{label}.json").exists(), f"state written for {label}"
+        (d / "good.json").write_text(json.dumps(good))
+        ask(d / "s_good.json", 1, str(d / "good.json"), 0)
+    print("selftest: 8 checks passed")
 
 
 if __name__ == "__main__":
