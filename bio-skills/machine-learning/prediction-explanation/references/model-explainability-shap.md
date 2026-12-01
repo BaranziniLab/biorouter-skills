@@ -31,7 +31,7 @@ Use SHAP to explain model predictions, not to prove biological causality.
 
 ## Related Skills
 
-- `machine-learning/causal-ml-dml`
+- `causal-heterogeneity-policy-learning`
 - `machine-learning/model-evaluation`
 - `claim-evidence-integrity`
 

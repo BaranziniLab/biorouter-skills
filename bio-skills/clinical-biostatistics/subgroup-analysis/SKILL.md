@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: statsmodels
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -23,6 +23,8 @@ If code throws ImportError, AttributeError, or TypeError, introspect the install
 # Subgroup Analysis and Heterogeneous Treatment Effects
 
 **"Analyze treatment effects across subgroups"** -> Test whether treatment effects differ across pre-specified or data-discovered subgroups using interaction tests, stratified estimators, modern data-adaptive HTE methods, or Bayesian shrinkage -- with explicit declaration of confirmatory vs exploratory intent and credibility assessment.
+
+**Scope.** This skill keeps prespecified trial subgroups and interaction tests. For data-adaptive heterogeneity in observational or trial data (causal forests, meta-learners, calibration and RATE tests, policy trees and double machine learning), use `causal-heterogeneity-policy-learning`.
 
 ## The Senn Foundation -- Why Most Subgroup Claims Are Wrong
 
@@ -432,3 +434,4 @@ Sun et al 2012 *BMJ* systematic review found that of 207 trials reporting subgro
 - clinical-biostatistics/trial-reporting - CONSORT 2025 + EMA 2019 reporting of subgroup analyses
 - experimental-design/multiple-testing - General multiplicity correction methods
 - machine-learning/biomarker-discovery - HTE for biomarker-defined subgroups
+- causal-heterogeneity-policy-learning - Data-adaptive HTE, causal forests, policy trees and double machine learning

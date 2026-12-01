@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: Python
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "Aperivue/medsci-skills@7e9d133"
   upstream_path: "skills/calc-sample-size"
   upstream_licence: "MIT"

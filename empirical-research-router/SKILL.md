@@ -4,9 +4,10 @@ description: "Analysis-stage router for empirical research, called by scientific
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
-  origin: native
-  upstream: "none (native rewrite, no upstream text copied)"
+  version: "1.1.1"
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from Auto-Empirical Research Skills (Bryce Wang, CoPaper.AI)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Empirical Research Router
@@ -54,7 +55,7 @@ Do not advance to reporting until the stage passport has no fatal gaps.
 
 - Causal design: load `causal-identification-gates`.
 - Clinical outcomes: load the `clinical-biostatistics` bundle plus causal gates if observational.
-- Machine learning causal effects or CATE: load the `machine-learning` bundle's `causal-ml-dml`, or `causal-heterogeneity-policy-learning` for policy learning.
+- Machine learning for causal effects (double machine learning, high-dimensional controls, CATE, policy learning): load `causal-heterogeneity-policy-learning`, the one skill for all of it. Panel and event-study designs stay with `econometrics-toolkit`.
 - Literature and citation grounding: load `claim-evidence-integrity` (it now holds the citation and temporal checks) and the `database-access` bundle's `open-literature-discovery`; for a systematic search or meta-analysis, load `systematic-review-prisma`.
 - Manuscript consistency: load `claim-evidence-integrity`.
 - Reproducibility: load `replication-package-audit`.
