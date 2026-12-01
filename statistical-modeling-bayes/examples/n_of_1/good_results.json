@@ -1,0 +1,25 @@
+{
+  "tests": [
+    {
+      "h": "A1",
+      "r": -0.33051899111945765,
+      "p": 0.02247191011235955,
+      "n": 89,
+      "exact": true,
+      "q": 0.02247191011235955
+    },
+    {
+      "h": "A2",
+      "r": -0.41877241745352806,
+      "p": 0.011235955056179775,
+      "n": 89,
+      "exact": true,
+      "q": 0.02247191011235955
+    }
+  ],
+  "n_days": 89,
+  "caveats": [
+    "one person, so the result describes that person only",
+    "invented data with no trend; a real series needs the prewhitened check"
+  ]
+}
