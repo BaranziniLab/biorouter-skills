@@ -120,12 +120,15 @@ def main():
     ap.add_argument("--resamples", type=int, default=10000, help="bootstrap resamples (default 10000)")
     ap.add_argument("--level", type=float, default=0.95, help="interval level (default 0.95)")
     ap.add_argument("--cv-test-fraction", type=float, help="test size over total size when the units are folds of one data set (for 5-fold, 0.2)")
+    ap.add_argument("--gain-of-interest", type=float, help="the smallest gain that would matter, in the score's own units; lets the reading say underpowered or no meaningful difference")
     ap.add_argument("--seed", type=int, default=0)
     o = ap.parse_args()
     if not 0 < o.level < 1:
         ap.error("--level must be between 0 and 1")
     if o.cv_test_fraction is not None and not 0 < o.cv_test_fraction < 1:
         ap.error("--cv-test-fraction must be between 0 and 1")
+    if o.gain_of_interest is not None and not (math.isfinite(o.gain_of_interest) and o.gain_of_interest > 0):
+        ap.error("--gain-of-interest must be a positive number")
     a, b = read_pairs(o.csv)
     n = len(a)
     if n < 3:
@@ -166,9 +169,35 @@ def main():
         notes.append("every unit shows the same gain; check that the two columns really come from independent runs")
     if notes:
         out["notes"] = notes
-    out["reading"] = (f"B minus A (positive is better for B): {mean:+.4g}, {int(o.level * 100)}% bootstrap interval "
-                      f"[{lo:+.4g}, {hi:+.4g}], B better on {out['b_better_on']} of {n} units. "
-                      + ("The interval includes zero: call this noise, not a win." if lo <= 0 <= hi else "The interval excludes zero."))
+    pct = int(o.level * 100)
+    if o.cv_test_fraction is not None:
+        vc = out["variance_corrected_t"]
+        ilo, ihi = vc["interval"]["low"], vc["interval"]["high"]
+        label = f"{pct}% variance-corrected t interval (folds share training data)"
+        detectable = (1.96 + 0.84) * vc["se"]
+        vc["smallest_gain_detectable_80pct_power"] = float(detectable)
+    else:
+        ilo, ihi = float(lo), float(hi)
+        label = f"{pct}% bootstrap interval"
+        detectable = out["smallest_gain_detectable_80pct_power"]
+    text = (f"B minus A (positive is better for B): {mean:+.4g}, {label} [{ilo:+.4g}, {ihi:+.4g}], "
+            f"B better on {out['b_better_on']} of {n} units. ")
+    if ilo <= 0 <= ihi:
+        text += (f"The interval includes zero. The smallest gain these units could detect with about 80% power is "
+                 f"{detectable:.4g}. ")
+        if o.gain_of_interest is None:
+            text += ("If the gain you care about is smaller than that, call this underpowered, not no difference; "
+                     "if it is larger and the interval is narrow, no meaningful difference is supportable.")
+        elif detectable > o.gain_of_interest:
+            text += f"That is larger than the gain of interest ({o.gain_of_interest:.4g}), so call this underpowered, not no difference."
+        else:
+            text += f"That is no larger than the gain of interest ({o.gain_of_interest:.4g}), so no meaningful difference is supportable."
+    else:
+        text += "The interval excludes zero."
+        if o.cv_test_fraction is not None:
+            text += " The plain bootstrap interval is "
+            text += (f"[{float(lo):+.4g}, {float(hi):+.4g}] and is too narrow for folds; judge by the corrected interval.")
+    out["reading"] = text
     print(json.dumps(out, indent=1, allow_nan=False))
 
 

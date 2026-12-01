@@ -40,6 +40,7 @@ For each comparison, give:
 python scripts/compare_runs.py scores.csv                       # higher is better
 python scripts/compare_runs.py losses.csv --lower-is-better
 python scripts/compare_runs.py folds.csv --cv-test-fraction 0.2 # folds of one data set
+python scripts/compare_runs.py scores.csv --gain-of-interest 0.01 # lets the reading say underpowered or no meaningful difference
 ```
 
 ## Cross-validation folds are not independent
@@ -51,7 +52,7 @@ interval over folds is too narrow. Two defences:
   units (sites, cohorts) and compare on those.
 - Widen the interval with the variance-corrected t statistic, which replaces the usual variance of the mean
   difference, `s^2 / n`, by `s^2 (1/n + t/(1-t))` where `t` is the test fraction of each fold (0.2 for 5-fold).
-  Use it with `n - 1` degrees of freedom. The script does this when you pass `--cv-test-fraction`.
+  Use it with `n - 1` degrees of freedom. The script does this when you pass `--cv-test-fraction`, and then its `reading` line judges the corrected interval, not the bootstrap one.
 
 ## Many comparisons
 
