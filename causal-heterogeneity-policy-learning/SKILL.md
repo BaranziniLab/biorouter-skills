@@ -62,8 +62,9 @@ Run PDS-lasso and cross-fitted DML side by side and compare both with OLS on all
 - **DML-PLIV**: with an instrument, residualise outcome, treatment and instrument on the
   controls with cross-fitting, then instrument the residualised treatment.
 - **DML and OLS are the same when the nuisances are linear.** Cross-fitted DML with linear
-  models equals OLS on all controls (Frisch-Waugh-Lovell). Run that as a self-check; a gap is
-  a bug. DML adds value only when the nuisance functions are nonlinear.
+  models matches OLS on all controls (Frisch-Waugh-Lovell) up to cross-fitting noise, which is
+  small next to the standard error. Run that as a self-check; a gap well beyond that noise
+  points to a bug. DML adds value only when the nuisance functions are nonlinear.
 - **Stata**: the `ddml` package (Ahrens, Hansen, Schaffer and Wiemann) cross-fits DML there.
 
 The procedures, penalty advice, pitfalls and the K choice are in

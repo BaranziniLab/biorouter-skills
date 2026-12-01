@@ -69,7 +69,8 @@ def dml_plr(y, d, x, make_learner=None, folds=5, seed=0, groups=None):
 
 def linear_check(y, d, x, folds=5, seed=0):
     """DML with OLS nuisances is the Frisch-Waugh-Lovell estimate, so it must match
-    OLS of y on d and all controls up to cross-fitting noise. A large gap is a bug."""
+    OLS of y on d and all controls up to cross-fitting noise. A gap that is small next to the standard error is cross-fitting
+    noise; one well beyond it points to a bug."""
     dml = dml_plr(y, d, x, make_learner=LinearRegression, folds=folds, seed=seed)["theta"]
     ols = sm.OLS(y, sm.add_constant(np.column_stack([d, x]))).fit().params[1]
     return {"dml_linear": dml, "ols_all_controls": ols, "gap": abs(dml - ols)}

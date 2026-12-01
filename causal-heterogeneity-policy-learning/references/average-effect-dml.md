@@ -88,9 +88,11 @@ predicts treatment almost perfectly means overlap has failed.
 ## Connections worth running as checks
 
 - **DML reduces to OLS when the nuisances are linear.** With linear outcome and treatment
-  models, partialling out is the Frisch-Waugh-Lovell theorem, so DML equals the OLS
-  coefficient on D with all controls. Run it (`linear_check` in the script). A visible gap
-  is a coding error. DML earns its place only when the nuisances are nonlinear.
+  models, partialling out is the Frisch-Waugh-Lovell theorem, so DML matches the OLS
+  coefficient on D with all controls up to cross-fitting noise (fold-wise fits differ from a
+  full-sample fit, so a small nonzero gap is normal; on invented data with 1,500 rows and 60
+  controls it was about 0.004 against a standard error near 0.03). Run it (`linear_check` in the
+  script). A gap well beyond the standard error points to a coding error. DML earns its place only when the nuisances are nonlinear.
 - **DML with an instrument.** For Y = theta D + g(X) + e with an instrument Z, partial X out
   of Y, D and Z, then instrument the residualised treatment with the residualised
   instrument. DoubleML for Python and R implements this as the partially linear IV model
