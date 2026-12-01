@@ -47,12 +47,13 @@ To publish, share, or cite a pipeline so others can run it: Dockstore is the GA4
 
 ## Requirements
 
+Use Nextflow and Java from your existing environment. If it is missing, obtain it through your platform's approved software channel.
+
 ```bash
 # Snakemake (+ HPC executor / cloud storage plugins as needed)
 pip install snakemake snakemake-executor-plugin-slurm
 
-# Nextflow (needs a JVM) and the nf-core tools
-curl -s https://get.nextflow.io | bash
+# nf-core tools
 pip install nf-core
 
 # CWL reference runner
