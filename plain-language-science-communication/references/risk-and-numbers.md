@@ -6,7 +6,7 @@ A relative figure with no baseline can make a small change sound large or a larg
 
 1. **Give the absolute figures first.** "14 out of 100 people had a fall, compared with 21 out of 100" says more than "a one-third reduction".
 2. **If you give a relative figure, give the baseline next to it.** "A 33 percent lower risk, from 21 out of 100 to 14 out of 100."
-3. **Use natural frequencies** (counts out of a group of people) rather than percentages or probabilities for readers who are not used to them. Pick one group size and keep it through the text so numbers can be compared: 100, 1,000 or 10,000, whichever keeps the counts above about one.
+3. **Use natural frequencies** (counts out of a group of people) rather than percentages or probabilities for readers who are not used to them. Pick one group size and keep it through the text so numbers can be compared: 100, 1,000 or 10,000, whichever keeps the counts above about one. `risk_formats.py` warns when a count falls below one and names a larger group; follow it.
 4. **Compare in the same group size.** Do not say "7 in 100" in one place and "3 in 1,000" in another for the same outcome.
 5. **Use the paper's figures.** Event counts and denominators from the paper are used as they are. A figure you work out from two of the paper's numbers is derived. Mark it "derived from the paper's numbers", show the inputs, and give it only when both inputs come from the paper.
 6. **Say over what time and in whom.** A risk without a time period is not a risk.

@@ -216,6 +216,29 @@ class RiskFormats(unittest.TestCase):
             self.assertEqual(code, 2, argv)
             self.assertIn(text, err, argv)
 
+    def test_rare_event_is_never_shown_as_zero_in_a_group(self):
+        code, r, _ = self.compute("--baseline-risk", "0.0004", "--risk-ratio", "0.5")
+        self.assertEqual(code, 0)
+        self.assertEqual(r["natural_frequency_exposed_or_treated"], "fewer than 1 in 100")
+        self.assertEqual(r["natural_frequency_comparison"], "fewer than 1 in 100")
+        self.assertEqual(r["absolute_difference_natural_frequency"], "fewer than 1 in 100")
+        self.assertEqual(r["number_needed_to_treat_or_harm"], 5000)
+        self.assertIn("--group 10,000", r["warnings"][0])
+
+    def test_larger_group_clears_the_warning_and_true_zero_stays_zero(self):
+        code, r, _ = self.compute("--baseline-risk", "0.0004", "--risk-ratio", "0.5", "--group", "10000")
+        self.assertEqual(r["natural_frequency_comparison"], "4 in 10,000")
+        self.assertNotIn("warnings", r)
+        code, r, _ = self.compute("--events-treated", "0", "--n-treated", "100", "--events-control", "2", "--n-control", "100")
+        self.assertEqual(r["natural_frequency_exposed_or_treated"], "0 in 100")
+
+    def test_small_percentages_are_not_printed_as_zero(self):
+        self.assertEqual(risk_formats.fmt_pct(0.0004), "0.04%")
+        self.assertEqual(risk_formats.fmt_pct(0.0), "0%")
+        code, out, _ = run(risk_formats, ["--baseline-risk", "0.0004", "--risk-ratio", "0.5"])
+        self.assertNotIn("0 in 100 people", out)
+        self.assertIn("Warning:", out)
+
     def test_zero_control_risk_has_no_ratio(self):
         code, r, _ = self.compute("--events-treated", "2", "--n-treated", "100", "--events-control", "0", "--n-control", "100")
         self.assertEqual(code, 0)

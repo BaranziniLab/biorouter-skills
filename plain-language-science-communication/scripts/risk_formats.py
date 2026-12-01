@@ -28,9 +28,33 @@ def proportion(value, name):
 
 def fmt_freq(p, group):
     n = p * group
+    if n <= 0:
+        return f"0 in {group:,}"
+    if n < 1:
+        return f"fewer than 1 in {group:,}"
     if abs(n - round(n)) < 0.05:
         return f"{int(round(n))} in {group:,}"
-    return f"about {round(n):,} in {group:,}" if n >= 1 else f"fewer than 1 in {group:,}"
+    return f"about {round(n):,} in {group:,}"
+
+
+def fmt_pct(p):
+    """A percentage with enough decimals that a small risk does not read as 0.0%."""
+    if p == 0:
+        return "0%"
+    for places in (1, 2, 3, 4):
+        text = f"{p * 100:.{places}f}"
+        if float(text) != 0:
+            return text + "%"
+    return "below 0.0001%"
+
+
+def suggest_group(probabilities, group):
+    """The smallest of 100, 1,000, 10,000, 100,000 or 1,000,000 that is at least
+    the current group and keeps every non-zero count at or above one."""
+    for size in (100, 1000, 10000, 100000, 1000000):
+        if size >= group and all(p * size >= 1 for p in probabilities if p > 0):
+            return size
+    return None
 
 
 def build(risk_treated, risk_control, group):
@@ -51,6 +75,11 @@ def build(risk_treated, risk_control, group):
     else:
         out["risk_ratio"] = None
         out["relative_change_percent"] = None
+    small = [p for p in (risk_treated, risk_control, abs(ard)) if 0 < p * group < 1]
+    if small:
+        bigger = suggest_group([risk_treated, risk_control, abs(ard)], group)
+        hint = f"Use --group {bigger:,}." if bigger else "These risks are very small; state them as percentages."
+        out["warnings"] = [f"At a group of {group:,} at least one count is below 1 and is shown as 'fewer than 1 in {group:,}', which is not 'no difference'. {hint}"]
     if ard != 0:
         out["number_needed_to_treat_or_harm"] = math.ceil(round(1 / abs(ard), 6))
         out["number_needed_note"] = "one divided by the absolute difference, rounded up; it depends on the time period and baseline, and is best left out of patient text unless the paper states it"
@@ -121,9 +150,11 @@ def main(argv=None):
         print(json.dumps(result, indent=2))
     else:
         print(f"Inputs: {result['inputs']}. Every figure below is derived from the paper's numbers; mark it as derived in the text.")
-        print(f"Exposed or treated group: {result['natural_frequency_exposed_or_treated']} people ({result['risk_exposed_or_treated']:.1%})")
-        print(f"Comparison group: {result['natural_frequency_comparison']} people ({result['risk_comparison']:.1%})")
+        print(f"Exposed or treated group: {result['natural_frequency_exposed_or_treated']} people ({fmt_pct(result['risk_exposed_or_treated'])})")
+        print(f"Comparison group: {result['natural_frequency_comparison']} people ({fmt_pct(result['risk_comparison'])})")
         print(f"Absolute difference: {result['absolute_difference_natural_frequency']}, {result['direction']}")
+        for warning in result.get("warnings", []):
+            print(f"Warning: {warning}")
         if result.get("relative_change_percent") is not None:
             print(f"Relative change: {result['relative_change_percent']:+.1f}% (risk ratio {result['risk_ratio']}); always give it beside the absolute figures")
         if "number_needed_to_treat_or_harm" in result:
