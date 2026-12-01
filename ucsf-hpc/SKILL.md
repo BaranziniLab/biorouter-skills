@@ -506,7 +506,7 @@ These rules come from the UCSFHPCAgent extension's `ucsf-hpc-compute` skill, whi
 - **Treat these as side effects that need approval:** `sbatch`, `srun`, `salloc`, `scancel` (and never `scancel -u $USER` without an explicit request to cancel everything), `rsync`/`scp` into the cluster or back, `rm` on `/mnt/home` or `/mnt/scratch`, `module` installs or `conda` environment changes in shared locations, and edits to `~/.ssh/config` or `authorized_keys`.
 - **Keep the record.** Preserve job IDs, array indices, partitions, node names, full paths, command lines, module versions and timestamps in what you report back, so a run can be found and repeated. Report a job's state from `sacct`, not from memory.
 - **Never print secrets.** Do not print or paste passwords, Duo codes, SSH private keys, API tokens, bearer headers, cookies or session secrets, and do not write them into job scripts or logs. Leave the Duo push and any password prompt to the person.
-- **Protected data.** Do not move PHI or other restricted data onto the cluster, or off it, unless the person confirms the data's approval covers that location.
+- **Protected data.** Do not move PHI or other restricted data onto the cluster, or off it, unless the person confirms the data's approval covers that location. This includes tasks sent to R workers such as `mirai` daemons: use TLS (`mirai::host_url(tls = TRUE)`) on a shared cluster, never the plain form.
 
 GPU workloads: `gpu-compute-optimization` covers making code fast on a GPU and points back to the GPU templates in section 6.
 
@@ -582,7 +582,7 @@ Compare `MaxRSS` with `ReqMem` and set the next sweep's `--mem` from it. Report 
 
 ## 13. Validating an environment before a long job
 
-Check the environment on a short job on the partition you will really use. A 10 minute test costs little, and a missing module or a CPU-only PyTorch otherwise shows up after hours in the queue. Do not run this on the login node: it has no GPU and is shared. The script creates its own output folder, and it expects the environment from section 8 to exist at the path shown, so replace that path with yours.
+Check the environment on a short job on the partition you will really use. A 10 minute test costs little, and a missing module or a CPU-only PyTorch otherwise shows up after hours in the queue. Do not run this on the login node: it has no GPU and is shared. The script creates only its results folder. Slurm opens the `--output` and `--error` files before the script body runs, so create the log folder on the login node first (`mkdir -p "/mnt/home/$USER/slurm_logs"`, as in section 6). The script also expects the environment from section 8 to exist at the path shown, so replace that path with yours.
 
 ```bash
 #!/bin/bash
@@ -597,7 +597,7 @@ Check the environment on a short job on the partition you will really use. A 10 
 
 set -eo pipefail                  # no -u: module and conda hook scripts read unset variables
 RUN=/mnt/scratch/$USER/my_sweep
-mkdir -p "$RUN" "/mnt/home/$USER/slurm_logs"
+mkdir -p "$RUN"
 module load miniforge3/25.11.0
 eval "$(conda shell.bash hook)"   # a batch shell has no conda function until this runs
 conda activate /mnt/scratch/$USER/envs/myenv

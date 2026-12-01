@@ -97,13 +97,14 @@ worker starts.
 | Cores inside one job | `parallelly::availableCores()` | reads the job's allocation; `detectCores()` counts the node |
 | Futures as batch jobs | `future::plan(future.batchtools::batchtools_slurm, template = "slurm.tmpl", resources = list(ncpus = 4, memory = "8G", walltime = 3600))` | one job per future; the template file holds the `#SBATCH` lines |
 | `targets` pipeline | `targets::tar_option_set(controller = crew.cluster::crew_controller_slurm(workers = 10, slurm_log_output = "/mnt/home/<user>/slurm_logs/crew_%j.out"))` | workers are jobs that come and go; set the partition and memory through the controller's `slurm_*` arguments |
-| `mirai` workers | `mirai::daemons(n = 4, url = mirai::host_url(), remote = mirai::cluster_config(command = "sbatch", options = "#SBATCH --partition=cpu\n#SBATCH --output=/mnt/home/<user>/slurm_logs/mirai_%j.out"))` | the options string becomes the worker job's `#SBATCH` header |
+| `mirai` workers | `mirai::daemons(n = 4, url = mirai::host_url(tls = TRUE), remote = mirai::cluster_config(command = "sbatch", options = "#SBATCH --partition=cpu\n#SBATCH --output=/mnt/home/<user>/slurm_logs/mirai_%j.out"))` | the options string becomes the worker job's `#SBATCH` header. `tls = TRUE` encrypts the link and authenticates the workers with a certificate; without it the listener is plain TCP that any user on the cluster could connect to and receive tasks, so never use the plain `host_url()` form with PHI or other restricted data |
 
 Rules for cluster workers:
 
 - Write the real user name or a fixed path, not `$USER`, in an `#SBATCH` or launcher option string. Slurm does not
   expand shell variables there, and `%u` is a Slurm filename pattern that works only in the file names.
 - Ask for a short walltime and few workers first. Every worker is a queued job, and each one has start-up cost.
+- A worker receives the code and data of every task you send it. Do not send PHI or other restricted data to workers over an unencrypted or unauthenticated link, and keep it on approved storage (see `ucsf-hpc`, section 11).
 - Check the argument names against the installed package's help page. These packages change faster than this skill.
 - Shut workers down when the work is done (`mirai::daemons(0)`, `future::plan(future::sequential)`, or end the
   `targets` run), or the jobs wait out their walltime.

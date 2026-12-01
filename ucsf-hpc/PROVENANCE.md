@@ -14,7 +14,7 @@ Written by the Baranzini Lab. The sources below shaped its design; none of their
 
 ## Ideas
 
-- [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), a repository by wanshuiyin (MIT): the idea of running a grid of experiments as a queued, resumable sweep with freshness checks on outputs and bounded retries (SKILL.md sections 12 and 13, written in original wording with CoreHPC and Slurm specifics). Ideas only, no text or code taken: no text was copied: sections 12 and 13 are written from scratch with their own code and run on invented data in a scratch folder; the idea list comes from the joint plan's item record for the pin da5ccc2a. Version read: da5ccc2a6bdf560631c0236c4902797a5a30c37a. Cite: wanshuiyin. Auto-claude-code-research-in-sleep (ARIS), skills/experiment-queue and tools/experiment_queue.
+- [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), a repository by wanshuiyin (MIT): the idea of running a grid of experiments as a queued, resumable sweep with freshness checks on outputs and bounded retries (SKILL.md sections 12 and 13, written in original wording with CoreHPC and Slurm specifics). Ideas only, no text or code taken: no text was copied: sections 12 and 13 are written from scratch with their own code and run on invented data in a scratch folder. The upstream files were not read for this item: the idea list comes from the joint plan's item record, which names the repository at commit da5ccc2a6bdf560631c0236c4902797a5a30c37a. Cite: wanshuiyin. Auto-claude-code-research-in-sleep (ARIS).
 
 ## References
 
