@@ -5,3 +5,7 @@
 
 # Archives built by scripts/build-zip.mjs
 /dist/
+
+# Python bytecode never belongs in a skill folder
+__pycache__/
+*.pyc
