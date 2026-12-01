@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: OLS4
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29"
   upstream_path: "skills/ontology-term-resolution"
   upstream_licence: "MIT"

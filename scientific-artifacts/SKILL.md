@@ -4,7 +4,7 @@ description: "Plan, produce and verify research deliverables with every number t
 user-invocable: true
 license: Apache-2.0 AND MIT AND CC0-1.0
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   origin: "adapted"
   upstream: "cathrynlavery/diagram-design/skills/diagram-design@d74d8c2d0c78a9e1efd43137f6a9a51182a8b5f0 (2.6); K-Dense-AI/scientific-agent-skills/skills/pptx-posters, scientific-slides, markdown-mermaid-writing@ec59a29a03d5c40f73ab40878df04860bc00e876"
   credit: "Adapted from diagram-design by Cathryn Lavery (MIT) and 6 more."

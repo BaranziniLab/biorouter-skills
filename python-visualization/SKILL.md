@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Requires Python 3.11+ and uv for pinned examples. Bundled CLIs are network-free and load Matplotlib, Pillow, or pypdf only when needed. Plotly static export with Kaleido v1 requires a compatible Chrome/Chromium installation."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/scientific-visualization@ec59a29a03d5c40f73ab40878df04860bc00e876"
   upstream_licence: "MIT"

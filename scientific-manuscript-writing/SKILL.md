@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Requires Python 3.11+ only for optional dependency-free local CLIs; core guidance is platform-neutral. Bundled tools are offline and require no API keys."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/scientific-writing@ec59a29a03d5c40f73ab40878df04860bc00e876"
   upstream_licence: "MIT"

@@ -1,6 +1,6 @@
 <!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills, skills/literature-review/SKILL.md at commit ec59a29a03d5 (upstream skill version 1.11, last reviewed upstream 2026-09-30).
      Licence: MIT; see LICENSE-UPSTREAM at the skill root. Changes: upstream
-     frontmatter replaced by this note; sections removed: Citing Scientific Agent Skills; relative paths
+     frontmatter replaced by this note; sections removed: the vendor self-citation section; relative paths
      rewritten to start at the skill root; the AI schematic paragraph and its requirement line were replaced by a pointer to scientific-artifacts. -->
 
 > Upstream: K-Dense-AI/scientific-agent-skills (`skills/literature-review`), MIT. Paths in this guide are relative to the skill folder.

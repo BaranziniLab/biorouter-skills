@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Bundled core CLIs require Python 3.11+ and are local/network-free; the complete pinned optional snapshot requires Python 3.12+, uv, and format-specific libraries listed below."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/exploratory-data-analysis@ec59a29a03d5c40f73ab40878df04860bc00e876"
   upstream_licence: "MIT"
