@@ -211,20 +211,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:claim-evidence-integrity",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "claim-evidence-integrity: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:claim-evidence-integrity",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "claim-evidence-integrity: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:citation-temporal-integrity",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -365,20 +351,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:citation-library-management",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "citation-library-management: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:citation-library-management",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "citation-library-management: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:laboratory-automation-planning",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -404,20 +376,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "econometrics-toolkit: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:systematic-review-prisma",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "systematic-review-prisma: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:systematic-review-prisma",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "systematic-review-prisma: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -5860,6 +5818,20 @@
     },
     {
       "rule": "PV9",
+      "subject": "folder:figure-qa",
+      "wp": "PROV-S4",
+      "since": "2026-11-28",
+      "note": "figure-qa: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
+    },
+    {
+      "rule": "PV10",
+      "subject": "frontmatter:figure-qa",
+      "wp": "PROV-S4",
+      "since": "2026-11-28",
+      "note": "figure-qa: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
+    },
+    {
+      "rule": "PV9",
       "subject": "folder:high-performance-r",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -6112,20 +6084,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:r-package-development",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "r-package-development: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:r-package-development",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "r-package-development: front matter credits differ from the catalog in r-cli/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), r-cran-extrachecks/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), r-lifecycle/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), r-mirai/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), r-package-workflow/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), r-testthat/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), rlang-conditions/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), tidy-evaluation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:research-code-hardening",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -6305,20 +6263,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "scientific-python-development: python-testing/SKILL.md declares license \"Apache-2.0 AND BSD-3-Clause\"; its component python-testing says \"BSD-3-Clause\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:scientific-python-development",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-python-development: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-python-development",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-python-development: front matter credits differ from the catalog in pixi-package-manager/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), python-code-quality-tools/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), python-packaging/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), python-scientific-documentation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), python-testing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",

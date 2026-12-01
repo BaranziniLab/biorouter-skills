@@ -39,15 +39,25 @@ Read the block you need:
 4. Output: `round3_{date}.tsv` with finalized `round3_decision`.
 
 #### 3d. Round 4 — Full-text Screening
-1. For records with `round3_decision = INCLUDE`, retrieve full-text PDFs (use `/fulltext-retrieval`).
-2. Apply full-text exclusion criteria (F1=No extractable outcome, F2=No comparative data, F3=Cannot separate target population data, F4=Inadequate sample/follow-up, F5=Full-text unavailable).
-3. Two independent reviewers; compute Cohen's kappa at full-text stage.
-4. Resolve disagreements by consensus or third reviewer.
+1. For records with `round3_decision = INCLUDE`, log each distinct report sought and its
+   source record IDs. Check locally supplied copies, the DOI or publisher landing page,
+   an open repository, and library access where available. Log the report ID, dates and
+   routes attempted, outcome, and source of any retrieved copy.
+2. Count sought reports still unavailable at the retrieval cutoff under **reports not
+   retrieved**. Preserve prior attempts if a report is later found and reconcile the updated
+   retrieval status. Keep retrieval status separate from eligibility decisions and exclusion codes.
+3. Apply the protocol's full-text criteria to retrieved reports. Two independent reviewers
+   record decisions and compute Cohen's kappa at full-text stage.
+4. Resolve disagreements by consensus or a third reviewer. Assign one primary reason from
+   the protocol to each excluded report for the flow diagram and retain any secondary reasons in the log.
 5. Flag comparative studies for priority extraction.
 
 #### 3e. PRISMA Flow
-Track numbers at each stage for PRISMA flow diagram (R1 → R2 → R3 → R4 → final included).
-Use `/make-figures` to generate PRISMA flow diagram when numbers are finalized.
+Track source records, reports sought, reports retrieved and assessed, eligibility exclusions,
+and included reports and studies. Count reports unavailable at the cutoff separately from
+reports excluded after assessment. Fill the appropriate
+[PRISMA 2020 flow template](https://www.prisma-statement.org/prisma-2020-flow-diagram)
+using the reconciled counts. See the [worked example](../../meta-analysis-r.md#prisma-flow-diagram).
 
 #### 3f. Post-Consensus Count Reconciliation Gate (MANDATORY before Phase 5 write-up)
 

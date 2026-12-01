@@ -2,9 +2,8 @@
 """
 AI-assisted extraction *suggestions* for SR/MA data extraction (Phase 4).
 
-Scans a full-text paper (Markdown, e.g. produced by /fulltext-retrieval's
-PDF->MD step) for schema-defined fields and emits SUGGESTED candidate values,
-each carrying a page reference and a verbatim source quote. This is the
+Scans a local full-text Markdown file for schema-defined fields and emits
+SUGGESTED candidate values with page references and verbatim source quotes. This is the
 extraction-stage analog of the screening-stage `ai_pre_screening_template.py`:
 it produces *suggestions, never decisions*.
 
