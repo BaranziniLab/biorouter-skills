@@ -216,6 +216,33 @@ class Apply(unittest.TestCase):
         with self.assertRaises(ValueError):
             am.apply("<<<<<<< original\na\n=======\nb\n>>>>>>> proposed\n", [("a", "b")])
 
+    def test_percent_is_a_comment_only_in_tex(self):
+        md = "Response was 12% overall and the effect was very large in the cohort.\n"
+        pairs = [("the effect was very large in the cohort.", "the effect was large.")]
+        out, applied, unmatched, _ = am.apply(md, pairs)
+        self.assertEqual((applied, unmatched), (1, []))
+        tex = "Some text.\n% the effect was very large in the cohort.\nKept 12% here.\n"
+        stats = {}
+        out, applied, unmatched, _ = am.apply(tex, pairs, latex=True, stats=stats)
+        self.assertEqual((applied, unmatched, stats["skipped_protected"]), (0, [], [pairs[0][0]]))
+        stats = {}
+        _, applied, unmatched, _ = am.apply(tex, [("Some text. Kept 12% here.", "x")], latex=True, stats=stats)
+        self.assertEqual(applied, 0)
+
+    def test_cli_markdown_percent_and_protected_report(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "r.md").write_text("**Original:** The effect was very large here.\n\n**Recommended:** The effect was large.\n")
+            (d / "s.md").write_text("About 12% of patients; The effect was very large here.\n\n```\nThe effect was very large here.\n```\n")
+            run = subprocess.run([sys.executable, "-I", str(SCRIPTS / "apply_conflict_markers.py"),
+                                  str(d / "r.md"), str(d / "s.md")], capture_output=True, text=True)
+            res = json.loads(run.stdout)
+            self.assertEqual((res["conflict_blocks_written"], res["unmatched"]), (1, []))
+            (d / "c.md").write_text("```\nThe effect was very large here.\n```\n")
+            res = json.loads(subprocess.run([sys.executable, "-I", str(SCRIPTS / "apply_conflict_markers.py"),
+                                  str(d / "r.md"), str(d / "c.md"), "--dry-run"], capture_output=True, text=True).stdout)
+            self.assertEqual((res["unmatched"], len(res["skipped_protected"])), ([], 1))
+
     def test_two_recommendations_for_one_sentence_take_occurrences_in_order(self):
         src = "Alpha beta gamma.\n\nAlpha beta gamma.\n"
         out, applied, _, _ = am.apply(src, [("Alpha beta gamma.", "One."), ("Alpha beta gamma.", "Two.")])

@@ -99,13 +99,16 @@ PROTECTED_RES = [
     re.compile(r"^\$\$.*?^\$\$[ \t]*$", re.S | re.M),
     re.compile(r"\\begin\{(equation|align|eqnarray|verbatim|lstlisting)\*?\}.*?\\end\{\1\*?\}", re.S),
     re.compile(r"\{\{<.*?>\}\}", re.S),
-    re.compile(r"(?<!\\)%.*$", re.M),
 ]
+# A percent sign starts a comment only in LaTeX. In Markdown or plain text it is
+# an ordinary character ("12% of patients"), so this rule is added for TeX only.
+LATEX_COMMENT_RE = re.compile(r"(?<!\\)%.*$", re.M)
+LATEX_SUFFIXES = {".tex", ".latex", ".sty", ".cls", ".ltx"}
 
 
-def protected_spans(text: str) -> list[tuple[int, int]]:
+def protected_spans(text: str, latex: bool = False) -> list[tuple[int, int]]:
     spans = []
-    for rx in PROTECTED_RES:
+    for rx in PROTECTED_RES + ([LATEX_COMMENT_RE] if latex else []):
         spans += [(m.start(), m.end()) for m in rx.finditer(text)]
     return spans
 
@@ -155,12 +158,17 @@ def expand_to_lines(text: str, a: int, b: int) -> tuple[int, int]:
     return a, b
 
 
-def apply(source: str, pairs, section: str | None = None):
-    """Return (new_text, applied, unmatched, outside)."""
+def apply(source: str, pairs, section: str | None = None, latex: bool = False,
+          stats: dict | None = None):
+    """Return (new_text, applied, unmatched, outside).
+
+    latex turns on the percent-comment rule. If stats is a dict it receives
+    "skipped_protected": originals found only inside protected spans."""
     if MARKER_LINE.search(source):
         raise ValueError("the source already contains conflict markers; resolve them first")
     source = source.replace("\r\n", "\n")
-    spans = protected_spans(source)
+    spans = protected_spans(source, latex)
+    skipped_protected: list[str] = []
     scope = (0, len(source))
     if section:
         scope = section_range(source, section)
@@ -178,7 +186,8 @@ def apply(source: str, pairs, section: str | None = None):
         counts[orig] = counts.get(orig, 0) + 1
     seen: dict[str, int] = {}
     for orig, rec in pairs:
-        occ = [(a, b) for a, b in find_all(source, orig) if not in_spans(a, b, spans)]
+        found = find_all(source, orig)
+        occ = [(a, b) for a, b in found if not in_spans(a, b, spans)]
         inside = [(a, b) for a, b in occ if scope[0] <= a and b <= scope[1]]
         outside += len(occ) - len(inside)
         k = seen.get(orig, 0)
@@ -198,7 +207,12 @@ def apply(source: str, pairs, section: str | None = None):
             applied += 1
             done = True
         if not done and not (occ and not inside):
-            unmatched.append(orig)
+            if found and not occ:
+                skipped_protected.append(orig)
+            else:
+                unmatched.append(orig)
+    if stats is not None:
+        stats["skipped_protected"] = skipped_protected
     out = source
     for la, lb, old, new in sorted(claimed, reverse=True):
         out = out[:la] + f"{OUR}\n{old}\n{MID}\n{new}\n{THEIR}" + out[lb:]
@@ -242,7 +256,10 @@ def main(argv=None) -> int:
         print("no Original/Recommended pairs found in the report", file=sys.stderr)
         return 2
     try:
-        text, applied, unmatched, outside = apply(source, pairs, args.section)
+        stats: dict = {}
+        text, applied, unmatched, outside = apply(
+            source, pairs, args.section,
+            latex=args.source.suffix.lower() in LATEX_SUFFIXES, stats=stats)
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         return 2
@@ -263,6 +280,7 @@ def main(argv=None) -> int:
         "pairs_in_report": len(pairs),
         "conflict_blocks_written": applied,
         "unmatched": unmatched,
+        "skipped_protected": stats["skipped_protected"],
         "left_outside_section": outside,
         "written_to": None if args.dry_run or not applied else str(target),
     }, sys.stdout, indent=2, ensure_ascii=False)

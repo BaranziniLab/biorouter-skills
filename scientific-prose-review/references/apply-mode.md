@@ -25,7 +25,9 @@ an editor's merge view or with git. Use it when the author says "apply these",
    block. A block always wraps whole lines: if the edit is in the middle of a
    line, the block holds that whole line before and after.
 4. **Never inside code, equations or comments.** The script skips fenced code,
-   display math, LaTeX math environments, shortcodes and comments. It refuses
+   display math, LaTeX math environments, shortcodes and comments. A percent
+   sign starts a comment only in a TeX source (`.tex`, `.sty`, `.cls`); in
+   Markdown or plain text it is ordinary text. It refuses
    a source that already has conflict markers.
 5. **Report what did not match.** An edit whose original text is not in the
    file is reported as unmatched, with its text. Do not guess where it goes.
@@ -61,7 +63,8 @@ python3 -I scripts/apply_conflict_markers.py REPORT.md SOURCE.md --dry-run
 
 `--section` takes a Quarto-style `{#label}` or the exact heading text and
 limits the edits to that section. The script prints a short JSON summary:
-pairs in the report, blocks written, unmatched originals, matches left
+pairs in the report, blocks written, unmatched originals, originals found
+only inside code, math or comments (`skipped_protected`), matches left
 outside the section, and the file written.
 
 ## What the author sees
