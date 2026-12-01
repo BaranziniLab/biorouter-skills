@@ -5,8 +5,8 @@ license: Apache-2.0
 user-invocable: false
 metadata:
   version: "1.2.0"
-  origin: "in-house"
-  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from awesome-copilot (package check) (GitHub, Inc.)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
