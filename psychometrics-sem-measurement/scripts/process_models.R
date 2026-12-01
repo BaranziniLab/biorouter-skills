@@ -131,17 +131,21 @@ fit_process <- function(data, model, x, y, m = NULL, w = NULL, z = NULL,
 }
 
 #' Johnson-Neyman region for model 1 (the effect of X on Y across the moderator).
-#' Uses the maximum likelihood covariance of the coefficients, so it is a different
-#' interval from the bootstrap one and says so. Returns the moderator values (on the
-#' centred scale) where the conditional effect crosses significance, or NA when it does not.
+#' The bootstrap covariance in a bootstrapped lavaan fit is not the covariance a t interval
+#' needs, so this refits the Y equation by ordinary least squares on the fitted model's data
+#' (same point estimates, covariates included) and uses that covariance and the residual
+#' degrees of freedom. It is therefore a different interval from the percentile bootstrap
+#' one, and says so. Returns the moderator values (on the centred scale) where the
+#' conditional effect crosses significance, or NA when it does not.
 johnson_neyman <- function(fit, level = 0.95) {
-  est <- lavaan::coef(fit)[c("b1", "b3")]
-  V <- lavaan::vcov(fit)[c("b1", "b3"), c("b1", "b3")]
-  n <- lavaan::lavInspect(fit, "nobs")
-  tcrit <- stats::qt(1 - (1 - level) / 2, df = n - 4)  # Y equation: intercept, X, W, XW
-  A <- est[["b3"]]^2 - tcrit^2 * V["b3", "b3"]
-  B <- 2 * (est[["b1"]] * est[["b3"]] - tcrit^2 * V["b1", "b3"])
-  C <- est[["b1"]]^2 - tcrit^2 * V["b1", "b1"]
+  dat <- as.data.frame(lavaan::lavInspect(fit, "data"))
+  ols <- stats::lm(Y ~ ., data = dat)
+  est <- stats::coef(ols)[c("X", "XW")]
+  V <- stats::vcov(ols)[c("X", "XW"), c("X", "XW")]
+  tcrit <- stats::qt(1 - (1 - level) / 2, df = ols$df.residual)
+  A <- est[["XW"]]^2 - tcrit^2 * V["XW", "XW"]
+  B <- 2 * (est[["X"]] * est[["XW"]] - tcrit^2 * V["X", "XW"])
+  C <- est[["X"]]^2 - tcrit^2 * V["X", "X"]
   disc <- B^2 - 4 * A * C
   if (abs(A) < 1e-12 || disc < 0) return(c(lower = NA_real_, upper = NA_real_))
   roots <- sort((-B + c(-1, 1) * sqrt(disc)) / (2 * A))
@@ -163,7 +167,7 @@ if (sys.nframe() == 0) {
   cat("\nModel 14 (W moderates the M to Y path), 2000 draws\n")
   r14 <- fit_process(df, 14, x = "X", y = "Y", m = "M", w = "W", covs = "age", R = 2000, seed = 11)
   print(r14$effects, digits = 3, row.names = FALSE)
-  cat("\nModel 1 (simple moderation) and its Johnson-Neyman region (ML covariance)\n")
+  cat("\nModel 1 (simple moderation) and its Johnson-Neyman region (least squares covariance)\n")
   df$Y1 <- 0.2 * df$X + 0.3 * df$W + 0.35 * df$X * df$W + rnorm(n)
   r1 <- fit_process(df, 1, x = "X", y = "Y1", w = "W", R = 500, seed = 3)
   print(r1$effects, digits = 3, row.names = FALSE)

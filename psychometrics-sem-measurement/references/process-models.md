@@ -135,8 +135,10 @@ For model 1 the effect of X is `b1 + b3*W` with variance `v11 + 2*W*v13 + W^2*v3
 Setting the squared effect equal to the critical t squared times that variance gives a
 quadratic in W; its roots are the moderator values where the conditional effect changes
 between distinguishable from zero and not. `johnson_neyman(fit)` solves it from the
-maximum likelihood covariance of the coefficients, so it is a different interval from the
-bootstrap one: say which you report. Read it as a region, and as a statement about the
+least squares covariance of the coefficients and the residual degrees of freedom (the
+function refits the outcome equation on the fitted data, covariates included), because the
+covariance stored in a bootstrapped lavaan fit is the bootstrap one. It is therefore a
+different interval from the percentile bootstrap one: say which you report. Read it as a region, and as a statement about the
 observed range of W; do not extrapolate outside the data. When the quadratic has no real
 root, the effect is distinguishable from zero everywhere or nowhere.
 

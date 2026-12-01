@@ -10,8 +10,10 @@ rating on the 4-point scale (1 not relevant, 2 somewhat relevant, 3 quite releva
 Output (printed as a table, nothing written): for each item the item-level content
 validity index I-CVI (share of experts rating 3 or 4), the modified kappa that
 adjusts it for chance agreement, and Lawshe's content validity ratio when the experts
-were asked an essential / not essential question instead (give --essential-column-values
+were asked an essential / not essential question instead (give --essential
 to read 1 as essential). Then the scale-level S-CVI/Ave (mean of the I-CVIs).
+
+With no argument the script runs a demo on invented ratings.
 
 Usage notes:
 * I-CVI of 0.78 or more with six or more experts, and S-CVI/Ave of 0.90 or more, are the
@@ -61,11 +63,25 @@ def read(path):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("csv")
+    p.add_argument("csv", nargs="?", help="ratings file; omit to run the invented-data demo")
     p.add_argument("--essential", action="store_true",
                    help="read the ratings as essential (1) or not (0) and report Lawshe's CVR")
     a = p.parse_args(argv)
-    header, items = read(a.csv)
+    if a.csv is None:
+        import io, tempfile, os
+        demo = "item,e1,e2,e3,e4,e5,e6\ni1,4,4,3,4,3,4\ni2,4,3,2,4,4,3\ni3,2,2,3,1,2,3\ni4,4,4,4,3,4,4\n"
+        if a.essential:
+            demo = "item,e1,e2,e3,e4,e5,e6\ni1,1,1,1,1,1,1\ni2,1,1,0,1,1,0\ni3,0,0,1,0,0,0\n"
+        fd, tmp = tempfile.mkstemp(suffix=".csv")
+        with os.fdopen(fd, "w") as fh:
+            fh.write(demo)
+        try:
+            header, items = read(tmp)
+        finally:
+            os.unlink(tmp)
+        print("demo on invented ratings", file=sys.stderr)
+    else:
+        header, items = read(a.csv)
     if not items:
         print("no items found", file=sys.stderr)
         return 2

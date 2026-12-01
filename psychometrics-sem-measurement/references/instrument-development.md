@@ -58,8 +58,8 @@ With ratings on a 4-point relevance scale (1 not relevant, 4 highly relevant):
   script prints it beside the I-CVI.
 - **Lawshe's content validity ratio**, CVR = (n_essential - N/2) / (N/2), is for panels asked
   a yes or no "is this item essential" question. The critical value depends on the panel size:
-  with seven or fewer experts every expert must say essential, with ten the value is 0.62
-  (Lawshe, 1975, as corrected by Ayre and Scally, 2014). Take the value for your panel size
+  with seven or fewer experts every expert must say essential, with ten the value is 0.80
+  (Ayre and Scally, 2014, whose table corrects the 0.62 printed for ten experts in Lawshe's 1975 table). Take the value for your panel size
   from the published table; a single threshold for every size is wrong.
 
 ## Writing items
