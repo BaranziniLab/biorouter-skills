@@ -1,0 +1,68 @@
+Third-party material in this skill
+==================================
+
+This skill includes material adapted from the projects listed below. Each is used
+under its own licence, reproduced in full under its entry. Biorouter's own text and
+changes are licensed under Apache-2.0 (the LICENSE file of
+BaranziniLab/biorouter-skills). The skill's `license` line is the SPDX expression of
+everything in this folder.
+
+------------------------------------------------------------------------------
+keemanxp/thematic-analysis-skill
+Source: https://github.com/keemanxp/thematic-analysis-skill (thematic-analysis/SKILL.md and thematic-analysis/references/*.md)
+Commit: b4f30e32bdd5a802c0ee24999b2584b45af524b8
+Licence: MIT
+Changes: the six-phase workflow, the four upfront decisions, the research-question anchor, the two-level theme review and the five pitfalls were rewritten in Biorouter words as references/braun-clarke-six-phase.md. The 15-point quality checklist, which follows Braun and Clarke (2006, Table 2), was not carried over: it was replaced by checks written for Biorouter. The Word-document and thematic-map output steps, the writing-style and APA skill hooks and the Claude-specific paths were not included.
+
+MIT License
+
+Copyright (c) 2026 Chuah Kee Man
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+------------------------------------------------------------------------------
+wentorai/research-plugins
+Source: https://github.com/wentorai/research-plugins (skills/research/methodology/mixed-methods-guide/SKILL.md)
+Commit: bf44b3cd617fa94c8a1b254c5d1987142ca3d631
+Licence: MIT
+Changes: the design families, integration strategies, joint display idea and reporting outline were rewritten in Biorouter words as references/mixed-methods-and-case-studies.md; the themes-by-participant example was rewritten with a caution about small samples; the case-study section and citations are new.
+
+MIT License
+
+Copyright (c) 2026 Wentor AI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
