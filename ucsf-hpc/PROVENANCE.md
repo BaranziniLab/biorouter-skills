@@ -2,15 +2,19 @@
 
 <!-- Generated from catalog.json by scripts/render-readme.mjs. Do not edit by hand. -->
 
-Made by the Baranzini Lab (Wanjun Gu, UCSF).
+Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from ARIS (wanshuiyin).
 
-Original work of the Baranzini Lab.
+Written by the Baranzini Lab. The sources below shaped its design; none of their text or code is included.
 
 ## Sources
 
 | Source | Commit or version | Licence | Credit and people | Use and what | Files | Via |
 |---|---|---|---|---|---|---|
 | [UCSFHPCAgent](https://github.com/BaranziniLab/UCSFHPCAgent): `BaranziniLab/UCSFHPCAgent`, `skills/ucsf-hpc-compute` | version v0.1.0, taken 2026-11-22 | Apache-2.0; held by Baranzini Lab, University of California, San Francisco | Baranzini Lab (Wanjun Gu, UCSF); the Baranzini Lab's own work | text: skills/ucsf-hpc-compute at 01b6bbe, as this item's SKILL.md | `SKILL.md` |  |
+
+## Ideas
+
+- [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), a repository by wanshuiyin (MIT): the idea of running a grid of experiments as a queued, resumable sweep with freshness checks on outputs and bounded retries (SKILL.md sections 12 and 13, written in original wording with CoreHPC and Slurm specifics). Ideas only, no text or code taken: no text was copied: sections 12 and 13 are written from scratch with their own code and run on invented data in a scratch folder; the idea list comes from the joint plan's item record for the pin da5ccc2a. Version read: da5ccc2a6bdf560631c0236c4902797a5a30c37a. Cite: wanshuiyin. Auto-claude-code-research-in-sleep (ARIS), skills/experiment-queue and tools/experiment_queue.
 
 ## References
 

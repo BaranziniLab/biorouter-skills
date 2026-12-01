@@ -4,10 +4,11 @@ description: "Fast data work in R: data.table, arrow, duckdb, collapse or qs2 wh
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.0"
-  origin: "lab"
+  version: "1.1.0"
+  origin: "in-house"
   upstream: "Broccolito/gptr/inst/gptr/skills/high-performance-r@0280d953ee426d277021902ebebd013848f7d092"
-  upstream_licence: "Apache-2.0"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from Broccolito/gptr (inst/gptr/skills/high-performance-r, commit 0280d953ee42), Apache-2.0. Changes: made independent of gptr's live session: the <r_env> block and peter$ helpers replaced with plain R checks. -->
@@ -194,6 +195,15 @@ sds = matrixStats::colSds(m)
 Read `references/parallel-and-pipelines.md` (mirai, future, BiocParallel, targets + crew,
 thread oversubscription, library paths in workers): `read skill:high-performance-r/references/parallel-and-pipelines.md`.
 
+### On a Slurm cluster
+Inside a batch job, count cores with `parallelly::availableCores()`, not `parallel::detectCores()`: it honours
+the job's allocation (`SLURM_CPUS_PER_TASK`), while `detectCores()` reports every core on the node and
+oversubscribes it. To fan work out to separate jobs, pick one launcher from `references/parallel-and-pipelines.md`
+("On a cluster"): `future.batchtools`, `crew.cluster` (for `targets`) or a `mirai` launcher. Each worker is its own
+`sbatch` job, so each needs a log path whose folder exists before submission. Partitions, modules, log paths and
+CoreHPC rules are in `ucsf-hpc`, which also owns the generic job templates. This skill does not cover Wynton, which
+uses a different scheduler.
+
 ### Profiling
 ```r
 f = function(n) { x = numeric(0); for (i in 1:n) x = c(x, i); sum(x) }
@@ -230,6 +240,7 @@ SingleCellExperiment + HDF5Array/DelayedArray, `future.globals.maxSize`):
 - `vroom()` returns lazy (ALTREP) columns: the read is fast, the first full pass pays the parsing cost.
 - `saveRDS()` default gzip is slow on big objects; `compress = FALSE` or `qs2`.
 - Building a result with `x = c(x, new)` or `paste0(acc, piece)` in a loop is quadratic; collect pieces in a pre-sized list/vector and combine once.
+- `parallel::detectCores()` inside a Slurm job counts the whole node, not your allocation; use `parallelly::availableCores()`.
 - `mclapply()`/`plan(multicore)` forks: unavailable on Windows, discouraged in RStudio/GUIs.
 - Worker processes do not see `.libPaths()` changes made in the session; set `R_LIBS` before starting workers or call `.libPaths()` on each worker.
 - `future` refuses to export globals over 500 MiB (`options(future.globals.maxSize = ...)`); sending a big object to workers costs seconds per 100 MB. Prefer workers that read the data from disk themselves.

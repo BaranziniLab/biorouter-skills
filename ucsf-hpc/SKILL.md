@@ -1,12 +1,12 @@
 ---
 name: ucsf-hpc
-description: Use when working with UCSF CoreHPC (CHPC) — setting up SSH access, transferring files, submitting Slurm jobs, installing software, or exploring cluster resources.
+description: Use when working with UCSF CoreHPC (CHPC): setting up SSH access, transferring files, submitting Slurm jobs, installing software, or exploring cluster resources.
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.1.1"
-  origin: "in-house"
-  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  version: "1.2.0"
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from ARIS (wanshuiyin)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -17,6 +17,8 @@ Cluster settings were last checked in May 2026. Confirm live state with `sinfo` 
 Use this skill for UCSF CoreHPC (CHPC), which runs Slurm (`sbatch`, `squeue`). Wynton is a separate UCSF cluster that uses Son of Grid Engine (`qsub`, `qstat`). Use Wynton’s scheduler guide for Wynton jobs. [CoreHPC](https://calendar.ucsf.edu/event/introduction-to-core-hpc-9326) · [Wynton](https://wynton.ucsf.edu/hpc/get-started/hello-world-job.html)
 
 Wynton accepts only public datasets in UCSF classifications P1–P2. UCSF plans to retire the remaining Wynton environment by February 2027. [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed)
+
+This skill keeps the CoreHPC site facts: hosts, storage, partitions, modules and the job templates. The generic Slurm run lifecycle (detached runs, a run ledger, long-job monitoring) belongs to the `remote-compute-runs` skill when it is installed, and it points back here for CoreHPC specifics.
 
 This skill replaces the `ucsf-hpc-compute` skill that the UCSFHPCAgent extension bundled; if that extension is still installed, its skill is an earlier, shorter version of section 11 below and should yield to this one. Run every command through the Developer extension's shell.
 
@@ -33,19 +35,19 @@ This skill replaces the `ucsf-hpc-compute` skill that the UCSFHPCAgent extension
 
 ### One-time setup
 
-**Step 1 — Generate an HPC-specific key (if you don't have one):**
+**Step 1: Generate an HPC-specific key (if you don't have one):**
 ```bash
 HPC_USER=$(whoami)
 ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_ucsf -C "$HPC_USER@ucsf"
 ```
 
-**Step 2 — Copy key to the bastion (one password + Duo push):**
+**Step 2: Copy key to the bastion (one password + Duo push):**
 ```bash
 HPC_USER=$(whoami)
 ssh-copy-id -i ~/.ssh/id_ed25519_ucsf.pub $HPC_USER@chpc-ucsf-bastion-vm1.corehpc.ucsf.edu
 ```
 
-**Step 3 — Add both hosts to `~/.ssh/config`:**
+**Step 3: Add both hosts to `~/.ssh/config`:**
 ```
 Host ucsf-bastion
     hostname chpc-ucsf-bastion-vm1.corehpc.ucsf.edu
@@ -67,19 +69,19 @@ Host ucsf-login
     ControlPersist 24h
 ```
 
-**Step 4 — Create the sockets directory:**
+**Step 4: Create the sockets directory:**
 ```bash
 mkdir -p ~/.ssh/sockets && chmod 700 ~/.ssh/sockets
 ```
 
-**Step 5 — Copy your public key to the login node:**
+**Step 5: Copy your public key to the login node:**
 ```bash
 # Via the bastion (if direct access not yet set up)
 cat ~/.ssh/id_ed25519_ucsf.pub | ssh ucsf-bastion \
   "ssh chpc-ucsf-login-vm1 'mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys'"
 ```
 
-**Step 6 — Add login node host key to known_hosts (avoids "host key verification failed"):**
+**Step 6: Add login node host key to known_hosts (avoids "host key verification failed"):**
 ```bash
 ssh -o BatchMode=yes ucsf-bastion "ssh-keyscan chpc-ucsf-login-vm1 2>/dev/null" >> ~/.ssh/known_hosts
 ssh -o BatchMode=yes ucsf-bastion "ssh-keyscan chpc-ucsf-login-vm1.corehpc.ucsf.edu 2>/dev/null" >> ~/.ssh/known_hosts
@@ -118,14 +120,14 @@ Re-run the two `ssh -fNM` commands. One Duo push re-establishes both for the ful
 
 ## 3. File Transfer
 
-All commands use the `ucsf-login` alias and ride the multiplexed socket — no Duo prompts.
+All commands use the `ucsf-login` alias and ride the multiplexed socket, with no Duo prompts.
 
 ### Local → Cluster
 ```bash
 # Single file
 scp ~/Desktop/myfile.txt ucsf-login:/mnt/home/$USER/
 
-# Folder (rsync preferred — resumable, incremental)
+# Folder (rsync preferred, resumable, incremental)
 rsync -avz ~/Desktop/my_project/ ucsf-login:/mnt/home/$USER/my_project/
 ```
 
@@ -163,8 +165,8 @@ ssh ucsf-login "cd /mnt/scratch/$USER && wget https://example.com/file.tar.gz"
 
 | Mount Point | Type | Pool Size | Notes |
 |---|---|---|---|
-| `/mnt/home/$USER/` | VAST NFS | 2.7 PB | Home — permanent, backed up |
-| `/mnt/scratch/$USER/` | VAST NFS | 2.7 PB | Scratch — fast, NOT backed up; ~41 TB quota (verify with `quota -s`) |
+| `/mnt/home/$USER/` | VAST NFS | 2.7 PB | Home: permanent, backed up |
+| `/mnt/scratch/$USER/` | VAST NFS | 2.7 PB | Scratch: fast, NOT backed up; ~41 TB quota (verify with `quota -s`) |
 | `/mnt/data/` | VAST NFS | 2.7 PB | Shared datasets |
 | `/mnt/software/` | VAST NFS | 2.7 PB | Shared software installs |
 | `/mnt/fac/` | Lab NFS | varies | Faculty/lab-specific allocations |
@@ -187,7 +189,7 @@ du -sh /mnt/scratch/$USER/
 - **RAM**: 125 GB
 - **OS**: Rocky Linux 9.7 (Blue Onyx), kernel 5.14.0
 - **Internet**: HTTP/HTTPS accessible; ICMP (ping) blocked
-- No GPUs — submit GPU jobs to compute nodes via Slurm
+- No GPUs: submit GPU jobs to compute nodes via Slurm
 
 ### Compute node specs
 
@@ -204,14 +206,14 @@ NVIDIA rates the H200 at 141 GB per GPU. Available memory depends on the allocat
 
 | Partition | Default | Max Walltime | Total CPUs | Nodes | GPU type | Notes |
 |---|---|---|---|---|---|---|
-| `cpu` | ✅ | 2 days | 21,088 | 46 | — | General CPU work |
-| `gpu` | — | 2 days | 1,600 | 19 | L40S | Standard GPU jobs |
-| `pod` | — | 2 days | 1,664 | 8 | H200 | Large model / high-mem GPU |
-| `large_gpu` | — | 1 day | 1,728 | 7 | TBD | Big single-job GPU |
-| `community` | — | 14 days | 7,680 | 80 | — | Long jobs; access may be group-restricted |
-| `community_short` | — | 1 hour | 7,680 | 80 | — | Quick tests; access may be group-restricted |
+| `cpu` | ✅ | 2 days | 21,088 | 46 | none | General CPU work |
+| `gpu` | no | 2 days | 1,600 | 19 | L40S | Standard GPU jobs |
+| `pod` | no | 2 days | 1,664 | 8 | H200 | Large model / high-mem GPU |
+| `large_gpu` | no | 1 day | 1,728 | 7 | TBD | Big single-job GPU |
+| `community` | no | 14 days | 7,680 | 80 | none | Long jobs; access may be group-restricted |
+| `community_short` | no | 1 hour | 7,680 | 80 | none | Quick tests; access may be group-restricted |
 
-No hard per-job CPU/memory limits — QoS policies control concurrency (`QOSMaxJobsPerUserLimit`).
+No hard per-job CPU/memory limits. QoS policies control concurrency (`QOSMaxJobsPerUserLimit`).
 
 ### Check live availability:
 ```bash
@@ -270,7 +272,7 @@ echo "Node: $(hostname), Mem: $SLURM_MEM_PER_NODE MB"
 # your commands here
 ```
 
-### GPU job (L40S — `gpu` partition)
+### GPU job (L40S, `gpu` partition)
 ```bash
 #!/bin/bash
 #SBATCH --job-name=my_gpu_job
@@ -291,7 +293,7 @@ module load miniforge3/25.11.0
 # your commands here
 ```
 
-### Large GPU job (H200 — `pod` partition)
+### Large GPU job (H200, `pod` partition)
 ```bash
 #!/bin/bash
 #SBATCH --job-name=my_h200_job
@@ -488,6 +490,7 @@ Confirmed hardware caps as of May 2026. Always check `scontrol show node` for cu
 | Job has no stdout or stderr log file | Slurm cannot open the log path before the job script runs | Create `/mnt/home/$USER/slurm_logs` on the login node before submitting, and use `%u` in both `#SBATCH` paths |
 | Job fails immediately, exit code 1 | Missing `module load` inside the script | Always `module load` inside the SBATCH script, not just interactively |
 | Out of memory / OOM kill | Underestimated RAM | Check `sacct -j <ID> --format=MaxRSS`; increase `--mem` |
+| A rerun looks finished but holds old results | An earlier attempt left files in the same folder | Write results to a temporary name and rename, and accept only files newer than a marker made just before submission (section 12) |
 | Slow file I/O in jobs | Writing to `/mnt/home` | Use `/mnt/scratch/$USER/` for job working files |
 | GPU not detected in job | Forgot `--gres=gpu:N` | Add `--gres=gpu:1` (or more) to SBATCH headers |
 | `nvidia-smi` not found | NVIDIA driver utility is unavailable in the current shell | Check from a GPU allocation and consult the site documentation for the driver utility |
@@ -506,3 +509,116 @@ These rules come from the UCSFHPCAgent extension's `ucsf-hpc-compute` skill, whi
 - **Protected data.** Do not move PHI or other restricted data onto the cluster, or off it, unless the person confirms the data's approval covers that location.
 
 GPU workloads: `gpu-compute-optimization` covers making code fast on a GPU and points back to the GPU templates in section 6.
+
+---
+
+## 12. Sweeps and multi-seed campaigns
+
+Use one array job for many runs of the same script, instead of many separate `sbatch` calls. Show the person the exact commands first (section 11). Replace `my_sweep` and the Python call with your own.
+
+**Layout.** One scratch folder per campaign, one result file per task.
+```bash
+RUN=/mnt/scratch/$USER/my_sweep
+mkdir -p "$RUN/results" "/mnt/home/$USER/slurm_logs"
+printf '%s\n' "lr=0.1" "lr=0.01" "lr=0.001" > "$RUN/configs.txt"   # one line per setting
+```
+
+**The array script.** `%8` lets at most 8 tasks run at once, so a large sweep does not fill the partition. Each task maps its index to one setting and one seed, and writes its result under a temporary name, then renames it, so a killed task never leaves a file that looks finished.
+```bash
+#!/bin/bash
+#SBATCH --job-name=my_sweep
+#SBATCH --partition=cpu
+#SBATCH --array=0-29%8            # 3 settings x 10 seeds = 30 tasks, 8 at a time
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --time=01-00:00:00
+#SBATCH --output=/mnt/home/%u/slurm_logs/%x_%A_%a.out
+#SBATCH --error=/mnt/home/%u/slurm_logs/%x_%A_%a.err
+
+RUN=/mnt/scratch/$USER/my_sweep
+N_SEEDS=10
+setting=$(sed -n "$(( SLURM_ARRAY_TASK_ID / N_SEEDS + 1 ))p" "$RUN/configs.txt")
+seed=$(( SLURM_ARRAY_TASK_ID % N_SEEDS ))
+out="$RUN/results/task_${SLURM_ARRAY_TASK_ID}.json"
+
+python myscript.py --setting "$setting" --seed "$seed" --out "$out.tmp" && mv "$out.tmp" "$out"
+```
+
+**Submit, then chain the summary step.** Make a marker file just before submitting. `--parsable` prints only the job ID. `afterok` starts the summary only if every array task finished with exit code 0, and `--kill-on-invalid-dep=yes` cancels it instead of leaving it pending forever when a task failed.
+```bash
+touch "$RUN/.submitted"
+jid=$(sbatch --parsable sweep.sh)
+sbatch --dependency=afterok:"$jid" --kill-on-invalid-dep=yes summarize.sh
+```
+
+**Trust only fresh outputs.** Result files from an earlier attempt can sit in the same folder. In the summary step, accept a task's file only when it is newer than the marker, and stop on any task that has no fresh file.
+```bash
+missing=0
+for i in $(seq 0 29); do
+  f="$RUN/results/task_${i}.json"
+  if [ ! -f "$f" ] || [ ! "$f" -nt "$RUN/.submitted" ]; then
+    echo "no fresh result for task $i" >&2; missing=1
+  fi
+done
+[ "$missing" -eq 0 ] || exit 1
+```
+
+**Bounded retry after out-of-memory.** List the tasks Slurm marked `OUT_OF_MEMORY`, and resubmit only those indices with more memory. Allow at most two rounds, and ask the person before each one, since each is a new `sbatch`.
+```bash
+oom=$(sacct -j "$jid" -X -n -P --format=JobID,State \
+  | awk -F'|' '$2 ~ /^OUT_OF_MEMORY/ { split($1, a, "_"); print a[2] }' | paste -sd, -)
+[ -n "$oom" ] && echo "resubmit with: sbatch --array=$oom --mem=32G sweep.sh"
+```
+A task that fails a second time for the same reason needs a person, not a third attempt.
+
+**Summarize the sweep.** Count the end states first, then look at the failures and the memory used.
+```bash
+sacct -j "$jid" -X -n -P --format=State | sed 's/ .*//' | sort | uniq -c
+sacct -j "$jid" --format=JobID%20,State,ExitCode,Elapsed,MaxRSS,ReqMem
+```
+Compare `MaxRSS` with `ReqMem` and set the next sweep's `--mem` from it. Report the job ID, the array range and the state counts back to the person.
+
+---
+
+## 13. Validating an environment before a long job
+
+Check the environment on a short job on the partition you will really use. A 10 minute test costs little, and a missing module or a CPU-only PyTorch otherwise shows up after hours in the queue. Do not run this on the login node: it has no GPU and is shared.
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=preflight
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --time=00:10:00
+#SBATCH --output=/mnt/home/%u/slurm_logs/%x_%j.out
+#SBATCH --error=/mnt/home/%u/slurm_logs/%x_%j.err
+
+set -euo pipefail
+module load miniforge3/25.11.0
+conda activate /mnt/scratch/$USER/envs/myenv
+
+echo "Node: $(hostname)"; nvidia-smi --query-gpu=name,memory.total --format=csv
+python - <<'PY'
+import sys
+print("python", sys.version.split()[0])
+import torch
+assert torch.cuda.is_available(), "PyTorch cannot see a GPU"
+print("torch", torch.__version__, "cuda", torch.version.cuda, torch.cuda.get_device_name(0))
+PY
+python -m pip freeze > "/mnt/scratch/$USER/my_sweep/env_$SLURM_JOB_ID.txt"
+touch "/mnt/scratch/$USER/my_sweep/.write_test" && rm "/mnt/scratch/$USER/my_sweep/.write_test"
+python myscript.py --smoke-test        # one tiny step of the real code
+```
+
+Before the real submission, confirm each of these from this log:
+
+- The right Python and package versions loaded, and the GPU job sees a device. For a CPU job, drop the GPU lines and the `--gres` request.
+- The output folder is writable and `quota -s` leaves room for the results.
+- The script runs one real step on a tiny input and writes the file you expect.
+- The saved `pip freeze` file is kept with the results, so the run can be repeated.
+- The first line of the log names the node and the module versions you intended.
+
+Then submit the long job with the `--time` you measured plus a margin, not the partition maximum.
+

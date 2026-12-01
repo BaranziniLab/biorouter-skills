@@ -84,3 +84,28 @@ res = withr::with_dir(dir, {
 })
 # parallel targets: tar_option_set(controller = crew::crew_controller_local(workers = 2))
 ```
+
+## On a cluster
+
+Run these on a Slurm cluster such as UCSF CoreHPC (see `ucsf-hpc` for partitions, modules and log paths). Start the
+controlling R session as its own small batch job, or on a login node only for light work, and let the workers be
+separate jobs. Create the log folder first (`mkdir -p /mnt/home/$USER/slurm_logs`): Slurm opens log files before the
+worker starts.
+
+| Need | Use | Notes |
+|---|---|---|
+| Cores inside one job | `parallelly::availableCores()` | reads the job's allocation; `detectCores()` counts the node |
+| Futures as batch jobs | `future::plan(future.batchtools::batchtools_slurm, template = "slurm.tmpl", resources = list(ncpus = 4, memory = "8G", walltime = 3600))` | one job per future; the template file holds the `#SBATCH` lines |
+| `targets` pipeline | `targets::tar_option_set(controller = crew.cluster::crew_controller_slurm(workers = 10, slurm_log_output = "/mnt/home/<user>/slurm_logs/crew_%j.out"))` | workers are jobs that come and go; set the partition and memory through the controller's `slurm_*` arguments |
+| `mirai` workers | `mirai::daemons(n = 4, url = mirai::host_url(), remote = mirai::cluster_config(command = "sbatch", options = "#SBATCH --partition=cpu\n#SBATCH --output=/mnt/home/<user>/slurm_logs/mirai_%j.out"))` | the options string becomes the worker job's `#SBATCH` header |
+
+Rules for cluster workers:
+
+- Write the real user name or a fixed path, not `$USER`, in an `#SBATCH` or launcher option string. Slurm does not
+  expand shell variables there, and `%u` is a Slurm filename pattern that works only in the file names.
+- Ask for a short walltime and few workers first. Every worker is a queued job, and each one has start-up cost.
+- Check the argument names against the installed package's help page. These packages change faster than this skill.
+- Shut workers down when the work is done (`mirai::daemons(0)`, `future::plan(future::sequential)`, or end the
+  `targets` run), or the jobs wait out their walltime.
+- Do not mix data.table, arrow or duckdb threads with many workers without lowering their threads (see Rules above).
+- These launchers submit jobs. Show the person the exact settings before the first run, as `ucsf-hpc` section 11 asks.
