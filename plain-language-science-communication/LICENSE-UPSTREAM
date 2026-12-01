@@ -1,0 +1,43 @@
+Third-party material in this skill
+==================================
+
+This skill includes material adapted from the project listed below. It is used
+under its own licence, reproduced in full under its entry. Biorouter's own text and
+changes are licensed under Apache-2.0 (the LICENSE file of
+BaranziniLab/biorouter-skills). The skill's `license` line is the SPDX expression of
+everything in this folder.
+
+The commands in scripts/ and the tests were written for this skill and take no code
+from any source. Three further skills (simple-english by AminBlg and Nous Research,
+science-communication from the DAAF Contribution Community, and policy-brief-writing
+by Vera / Research) were read for ideas only and no text from them is included.
+
+------------------------------------------------------------------------------
+K-Dense-AI/k-dense-byok
+Source: https://github.com/K-Dense-AI/k-dense-byok (web/src/data/workflows.json)
+Commit: 6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0
+Licence: MIT
+Changes: Reworded and extended for biomedical research communication: the plain-language-summary workflow of K-Dense BYOK, with a claim table, a rule against new numbers, a patient-education boundary, uncertainty and causal wording by study design, absolute-risk and natural-frequency guidance, accessibility checks and three commands written for this skill. Taken from this source: the plain-language-summary workflow (web/src/data/workflows.json at 6a55f5c): read the source for its findings, convey them in a few short paragraphs without overclaiming, define jargon or replace it, use an everyday analogy only where it helps, frame uncertainty honestly, ask the fewest blocking questions about audience, then save and recap; reworded and extended in this item's references/audience-and-brief.md.
+
+MIT License
+
+Copyright (c) 2026 K-Dense
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
