@@ -72,4 +72,4 @@ Tell your AI agent what you want to do:
 - epigenetic-clocks - Mitotic-clock / solo-WCGW overlap (domain section)
 - pathway-analysis/go-enrichment - CpG-bias-aware enrichment of DMR genes (missMethyl gometh)
 - long-read-sequencing/nanopore-methylation - Pipe modkit bedMethyl counts here for region statistics
-- workflows/methylation-pipeline - End-to-end bisulfite pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end bisulfite pipeline

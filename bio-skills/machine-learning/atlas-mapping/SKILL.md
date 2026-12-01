@@ -1,13 +1,16 @@
 ---
 name: machine-learning-atlas-mapping
 description: Maps query single-cell data onto reference atlases and transfers cell-type labels using scArches surgery (scVI/scANVI), Symphony, Azimuth, CellTypist, scPoli, popV, and foundation models, with explicit out-of-distribution and label-transfer uncertainty. Use when annotating new single-cell datasets against a pre-trained reference, deciding which mapping method fits, or judging whether transferred labels are trustworthy. For de novo clustering and manual annotation see single-cell/cell-annotation; for batch integration without a reference see single-cell/batch-integration.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: scvi-tools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility

@@ -22,6 +22,7 @@ Map and analyze protein-RNA interactions from CLIP-seq family methods (eCLIP, iC
 | stamp-antibody-free | STAMP / scSTAMP (APOBEC1-RBP, C->U editing) and TRIBE / HyperTRIBE (ADAR, A->I) for antibody-free profiling; Bullseye / SAILOR / JACUSA2 edit-site detection; deaminase-only control mandatory; per-cell pseudobulk for scSTAMP |
 | ago-clip-mirna-targets | Chimeric eCLIP / miR-eCLIP probe enrichment; CLEAR-CLIP chimeras (Moore 2015); HEAP Halo-Ago2 mouse; Hyb pipeline with bowtie2 mode; canonical 7mer-m8 / 8mer seeds + non-canonical 3' compensatory; miRNA expression filter |
 | clip-deep-learning | RBPNet sequence-to-CL distribution at single-nt (Horlacher 2023); RNAProt RNN classifier (AUC 87-89%); GraphProt2 GCN with structure; DeepCLIP; DeepRiPe; chromosome-split prevents leakage; variant-effect prediction; saliency + TF-MoDISco interpretation |
+| clip-seq-pipeline | CLIP-seq (eCLIP/iCLIP/iCLIP2/iCLIP3/irCLIP/PAR-CLIP) from FASTQ to ENCODE-stringent binding sites (log2 FC >= 3 AND -log10 p >= 3), single-nt crosslink maps, ChIPseeker annotation, motif registration (HOMER + mCross), with optional DEWSeq differential binding |
 
 ## Example Prompts
 

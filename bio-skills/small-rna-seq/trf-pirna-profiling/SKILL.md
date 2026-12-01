@@ -1,13 +1,16 @@
 ---
 name: small-rna-seq-trf-pirna-profiling
 description: Profiles non-miRNA small RNAs - tRNA-derived fragments (tRFs/tsRNAs), piRNAs, and rRNA/snoRNA-derived species - with MINTmap, unitas, SPORTS, and proTRAC. Use when annotating all small-RNA classes in a library; quantifying tRFs at locus resolution where tRNA loci are redundant (exclusive vs ambiguous); testing the piRNA ping-pong signature; deciding whether a species is a processed functional RNA or a degradation fragment; or judging whether the prep could even capture 5'-OH/cyclic-phosphate classes.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: MINTmap
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility

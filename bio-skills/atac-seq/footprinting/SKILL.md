@@ -1,13 +1,16 @@
 ---
 name: atac-seq-footprinting
 description: Detect transcription factor binding footprints in ATAC-seq using TOBIAS, HINT-ATAC, Wellington, or scprinter. Use when identifying bound TF sites within accessible regions, correcting Tn5 insertion bias before footprinting, choosing between cleavage-based and aggregate-based footprinters, or comparing differential TF activity between conditions.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: tobias
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -291,5 +294,5 @@ JASPAR motifs are conservatively curated; HOCOMOCO is comprehensive for human/mo
 - atac-seq/deep-learning-atac - chromBPNet bias correction alternative; in silico variant effect at footprints
 - atac-seq/allele-specific-accessibility - Observed allelic imbalance at TF-bound sites
 - chip-seq/peak-annotation - Cross-validate footprints with ChIP peaks
-- sequence-manipulation/motif-search - Underlying motif scanning patterns
+- sequence-manipulation/sequence-manipulation-motif-search - Underlying motif scanning patterns
 - gene-regulatory-networks/scenic-regulons - Downstream regulatory network inference

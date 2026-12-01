@@ -1,13 +1,16 @@
 ---
 name: chipseq-allele-specific-binding
 description: Detects allele-specific transcription factor or histone modification binding from heterozygous-variant ChIP-seq using WASP (reference-bias filter; mandatory upstream), RASQUAL (joint QTL + bias-corrected testing), BaalChIP (Bayesian beta-binomial with copy-number-aware overdispersion), and AlleleSeq (personalized diploid genome). Handles imprinted-locus awareness, X-inactivation artifacts, cancer copy-number imbalance, and integration with downstream caQTL / bQTL mapping. Use when identifying variants with allelic effects on TF binding, fine-mapping causal regulatory variants, validating deep-learning variant predictions, or characterizing cis-acting regulatory effects.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: WASP
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -311,5 +314,5 @@ In cancer cells, copy-number gain of one allele alters effective allele dose; ra
 - chip-seq/peak-annotation - Annotate ASB variants to genes / cCREs
 - atac-seq/allele-specific-accessibility - Parallel ATAC ASB workflow
 - causal-genomics/fine-mapping - ASB as fine-mapping orthogonal evidence
-- variant-calling/variant-annotation - Annotate hetSNPs before ASB
+- variant-calling/variant-calling-annotation - Annotate hetSNPs before ASB
 - phasing-imputation/haplotype-phasing - Required for AlleleSeq

@@ -64,4 +64,4 @@ Tell your AI agent what you want to do:
 - gtf-gff-handling - 1-based annotation parsing and gene-model hierarchy
 - coverage-analysis - Per-base depth feeding bedGraph intervals
 - alignment-files/sam-bam-basics - BAM-to-BED conversion and SAM-vs-BAM coordinates
-- variant-calling/vcf-basics - VCF POS-to-BED conversion and indel anchoring
+- variant-calling/variant-calling-vcf-basics - VCF POS-to-BED conversion and indel anchoring

@@ -1,13 +1,16 @@
 ---
 name: methylation-array-qc-filtering
 description: "Performs probe filtering and sample-level QC on Illumina Infinium methylation arrays (450K / EPIC / EPICv2) to decide which probes and samples to trust. Drops detection-p-failed and low-bead-count probes, removes cross-reactive/non-specific probes (Chen 2013 / Pidsley 2016 lists via maxprobes), excludes SNP-overlapping probes with dropLociWithSnps, and handles sex-chromosome probes. Collapses EPICv2 replicate probes with betasCollapseToPfx and harmonizes across array versions (EPICv2 hg38 vs 450K/EPIC hg19, intersect plus mLiftOver). Runs sample-identity QC: getSex sex prediction vs sample sheet for swap detection, rs-SNP fingerprint clustering for duplicates/swaps, and Sentrix chip/array-position batch diagnosis. Use when filtering methylation array probes, detecting sample swaps or mislabels, collapsing EPICv2 replicates, or merging 450K/EPIC/EPICv2 cohorts. For IDAT-to-corrected-beta normalization see array-preprocessing; for batch correction and study design see ewas-design."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: minfi
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -219,4 +222,4 @@ Sentrix chip (BeadChip barcode) and array position (`Sentrix_Position`, the row/
 - ewas-design - Chip/position batch correction and study design
 - cell-type-deconvolution - Cohort composition QC
 - differential-cpg-testing - Downstream per-CpG testing on the filtered matrix
-- workflows/methylation-pipeline - End-to-end pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end pipeline

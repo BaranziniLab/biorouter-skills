@@ -1,12 +1,14 @@
 ---
 name: biomedical-imaging-pathology
-description: Handle radiology and pathology images for research, from reading, inspecting and de-identifying DICOM with pydicom and finding public cancer imaging in NCI Imaging Data Commons, to whole-slide image tiling, tissue masks, stain normalisation and multiplex quantification with Histolab and PathML. Use for DICOM metadata or pixel data, CT, MR or PET series, IDC cohorts and downloads, H&E or IHC whole-slide images, tile datasets for deep learning, or OMERO image servers.
+description: Handle radiology and pathology images for research, from reading, inspecting and de-identifying DICOM with pydicom and finding public cancer imaging in NCI Imaging Data Commons, to whole-slide image ingest, tiling, tissue masks and stain normalisation with Histolab and PathML (multiplexed antibody-panel analysis belongs to imaging-mass-cytometry). Use for DICOM metadata or pixel data, CT, MR or PET series, IDC cohorts and downloads, H&E or IHC whole-slide images, tile datasets for deep learning, or OMERO image servers.
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/pydicom, skills/imaging-data-commons, skills/pathml, skills/histolab)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT, Apache-2.0)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Biomedical Imaging and Pathology
@@ -23,7 +25,8 @@ adapted from K-Dense Scientific Agent Skills (see `LICENSE-UPSTREAM`).
 | Read, inspect, convert or write DICOM; transfer syntaxes and compression; multi-frame pixel data; private tags; de-identification review | pydicom with the pixel plugins the guide pins | `references/pydicom.md` |
 | Find and download public cancer imaging (TCIA collections, CT, MR, PET, slide microscopy), query metadata with SQL, check licences and citations | NCI Imaging Data Commons through IDCAgent or `idc-index` | `references/imaging-data-commons.md` |
 | Inspect whole-slide images, build tissue masks, extract tiles (random, grid, score-based), normalise H&E stains | Histolab with OpenSlide | `references/histolab.md` |
-| Whole-slide pipelines with QC, h5path storage, multiplex immunofluorescence (CODEX, Vectra) quantification, cell graphs, HoVer-Net or HACTNet inference | PathML | `references/pathml.md` |
+| Whole-slide pipelines with QC, h5path storage, cell graphs, HoVer-Net or HACTNet inference; ingest of multiplex immunofluorescence slides | PathML | `references/pathml.md` |
+| Analysing a multiplexed antibody panel (IMC, MIBI, CODEX, CyCIF) as cell phenotypes, neighbourhoods and patient-level tests | the imaging-mass-cytometry bundle | its own skills |
 | Images held on a lab OMERO server | OMEROAgent, when installed and configured for that server | none |
 
 Route elsewhere for:

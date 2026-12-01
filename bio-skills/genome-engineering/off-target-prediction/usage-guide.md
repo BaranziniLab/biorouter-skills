@@ -71,6 +71,6 @@ Tell your AI agent what you want to do:
 - base-editing-design - Owns the deaminase (Cas-independent) DNA/RNA off-target classes
 - prime-editing-design - pegRNA off-target and PE3 nicking-guide specificity
 - crispr-screens/crispresso-editing - Quantify and validate editing at candidate sites
-- variant-calling/variant-annotation - Annotate whether off-targets hit genes/pathogenic loci
+- variant-calling/variant-calling-annotation - Annotate whether off-targets hit genes/pathogenic loci
 - genome-intervals/bed-file-basics - Intersect off-target sites with genomic features
 - database-access/ncbi-datasets-cli - Download the reference genome for the search

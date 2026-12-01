@@ -87,7 +87,7 @@ Tell your AI agent:
 - clip-seq/clip-peak-calling - MeRIP-seq exomePeak2
 - clip-seq/stamp-antibody-free - STAMP / DART antibody-free
 - long-read-sequencing/nanopore-methylation - Native nanopore m6A
-- long-read-sequencing/basecalling - dRNA basecalling
+- long-read-sequencing/long-read-sequencing-basecalling - dRNA basecalling
 - epitranscriptomics/m6a-peak-calling - MeRIP peaks
 - epitranscriptomics/m6a-differential - Differential m6A
 - epitranscriptomics/m6anet-analysis - m6Anet workflow

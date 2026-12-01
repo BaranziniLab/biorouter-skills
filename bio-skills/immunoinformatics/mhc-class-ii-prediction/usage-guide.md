@@ -64,4 +64,4 @@ Tell your AI agent what you want to do:
 - immunoinformatics/mhc-binding-prediction - CD8/HLA class I binding (the solved regime)
 - immunoinformatics/neoantigen-prediction - class II neoantigens for CD4 help
 - immunoinformatics/immunogenicity-scoring - CD4 immunogenicity prediction
-- clinical-databases/hla-typing - resolve DR/DQ/DP alleles for both chains
+- immunoinformatics/hla-typing - resolve DR/DQ/DP alleles for both chains

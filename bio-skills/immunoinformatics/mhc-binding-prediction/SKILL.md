@@ -1,13 +1,16 @@
 ---
 name: immunoinformatics-mhc-binding-prediction
 description: Predict peptide-MHC class I binding and natural presentation with MHCflurry, NetMHCpan-4.1, and MixMHCpred to nominate candidate CD8 T-cell epitopes. Covers the binding-affinity (BA) vs eluted-ligand (EL/presentation) distinction, why %Rank beats raw nM for cross-allele work, the MS abundance bias that misranks low-expression neoantigens, allele-coverage inequity, and length bias. Use when scanning a protein or peptide set for class I epitopes, scoring neoantigen candidates, or choosing a binding predictor. For CD4/HLA class II see mhc-class-ii-prediction.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: mhcflurry
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -165,4 +168,4 @@ def scan_protein(protein_seq, genotype, lengths=(8, 9, 10, 11)):
 - immunoinformatics/neoantigen-prediction - applies class I binding to tumor mutations; where the EL abundance bias bites
 - immunoinformatics/immunogenicity-scoring - the separate, weaker prediction of T-cell response (binding != immunogenicity)
 - immunoinformatics/epitope-prediction - T-cell epitope mapping reduces to MHC presentation; B-cell epitopes are a different problem
-- clinical-databases/hla-typing - determine the patient genotype that conditions every prediction
+- immunoinformatics/hla-typing - determine the patient genotype that conditions every prediction

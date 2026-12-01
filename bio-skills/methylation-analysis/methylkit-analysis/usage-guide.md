@@ -81,4 +81,4 @@ Tell your AI agent what you want to do:
 - dmr-detection - Selection-aware region callers (dmrseq/DSS) beyond methylKit tiles
 - pathway-analysis/go-enrichment - Functional annotation of differentially methylated genes
 - long-read-sequencing/nanopore-methylation - Long-read MM/ML calling; pipe counts into this object model
-- workflows/methylation-pipeline - End-to-end bisulfite pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end bisulfite pipeline

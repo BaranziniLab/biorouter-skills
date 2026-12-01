@@ -16,7 +16,7 @@ Genomic interval algebra and signal tracks: coordinate systems, set operations, 
 | gtf-gff-handling | Parse, traverse, and convert GTF/GFF3 gene-model hierarchies; derive introns/UTRs/TSS |
 | proximity-operations | closest, window, flank, slop; strand-aware promoters and nearest-feature assignment |
 | coverage-analysis | genomecov, coverage, samtools depth, mosdepth; depth-vs-breadth and the distribution |
-| bedgraph-handling | Create, normalize, and convert bedGraph signal tracks |
+| genome-intervals-bedgraph-handling | Create, normalize, and convert bedGraph signal tracks |
 | bigwig-tracks | Create and read bigWig browser tracks; the zoom-level summary-statistic trap |
 
 ## Example Prompts

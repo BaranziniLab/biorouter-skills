@@ -1,13 +1,16 @@
 ---
 name: epidemiological-genomics-phylodynamics
 description: Estimates time-scaled phylogenies, molecular-clock rates, effective reproduction number R_e, and population dynamics from dated pathogen genomes using TreeTime (maximum-likelihood) and BEAST2 (Bayesian; strict/relaxed clocks; coalescent, Bayesian-Skyline, Skygrid, Birth-Death-Skyline, and sampled-ancestor priors; structured coalescent via MASCOT). Covers root-to-tip clock QC via TempEst, date-randomisation tests, recombination masking via Gubbins/ClonalFrameML before clock inference for recombining bacteria, BDSKY origin-vs-rootHeight pitfalls, sampling-bias correction, multi-chain convergence diagnostics, and reconciling phylodynamic R_e with case-based R_t. Use when dating outbreak origins, estimating substitution rates, inferring R_e through time, building time-calibrated Nextstrain Augur trees, choosing between strict and relaxed clocks, fitting Birth-Death-Skyline models, diagnosing temporal-signal failure, running MASCOT for structured-population analyses, or using UShER for pandemic-scale placement.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: BEAST2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -305,7 +308,7 @@ loganalyser -burnin 10 mascot.log
 - phylogenetics/modern-tree-inference - IQ-TREE / RAxML topology before time-scaling
 - phylogenetics/tree-io - Tree parsing and format conversion
 - comparative-genomics/whole-genome-alignment - Core-genome alignment input for bacterial phylodynamics
-- variant-calling/vcf-basics - Per-isolate variant calls feeding core-SNP alignment
+- variant-calling/variant-calling-vcf-basics - Per-isolate variant calls feeding core-SNP alignment
 - read-alignment/bwa-alignment - Read mapping upstream of variant calling
 - data-visualization/multipanel-figures - Skyline / R_e trajectory plotting
 - workflows/somatic-variant-pipeline - End-to-end orchestration patterns

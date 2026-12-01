@@ -1,13 +1,16 @@
 ---
 name: longread-structural-variants
 description: Detects structural variants (deletions, insertions, inversions, duplications, translocations) from Oxford Nanopore and PacBio long-read alignments with Sniffles2, cuteSV, SVIM, and assembly-based callers, joint-genotypes cohorts via the Sniffles2 .snf workflow, and benchmarks with Truvari against GIAB. Covers why an SV call is a representation artifact (the tandem-repeat BED, aligner, and Truvari params set precision/recall as much as the caller), the cuteSV per-platform parameter trap, soft-clipped supplementary alignments as the SV substrate, and the somatic/mosaic boundary to Severus/nanomonsv. Use when calling germline or somatic SVs from ONT/HiFi reads, joint-genotyping a cohort, choosing or tuning an SV caller, or benchmarking SV calls.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: sniffles
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -179,5 +182,5 @@ truvari refine bench/        # re-harmonize TR-region representations for a fair
 - haplotype-phasing - Haplotag the BAM for haplotype-specific / phased SVs
 - genome-assembly/hifi-assembly - Phased assembly for assembly-based SV calling
 - variant-calling/structural-variant-calling - The variant-calling-side SV view
-- variant-calling/vcf-manipulation - Filter/merge the SV VCFs
+- variant-calling/variant-calling-vcf-manipulation - Filter/merge the SV VCFs
 - genome-intervals/gtf-gff-handling - Annotate SVs against gene models

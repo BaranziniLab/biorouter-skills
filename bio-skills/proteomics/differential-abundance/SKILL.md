@@ -1,13 +1,16 @@
 ---
 name: proteomics-differential-abundance
 description: Tests for differentially abundant proteins between conditions with limma/DEqMS empirical-Bayes moderation, proDA/msqrob2/MSstats missingness modeling, and Python Welch+BH alternatives. Frames missing values as left-censored MNAR (model, do not impute), makes variance moderation the load-bearing step at n=3-5, and prefers feature/peptide-level testing. Use when identifying proteins with significant abundance changes between experimental groups. Summarization and normalization mechanics are proteomics/quantification; volcano and MA plots are data-visualization/volcano-and-ma-plots; pathway enrichment of the hit list is pathway-analysis/go-enrichment.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: limma
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -270,4 +273,4 @@ lfsr <- shrunk$result$lfsr
 - data-visualization/volcano-and-ma-plots - volcano and MA plots of the result table
 - pathway-analysis/go-enrichment - functional enrichment of the significant protein hit list
 - machine-learning/biomarker-discovery - building predictive panels from differential proteins
-- workflows/proteomics-pipeline - end-to-end pipeline that calls this skill as the testing stage
+- proteomics/proteomics-pipeline - end-to-end pipeline that calls this skill as the testing stage

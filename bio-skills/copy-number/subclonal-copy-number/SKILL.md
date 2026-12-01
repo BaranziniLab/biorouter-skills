@@ -1,13 +1,16 @@
 ---
 name: copy-number-subclonal-copy-number
 description: Resolve subclonal copy number, whole-genome doubling, and copy-number tumor evolution from bulk sequencing with Battenberg, TITAN, and MEDICC2. Covers clonal versus subclonal copy-number states, haplotype phasing for subclonal resolution, cancer cell fraction, whole-genome-doubling detection and timing relative to mutations, mirrored subclonal allelic imbalance, and copy-number phylogenies. Use when a tumor is heterogeneous and bulk data shows non-integer copy number, when calling subclonal CNAs, detecting or timing whole-genome doubling, reconstructing copy-number evolution, or deciding between Battenberg and TITAN.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: battenberg
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -213,4 +216,4 @@ results <- viterbiClonalCN(data, conv)
 - copy-number/hrd-scoring - Whole-genome-doubling correction for LST
 - copy-number/recurrent-cnv - Copy-number signatures including WGD and chromothripsis
 - copy-number/cnv-visualization - Visualizing subclonal segments and BAF
-- variant-calling/vcf-basics - SNV calls for cancer cell fraction and WGD timing
+- variant-calling/variant-calling-vcf-basics - SNV calls for cancer cell fraction and WGD timing

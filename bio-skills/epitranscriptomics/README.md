@@ -15,6 +15,7 @@ Detection, quantification, differential analysis, and visualisation of RNA modif
 | m6a-differential | Differential m6A between conditions via exomePeak2 / QNB / RADAR / MeTDiff; handle stoichiometry-vs-expression-vs-IP-efficiency confound; effect-size filtering |
 | m6anet-analysis | ONT direct-RNA m6A calling with m6Anet, xPore, Nanocompore, ELIGOS, and Dorado native modification calling; per-site vs per-read interpretation; DRACH-only constraint |
 | modification-visualization | Guitar metagene (stop-codon enrichment QC anchor), peak-centred heatmaps, IP/Input paired browser tracks (pyGenomeTracks / ggcoverage), DRACH sequence logos, 5'UTR / CDS / 3'UTR stacked bars |
+| epitranscriptomics-pipeline | MeRIP-seq FASTQ to differential m6A peaks: NO dedup for non-UMI (duplicates are signal), IP-vs-Input enrichment, exomePeak2 four-BAM differential, DRACH set-level sanity, Guitar stop-codon go/no-go |
 
 ## Example Prompts
 

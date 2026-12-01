@@ -70,4 +70,4 @@ Tell your AI agent what you want to do:
 - hdr-template-design - Large-insertion alternative (HDR/HITI)
 - crispr-screens/prime-editing-screens - Pooled prime-editing screen analysis
 - crispr-screens/crispresso-editing - Quantify intended-edit vs indel rates from amplicons
-- variant-calling/variant-annotation - Identify the pathogenic variant to correct or install
+- variant-calling/variant-calling-annotation - Identify the pathogenic variant to correct or install

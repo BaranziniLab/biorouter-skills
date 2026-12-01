@@ -16,6 +16,7 @@ Analyze ecological and environmental genomics data at postdoc-grade depth. Cover
 | landscape-genomics | GEA via LFMM2 (K-elbow), BayPass, RDA polygenic, genomic offset with three-regime caveat, OutFLANK, sampling design optimization |
 | conservation-genetics | Ne by time horizon (LDNe / GONE2 / PSMC / dadi / fsc2), F_ROH length-class dating, genetic-load decomposition, 100/1000 rule, tree-sequence SLiM |
 | species-delimitation | ASAP (modern successor to ABGD), mPTP, GMYC, BPP-with-calibrated-priors, DELINEATE for Sukumaran-Knowles oversplitting, Dsuite for introgression |
+| ecological-genomics-pipeline | eDNA amplicons to community ecology via OBITools3/DADA2, iNEXT, and vegan |
 
 ## Example Prompts
 

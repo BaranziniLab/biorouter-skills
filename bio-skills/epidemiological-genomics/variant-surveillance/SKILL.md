@@ -1,13 +1,16 @@
 ---
 name: epidemiological-genomics-variant-surveillance
 description: Assigns pathogen lineages (SARS-CoV-2 Pangolin UShER mode; Nextclade clade + QC; pango-designation alias resolution) and tracks variant frequencies over time using Nextstrain (Augur + Auspice), wastewater deconvolution (Freyja, COJAC, alcov, lineagespot), lineage-fitness modelling (multinomial logistic), and recombinant detection (3SEQ, RDP4, Bolotie). Covers Pangolin pangolin-data and Nextclade dataset version pinning (mandatory; lineage-defining mutations change with dataset), Freyja barcode forward-only date constraint, ARTIC primer scheme churn (V3/V4/V4.1/V5.3.2/Midnight) with dropout regions, and recombinant X-prefix designation lag. Use when assigning Pango lineages and Nextclade clades to viral consensus sequences, building Nextstrain Augur surveillance pipelines, deconvolving wastewater into lineage frequencies with Freyja, tracking lineage frequencies over time, handling ARTIC primer dropouts, or running surveillance for SARS-CoV-2/influenza/Mpox/RSV/H5N1/measles.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Pangolin
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -349,8 +352,8 @@ Hodcroft 2021 *Nature* 591:30 documented that Nextstrain subsampling configurati
 - phylogenetics/modern-tree-inference - IQ-TREE / RAxML for non-UShER topology
 - phylogenetics/tree-io - Tree parsing and format conversion for Augur output
 - comparative-genomics/whole-genome-alignment - Reference-based alignment for SNP calling
-- variant-calling/vcf-basics - VCF for lineage-defining mutations
-- variant-calling/variant-calling - Variant calling for wastewater (lofreq, ivar)
+- variant-calling/variant-calling-vcf-basics - VCF for lineage-defining mutations
+- variant-calling/variant-calling-germline-calling - Variant calling for wastewater (lofreq, ivar)
 - variant-calling/filtering-best-practices - Per-amplicon coverage filtering for ARTIC
 - read-alignment/bwa-alignment - Read mapping upstream
 - read-alignment/minimap2-alignment - Long-read alignment for ARTIC-Midnight 1200

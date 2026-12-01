@@ -68,4 +68,4 @@ Tell your AI agent what you want to do:
 - differential-expression/batch-correction - Horizontal same-feature meta-analysis and batch correction
 - machine-learning/model-validation - Cross-validation and overfitting theory for supervised integration
 - clinical-biostatistics/survival-analysis - Survival validation of discovered subtypes
-- workflows/multi-omics-pipeline - End-to-end multi-omics integration pipeline
+- multi-omics-integration/multi-omics-integration-pipeline - End-to-end multi-omics integration pipeline

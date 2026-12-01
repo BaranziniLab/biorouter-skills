@@ -59,7 +59,7 @@ Tell your AI agent what you want to do:
 - haplotype-phasing - Haplotag for phased / haplotype-specific SVs
 - genome-assembly/hifi-assembly - Phased assembly for assembly-based SV calling
 - variant-calling/structural-variant-calling - The variant-calling-side SV view
-- variant-calling/vcf-manipulation - Filter and merge SV VCFs
+- variant-calling/variant-calling-vcf-manipulation - Filter and merge SV VCFs
 
 ## Resources
 - [Sniffles2](https://github.com/fritzsedlazeck/Sniffles)

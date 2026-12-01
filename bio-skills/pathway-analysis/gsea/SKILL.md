@@ -1,13 +1,16 @@
 ---
 name: pathway-gsea
 description: Tests a ranked gene vector for coordinated expression shifts in GO, KEGG, Reactome, or MSigDB gene sets with clusterProfiler's gseGO, gseKEGG, gsePathway, and GSEA (fgseaMultilevel engine), and scores per-sample pathway activity with ssGSEA and GSVA. Covers why a GSEA result is a deterministic function of three implicit choices (the ranking STATISTIC, the weight exponent p, and which LABELS are permuted), why the input must be a NAMED vector sorted DECREASING by a signed variance-calibrated metric (DESeq2 stat, limma t) not a raw p-value that erases direction, why preranked gene-permutation is anti-conservative for correlated sets (CAMERA is the fix), why nPerm is gone (eps governs tiny p), and why set.seed is required. Use when every gene carries a DE statistic, when a hard cutoff is arbitrary, or when ORA finds nothing. For gene-list ORA see go-enrichment; the ranking statistic comes from differential-expression/de-results.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: clusterProfiler
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -216,4 +219,4 @@ Use GSEA (preranked or phenotype) for a CONTRAST and a pathway-level p-value; us
 - wikipathways - WikiPathways community-pathway enrichment
 - enrichment-visualization - gseaplot2, ridgeplot, and dotplot of GSEA results
 - differential-expression/de-results - Source of the ranking statistic and the padj column conventions
-- workflows/expression-to-pathways - End-to-end DE-to-enrichment pipeline
+- pathway-analysis/pathway-analysis-pipeline - End-to-end DE-to-enrichment pipeline

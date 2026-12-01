@@ -1,13 +1,16 @@
 ---
 name: microbiome-taxonomy-assignment
 description: Assigns taxonomy to amplicon ASVs/OTUs (16S, ITS, 18S) with a classifier conditioned on a reference database and primer region - DADA2 assignTaxonomy + addSpecies (RDP naive Bayes), DECIPHER IDTAXA, and QIIME2 q2-feature-classifier (classify-sklearn naive Bayes, classify-consensus-vsearch alignment-consensus). Covers region-specific training (extract-reads, fit-classifier-naive-bayes), why a full-length classifier fabricates calls on a V4 read, the scikit-learn version-pinning trap on pre-trained .qza classifiers, confidence thresholds (classify-sklearn 0.7, assignTaxonomy minBoot 50), and choosing SILVA/GTDB/Greengenes2/UNITE/PR2/RDP. Use when classifying ASVs after DADA2, picking a reference database, training a region-matched classifier, setting a confidence threshold, or deciding whether a 16S species call is defensible (usually not - genus at best). For shotgun read classification see metagenomics/kraken-classification and metagenomics/metaphlan-profiling.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: DADA2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -258,4 +261,4 @@ Organelle contamination is heaviest in plant, rhizosphere, and host-tissue/biops
 - metagenomics/kraken-classification - Shotgun (raw-read, not ASV) k-mer classification
 - metagenomics/metaphlan-profiling - Shotgun marker-gene profiling; a different input artifact
 - phylogenetics/tree-io - Phylogenetic tree for UniFrac / Faith PD on the classified table
-- workflows/microbiome-pipeline - End-to-end amplicon pipeline
+- microbiome/microbiome-pipeline - End-to-end amplicon pipeline

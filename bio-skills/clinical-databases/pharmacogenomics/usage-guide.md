@@ -110,7 +110,7 @@ Tell the agent what to do:
 
 ## Related Skills
 
-- clinical-databases/hla-typing - HLA-B*57:01, B*15:02, B*58:01, A*31:01 typing
+- immunoinformatics/hla-typing - HLA-B*57:01, B*15:02, B*58:01, A*31:01 typing
 - clinical-databases/clinvar-lookup - Non-PGx variant pathogenicity
 - clinical-databases/variant-prioritization - Rare-disease pipeline
 - clinical-databases/myvariant-queries - Aggregated PGx variant annotation

@@ -1,13 +1,16 @@
 ---
 name: flow-cytometry-compensation-transformation
 description: Corrects fluorophore spillover (conventional compensation) or spectral overlap (spectral unmixing) and applies variance-stabilizing transforms (logicle/biexponential, arcsinh, log) for flow and mass cytometry. Covers spillover-matrix estimation from single-stain controls, AutoSpill, the spillover spreading matrix and why panel design (not compensation) bounds resolution, compensate-then-transform ordering, and arcsinh cofactor choice (5 for CyTOF, ~150 for fluorescence, per-channel via flowVS). Use when correcting spectral overlap, preparing data for gating/clustering, choosing logicle vs arcsinh, deciding a cofactor, or distinguishing compensation from spectral unmixing.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: flowCore
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -157,4 +160,4 @@ sce <- CATALYST::prepData(fs, panel, md, transform = TRUE, cofactor = COFACTOR)
 - clustering-phenotyping - Cluster compensated, transformed data
 - cytometry-qc - QC before and after preprocessing
 - imaging-mass-cytometry/data-preprocessing - Shared arcsinh/metal-channel conventions
-- spatial-transcriptomics/spatial-proteomics - Spectral/metal unmixing context
+- imaging-mass-cytometry/spatial-proteomics - Spectral/metal unmixing context

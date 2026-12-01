@@ -1,13 +1,16 @@
 ---
 name: copy-number-gatk-cnv
 description: Call copy number variants with the GATK best-practices workflows — the somatic CNV pipeline (CollectReadCounts, DenoiseReadCounts with tangent normalization, ModelSegments, CallCopyRatioSegments) and the germline GATK-gCNV pipeline (DetermineGermlineContigPloidy, GermlineCNVCaller cohort/case mode, PostprocessGermlineCNVCalls). Covers panel-of-normals construction, AnnotateIntervals/FilterIntervals, allelic-count integration, and QS-based filtering. Use when integrating CNV calling into a GATK variant pipeline, calling rare germline CNVs from an exome cohort, deciding between the somatic and germline GATK workflows, or diagnosing why tangent normalization removed a real event or why gCNV output has low precision.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: gatk
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -228,4 +231,4 @@ Case mode (`--run-mode CASE`) scores a new sample against the cohort `*-model` s
 - copy-number/germline-cnv-interpretation - ACMG/ClinGen classification of germline CNV calls
 - copy-number/cnv-visualization - Plotting GATK denoised ratios and modeled segments
 - copy-number/recurrent-cnv - Cohort-level recurrent and driver CNV
-- variant-calling/gatk-variant-calling - GATK SNV/indel pipeline for allelic-count SNP sites
+- variant-calling/variant-calling-gatk-workflow - GATK SNV/indel pipeline for allelic-count SNP sites

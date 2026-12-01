@@ -22,6 +22,7 @@ Decision-grade ATAC-seq workflows: peak calling (MACS, Genrich, HMMRATAC), ENCOD
 | deep-learning-atac | chromBPNet, BPNet, scBasset, Enformer; in silico variant effect at GWAS SNPs; DeepLIFT + TF-MoDISco motif discovery |
 | enhancer-gene-linking | ABC (Fulco 2019, Nasser 2021); ENCODE-rE2G; HiChIP H3K27ac; CRISPRi-FlowFISH validation framework |
 | allele-specific-accessibility | WASP reference-bias correction; GATK ASEReadCounter; RASQUAL joint caQTL; per-peak ASE aggregation |
+| atac-seq-pipeline | ATAC-seq reads to differential accessibility and footprints: no-input shift-extend background, chrM-before-calling, single Tn5 +4/-5 shift, MACS3/Genrich, Corces fixed-width consensus, DiffBind/csaw, TOBIAS |
 
 ## Example Prompts
 

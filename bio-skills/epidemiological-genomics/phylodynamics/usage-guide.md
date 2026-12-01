@@ -98,7 +98,7 @@ Tell the AI agent what phylodynamic question to answer:
 - phylogenetics/modern-tree-inference - IQ-TREE / RAxML upstream of time-scaling
 - phylogenetics/tree-io - Tree parsing and format conversion
 - comparative-genomics/whole-genome-alignment - Core-genome alignment for bacterial phylodynamics
-- variant-calling/vcf-basics - Per-isolate variant calls feeding core-SNP alignment
+- variant-calling/variant-calling-vcf-basics - Per-isolate variant calls feeding core-SNP alignment
 - read-alignment/bwa-alignment - Read mapping upstream of variant calling
 - data-visualization/multipanel-figures - Skyline / R_e trajectory plotting
 - workflows/somatic-variant-pipeline - End-to-end orchestration patterns

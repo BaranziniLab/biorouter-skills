@@ -1,13 +1,16 @@
 ---
 name: causal-genomics-fine-mapping
 description: Resolves GWAS associations to candidate causal variants and credible sets via SuSiE, susie_rss, FINEMAP, CAVIAR, DAP-G, PAINTOR, PolyFun, SuSiEx, MultiSuSiE, and FOCUS. Use when narrowing a GWAS lead SNP to a 95 percent credible set, choosing between in-sample and reference LD, calibrating non-sparse loci with SuSiE-inf or FINEMAP-inf, integrating functional priors via PolyFun, fine-mapping across ancestries with SuSiEx, diagnosing LD mismatch via estimate_s_rss and kriging_rss, handling HLA or long-range LD, or feeding credible sets into coloc.susie for colocalization.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: susieR
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -436,5 +439,5 @@ Every locus reported should carry these columns; missing fields are the most com
 - population-genetics/linkage-disequilibrium - Constructing LD matrices for susie_rss
 - population-genetics/association-testing - Upstream GWAS summary statistic generation
 - workflows/gwas-pipeline - End-to-end GWAS pipeline producing fine-mapping input
-- variant-calling/variant-annotation - Annotating credible-set variants with VEP / coding consequence
+- variant-calling/variant-calling-annotation - Annotating credible-set variants with VEP / coding consequence
 - pathway-analysis/go-enrichment - Downstream gene-level interpretation of credible-set targets

@@ -1,13 +1,16 @@
 ---
 name: immunoinformatics-mhc-class-ii-prediction
 description: Predict peptide-MHC class II (HLA-DR/DQ/DP) binding and presentation for CD4 T-cell epitopes with NetMHCIIpan-4.3 and MixMHC2pred-2.0. Covers why class II is far less reliable than class I (open binding groove, 9-mer register ambiguity, sparse noisy training data, DR>DP>DQ accuracy asymmetry), the DQ/DP heterodimer alpha/beta pairing trap, and the looser 1%/5% %Rank thresholds. Use when predicting CD4 epitopes for vaccine help, mapping class II neoantigens, or scoring long peptides against DR/DQ/DP. For CD8/class I see mhc-binding-prediction.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: NetMHCIIpan
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -125,4 +128,4 @@ MixMHC2pred -i peptides.txt -o out.txt -a DRB1_15_01 DRB5_01_01 DPA1_02_01__DPB1
 - immunoinformatics/neoantigen-prediction - class II neoantigens for CD4 help; pVACseq runs both classes
 - immunoinformatics/immunogenicity-scoring - CD4 immunogenicity is even less solved than CD8
 - immunoinformatics/epitope-prediction - T-cell epitope prediction reduces to MHC presentation
-- clinical-databases/hla-typing - resolve DR/DQ/DP alleles for both chains
+- immunoinformatics/hla-typing - resolve DR/DQ/DP alleles for both chains

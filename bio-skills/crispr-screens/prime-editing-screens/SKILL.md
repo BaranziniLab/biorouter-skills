@@ -1,13 +1,16 @@
 ---
 name: crispr-screens-prime-editing-screens
 description: Designs and analyzes pooled prime-editor (PE) screens for installing precise genetic variants without bystander confounding. Covers pegRNA design with PRIDICT and PRIDICT2 for predicting per-pegRNA editing efficiency, pegRNA architecture (spacer + scaffold + PBS + RTT), PE2/PE3/PE3b/PEmax variants, MOSAIC in situ saturation mutagenesis, the PRIME pooled-screen methodology (Ren 2023; ~3,699 ClinVar variant screens), chromatin context as a major locus-level determinant of PE efficiency, scaffold-incorporation and indel byproduct quantification with CRISPResso2, and the cross-modal validation strategy of PE + base-editor screens for variant function. Use when designing a pegRNA library for variant installation, choosing between BE and PE for a specific edit, predicting pegRNA efficiency before library synthesis, analyzing PE screen output, distinguishing intended-edit from scaffold-incorporation, or scaling PE screens to thousands of variants.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: PRIDICT2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -311,5 +314,5 @@ CRISPResso \
 - crispr-screens/crispresso-editing - CRISPResso2 PE mode and quantification
 - crispr-screens/hit-calling - Per-variant hit calling
 - crispr-screens/screen-qc - Editing-efficiency QC
-- variant-calling/variant-annotation - Annotate edited variants
+- variant-calling/variant-calling-annotation - Annotate edited variants
 - clinical-databases/clinvar-lookup - Variant pathogenicity

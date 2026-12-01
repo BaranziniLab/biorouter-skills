@@ -121,7 +121,7 @@ Tell your AI agent what you want to do:
 - atac-seq/differential-accessibility - Cohort-level (cis + trans) DA
 - atac-seq/deep-learning-atac - Predicted vs observed variant effects
 - atac-seq/enhancer-gene-linking - Map ASE-supported variants to target genes
-- variant-calling/vcf-basics - VCF input
+- variant-calling/variant-calling-vcf-basics - VCF input
 - variant-calling/joint-calling - Cohort genotypes
 - phasing-imputation/haplotype-phasing - Phase before WASP
 - causal-genomics/fine-mapping - caQTL for fine-mapping

@@ -78,4 +78,4 @@ Tell your AI agent what you want to do:
 - clinical-biostatistics/survival-analysis - Survival validation of discovered subtypes
 - single-cell/clustering - Graph clustering of cells (different object)
 - pathway-analysis/go-enrichment - Enrichment of subtype-associated features
-- workflows/multi-omics-pipeline - End-to-end multi-omics integration pipeline
+- multi-omics-integration/multi-omics-integration-pipeline - End-to-end multi-omics integration pipeline

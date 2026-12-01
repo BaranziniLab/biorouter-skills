@@ -1,15 +1,17 @@
 ---
 name: clinical-biostatistics-make-figures
 description: "Use when a paper needs publication-ready figures or a visual abstract. Makes ROC, forest, calibration, Kaplan-Meier and Bland-Altman plots, CONSORT/STARD/PRISMA flow diagrams, confusion matrices, pipeline diagrams and journal visual abstracts, checking the journal's AI-image policy first."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Python
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "Aperivue/medsci-skills@7e9d133"
   upstream_path: "skills/make-figures"
-  upstream_licence: "MIT"
+  origin: "third-party"
+  credit: "From medsci-skills by Aperivue (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 > **Biorouter note.** Adapted from Aperivue/medsci-skills (MIT), where `/name` commands refer to sibling skills of that suite. Read them as: `/analyze-stats`, `/calc-sample-size` and `/make-figures` are components of this bundle; `/write-paper` is `scientific-manuscript-writing` and `/self-review` is `manuscript-peer-review` (both Core skills, when installed); `/search-lit` is `open-literature-discovery` or the LiteratureAgent extension; `/meta-analysis` is `systematic-review-prisma`; `/check-reporting` is the reporting-checklist section of `replication-package-audit`. `/deidentify`, `/model-assessment`, `/define-variables`, `/clean-data`, `/write-protocol` and `/design-ai-benchmarking` have no Biorouter equivalent here: follow the step by hand and, for patient data, de-identify with your institution's approved process before any file reaches a model.

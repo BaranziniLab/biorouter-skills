@@ -1,13 +1,16 @@
 ---
 name: variant-calling-joint-calling
-description: Joint genotype a cohort of per-sample gVCFs with GATK (HaplotypeCaller -ERC GVCF -> GenomicsDBImport or CombineGVCFs -> GenotypeGVCFs) or GLnexus for DeepVariant gVCFs, producing a squared-off sample-by-site genotype matrix. Use when deciding between joint genotyping and merging single-sample callsets (never bcftools merge as absent==hom-ref), choosing GenomicsDBImport vs CombineGVCFs by cohort size and memory, solving the N+1 problem so a new sample does not force re-calling everyone, understanding cohort rescue of low-coverage het sites, handling the spanning-deletion star allele and GQ/PL recomputation at the joint step, scaling to biobank cohorts by interval sharding, or picking DeepVariant+GLnexus over the GATK path on throughput. Not for single-sample calling (see variant-calling/gatk-variant-calling) or VQSR/hard-filter mechanism (see variant-calling/filtering-best-practices).
-license: Apache-2.0 AND MIT
+description: Joint genotype a cohort of per-sample gVCFs with GATK (HaplotypeCaller -ERC GVCF -> GenomicsDBImport or CombineGVCFs -> GenotypeGVCFs) or GLnexus for DeepVariant gVCFs, producing a squared-off sample-by-site genotype matrix. Use when deciding between joint genotyping and merging single-sample callsets (never bcftools merge as absent==hom-ref), choosing GenomicsDBImport vs CombineGVCFs by cohort size and memory, solving the N+1 problem so a new sample does not force re-calling everyone, understanding cohort rescue of low-coverage het sites, handling the spanning-deletion star allele and GQ/PL recomputation at the joint step, scaling to biobank cohorts by interval sharding, or picking DeepVariant+GLnexus over the GATK path on throughput. Not for single-sample calling (see variant-calling/variant-calling-gatk-workflow) or VQSR/hard-filter mechanism (see variant-calling/filtering-best-practices).
+license: MIT
 tool_type: cli
 primary_tool: GATK
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -33,7 +36,7 @@ Joint genotyping is not the same operation as merging single-sample VCFs, and co
 - **Joint genotyping rescues low-coverage het sites.** Evidence is borrowed across samples: when one carrier has a confident variant, the cohort allele frequency raises the Bayesian prior at that exact site for every other sample, so a second sample with only 2-3 supporting reads (which per-sample would fall below threshold) is rescued into a confident genotype. This "borrowing information" mechanism is strongest at low coverage and is why a cohort callset is more sensitive than N independent callsets (DePristo 2011 *Nat Genet* 43:491; Poplin 2018 *bioRxiv* 201178).
 - **Joint genotyping produces a squared-off matrix** - a genotype at every variant site for every sample. The reference-confidence `<NON_REF>` allele in each gVCF lets GenotypeGVCFs distinguish confident homozygous reference (`0/0`) from no-data/no-call (`./.`) at a site another sample carries.
 
-The decision this forces: **never `bcftools merge` single-sample callsets as if an absent record means hom-ref.** A single-sample VCF omits sites where that sample looked reference, so a naive merge fills those cells with `./.` (missing), NOT `0/0` - a sample genuinely hom-ref and a sample never assessed become indistinguishable, and downstream allele frequencies and association tests are wrong. `./.` != `0/0` is the load-bearing distinction (see variant-calling/vcf-manipulation for merge semantics and variant-calling/vcf-basics for the genotype-field grammar). Genotype from gVCFs so every cell is filled from evidence, not assumption.
+The decision this forces: **never `bcftools merge` single-sample callsets as if an absent record means hom-ref.** A single-sample VCF omits sites where that sample looked reference, so a naive merge fills those cells with `./.` (missing), NOT `0/0` - a sample genuinely hom-ref and a sample never assessed become indistinguishable, and downstream allele frequencies and association tests are wrong. `./.` != `0/0` is the load-bearing distinction (see variant-calling/variant-calling-vcf-manipulation for merge semantics and variant-calling/variant-calling-vcf-basics for the genotype-field grammar). Genotype from gVCFs so every cell is filled from evidence, not assumption.
 
 ## Why Joint Calling Matters
 
@@ -46,7 +49,7 @@ Single-sample calling discards cross-sample evidence that is critical for accura
 
 ## The N+1 Problem and Why gVCFs Solve It
 
-Naive joint calling re-visits every BAM whenever the cohort changes: adding one genome forces re-calling all N. The gVCF workflow decouples expensive per-sample **discovery** (local assembly + PairHMM likelihoods, captured once per sample in the gVCF) from cheap cohort-wide **genotyping**. Adding sample N+1 then requires only generating that one gVCF plus re-running the cheap consolidation and GenotypeGVCFs - the assembly work for the existing N is never repeated. The gVCF is the reusable intermediate; GenomicsDB workspaces can even be updated in place (`--genomicsdb-update-workspace-path`). GATK frames this as decoupling "the initial identification of potential variant sites from the genotyping step, which is the only part that really needs to be done jointly" (see variant-calling/gatk-variant-calling for per-sample gVCF generation).
+Naive joint calling re-visits every BAM whenever the cohort changes: adding one genome forces re-calling all N. The gVCF workflow decouples expensive per-sample **discovery** (local assembly + PairHMM likelihoods, captured once per sample in the gVCF) from cheap cohort-wide **genotyping**. Adding sample N+1 then requires only generating that one gVCF plus re-running the cheap consolidation and GenotypeGVCFs - the assembly work for the existing N is never repeated. The gVCF is the reusable intermediate; GenomicsDB workspaces can even be updated in place (`--genomicsdb-update-workspace-path`). GATK frames this as decoupling "the initial identification of potential variant sites from the genotyping step, which is the only part that really needs to be done jointly" (see variant-calling/variant-calling-gatk-workflow for per-sample gVCF generation).
 
 ## Cohort Size Decision Table
 
@@ -426,13 +429,13 @@ gatk GenomicsDBImport --batch-size 50 ...
 
 ## Related Skills
 
-- variant-calling/gatk-variant-calling - Single-sample HaplotypeCaller and per-sample gVCF generation (the N+1 intermediate)
+- variant-calling/variant-calling-gatk-workflow - Single-sample HaplotypeCaller and per-sample gVCF generation (the N+1 intermediate)
 - variant-calling/deepvariant - DeepVariant caller feeding the GLnexus pathway
 - variant-calling/filtering-best-practices - VQSR/VETS and hard-filter mechanism (not duplicated here)
-- variant-calling/vcf-manipulation - Merge/subset semantics and why single-sample merge != joint genotyping
-- variant-calling/vcf-basics - Genotype-field grammar (`./.` vs `0/0`, the `*` allele)
+- variant-calling/variant-calling-vcf-manipulation - Merge/subset semantics and why single-sample merge != joint genotyping
+- variant-calling/variant-calling-vcf-basics - Genotype-field grammar (`./.` vs `0/0`, the `*` allele)
 - population-genetics/plink-basics - Population analysis of joint calls
-- workflows/fastq-to-variants - End-to-end germline pipeline
+- variant-calling/variant-calling-pipeline - End-to-end germline pipeline
 
 ## References
 

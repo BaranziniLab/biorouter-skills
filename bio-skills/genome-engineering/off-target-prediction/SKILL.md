@@ -1,13 +1,16 @@
 ---
 name: genome-engineering-off-target-prediction
 description: Nominates and assesses CRISPR off-target sites genome-wide. Enumerates candidate sites by mismatch and bulge tolerance with Cas-OFFinder/CRISPRitz, ranks them with the published CFD score (SpCas9-only, relative ranker) or MIT/CRISTA/energy models, runs variant-aware screening against gnomAD/individual genomes (CRISPRme), and frames the empirical genome-wide discovery assays (GUIDE-seq, CIRCLE-seq, CHANGE-seq, DISCOVER-seq, Digenome-seq) and high-fidelity nuclease choice (HiFi Cas9, Sniper-Cas9, eSpCas9, SpCas9-HF1). Use when assessing guide RNA specificity, choosing among candidate guides, screening a therapeutic guide against population variation, or planning empirical off-target validation. Distinguishes predicted vs detected vs validated. On-target activity scoring and deaminase (Cas-independent) base/prime-editor off-targets are separate skills.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Cas-OFFinder
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -221,6 +224,6 @@ Validating only with a short amplicon at each predicted site systematically miss
 - base-editing-design - Owns the deaminase (Cas-independent) DNA/RNA off-target classes
 - prime-editing-design - pegRNA off-target considerations and PE3 nicking-guide specificity
 - crispr-screens/crispresso-editing - Quantify and validate editing at candidate sites from amplicon reads
-- variant-calling/variant-annotation - Annotate whether off-targets hit genes/pathogenic loci
+- variant-calling/variant-calling-annotation - Annotate whether off-targets hit genes/pathogenic loci
 - genome-intervals/bed-file-basics - Intersect off-target sites with exons/oncogenes for prioritization
 - database-access/ncbi-datasets-cli - Download the reference genome for the search

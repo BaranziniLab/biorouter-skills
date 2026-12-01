@@ -74,4 +74,4 @@ Tell your AI agent what you want to do:
 - proteomics-qc - Per-run ID counts, missing-value rates, and acquisition QC
 - data-import - Convert and load raw vendor/mzML data before the search
 - peptide-identification - DDA spectrum-to-peptide matching (the non-DIA counterpart)
-- workflows/proteomics-pipeline - End-to-end DIA-to-differential-abundance orchestration
+- proteomics/proteomics-pipeline - End-to-end DIA-to-differential-abundance orchestration

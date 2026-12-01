@@ -1,13 +1,16 @@
 ---
 name: genome-engineering-prime-editing-design
 description: Designs pegRNAs and nicking guides for prime editing (PE) -- choosing the nick/strand, tuning the primer-binding site (PBS) and reverse-transcription template (RTT) as a per-locus panel, selecting the PE system (PE2/PE3/PE3b/PE4/PE5/PEmax/PE7), adding MMR-evading and PAM-disrupting silent edits, appending epegRNA 3' motifs (tevopreQ1/mpknot), and ranking with PRIDICT/DeepPrime. Covers twinPE/PASTE for large insertions and the prime-vs-base-editing decision. Use when designing a scarless point mutation, small insertion/deletion, or any of the 12 base conversions without a double-strand break, when efficiency is low and MMR inhibition or pegRNA stabilization is needed, or when routing a large insertion to an integrase method. Generic guide scoring and base editing are separate skills.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: PrimeDesign
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -196,4 +199,4 @@ def prepend_u6_g(spacer):
 - hdr-template-design - Large-insertion alternative (HDR/HITI) when PASTE/twinPE is not used
 - crispr-screens/prime-editing-screens - Pooled prime-editing screen analysis
 - crispr-screens/crispresso-editing - Quantify intended-edit vs indel rates from amplicons
-- variant-calling/variant-annotation - Identify the pathogenic variant to correct or install
+- variant-calling/variant-calling-annotation - Identify the pathogenic variant to correct or install

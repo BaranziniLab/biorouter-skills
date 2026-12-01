@@ -10,13 +10,13 @@ Working with sequence data programmatically using Biopython's Bio.Seq and Bio.Se
 
 | Skill | Description |
 |-------|-------------|
-| seq-objects | Create and modify Seq, MutableSeq, and SeqRecord objects; the post-1.78 no-alphabet model and molecule_type |
-| transcription-translation | DNA to RNA to protein with NCBI codon-table selection, cds=True validation, and ORF finding |
-| reverse-complement | Reverse complement and complement DNA/RNA, including IUPAC ambiguity codes and minus-strand features |
-| sequence-slicing | Slice, extract, and concatenate sequences and annotated records, preserving what survives a SeqRecord slice |
-| motif-search | Find degenerate IUPAC patterns and TF binding sites with regex and PWM/PSSM scoring; parse JASPAR/MEME files |
-| sequence-properties | GC content/skew, molecular weight, and nearest-neighbor melting temperature; protein biophysical properties |
-| codon-usage | Codon Adaptation Index (CAI), RSCU, Nc, and max-CAI optimization with its expression tradeoffs |
+| sequence-manipulation-seq-objects | Create and modify Seq, MutableSeq, and SeqRecord objects; the post-1.78 no-alphabet model and molecule_type |
+| sequence-manipulation-transcription-translation | DNA to RNA to protein with NCBI codon-table selection, cds=True validation, and ORF finding |
+| sequence-manipulation-reverse-complement | Reverse complement and complement DNA/RNA, including IUPAC ambiguity codes and minus-strand features |
+| sequence-manipulation-sequence-slicing | Slice, extract, and concatenate sequences and annotated records, preserving what survives a SeqRecord slice |
+| sequence-manipulation-motif-search | Find degenerate IUPAC patterns and TF binding sites with regex and PWM/PSSM scoring; parse JASPAR/MEME files |
+| sequence-manipulation-sequence-properties | GC content/skew, molecular weight, and nearest-neighbor melting temperature; protein biophysical properties |
+| sequence-manipulation-codon-usage | Codon Adaptation Index (CAI), RSCU, Nc, and max-CAI optimization with its expression tradeoffs |
 
 ## Example Prompts
 

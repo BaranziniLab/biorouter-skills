@@ -90,7 +90,7 @@ Tell the AI agent what typing question to answer:
 - variant-surveillance - SARS-CoV-2 longitudinal lineage frequency tracking
 - comparative-genomics/pangenome-analysis - Core / accessory genome partitioning
 - comparative-genomics/whole-genome-alignment - Core-genome alignment for SNP-typing
-- variant-calling/variant-calling - Per-isolate variant calling
+- variant-calling/variant-calling-germline-calling - Per-isolate variant calling
 - read-alignment/bwa-alignment - Read mapping upstream of variant calling
 - database-access/entrez-fetch - Reference genome retrieval for Snippy
 - metagenomics/strain-tracking - Community strain tracking (NOT isolate-focused)

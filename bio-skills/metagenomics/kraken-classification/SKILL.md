@@ -1,13 +1,16 @@
 ---
 name: metagenomics-kraken
 description: Classifies shotgun metagenomic reads to taxa with Kraken2's minimizer/LCA matching against a chosen reference database, then hands off to Bracken for abundance re-estimation. Covers why the database (not the algorithm) decides what can be detected, the --confidence and --minimum-hit-groups precision levers, unique-minimizer false-positive control, host-read removal, and why raw Kraken2 read counts are not abundances. Use when profiling who-is-there from shotgun reads, choosing a Kraken2 database, setting a confidence threshold, controlling false positives, or feeding reports to Bracken. For marker-gene profiling see metaphlan-profiling; for abundance mechanics see abundance-estimation; for assembly/MAG recovery see genome-assembly/metagenome-assembly.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: Kraken2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -185,4 +188,4 @@ bracken -d "$KRAKEN_DB" -i out.kreport -o out.bracken -w out.bracken.kreport \
 - contamination-controls - Host depletion, blanks, and decontam before classification
 - genome-assembly/metagenome-assembly - Assembly/MAG recovery; this category is read-based
 - read-qc/contamination-screening - Host/vector read screening before classification
-- workflows/metagenomics-pipeline - End-to-end shotgun profiling
+- metagenomics/metagenomics-pipeline - End-to-end shotgun profiling

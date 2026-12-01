@@ -66,4 +66,4 @@ Tell your AI agent what you want to do:
 - differential-splicing - When testing multiple patients vs controls
 - splicing-qc - Library / depth / tissue prerequisites
 - variant-calling/clinical-interpretation - ACMG/AMP framework integration
-- workflows/clinical-trial-pipeline - Trial-grade RNA-seq diagnostics
+- clinical-biostatistics/clinical-biostatistics-pipeline - Trial-grade RNA-seq diagnostics

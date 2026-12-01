@@ -18,6 +18,7 @@ Read-based taxonomic and functional profiling of shotgun metagenomes. Decision-g
 | amr-detection | Community resistome from reads/contigs; an ARG hit is not a phenotype |
 | strain-tracking | inStrain/StrainPhlAn strain resolution; a strain is a threshold, not a thing |
 | metagenome-visualization | Honest figures and community statistics from profiler tables |
+| metagenomics-pipeline | Metagenomic reads to taxonomic and functional profiles, controls-first |
 
 ## Example Prompts
 

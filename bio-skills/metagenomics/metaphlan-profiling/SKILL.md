@@ -1,13 +1,16 @@
 ---
 name: metagenomics-metaphlan
 description: Profiles shotgun metagenomes to species/SGB relative abundance with MetaPhlAn 4's clade-specific marker genes (bowtie2 short reads, minimap2 long reads). Covers why a MetaPhlAn percentage is a cell fraction (genome-size-normalized taxonomic abundance) and must never be merged with Kraken/Bracken read fractions, kSGB vs uSGB units for quantifying database-absent taxa, the unknown-fraction rescaling and its version-default flip, --index pinning as a batch variable, and when mOTUs3 or sourmash gather beat marker profiling. Use when profiling who-is-there with high precision, needing HMP-comparable species abundances, quantifying novel taxa, or deciding marker-gene vs k-mer profiling. For k-mer classification see kraken-classification; for strains see strain-tracking; for 16S amplicon see the microbiome category.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: MetaPhlAn
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -169,4 +172,4 @@ sgb_to_gtdb_profile.py -i merged_abundance.txt -o merged_gtdb.txt   # recover GT
 - functional-profiling - HUMAnN reuses a MetaPhlAn profile for its taxonomic prescreen
 - metagenome-visualization - Compositional stats and plotting of profiles
 - genome-assembly/metagenome-assembly - Recover the MAGs that define uSGBs; this category is read-based
-- workflows/metagenomics-pipeline - End-to-end shotgun profiling
+- metagenomics/metagenomics-pipeline - End-to-end shotgun profiling

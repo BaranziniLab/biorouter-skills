@@ -69,4 +69,4 @@ Tell your AI agent what you want to do:
 - dia-analysis - DIA fragment-level MaxLFQ and DIA-NN execution
 - differential-expression/de-results - Shared empirical-Bayes and FDR conventions for expression matrices
 - data-visualization/heatmaps-clustering - Visualize the normalized abundance matrix
-- workflows/proteomics-pipeline - End-to-end pipeline that calls this skill for the quant step
+- proteomics/proteomics-pipeline - End-to-end pipeline that calls this skill for the quant step

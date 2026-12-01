@@ -80,4 +80,4 @@ Tell your AI agent what you want to do:
 - repertoire-visualization - Plot V/J usage and clonal structure
 - specificity-annotation - Antigen-specificity clustering and database lookup
 - read-qc/adapter-trimming - Upstream read QC and adapter handling
-- workflows/tcr-pipeline - End-to-end orchestration
+- tcr-bcr-analysis/tcr-bcr-analysis-pipeline - End-to-end orchestration

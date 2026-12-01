@@ -73,5 +73,5 @@ Tell your AI agent what you want to do:
 - primer-design/primer-basics - PCR primers for arm amplification and junction genotyping
 - primer-design/primer-validation - Check genotyping primers for dimers and hairpins
 - primer-design/primer-specificity - Confirm the genotyping amplicon is unique (off-target/pseudogenes)
-- sequence-io/read-sequences - Parse GenBank CDS/start/stop features for tag placement
-- variant-calling/variant-annotation - Confirm the installed edit and its consequence
+- sequence-io/sequence-io-read-sequences - Parse GenBank CDS/start/stop features for tag placement
+- variant-calling/variant-calling-annotation - Confirm the installed edit and its consequence

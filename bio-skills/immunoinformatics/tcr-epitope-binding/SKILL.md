@@ -1,13 +1,16 @@
 ---
 name: immunoinformatics-tcr-epitope-binding
 description: Infer or annotate TCR antigen specificity by unsupervised clustering (TCRdist/tcrdist3, GLIPH2, clusTCR, GIANA) and database lookup (VDJdb, IEDB, McPAS-TCR), and rank candidates with supervised predictors (ERGO-II, NetTCR-2.x, pMTnet) under explicit caveats. Encodes the central truth that general TCR-epitope prediction for UNSEEN epitopes essentially does not work (collapses to near-random; IMMREP22, Grazioli 2022) because labeled data is dominated by a few immunodominant epitopes and there is no true negative set — so clustering for discovery is the honest task and de-novo binding needs wet-lab validation. Use when annotating TCR specificity or grouping a repertoire. Epitope/MHC context lives in mhc-binding-prediction.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: tcrdist3
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -163,4 +166,4 @@ def lookup_vdjdb(query_cdr3b, vdjdb, min_confidence=1):
 - immunoinformatics/neoantigen-prediction - de-novo neoantigen TCRs are the unseen-epitope case where prediction fails
 - tcr-bcr-analysis/mixcr-analysis - upstream TCR repertoire extraction from sequencing
 - single-cell/clustering - paired single-cell TCR data and embedding-based grouping
-- workflows/tcr-pipeline - end-to-end repertoire processing
+- tcr-bcr-analysis/tcr-bcr-analysis-pipeline - end-to-end repertoire processing

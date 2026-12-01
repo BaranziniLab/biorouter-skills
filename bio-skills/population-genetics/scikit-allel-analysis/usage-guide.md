@@ -80,5 +80,5 @@ Tell your AI agent what you want to do:
 - population-structure - PCA and ADMIXTURE via PLINK2/FlashPCA2
 - linkage-disequilibrium - LD pruning and clumping
 - plink-basics - PLINK-format QC before array-based analysis
-- variant-calling/vcf-basics - VCF generation and manipulation before loading
+- variant-calling/variant-calling-vcf-basics - VCF generation and manipulation before loading
 - phasing-imputation/haplotype-phasing - phased haplotypes required for iHS/XP-EHH/nSL

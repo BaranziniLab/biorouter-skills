@@ -25,6 +25,7 @@ Decision-grade analysis of pooled and single-cell CRISPR screens. Covers library
 | perturb-seq-analysis | Single-cell pooled CRISPR screens (Perturb-seq, CROP-seq, CITE, Multiome); SCEPTRE calibrated DE; Mixscape escaper filtering; Replogle 2022 genome-scale CRISPRi |
 | combinatorial-screens | Big Papi paired Cas9 + enCas12a + in4mer/Inzolia 4-guide arrays; paralog-buffering synthetic lethals; genetic-interaction scoring |
 | in-vivo-screens | In vivo bottleneck math; focused library design (Manguso 2017); CRISPR-StAR stochastic post-engraftment sgRNA activation; per-animal meta-analysis |
+| crispr-screens-pipeline | FASTQ to hit genes: library+control-class + baseline (plasmid/Day-0/vehicle) commitment, six-stage QC with CEGv2-PR-AUC positive control, copy-number-correction-before-hit-calling (cancer lines), design-matched MAGeCK/BAGEL2/drugZ/Chronos, tier consensus |
 
 ## Example Prompts
 

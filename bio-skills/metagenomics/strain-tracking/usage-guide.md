@@ -70,4 +70,4 @@ Tell your AI agent what you want to do:
 - kraken-classification - Species presence before strain resolution
 - genome-assembly/metagenome-assembly - dRep MAGs to map against; long-read deconvolution
 - epidemiological-genomics/amr-surveillance - Isolate outbreak SNP/cgMLST trees
-- workflows/metagenomics-pipeline - End-to-end shotgun analysis
+- metagenomics/metagenomics-pipeline - End-to-end shotgun analysis

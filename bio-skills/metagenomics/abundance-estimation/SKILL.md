@@ -1,13 +1,16 @@
 ---
 name: metagenomics-abundance
 description: Turns shotgun classifier output into a defensible abundance table with Bracken Bayesian re-estimation, then compositional treatment (CLR, zero handling), library-size normalization, reference-frame differential abundance, and optional absolute quantification. Covers why a relative-abundance change is not a change, why Bracken read fractions and MetaPhlAn percentages are different physical quantities, the silent -r read-length bias, the genome-size confound no library-size method fixes, and the rarefaction debate. Use when estimating species abundance from a Kraken2 report, normalizing a community count table, choosing a compositional transform, or converting relative to absolute load. For classification see kraken-classification; for diversity/ordination/DA mechanics see metagenome-visualization.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Bracken
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -167,4 +170,4 @@ Relative methods recover the composition; absolute load = composition x an exter
 - metagenome-visualization - Diversity, ordination, and differential-abundance tool mechanics
 - contamination-controls - Host-fraction and blank handling that affect the denominator
 - genome-assembly/metagenome-assembly - Coverage-based MAG abundance via read mapping
-- workflows/metagenomics-pipeline - End-to-end profiling and abundance
+- metagenomics/metagenomics-pipeline - End-to-end profiling and abundance

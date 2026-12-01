@@ -91,4 +91,4 @@ Tell your AI agent what you want to do:
 - reactome-pathways - Reactome results to plot
 - wikipathways - WikiPathways results to plot
 - ggplot-visualization (core skill) - Generic ggplot2 grammar for the returned objects
-- workflows/expression-to-pathways - End-to-end DE-to-enrichment-to-figure pipeline
+- pathway-analysis/pathway-analysis-pipeline - End-to-end DE-to-enrichment-to-figure pipeline

@@ -25,6 +25,7 @@ Single-cell genomics with Seurat (R) and Scanpy (Python). Covers the core scRNA-
 | multimodal-integration | Classify multimodal tasks by anchor structure and pick a joint method (WNN, totalVI, MultiVI, MOFA+, GLUE, Seurat v5 bridge), denoising CITE-seq ADT background first |
 | lineage-tracing | Lineage trees and clonal dynamics from CRISPR scars, barcodes, or mtDNA with Cassiopeia, Startle, CoSpar; solver choice under homoplasy/dropout, state-vs-fate |
 | metabolite-communication | Metabolite-mediated communication by enzyme-to-sensor scoring (MEBOCOST), with scFEA/Compass/NeuronChat; a doubly-inferred, validation-required layer |
+| single-cell-pipeline | 10x data to annotated cells: made-once counting commitments, ambient-before-doublet-before-normalize, per-sample QC before merge, integrate-then-cluster (never test on integrated values), pseudobulk DE + differential abundance |
 
 ## Example Prompts
 

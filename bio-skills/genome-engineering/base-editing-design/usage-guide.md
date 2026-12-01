@@ -68,4 +68,4 @@ Tell your AI agent what you want to do:
 - off-target-prediction - Owns the class-1 Cas-dependent off-target assays/prediction
 - crispr-screens/base-editing-analysis - Quantify editing outcomes from NGS after the experiment
 - crispr-screens/crispresso-editing - Amplicon editing-spectrum quantification
-- variant-calling/variant-annotation - Annotate the consequence of the installed edit
+- variant-calling/variant-calling-annotation - Annotate the consequence of the installed edit

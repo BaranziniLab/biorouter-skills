@@ -1,13 +1,16 @@
 ---
 name: single-cell-data-io
 description: Read, write, create, and convert single-cell objects across AnnData (Python), Seurat (R), and SingleCellExperiment (R). Use when loading 10X Cell Ranger output (raw vs filtered), importing or exporting h5ad/RDS/h5mu/zarr, building AnnData or Seurat objects from matrices, moving objects between Python and R, or debugging lost layers, transposed matrices, or mangled gene names during conversion.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Seurat
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -165,7 +168,7 @@ zellkonverter maps asymmetrically: `obsm`->`reducedDims`, `varm`->a `rowData` ma
 - single-cell/clustering - dimensionality reduction and clustering on the loaded object
 - single-cell/multimodal-integration - MuData/h5mu handling for CITE-seq and Multiome
 - spatial-transcriptomics/spatial-data-io - SpatialData/zarr I/O for spatial omics
-- workflows/scrnaseq-pipeline - end-to-end scRNA-seq pipeline that starts from data loading
+- single-cell/single-cell-pipeline - end-to-end scRNA-seq pipeline that starts from data loading
 
 ## References
 

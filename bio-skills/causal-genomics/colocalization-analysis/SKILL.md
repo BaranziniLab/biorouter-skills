@@ -1,13 +1,16 @@
 ---
 name: causal-genomics-colocalization-analysis
 description: Test whether two or more traits share a causal variant at a locus using Bayesian colocalization (coloc.abf, coloc.susie, HyPrColoc, moloc, eCAVIAR, SMR/HEIDI, PWCoCo, SharePro). Use when integrating GWAS with eQTL/sQTL/pQTL/mQTL, distinguishing shared causal variants from LD-driven coincidence, handling allelic heterogeneity, choosing between single-causal vs multi-causal methods, picking PP.H4 thresholds, running sensitivity over p12, or harmonising summary statistics for colocalization.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: coloc
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
 
@@ -458,7 +461,7 @@ For each colocalization claim, the report should include:
 - causal-genomics/effector-gene-prioritization - Locus-to-gene with coloc, ABC, V2G integration
 - population-genetics/association-testing - GWAS summary statistic generation and locus extraction
 - population-genetics/linkage-disequilibrium - LD reference panels for coloc.susie and PWCoCo
-- variant-calling/variant-annotation - Functional annotation for variant-specific priors
+- variant-calling/variant-calling-annotation - Functional annotation for variant-specific priors
 - variant-calling/filtering-best-practices - Pre-coloc QC for summary stats
 - differential-expression/deseq2-basics - Generating eQTL / molecular QTL counts
 - atac-seq/single-cell-atac - Per-cell-type chromatin context for coloc interpretation

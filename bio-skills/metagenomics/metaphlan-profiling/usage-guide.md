@@ -83,7 +83,7 @@ Normal - only marker genes are targeted. A large unknown fraction means uncharac
 - strain-tracking - StrainPhlAn strain resolution below the SGB
 - functional-profiling - HUMAnN reuses the MetaPhlAn profile
 - metagenome-visualization - Compositional stats and plotting
-- workflows/metagenomics-pipeline - End-to-end shotgun profiling
+- metagenomics/metagenomics-pipeline - End-to-end shotgun profiling
 
 ## Resources
 - [MetaPhlAn GitHub](https://github.com/biobakery/MetaPhlAn)

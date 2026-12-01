@@ -1,13 +1,16 @@
 ---
 name: methylation-epigenetic-clocks
 description: "Computes DNA methylation age (DNAm age) and pace of aging by applying frozen elastic-net epigenetic clocks to a clean beta matrix with methylclock, dnaMethyAge, or methylCIPHER. Covers the clock menu by question (chronological Horvath/Hannum/skin&blood; health-mortality PhenoAge/GrimAge; DunedinPACE pace; pediatric/gestational; mitotic epiTOC), age acceleration (EAA/IEAA/EEAA) as the real endpoint, the principal-component (PC) clock fix for the per-CpG reliability crisis, and EPICv2 clock-CpG dropout with missing-CpG imputation bias. Use when estimating epigenetic age, computing age acceleration, choosing a clock for an outcome, assessing clock reliability, or porting a clock to EPICv2. A clock is a frozen predictor: do not GO-enrich its CpGs and do not train it here. For cell-count adjustment (IEAA) see cell-type-deconvolution; for predictor training/validation/leakage see machine-learning/model-validation; for survival modeling of age acceleration see clinical-biostatistics/survival-analysis."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: methylclock
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -187,4 +190,4 @@ For longitudinal, interventional, or clinical-trial endpoints, first-gen per-CpG
 - machine-learning/model-validation - Predictor training, cross-validation, leakage (clocks apply frozen models)
 - clinical-biostatistics/survival-analysis - Survival/mortality modeling of age acceleration
 - ewas-design - Age-acceleration association study design
-- workflows/methylation-pipeline - End-to-end methylation pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end methylation pipeline

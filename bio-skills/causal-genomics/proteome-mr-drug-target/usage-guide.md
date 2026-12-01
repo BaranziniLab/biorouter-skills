@@ -118,5 +118,5 @@ causal-genomics/transcriptome-wide-association - eQTL-based parallel evidence fo
 causal-genomics/mediation-analysis - Step from cis-MR to downstream mediator pathway
 population-genetics/association-testing - Source GWAS pipelines for pQTL discovery
 population-genetics/linkage-disequilibrium - LD-matrix construction for cis-IVW correl=TRUE
-variant-calling/variant-annotation - VEP PAV annotation for sensitivity analysis
+variant-calling/variant-calling-annotation - VEP PAV annotation for sensitivity analysis
 clinical-databases/clinvar-lookup - Pathogenic-variant context for nominated targets

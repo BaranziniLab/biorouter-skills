@@ -69,4 +69,4 @@ Tell the AI agent what to do:
 - copy-number/cnvkit-analysis - Read-depth CNV calling for panels and exomes
 - copy-number/germline-cnv-interpretation - ACMG/ClinGen classification of germline CNVs
 - copy-number/cnv-visualization - Plotting denoised ratios and modeled segments
-- variant-calling/gatk-variant-calling - GATK SNV/indel pipeline
+- variant-calling/variant-calling-gatk-workflow - GATK SNV/indel pipeline

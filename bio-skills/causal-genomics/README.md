@@ -21,6 +21,7 @@ Infer causal relationships from genetic association data using Mendelian randomi
 | effector-gene-prioritization | Variant-to-gene mapping with Open Targets L2G / MAGMA / FUMA / cS2G / PoPS / FLAMES; multi-evidence concordance; cross-reference to ABC and ENCODE-rE2G |
 | genetic-correlation | Bivariate rg with cross-trait LDSC / HDL / LAVA / rho-HESS / Popcorn; LDSC intercept absorbs sample overlap; local vs global rg; rg as MR validity check |
 | genomic-sem | Structural equation modeling of GWAS with GenomicSEM and MTAG; common-factor GWAS with Q_SNP heterogeneity; stratified GenomicSEM; sample overlap via LDSC sampling covariance |
+| causal-genomics-pipeline | GWAS summary statistics to triangulated causal inference via MR (with CHP-aware sensitivity), colocalization, fine-mapping, mediation, TWAS, cis-pQTL drug-target MR, effector-gene prioritization, heritability partitioning, genetic correlation, and GenomicSEM common-factor GWAS |
 
 ## Example Prompts
 

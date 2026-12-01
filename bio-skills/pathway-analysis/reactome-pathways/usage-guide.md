@@ -103,4 +103,4 @@ Tell your AI agent what you want to do:
 - wikipathways - WikiPathways community-pathway enrichment (also CC0)
 - enrichment-visualization - Dot/bar/cnet/emap/tree/GSEA plots of enrichment results
 - differential-expression/de-results - Source of the gene list and the ranking statistic
-- workflows/expression-to-pathways - End-to-end DE-to-enrichment pipeline
+- pathway-analysis/pathway-analysis-pipeline - End-to-end DE-to-enrichment pipeline

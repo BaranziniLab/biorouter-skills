@@ -52,4 +52,4 @@ Tell your AI agent what you want to do:
 - clustering-phenotyping - Cluster compensated, transformed data
 - cytometry-qc - QC before and after preprocessing
 - imaging-mass-cytometry/data-preprocessing - Shared arcsinh/metal-channel conventions
-- spatial-transcriptomics/spatial-proteomics - Spectral/metal unmixing context
+- imaging-mass-cytometry/spatial-proteomics - Spectral/metal unmixing context

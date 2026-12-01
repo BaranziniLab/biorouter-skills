@@ -1,13 +1,16 @@
 ---
 name: epidemiological-genomics-amr-surveillance
 description: Detects acquired antimicrobial-resistance determinants and chromosomal point-mutation resistance in bacterial assemblies using AMRFinderPlus, ResFinder 4.0 (acquired + PointFinder), CARD-RGI, abritAMR, staramr, and species-specific callers (TB-Profiler, Mykrobe). Harmonises cross-tool output via hAMRonization, contextualises determinants with mobile-genetic-element annotation (MOB-suite, PlasmidFinder, MobileElementFinder, ICEberg), predicts phenotype against EUCAST or CLSI breakpoints, and translates calls into WHO GLASS reporting categories. Use when screening clinical or surveillance isolates for AMR, distinguishing acquired vs intrinsic vs point-mutation resistance, calling rpoB / katG / pncA / gyrA / mgrB mutations, reconciling AMRFinderPlus vs RGI vs ResFinder disagreement, contextualising carbapenemases or mcr alleles on plasmids, predicting susceptibility from genotype against the WHO Mtb 2nd-edition catalogue, or building a hAMRonized multi-lab AMR surveillance pipeline.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: AMRFinderPlus
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -296,7 +299,7 @@ Document MOB-suite version explicitly: v2 and v3 cluster codes are non-interoper
 - transmission-inference - Outbreak transmission inference for resistant clones uses AMR + cgMLST jointly
 - variant-surveillance - Lineage-level AMR-prevalence tracking for SARS-CoV-2-style surveillance (drug-resistance mutations in antiviral context)
 - metagenomics/amr-detection - Community AMR / ARG quantification (NOT isolate-focused)
-- variant-calling/variant-calling - Per-isolate SNP calling that feeds point-mutation panels
+- variant-calling/variant-calling-germline-calling - Per-isolate SNP calling that feeds point-mutation panels
 - variant-calling/filtering-best-practices - MAF threshold discipline for heteroresistance detection
 - long-read-sequencing/long-read-alignment - Plasmid / promoter-context resolution for MGE-aware AMR
 - comparative-genomics/whole-genome-alignment - Reference-based coordinate handling for point mutations

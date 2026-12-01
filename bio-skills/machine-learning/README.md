@@ -17,6 +17,7 @@ Decision-grade machine learning for omics and biomedical data: feature selection
 | survival-analysis | Predictive time-to-event models (penalized Cox, RSF, deep survival) with Uno's C, time-dependent AUC, integrated Brier, and competing risks |
 | atlas-mapping | Single-cell reference mapping and label transfer (scArches, Symphony, CellTypist) with out-of-distribution uncertainty gating |
 | causal-ml-dml | Double machine learning, orthogonal scores, cross-fitting, and CATE estimation |
+| machine-learning-pipeline | End-to-end biomarker discovery from expression to validated panels: group-aware (subject-level) splitting, in-fold feature selection (Boruta/LASSO), leakage-safe/nested CV, SHAP audit, and discrimination + calibration validation |
 
 ## Example Prompts
 
@@ -41,6 +42,6 @@ pip install scikit-learn scikit-survival xgboost shap lime lifelines Boruta mrmr
 - **experimental-design/multiple-testing** - FDR control and sample-size planning for discovery
 - **clinical-biostatistics/survival-analysis** - Confirmatory Kaplan-Meier, log-rank, and classical Cox inference
 - **pathway-analysis/go-enrichment** - Functional enrichment of selected features
-- **workflows/biomarker-pipeline** - End-to-end orchestration of selection, validation, and interpretation
+- **machine-learning/machine-learning-pipeline** - End-to-end orchestration of selection, validation, and interpretation
 
 SHAP explanation, with its leakage and causal-overinterpretation checks, now lives in `prediction-explanation`.

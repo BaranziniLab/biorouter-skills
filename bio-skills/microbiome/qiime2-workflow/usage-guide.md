@@ -91,4 +91,4 @@ Tell your AI agent what you want to do:
 - metagenomics/kraken-classification - Shotgun (moshpit distribution) read classification, not amplicon
 - phylogenetics/tree-io - Phylogenetic tree I/O for UniFrac / Faith PD
 - read-qc/adapter-trimming - cutadapt primer removal before import/denoising
-- workflows/microbiome-pipeline - End-to-end amplicon pipeline
+- microbiome/microbiome-pipeline - End-to-end amplicon pipeline

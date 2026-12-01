@@ -62,9 +62,9 @@ Tell your AI agent what you want to do:
 
 ## Related Skills
 
-- variant-calling/gatk-variant-calling - Mutect2 mechanism and germline context
+- variant-calling/variant-calling-gatk-workflow - Mutect2 mechanism and germline context
 - variant-calling/filtering-best-practices - FilterMutectCalls internals and normalization
-- variant-calling/variant-annotation - VEP/Funcotator/SnpEff, transcript choice, COSMIC
+- variant-calling/variant-calling-annotation - VEP/Funcotator/SnpEff, transcript choice, COSMIC
 - variant-calling/clinical-interpretation - AMP/ASCO/CAP tiers and oncogenicity
 - variant-calling/structural-variant-calling - Somatic SV detection with Manta/GRIDSS
 - copy-number/cnvkit-analysis - Somatic CNV and purity/ploidy

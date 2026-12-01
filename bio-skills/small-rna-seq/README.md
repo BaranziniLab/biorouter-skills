@@ -16,6 +16,7 @@ Analyze small RNA sequencing data across all classes - miRNA, isomiRs, tRNA-deri
 | differential-mirna | DE with compositionally-aware normalization and low-count handling |
 | target-prediction | Seed-based prediction and validated databases, filtered by expression evidence |
 | trf-pirna-profiling | tRF, piRNA, and small-RNA-class profiling with MINTmap, unitas, and proTRAC |
+| small-rna-seq-pipeline | Small RNA-seq from FASTQ to differential miRNAs: kit-aware trimming, miRge3 quantification or miRDeep2 discovery, compositionally-aware DESeq2 (normalizer as the dominant choice, size-factor inspection), and expression-filtered targets |
 
 ## Example Prompts
 

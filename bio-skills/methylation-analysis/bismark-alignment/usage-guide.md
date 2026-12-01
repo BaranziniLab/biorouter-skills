@@ -77,6 +77,6 @@ Tell your AI agent what you want to do:
 - read-qc/adapter-trimming - Trim Galore before Bismark (RRBS/PBAT handling)
 - read-qc/quality-reports - FastQC (expect per-base C-depletion FAIL on converted libraries)
 - alignment-files/sam-bam-basics - BAM manipulation after alignment
-- sequence-io/read-sequences - FASTQ handling before alignment
+- sequence-io/sequence-io-read-sequences - FASTQ handling before alignment
 - long-read-sequencing/nanopore-methylation - Native long-read MM/ML modification calling (out of scope here)
-- workflows/methylation-pipeline - End-to-end bisulfite pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end bisulfite pipeline

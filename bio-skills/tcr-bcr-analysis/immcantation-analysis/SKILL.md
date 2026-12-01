@@ -1,13 +1,16 @@
 ---
 name: tcr-bcr-analysis-immcantation-analysis
 description: Reconstructs B-cell clonal families, quantifies somatic hypermutation and selection, and builds antibody lineage trees with the Immcantation R suite (alakazam, shazam, scoper, dowser, tigger) on AIRR-format BCR data. Use when deriving the clonal-clustering threshold from the distToNearest bimodal valley (never a hardcoded 0.15); choosing hierarchicalClones vs spectralClones (vj vs novj) for SHM-diverged repertoires; personalizing the germline with TIGGER before mutation counting; reconstructing D-masked germlines with createGermlines; measuring R/S mutation frequency by CDR and FWR region; testing antigen-driven selection with BASELINe; comparing Hill-number diversity at equal sampling depth; and inferring IgPhyML lineage trees for affinity maturation, class-switch, and ancestral-antibody analysis.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: alakazam
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -199,7 +202,7 @@ plots <- plotTrees(trees)                                     # ggtree, germline
 - specificity-annotation - Convergent/public antibody signatures
 - phylogenetics/tree-visualization - General lineage-tree plotting concepts
 - phylogenetics/modern-tree-inference - Phylogenetic inference background
-- workflows/tcr-pipeline - End-to-end orchestration
+- tcr-bcr-analysis/tcr-bcr-analysis-pipeline - End-to-end orchestration
 
 ## References
 

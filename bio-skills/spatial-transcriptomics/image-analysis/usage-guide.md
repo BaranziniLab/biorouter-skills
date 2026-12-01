@@ -69,6 +69,6 @@ Tell your AI agent what you want to do:
 
 - spatial-transcriptomics/spatial-preprocessing - QC floors and non-gene-count normalization for the post-segmentation matrix
 - spatial-transcriptomics/spatial-communication - ligand-receptor inference, where segmentation spillover fabricates short-range signal
-- spatial-transcriptomics/spatial-proteomics - whole-cell segmentation on membrane markers for CODEX/IMC/MIBI
+- imaging-mass-cytometry/spatial-proteomics - whole-cell segmentation on membrane markers for CODEX/IMC/MIBI
 - imaging-mass-cytometry/cell-segmentation - segmentation for multiplexed-imaging proteomics
 - spatial-transcriptomics/spatial-data-io - load the molecule table and the derived matrix

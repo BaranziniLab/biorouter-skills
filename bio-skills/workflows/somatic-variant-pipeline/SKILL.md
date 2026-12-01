@@ -1,16 +1,16 @@
 ---
 name: workflows-somatic-variant-pipeline
 description: Chains a somatic (tumor-normal) SNV/indel and structural-variant pipeline end to end with GATK Mutect2 (or Strelka2), wiring the somatic-specific machinery - panel-of-normals and gnomAD germline-resource priors, GetPileupSummaries/CalculateContamination, and LearnReadOrientationModel FFPE/oxoG orientation-bias filtering fed into FilterMutectCalls. Use when calling somatic mutations from a tumor-normal pair (or tumor-only with PoN caveats), deciding which artifact filter removes which class of false positive, reasoning about VAF/purity/ploidy and clonal-vs-subclonal detection, adding somatic SV/CNV or TMB/MSI/signatures, or routing variants to AMP/ASCO/CAP tier and oncogenicity interpretation (never germline ACMG).
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: GATK Mutect2
 workflow: true
 depends_on:
   - read-alignment/bwa-alignment
-  - variant-calling/gatk-variant-calling
+  - variant-calling/variant-calling-gatk-workflow
   - variant-calling/filtering-best-practices
   - variant-calling/structural-variant-calling
-  - variant-calling/variant-annotation
+  - variant-calling/variant-calling-annotation
   - variant-calling/clinical-interpretation
   - copy-number/cnvkit-analysis
 qc_checkpoints:
@@ -20,8 +20,11 @@ qc_checkpoints:
   - after_interpretation: "Variants tiered by AMP/ASCO/CAP + oncogenicity (never germline ACMG); drivers vs passengers separated"
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -66,7 +69,7 @@ Tumor BAM + matched Normal BAM   (aligned, dedup'd, BQSR - see read-alignment/*)
     │
     ├── Structural variants     -> variant-calling/structural-variant-calling (Manta somatic mode)
     ├── Copy number + purity/ploidy -> copy-number/cnvkit-analysis (purity feeds VAF reasoning)
-    ├── Annotation (normalize FIRST) -> variant-calling/variant-annotation (VEP/Funcotator)
+    ├── Annotation (normalize FIRST) -> variant-calling/variant-calling-annotation (VEP/Funcotator)
     │
     └── Interpretation -> variant-calling/clinical-interpretation
           AMP/ASCO/CAP Tier I-IV + oncogenicity (Horak) + TMB/MSI/signatures
@@ -232,7 +235,7 @@ vep -i somatic_norm.vcf.gz -o annotated_vep.vcf --vcf --cache --offline \
     --custom cosmic.vcf.gz,COSMIC,vcf,exact,0,CNT --fork 4
 ```
 
-Normalize BEFORE annotating (annotate-then-normalize is an order error): un-normalized records attach annotations to a non-canonical representation and fail to match COSMIC/gnomAD. Full annotation mechanics (transcript choice, MANE, HGVS 3'-shift) live in variant-calling/variant-annotation.
+Normalize BEFORE annotating (annotate-then-normalize is an order error): un-normalized records attach annotations to a non-canonical representation and fail to match COSMIC/gnomAD. Full annotation mechanics (transcript choice, MANE, HGVS 3'-shift) live in variant-calling/variant-calling-annotation.
 
 ## Interpretation: somatic tiers, NOT germline ACMG
 
@@ -287,9 +290,9 @@ Do NOT judge somatic SNVs by a fixed germline-like Ti/Tv (~2-3); the somatic spe
 
 ## Related Skills
 
-- variant-calling/gatk-variant-calling - Mutect2 mechanism and germline HaplotypeCaller context
+- variant-calling/variant-calling-gatk-workflow - Mutect2 mechanism and germline HaplotypeCaller context
 - variant-calling/filtering-best-practices - FilterMutectCalls internals, normalization, hard filters
-- variant-calling/variant-annotation - VEP/Funcotator/SnpEff, transcript choice, HGVS, COSMIC
+- variant-calling/variant-calling-annotation - VEP/Funcotator/SnpEff, transcript choice, HGVS, COSMIC
 - variant-calling/clinical-interpretation - AMP/ASCO/CAP tiers and oncogenicity (somatic interpretation)
 - variant-calling/structural-variant-calling - Somatic SV detection (Manta somatic mode, GRIDSS/LINX)
 - copy-number/cnvkit-analysis - Somatic CNV, purity/ploidy for VAF-to-cancer-cell-fraction

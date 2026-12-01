@@ -92,4 +92,4 @@ Tell your AI agent what you want to do:
 - causal-genomics/mendelian-randomization - mQTL-based causal orientation (reverse causation)
 - experimental-design/batch-design - General randomization and batch-design principles
 - clinical-biostatistics/multiplicity-graphical - FWER for confirmatory trials (contrast with discovery FDR)
-- workflows/methylation-pipeline - End-to-end pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end pipeline

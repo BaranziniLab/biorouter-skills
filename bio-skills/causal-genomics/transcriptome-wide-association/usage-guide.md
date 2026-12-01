@@ -128,4 +128,4 @@ For brain analyses requiring sub-region resolution at low N, substitute PsychENC
 - differential-expression/deseq2-basics - eQTL count data for custom prediction-weight training
 - single-cell/preprocessing - Cell-type-resolved eQTL panels for sc-TWAS
 - workflows/gwas-pipeline - Upstream GWAS pipeline producing TWAS input
-- variant-calling/variant-annotation - Functional annotation of TWAS / FOCUS top variants
+- variant-calling/variant-calling-annotation - Functional annotation of TWAS / FOCUS top variants

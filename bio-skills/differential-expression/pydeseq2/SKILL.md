@@ -1,13 +1,15 @@
 ---
 name: differential-expression-pydeseq2
 description: Run DESeq2-style bulk RNA-seq differential expression in Python with PyDESeq2, including count matrix validation, design formula checks, size-factor estimation, dispersion fitting, Wald/LRT contrasts, shrinkage guidance, and exportable result tables. Use when the project is Python-first or needs DESeq2-compatible methods without switching to R.
-license: Apache-2.0 AND MIT
+license: Apache-2.0
 tool_type: python
 primary_tool: pydeseq2
 user-invocable: false
 metadata:
-  version: "1.1.0"
-  source: "Biorouter original"
+  version: "1.2.0"
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility

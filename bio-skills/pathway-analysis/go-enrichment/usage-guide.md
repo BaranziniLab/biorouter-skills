@@ -98,4 +98,4 @@ Fold enrichment = GeneRatio / BgRatio. Both denominators are restricted to ANNOT
 - enrichment-visualization - Dot/bar/cnet/emap/tree plots of enrichment results
 - differential-expression/de-results - Source of the gene list and the tested-gene universe
 - database-access/entrez-fetch - Fetch gene annotations / ID maps from NCBI
-- workflows/expression-to-pathways - End-to-end DE-to-enrichment pipeline
+- pathway-analysis/pathway-analysis-pipeline - End-to-end DE-to-enrichment pipeline

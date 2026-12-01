@@ -1,13 +1,16 @@
 ---
 name: metagenomics-amr-detection
 description: Profiles the antimicrobial-resistance gene content (resistome) of shotgun metagenomes - read-based quantification with RGI bwt, AMR++/MEGARes, ARGs-OAP/SARG, deepARG, or GROOT, and presence calling with AMRFinderPlus/ABRicate on assembled contigs or MAGs. Covers why an ARG hit is a sequence match not a phenotype, why a metagenomic ARG has no host and no genomic context until assembly (and assembly breaks at ARGs), per-gene curated thresholds vs a flat 80/80, gene-fraction false-positive control, and cross-study normalization pitfalls. Use when quantifying a community resistome, normalizing ARG abundance, or calling ARGs from metagenome contigs. For pure-culture isolate AMR, point mutations, and phenotype/MIC prediction see epidemiological-genomics/amr-surveillance.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: AMRFinderPlus
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -163,4 +166,4 @@ AMRFinderPlus uses manually curated per-gene BLAST cutoffs (plus HMM cutoffs wit
 - kraken-classification - Taxonomic context for the community
 - genome-assembly/metagenome-assembly - Assembly/binning and ARG-host linkage
 - contamination-controls - Host depletion before resistome profiling
-- workflows/metagenomics-pipeline - End-to-end shotgun analysis
+- metagenomics/metagenomics-pipeline - End-to-end shotgun analysis

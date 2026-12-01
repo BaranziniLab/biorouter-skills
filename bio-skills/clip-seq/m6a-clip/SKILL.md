@@ -1,13 +1,16 @@
 ---
 name: clip-seq-m6a-clip
 description: Map N6-methyladenosine (m6A) RNA modifications at single-nucleotide resolution using miCLIP (Linder 2015), miCLIP2 + m6Aboost machine learning (Kortel 2021), GLORI (Liu 2023, antibody-free chemical conversion), DART-seq (Meyer 2019, APOBEC1-YTH fusion), m6Anet (nanopore direct RNA), or MeRIP-seq with calibration. Use when distinguishing antibody-based from antibody-free m6A detection methods, applying the DRACH motif constraint, reconciling cross-method disagreements (DART 44% in DRACH vs GLORI), or detecting m6Am at the cap.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: miCLIP2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -363,7 +366,7 @@ awk -F'\t' 'NR>1 && $5 >= 0.9' m6anet_out/data.indiv_proba.csv > m6Anet_high.tsv
 - clip-seq/clip-peak-calling - MeRIP-seq exomePeak2 peak calling
 - clip-seq/stamp-antibody-free - STAMP / DART-seq antibody-free approach
 - long-read-sequencing/nanopore-methylation - Native nanopore m6A
-- long-read-sequencing/basecalling - dRNA-seq basecalling
+- long-read-sequencing/long-read-sequencing-basecalling - dRNA-seq basecalling
 - epitranscriptomics/m6a-peak-calling - MeRIP-specific peak calling
 - epitranscriptomics/m6a-differential - Differential m6A
 - epitranscriptomics/m6anet-analysis - Nanopore m6Anet workflow

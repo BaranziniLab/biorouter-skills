@@ -75,4 +75,4 @@ Tell your AI agent what you want to do:
 - differential-abundance - The moderated statistical test QC gates
 - dia-analysis - DIA q-value/FDR internals behind the protein-count QC
 - data-visualization/dimensionality-reduction-plots - PCA/MDS projection plotting
-- workflows/proteomics-pipeline - End-to-end pipeline placing QC before differential testing
+- proteomics/proteomics-pipeline - End-to-end pipeline placing QC before differential testing

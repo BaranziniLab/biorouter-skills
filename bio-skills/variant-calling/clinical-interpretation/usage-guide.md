@@ -137,8 +137,8 @@ bcftools query -H -f '%CHROM\t%POS\t%REF\t%ALT\t%INFO/SYMBOL\t%INFO/Consequence\
 
 ## Related Skills
 
-- variant-calling/variant-annotation - Add VEP/SnpEff/ANNOVAR consequences and MANE Select transcripts feeding PVS1
-- variant-calling/variant-normalization - Normalize/left-align variants before ClinVar and HGVS matching
+- variant-calling/variant-calling-annotation - Add VEP/SnpEff/ANNOVAR consequences and MANE Select transcripts feeding PVS1
+- variant-calling/variant-calling-normalization - Normalize/left-align variants before ClinVar and HGVS matching
 - variant-calling/filtering-best-practices - Filter quality/artifact variants before clinical review
-- variant-calling/vcf-basics - VCF field extraction and INFO parsing
+- variant-calling/variant-calling-vcf-basics - VCF field extraction and INFO parsing
 - database-access/entrez-fetch - Programmatic ClinVar and OMIM download
