@@ -1,20 +1,22 @@
 ---
 name: regulatory-quality-systems
-description: Prepare readiness evidence for quality-management and laboratory-competence standards (ISO 13485 medical device QMS, ISO 14971 risk management, ISO/IEC 17025 testing and calibration labs, ISO 15189 medical labs, FDA QMSR transition), and plan, evaluate and document analytical method validation, verification and transfer under ICH Q2(R2) and Q14, USP 1225 and 1226, ICH M10 bioanalytical, CLSI EP guidelines or ISO 17025. Use for document control, CAPA, risk files, scope of accreditation, accuracy, precision, linearity, LOD and LOQ, or method comparison.
+description: Prepare readiness evidence for quality-management and laboratory-competence standards (ISO 13485 medical device QMS, ISO 14971 risk management, ISO/IEC 17025 testing and calibration labs, ISO 15189 medical labs, FDA QMSR transition), plan, evaluate and document analytical method validation, verification and transfer under ICH Q2(R2) and Q14, USP 1225 and 1226, ICH M10 bioanalytical, CLSI EP guidelines or ISO 17025, and point to the frameworks for software and computerised systems (IEC 62304 and 62366-1, SaMD and PCCPs for AI-enabled device software, 21 CFR Part 11, GAMP 5 and computer software assurance, GLP under 21 CFR Part 58) with clause pointers only. Use for document control, CAPA, risk files, scope of accreditation, accuracy, precision, linearity, LOD and LOQ, method comparison, device software safety classes, electronic records and signatures, or validating a computerised system.
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.2.0"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/iso-standards-readiness, skills/analytical-method-validation)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Regulatory and Quality Systems
 
 Quality work is evidence work: a procedure is compliant when records show it was followed, and
 a method is validated when data show it fits its intended use. This skill organises that evidence
-and runs the arithmetic, with the two guides under `references/` adapted from K-Dense Scientific
-Agent Skills (MIT; see `LICENSE-UPSTREAM`).
+and runs the arithmetic, with two guides under `references/` adapted from K-Dense Scientific
+Agent Skills (MIT; see `LICENSE-UPSTREAM`) and a software lane written for Biorouter.
 
 ## Boundaries
 
@@ -24,6 +26,11 @@ Agent Skills (MIT; see `LICENSE-UPSTREAM`).
 - **Standards are copyrighted.** Work from the organisation's licensed copies of ISO, IEC, ICH,
   USP and CLSI documents; do not ask for or reproduce their text. The guides paraphrase
   structure and point at clauses, not content.
+- **Not legal or compliance advice.** The software and computerised-systems lane is
+  jurisdiction-sensitive: its pointers were written from working knowledge and must be
+  confirmed at the issuer before use (`references/software-computerised-systems/references/source-ledger.md`).
+  When it is unclear whether software is a device function, makes regulated records or
+  supports a GLP study, treat it as if it does until the accountable owner decides in writing.
 - **Named owners decide.** The quality manager, laboratory director or management
   representative approves documents and accepts residual risk; this skill prepares the material.
 
@@ -38,6 +45,9 @@ Agent Skills (MIT; see `LICENSE-UPSTREAM`).
 | Is this analytical procedure fit for purpose: plan, evaluate and report a validation | ICH Q2(R2) and Q14, USP 1225 (validation) and 1226 (verification), CLSI EP series | `references/analytical-method-validation.md` |
 | Bioanalytical method validation and study-sample runs (LC-MS/MS, ligand binding) | ICH M10 | `references/analytical-method-validation/references/ich-m10-bioanalytical.md` |
 | Transfer a method between labs or compare two methods | USP 1224, CLSI EP09, Bland-Altman and Deming or Passing-Bablok regression | `references/analytical-method-validation.md` |
+| Is our software a device function; lifecycle, safety class and usability evidence; planning changes to AI-enabled device software (PCCP) | IEC 62304, IEC 62366-1, ISO 14971, IMDRF SaMD, FDA software guidance | `references/software-computerised-systems.md`, `references/software-computerised-systems/references/device-software-lifecycle.md` |
+| Electronic records and signatures; how much validation a computerised system needs | 21 CFR Part 11, EU Annex 11, ISPE GAMP 5, FDA computer software assurance | `references/software-computerised-systems/references/electronic-records-and-validation.md` |
+| Does a computerised system touch nonclinical laboratory study data | 21 CFR Part 58 (GLP), OECD GLP and its computerised-systems advisory document | `references/software-computerised-systems/references/glp-computerised-systems.md` |
 
 ## Readiness workflow (management systems)
 
@@ -76,6 +86,18 @@ A criterion chosen after seeing the data is not a criterion. Failed characterist
 reported, investigated and either fixed with a protocol amendment or accepted with a documented
 restriction of intended use.
 
+## Software and computerised-systems workflow
+
+1. Declare the system, its roles (device software function, production or quality-system
+   software, laboratory or study data system, research-only) and the jurisdictions.
+2. Have a named person classify it: software safety class, GxP criticality, Part 11 scope,
+   GLP scope. Record the rationale; a research-only label needs one.
+3. Plan the evidence before building it, then fill the register
+   (`references/software-computerised-systems/assets/software-register-template.json`).
+4. Run `references/software-computerised-systems/scripts/check_software_register.py`
+   (standard library only) and close the gaps it names. A clean run is not a compliance finding.
+5. Write a bounded readiness note and hand regulatory decisions to the people who own them.
+
 ## In Biorouter
 
 - The guides' scripts run locally with the Python standard library and no network
@@ -84,6 +106,9 @@ restriction of intended use.
   design of validation experiments uses `statistical-modeling-bayes`.
 - Clinical documentation and governance around decision support belong to
   `clinical-decision-support-review`; research reproducibility to `replication-package-audit`.
+- Building and validating a clinical model is `clinical-ai-modeling`; tests and numerical
+  checks for research code are `research-code-hardening`. The software lane here covers the
+  regulatory evidence around them, not how to build them.
 
 ## Guides in this skill
 
@@ -91,3 +116,4 @@ restriction of intended use.
 | --- | --- |
 | `references/iso-standards-readiness.md` | Lanes for ISO 13485, 14971, 17025 and 15189, evidence architecture, document control, CAPA, supplier controls, QMSR transition, templates and checkers |
 | `references/analytical-method-validation.md` | Framework selection, protocol and report templates, response, accuracy, precision, DL and QL, ICH M10 runs, transfer and method comparison, statistics |
+| `references/software-computerised-systems.md` | Software and computerised-systems lane (written for Biorouter): IEC 62304 and 62366-1, SaMD and PCCP, Part 11, GAMP 5 and CSA, GLP; register template, structural checker, source ledger |

@@ -1,0 +1,50 @@
+{
+  "_notice": "DRAFT EXAMPLE ONLY, INVENTED DATA. A script cannot decide applicability, classification, adequacy or compliance. Replace every value with controlled records.",
+  "metadata": {
+    "register_id": "EXAMPLE-SW-REGISTER-001",
+    "review_date": "2026-01-15",
+    "owner": "Example quality owner",
+    "jurisdictions": ["US"],
+    "source_checks": [
+      {"source": "21 CFR Part 11 (eCFR)", "checked_on": "2026-01-10", "note": "text read on this date"}
+    ]
+  },
+  "systems": [
+    {
+      "id": "SYS-001",
+      "name": "Example risk-score service",
+      "version": "2.3.1",
+      "owner": "Example engineering lead",
+      "roles": ["device_software_function"],
+      "role_rationale": "Intended use claims a patient-level score shown to clinicians.",
+      "classified_by": "Example regulatory lead",
+      "safety_class": "B",
+      "safety_class_rationale": "A wrong score could contribute to non-serious injury after external controls.",
+      "records_regulated": "yes",
+      "electronic_signatures": "no",
+      "glp_study_data": "no",
+      "evidence": {
+        "lifecycle_plan": "DOC-101",
+        "requirements": "DOC-102",
+        "risk_link": "RISK-FILE-7",
+        "architecture": "DOC-103",
+        "detailed_design": "DOC-104",
+        "unit_verification": "REP-201",
+        "integration_test": "REP-202",
+        "system_test": "REP-203",
+        "release_record": "REL-2.3.1",
+        "soup_list": "DOC-105",
+        "usability_file": "UE-FILE-3",
+        "change_and_problem_procedure": "SOP-12",
+        "validation_summary": "REP-210"
+      },
+      "part11_controls": {
+        "access_control": "SOP-20",
+        "audit_trail": "DOC-110",
+        "record_copies": "SOP-21",
+        "retention_and_retrieval": "REP-211",
+        "training": "TRN-5"
+      }
+    }
+  ]
+}
