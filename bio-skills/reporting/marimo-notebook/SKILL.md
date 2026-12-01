@@ -1,7 +1,7 @@
 ---
 name: reporting-marimo-notebook
 description: "Write a marimo notebook in a Python file in the right format."
-license: Apache-2.0 AND MIT
+license: Apache-2.0
 tool_type: python
 primary_tool: marimo
 user-invocable: false

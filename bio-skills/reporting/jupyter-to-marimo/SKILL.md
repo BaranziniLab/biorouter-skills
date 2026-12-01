@@ -1,7 +1,7 @@
 ---
 name: reporting-jupyter-to-marimo
 description: "Convert a Jupyter notebook (.ipynb) to a marimo notebook (.py)."
-license: Apache-2.0 AND MIT
+license: Apache-2.0
 tool_type: python
 primary_tool: marimo
 user-invocable: false
