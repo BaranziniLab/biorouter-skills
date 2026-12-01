@@ -118,6 +118,7 @@ def qc_field(
     if image is not None:
         if image.shape != labels.shape:
             raise ValueError(f"image shape {image.shape} does not match labels {labels.shape}")
+        args_default = saturation_value is None
         if saturation_value is None:
             if image.dtype.kind in "ui":
                 saturation_value = float(np.iinfo(image.dtype).max)
@@ -130,6 +131,10 @@ def qc_field(
             sat = image >= saturation_value
             metrics["saturation_value"] = saturation_value
             metrics["saturated_fraction_image"] = float(sat.mean())
+            if image.dtype.kind in "ui" and args_default and float(image.max()) < 0.5 * saturation_value:
+                metrics["saturation_note"] = (
+                    "saturation value is the dtype maximum but the image maximum is far below it; "
+                    "if the detector has a lower ceiling (for example 4095 for 12-bit), pass --saturation-value")
             metrics["saturated_fraction_in_objects"] = float(sat[fg].mean()) if fg.any() else 0.0
             if sat[fg].any():
                 flags.append("saturated_pixels_in_objects")

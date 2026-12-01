@@ -81,12 +81,32 @@ def main() -> int:
     sat[truth == 1] = 65535
     check("qc: saturated pixels inside objects are flagged",
           "saturated_pixels_in_objects" in qc.qc_field(truth, sat)["flags"])
+    s12 = img.copy()
+    s12[truth > 0] = 4095
+    r12 = qc.qc_field(truth, s12)
+    check("qc: 12-bit ceiling is missed by the default but noted", "saturated_pixels_in_objects" not in r12["flags"]
+          and "saturation_note" in r12["metrics"])
+    check("qc: saturation_value 4095 flags 12-bit clipping",
+          "saturated_pixels_in_objects" in qc.qc_field(truth, s12, saturation_value=4095)["flags"])
     check("qc: an empty field is flagged", "empty_or_low_count" in qc.qc_field(np.zeros((20, 20), int))["flags"])
     try:
         qc.as_labels(np.array([[0.5, 1.0]]), "x")
         check("qc: a float image is refused as labels", False)
     except ValueError:
         check("qc: a float image is refused as labels", True)
+
+    import os, subprocess, sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    cfg = os.path.join(here, "omero_check_config.py")
+    base = {k: v for k, v in os.environ.items() if not k.startswith("OMERO_")}
+    ok = subprocess.run([sys.executable, "-I", cfg, "--json"],
+                        env={**base, "OMERO_HOST": "omero.example.org", "OMERO_SESSION_KEY": "x"},
+                        capture_output=True).returncode
+    bad = subprocess.run([sys.executable, "-I", cfg, "--json"],
+                         env={**base, "OMERO_HOST": "omero.example.org", "OMERO_USER": "u"},
+                         capture_output=True).returncode
+    check("omero: documented host plus session key example is valid", ok == 0)
+    check("omero: a user without a password is rejected", bad == 2)
 
     print("failures:", len(failures))
     return 1 if failures else 0

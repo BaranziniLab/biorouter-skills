@@ -32,7 +32,7 @@ saturation and background. Flags:
 | `possible_merges_by_size` | objects much larger than the field median | merged nuclei, or real large cells; confirm in the overlay |
 | `possible_fragments_by_size` | objects much smaller than the median | over-splitting, debris or apoptotic bodies |
 | `low_solidity_objects` | concave or ragged shapes | often a merged pair |
-| `saturated_pixels_in_objects` | pixels at the detector ceiling inside objects | intensity there is clipped and unusable |
+| `saturated_pixels_in_objects` | pixels at the saturation value inside objects | intensity there is clipped and unusable. The default value is the dtype maximum (65535 for uint16), which is not the detector ceiling for a 12-bit camera stored as uint16 (4095); pass `--saturation-value` with the camera's real ceiling |
 | `few_objects_size_cues_unreliable` | under five objects | the median is not a baseline; do not read size flags |
 
 The size cues use the field's own median, so a field where most objects are merged looks normal

@@ -114,8 +114,11 @@ error type without echoing hosts or credentials, and fix the environment before 
 ## Check the settings without connecting
 
 ```bash
-OMERO_HOST=omero.example.org OMERO_USER=researcher python3 -I scripts/omero_check_config.py --json
+OMERO_HOST=omero.example.org OMERO_SESSION_KEY=placeholder python3 -I scripts/omero_check_config.py --json
 ```
+
+A user name needs a password (`OMERO_USER` with `OMERO_PASSWORD`); otherwise set `OMERO_SESSION_KEY`.
+A user without either is rejected with exit code 2.
 
 It validates the host, port and secure flag, reports which named variables are present, and shows
 the authentication mode. It never prints a credential and contacts no server; `--resolve-host`
