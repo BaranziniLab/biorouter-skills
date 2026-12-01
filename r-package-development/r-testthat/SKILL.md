@@ -4,15 +4,15 @@ description: "Best practices for writing R package tests with testthat version 3
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   origin: "third-party"
   upstream: "posit-dev/skills/r-lib/r-testthat@951959403f4ecc9d0274adf35538fc67153b6f31"
   upstream_version: "1.1"
-  credit: "From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab."
+  credit: "From posit-dev/skills by Posit PBC (MIT) and 1 more, packaged for Biorouter by the Baranzini Lab."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from posit-dev/skills (r-lib/r-testthat, commit 951959403f4e), MIT. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); body text kept as published. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from posit-dev/skills (r-lib/r-testthat, commit 951959403f4e), MIT. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); body text kept as published. See LICENSE-UPSTREAM. Added in 1.1.0: the section 'Fast, reliable tests', adapted for testthat from the unit-tests skill of anomalyco/opencode (commit 449c128a5b22), MIT. See LICENSE-UPSTREAM. -->
 
 # Testing R Packages with testthat
 
@@ -432,3 +432,15 @@ When working with testthat 3 code, prefer modern patterns:
 **Find slow tests:** `devtools::test(reporter = "slow")`
 
 **Shuffle tests:** `devtools::test(shuffle = TRUE)`
+
+## Fast, reliable tests
+
+Rules that keep a suite quick and free of flakes on every platform. They are the R reading of the general guide in `scientific-python-development/python-testing/references/fast-reliable-tests.md` (adapted from the unit-tests skill of anomalyco/opencode, MIT).
+
+- **Control time; do not wait for it.** Give code that sleeps or retries a `sleep` argument (and a clock argument) whose default is the production value, and pass a tiny delay or a recording function in the test. Never make a test absorb a long `Sys.sleep()` with a longer timeout, and never use `skip_on_os()` to hide a wait. Skip a platform only when it lacks a capability, with the reason in the call.
+- **Poll with a deadline in seconds,** returning the moment the condition holds, not a loop of a fixed number of short sleeps that hides a budget under load.
+- **Do not assert wall-clock speed** (`expect_lt(elapsed, 0.5)`). Count operations, or choose an input where a regression is catastrophic and assert only the result.
+- **Spawn less.** Test parsing and validation in the same R process, keep one or two real `processx` or `system2()` tests per file, and give spawned tools a temporary `HOME` with `withr::local_envvar()`.
+- **State and files.** Use `withr::local_tempdir()`, `withr::local_options()` and `withr::local_envvar()` so everything is restored, close connections before the folder is removed (an open handle blocks removal on Windows), and bind any test server to `127.0.0.1`, never `0.0.0.0`.
+- **Use synthetic fixtures.** No patient records, participant identifiers or unpublished data in a test or a snapshot.
+- **Find slow and order-dependent tests** with `devtools::test(reporter = "slow")` and `devtools::test(shuffle = TRUE)`.

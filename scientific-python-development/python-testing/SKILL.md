@@ -1,17 +1,17 @@
 ---
 name: python-testing
 description: "Use when writing or organizing tests for scientific Python code, or when the user mentions pytest, test fixtures, parametrization, numerical assertions, or property-based testing. Write and organize tests for scientific Python packages using pytest. Covers fixtures, parametrization, numerical testing with NumPy utilities, property-based testing with Hypothesis, and CI integration."
-license: Apache-2.0 AND BSD-3-Clause
+license: Apache-2.0 AND BSD-3-Clause AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   origin: "third-party"
   upstream: "uw-ssec/savvy/plugins/scientific-python-development/skills/python-testing@e1084bba4ef18cfe9ce16a459e69df1ebe5018b0"
-  credit: "From savvy by UW-SSEC, University of Washington (BSD-3-Clause), packaged for Biorouter by the Baranzini Lab."
+  credit: "From savvy by UW-SSEC, University of Washington (BSD-3-Clause) and 1 more, packaged for Biorouter by the Baranzini Lab."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/scientific-python-development/skills/python-testing, commit e1084bba4ef1), BSD-3-Clause. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); body text kept. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/scientific-python-development/skills/python-testing, commit e1084bba4ef1), BSD-3-Clause. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); body text kept. See LICENSE-UPSTREAM. Added in 1.1.0: references/fast-reliable-tests.md and assets/time-control-example.py, adapted for pytest from the unit-tests skill of anomalyco/opencode (commit 449c128a5b22), MIT; written by Biorouter's maintainers on top of that text, with the examples run on invented data. See LICENSE-UPSTREAM. -->
 
 # Scientific Python Testing with pytest
 
@@ -108,6 +108,7 @@ No `__init__.py` in `tests/`; `--import-mode=importlib` (above) lets test files 
 | `references/test-patterns.md` | Focused tests (Arrange-Act-Assert), exceptions/warnings, floating-point comparisons, fixtures with scope and teardown, parametrization with custom IDs, markers (slow/skip/xfail), directory-based test suites, mocking/monkeypatching |
 | `references/scientific-patterns.md` | Numerical stability and convergence tests, dtype parametrization, stochastic code with fixed seeds, data pipeline testing, Hypothesis property-based testing |
 | `references/common-pitfalls.md` | Testing implementation vs. behaviour, non-deterministic tests, exact float comparisons, testing too much in one test |
+| `references/fast-reliable-tests.md` | Tests that stay fast and do not flake: control time instead of sleeping, deadlines not attempt counts, no wall-clock assertions, fewer process spawns, Windows-only failures, temp dirs and process state, independence between files, reading a CI flake, a checklist before you push. Runnable example: `assets/time-control-example.py` |
 
 Non-obvious gotchas:
 - **`approx` vs `assert_allclose`**: `pytest.approx` is cleaner for most cases; use `numpy.testing.assert_allclose` when you need different `rtol`/`atol` per element or need better error messages for large arrays.
