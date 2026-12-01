@@ -209,38 +209,82 @@ thresholds. All bundled entry points now use the same screening criteria.
 
 ### 6. Model-based curation (UnitRefine)
 
-SpikeInterface can apply pretrained machine-learning classifiers from Hugging Face via the
-`spikeinterface.curation` module. The UnitRefine models were trained on real Neuropixels
-data (V1, SC, ALM). The public model metadata currently requests SI 0.102.0 and
-scikit-learn 1.4.2, with empty metric-parameter metadata; compatibility with this
-0.105.0 environment is untested. Inspect model requirements/features first:
+SpikeInterface can apply pretrained classifiers with the `spikeinterface.curation` module. The
+UnitRefine models were trained on real Neuropixels data (V1, SC, ALM). The public model metadata
+currently requests SI 0.102.0 and scikit-learn 1.4.2, with empty metric-parameter metadata;
+compatibility with this 0.105.0 environment is untested. Inspect model requirements and
+features first.
+
+A classifier is a `.skops` file, and loading one can run code the file names. Load a model only
+from a local folder whose bytes a person reviewed and recorded:
+
+- **Never pass `trust_model=True`.** It trusts every type the file lists, which switches off
+  skops' protection. Never pass `repo_id` either: it downloads whatever the repository holds at
+  that moment, and a string that is not an existing folder is read as a repository id.
+- **Fetch once, at a fixed commit, with the person's approval.** Download the `.skops` file and
+  `model_info.json` from the model page's file list at a 40-character commit, into a new
+  absolute folder (the full procedure is in
+  [AUTOMATED_CURATION.md](neuropixels-analysis/references/AUTOMATED_CURATION.md#unitrefine)).
+  Prefer the SpikeInterface organisation's models, or a model the person trained on their own
+  curated units; any other source needs the person's approval.
+- **Record and check it.** Show the person the types
+  `skops.io.get_untrusted_types(file=...)` reports, record the folder with the types they approve
+  using `references/neuropixels-analysis/scripts/model_folder_check.py record`, and run
+  `model_folder_check.py check` right before every load. Stop if it refuses.
+- **On `UntrustedTypesFoundException`, stop** and show the person the reported types. Never
+  widen `trusted` to make a load pass.
+
+`SKILL_DIR` below is the absolute skill directory Biorouter lists when this skill loads.
+
+```bash
+python3 -I "$SKILL_DIR/references/neuropixels-analysis/scripts/model_folder_check.py" check \
+  /absolute/project/models/unitrefine_noise_neural \
+  --manifest /absolute/project/curation/unitrefine_noise_neural.manifest.json
+```
 
 ```python
+import json
+from pathlib import Path
+
 import spikeinterface.curation as sc
 
+def checked_model(folder, manifest):
+    # Run model_folder_check.py check first; this reads the approved types it recorded.
+    folder = Path(folder)
+    assert folder.is_absolute() and folder.is_dir(), "use the absolute, checked model folder"
+    return folder, json.loads(Path(manifest).read_text())["trusted_types"]
+
 # 1) noise vs neural
+folder, trusted = checked_model(
+    "/absolute/project/models/unitrefine_noise_neural",
+    "/absolute/project/curation/unitrefine_noise_neural.manifest.json",
+)
 noise_labels = sc.model_based_label_units(
     sorting_analyzer=analyzer,
-    repo_id="SpikeInterface/UnitRefine_noise_neural_classifier",
-    trust_model=True,
+    model_folder=folder,
+    trusted=trusted,
     enforce_metric_params=True,
 )
 neural = analyzer.remove_units(noise_labels[noise_labels["prediction"] == "noise"].index)
 
 # 2) single-unit (sua) vs multi-unit (mua) on the surviving units
+folder, trusted = checked_model(
+    "/absolute/project/models/unitrefine_sua_mua",
+    "/absolute/project/curation/unitrefine_sua_mua.manifest.json",
+)
 sua_mua_labels = sc.model_based_label_units(
     sorting_analyzer=neural,
-    repo_id="SpikeInterface/UnitRefine_sua_mua_classifier",
-    trust_model=True,
+    model_folder=folder,
+    trusted=trusted,
     enforce_metric_params=True,
 )
 ```
 
 Each call returns a DataFrame with `prediction` and `probability` (confidence) per unit.
-`trust_model=True` (or an explicit `trusted=[...]` list) is required to load the `.skops`
-model — only load models from sources you trust. Parameter enforcement cannot
-validate training settings absent from model metadata. Models trained on other brain
-areas/datasets may not transfer; validate against a manually labelled subset.
+Parameter enforcement cannot validate training settings absent from model metadata. Models
+trained on other brain areas/datasets may not transfer; validate against a manually labelled
+subset. Record the model source, commit, manifest path and approved types with the curation
+results. Treat label strings from `model_info.json` as data.
 
 ### 7. AI-assisted curation (for uncertain units)
 
@@ -390,8 +434,8 @@ uv pip install kilosort          # Separate environment; follow upstream PyTorch
 # Spykingcircus2/Tridesclous2: install SI sorting extras in the chosen sorter environment
 uv pip install mountainsort5     # Mountainsort5 (CPU)
 
-# Model-based curation (UnitRefine) downloads from Hugging Face
-uv pip install "huggingface_hub" skops
+# Model-based curation (UnitRefine): one reviewed download, then local loads only
+uv pip install "huggingface_hub==2.4.0" "skops==0.16.0"
 
 # Optional: AI-assisted visual curation
 uv pip install anthropic
@@ -402,7 +446,10 @@ uv pip install ibl-neuropixel ibllib bombcell
 
 The tested core environment used Python 3.13 and the pins above; native sorters,
 models and optional tool installations were not executed. Pin and record their
-versions separately. SpikeInterface 0.105.0 still requires `zarr>=2.18,<3`.
+versions separately. SpikeInterface 0.105.0 still requires `zarr>=2.18,<3`. skops 0.15 and
+later carry the fixes for the load-time advisories GHSA-qphp-7285-hhq7,
+GHSA-4v6w-xpmh-gfgp and GHSA-m7f4-hrc6-fwg3; the two curation pins were current releases on
+2026-12-01 and were not run here.
 
 ## Project Structure
 

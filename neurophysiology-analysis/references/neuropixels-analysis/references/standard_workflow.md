@@ -203,18 +203,28 @@ First inspect [model compatibility and required features](AUTOMATED_CURATION.md)
 The public models advertise SI 0.102.0/sklearn 1.4.2; this environment is untested
 for their predictions. Compute model features before calling the illustrative code.
 
+Load each model only from a local folder recorded with `scripts/model_folder_check.py` and
+checked right before the load ([procedure](AUTOMATED_CURATION.md#unitrefine)). Never pass
+`trust_model=True` or `repo_id`.
+
 ```python
+import json
+from pathlib import Path
+
+def approved_types(manifest):
+    return json.loads(Path(manifest).read_text())["trusted_types"]
+
 noise_labels = sc.model_based_label_units(
     sorting_analyzer=analyzer,
-    repo_id="SpikeInterface/UnitRefine_noise_neural_classifier",
-    trust_model=True,
+    model_folder=Path("/absolute/project/models/unitrefine_noise_neural"),
+    trusted=approved_types("/absolute/project/curation/unitrefine_noise_neural.manifest.json"),
     enforce_metric_params=True,
 )
 neural = analyzer.remove_units(noise_labels[noise_labels["prediction"] == "noise"].index)
 sua_mua = sc.model_based_label_units(
     sorting_analyzer=neural,
-    repo_id="SpikeInterface/UnitRefine_sua_mua_classifier",
-    trust_model=True,
+    model_folder=Path("/absolute/project/models/unitrefine_sua_mua"),
+    trusted=approved_types("/absolute/project/curation/unitrefine_sua_mua.manifest.json"),
     enforce_metric_params=True,
 )
 ```

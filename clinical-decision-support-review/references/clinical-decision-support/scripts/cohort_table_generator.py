@@ -101,7 +101,8 @@ def _build_table(
         if n == 0:
             raise InputError(f"{field}.n must be positive")
         if identifier in group_map:
-            raise InputError(f"Duplicate group id: {identifier}")
+            # Name the position only: input values never appear in diagnostics.
+            raise InputError(f"{field}.id repeats an earlier group id")
         group_map[identifier] = {"label": label, "n": n}
         requires_suppression |= n < minimum
         headers.append(f"{label} (n={n if n >= minimum else 'SUPP'})")
@@ -136,9 +137,9 @@ def _build_table(
             raise InputError(f"{field}.values must contain exactly all group ids")
 
         cells: dict[str, str] = {}
-        for group_id, group in group_map.items():
+        for position, (group_id, group) in enumerate(group_map.items()):
             value = values[group_id]
-            cell_field = f"{field}.values.{group_id}"
+            cell_field = f"{field}.values for groups[{position}]"
             if not isinstance(value, dict):
                 raise InputError(f"{cell_field} must be an object")
             group_n = group["n"]

@@ -171,20 +171,32 @@ good_unit_ids = metrics.query(query).index.values
 clean = sorting.select_units(good_unit_ids)
 ```
 
-### Model-based (UnitRefine / Hugging Face)
+### Model-based (UnitRefine, local checked folder)
+
+Load models only from a local folder recorded with `scripts/model_folder_check.py` and checked
+right before the load; never pass `trust_model=True` or `repo_id`. See
+[AUTOMATED_CURATION.md](AUTOMATED_CURATION.md#unitrefine).
 
 ```python
+import json
+from pathlib import Path
+
 import spikeinterface.curation as sc
 
+folder = Path("/absolute/project/models/unitrefine_noise_neural")
+trusted = json.loads(
+    Path("/absolute/project/curation/unitrefine_noise_neural.manifest.json").read_text()
+)["trusted_types"]
 labels = sc.model_based_label_units(
     sorting_analyzer=analyzer,
-    repo_id="SpikeInterface/UnitRefine_noise_neural_classifier",
-    trust_model=True,
+    model_folder=folder,
+    trusted=trusted,
+    enforce_metric_params=True,
 )
 # labels -> DataFrame with 'prediction' and 'probability' columns
 
 # Load a model object explicitly (e.g. to inspect feature_names_in_)
-model, model_info = sc.load_model(repo_id="SpikeInterface/toy_tetrode_model", trusted=["numpy.dtype"])
+model, model_info = sc.load_model(model_folder=folder, trusted=trusted)
 ```
 
 ### Manual edits
