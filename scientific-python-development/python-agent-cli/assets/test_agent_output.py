@@ -143,6 +143,22 @@ def test_cli_bad_line_is_an_error_event_without_the_line_in_the_message(tmp_path
     assert error["code"] == "bad_number" and "ignore" not in error["message"]
 
 
+@pytest.mark.parametrize("text", ["nan", "inf", "-inf", "Infinity"])
+def test_cli_non_finite_line_is_a_bad_number_error(tmp_path, text):
+    (tmp_path / "numbers.txt").write_text(f"1\n{text}\n")
+    done = run_cli("numbers.txt", "--json", cwd=tmp_path)
+    assert done.returncode == 1
+    error = json.loads(done.stdout.splitlines()[-1])
+    assert error["code"] == "bad_number" and error["line"] == 2
+
+
+def test_cli_values_too_large_to_average_are_an_error(tmp_path):
+    (tmp_path / "numbers.txt").write_text("1e308\n1e308\n")
+    done = run_cli("numbers.txt", "--json", cwd=tmp_path)
+    assert done.returncode == 1
+    assert json.loads(done.stdout.splitlines()[-1])["code"] == "too_large"
+
+
 def test_cli_schema_lists_the_flags(tmp_path):
     done = run_cli("--schema", cwd=tmp_path)
     description = json.loads(done.stdout)

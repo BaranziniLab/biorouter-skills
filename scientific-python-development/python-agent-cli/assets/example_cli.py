@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -53,15 +54,25 @@ def main() -> int:
         if not line.strip():
             continue
         try:
-            values.append(float(line))
+            number_value = float(line)
         except ValueError:
             # The line's text came from a file: untrusted, and kept out of the message.
             out.fail("bad_number", f"line {number} is not a number", line=number, untrusted_text=out.untrusted(line, 40))
+        if not math.isfinite(number_value):
+            # float() accepts nan, inf and -inf; none of them can be reported in JSON.
+            out.fail("bad_number", f"line {number} is not a finite number", line=number, untrusted_text=out.untrusted(line, 40))
+        values.append(number_value)
     if not values:
         out.fail("no_values", "the file holds no numbers")
 
-    out.emit("summary", count=len(values), mean=statistics.fmean(values), minimum=min(values), maximum=max(values))
-    out.say(f"{len(values)} values, mean {statistics.fmean(values):.3f}")
+    try:
+        mean = statistics.fmean(values)
+    except OverflowError:
+        mean = math.inf
+    if not math.isfinite(mean):
+        out.fail("too_large", "the values are too large to average")
+    out.emit("summary", count=len(values), mean=mean, minimum=min(values), maximum=max(values))
+    out.say(f"{len(values)} values, mean {mean:.3f}")
 
     if args.delete_input:
         out.confirm(f"Delete {path.name}?", assume_yes=args.yes)
