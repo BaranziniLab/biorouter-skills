@@ -1,12 +1,12 @@
-scientific-prose-review 1.0.0: upstream notices
+scientific-prose-review 1.1.0: upstream notices
 
-This folder is distributed under CC-BY-4.0.
+The text adapted from sciwrite is distributed under CC-BY-4.0. scripts/prose_prepass.py and scripts/apply_conflict_markers.py are adapted from MIT-licensed sources and stay under the MIT licence (texts below). Material written for Biorouter in this folder is under the Apache License 2.0 (the LICENSE file in the archive).
 
 ========================================================================
 scientific-prose-review includes material from labarba/sciwrite (skills/sciwrite, commit 5b2ef3bb4477d69c61e0480359894ac04136bb32),
-Copyright (c) 2026 Lorena A. Barba, licensed under CC-BY-4.0. Changes: renamed from sciwrite to scientific-prose-review; frontmatter rewritten for Biorouter; the evals folder left out; text otherwise unchanged.
+Copyright (c) 2026 Lorena A. Barba, licensed under CC-BY-4.0. Changes: renamed from sciwrite to scientific-prose-review; frontmatter rewritten for Biorouter; the evals folder left out; em dashes in the text replaced by other punctuation; Biorouter additions marked in the files that hold them (the reverse outline, polish mode, claim calibration, the second-language pass, apply mode, long-manuscript mode, the methods-paper move set, the offline pre-pass and the dash rule); the rest of the text unchanged.
 
-sciwrite is by Lorena A. Barba, after Kristin Sainani's Writing in the Sciences, and is licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/). This adaptation is also licensed under CC-BY-4.0.
+sciwrite is by Lorena A. Barba, after Kristin Sainani's Writing in the Sciences, and is licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/). This adaptation of the sciwrite text is also licensed under CC-BY-4.0.
 
 Creative Commons Attribution 4.0 International License (CC BY 4.0)
 
@@ -19,18 +19,76 @@ International License. To view a copy of this license, visit:
 
 You are free to:
 
-  - Share — copy and redistribute the material in any medium or format
+  - Share: copy and redistribute the material in any medium or format
     for any purpose, even commercially.
-  - Adapt — remix, transform, and build upon the material for any
+  - Adapt: remix, transform, and build upon the material for any
     purpose, even commercially.
 
 Under the following terms:
 
-  - Attribution — You must give appropriate credit, provide a link to
+  - Attribution: You must give appropriate credit, provide a link to
     the license, and indicate if changes were made. You may do so in
     any reasonable manner, but not in any way that suggests the licensor
     endorses you or your use.
 
-  - No additional restrictions — You may not apply legal terms or
+  - No additional restrictions: You may not apply legal terms or
     technological measures that legally restrict others from doing
     anything the license permits.
+
+========================================================================
+scripts/apply_conflict_markers.py is adapted from the pseudo-merge skill in christopherkenny/skills
+(skills/pseudo-merge/SKILL.md, commit 4682938542db25c2169909cb4bf494d7a772bd30), Copyright (c) 2026 Christopher T. Kenny,
+licensed under the MIT licence below. Changes: the procedure is rewritten as a deterministic Python script; markers always start
+at the beginning of a line; the result goes to a copy unless the working tree is clean; matching is exact or whitespace-normalised;
+protected spans (code, math, comments) are skipped; a source that already holds conflict markers is refused.
+
+MIT License
+
+Copyright (c) 2026 Christopher T. Kenny
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+scripts/prose_prepass.py is adapted from whitepaper-audit/scripts/check_doc.py in glebis/claude-skills
+(commit 6ad40256007c8085389440616fb3bfdc63cdbe61), Copyright (c) 2025-2026 Gleb Kalinin, licensed under the MIT licence below.
+Changes: the web link checks are removed; acronyms are judged per scope (abstract and body) with a biomedical allowlist; the required
+blocks are those of a research manuscript; link targets are confined to the document folder; a dash check and simple LaTeX handling
+are added.
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
