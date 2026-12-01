@@ -4,9 +4,10 @@ description: "R house style: = for assignment, the native pipe |>, no space befo
 license: Apache-2.0
 user-invocable: false
 metadata:
-  version: "1.1.0"
-  origin: lab
-  upstream: "none (lab-original)"
+  version: "1.2.0"
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from claude-code-r-skills (ab604)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # R Scripting Conventions
@@ -68,6 +69,28 @@ mean (x)
 - Keep comments minimal — one short inline comment at most per logical block
 - Only add a comment if the logic is genuinely non-obvious; omit otherwise
 - Do not write block comments or multi-line comment headers
+
+## Joins and filters that do not lose rows quietly
+
+State what a join should do, so a wrong key fails loudly (`filter_out()` and `.unmatched` in `case_when()` need dplyr 1.2 or later):
+
+```r
+visits |> left_join(sites, by = join_by(site_id), relationship = "many-to-one", na_matches = "never")
+labs |> inner_join(specimens, by = join_by(specimen_id), relationship = "many-to-one", unmatched = "error")
+```
+
+- Declare `relationship` on every join whose cardinality you know, and compare `nrow()` before and after.
+- `na_matches = "never"` stops a missing key matching a missing key. `unmatched = "error"` in an inner join stops a row on either side that finds no partner.
+- To drop rows by a condition without also dropping the rows where it is `NA`, use `filter_out()`, not `filter(!(...))`:
+
+```r
+people |> filter_out(age < 18)
+people |> mutate(group = case_when(arm == "1" ~ "control", arm == "2" ~ "treated", .unmatched = "error"))
+```
+
+- `case_when(..., .unmatched = "error")` fails on a value no branch covers instead of returning `NA`.
+
+Cleaning, exclusion flows, codebooks and join validation for study data are in `research-data-cleaning`.
 
 ## Where other R work goes
 
