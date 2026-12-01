@@ -8,8 +8,10 @@ an optional within/between decomposition of Theil T by group. It never prints a
 row, a minimum or a maximum.
 
 Disclosure rules built in (the threshold is a count of people, not weights):
-  - a percentile ratio or top share is withheld unless the tail holds at least
-    the threshold number of people;
+  - a percentile ratio or top or bottom share is withheld unless each tail it
+    uses holds at least the threshold number of people, counted as the fewest
+    rows whose weights reach that tail's share of the total weight (so one
+    heavily weighted person cannot stand in for a whole tail);
   - groups smaller than the threshold are pooled before the decomposition, and
     the run stops if the pool itself is below the threshold, because a
     decomposition term for a tiny group describes one or two people.
@@ -112,6 +114,20 @@ def share_top(pairs, frac):
     return acc / Y if Y else None
 
 
+def tail_rows(pairs, frac, top):
+    """Fewest rows (people) whose weights together reach frac of the total weight,
+    taking rows from the top or the bottom. A single heavily weighted row can be
+    the whole tail, so the guard counts these rows, not n * frac."""
+    pairs = sorted(pairs, reverse=top)
+    W = sum(w for _, w in pairs)
+    c = 0.0
+    for k, (_, w) in enumerate(pairs, start=1):
+        c += w
+        if c >= W * frac * (1 - 1e-12):
+            return k
+    return len(pairs)
+
+
 def f(x, nd=3):
     return "withheld" if x is None else ("%.*f" % (nd, x))
 
@@ -149,12 +165,12 @@ def main():
         print("  95%% bootstrap interval (seed %d, %d resamples): %s to %s" % (a.seed, a.boot, f(lo), f(hi)))
     print("Theil T: %s" % f(theil(pairs)))
     for lo_q, hi_q, label in ((0.10, 0.90, "90/10"), (0.20, 0.80, "80/20")):
-        if n * lo_q >= T:
+        if min(tail_rows(pairs, lo_q, False), tail_rows(pairs, lo_q, True)) >= T:
             p_lo, p_hi = wquantile(pairs, lo_q), wquantile(pairs, hi_q)
             print("percentile ratio %s: %s" % (label, f(p_hi / p_lo, 2) if p_lo > 0 else "undefined (lower percentile is zero)"))
         else:
             print("percentile ratio %s: withheld (a tail holds fewer than %d people)" % (label, T))
-    if n * 0.10 >= T:
+    if min(tail_rows(pairs, 0.10, True), tail_rows(pairs, 0.50, False), tail_rows(pairs, 0.50, True)) >= T:
         print("share of the total held by the top 10%%: %s" % f(share_top(pairs, 0.10)))
         print("share of the total held by the bottom 50%%: %s" % f(1 - share_top(pairs, 0.50)))
     else:

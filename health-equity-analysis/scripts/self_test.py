@@ -78,6 +78,10 @@ def test_stats():
     check(abs(iq.gini([(5, 1)] * 10)) < 1e-12, "gini of equal values is 0")
     check(abs(iq.gini([(1, 1), (2, 1), (3, 1), (4, 1)]) - 0.25) < 1e-12, "gini of 1,2,3,4 is 0.25")
     check(abs(iq.theil([(5, 1)] * 10)) < 1e-12, "theil of equal values is 0")
+    # tail size counts rows, not weights: one heavy row can be a whole tail
+    heavy = [(1000.0, 1000.0)] + [(float(i + 1), 1.0) for i in range(99)]
+    check(iq.tail_rows(heavy, 0.10, True) == 1, "a heavy top row must count as a one-person tail")
+    check(iq.tail_rows([(float(i), 1.0) for i in range(100)], 0.10, True) == 10, "equal weights: 10 rows in a 10% tail")
     print("ok: interval, ratio, Gini and Theil checks")
 
 
@@ -159,6 +163,18 @@ def test_scripts(tmp):
             w.writerow(["X", 5000000 + i])
     rc, out, err = run("inequality_measures.py", iq, "--value", "inc", "--group", "reg")
     check(rc == 2 and "merge them" in err, "a pooled remainder below the threshold was not refused")
+    # one heavily weighted person must not unlock tail statistics
+    hw = os.path.join(tmp, "heavy.csv")
+    with open(hw, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["inc", "wt"])
+        w.writerow([900000, 5000])
+        for i in range(200):
+            w.writerow([20000 + i * 50, 1])
+    rc, out, err = run("inequality_measures.py", hw, "--value", "inc", "--weight", "wt")
+    check(rc == 0 and "top and bottom shares: withheld" in out and "ratio 90/10: withheld" in out,
+          "a tail made of one heavily weighted row was reported: " + out)
+    check("900000" not in out, "a value was printed")
     print("ok: script behaviour checks")
 
 

@@ -24,7 +24,9 @@ multiply back to a count, and a figure that carries its data.
    denominator gives the count back, and for small n an interval's width does too.
 6. **Extremes.** Never print an individual's maximum or minimum or a top-coded value. Report a top
    or bottom share, or a percentile ratio, only when the tail holds at least the threshold number
-   of people.
+   of people. With weights, count the fewest rows whose weights reach the tail's share of the total
+   weight, not the unweighted row count times the share, because one heavily weighted person can be
+   a whole tail.
 7. **Figures and maps.** Send hidden cells to a plotting call as missing or the word
    "suppressed", never as the true value under a visual mask or in a tooltip. A figure's data
    travel with it into the transcript, exports and shared chats. Suppress small areas on maps.
