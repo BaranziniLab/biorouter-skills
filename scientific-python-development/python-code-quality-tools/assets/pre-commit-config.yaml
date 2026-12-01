@@ -1,9 +1,13 @@
 # .pre-commit-config.yaml
 # See https://pre-commit.com for more information
+#
+# The rev values below are examples that were current on 2026-12-01. After copying
+# this file run `pre-commit autoupdate` (add `--freeze` to pin full commit SHAs)
+# so the hooks start at the versions that are current for you, then commit the result.
 repos:
   # Ruff linter and formatter
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.6.0
+    rev: v0.17.6
     hooks:
       # Run the linter
       - id: ruff
@@ -13,7 +17,7 @@ repos:
 
   # MyPy type checking
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.11.0
+    rev: v2.4.1
     hooks:
       - id: mypy
         additional_dependencies:
@@ -23,7 +27,7 @@ repos:
 
   # General pre-commit hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -35,7 +39,7 @@ repos:
 
   # Jupyter notebook cleaning
   - repo: https://github.com/kynan/nbstripout
-    rev: 0.7.1
+    rev: 0.9.2
     hooks:
       - id: nbstripout
 

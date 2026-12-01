@@ -355,9 +355,9 @@ def test_future_feature():
     result = future_function()
     assert result.success
 
-@pytest.mark.skipif(sys.version_info < (3, 10), reason="Requires Python 3.10+")
+@pytest.mark.skipif(sys.version_info < (3, 13), reason="Requires Python 3.13+")
 def test_pattern_matching():
-    """Test using Python 3.10+ features."""
+    """Test using a feature that needs a newer Python than your floor."""
     match value:
         case 0:
             result = "zero"

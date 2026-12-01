@@ -4,13 +4,13 @@ description: "Review and improve a Julia package's Documenter manual so it descr
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/freshen-docs@225ce60094c1ecb823b3cb7abf2fd390185643ef"
   upstream_licence: "MIT"
 ---
 
-<!-- Adapted for Biorouter from timholy/claude_config (skills/freshen-docs, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from timholy/claude_config (skills/freshen-docs, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents; maintenance edit of 2026-12-01 by the Baranzini Lab: the Julia session wording names the julia_eval or open-REPL fallback. See LICENSE-UPSTREAM. -->
 
 Inspect the current state of documentation (README and/or `docs/`):
 - For simple packages, the README may suffice. Even for packages that use `docs/`, the README should briefly summarize the package's purpose and scope.
@@ -30,7 +30,7 @@ Summarize findings and suggestions for the user. **[pause for approval]** Then i
 
 Code examples in documentation should use `jldoctest` blocks where feasible so they are verified during CI. `jldoctest` output must match exactly, so ensure it is deterministic: use fixed inputs rather than `rand()`, and watch for unordered collections (`Dict`, `Set`), platform-sensitive numeric formatting, or object addresses in `show` output — restructure the assertion (e.g., sort and collect an unordered result) to avoid fragility. Examples with expensive setup, side effects, or inherently non-deterministic output are acceptable exceptions.
 
-Unless instructed otherwise, any untested examples (README or untested `/docs` examples) should be tested via MCP to be certain they work. You may take it for granted that the user has issued `using PkgName` prior to running the example. Other setup, module-qualification, etc., should be spelled out.
+Unless instructed otherwise, any untested examples (README or untested `/docs` examples) should be run in a persistent Julia session (a Julia MCP server's `julia_eval` when one is connected, otherwise one `julia` REPL kept open in a terminal) to be certain they work. You may take it for granted that the user has issued `using PkgName` prior to running the example. Other setup, module-qualification, etc., should be spelled out.
 
 If adding or updating Documenter docs:
 - Update the CI YAML to build and deploy documentation

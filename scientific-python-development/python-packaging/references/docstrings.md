@@ -58,13 +58,13 @@ def analyze_data(data, threshold=0.5, method="mean"):
 
 ```toml
 dependencies = [
-    "numpy>=1.20",          # Arrays and numerical computing
-    "scipy>=1.7",           # Scientific computing algorithms
-    "pandas>=1.3",          # Data structures and analysis
-    "matplotlib>=3.4",      # Plotting
-    "xarray>=0.19",         # Labeled multi-dimensional arrays
-    "scikit-learn>=1.0",    # Machine learning
-    "astropy>=5.0",         # Astronomy (if applicable)
+    "numpy>=2.2",          # Arrays and numerical computing
+    "scipy>=1.15",          # Scientific computing algorithms
+    "pandas>=2.3",          # Data structures and analysis
+    "matplotlib>=3.10",     # Plotting
+    "xarray>=2025.1",      # Labeled multi-dimensional arrays
+    "scikit-learn>=1.6",    # Machine learning
+    "astropy>=7.1",         # Astronomy (if applicable)
 ]
 ```
 

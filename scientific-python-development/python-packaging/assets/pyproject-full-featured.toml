@@ -9,7 +9,7 @@ description = "Advanced scientific computing package"
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 authors = [
     {name = "Research Team", email = "team@university.edu"},
 ]
@@ -20,33 +20,30 @@ keywords = ["scientific-computing", "data-analysis", "research"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: BSD License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
     "Topic :: Scientific/Engineering :: Physics",
     "Topic :: Scientific/Engineering :: Mathematics",
 ]
 
 dependencies = [
-    "numpy>=1.20",
-    "scipy>=1.7",
-    "pandas>=1.3",
-    "matplotlib>=3.4",
+    "numpy>=2.2",
+    "scipy>=1.15",
+    "pandas>=2.3",
+    "matplotlib>=3.10",
 ]
 
 [project.optional-dependencies]
 ml = [
-    "scikit-learn>=1.0",
-    "tensorflow>=2.8",
+    "scikit-learn>=1.6",
+    "tensorflow>=2.16",
 ]
 viz = [
-    "plotly>=5.0",
-    "seaborn>=0.11",
+    "plotly>=6.0",
+    "seaborn>=0.13",
 ]
 all = [
     "advanced-sci-package[ml,viz]",
@@ -65,21 +62,21 @@ sci-analyze = "advanced_sci_package.cli:main"
 
 [dependency-groups]
 test = [
-    "pytest>=7.0",
-    "pytest-cov>=4.0",
-    "pytest-xdist>=3.0",
+    "pytest>=8.4",
+    "pytest-cov>=6.1",
+    "pytest-xdist>=3.7",
 ]
 docs = [
-    "sphinx>=5.0",
+    "sphinx>=8.2",
     "sphinx-rtd-theme>=1.0",
-    "numpydoc>=1.5",
+    "numpydoc>=1.9",
 ]
 dev = [
     {include-group = "test"},
     {include-group = "docs"},
-    "ruff>=0.1",
-    "mypy>=1.0",
-    "pre-commit>=3.0",
+    "ruff>=0.9",
+    "mypy>=1.14",
+    "pre-commit>=4.1",
 ]
 
 # Hatchling configuration
@@ -89,7 +86,7 @@ packages = ["src/advanced_sci_package"]
 # Ruff configuration (linting and formatting)
 [tool.ruff]
 line-length = 88
-target-version = "py39"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "NPY", "RUF"]
@@ -103,7 +100,7 @@ addopts = "-v --cov=advanced_sci_package --cov-report=term-missing"
 
 # MyPy configuration
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true

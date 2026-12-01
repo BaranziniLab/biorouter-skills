@@ -47,7 +47,7 @@ env2 = { features = ["feat2"], solve-group = "group2" }  # separate solver
 
 # Relax version constraints
 # Instead of: numpy==1.26.0
-# Use: numpy>=1.24,<2.0
+# Use: numpy>=2.2,<3.0
 
 # Pin a package to a specific channel with MatchSpec syntax
 pixi add "conda-forge::numpy"

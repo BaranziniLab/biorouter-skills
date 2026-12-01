@@ -36,7 +36,7 @@ Common scientific licenses:
 **Best practice**: Specify minimum version only, no upper cap:
 
 ```toml
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 ```
 
 This allows pip to back-solve for old package versions when needed.
@@ -47,10 +47,10 @@ This allows pip to back-solve for old package versions when needed.
 
 ```toml
 dependencies = [
-    "numpy>=1.20",              # Minimum version
-    "scipy>=1.7,<2.0",          # Compatible range (use sparingly)
-    "pandas>=1.3",              # Open-ended (preferred)
-    "matplotlib>=3.4",          # Minimum version
+    "numpy>=2.2",               # Minimum version
+    "scipy>=1.15,<2.0",         # Compatible range (use sparingly)
+    "pandas>=2.3",              # Open-ended (preferred)
+    "matplotlib>=3.10",         # Minimum version
 ]
 ```
 
@@ -64,13 +64,10 @@ Important classifiers for scientific packages:
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: BSD License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
     "Topic :: Scientific/Engineering :: Physics",
     "Typing :: Typed",

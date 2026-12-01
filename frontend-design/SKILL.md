@@ -4,12 +4,12 @@ description: "Distinctive, intentional visual design when building a new web pag
 license: Apache-2.0 AND MIT
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: adapted
   upstream: "anthropics/skills/skills/frontend-design@e4bb5d960d87126ff3b3a8af1a104b7db67560ba; Leonxlnx/taste-skill/skills/taste-skill@84ff339 (v2 single-file, as imported)"
 ---
 
-<!-- Adapted for Biorouter from anthropics/skills skills/frontend-design/SKILL.md (Apache-2.0, commit e4bb5d9; identical to anthropics/claude-plugins-official plugins/frontend-design). The "Read the brief first" section and references/taste-rules.md are adapted from Leonxlnx/taste-skill (MIT). Licences in LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from anthropics/skills skills/frontend-design/SKILL.md (Apache-2.0, commit e4bb5d9; identical to anthropics/claude-plugins-official plugins/frontend-design). The "Read the brief first" section and references/taste-rules.md are adapted from Leonxlnx/taste-skill (MIT). Maintenance edits of 2026-12-01 by the Baranzini Lab: a section on research and lab sites. Licences in LICENSE-UPSTREAM. -->
 
 # Frontend Design
 
@@ -105,6 +105,17 @@ Use active voice as default. A CTA says exactly what happens when it is used: "S
 Treat failure and emptiness as moments for direction, not mood. Explain what went wrong and how to fix it, in the interface's voice rather than a person's. Errors don't apologize, and they are never vague about what happened. An empty screen is an invitation to act.
 
 Keep the tone conversational: plain verbs, sentence case, no filler, with tone matched to the brand and the audience. Let each written element do exactly one job.
+
+## Research and lab sites
+
+When the page is a lab site, a project or consortium page, a data portal, a software or tool page, a journal or society page, or a study recruitment page, read the brief for four extra things before you choose an aesthetic:
+
+1. **Who arrives and what they came for.** Collaborators and reviewers look for publications, people and methods; prospective students look for the group, its topics and openings; funders look for outputs and impact; participants look for what is asked of them, the risks and who to contact; other researchers look for the data, the code, the licence and how to cite it. Put that first, in plain words, and give each audience a short path.
+2. **What may not be invented.** Never make up people, publications, citations, DOIs, grants, affiliations, numbers, quotes or participant stories. Use real content the person supplies, or visible placeholders that say they are placeholders. Do not use photographs of identifiable patients or participants without the consent that covers publication, and do not put patient-level data in a demo.
+3. **The institution's identity.** A university, hospital or journal name, logo and colours are the institution's. Use them only when the person says the site is theirs and has the permission, and follow the institution's brand and web-accessibility rules when they exist. Do not build a page that looks like an official site of an organisation you were not told to represent.
+4. **Longevity.** Research pages stay up for years and are read on old phones and over poor connections. Prefer a plain, fast, accessible build (real headings, text in HTML, descriptive alt text, sufficient contrast, keyboard use) over effects, keep citation and download links stable, and show a last-updated date and a contact.
+
+Everything else in this skill still applies: a research site is not exempt from a distinctive design, and distinctive does not mean decorative.
 
 ## Biorouter notes
 

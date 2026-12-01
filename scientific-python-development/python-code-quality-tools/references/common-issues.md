@@ -8,7 +8,7 @@
 | Issue 2: MyPy Can't Find Imports | 33–48 | Fixing missing import errors in mypy |
 | Issue 3: Pre-commit Hooks Too Slow | 49–56 | Speeding up pre-commit on large codebases |
 | Issue 4: Too Many Ruff Errors on Legacy Code | 57–72 | Gradual adoption strategy for ruff on existing code |
-| Issue 5: Type Hints Break at Runtime | 73–87 | Using future annotations for Python < 3.10 |
+| Issue 5: Type Hints Break at Runtime | 73–87 | Using future annotations when you support an older Python |
 | Issue 6: MyPy Errors in Test Files | 88–98 | Configuring mypy to be lenient with test files |
 | Issue 7: Ruff Conflicts with Project Style | 99–108 | Customizing ruff formatting preferences |
 | Issue 8: Pre-commit Fails in CI | 109–124 | Ensuring consistent pre-commit environments in CI |
@@ -72,7 +72,7 @@ ruff check --add-noqa .
 
 ## Issue 5: Type Hints Break at Runtime
 
-**Problem:** Code with type hints fails with `NameError` in Python < 3.10.
+**Problem:** Code with forward references or `X | Y` unions fails with `NameError` or `TypeError` on a Python older than the floor that the templates use (3.12). It matters only if your package still supports an older Python.
 
 **Solution:** Use `from __future__ import annotations`:
 ```python
@@ -81,7 +81,7 @@ from __future__ import annotations  # Must be first import
 import numpy as np
 
 def process(data: np.ndarray) -> np.ndarray:
-    """This works in Python 3.7+"""
+    """Forward references and unions work on older Pythons too."""
     return data * 2
 ```
 
@@ -114,11 +114,11 @@ quote-style = "single"
 ```yaml
 # In CI, use same Python version and dependencies
 - name: Set up Python
-  uses: actions/setup-python@v5
+  uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
   with:
-    python-version: "3.11"  # Match local version
+    python-version: "3.12"  # Match local version
 
-# Or use pre-commit's CI action
-- uses: pre-commit/action@v3.0.0
+# Or use pre-commit's CI action (pinned to a full commit SHA)
+- uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd  # v3.0.1
 ```
 

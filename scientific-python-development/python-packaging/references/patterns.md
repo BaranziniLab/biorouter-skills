@@ -146,10 +146,10 @@ version-file = "src/my_sci_package/_version.py"
 ### Build Package Locally
 
 ```bash
-# Install build tools
+# Build distribution (uv reads [build-system] from pyproject.toml)
+uv build
+# or, without uv:
 pip install build
-
-# Build distribution
 python -m build
 
 # Creates:
@@ -170,7 +170,11 @@ unzip -l dist/*.whl
 ### Publishing to PyPI
 
 ```bash
-# Install publishing tools
+# With uv: a token in UV_PUBLISH_TOKEN, or a Trusted Publisher inside GitHub Actions
+uv publish --publish-url https://test.pypi.org/legacy/ --check-url https://test.pypi.org/simple/   # TestPyPI first
+uv publish                                                                                      # then PyPI
+
+# With twine instead:
 pip install twine
 
 # Test on TestPyPI first (always!)

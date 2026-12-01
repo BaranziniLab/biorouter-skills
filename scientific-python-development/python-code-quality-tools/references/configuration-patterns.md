@@ -19,7 +19,7 @@ Configure ruff in `pyproject.toml` for your scientific Python project. See [asse
 **Key settings:**
 ```toml
 [tool.ruff]
-target-version = "py310"
+target-version = "py312"
 line-length = 88
 
 [tool.ruff.lint]
@@ -37,7 +37,7 @@ Configure mypy in `pyproject.toml` with appropriate strictness for scientific co
 
 ```toml
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.12"
 check_untyped_defs = true
 disallow_untyped_defs = false  # Set to true when ready
 warn_return_any = true

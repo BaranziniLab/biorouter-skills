@@ -85,7 +85,7 @@ In this tutorial, you'll learn to:
 - Visualize results
 
 ## Prerequisites
-- Python 3.9 or later installed
+- Python 3.12 or later installed
 - Basic Python knowledge (lists, functions)
 
 ## Step 1: Install NumPy

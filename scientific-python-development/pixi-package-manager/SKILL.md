@@ -4,14 +4,14 @@ description: "Use when the user works with pixi (pixi.toml, pixi.lock, pixi add/
 license: Apache-2.0 AND BSD-3-Clause
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   origin: "third-party"
   upstream: "uw-ssec/savvy/plugins/scientific-python-development/skills/pixi-package-manager@e1084bba4ef18cfe9ce16a459e69df1ebe5018b0"
   credit: "From savvy by UW-SSEC, University of Washington (BSD-3-Clause), packaged for Biorouter by the Baranzini Lab."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/scientific-python-development/skills/pixi-package-manager, commit e1084bba4ef1), BSD-3-Clause. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); body text kept. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/scientific-python-development/skills/pixi-package-manager, commit e1084bba4ef1), BSD-3-Clause. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); maintenance edits of 2026-12-01 by the Baranzini Lab: one Python 3.12 floor with current NumPy and SciPy floors, pinned GitHub Actions, uv build and publish, and a Sphinx extension list that no longer enables napoleon beside numpydoc. See LICENSE-UPSTREAM. -->
 
 # Pixi Package Manager for Scientific Python
 
@@ -99,14 +99,14 @@ installs the conda version.
 ```toml
 [project]
 name = "my-science-project"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "my-custom-pkg>=1.0",   # PyPI (also what `pip install .` sees)
 ]
 
 [tool.pixi.dependencies]
-numpy = ">=1.24"            # conda-forge (optimized builds)
-pandas = ">=2.0"            # conda-forge
+numpy = ">=2.2"             # conda-forge (optimized builds)
+pandas = ">=2.3"            # conda-forge
 ```
 
 `pixi add numpy` writes to `[tool.pixi.dependencies]`; `pixi add --pypi pkg`
@@ -180,7 +180,7 @@ mkdir climate-analysis && cd climate-analysis
 pixi init --format pyproject
 
 # Add scientific stack
-pixi add python=3.11 numpy pandas matplotlib xarray
+pixi add python=3.12 numpy pandas matplotlib xarray
 
 # Add development tools and expose them as a `dev` environment
 pixi add --feature dev pytest ipython ruff
@@ -224,7 +224,7 @@ Quick fixes for the most common failures (full guide in
   `pixi add --pypi <pkg>` (or check the conda name with `pixi search <pkg>`), then
   run `pixi list` to confirm it installed.
 - **Solver reports a conflict** → inspect with `pixi tree <pkg>`, relax pins
-  (`numpy>=1.24,<2` instead of `==`) or isolate the environment with its own
+  (`numpy>=2.2,<3` instead of `==`) or isolate the environment with its own
   `solve-group`, then re-run `pixi install` and confirm it resolves cleanly.
 - **Lockfile didn't generate / is stale** → run `pixi lock` (or `pixi install`)
   to regenerate `pixi.lock`, then verify with `ls pixi.lock`; after a git merge
