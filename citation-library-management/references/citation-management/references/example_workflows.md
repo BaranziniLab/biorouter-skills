@@ -9,10 +9,10 @@ list of DOIs, cleaning an existing BibTeX file, and finding and citing seminal p
 
 ```bash
 # Step 1: Find key papers on your topic
-python scripts/search_google_scholar.py "transformer neural networks" \
+python scripts/search_openalex.py "transformer neural networks" \
   --year-start 2017 \
   --limit 50 \
-  --output transformers_gs.json
+  --output transformers_openalex.json
 
 python scripts/search_pubmed.py "deep learning medical imaging" \
   --date-start 2020 \
@@ -21,7 +21,7 @@ python scripts/search_pubmed.py "deep learning medical imaging" \
 
 # Step 2: Extract metadata from search results
 python scripts/extract_metadata.py \
-  --input transformers_gs.json \
+  --input transformers_openalex.json \
   --output transformers.bib
 
 python scripts/extract_metadata.py \
@@ -107,15 +107,14 @@ cat final_validation.json
 
 ```bash
 # Find highly cited papers on a topic
-python scripts/search_google_scholar.py "AlphaFold protein structure" \
+python scripts/search_openalex.py "AlphaFold protein structure" \
   --year-start 2020 \
   --year-end 2024 \
   --sort-by citations \
   --limit 20 \
   --output alphafold_seminal.json
 
-# Sort within the retrieved sample; this is not a global most-cited ranking
-# (the script includes citation counts in JSON)
+# Review the citation counts returned by OpenAlex.
 
 # Convert to BibTeX
 python scripts/extract_metadata.py \

@@ -4,20 +4,20 @@
      rewritten to start at the skill root. -->
 
 > Upstream: K-Dense-AI/scientific-agent-skills (`skills/citation-management`), MIT. Paths in this guide are relative to the skill folder.
-> Requirements stated upstream: Requires Python 3.9+ with requests. Google Scholar search additionally needs scholarly. Needs network access to api.openalex.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, doi.org, export.arxiv.org, and api.datacite.org.
+> Bundled search requirements: Requires Python 3.9+ with requests. Needs network access to api.openalex.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, doi.org, export.arxiv.org, and api.datacite.org.
 
 # Citation Management
 
 ## Overview
 
-Manage citations systematically throughout the research and writing process. This skill provides tools and strategies for searching academic databases (Google Scholar, PubMed), extracting accurate metadata from multiple sources (CrossRef, PubMed, arXiv), validating citation information, and generating properly formatted BibTeX entries.
+Manage citations systematically throughout the research and writing process. This skill provides tools and strategies for searching academic databases (OpenAlex, PubMed), extracting accurate metadata from multiple sources (CrossRef, PubMed, arXiv), validating citation information, and generating properly formatted BibTeX entries.
 
 Critical for maintaining citation accuracy, avoiding reference errors, and ensuring reproducible research. Integrates seamlessly with the literature-review skill for comprehensive research workflows.
 
 ## When to Use This Skill
 
 Use this skill when:
-- Searching for specific papers on Google Scholar or PubMed
+- Searching for specific papers on OpenAlex or PubMed
 - Converting DOIs, PMIDs, or arXiv IDs to properly formatted BibTeX
 - Extracting complete metadata for citations (authors, title, journal, year, etc.)
 - Validating existing citations for accuracy
@@ -50,14 +50,10 @@ python references/citation-management/scripts/search_openalex.py "CRISPR gene ed
 
 # PubMed: the authority for biomedical and life sciences (35M+ citations)
 python references/citation-management/scripts/search_pubmed.py "Alzheimer's disease treatment" --limit 100 --output alz.json
-
-# Google Scholar: broadest reach, but scraped -- rate-limited and prone to blocking
-python references/citation-management/scripts/search_google_scholar.py "CRISPR gene editing" --limit 50 --output scholar.json
 ```
 
-Prefer OpenAlex or PubMed as the primary source. Google Scholar has no API:
-`scholarly` scrapes it, sleeps 2–5 s between results, and is blocked often
-enough that it should be a supplement rather than a dependency.
+Use OpenAlex or PubMed for automated discovery. A person can also look up a
+paper in Google Scholar in their browser and verify the metadata at the source.
 
 Query operators, field tags, and MeSH-term construction are in
 [references/citation-management/references/search_strategies.md](references/citation-management/references/search_strategies.md).
@@ -152,11 +148,11 @@ references are illustrative unless recorded as live smoke tests there.
 ## Reference Files
 
 - [references/citation-management/references/core_workflow.md](references/citation-management/references/core_workflow.md): all five phases in full.
-- [references/citation-management/references/search_strategies.md](references/citation-management/references/search_strategies.md): OpenAlex, Google Scholar, and PubMed query construction.
+- [references/citation-management/references/search_strategies.md](references/citation-management/references/search_strategies.md): OpenAlex and PubMed query construction.
 - [references/citation-management/references/script_reference.md](references/citation-management/references/script_reference.md): every bundled script's arguments and examples.
 - [references/citation-management/references/best_practices.md](references/citation-management/references/best_practices.md): search, extraction, BibTeX quality, validation.
 - [references/citation-management/references/example_workflows.md](references/citation-management/references/example_workflows.md): four end-to-end worked examples.
-- [references/citation-management/references/google_scholar_search.md](references/citation-management/references/google_scholar_search.md), [references/citation-management/references/pubmed_search.md](references/citation-management/references/pubmed_search.md): advanced search syntax.
+- [references/citation-management/references/pubmed_search.md](references/citation-management/references/pubmed_search.md): advanced search syntax.
 - [references/citation-management/references/metadata_extraction.md](references/citation-management/references/metadata_extraction.md), [references/citation-management/references/bibtex_formatting.md](references/citation-management/references/bibtex_formatting.md), [references/citation-management/references/citation_validation.md](references/citation-management/references/citation_validation.md): per-topic detail.
 
 ## Common Pitfalls to Avoid
@@ -197,7 +193,6 @@ references are illustrative unless recorded as live smoke tests there.
 ### Bundled Resources
 
 **References** (in `references/citation-management/references/`):
-- `google_scholar_search.md`: Complete Google Scholar search guide
 - `pubmed_search.md`: PubMed and E-utilities API documentation
 - `metadata_extraction.md`: Metadata sources and field requirements
 - `citation_validation.md`: Validation criteria and quality checks
@@ -206,7 +201,6 @@ references are illustrative unless recorded as live smoke tests there.
 **Scripts** (in `references/citation-management/scripts/`):
 - `search_openalex.py`: OpenAlex search client (optional account API key)
 - `search_pubmed.py`: PubMed E-utilities API client
-- `search_google_scholar.py`: Google Scholar search automation
 - `extract_metadata.py`: Universal metadata extractor
 - `validate_citations.py`: Citation validation and verification
 - `format_bibtex.py`: BibTeX formatter and cleaner
@@ -221,7 +215,7 @@ references are illustrative unless recorded as live smoke tests there.
 
 **Search Engines**:
 - OpenAlex: https://openalex.org/
-- Google Scholar: https://scholar.google.com/
+- Google Scholar (manual browser lookup): https://scholar.google.com/
 - PubMed: https://pubmed.ncbi.nlm.nih.gov/
 - PubMed Advanced Search: https://pubmed.ncbi.nlm.nih.gov/advanced/
 
@@ -253,12 +247,6 @@ BibTeX parsing, rendering, deduplication, and validation are standard library
 (`references/citation-management/scripts/_common.py`). `format_bibtex.py` needs no third-party packages;
 `validate_citations.py` imports `requests`, including for local-only validation.
 
-### Optional
-
-```bash
-uv pip install scholarly  # only for search_google_scholar.py
-```
-
 ### Where credentials are sent
 
 Keys are optional for basic use. Each credential is sent only to its own service;
@@ -282,7 +270,7 @@ unset.
 
 The citation-management skill provides:
 
-1. **Comprehensive search capabilities** for OpenAlex, PubMed, and Google Scholar
+1. **Comprehensive search capabilities** for OpenAlex and PubMed
 2. **Automated metadata extraction** from DOI, PMID, PMCID, arXiv ID, URLs
 3. **Citation validation** with DOI verification and completeness checking
 4. **BibTeX formatting** with standardization and cleaning tools
