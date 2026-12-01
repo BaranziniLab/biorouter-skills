@@ -582,7 +582,7 @@ Compare `MaxRSS` with `ReqMem` and set the next sweep's `--mem` from it. Report 
 
 ## 13. Validating an environment before a long job
 
-Check the environment on a short job on the partition you will really use. A 10 minute test costs little, and a missing module or a CPU-only PyTorch otherwise shows up after hours in the queue. Do not run this on the login node: it has no GPU and is shared.
+Check the environment on a short job on the partition you will really use. A 10 minute test costs little, and a missing module or a CPU-only PyTorch otherwise shows up after hours in the queue. Do not run this on the login node: it has no GPU and is shared. The script creates its own output folder, and it expects the environment from section 8 to exist at the path shown, so replace that path with yours.
 
 ```bash
 #!/bin/bash
@@ -595,8 +595,11 @@ Check the environment on a short job on the partition you will really use. A 10 
 #SBATCH --output=/mnt/home/%u/slurm_logs/%x_%j.out
 #SBATCH --error=/mnt/home/%u/slurm_logs/%x_%j.err
 
-set -euo pipefail
+set -eo pipefail                  # no -u: module and conda hook scripts read unset variables
+RUN=/mnt/scratch/$USER/my_sweep
+mkdir -p "$RUN" "/mnt/home/$USER/slurm_logs"
 module load miniforge3/25.11.0
+eval "$(conda shell.bash hook)"   # a batch shell has no conda function until this runs
 conda activate /mnt/scratch/$USER/envs/myenv
 
 echo "Node: $(hostname)"; nvidia-smi --query-gpu=name,memory.total --format=csv
@@ -607,8 +610,8 @@ import torch
 assert torch.cuda.is_available(), "PyTorch cannot see a GPU"
 print("torch", torch.__version__, "cuda", torch.version.cuda, torch.cuda.get_device_name(0))
 PY
-python -m pip freeze > "/mnt/scratch/$USER/my_sweep/env_$SLURM_JOB_ID.txt"
-touch "/mnt/scratch/$USER/my_sweep/.write_test" && rm "/mnt/scratch/$USER/my_sweep/.write_test"
+python -m pip freeze > "$RUN/env_$SLURM_JOB_ID.txt"
+touch "$RUN/.write_test" && rm "$RUN/.write_test"
 python myscript.py --smoke-test        # one tiny step of the real code
 ```
 
