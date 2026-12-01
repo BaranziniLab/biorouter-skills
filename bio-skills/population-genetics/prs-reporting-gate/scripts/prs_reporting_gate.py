@@ -110,6 +110,8 @@ def validate(doc):
         value = harm.get(name)
         if value is not None and not (is_num(value) and low <= value <= high):
             raise Invalid("harmonisation.%s must be a number in [%s, %s] or null" % (name, low, high))
+    if harm.get("n_variants") is not None and harm.get("n_matched") is not None and harm["n_matched"] > harm["n_variants"]:
+        raise Invalid("harmonisation.n_matched cannot exceed n_variants")
     if anc.get("n_sites") is not None and not is_count(anc.get("n_sites")):
         raise Invalid("ancestry.n_sites must be a count or null")
     value = anc.get("stability")
@@ -122,6 +124,10 @@ def validate(doc):
         for name in ("ci_lower", "ci_upper", "null"):
             if u.get(name) is not None and not is_num(u.get(name)):
                 raise Invalid("evaluation unit %s must be a finite number or null" % name)
+        if u.get("n") is not None and not (is_count(u.get("n")) and u.get("n") > 0):
+            raise Invalid("evaluation unit n must be a positive count or null")
+        if u.get("ci_lower") is not None and u.get("ci_upper") is not None and u["ci_lower"] > u["ci_upper"]:
+            raise Invalid("evaluation unit interval is inverted (ci_lower above ci_upper)")
     if ref.get("n") is not None and not is_count(ref.get("n")):
         raise Invalid("reference.n must be a count or null")
     for name in ("evaluation_vs_development", "person_in_development"):
@@ -178,7 +184,7 @@ def rules(doc):
         for u in ev["units"]:
             lo, null = u.get("ci_lower"), u.get("null")
             if (u.get("group") == group and u.get("single_ancestry") is True and lo is not None and null is not None
-                    and u.get("ci_upper") is not None and lo > null):
+                    and u.get("ci_upper") is not None and u.get("n") is not None and lo > null):
                 informative = True
     yield ("R8", "EVALUATION_IN_GROUP", informative, "RAW_ONLY", "NO_RELEVANT_EVALUATION",
            "a single-ancestry evaluation in %r with a 95%% interval wholly above its null" % group if ok

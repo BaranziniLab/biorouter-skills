@@ -55,9 +55,9 @@ Scope: one computed score, one person. It does not search the PGS Catalog, choos
 | `score` | `id`; `weight_type` (`additive` or anything else); `sex_specific` (`female`, `male` or null) |
 | `person` | `sex` (`female`, `male` or null) |
 | `genotype` | `build` (`GRCh37` or `GRCh38`; anything else fails) |
-| `harmonisation` | `n_variants`, `n_matched` (counts, carried for the record); `allele_mismatch_fraction` in [0, 1]; `scoreability_r` in [-1, 1] |
+| `harmonisation` | `n_variants`, `n_matched` (counts, carried for the record; `n_matched` may not exceed `n_variants`); `allele_mismatch_fraction` in [0, 1]; `scoreability_r` in [-1, 1] |
 | `ancestry` | `status` (`RESOLVED`, `INTERMEDIATE`, `UNSTABLE`, `UNRESOLVED`); `group` (AFR, AMR, EAS, EUR, SAS); `n_sites`; `stability` in [0, 1] |
-| `evaluation` | `units`: a list of `{group, single_ancestry, n, metric, ci_lower, ci_upper, null}` |
+| `evaluation` | `units`: a list of `{group, single_ancestry, n, metric, ci_lower, ci_upper, null}`; `n` is a positive count and `ci_lower` may not exceed `ci_upper`, otherwise the input is invalid; a unit with no `n` never counts as support |
 | `overlap` | `evaluation_vs_development` and `person_in_development`: each `none`, `partial`, `full` or null |
 | `reference` | `available`, `group`, `n`, `sensitive` (true when the percentile depends on the reference chosen) |
 
