@@ -36,6 +36,30 @@ REF_HEAD = re.compile(
 APPENDIX_HEAD = re.compile(r"^\s*(?:#+\s*|\\(?:sub)*section\*?\{|\*\*)?\s*(?:appendix|appendices|supplement\w*)\b", re.I)
 ABSTRACT_HEAD = re.compile(r"^\s*(?:#+\s*|\\(?:sub)*section\*?\{|\*\*)?\s*abstract\b\W*$", re.IGNORECASE)
 ANY_HEAD = re.compile(r"^\s*(?:#+\s|\\(?:sub)*section\b|\*\*[^*]+\*\*\s*$)")
+STRUCTURED_LABEL = re.compile(
+    r"^\s*(?:background|objectives?|aims?|purpose|context|design|setting|settings|participants|patients|"
+    r"methods?|measurements?|interventions?|main outcomes?|outcomes?|results?|findings|conclusions?|"
+    r"interpretation|significance|funding|importance)\s*:?\s*$",
+    re.IGNORECASE,
+)
+
+
+def plain_heading(line):
+    """True for a line that is a heading by shape (Word and plain text have no markup).
+
+    A heading is short, starts with a capital letter or a number, and does not end like a sentence.
+    The labels of a structured abstract (Background, Methods, ...) are not headings.
+    """
+    text = line.strip()
+    if not text or STRUCTURED_LABEL.match(text):
+        return False
+    if len(text.split()) > 10 or text[-1] in ".?!;,":
+        return False
+    if text.endswith(":") and not re.match(r"(?i)^\s*keywords?\b", text):
+        return False
+    return text[0].isupper() or text[0].isdigit()
+
+
 CAPTION = re.compile(r"^\s*(?:\*\*|_|\|)?\s*(Figure|Fig\.|Table|Tab\.)\s+(S?\d+)\s*(?:[.:|]|\*\*)", re.IGNORECASE)
 CALLOUT = re.compile(r"\b(Figure|Fig\.|Figs?\.|Table|Tab\.)\s*(S?\d+)", re.IGNORECASE)
 LABEL = re.compile(r"\\label\{((?:fig|tab|table|figure)[^}]*)\}")
@@ -105,7 +129,7 @@ def split_sections(text):
             in_abs = True
             continue
         if in_abs:
-            if ANY_HEAD.match(line):
+            if ANY_HEAD.match(line) or REF_HEAD.match(line) or plain_heading(line):
                 in_abs = False
             else:
                 abs_lines.append(line)

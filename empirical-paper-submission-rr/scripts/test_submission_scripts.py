@@ -167,6 +167,33 @@ class PreflightCounts(unittest.TestCase):
         self.assertEqual(report["abstract_words"], 4)
         self.assertEqual(report["body_words"], 7)
 
+    def test_plain_text_and_docx_abstract_ends_at_heading_by_shape(self):
+        paras = ["Abstract", "We study one made-up outcome in a made-up sample of people.", "Keywords: made-up, sample",
+                 "Introduction", "This body has exactly seven plain words.", "Figure 1. A caption here.",
+                 "See Figure 1 and Figure 2 for the plots.", "References", "1. Some reference words that must not count."]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "m.docx")
+            make_docx(path, paras)
+            text, _ = pre.read_manuscript(path)
+        for source in (text, "\n\n".join(paras)):
+            report = pre.build_report(source)
+            self.assertEqual(report["abstract_words"], 11)
+            self.assertTrue(report["references_found"])
+            self.assertNotIn("must not count", str(report["body_words"]))
+            self.assertTrue(report["body_words"] > 10)
+            self.assertEqual([c.split(" (")[0] for c in report["callouts"]["cited_without_caption"]], ["Figure 2"])
+
+    def test_numbered_plain_heading_and_structured_abstract(self):
+        text = ("Abstract\nBackground\nWe test one thing here.\nMethods\nWe used a sample of people.\n"
+                "1 Introduction\nBody words go here now.\nReferences\nRef words.\n")
+        report = pre.build_report(text)
+        self.assertEqual(report["abstract_words"], 13)
+        self.assertEqual(report["body_words"], 7)
+
+    def test_references_heading_inside_abstract_is_found(self):
+        report = pre.build_report("Abstract\nOnly an abstract sentence here.\nReferences\n1. x\n")
+        self.assertTrue(report["references_found"])
+
     def test_no_callout_convention_is_reported_not_guessed(self):
         self.assertIsNone(pre.callouts("Plain text with no captions at all."))
 

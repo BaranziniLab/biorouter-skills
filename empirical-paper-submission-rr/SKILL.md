@@ -96,8 +96,10 @@ python3 -I scripts/preflight_counts.py MANUSCRIPT --abstract-limit 250 --word-li
 - `preflight_counts.py` counts the body, abstract and references separately against the limits you
   give, lists leftover placeholders and revision markers (`TODO`, `FILL`, `XXX`, `\todo{}`,
   `\textcolor{red}`), and reports figure and table callouts that have no caption and captions that
-  nothing cites. Counting rules differ by venue, so it states how it counted; confirm against the
-  rules sheet.
+  nothing cites. In Word and plain text the abstract ends at the next short line that has no
+  sentence punctuation (a heading by shape, such as `Introduction` or `Keywords: ...`), or at the
+  references heading; check the abstract count by eye when your headings are unusual. Counting
+  rules differ by venue, so it states how it counted; confirm against the rules sheet.
 
 Exit code 0 means nothing to report, 1 means findings, 2 means the file could not be read. A clean
 run is not clearance: it covers only what the patterns can see.
