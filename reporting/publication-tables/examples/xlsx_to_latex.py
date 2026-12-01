@@ -173,7 +173,7 @@ def convert(path, sheet, header_rows, bold_best, screened):
         visible = [c for c in col_ids if c1 <= c <= c2]
         if len(visible) > 1:
             merged_start[(r1, visible[0])] = len(visible)
-    skip = {(r1, c) for r1, c1, r2, c2 in data["merges"] for c in col_ids if c1 < c <= c2}
+    skip = {(r1, c) for r1, c1, r2, c2 in data["merges"] for c in [v for v in col_ids if c1 <= v <= c2][1:]}
     numeric = []
     for c in col_ids:
         body = [data["rows"][r].get(c) for r in row_ids[header_rows:]]

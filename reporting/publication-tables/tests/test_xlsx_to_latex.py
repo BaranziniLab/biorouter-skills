@@ -116,6 +116,16 @@ class XlsxTest(unittest.TestCase):
         build(self.path, [("Results", "visible", sheet_xml(rows, merges=merges))])
         self.assertIn(r"\multicolumn{2}{c}{Arm}", self.convert())
 
+    def test_merged_header_with_hidden_first_column(self):
+        cols = '<cols><col min="1" max="1" hidden="1"/></cols>'
+        merges = '<mergeCells count="1"><mergeCell ref="A1:C1"/></mergeCells>'
+        rows = [[s("A1", ""), s("B1", "Model A"), s("C1", "")], [n("A2", "9"), n("B2", "1"), n("C2", "2")]]
+        build(self.path, [("Results", "visible", sheet_xml(rows, cols=cols, merges=merges))])
+        out = self.convert()
+        self.assertIn(r"\multicolumn{2}{c}{Model A}", out)
+        header = [l for l in out.splitlines() if "Model A" in l][0]
+        self.assertEqual(header.count("&"), 0)
+
     def test_cli_list_and_no_overwrite(self):
         build(self.path, [("Results", "visible", sheet_xml([[s("A1", "a")], [n("A2", "1")]]))])
         out = os.path.join(self.d, "o.tex")
