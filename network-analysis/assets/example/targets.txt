@@ -1,0 +1,5 @@
+# invented drug targets
+G003
+G010
+G017
+G061
