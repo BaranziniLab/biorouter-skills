@@ -24,13 +24,15 @@ the same effect.
 
 ## The categories
 
-USDA annual reports sort animals by column: animals held but not yet used (B); used with no pain
-or distress and no pain-relieving drugs (C); used with pain or distress that is relieved by
-appropriate drugs (D); and used with pain or distress that is not relieved, because relief would
-interfere with the study, with a written explanation (E). Institutions apply their own wording and
-often extend it to species the regulations do not cover. These columns are stated from the form's
-structure and were not re-read from the policy page on the read date, so confirm against the current
-form and the institution's wording.
+The annual report an institution files under 9 CFR 2.36(b) sorts animals into four groups (eCFR,
+read 2026-12-01): animals being bred, conditioned or held but not yet used (2.36(b)(8)); animals used
+in procedures with no pain, distress or pain-relieving drugs, routine injection, tattooing and blood
+sampling among them (2.36(b)(5)); animals that had pain or distress and received appropriate
+anaesthetic, analgesic or tranquilising drugs (2.36(b)(6)); and animals whose pain or distress was
+not relieved because the drugs would have affected the procedure, results or interpretation, with a
+written explanation attached (2.36(b)(7)). The regulation text does not letter these groups; the
+APHIS form's column letters and the institution's own wording and extension to other species should
+be taken from the institution's current form.
 
 Present a proposed category as a table: procedure, expected pain or distress, relief, proposed
 category, facts that would move it. Close with: the IACUC assigns the category.
