@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from _common import (
+    AGGREGATE_DISCLOSURE_NOTICE,
     DEFAULT_MAX_ROWS,
     MAX_COLUMNS,
     MAX_FIELD_CHARS,
@@ -206,8 +207,6 @@ class ColumnAccumulator:
     text: int = 0
     mean: float = 0.0
     m2: float = 0.0
-    minimum: float | None = None
-    maximum: float | None = None
     text_length_total: int = 0
     maximum_text_length: int = 0
     unique_tokens: set[str] = field(default_factory=set)
@@ -253,8 +252,6 @@ class ColumnAccumulator:
         delta = number - self.mean
         self.mean += delta / self.numeric
         self.m2 += delta * (number - self.mean)
-        self.minimum = number if self.minimum is None else min(self.minimum, number)
-        self.maximum = number if self.maximum is None else max(self.maximum, number)
         self.sample.add(
             number,
             row_index=row_index,
@@ -295,11 +292,11 @@ class ColumnAccumulator:
                     if self.numeric > 1
                     else None
                 ),
-                "minimum": self.minimum,
+                "minimum": None,
                 "q1": _quantile(sample, 0.25),
                 "median": _quantile(sample, 0.5),
                 "q3": _quantile(sample, 0.75),
-                "maximum": self.maximum,
+                "maximum": None,
                 "quantiles_from_bounded_sample": len(sample) < self.numeric,
                 "quantile_sample_count": len(sample),
             }
@@ -327,7 +324,7 @@ def profile_table(
     missing_tokens: Iterable[str] | None = None,
     reveal_identifiers: bool = False,
 ) -> dict[str, Any]:
-    """Build a bounded aggregate profile without emitting cell values."""
+    """Build a bounded aggregate profile with suppressed numeric extrema."""
 
     missing = normalize_missing_tokens(missing_tokens)
     header: list[str] = []
@@ -397,6 +394,9 @@ def profile_table(
             "Dtypes are inferred from scanned text and are not a data dictionary.",
             "Quantiles use a deterministic bounded sample when numeric counts exceed the sample limit.",
             "Duplicate counts use exact hashes only until the documented tracking cap.",
+            "The minimum and maximum fields are null because exact observed numeric extrema are suppressed.",
+            "The raw-values flag describes direct cell output.",
+            AGGREGATE_DISCLOSURE_NOTICE,
         ],
     }
 
@@ -656,6 +656,8 @@ def audit_distributions(
             "Transformation comparisons are exploratory diagnostics, not automatic recommendations.",
             "No hypothesis tests, p-values, imputations, or causal claims are produced.",
             "If later tests are run, define the hypothesis family and multiplicity procedure first.",
+            "The raw-values flag describes direct cell output.",
+            AGGREGATE_DISCLOSURE_NOTICE,
         ],
         "raw_values_emitted": False,
     }

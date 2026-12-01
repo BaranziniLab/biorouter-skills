@@ -29,6 +29,12 @@ MAX_NPZ_MEMBERS = 128
 MAX_NPZ_UNCOMPRESSED_BYTES = 128 * MIB
 MAX_COMPRESSION_RATIO = 100.0
 MAX_IMAGE_PIXELS = 100_000_000
+AGGREGATE_DISCLOSURE_NOTICE = (
+    "Aggregates can equal or reveal input values. Deterministic tokens are pseudonyms. "
+    "Treat this output as potentially identifying. Assess disclosure risk and obtain "
+    "authorization before generating output or exposing input, context, or output to any model "
+    "or other recipient."
+)
 
 
 class CliError(ValueError):

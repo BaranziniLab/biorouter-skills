@@ -123,7 +123,9 @@ Every CLI:
 `--reveal-identifiers` reveals only bounded sanitized basenames/field names.
 It never reveals full paths, row values, group/entity values, sequence titles,
 EXIF/tag values, OME-XML, or HDF5 attribute values. Deterministic tokens are
-pseudonyms, not anonymization.
+pseudonyms, not anonymization. Treat aggregate output as potentially
+identifying. Assess disclosure risk and obtain authorization before generating
+a report or exposing input, context, or output to any model or other recipient.
 
 ## Required EDA reasoning
 
@@ -255,6 +257,10 @@ raw values, paths, and sensitive metadata out of the report.
 
 ## Output interpretation
 
+- CSV/TSV profiles retain the `numeric_aggregates.minimum` and `maximum`
+  fields as null to suppress exact observed extrema. The `raw_values_emitted`
+  flag describes direct output. Other summaries in the profile and distribution
+  diagnostics can equal or reveal input values, particularly for small counts.
 - “Not detected” means not detected within the bounded scanned scope.
 - A row cap scans the beginning of a CSV/TSV, not a random sample of the file.
   Check whether rows are ordered by date, batch, site, outcome, or split before
