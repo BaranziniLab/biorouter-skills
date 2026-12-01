@@ -19,7 +19,11 @@ The agent looks up each entry, decides what is wrong, and writes the decisions a
 
 Each changed entry keeps its original as `%` comment lines, then the sources and the
 reason, then the corrected entry. Every other line of the file stays exactly as it was,
-including `@string` and `@preamble` blocks and the person's own `%` comments.
+including `@string` and `@preamble` blocks and the person's own `%` comments. A field
+that uses an `@string` macro (`journal = jrnl`, `month = jan`) stays a macro when another
+field of the same entry is fixed; patching that field replaces the macro with your text.
+The other scripts in this skill skip `%` comment lines and expand macros, so a repaired
+file can go straight into export, validate and inventory.
 
 ## Steps
 

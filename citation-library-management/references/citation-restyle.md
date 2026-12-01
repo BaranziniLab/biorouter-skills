@@ -31,7 +31,11 @@ manual or the journal's instructions, not from memory.
    every reference entry:
    `python3 -I references/citation-management/scripts/cite_inventory.py inventory paper.md --bib refs.bib -o before.json`
    The report also lists cited keys with no `.bib` entry and entries that are never
-   cited.
+   cited. It reads Pandoc brackets and LaTeX commands that wrap across lines, and the
+   biblatex plural and capitalised macros. A citation macro outside its list (a custom
+   `\newcommand`) is not read, so check the source for those by hand. Read the
+   `warnings` in the report: they name a listed command or `[@` bracket that could not
+   be read, and a missing key may be hiding behind one.
 2. **Key every citation.** A citation that is already a key is done. A citation written
    as text (`Smith et al., 2021`, `[7]`) has to be matched to a verified record by the
    person or by a lookup. Keep the locator (page, figure, chapter) apart from the key.

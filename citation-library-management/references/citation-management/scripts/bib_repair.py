@@ -285,7 +285,9 @@ def apply_patches(text: str, patches: List[Dict]) -> Tuple[str, Dict]:
                 else:
                     fields[name] = value
             entry_type = patch.get('entry_type', entry['type'])
-            rendered = render_entry(entry_type, entry['key'], fields)
+            kept_macros = {n: r for n, r in entry['macros'].items()
+                           if n not in {k.lower() for k in patch['fields']}}
+            rendered = render_entry(entry_type, entry['key'], fields, kept_macros)
             out.append(_comment_out(entry['raw']) + '\n' + '\n'.join(note_lines) + '\n' + rendered)
             summary['fixed'].append(entry['key'])
             expected_keys.append(entry['key'])

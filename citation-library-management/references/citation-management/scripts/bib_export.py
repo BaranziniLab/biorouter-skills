@@ -212,7 +212,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     with open(args.file, encoding='utf-8') as handle:
-        entries = parse_bibtex(handle.read())
+        entries = parse_bibtex(handle.read(), expand=True)
     try:
         body, refused = export(entries, args.to)
     except ValueError as error:

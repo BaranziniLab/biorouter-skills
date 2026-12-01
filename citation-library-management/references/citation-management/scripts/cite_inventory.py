@@ -20,10 +20,20 @@ Two subcommands:
       anything differs.
 
 Citation forms read:
-  Pandoc   [@key], [see @a, p. 33; @b], [-@key], and narrative @key
-  LaTeX    \\cite, \\citep, \\citet, \\citeauthor, \\citeyear, \\parencite,
-           \\textcite, \\autocite, \\footcite, \\nocite (with optional
-           arguments, several keys in one command)
+  Pandoc   [@key], [see @a, p. 33; @b], [-@key], and narrative @key. A bracket
+           may wrap across lines, but not across a blank line.
+  LaTeX    \\cite, \\citep, \\citet, \\citeauthor, \\citeyear, \\citeyearpar,
+           \\parencite, \\textcite, \\autocite, \\footcite, \\nocite and the
+           capitalised forms (\\Cite, \\Parencite), plus the plural biblatex
+           macros (\\parencites[pre][post]{a}[pre][post]{b}, \\cites, \\textcites,
+           \\autocites, \\footcites). Optional arguments and key lists may wrap
+           across lines.
+
+Limits: a citation macro that is not in these lists (a custom \\newcommand, a
+journal class's own) is not read, and is not warned about, because it cannot be
+told from other text. The report's "warnings" list and stderr do name every
+listed citation command or "[@" bracket that was found but could not be read
+(for example an unclosed brace), so those are flagged rather than silent.
 
 Code fences and YAML front matter in Markdown, and % comment lines in LaTeX, are
 skipped. The output is data about the manuscript: it holds keys and locators,
@@ -39,18 +49,27 @@ import re
 import sys
 from typing import Dict, List, Optional
 
-LATEX_MACROS = (
+_BASE_MACROS = (
     'cite', 'citep', 'citet', 'citealp', 'citealt', 'citeauthor', 'citeyear',
-    'parencite', 'textcite', 'autocite', 'footcite', 'smartcite', 'nocite',
+    'citeyearpar', 'citetitle', 'citenum', 'parencite', 'textcite', 'autocite',
+    'footcite', 'smartcite', 'supercite', 'nocite',
 )
-_LATEX = re.compile(
-    r'\\(' + '|'.join(LATEX_MACROS) + r')\*?'
-    r'((?:\s*\[[^\]]*\]){0,2})\s*\{([^{}]*)\}'
-)
+# biblatex also has a capitalised form of most of these (\Cite, \Parencite).
+LATEX_MACROS = _BASE_MACROS + tuple(m.capitalize() for m in _BASE_MACROS if m != 'nocite')
+# The plural macros take several [pre][post]{keys} groups in a row.
+PLURAL_MACROS = ('cites', 'parencites', 'textcites', 'autocites', 'footcites',
+                 'smartcites', 'supercites')
+PLURAL_MACROS = PLURAL_MACROS + tuple(m.capitalize() for m in PLURAL_MACROS)
+_GROUP = r'((?:\s*\[[^\]]*\]){0,2})\s*\{([^{}]*)\}'
+_LATEX = re.compile(r'\\(' + '|'.join(LATEX_MACROS) + r')\*?' + _GROUP)
+_LATEX_PLURAL = re.compile(r'\\(' + '|'.join(PLURAL_MACROS) + r')\*?((?:' + _GROUP + r')+)')
+_LATEX_ANY = re.compile(r'\\(?:' + '|'.join(LATEX_MACROS + PLURAL_MACROS) + r')\*?(?![A-Za-z])')
 # A Pandoc key starts with a letter, digit or underscore and may hold single
 # internal punctuation marks.
 _PANDOC_KEY = re.compile(r'(?<![\w\\])(-?)@([A-Za-z0-9_](?:[A-Za-z0-9_]|[:.#$%&+?<>~/-](?=[A-Za-z0-9_]))*)')
-_BRACKET = re.compile(r'\[([^\[\]]*@[^\[\]]*)\]')
+# A bracket may wrap across lines but never across a blank line (a paragraph).
+_BRACKET = re.compile(r'\[((?:(?!\n[ \t]*\n)[^\[\]])*@(?:(?!\n[ \t]*\n)[^\[\]])*)\]')
+_BRACKET_OPEN = re.compile(r'\[[^\[\]\n]*?(?<![\w\\])-?@[A-Za-z0-9_]')
 _FENCE = re.compile(r'^\s*(```|~~~)')
 _FRONT_MATTER_FENCE = re.compile(r'^---\s*$')
 
@@ -60,7 +79,7 @@ def _kind_of(path: str, text: str, requested: str) -> str:
         return requested
     if path.lower().endswith(('.tex', '.ltx', '.latex')):
         return 'latex'
-    if re.search(r'\\(?:' + '|'.join(LATEX_MACROS) + r')\b', text):
+    if _LATEX_ANY.search(text):
         return 'latex'
     return 'pandoc'
 
@@ -76,58 +95,94 @@ def _strip_tex_comment(line: str) -> str:
     return ''.join(out)
 
 
-def _latex_citations(lines: List[str], source: str) -> List[Dict]:
+def _line_of(text: str, offset: int) -> int:
+    return text.count('\n', 0, offset) + 1
+
+
+def _normal(text: str) -> str:
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def _latex_citations(lines: List[str], source: str, warnings: List[str]) -> List[Dict]:
+    """Read LaTeX citations over the whole text, so a command may wrap lines."""
+    text = '\n'.join(_strip_tex_comment(raw) for raw in lines)
     found: List[Dict] = []
-    for number, raw in enumerate(lines, 1):
-        line = _strip_tex_comment(raw)
-        for match in _LATEX.finditer(line):
-            macro, options, keys = match.group(1), match.group(2), match.group(3)
-            bracketed = re.findall(r'\[([^\]]*)\]', options)
-            # With two optional arguments the second is the post-note, the
-            # locator. With one, it is the post-note as well (natbib, biblatex).
-            locator = bracketed[-1].strip() if bracketed else ''
-            for key in (k.strip() for k in keys.split(',')):
-                if key:
-                    found.append({'source': source, 'line': number, 'key': key,
-                                  'locator': locator, 'form': macro})
+    covered = []
+
+    def add(macro: str, options: str, keys: str, offset: int) -> None:
+        bracketed = re.findall(r'\[([^\]]*)\]', options)
+        # With two optional arguments the second is the post-note, the
+        # locator. With one, it is the post-note as well (natbib, biblatex).
+        locator = _normal(bracketed[-1]) if bracketed else ''
+        for key in (k.strip() for k in keys.split(',')):
+            if key:
+                found.append({'source': source, 'line': _line_of(text, offset), 'key': key,
+                              'locator': locator, 'form': macro, '_at': offset})
+
+    for match in _LATEX_PLURAL.finditer(text):
+        covered.append((match.start(), match.end()))
+        for group in re.finditer(_GROUP, match.group(2)):
+            add(match.group(1), group.group(1), group.group(2), match.start())
+    for match in _LATEX.finditer(text):
+        if any(start <= match.start() < end for start, end in covered):
+            continue
+        covered.append((match.start(), match.end()))
+        add(match.group(1), match.group(2), match.group(3), match.start())
+    for match in _LATEX_ANY.finditer(text):
+        if not any(start <= match.start() < end for start, end in covered):
+            warnings.append(f'{source}: line {_line_of(text, match.start())}: a citation command '
+                            f'({match.group().strip()}) was not read; check it for an unclosed brace')
+    found.sort(key=lambda c: c.pop('_at'))
     return found
 
 
-def _pandoc_citations(lines: List[str], source: str) -> List[Dict]:
-    found: List[Dict] = []
+def _pandoc_citations(lines: List[str], source: str, warnings: List[str]) -> List[Dict]:
+    """Read Pandoc citations over the text with code and front matter blanked."""
+    kept: List[str] = []
     in_fence = False
     in_front = False
     for number, line in enumerate(lines, 1):
+        blank = False
         if number == 1 and _FRONT_MATTER_FENCE.match(line):
-            in_front = True
-            continue
-        if in_front:
+            in_front, blank = True, True
+        elif in_front:
+            blank = True
             if _FRONT_MATTER_FENCE.match(line) or line.strip() == '...':
                 in_front = False
-            continue
-        if _FENCE.match(line):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
-        taken = []
-        for group in _BRACKET.finditer(line):
-            taken.append((group.start(), group.end()))
-            for part in group.group(1).split(';'):
-                match = _PANDOC_KEY.search(part)
-                if not match:
-                    continue
+        elif _FENCE.match(line):
+            in_fence, blank = not in_fence, True
+        elif in_fence:
+            blank = True
+        kept.append('' if blank else line)
+    text = '\n'.join(kept)
+
+    found: List[Dict] = []
+    taken = []
+    for group in _BRACKET.finditer(text):
+        taken.append((group.start(), group.end()))
+        body, base = group.group(1), group.start(1)
+        offset = 0
+        for part in body.split(';'):
+            match = _PANDOC_KEY.search(part)
+            if match:
                 key = match.group(2).rstrip('.:;,')
-                locator = part[match.end():].lstrip(' ,').strip()
-                found.append({'source': source, 'line': number, 'key': key,
-                              'locator': locator, 'form': 'bracket'})
-        for match in _PANDOC_KEY.finditer(line):
-            if any(start <= match.start() < end for start, end in taken):
-                continue
-            key = match.group(2).rstrip('.:;,')
-            if key:
-                found.append({'source': source, 'line': number, 'key': key,
-                              'locator': '', 'form': 'narrative'})
+                locator = _normal(part[match.end():].lstrip(' ,\n'))
+                found.append({'source': source, 'line': _line_of(text, base + offset + match.start()),
+                              'key': key, 'locator': locator, 'form': 'bracket',
+                              '_at': base + offset + match.start()})
+            offset += len(part) + 1
+    for match in _PANDOC_KEY.finditer(text):
+        if any(start <= match.start() < end for start, end in taken):
+            continue
+        key = match.group(2).rstrip('.:;,')
+        if key:
+            found.append({'source': source, 'line': _line_of(text, match.start()), 'key': key,
+                          'locator': '', 'form': 'narrative', '_at': match.start()})
+    for match in _BRACKET_OPEN.finditer(text):
+        if not any(start <= match.start() < end for start, end in taken):
+            warnings.append(f'{source}: line {_line_of(text, match.start())}: a "[@" citation bracket '
+                            'is not closed, so its keys were read as narrative citations without locators')
+    found.sort(key=lambda c: c.pop('_at'))
     return found
 
 
@@ -142,13 +197,15 @@ def bib_keys(path: str) -> List[str]:
 def build_inventory(paths: List[str], requested: str = 'auto',
                     bib: Optional[str] = None) -> Dict:
     citations: List[Dict] = []
+    warnings: List[str] = []
     for path in paths:
         with open(path, encoding='utf-8') as handle:
             text = handle.read()
         lines = text.splitlines()
         kind = _kind_of(path, text, requested)
         name = os.path.basename(path)
-        found = _latex_citations(lines, name) if kind == 'latex' else _pandoc_citations(lines, name)
+        found = (_latex_citations(lines, name, warnings) if kind == 'latex'
+                 else _pandoc_citations(lines, name, warnings))
         citations.extend(found)
 
     wildcard = any(c['key'] == '*' for c in citations)
@@ -164,6 +221,7 @@ def build_inventory(paths: List[str], requested: str = 'auto',
         'cited_works': len(order),
         'first_appearance_order': order,
         'nocite_all': wildcard,
+        'warnings': warnings,
     }
     if bib:
         keys = bib_keys(bib)
@@ -243,6 +301,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             summary += (f"; {len(report['missing_from_bib'])} missing from the .bib, "
                         f"{len(report['uncited_in_bib'])} uncited in it")
         print(summary, file=sys.stderr)
+        for warning in report['warnings']:
+            print('warning: ' + warning, file=sys.stderr)
         return 1 if args.bib and report['missing_from_bib'] else 0
 
     with open(args.before, encoding='utf-8') as handle:

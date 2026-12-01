@@ -244,5 +244,108 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(cite_inventory.compare_inventories(before, before), [])
 
 
+class RoundTripTests(unittest.TestCase):
+    """A repaired file must stay readable by every other script."""
+
+    def repaired(self):
+        patches = [
+            {'key': 'smith2024tumor', 'action': 'fix', 'sources': ['https://doi.org/10.5555/invented.001'],
+             'explanation': 'volume added', 'fields': {'volume': '12'}},
+            {'key': 'cut2022', 'action': 'not_found', 'explanation': 'no record'},
+        ]
+        return bib_repair.apply_patches(BIB, patches)[0]
+
+    def test_shared_parser_skips_commented_entries(self):
+        keys = [e['key'] for e in parse_bibtex(self.repaired())]
+        self.assertEqual(keys, ['smith2024tumor', 'smith2024tumorcopy', 'lee2023cells', 'lee2024cells'])
+
+    def test_export_validate_and_inventory_read_the_repaired_file(self):
+        import validate_citations
+        with tmp() as d:
+            bib = os.path.join(d, 'fixed.bib')
+            Path(bib).write_text(self.repaired(), encoding='utf-8')
+            body, refused = bib_export.export(
+                parse_bibtex(self.repaired(), expand=True), 'csl-json')
+            self.assertEqual(len(json.loads(body)), 4)
+            self.assertEqual(refused, [])
+            self.assertEqual(len(validate_citations._parse_bibtex_file(bib)), 4)
+            src = os.path.join(d, 'a.md')
+            Path(src).write_text('See [@smith2024tumor].', encoding='utf-8')
+            report = cite_inventory.build_inventory([src], 'auto', bib)
+            self.assertEqual(report['bib_entries'], 4)
+            self.assertEqual(report['missing_from_bib'], [])
+            self.assertNotIn('cut2022', report['uncited_in_bib'])
+
+
+MACRO_BIB = """@string{jrnl = "Journal of Invented Results"}
+
+@article{mac2024,
+  author = {Mac, Ann},
+  title = {Macro valued journal},
+  journal = jrnl,
+  month = jan,
+  year = 2024
+}
+"""
+
+
+class MacroTests(unittest.TestCase):
+    def test_fix_keeps_macro_fields_and_export_expands_them(self):
+        patch = [{'key': 'mac2024', 'action': 'fix', 'sources': ['https://example.org/r'],
+                  'explanation': 'volume added', 'fields': {'volume': '3'}}]
+        result, _ = bib_repair.apply_patches(MACRO_BIB, patch)
+        self.assertRegex(result, r'journal\s*= jrnl,\n')
+        self.assertRegex(result, r'month\s*= jan,\n')
+        self.assertNotIn('{jrnl}', result)
+        fields = bib_repair.parse_active(result)[0]['fields']
+        self.assertEqual(fields['volume'], '3')
+        item = json.loads(bib_export.export(parse_bibtex(result, expand=True), 'csl-json')[0])[0]
+        self.assertEqual(item['container-title'], 'Journal of Invented Results')
+
+    def test_patching_a_macro_field_replaces_it(self):
+        patch = [{'key': 'mac2024', 'action': 'fix', 'sources': ['https://example.org/r'],
+                  'explanation': 'journal named in full', 'fields': {'journal': 'Other Journal'}}]
+        result, _ = bib_repair.apply_patches(MACRO_BIB, patch)
+        self.assertIn('{Other Journal}', result)
+
+    def test_expansion_of_concatenation_and_months(self):
+        entry = parse_bibtex('@string{a = "Alpha"}\n@misc{k, title = a # {-Beta}, month = mar}', expand=True)[0]
+        self.assertEqual(entry['fields']['title'], 'Alpha-Beta')
+        self.assertEqual(entry['fields']['month'], 'March')
+
+
+class WrappedCitationTests(unittest.TestCase):
+    def inventory(self, text, name):
+        with tmp() as d:
+            src = os.path.join(d, name)
+            Path(src).write_text(text, encoding='utf-8')
+            return cite_inventory.build_inventory([src], 'auto', None)
+
+    def test_pandoc_bracket_wrapped_across_lines_keeps_locators(self):
+        report = self.inventory('Known [@a;\n@b, ch. 3] and more.\n', 'a.md')
+        self.assertEqual([(c['key'], c['locator'], c['form']) for c in report['citations']],
+                         [('a', '', 'bracket'), ('b', 'ch. 3', 'bracket')])
+        self.assertEqual(report['citations'][1]['line'], 2)
+        self.assertEqual(report['warnings'], [])
+
+    def test_unclosed_pandoc_bracket_is_warned(self):
+        report = self.inventory('Known [@a, p. 3 and more.\n\nNext paragraph.\n', 'a.md')
+        self.assertEqual(len(report['warnings']), 1)
+
+    def test_latex_wrapped_and_biblatex_macros(self):
+        text = ('A \\cite{a,\n b} and \\Cite{c} and \\parencites[see][p.~2]{d}[]{e} '
+                'and \\citeyearpar{f}.\n')
+        report = self.inventory(text, 'a.tex')
+        self.assertEqual(report['first_appearance_order'], ['a', 'b', 'c', 'd', 'e', 'f'])
+        by_key = {c['key']: c for c in report['citations']}
+        self.assertEqual(by_key['d']['locator'], 'p.~2')
+        self.assertEqual(by_key['b']['line'], 1)
+        self.assertEqual(report['warnings'], [])
+
+    def test_unreadable_latex_command_is_warned(self):
+        report = self.inventory('Bad \\cite{a, b and more.\n', 'a.tex')
+        self.assertTrue(report['warnings'])
+
+
 if __name__ == '__main__':
     unittest.main()
