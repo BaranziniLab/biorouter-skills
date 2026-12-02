@@ -105,7 +105,7 @@ Fill the numbers once all captions exist, and again after any insertion:
 ["set", "/abs/paper.docx", "/", "--prop", "recalcFields=seq"]
 ```
 
-For a Roman table number, give the `SEQ Table` field the Roman switch through the field's instruction property (see `help docx field`), then recalculate. Do not edit cached text by hand.
+For a Roman table number, give the `SEQ Table` field the Roman switch through the field's instruction property (see `help docx field`), then recalculate. Do not edit cached text by hand. Test one table first and read the cached text back: the recalculation can write Arabic values even with the switch. If it does, stop using this route for the rest of the tables, report it, and tell the person to select all and press F9 in Word so the switch shows Roman numbers, or to accept Arabic numbers where the journal allows. Never use `raw-set` for this.
 
 A cross-reference needs a bookmark that opens before the SEQ field and closes after it. Check the bookmark properties with `help docx bookmark`, add one reference, read what it shows, and only then repeat it. A `REF` or `PAGEREF` has no computed value until Word updates fields.
 
