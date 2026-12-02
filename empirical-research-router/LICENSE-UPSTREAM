@@ -1,0 +1,105 @@
+Third-party notices for the Biorouter skill "empirical-research-router"
+=======================================================================
+
+SKILL.md and the references are Biorouter-written text, Copyright 2026
+Baranzini Lab, University of California, San Francisco, licensed under the
+Apache License, Version 2.0. The skill contains no scripts.
+
+Two upstream projects supplied structure and wording that was rewritten for
+Biorouter in version 1.2.0. Each is MIT-licensed; its copyright line and
+licence text follow.
+
+- references/resume-from-file-evidence.md, references/specification-tracker.md
+  and the triage order and dependency rules in them
+  Source: https://github.com/James-Traina/compound-science/tree/1ddb81fffbd95656322eed3577bee2080135d1af/agents/workflow/workflow-coordinator.md
+  Licence: MIT
+  Copyright: Copyright (c) 2026 James Traina
+  Changes: the workflow-coordinator agent is rewritten as guidance for a
+  single assistant instead of an agent that dispatches other agents. Kept in
+  Biorouter's words: the five-level triage order (correctness, inference,
+  robustness, presentation, documentation), the dependency rules, the
+  multi-specification status table, the idea of reading the project's files
+  before asking, the fallback order when a project has no structure, and the
+  handoff note. Changed: the agent names, plugin commands, directory names and
+  the fixed list of eleven locations are replaced by a general table; the
+  rule to report the evidence used is made stricter and a staleness mark is
+  added; scanning is stated to be read-only; the tracker keeps one primary
+  specification and lists every specification; the Monte Carlo and
+  structural-estimation workflows are not taken.
+  The source's own README credits the compound-engineering plugin by Every
+  (https://github.com/EveryInc/compound-engineering-plugin) as the pattern it
+  follows; no text of that plugin is included here, and the pattern is
+  credited with the source.
+
+- references/interview-mode.md
+  Source: https://github.com/pedrohcgs/claude-code-my-workflow/tree/fe7077463c06e6d1572bb6c13d1b00525a4ff28e/.claude/skills/interview-me/SKILL.md
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Pedro H. C. Sant'Anna
+  Changes: the six-phase interview (the puzzle, mechanism, data and setting,
+  identification, expected results, contribution) and the shape of the
+  saved specification are kept in Biorouter's own words. Changed: the
+  interview is optional and offered only when the idea is half formed; the
+  saved specification is written to a place the person names; the source's
+  citation-verification subagent, its slash commands and its fixed directory
+  names are not taken, citations are routed to claim-evidence-integrity
+  instead, and the optional decision record is described in Biorouter's own
+  words without the source's template file; a rule is added not to ask for
+  patient-level data or identifiers.
+
+Ideas only. No text or code from this source was copied; it is credited in
+PROVENANCE.md and carries no licence obligation here:
+  brycewang-stanford/Auto-Empirical-Research-Skills (CC BY-SA 4.0, Bryce
+  Wang, CoPaper.AI): the stage-by-stage workflow of an empirical research
+  project that the router's stage register follows.
+
+------------------------------------------------------------
+MIT licence (applies to: compound-science)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 James Traina
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: claude-code-my-workflow)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Pedro H. C. Sant'Anna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
