@@ -374,3 +374,19 @@ init_printing()  # Enable pretty printing in terminal/notebook
 expr = Integral(sqrt(1/x), x)
 pprint(expr)  # Displays nicely formatted output
 ```
+
+## Capability map
+
+The earlier, shorter overview that lived beside this guide is merged here. It named seven areas;
+the first three are covered above and the rest have their own guides in this folder.
+
+| Area | Where |
+| --- | --- |
+| 1. Symbols, expressions, simplification | this guide |
+| 2. Calculus: derivatives, integrals, limits, series | this guide |
+| 3. Equation solving: `solve`, `solveset`, `linsolve`, `nonlinsolve`, `dsolve` | this guide |
+| 4. Matrices and linear algebra (inverse, determinant, eigenvalues, `diagonalize`, linear systems) | `matrices-linear-algebra.md` |
+| 5. Physics and mechanics (`LagrangesMethod`, vectors, quantum operators and `Commutator`) | `physics-mechanics.md` |
+| 6. Advanced mathematics (geometry, number theory, combinatorics, logic and sets, statistics, special functions, polynomials) | `advanced-topics.md` |
+| 7. Code generation and output (`lambdify`, `codegen`, `latex`) | `code-generation-printing.md` |
+| Optics (`sympy.physics.optics`: ray matrices, Gaussian beams, Fresnel, polarisation) | `../../physical-optics.md` |

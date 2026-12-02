@@ -51,8 +51,8 @@ Use this skill when:
 
 ## Core Capabilities
 
-Seven capability areas are documented in
-[references/sympy/references/core_capabilities.md](references/sympy/references/core_capabilities.md):
+Seven capability areas are mapped at the end of
+[references/sympy/references/core-capabilities.md](references/sympy/references/core-capabilities.md):
 
 1. **Symbolic computation basics** — symbols, expressions, simplification, substitution.
 2. **Calculus** — differentiation, integration, limits, series.
@@ -66,8 +66,7 @@ Seven capability areas are documented in
 7. **Code generation and output** — see
    [references/sympy/references/code-generation-printing.md](references/sympy/references/code-generation-printing.md).
 
-Deeper treatment of the first three is in
-[references/sympy/references/core-capabilities.md](references/sympy/references/core-capabilities.md).
+The first three are treated in full in that same guide.
 
 ## Working with SymPy: Best Practices
 

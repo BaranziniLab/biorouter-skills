@@ -1,5 +1,10 @@
 # SymPy review and execution scope
 
+> **Upstream verification record.** This file is K-Dense's record of how the upstream SymPy skill was
+> checked at the commit this guide was taken from. It describes their environment and dates, not
+> checks run by Biorouter, and it is kept so the provenance of the neighbouring guides is
+> visible. Biorouter's own changes are listed in `PROVENANCE.md`.
+
 Reviewed 2026-10-01 against current official SymPy documentation and released
 1.14.0 source. An audit of 260 imported API objects and matrix base classes
 matched 114 installed Python source files byte-for-byte to the official 1.14.0
