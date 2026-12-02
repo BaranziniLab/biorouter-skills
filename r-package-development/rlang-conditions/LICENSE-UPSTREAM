@@ -1,4 +1,4 @@
-r-package-development 1.0.1: upstream notices
+r-package-development 1.1.0: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
 
@@ -35,6 +35,77 @@ Copyright (c) 2026 John Sperger, licensed under MIT. Changes: frontmatter rewrit
 MIT License
 
 Copyright (c) 2026 John Sperger
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+r-package-development includes material from anomalyco/opencode (.opencode/skills/unit-tests, commit 449c128a5b225efcf986201d57519697d8bb7fe1),
+Copyright (c) 2025 opencode, licensed under MIT, and from glebis/claude-skills (skills/release, name-audition, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
+Copyright (c) 2025-2026 Gleb Kalinin, licensed under MIT.
+
+- r-testthat/SKILL.md (section "Fast, reliable tests")
+  Source: https://github.com/anomalyco/opencode/blob/449c128a5b225efcf986201d57519697d8bb7fe1/.opencode/skills/unit-tests/SKILL.md
+  Licence: MIT
+  Copyright: Copyright (c) 2025 opencode
+  People named by the source's history, as GitHub publishes them: Filip Hejmowski (neriousy), Kit Langton (kitlangton), Dax (thdxr), Luke Parker (Hona).
+  Changes: the general rules of the upstream skill are rewritten for testthat; its repository paths, line numbers, measured incidents, Bun, Effect and Turbo detail, its pointers to other projects' instruction files and its frontmatter triggers are not taken; safety limits are added (loopback-only test servers, synthetic data).
+
+- r-package-workflow/SKILL.md (section "Before the first release")
+  Source: https://github.com/glebis/claude-skills/tree/6ad40256007c8085389440616fb3bfdc63cdbe61 (skills/release, agent-cli, name-audition)
+  Licence: MIT
+  Copyright: Copyright (c) 2025-2026 Gleb Kalinin
+  Author as the licence publishes it: Gleb Kalinin (GitHub account glebis).
+  Changes: the name-audition skill is reduced to a checklist of read-only registry checks, with R-specific functions written for Biorouter; its WHOIS and DNS script, its image-generation and slide stages and its web-search stages are not taken. The release steps are the release skill's ideas (a version that means something, a changelog, a written promise, citation metadata, confirmation before anything is pushed) written for R; its release.py engine and configuration are not taken.
+
+------------------------------------------------------------
+MIT licence (applies to: r-testthat: section Fast, reliable tests)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2025 opencode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: r-package-workflow: section Before the first release)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

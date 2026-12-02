@@ -1,4 +1,4 @@
-scientific-python-development 1.0.1: upstream notices
+scientific-python-development 1.1.0: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
 
@@ -35,3 +35,74 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+========================================================================
+scientific-python-development includes material from anomalyco/opencode (.opencode/skills/unit-tests, commit 449c128a5b225efcf986201d57519697d8bb7fe1),
+Copyright (c) 2025 opencode, licensed under MIT, and from glebis/claude-skills (skills/release, agent-cli, name-audition, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
+Copyright (c) 2025-2026 Gleb Kalinin, licensed under MIT.
+
+- scientific-python-development/python-testing/references/fast-reliable-tests.md, scientific-python-development/python-testing/assets/time-control-example.py, r-package-development/r-testthat (section "Fast, reliable tests")
+  Source: https://github.com/anomalyco/opencode/blob/449c128a5b225efcf986201d57519697d8bb7fe1/.opencode/skills/unit-tests/SKILL.md
+  Licence: MIT
+  Copyright: Copyright (c) 2025 opencode
+  People named by the source's history, as GitHub publishes them: Filip Hejmowski (neriousy), Kit Langton (kitlangton), Dax (thdxr), Luke Parker (Hona).
+  Changes: the general rules of the upstream skill are rewritten for pytest and testthat; its repository paths, line numbers, measured incidents, Bun, Effect and Turbo detail, its pointers to other projects' instruction files and its frontmatter triggers are not taken; safety limits are added (private temporary folders for counting shims and git traces, no credential-bearing trace options, read-only CI commands, bounded background runs, loopback-only test servers, synthetic data). The example script is written for Biorouter.
+
+- scientific-python-development/python-release, scientific-python-development/python-agent-cli, scientific-python-development/python-packaging/references/choosing-a-name.md, r-package-development/r-package-workflow (section "Before the first release")
+  Source: https://github.com/glebis/claude-skills/tree/6ad40256007c8085389440616fb3bfdc63cdbe61 (skills/release, agent-cli, name-audition)
+  Licence: MIT
+  Copyright: Copyright (c) 2025-2026 Gleb Kalinin
+  Author as the licence publishes it: Gleb Kalinin (GitHub account glebis).
+  Changes: the release skill's workflow, tier and deprecation idea and standards table are rewritten for a Python package released from a person's own repository, with confirmations before every commit, tag, push and publish; its release.py engine, config file, issue-tracker hook and personal references are not taken. The agent-cli skill's NDJSON envelope idea is rewritten as assets/_agent_output.py with safety rules added; its package scaffold, MIT-by-default licence, personal project notes and example data are not taken. The name-audition skill is reduced to a checklist of read-only registry checks; its WHOIS and DNS script, its image-generation and slide stages and its web-search stages are not taken. The CITATION.cff and Zenodo steps, the templates and scripts/check_release_files.py are written for Biorouter.
+
+------------------------------------------------------------
+MIT licence (applies to: python-testing: references/fast-reliable-tests.md and assets/time-control-example.py)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2025 opencode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: python-release, python-agent-cli, python-packaging: references/choosing-a-name.md)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

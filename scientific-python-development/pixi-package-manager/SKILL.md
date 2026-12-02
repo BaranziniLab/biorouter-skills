@@ -4,7 +4,7 @@ description: "Use when the user works with pixi (pixi.toml, pixi.lock, pixi add/
 license: Apache-2.0 AND BSD-3-Clause
 user-invocable: true
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
   origin: "third-party"
   upstream: "uw-ssec/savvy/plugins/scientific-python-development/skills/pixi-package-manager@e1084bba4ef18cfe9ce16a459e69df1ebe5018b0"
   credit: "From savvy by UW-SSEC, University of Washington (BSD-3-Clause), packaged for Biorouter by the Baranzini Lab."
