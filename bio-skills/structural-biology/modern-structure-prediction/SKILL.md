@@ -9,7 +9,7 @@ metadata:
   version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "adapted"
-  credit: "Adapted from bioSkills by GPTomics (MIT) and 2 more."
+  credit: "Adapted from bioSkills by GPTomics (MIT) and 3 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
