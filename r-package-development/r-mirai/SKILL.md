@@ -4,7 +4,7 @@ description: "Help users write correct R code for async, parallel, and distribut
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   origin: "third-party"
   upstream: "posit-dev/skills/r-lib/r-mirai@951959403f4ecc9d0274adf35538fc67153b6f31"
   upstream_version: "1.2"

@@ -4,7 +4,7 @@ description: "Profile Julia code to find performance bottlenecks — CPU hot spo
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/profile-performance@225ce60094c1ecb823b3cb7abf2fd390185643ef"
   upstream_licence: "MIT"
