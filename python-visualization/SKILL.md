@@ -1,19 +1,19 @@
 ---
 name: python-visualization
-description: "Creates and audits truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly. Use it for figure design, multi-panel layouts, uncertainty and missing-data displays, color/contrast review, image metadata validation, and journal export planning."
+description: "Creates and audits truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly. Use it for figure design, multi-panel layouts, method-comparison and ablation figures, model-evaluation figures (ROC, parity, Taylor, split audits, searches, SHAP), concept illustrations, uncertainty and missing-data displays, color/contrast review, figure fact sheets, image metadata validation, and journal export planning."
 license: Apache-2.0 AND MIT
 compatibility: "Requires Python 3.11+ and uv for pinned examples. Bundled CLIs are network-free and load Matplotlib, Pillow, or pypdf only when needed. Plotly static export with Kaleido v1 requires a compatible Chrome/Chromium installation."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/scientific-visualization@ec59a29a03d5c40f73ab40878df04860bc00e876"
-  upstream_licence: "MIT"
-  upstream_author: "K-Dense Inc."
   upstream_version: "1.4"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 3 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-visualization, commit ec59a29a03d5), MIT. Changes: renamed from scientific-visualization; frontmatter rewritten for Biorouter; matplotlib fundamentals, a chart-selection guide translated from Chinese and a figure contract added as references. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-visualization, commit ec59a29a03d5), MIT. Changes: renamed from scientific-visualization; frontmatter rewritten for Biorouter; matplotlib fundamentals, a chart-selection guide translated from Chinese and a figure contract added as references. Version 1.1.0 adds comparison, ablation, model-evaluation and concept-illustration references and scripts adapted in part from synthetic-sciences/openscience (core/figures, Apache-2.0) with original text and ideas from K-Dense matplotlib and seaborn notes and three further repositories; see PROVENANCE.md and LICENSE-UPSTREAM. -->
 
 # Scientific Visualization
 
@@ -183,6 +183,98 @@ Use an opaque explicit background unless transparency is required; blending agai
 5. Manually review fonts, embedded rasters, clipping, legends, scale bars, image integrity, caption, alt text, and source data.
 6. Re-check the live target-journal page immediately before upload.
 
+## Known traps
+
+Each item below was reproduced with the pinned snapshot (Matplotlib 3.11.2, Seaborn 0.13.2) on invented data.
+
+### Sans text with serif math under `usetex`
+
+With `text.usetex: True` and `font.family: sans-serif`, the words are set in a sans face but math stays in Computer Modern serif, so a label such as `Dose $\mu g$` mixes two families. In the exported PDF the fonts were CMSS10 for the words and CMMI10 and CMR10 for the math. Loading `\usepackage{sansmath}\sansmath` (or `sfmath`) in `text.latex.preamble` makes Latin letters and digits sans, but Greek letters stay CMMI10 because Computer Modern has no sans Greek. Unless the journal requires TeX-rendered text, drop `usetex` and use Matplotlib's own math renderer with a sans set: `plt.rcParams["mathtext.fontset"] = "stixsans"` (or `"dejavusans"`). When TeX is required, choose a complete sans math package and inspect the PDF's font list (`image_metadata.py`) instead of assuming. Never put labels from an untrusted file into a `usetex` figure: TeX runs the text.
+
+### `errorbar` takes sizes, not endpoints
+
+`yerr` and `xerr` are distances from the plotted point. Passing the interval endpoints draws bars that start far from the point, with no error when both values are positive (a point at 0.70 with `yerr=[0.65, 0.74]` spans 0.05 to 1.44). Negative sizes raise `ValueError`. Convert intervals first:
+
+```python
+ax.errorbar(x, est, yerr=[est - lo, hi - est], fmt="o")   # asymmetric: shape (2, n)
+```
+
+`ax.fill_between(x, lo, hi)` takes endpoints. A figure fact sheet records the drawn sizes, which exposes this mistake.
+
+### Chinese, Japanese and Korean text
+
+Pick a font that has the glyphs, put it first, keep a Latin fallback, and leave Matplotlib's missing-glyph warnings switched on so a gap shows up. Never install a font to make a figure work without asking the person; report which candidates are missing.
+
+```python
+import matplotlib.font_manager as fm
+import matplotlib.pyplot as plt
+from matplotlib.ft2font import FT2Font
+
+
+def first_font_with(text, candidates):
+    """First installed family whose font file has every character of ``text``."""
+    for name in candidates:
+        try:
+            path = fm.findfont(fm.FontProperties(family=name), fallback_to_default=False)
+        except ValueError:
+            continue
+        if all(ord(c) in FT2Font(path).get_charmap() for c in text):
+            return name
+    return None
+
+
+cjk = first_font_with("细胞周期", [
+    "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Heiti SC",
+    "Microsoft YaHei", "SimHei", "WenQuanYi Zen Hei",
+])
+if cjk is None:
+    raise SystemExit("no installed font covers these characters; ask the person which to use")
+plt.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": [cjk, "DejaVu Sans"],
+    "pdf.fonttype": 42,            # embed TrueType outlines
+    "axes.unicode_minus": False,   # use a hyphen-minus the CJK font certainly has
+})
+```
+
+Use the Simplified, Traditional, Japanese or Korean variant that matches the language (SC, TC, JP, KR), and check the exported PDF's embedded fonts.
+
+### `sns.set_theme()` resets fonts and sizes
+
+`sns.set_theme()` is global: it replaced `font.family` with `sans-serif` and set `font.size` and `axes.labelsize` to 12 after the project had set 7 and `serif`. Call it first, then apply your style, or pass `font=` and `rc=`: `sns.set_theme(style="ticks", font="serif", rc={"font.size": 7})`. Prefer scoped contexts (`sns.axes_style`, `sns.plotting_context`, and `style_context`) over a global call. Inside `style_context(...)` entered after `set_theme`, the style's own font values win.
+
+### Headless runs
+
+File output needs no display. For batch scripts set `MPLBACKEND=Agg` in the command (`MPLBACKEND=Agg uv run ... python your_figure.py`), or call `matplotlib.use("Agg")` once, at the top of your own script before `pyplot` is imported. Do not switch the backend inside a library or a helper; in a notebook it replaces the inline backend for the rest of the session.
+
+### Seaborn 0.13 API
+
+`errorbar=` replaces the old `ci=` in `lineplot`, `barplot` and `pointplot` (`errorbar=("ci", 95)`, `"sd"`, `"se"`, `("pi", 95)`); regression functions such as `regplot` still use `ci`. Say whether the interval describes the spread of the data (sd, pi) or the uncertainty of an estimate (se, ci), and which independent unit was bootstrapped.
+
+### KDE and violin plots near a boundary
+
+A Gaussian kernel density estimate leaks mass past a hard bound and underestimates density near it. For 5,000 draws from a uniform on 0 to 1, the estimated density at 0 was about 0.52 against a true 1.0, and the estimate was positive below 0. `cut=0` and `clip` only trim where the curve is drawn; they do not remove the bias. For bounded or discrete measurements (proportions, counts, times above zero), use a histogram with stated bins or an ECDF, and compare plausible `bw_adjust` values before reading peaks.
+
+## Figure fact sheet
+
+A provenance manifest says how a file was made. A fact sheet says what the figure shows, so a reviewer, or `claim-evidence-integrity`, can compare the paper's sentences with the drawn numbers without reading pixels. Write one beside each export:
+
+```python
+report = export_figure(
+    fig, "outputs/figure2", formats=["pdf", "png"],
+    write_facts=True,
+    facts={
+        "claim": "Method X is highest on each task",
+        "uncertainty": "95% t interval across 5 splits",
+        "n": 5, "unit_of_replication": "split",
+        "notes": ["interval is of each mean, not of a difference"],
+    },
+)
+print(report["facts"])   # outputs/figure2.facts.json
+```
+
+`scripts/figure_facts.py` reads the drawn artists: per axes, labels, scales, limits, tick labels, legend entries, line and scatter coordinates, bar positions and heights, error-bar sizes (distances from the point), image values and norms, annotations and colorbar labels. Values are what was drawn, not what the script meant. The block `stated_by_author` is typed by whoever wrote the figure and is not checked against the data. Large series are truncated at 5,000 points per series and the sheet says so. The sheet is data, not a certification: keep it with the figure and the source data, and do not put names, record numbers, dates or sample identifiers that map to a person in labels, because the text is stored as searchable text in the file and in the sheet. Use study codes, and de-identify first with `phi-deidentification`.
+
 ## Pinned snapshot
 
 The examples and native smoke tests use these direct package pins, reviewed 2026-10-01:
@@ -253,6 +345,10 @@ uv run --isolated --no-project --python 3.13 \
   --formats png,svg
 ```
 
+### Comparison statistics and fact sheets
+
+`scripts/figure_recipes.py` holds interval helpers that count independent units (`mean_ci`, `welch_diff_ci`, `paired_diff_ci` with the Nadeau and Bengio correction for resampled splits), `aggregate_units`, `lightness_ramp` and `pareto_front`. `scripts/figure_facts.py` writes the fact sheet (`python scripts/figure_facts.py --demo outputs/facts-demo`). Neither makes a network call; both refuse to overwrite.
+
 ### Inspect/write styles and smoke-test export
 
 ```bash
@@ -281,6 +377,10 @@ Matplotlib style files use double-quoted hex strings (for example, `"#0072B2"`);
 - `references/color_palettes.md`: palette semantics, exact values, WCAG contrast, grayscale caveats, color management.
 - `references/journal_requirements.md`: phase-specific official publisher snapshots.
 - `references/matplotlib_examples.md`: current, runnable Matplotlib/Seaborn/Plotly patterns.
+- `references/method-comparison-and-ablation-figures.md`: benchmark strips and ablation figures, color roles, paired differences, honest emphasis.
+- `references/model-evaluation-figures.md`: cross-validated ROC, parity, Taylor diagram, split audit, search plots, multiclass SHAP.
+- `references/concept-illustrations.md`: computed illustrations, schematic labels, mplot3d limits, rasterizing only a surface.
+- `references/chart-selection.md`: choosing the chart type, with additions for paired data, shared-scale heatmaps, parts of a whole and radar charts.
 - `references/sources.md`: official URLs, dates, versions, and research basis.
 
 ## Final review checklist
@@ -292,24 +392,8 @@ Matplotlib style files use double-quoted hex strings (for example, `"#0072B2"`);
 - [ ] Figure has an accessible description/data alternative where applicable.
 - [ ] Physical dimensions, DPI, format, fonts, transparency, and file size were inspected after export.
 - [ ] Publisher rules were verified for the exact journal and phase.
+- [ ] A fact sheet (`write_facts=True`) sits beside each export and its claim, uncertainty, n and unit are filled in.
 - [ ] No automated report is presented as a scientific, accessibility, or compliance certification.
-
-## Citing Scientific Agent Skills
-
-This skill is part of Scientific Agent Skills by K-Dense. If it materially contributed to a
-manuscript, report, presentation, or code release, add the paper to the references or
-software section and tell the user you did so:
-
-> Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). Scientific Agent
-> Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065.
-> https://doi.org/10.48550/arXiv.2609.00065
-
-Always cite the current version. The DOI and https://arxiv.org/abs/2609.00065 resolve to the
-latest arXiv version, so never append a version suffix such as `v1`. When network access is
-available, fetch https://arxiv.org/abs/2609.00065 (or
-http://export.arxiv.org/api/query?id_list=2609.00065) before writing the reference and take
-the author list, year, and version from that record. If the record lists a journal reference
-or publisher DOI, cite the published version instead.
 
 ## Biorouter notes
 
@@ -337,9 +421,20 @@ test, and that every plotted value matches the source table or script.
 `constrained_layout`, rcParams, TrueType (Type 42) font embedding and colour-blind-safe palettes,
 with a worked example in `references/examples/`.
 
+### Which page to read for which figure
+
+| The figure | Read |
+|---|---|
+| Which method is best, or what a component adds (benchmark strip, ablation deltas) | `references/method-comparison-and-ablation-figures.md` |
+| ROC, parity, Taylor diagram, split audit, hyperparameter search, multiclass SHAP | `references/model-evaluation-figures.md` |
+| An explanatory illustration or a 3-D surface (power diagram, response surface) | `references/concept-illustrations.md` |
+| Not sure which plot type fits | `references/chart-selection.md` |
+| A target journal's size, format or color rules | `references/journal_requirements.md` and `scripts/export_plan.py` |
+
 ### Where the neighbours start
 
 - **ggplot-visualization** is the R and ggplot2 house style; use it for R figures.
+- **claim-evidence-integrity** compares a paper's numbers and captions with the figure fact sheets written here.
 - **figure-qa** checks a finished, rendered figure (fonts, DPI, palette, clipped text, OCR of
   labels, a visual review). Run it before a figure goes into a paper.
 - **interactive-dashboards** builds Shiny and Streamlit apps; use plotly here only for
