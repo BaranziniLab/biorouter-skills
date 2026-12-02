@@ -60,6 +60,8 @@ FORBIDDEN_WORDS = frozenset(
     ROLLBACK BEGIN TRANSACTION IMPORT EXPORT READFILE WRITEFILE SQL_LOGINS SYSLOGINS SYSXLOGINS""".split()
 )
 FORBIDDEN_PREFIXES = ("XP_", "SP_", "FN_", "READ_", "PG_READ", "LO_", "DBLINK", "COPY_")
+ESCAPE_STRING = re.compile(r"(?<![A-Za-z0-9_$])[EeUu]&?'")
+DOLLAR_QUOTE = re.compile(r"\$[A-Za-z_0-9]*\$")
 WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_$]*")
 
 
@@ -112,6 +114,15 @@ def check_sql(sql: str, *, allow_parameters: bool = False) -> list[str]:
         return ["the statement is empty"]
     if "\x00" in sql:
         return ["the statement holds a NUL byte"]
+    # Fail closed on quoting forms this tokenizer does not model. A backslash can
+    # end a string early in some dialects (Postgres E'...', MySQL) and dollar
+    # quotes hide text entirely, so either could hide a second statement.
+    if "\\" in sql:
+        return ["backslashes are not accepted (escape strings are not modelled)"]
+    if ESCAPE_STRING.search(sql):
+        return ["escape strings (E'...') are not accepted"]
+    if DOLLAR_QUOTE.search(sql):
+        return ["dollar-quoted text is not accepted"]
     code, problems = tokenize(sql)
     if problems:
         return problems

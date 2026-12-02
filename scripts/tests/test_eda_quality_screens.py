@@ -411,6 +411,12 @@ class SqlRoute(Fixture):
             "SELECT pg_read_file('/etc/passwd')",
             "SELECT @v",
             "SELECT @@version",
+            "SELECT E'\\'' ; DROP TABLE x; --'",
+            "SELECT e'\\'' ; DROP TABLE x; --'",
+            "SELECT 'a\\' ; DROP TABLE x; --'",
+            "SELECT $$ x $$; DROP TABLE x",
+            "SELECT $q$ x $q$; DROP TABLE x",
+            "SELECT U&'\\0041' FROM t",
             "",
         ]
         for statement in refused:

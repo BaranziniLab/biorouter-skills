@@ -35,7 +35,7 @@ Run any statement you write yourself through the second lock first:
 python scripts/sql_route.py check statement.sql --root /approved/project
 ```
 
-It accepts one `SELECT` or `WITH` statement and refuses `INTO`, `EXEC`, `xp_` and `sp_` names, `OPENROWSET`, `OPENQUERY`, `OPENDATASOURCE`, linked-server names of four parts, temporary tables, variables, comments, more than one statement and any write or data-definition word. This is a second lock beside the extension's read-only database role. It reads words, so it can refuse a safe statement and it cannot prove a statement safe. The role is the first lock.
+It accepts one `SELECT` or `WITH` statement and refuses `INTO`, `EXEC`, `xp_` and `sp_` names, `OPENROWSET`, `OPENQUERY`, `OPENDATASOURCE`, linked-server names of four parts, temporary tables, variables, comments, backslashes, escape strings, dollar-quoted text, more than one statement and any write or data-definition word. This is a second lock beside the extension's read-only database role. It reads words, so it can refuse a safe statement and it cannot prove a statement safe. The role is the first lock.
 
 ## Rules for the query
 
