@@ -19,7 +19,7 @@ Workflow engines for authoring bioinformatics pipelines. Their value is not "run
 
 ## Choosing an engine
 
-The choice is driven by the ecosystem to integrate with, not by which engine is "best". The first axis is the execution model: pull/goal-oriented engines (Snakemake, CWL, WDL) declare target outputs and build a mostly-static DAG backward, so a dry-run shows the plan before anything runs; Nextflow is push/reactive-dataflow, wiring processes through channels where the DAG emerges at runtime and dynamic branching is native.
+The choice is driven by the ecosystem to integrate with, not by which engine is "best". The first axis is the execution model: pull/goal-oriented engines (Snakemake, CWL, WDL, targets) declare target outputs and build a mostly-static DAG backward, so a dry-run shows the plan before anything runs; Nextflow is push/reactive-dataflow, wiring processes through channels where the DAG emerges at runtime and dynamic branching is native.
 
 | Engine | Model | Sweet spot | Community pipelines | When to choose it |
 |--------|-------|------------|---------------------|-------------------|
@@ -28,6 +28,7 @@ The choice is driven by the ecosystem to integrate with, not by which engine is 
 | nf-core | Nextflow, pre-built | running a standard analysis without authoring | the curated catalog itself | a mainstream analysis (rnaseq, sarek, atacseq) already has a community pipeline - adopt, do not build |
 | CWL | pull / typed spec | vendor-neutral portability, regulated/clinical, provenance | limited (Dockstore) | hand a pipeline across institutions/platforms, or need a standardized provenance artifact |
 | WDL | pull / declarative | GATK/Broad world, NIH-cloud data | WARP (Broad) | controlled-access data in Terra/AnVIL/BioData Catalyst, or GATK Best Practices at scale |
+| targets (R) | pull / function-level DAG, R-native | R-first analyses with dynamic branching and cached targets | targetopia packages | an R project that wants a cached, resumable pipeline without leaving R (see targets-pipelines) |
 
 For any mainstream analysis, ADOPT a curated community pipeline (nf-core, WARP) before authoring your own - it already encodes years of QC, edge-case handling, CI tests, and institutional configs. Author from scratch only for genuinely novel logic.
 

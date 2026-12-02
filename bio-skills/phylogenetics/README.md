@@ -62,3 +62,4 @@ conda install -c bioconda aster  # includes ASTRAL-III, wASTRAL, ASTRAL-Pro
 - **sequence-io** - Read sequences for alignment and tree building
 - **database-access** - Fetch sequences from NCBI for phylogenetic analysis
 - **epidemiological-genomics** - Phylodynamics and outbreak investigation
+- **comparative-genomics** - Ancestral state reconstruction and gene-tree species-tree reconciliation

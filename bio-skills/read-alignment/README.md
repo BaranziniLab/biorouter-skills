@@ -2,7 +2,7 @@
 
 ## Overview
 
-Map short reads to a reference genome with the right aligner for the assay, on a correctly-chosen reference: DNA alignment with bwa-mem2/Bowtie2 and RNA-seq spliced alignment with STAR/HISAT2. Each skill carries its own reference, MAPQ, and read-group decisions; the cross-tool MAPQ scale, contig-naming reconciliation, and the BAM QC gate are owned by alignment-files.
+Map short reads to a reference genome with the right aligner for the assay, on a correctly-chosen reference: DNA alignment with bwa-mem2/Bowtie2 and RNA-seq spliced alignment with STAR/HISAT2. Long reads (Oxford Nanopore, PacBio) are not handled here: they route to long-read-sequencing/long-read-alignment. Each skill carries its own reference, MAPQ, and read-group decisions; the cross-tool MAPQ scale, contig-naming reconciliation, and the BAM QC gate are owned by alignment-files.
 
 **Tool type:** cli | **Primary tools:** bwa-mem2, bowtie2, STAR, HISAT2, samtools
 
@@ -23,6 +23,7 @@ Map short reads to a reference genome with the right aligner for the assay, on a
 | Align ChIP-seq / ATAC-seq / CUT&RUN | bowtie2-alignment | end-to-end vs local plus fragment-geometry flags feed the peak caller |
 | Align RNA-seq with ample RAM / want fusions or native counts | star-alignment | fastest splice-aware; GeneCounts, chimeric output, two-pass |
 | Align RNA-seq on limited RAM or for StringTie | hisat2-alignment | ~7 GB graph FM-index; --dta for transcript assembly; GATK-friendly MAPQ |
+| Align Oxford Nanopore or PacBio long reads | route to long-read-sequencing/long-read-alignment | minimap2 presets for long reads; the short-read aligners here are the wrong tool for them |
 | Get a DE count matrix on known transcripts without a BAM | route to rna-quantification/alignment-free-quant | Salmon/kallisto are faster and model multimapping; do not align |
 | Interpret BAM QC (mapping rate, dup, contig naming), or diagnose zero counts / empty VCF | route to alignment-files | flagstat/idxstats interpretation, the cross-tool MAPQ scale, and reference-naming reconciliation live there |
 
@@ -49,6 +50,8 @@ conda install -c bioconda bwa-mem2 bwa bowtie2 star hisat2 samtools
 
 - **read-qc** - Upstream quality control and trimming before alignment
 - **alignment-files** - Post-alignment BAM sort/dedup/index/stats mechanics
+- **long-read-sequencing** - Nanopore and PacBio read alignment with minimap2
+- **alignment** - Sequence-to-sequence alignment (pairwise and multiple sequence alignment), not read mapping
 - **rna-quantification** - Downstream counting / alignment-free quantification of aligned reads
 - **variant-calling** - Variant calling from aligned reads
 - **chip-seq** / **atac-seq** - Peak calling from ChIP/ATAC alignments

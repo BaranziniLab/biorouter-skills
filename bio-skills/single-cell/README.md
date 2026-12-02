@@ -2,9 +2,9 @@
 
 ## Overview
 
-Single-cell genomics with Seurat (R) and Scanpy (Python). Covers the core scRNA-seq workflow (loading, QC, ambient/doublet removal, normalization, batch integration, clustering, marker detection, and cell-type annotation) plus differential abundance, trajectory inference and RNA velocity, cell-cell and metabolite communication, multimodal CITE-seq/Multiome integration, scATAC-seq, Perturb-seq, and lineage tracing.
+Single-cell genomics with Seurat (R) and Scanpy (Python). Covers the core scRNA-seq workflow (loading, QC, ambient/doublet removal, normalization, batch integration, clustering, marker detection, and cell-type annotation) plus differential abundance, trajectory inference and RNA velocity, cell-cell and metabolite communication, multimodal CITE-seq/Multiome integration, and lineage tracing. Single-cell ATAC analysis lives in atac-seq and Perturb-seq analysis lives in crispr-screens.
 
-**Tool type:** mixed | **Primary tools:** Seurat, Scanpy, Pertpy, Cassiopeia, MeboCost
+**Tool type:** mixed | **Primary tools:** Seurat, Scanpy, Cassiopeia, MeboCost
 
 Before reading an `.h5ad` or other HDF5 file you did not create, run the shared guard `data-io/scripts/check_hdf5_input.py` (written for Biorouter) and stop if it refuses the file.
 
@@ -56,13 +56,8 @@ Before reading an `.h5ad` or other HDF5 file you did not create, run the shared 
 - "Load my CITE-seq data with both RNA and ADT"
 - "Run WNN clustering combining RNA and protein"
 - "Analyze my 10X Multiome data"
-- "Process my scATAC-seq data with Signac"
-- "Run chromVAR motif analysis on scATAC"
-- "Find differentially accessible peaks"
 - "Which cells in my tumor scRNA-seq are malignant?"
 - "Infer copy-number and call tumor subclones with Numbat"
-- "Analyze my Perturb-seq CRISPR screen"
-- "Find genes affected by each perturbation"
 - "Build lineage tree from CRISPR barcodes"
 - "Track clonal dynamics with CoSpar"
 - "Find ligand-receptor communication between my cell types"
@@ -81,10 +76,6 @@ install.packages('Seurat')
 remotes::install_github('chris-mcginnis-ucsf/DoubletFinder')
 BiocManager::install('scDblFinder')
 
-# R (Signac for scATAC)
-install.packages('Signac')
-BiocManager::install(c('chromVAR', 'motifmatchr', 'JASPAR2020'))
-
 # R (differential abundance)
 BiocManager::install('miloR')
 install.packages('sccomp')
@@ -97,8 +88,8 @@ remotes::install_github(c('navinlabcode/copykat', 'AntonioDeFalco/SCEVAN'))
 # Python (hashtag demultiplexing)
 pip install solo-sc pegasuspy demuxEM
 
-# Python (differential abundance, perturbation, lineage, metabolite communication)
-pip install sccoda pertpy cassiopeia-lineage cospar mebocost
+# Python (differential abundance, lineage, metabolite communication)
+pip install sccoda cassiopeia-lineage cospar mebocost
 ```
 
 ## Related Skills
