@@ -35,7 +35,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `variant-calling/variant-calling-consensus-sequences`. Source path: `GPTomics/bioSkills:variant-calling/consensus-sequences`.
+Licence: Apache-2.0. Status: merged into `variant-calling/variant-calling-consensus-sequences`. Source path: `GPTomics/bioSkills:variant-calling/consensus-sequences`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -65,7 +65,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `variant-calling/variant-calling-gatk-workflow`. Source path: `GPTomics/bioSkills:variant-calling/gatk-variant-calling`.
+Licence: Apache-2.0. Status: merged into `variant-calling/variant-calling-gatk-workflow`. Source path: `GPTomics/bioSkills:variant-calling/gatk-variant-calling`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -95,7 +95,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `variant-calling/variant-calling-annotation`. Source path: `GPTomics/bioSkills:variant-calling/variant-annotation`.
+Licence: Apache-2.0. Status: merged into `variant-calling/variant-calling-annotation`. Source path: `GPTomics/bioSkills:variant-calling/variant-annotation`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -115,7 +115,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `variant-calling/variant-calling-normalization`. Source path: `GPTomics/bioSkills:variant-calling/variant-normalization`.
+Licence: Apache-2.0. Status: merged into `variant-calling/variant-calling-normalization`. Source path: `GPTomics/bioSkills:variant-calling/variant-normalization`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -125,7 +125,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `variant-calling/variant-calling-vcf-basics`. Source path: `GPTomics/bioSkills:variant-calling/vcf-basics`.
+Licence: Apache-2.0. Status: merged into `variant-calling/variant-calling-vcf-basics`. Source path: `GPTomics/bioSkills:variant-calling/vcf-basics`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -135,7 +135,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `variant-calling/variant-calling-vcf-manipulation`. Source path: `GPTomics/bioSkills:variant-calling/vcf-manipulation`.
+Licence: Apache-2.0. Status: merged into `variant-calling/variant-calling-vcf-manipulation`. Source path: `GPTomics/bioSkills:variant-calling/vcf-manipulation`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -145,7 +145,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `variant-calling/variant-calling-vcf-statistics`. Source path: `GPTomics/bioSkills:variant-calling/vcf-statistics`.
+Licence: Apache-2.0. Status: merged into `variant-calling/variant-calling-vcf-statistics`. Source path: `GPTomics/bioSkills:variant-calling/vcf-statistics`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

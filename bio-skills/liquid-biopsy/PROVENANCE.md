@@ -25,7 +25,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `liquid-biopsy/liquid-biopsy-analytical-validation`. Source path: `GPTomics/bioSkills:liquid-biopsy/analytical-validation`.
+Licence: Apache-2.0. Status: merged into `liquid-biopsy/liquid-biopsy-analytical-validation`. Source path: `GPTomics/bioSkills:liquid-biopsy/analytical-validation`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -35,7 +35,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `liquid-biopsy/liquid-biopsy-cfdna-preprocessing`. Source path: `GPTomics/bioSkills:liquid-biopsy/cfdna-preprocessing`.
+Licence: Apache-2.0. Status: merged into `liquid-biopsy/liquid-biopsy-cfdna-preprocessing`. Source path: `GPTomics/bioSkills:liquid-biopsy/cfdna-preprocessing`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -45,7 +45,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `liquid-biopsy/liquid-biopsy-ctdna-mutation-detection`. Source path: `GPTomics/bioSkills:liquid-biopsy/ctdna-mutation-detection`.
+Licence: Apache-2.0. Status: merged into `liquid-biopsy/liquid-biopsy-ctdna-mutation-detection`. Source path: `GPTomics/bioSkills:liquid-biopsy/ctdna-mutation-detection`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -55,7 +55,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `liquid-biopsy/liquid-biopsy-fragment-analysis`. Source path: `GPTomics/bioSkills:liquid-biopsy/fragment-analysis`.
+Licence: Apache-2.0. Status: merged into `liquid-biopsy/liquid-biopsy-fragment-analysis`. Source path: `GPTomics/bioSkills:liquid-biopsy/fragment-analysis`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -65,7 +65,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `liquid-biopsy/liquid-biopsy-longitudinal-monitoring`. Source path: `GPTomics/bioSkills:liquid-biopsy/longitudinal-monitoring`.
+Licence: Apache-2.0. Status: merged into `liquid-biopsy/liquid-biopsy-longitudinal-monitoring`. Source path: `GPTomics/bioSkills:liquid-biopsy/longitudinal-monitoring`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -75,7 +75,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `liquid-biopsy/liquid-biopsy-methylation-based-detection`. Source path: `GPTomics/bioSkills:liquid-biopsy/methylation-based-detection`.
+Licence: Apache-2.0. Status: merged into `liquid-biopsy/liquid-biopsy-methylation-based-detection`. Source path: `GPTomics/bioSkills:liquid-biopsy/methylation-based-detection`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -85,7 +85,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `liquid-biopsy/liquid-biopsy-tumor-fraction-estimation`. Source path: `GPTomics/bioSkills:liquid-biopsy/tumor-fraction-estimation`.
+Licence: Apache-2.0. Status: merged into `liquid-biopsy/liquid-biopsy-tumor-fraction-estimation`. Source path: `GPTomics/bioSkills:liquid-biopsy/tumor-fraction-estimation`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
