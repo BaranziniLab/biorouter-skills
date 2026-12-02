@@ -157,6 +157,72 @@ class VendoredCopyTests(unittest.TestCase):
                                       "def locale_patterns("))
 
 
+class ReviewFlagTests(unittest.TestCase):
+    """The page checks behind marks_not_read and ocr_low_confidence, on drawn bitmaps."""
+
+    DPI = 300
+
+    @classmethod
+    def setUpClass(cls):
+        import redact_pdf
+
+        cls.R = redact_pdf
+
+    def page(self, inches: float = 3.0) -> tuple[bytearray, int, int]:
+        n = int(inches * self.DPI)
+        return bytearray(b"\xff" * (n * n)), n, n
+
+    def fill(self, buf: bytearray, w: int, x_pt: float, y_pt: float, w_pt: float, h_pt: float, level: int = 0):
+        k = self.DPI / 72
+        x0, y0, x1, y1 = round(x_pt * k), round(y_pt * k), round((x_pt + w_pt) * k), round((y_pt + h_pt) * k)
+        for y in range(y0, y1):
+            buf[y * w + x0: y * w + x1] = bytes([level]) * (x1 - x0)
+
+    def marks(self, buf, w, h, boxes=(), dpi=None):
+        return self.R.unread_marks(bytes(buf), w, h, dpi or self.DPI, list(boxes))
+
+    def test_a_shape_nothing_read_is_a_mark(self):
+        buf, w, h = self.page()
+        self.fill(buf, w, 36, 36, 20, 20)
+        self.assertEqual(self.marks(buf, w, h), 1)
+
+    def test_a_shape_under_read_text_is_not_a_mark(self):
+        buf, w, h = self.page()
+        self.fill(buf, w, 36, 36, 20, 20)
+        k = self.DPI / 72
+        self.assertEqual(self.marks(buf, w, h, [(round(36 * k), round(36 * k), round(56 * k), round(56 * k))]), 0)
+        # A read word over part of the shape does not excuse the rest of it.
+        self.assertEqual(self.marks(buf, w, h, [(round(36 * k), round(36 * k), round(44 * k), round(56 * k))]), 1)
+
+    def test_rules_bars_thin_lines_dots_and_light_ink_are_not_marks(self):
+        for x, y, ww, hh, level in [(18, 100, 150, 1, 0),     # a horizontal rule
+                                    (18, 100, 150, 2.5, 0),   # a thicker rule
+                                    (100, 18, 1.5, 150, 0),   # a vertical line
+                                    (18, 100, 72, 20, 0),     # a filled bar an inch wide
+                                    (100, 100, 3, 3, 0),      # a small bullet
+                                    (36, 36, 20, 20, 200)]:   # light grey
+            buf, w, h = self.page()
+            self.fill(buf, w, x, y, ww, hh, level)
+            self.assertEqual(self.marks(buf, w, h), 0, (x, y, ww, hh, level))
+
+    def test_the_check_holds_at_every_allowed_resolution(self):
+        for dpi in (150, 300, 400):
+            self.DPI = dpi
+            buf, w, h = self.page()
+            self.fill(buf, w, 36, 36, 12, 12)
+            self.fill(buf, w, 18, 150, 150, 1)
+            self.assertEqual(self.marks(buf, w, h, dpi=dpi), 1, dpi)
+
+    def test_low_confidence_needs_one_low_word_and_a_tenth_of_them(self):
+        lc = self.R.low_confidence
+        self.assertFalse(lc([]))
+        self.assertFalse(lc([-1.0, 95.0]))
+        self.assertTrue(lc([30.0]))  # fewer than five words still count
+        self.assertTrue(lc([95.0, 30.0]))
+        self.assertTrue(lc([95.0] * 9 + [30.0]))
+        self.assertFalse(lc([95.0] * 19 + [30.0]))
+
+
 @unittest.skipUnless(RT.in_runtime(), "the engine tests run with the runtime's Python (run_tests.sh)")
 class EngineTests(unittest.TestCase):
     """The whole pipeline on invented PDFs, as the agent runs it."""
@@ -310,7 +376,10 @@ class EngineTests(unittest.TestCase):
         self.assertGreaterEqual(removed["javascript_actions"], 1)
         self.assertGreaterEqual(removed["metadata_fields"], 2)
         self.assertGreater(removed["text_layer_characters"], 100)
-        self.assertEqual(rec["needs_review"], [{"flag": "images_not_checked", "pages": [2]}])
+        # Page 2 is a scanned image. Page 1 draws the note annotation's icon, a mark that
+        # neither the text layer nor the OCR reads.
+        self.assertEqual(rec["needs_review"], [{"flag": "images_not_checked", "pages": [2]},
+                                               {"flag": "marks_not_read", "pages": [1]}])
         self.assertEqual(rec["leak_check"], {"pattern_hits": 0, "value_hits": 0, "pages": []})
         self.assertEqual(rec["pages_with_findings"], [1, 2])
 
@@ -343,6 +412,21 @@ class EngineTests(unittest.TestCase):
         self.assertNotIn("wilhelmina", text)
         self.assertNotIn("zork", text)
         self.assertIn("hemoglobin", text)
+
+    def test_a_page_whose_ink_nothing_read_is_flagged(self):
+        # The invented SSN is drawn only as filled vector squares: no text layer, no image,
+        # and the OCR reads none of it, so neither the detectors nor the leak check see it.
+        # In #2 an invisible text layer that says something else lies over the squares.
+        code, records, stdout = self.run_engine("run", str(self.fx / "vector-text.pdf"),
+                                                str(self.fx / "vector-text-hidden-layer.pdf"), "--output-dir",
+                                                str(self.tmp / "out-vector"))
+        for pos in (1, 2):
+            rec = self.file_record(records, pos)
+            self.assertIn({"flag": "marks_not_read", "pages": [1]}, rec["needs_review"], rec)
+        self.assertEqual(code, 4, records)  # never exit 0
+        self.assertEqual(records[-1]["files_needing_review"], 2)
+        for value in (FX.IDENTITY["ssn"], "123 45 6789", "123456789"):
+            self.assertNotIn(value, stdout)
 
     def test_the_leak_check_withholds_a_page_that_still_shows_an_identifier(self):
         import argparse

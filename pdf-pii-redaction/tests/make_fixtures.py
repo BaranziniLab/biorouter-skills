@@ -203,6 +203,53 @@ def unlabelled_pdf() -> bytes:
     }, root=1)
 
 
+# A 5 by 7 dot font for the characters of an invented Social Security number.
+DOT_FONT = {
+    "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+    "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+    "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+    "2": ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
+    "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+    "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+    "6": ["00110", "01000", "10000", "11110", "10001", "10001", "01110"],
+    "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+    "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+    "9": ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
+    "-": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
+    " ": ["00000"] * 7,
+}
+
+
+def dot_text_ops(text: str, x: float, y: float, cell: float = 3.0, dot: float = 2.0) -> bytes:
+    """Text drawn as separate filled squares, a dot a cell: no text layer, no image, and
+    the pinned OCR reads none of it."""
+    ops = bytearray(b"0 g\n")
+    for ch in text:
+        for r, bits in enumerate(DOT_FONT[ch]):
+            for c, bit in enumerate(bits):
+                if bit == "1":
+                    ops += b"%.2f %.2f %.2f %.2f re f\n" % (x + c * cell, y + (6 - r) * cell, dot, dot)
+        x += 6 * cell
+    return bytes(ops)
+
+
+def vector_text_pdf(hidden_layer: bool = False) -> bytes:
+    """An invented SSN drawn only as filled vector squares: the visible page shows it, but
+    neither the text layer nor the OCR reads it. With `hidden_layer`, invisible text that
+    says something else lies over it, as an OCR program's hidden layer would."""
+    ops = dot_text_ops(f"SSN {IDENTITY['ssn']}", 72, 650)
+    if hidden_layer:
+        ops += b"BT 3 Tr /F1 24 Tf 130 Tz 70 648 Td " + pdf_string("Reference copy only") + b" Tj ET\n"
+    return build({
+        1: b"<< /Type /Catalog /Pages 2 0 R >>",
+        2: b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        3: b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> "
+           b"/Contents 5 0 R >>",
+        4: FONT, 5: stream(ops),
+    }, root=1)
+
+
 def main(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "letter.pdf").write_bytes(letter_pdf())
@@ -211,6 +258,8 @@ def main(out: Path) -> None:
     (out / "clean.pdf").write_bytes(clean_pdf())
     (out / "not-really.pdf").write_bytes(b"this is not a PDF\n")
     (out / "unlabelled.pdf").write_bytes(unlabelled_pdf())
+    (out / "vector-text.pdf").write_bytes(vector_text_pdf())
+    (out / "vector-text-hidden-layer.pdf").write_bytes(vector_text_pdf(hidden_layer=True))
     named = out / "folder"
     named.mkdir(exist_ok=True)
     # A file name that is itself an identifier: the script must never print it.

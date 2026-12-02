@@ -26,10 +26,22 @@ The patterns run on each line alone, so a label at the end of one line never tak
 
 - **Names with no label, title or salutation** ("Jane joined the group"). Only the person's terms file finds them. No named-entity model ships with this skill: the small English model the source project used was not evaluated on clinical or research PDFs, and no larger model was evaluated either.
 - **Handwriting, signatures, initials, faces and photographs.** A page that holds an image is flagged `images_not_checked`.
-- **Text drawn as vector outlines** and text the OCR cannot read (low contrast, unusual fonts, rotated or vertical text, scripts other than Latin): OCR reads English only. Low-confidence pages are flagged `ocr_low_confidence`, and pages written mostly outside the Latin script are flagged `text_outside_latin_script`.
+- **Text drawn as vector outlines or shapes** and text the OCR cannot read (low contrast, unusual fonts, rotated or vertical text, scripts other than Latin): OCR reads English only. Such text is not searched, but its page is flagged (see below).
 - **Bare five-digit numbers** with no state or label, which the script cannot tell from other numbers.
 - **Content of attachments.** A file with an attachment or a file-attachment annotation is refused, not processed.
 - **Dynamic (XFA) form content** that does not render; such a file is flagged `xfa_form_may_not_render`.
+
+## Pages flagged for review
+
+A flag names the pages a person must look at with particular care. It does not remove anything, and a page with no flag still needs the person's check.
+
+- `marks_not_read`: the rendered page shows marks that lie outside every visible character of the text layer and every word the OCR read with confidence (60 or more), so nothing searched them for identifiers, and the leak check, which reads with the same OCR, cannot see them either. Text drawn as shapes, text the OCR could not make out, a signature, a stamp, a logo, a drawing, an annotation's icon and a form's tick boxes all raise it. A mark here is ink darker than mid-grey (a grey level under 160 of 255) whose own extent is at least 4 points tall and 4 points wide. Left out, so they raise nothing: straight dark runs of half an inch or more along a pixel row (rules, borders, filled bars and boxes), lines and dots less than 4 points across, light ink (light grey, and light colours such as yellow), light marks on a dark ground, and ink on or right beside text that was read (the check works on a grid of 2-point squares, and a square that holds read text, or touches one that does, counts as read). A mark that a read word partly covers still counts for its uncovered part. Invisible characters of the text layer (such as the hidden layer an OCR program lays over a page) do not count as reading what lies under them, since what they say need not be what the page shows.
+- `ocr_low_confidence`: at least one word, and at least a tenth of the words, the OCR read on the page have a confidence under 60.
+- `text_outside_latin_script`: a fifth or more of the page's letters are outside the Latin script.
+- `images_not_checked`: the page holds an image object.
+- `xfa_form_may_not_render`: the file is a dynamic (XFA) form.
+
+These checks are not validated either. They are set to flag too much rather than too little: a page with a logo or tick boxes is flagged even when nothing personal is on it.
 
 ## Removed whether or not anything was found
 

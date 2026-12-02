@@ -71,6 +71,7 @@ import argparse  # noqa: E402
 import contextlib  # noqa: E402
 import json  # noqa: E402
 import os  # noqa: E402
+import re  # noqa: E402
 import secrets  # noqa: E402
 import subprocess  # noqa: E402
 import time  # noqa: E402
@@ -92,6 +93,14 @@ DPI_RANGE = (150, 400)
 MAX_PAGE_PIXELS = 80_000_000
 OCR_TIMEOUT_S = 180
 OCR_LOW_CONFIDENCE = 60.0
+# The unread-marks check (unread_marks): ink is a grey level under 160 (0xa0); a dark run of
+# half an inch or more on one pixel row is a rule, a border or a filled bar and is left out;
+# the page is looked at in tiles of 2 points, and a mark is a group of touching tiles with
+# ink, outside everything read, whose ink is at least 4 points tall and 4 points wide.
+_INK_RUN = re.compile(rb"[\x00-\x9f]+")
+MARK_RULE_INCHES = 0.5
+MARK_TILE_POINTS = 2.0
+MARK_MIN_POINTS = 4.0
 NOT_VALIDATED = ("Not validated de-identification and not HIPAA de-identification. Unlabelled names, "
                  "handwriting, signatures, faces and photographs are not detected. The person checks every "
                  "output page in their own viewer before it is shared or read by a model.")
@@ -351,9 +360,11 @@ class PageText:
     """The text of one page from one source, with a box in bitmap pixels for each unit
     (a character of the text layer, or an OCR word)."""
 
-    def __init__(self, text: str, units: list[tuple[int, int, tuple[int, int, int, int] | None]]):
+    def __init__(self, text: str, units: list[tuple[int, int, tuple[int, int, int, int] | None]],
+                 unseen: set[int] | None = None):
         self.text = text
         self.units = units  # (start, end, box) per unit; box is (x0, y0, x1, y1) or None
+        self.unseen = unseen or set()  # units drawn invisibly (text render mode 3 or 7)
 
     def boxes(self, a: int, b: int) -> list[tuple[int, int, int, int]]:
         return [box for s, e, box in self.units if box and s < b and e > a]
@@ -379,9 +390,13 @@ def text_layer(page, bm) -> PageText:
     tp = page.get_textpage()
     n = tp.count_chars()
     pc = bm.get_posconv(page)
-    chars, units = [], []
+    chars, units, unseen = [], [], set()
     for i in range(n):
         u = R.FPDFText_GetUnicode(tp.raw, i)
+        obj = R.FPDFText_GetTextObject(tp.raw, i)
+        if obj and R.FPDFTextObj_GetTextRenderMode(obj) in (R.FPDF_TEXTRENDERMODE_INVISIBLE,
+                                                           R.FPDF_TEXTRENDERMODE_CLIP):
+            unseen.add(i)
         ch = chr(u) if 0 < u < 0x110000 and not 0xD800 <= u <= 0xDFFF else "�"
         box = None
         if not ch.isspace():
@@ -393,7 +408,7 @@ def text_layer(page, bm) -> PageText:
         chars.append(ch)
         units.append((i, i + 1, box))
     tp.close()
-    return PageText("".join(chars), units)
+    return PageText("".join(chars), units, unseen)
 
 
 def ocr(gray: bytes, w: int, h: int, dpi: int) -> tuple[PageText, list[float]]:
@@ -450,6 +465,86 @@ def merge_boxes(boxes: list[tuple[int, int, int, int]], pad: int, w: int, h: int
         if x1 > x0 and y1 > y0:
             rects.append((x0, y0, x1, y1))
     return rects
+
+
+def low_confidence(confs: list[float]) -> bool:
+    """True when at least one word, and at least a tenth of the words, the OCR read on a
+    page has low confidence (a page with only a few words counts as well)."""
+    low = sum(1 for c in confs if 0 <= c < OCR_LOW_CONFIDENCE)
+    return low > 0 and low >= 0.1 * len(confs)
+
+
+def read_boxes(layer: PageText, words: PageText, confs: list[float]) -> list[tuple[int, int, int, int]]:
+    """Where text was read on a page: every visible character of the text layer that has a
+    box and a character code, and every word the OCR read with confidence. What lies
+    elsewhere was not searched for identifiers by anything. An invisible character (the
+    hidden layer an OCR program lays over a page, say) does not count: what it says need
+    not be what the page shows under it."""
+    boxes = [box for k, (s, _e, box) in enumerate(layer.units)
+             if box and layer.text[s] != "�" and k not in layer.unseen]
+    boxes += [box for (_s, _e, box), conf in zip(words.units, confs) if box and conf >= OCR_LOW_CONFIDENCE]
+    return boxes
+
+
+def unread_marks(gray: bytes, w: int, h: int, dpi: int, boxes: list[tuple[int, int, int, int]]) -> int:
+    """How many marks a rendered page shows that no read text accounts for: dark areas whose
+    ink is at least 4 points tall and 4 points wide, outside every box in `boxes` (widened
+    by a tile). Text drawn as shapes or that the OCR could not read, a signature, a stamp,
+    a drawing, a logo or a form's tick boxes all count; such a mark was searched by nothing,
+    so the page needs the person's eye. Straight rules, borders and bars (dark runs of half
+    an inch or more on one row), thin lines, specks, small bullets and light ink do not."""
+    t = max(2, round(dpi * MARK_TILE_POINTS / 72))
+    gw, gh = -(-w // t), -(-h // t)
+    covered = bytearray(gw * gh)
+    for x0, y0, x1, y1 in boxes:
+        a, b = max(0, int(x0) // t - 1), min(gw - 1, int(x1) // t + 1)
+        if b < a:
+            continue
+        for ty in range(max(0, int(y0) // t - 1), min(gh - 1, int(y1) // t + 1) + 1):
+            covered[ty * gw + a: ty * gw + b + 1] = b"\x01" * (b - a + 1)
+    # Per tile: dark pixels (rules and bars left out) and where that ink lies, in pixels.
+    ink = [0] * (gw * gh)
+    left, right, top, bottom = [w] * (gw * gh), [-1] * (gw * gh), [h] * (gw * gh), [-1] * (gw * gh)
+    rule = max(t, round(dpi * MARK_RULE_INCHES))
+    for y in range(h):
+        row, base = y * w, (y // t) * gw
+        for m in _INK_RUN.finditer(gray, row, row + w):
+            a, b = m.start() - row, m.end() - row
+            if b - a >= rule:
+                continue
+            for tx in range(a // t, (b - 1) // t + 1):
+                k = base + tx
+                lo, hi = max(a, tx * t), min(b, (tx + 1) * t)
+                ink[k] += hi - lo
+                left[k], right[k] = min(left[k], lo), max(right[k], hi - 1)
+                top[k], bottom[k] = min(top[k], y), max(bottom[k], y)
+    unread = bytearray(gw * gh)
+    starts = []
+    for i, n in enumerate(ink):
+        if n >= t and not covered[i]:  # at least a tile's width of dark pixels
+            unread[i] = 1
+            starts.append(i)
+    least = dpi * MARK_MIN_POINTS / 72
+    marks = 0
+    for start in starts:
+        if unread[start] != 1:
+            continue
+        unread[start] = 2
+        stack, x0, x1, y0, y1 = [start], w, -1, h, -1
+        while stack:
+            i = stack.pop()
+            x0, x1, y0, y1 = min(x0, left[i]), max(x1, right[i]), min(y0, top[i]), max(y1, bottom[i])
+            x, y = i % gw, i // gw
+            for ny in (y - 1, y, y + 1):
+                if 0 <= ny < gh:
+                    for nx in (x - 1, x, x + 1):
+                        j = ny * gw + nx
+                        if 0 <= nx < gw and unread[j] == 1:
+                            unread[j] = 2
+                            stack.append(j)
+        if x1 - x0 + 1 >= least and y1 - y0 + 1 >= least:
+            marks += 1
+    return marks
 
 
 def burn(bm, rects) -> None:
@@ -592,7 +687,8 @@ def process_file(pos: int, src: Path, root: Path, args, out_dir: Path, run_dir: 
             bm = render_gray(page, args.dpi)
             layer = text_layer(page, bm)
             text_chars += sum(1 for c in layer.text if not c.isspace())
-            words, confs = ocr(bitmap_bytes(bm), bm.width, bm.height, args.dpi)
+            gray = bitmap_bytes(bm)
+            words, confs = ocr(gray, bm.width, bm.height, args.dpi)
             page_texts.append((layer, words))
             s_layer = detect_page(layer, year, terms_rx)
             s_words = detect_page(words, year, terms_rx)
@@ -601,9 +697,12 @@ def process_file(pos: int, src: Path, root: Path, args, out_dir: Path, run_dir: 
                 found_layer[sp.kind] = found_layer.get(sp.kind, 0) + 1
             for sp in _distinct(s_words):
                 found_ocr[sp.kind] = found_ocr.get(sp.kind, 0) + 1
-            low = sum(1 for c in confs if 0 <= c < OCR_LOW_CONFIDENCE)
-            if len(confs) >= 5 and low >= 0.1 * len(confs):
+            if low_confidence(confs):
                 flags.setdefault("ocr_low_confidence", []).append(i + 1)
+            # Ink that neither the text layer nor a confident OCR read covers was searched by
+            # nothing, and the leak check (the same OCR) cannot see it either.
+            if unread_marks(gray, bm.width, bm.height, args.dpi, read_boxes(layer, words, confs)):
+                flags.setdefault("marks_not_read", []).append(i + 1)
             letters = [c for c in layer.text + words.text if c.isalpha()]
             if letters and sum(1 for c in letters if ord(c) > 0x24F) >= 0.2 * len(letters):
                 flags.setdefault("text_outside_latin_script", []).append(i + 1)
