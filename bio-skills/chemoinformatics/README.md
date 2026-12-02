@@ -1,7 +1,7 @@
 # chemoinformatics
 
 ## Overview
-Computational chemistry for drug discovery covering molecular representations, standardization, conformer generation, descriptor calculation, similarity / shape / pharmacophore search, virtual screening (classical + ML), pose validation, free-energy calculations, QSAR, generative design, retrosynthesis, covalent inhibitor design, and PROTAC degrader design.
+Computational chemistry for drug discovery covering molecular representations, standardization, conformer generation, descriptor calculation, similarity / shape / pharmacophore search, virtual screening (classical + ML), pose validation, free-energy calculations, QSAR, generative design, retrosynthesis, covalent inhibitor design, PROTAC degrader design, docked pose interpretation, screen analysis, drug target assessment and drug landscape reports.
 
 **Tool type:** mixed | **Primary tools:** RDKit, AutoDock Vina, GNINA, ADMETlab 3.0, DiffDock-L, Boltz-2, REINVENT 4, AiZynthFinder, chemprop, OpenFE
 
@@ -28,6 +28,10 @@ Computational chemistry for drug discovery covering molecular representations, s
 | free-energy-calculations | OpenFE RBFE / ABFE; FEP+; MBAR/BAR; MM/GBSA endpoint |
 | covalent-design | Cys-selective warheads; GSH stability; DOCKovalent / HCovDock |
 | protac-degraders | E3 ligase choice; linker design; ternary complex prediction (PRosettaC, DeepTernary) |
+| ligand-docking-poses | Read docked or crystal poses as interaction profiles (PLIP), check them against known key contacts and controls, and report a pose with the checks it passed |
+| compound-screen-analysis | Reference actives from ChEMBL, decoy choice, ROC AUC, enrichment factor and BEDROC with intervals, hit triage and a hit-list report |
+| drug-target-assessment | Six-dimension evidence dossier for a drug target with sources, dates, grades, gaps and no composite score |
+| drug-landscape-report | Dated, sourced landscape of drugs and trials against a target, regulator-record rule for approval, fail-closed when a source is unreachable |
 
 ## Example Prompts
 - "Standardize my SMILES library using the ChEMBL pipeline and deduplicate"
@@ -40,6 +44,10 @@ Computational chemistry for drug discovery covering molecular representations, s
 - "Run OpenFE RBFE on 6-compound lead series; report cycle closure"
 - "Design covalent BTK inhibitor with acrylamide warhead and predict reactivity"
 - "Compute Boltz-2 affinity prediction for 1000 docking candidates"
+- "Do my top docked poses contact the hinge residues, and did redocking work?"
+- "How good was the enrichment of this screen, with intervals, and which hits should I follow?"
+- "Is this protein a workable drug target? Give me a sourced dossier with the gaps"
+- "Summarise what is in clinical development against this target, with the queries and dates"
 
 ## Requirements
 ```bash
@@ -62,3 +70,5 @@ conda install -c conda-forge openmm openff-toolkit gromacs
 - **clinical-databases** - Drug bioactivity / pharmacogenomics overlay
 
 Merged in 1.1.0: Datamol and MedChem library cleanup is in `molecular-standardization`, DeepChem-style workflows and benchmark, split and leakage checks are in `qsar-modeling`, and DiffDock-style pose prediction is in `ml-docking-rescoring`.
+
+Added in 1.2.0: `ligand-docking-poses`, `compound-screen-analysis`, `drug-target-assessment` and `drug-landscape-report`, adapted in new wording from OpenBioMed (Pharmolix, MIT) with Biorouter checks and four small Python scripts. They are research aids: they stop at "not retrieved" when a source cannot be read, take approval status only from regulator records, and give no clinical advice.
