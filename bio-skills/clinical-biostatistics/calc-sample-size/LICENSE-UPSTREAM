@@ -2,7 +2,7 @@ Upstream notice for this component. The bundle-level LICENSE-UPSTREAM lists ever
 
 Aperivue/medsci-skills (https://github.com/Aperivue/medsci-skills), commit 7e9d133, path skills/calc-sample-size
 
-Changes for Biorouter (version 1.1.1): SKILL.md maps /deidentify to phi-deidentification,
+Changes for Biorouter (version 1.2.0): SKILL.md maps /deidentify to phi-deidentification,
 and four files in references/ no longer point to an unshipped design-study guide. The
 upstream credit and licence below apply to the retained material.
 
