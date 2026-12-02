@@ -160,7 +160,7 @@ class GuardWiringTest(unittest.TestCase):
 
     def test_every_component_points_to_the_guard(self):
         components = self.components()
-        self.assertEqual(len(components), 17)
+        self.assertEqual(len(components), 18)
         for component in components:
             with self.subTest(component=component.name):
                 text = (component / "SKILL.md").read_text(encoding="utf-8")
