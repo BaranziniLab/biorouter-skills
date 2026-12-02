@@ -34,6 +34,15 @@ Ask your AI agent:
 
 > "Show top 10 markers for each cluster"
 
+### Checking labels and naming subclusters
+> "Check whether my cluster 3 label holds up and grade the evidence"
+
+> "Label every cell in this object and keep an evidence table"
+
+> "Compare each macrophage subcluster three ways and match the markers to a program"
+
+> "Name my T-cell subclusters from marker programs, with cautions"
+
 ### Visualization
 > "Create a dot plot of these marker genes"
 
