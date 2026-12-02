@@ -560,7 +560,7 @@ research-data-cleaning includes material from zirui-song/claude-skills (data-doc
 Copyright (c) 2026 Zirui Song, licensed under MIT.
 Credited to Zirui Song.
 
-pdf-pii-redaction, clinical-text-deidentification include material from BaranziniLab/biorouter-skills (phi-deidentification/scripts/safe_harbor.py, commit 76c41e64b7d9200bf9a765a0c8ab77661a9ac950), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
+pdf-pii-redaction includes material from BaranziniLab/biorouter-skills (phi-deidentification/scripts/safe_harbor.py, commit 76c41e64b7d9200bf9a765a0c8ab77661a9ac950), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
 Credited to Baranzini Lab (Wanjun Gu, UCSF).
 
 remote-compute-runs includes material from ai4s-research/open-science (runtime/skills/core/remote-compute, commit 44b66dda6742b7154feb5f71c5af09c8bbf5580d),
@@ -616,9 +616,6 @@ Credited to the Biomni Team.
 pdf-accessibility includes material from anitasrinivasan/ada-pdf-compliance (skills/ada-compliance/SKILL.md, skills/ada-compliance/references/compliance-checklist.md, skills/ada-compliance/scripts/pdf_accessibility_audit.py, skills/ada-compliance/scripts/pdf_metadata_fix.py, commit 698a26e2f018849f1d42484b799a95cecc0fe83f),
 Copyright (c) 2026 Anita Srinivasan, licensed under MIT.
 Credited to Anita Srinivasan; anitasrinivasan.
-
-clinical-text-deidentification includes material from BaranziniLab/biorouter-skills (pdf-pii-redaction/scripts/detect.py, commit 6dacfed13a2b8efdef6519c4c7e2f3b1bd87117f), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
-Credited to Baranzini Lab (Wanjun Gu, UCSF).
 
 researcher-profile-management includes material from cyanheads/orcid-mcp-server (skills/orcid-guide/SKILL.md, commit 16c6ab1f2cd3badff433563fe1e494fd042600d7),
 Copyright 2026 Casey Hand @cyanheads, licensed under Apache-2.0.

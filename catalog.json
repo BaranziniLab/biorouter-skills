@@ -60887,104 +60887,19 @@
       "kind": "skill",
       "category": "core",
       "path": "clinical-text-deidentification",
-      "version": "1.0.0",
-      "status": "active",
+      "version": "1.0.2",
+      "status": "retired",
       "aliases": [],
       "job": "clinical.free-text-deidentification",
-      "summary": "Replaces identifiers in clinical free text (notes, letters, reports, transcripts) with typed placeholders using a local script the agent never reads through, with an optional private key to restore them. Not certified de-identification.",
+      "summary": "Retired. Use your institution’s approved de-identification process for clinical free text.",
       "keywords": [
-        "clinical-text-deidentification",
-        "deidentification",
-        "de-identification",
-        "phi",
-        "free-text",
-        "clinical-notes",
-        "transcripts",
-        "pseudonymization",
-        "placeholders",
-        "privacy",
-        "hipaa",
-        "re-identification-risk"
+        "clinical-text-deidentification"
       ],
-      "invocation": "auto",
-      "distinct_from": [
-        {
-          "id": "phi-deidentification",
-          "boundary": "clinical-text-deidentification handles free text (notes, reports, transcripts) and keeps an optional private key; phi-deidentification de-identifies tables (CSV, TSV, Excel) under HIPAA Safe Harbor and can never keep free text"
-        },
-        {
-          "id": "pdf-pii-redaction",
-          "boundary": "clinical-text-deidentification handles free text (notes, reports, transcripts); pdf-pii-redaction removes identifiers from the pages of PDF files"
-        },
-        {
-          "id": "qualitative-thematic-analysis",
-          "boundary": "clinical-text-deidentification removes identifiers from interview and clinical transcripts first; qualitative-thematic-analysis codes and themes the placeholder copy"
-        },
-        {
-          "id": "social-science-text-as-data",
-          "boundary": "clinical-text-deidentification removes identifiers from text that names patients; social-science-text-as-data measures and models text corpora after that"
-        },
-        {
-          "id": "biomedical-imaging-pathology",
-          "boundary": "clinical-text-deidentification handles text; biomedical-imaging-pathology handles DICOM and pathology images, including their identifiers"
-        }
-      ],
+      "invocation": "user",
+      "distinct_from": [],
       "source": {
-        "origin": "ideas-derived",
-        "upstreams": [
-          {
-            "kind": "repository",
-            "repo": "BaranziniLab/biorouter-skills",
-            "display": "phi-deidentification",
-            "url": "https://github.com/BaranziniLab/biorouter-skills",
-            "path": "phi-deidentification/scripts/safe_harbor.py",
-            "ref": "main",
-            "commit": "76c41e64b7d9200bf9a765a0c8ab77661a9ac950",
-            "version": "1.0.2",
-            "licence": "Apache-2.0",
-            "copyright": "Copyright 2026 Baranzini Lab, University of California, San Francisco",
-            "copyright_note": null,
-            "credit": "Baranzini Lab (Wanjun Gu, UCSF)",
-            "people": [],
-            "use": [
-              "code"
-            ],
-            "what": "the identifier patterns, the date finder and the category words of phi-deidentification's safe_harbor.py, copied unchanged (the same text in versions 1.0.1 and 1.0.2) as this item's scripts/phi_patterns.py",
-            "files": [
-              "scripts/phi_patterns.py"
-            ],
-            "via": null,
-            "upstream_notice": false,
-            "owner": "lab",
-            "taken": "2026-12-01"
-          },
-          {
-            "kind": "repository",
-            "repo": "BaranziniLab/biorouter-skills",
-            "display": "pdf-pii-redaction",
-            "url": "https://github.com/BaranziniLab/biorouter-skills",
-            "path": "pdf-pii-redaction/scripts/detect.py",
-            "ref": "integration/skills-master-b1",
-            "commit": "6dacfed13a2b8efdef6519c4c7e2f3b1bd87117f",
-            "version": "1.0.0",
-            "licence": "Apache-2.0",
-            "copyright": "Copyright 2026 Baranzini Lab, University of California, San Francisco",
-            "copyright_note": null,
-            "credit": "Baranzini Lab (Wanjun Gu, UCSF)",
-            "people": [],
-            "use": [
-              "code"
-            ],
-            "what": "the way pdf-pii-redaction's detect.py applies phi-deidentification's patterns in the Scrubber's order and maps each replacement back to the original characters, rewritten for free text as this item's scripts/text_detect.py",
-            "files": [
-              "scripts/text_detect.py"
-            ],
-            "via": null,
-            "upstream_notice": false,
-            "owner": "lab",
-            "taken": "2026-12-01"
-          }
-        ],
+        "origin": "in-house",
+        "upstreams": [],
         "ideas_from": [
           {
             "kind": "repository",
@@ -60995,7 +60910,7 @@
             "what": "the reversible-map design of the confide anon, rehydrate, view, audit and annotate skills: typed placeholders, the same exact value getting the same placeholder, a structured key file that records the digest of the placeholder copy, and restoring only after a check that the key and the copy are a pair. The sentinel grammar, key schema, detectors, review page and every script here are new",
             "evidence": "0 shared six-word runs between the item's current files (SKILL.md, references, scripts, word lists and tests; not scripts/phi_patterns.py, the lab's own copied file) and the 17 confide files read (anon, rehydrate, view, audit and annotate SKILL.md and scripts, shared/confide_core.py, annotate assets and references, README.md; 23323 words read against 26196 here) at 6ad4025, measured on 2026-12-01",
             "version_read": "6ad40256007c8085389440616fb3bfdc63cdbe61",
-            "applies_to": "current",
+            "applies_to": "earlier",
             "people": [
               "Gleb Kalinin"
             ],
@@ -61019,22 +60934,32 @@
             "reason": "the detectors find almost no English names, addresses or ZIP codes, every non-pattern layer fails open silently, the model transport follows proxies and cloud tags, the red check re-runs the same detectors, and setup installs unpinned packages; none of that code or text is used, and no model layer, installer or red check is part of this skill"
           }
         ],
-        "changes": null,
-        "maintained_here": false
+        "changes": "Replaced the implementation with a retirement notice.",
+        "maintained_here": false,
+        "content_moved_to": null
       },
       "licence": "Apache-2.0",
       "notice_file": null,
       "release": {
         "tag": "skill-clinical-text-deidentification",
         "asset": "clinical-text-deidentification.zip",
-        "sha256": "18685d6014ff355db70e90f46326648ecc3de62e7503d80ddc438b2aa40ba505"
+        "sha256": null
       },
       "components": null,
       "history": [
         {
           "version": "1.0.0",
           "date": null,
-          "note": "initial Biorouter skill: free-text de-identification with phi-deidentification's identifier patterns, an English name and address detector with recall measured on invented text, no model layer, fail-closed layers, typed placeholders with a per-file tag, an optional private key outside the output and synced storage, a paired and digest-checked restore, a review page for the person, and a small-group screen for released tables"
+          "note": "initial Biorouter skill: free-text de-identification with phi-deidentification's identifier patterns, an English name and address detector with recall measured on invented text, no model layer, fail-closed layers, typed placeholders with a per-file tag, an optional private key outside the output and synced storage, a paired and digest-checked restore, a review page for the person, and a small-group screen for released tables",
+          "origin": "ideas-derived",
+          "licence": "Apache-2.0"
+        },
+        {
+          "version": "1.0.2",
+          "date": "2026-12-02",
+          "note": "Retirement notice only. Existing installations should be removed or replaced with this notice",
+          "origin": "in-house",
+          "licence": "Apache-2.0"
         }
       ],
       "contributors": [
@@ -61043,7 +60968,11 @@
           "affiliation": "Baranzini Lab, UCSF",
           "role": "curated it"
         }
-      ]
+      ],
+      "retired": {
+        "reason": "the tool can leave identifying information in clinical free text",
+        "guidance": "Stop using and remove any older installed copy. Treat text previously processed by the tool as potentially identifiable. For clinical notes, reports and transcripts, use your institution’s approved de-identification process. Use `phi-deidentification` from BAAM for supported structured clinical tables only."
+      }
     },
     {
       "id": "repo-sensitive-data-hygiene",
