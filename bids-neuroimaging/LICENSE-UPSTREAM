@@ -1,0 +1,36 @@
+Third-party notices for the Biorouter skill "bids-neuroimaging"
+============================================================
+
+SKILL.md and the scripts in this folder are Biorouter-original, Copyright 2026 Baranzini Lab,
+University of California, San Francisco, licensed under the Apache License, Version 2.0.
+
+The reference pages named below are adapted from the K-Dense Scientific Agent Skills library. Files not listed are Biorouter-original.
+
+- references/conversion.md, references/validation-and-querying.md, references/sidecar-fields.md,
+  references/derivatives-and-provenance.md, references/defacing-and-privacy.md, references/openneuro-deposit.md
+  Title: bids (Brain Imaging Data Structure skill), in Scientific Agent Skills
+  Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/c21d13b3cc2894680229ba9959a53281acb9200e/skills/bids
+  Author: Yaroslav Halchenko (skill author named in the source's front matter)
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  Copyright: the source states no copyright line of its own; the repository that carries it is Copyright (c) 2025 K-Dense Inc.
+  Changes: rewritten in Biorouter's words, reorganised into six reference pages and a SKILL.md, shortened, and extended with a
+  privacy and consent page, a pre-deposit checklist and an offline structural pre-check script written for Biorouter. The BIDS schema
+  snapshot, the list of BIDS Extension Proposals, the conversion-tool listings and the schema updater of the source were not taken.
+  The adaptation is made available under the same CC BY 4.0 licence for the reference pages named above; no endorsement by the
+  author or by K-Dense Inc. is implied.
+
+Attribution requested by upstream authors:
+  Scientific Agent Skills: Kassis, T., Agarwal, V., He, Y., Patel, D., and Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065.
+
+------------------------------------------------------------
+Creative Commons Attribution 4.0 International (applies to: the bids skill)
+------------------------------------------------------------
+
+Licence link: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt the material for any purpose, even commercially, under the following terms: you must give
+appropriate credit, provide a link to the licence, and indicate if changes were made. The statement of changes is above.
+You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+No additional restrictions: you may not apply legal terms or technological measures that legally restrict others from doing
+anything the licence permits.
