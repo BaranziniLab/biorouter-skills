@@ -89,7 +89,10 @@ export function stubFiles(row, catalog, { provenance = false } = {}) {
         : `${byId.get(use)?.display_name ?? use} (${use})`
       : null;
     description = `Retired: ${r.reason ?? 'this skill is no longer maintained'}.${useText ? ` Use ${useText} instead.` : ''}`;
-    body = [`# ${row.display_name} is retired`, '', `${r.reason ?? 'This skill is no longer maintained'}.`, ''];
+    // The reason reads after "Retired: " in the description, so it starts in lower
+    // case there; as the body's first sentence it starts with a capital.
+    const reasonText = r.reason ?? 'This skill is no longer maintained';
+    body = [`# ${row.display_name} is retired`, '', `${reasonText.charAt(0).toUpperCase()}${reasonText.slice(1)}.`, ''];
     if (use && use.startsWith('builtin:')) {
       const name = use.slice('builtin:'.length);
       body.push(
