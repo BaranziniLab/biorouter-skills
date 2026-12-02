@@ -1,4 +1,4 @@
-<!-- Added in 1.1.0 (story and structure track). Ideas from SNL-UCSB/paper-writing-skill (repository unreadable, ideas only) and yuan1z0825/nature-skills (Apache-2.0); see LICENSE-UPSTREAM. -->
+<!-- Added in 1.1.0 (story and structure track). Adapted in part from yuan1z0825/nature-skills (Apache-2.0); see LICENSE-UPSTREAM. -->
 # Structural revision
 
 Use this when a draft exists and the problem is shape, not wording. For sentence-level edits use
