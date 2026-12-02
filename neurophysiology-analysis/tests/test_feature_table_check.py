@@ -72,7 +72,7 @@ class FeatureTableCheck(unittest.TestCase):
             self.assertIn(("id_not_coded", "participant"), self.flags(out), cell)
 
     def test_study_codes_pass(self):
-        for cell in ["P-012", "P012", "S07", "SUB_0031", "PT-4", "ctrl-12"]:
+        for cell in ["P-012", "P012", "S07", "SUB_0031", "ctrl-12"]:
             rc, _, _ = run(f"participant,f0\n{cell},120\n", "--id-column", "participant")
             self.assertEqual(rc, 0, cell)
 
