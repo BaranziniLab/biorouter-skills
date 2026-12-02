@@ -1,6 +1,6 @@
 # BioSkills Index
 
-All 556 skills organized by category. Each link points to the SKILL.md within this bundle. The former reporting category now lives in the top-level `reporting` bundle of this repository.
+All 558 skills organized by category. Each link points to the SKILL.md within this bundle. The former reporting category now lives in the top-level `reporting` bundle of this repository.
 
 ## Alignment (7)
 _Multiple sequence alignment and pairwise alignment_
@@ -533,10 +533,11 @@ _Cross-modality data fusion_
 - [multi-omics-integration-pipeline](multi-omics-integration/multi-omics-integration-pipeline/SKILL.md) — Orchestrates VERTICAL bulk multi-omics integration (RNA + protein + methylation on the SAME samples) from harmonization to a validated result, routing to MOFA2 (shared factors), mixOmics/DIABLO (predictive signature), or SNF (patient subtypes).
 - [multi-omics-similarity-network](multi-omics-integration/similarity-network/SKILL.md) — Stratifies patients into multi-omics subtypes by building one patient-by-patient similarity network per omic, fusing them with SNF's cross-network diffusion, and spectral-clustering the fused graph - then defending the clusters with stability, survival separation, and replication.
 
-## Pathway Analysis (7)
+## Pathway Analysis (8)
 _GO/KEGG enrichment testing_
 
 - [pathway-enrichment-visualization](pathway-analysis/enrichment-visualization/SKILL.md) — Turns an enrichResult or gseaResult from clusterProfiler/enrichplot into a figure that collapses or shows gene-set redundancy, using dotplot, barplot, cnetplot, emapplot, treeplot, ridgeplot, gseaplot2, and upsetplot.
+- [pathway-gene-set-interpretation](pathway-analysis/gene-set-interpretation/SKILL.md) — Names what a small gene set does (a gene LIST of about 5 to 100 genes, such as a co-expression module, a screen hit list or a cluster marker set) and checks every claim in the write-up against database evidence before it is reported.
 - [pathway-go-enrichment](pathway-analysis/go-enrichment/SKILL.md) — Runs Gene Ontology over-representation analysis (ORA) on a gene LIST with clusterProfiler enrichGO, the one-sided hypergeometric/Fisher 2x2 test phyper(k-1, M, N-M, n, lower.tail=FALSE).
 - [pathway-gsea](pathway-analysis/gsea/SKILL.md) — Tests a ranked gene vector for coordinated expression shifts in GO, KEGG, Reactome, or MSigDB gene sets with clusterProfiler's gseGO, gseKEGG, gsePathway, and GSEA (fgseaMultilevel engine), and scores per-sample pathway activity with ssGSEA and GSVA.
 - [pathway-kegg-pathways](pathway-analysis/kegg-pathways/SKILL.md) — Tests gene lists, ranked vectors, and fold-change vectors against KEGG pathways and modules with clusterProfiler enrichKEGG/enrichMKEGG (ORA), gseKEGG (GSEA), and SPIA/graphite (signed-topology perturbation) in R.
@@ -564,7 +565,7 @@ _Evolutionary tree construction and analysis_
 - [phylo-tree-manipulation](phylogenetics/tree-manipulation/SKILL.md) — Edit phylogenetic tree structure with Biopython Bio.Phylo, and treat rooting as a separate statistical inference rather than a display choice.
 - [phylo-tree-visualization](phylogenetics/tree-visualization/SKILL.md) — Draw and export phylogenetic trees with Bio.Phylo plus matplotlib, and route rich figures to ggtree, ETE4, or iTOL.
 
-## Population Genetics (8)
+## Population Genetics (9)
 _GWAS and population structure analysis_
 
 - [population-genetics-association-testing](population-genetics/association-testing/SKILL.md) — Single-variant common-variant GWAS with plink2 --glm (linear/logistic, Firth) and the linear mixed models GEMMA, BOLT-LMM, SAIGE, regenie (SPA).
@@ -572,6 +573,7 @@ _GWAS and population structure analysis_
 - [population-genetics-plink-basics](population-genetics/plink-basics/SKILL.md) — Manages PLINK genotype filesets - format conversion (VCF, BED/BIM/FAM, PED/MAP, pgen/pvar/psam) and sample/variant QC (missingness, MAF, HWE, sex check, heterozygosity, KING relatedness) with PLINK 1.9 and 2.0.
 - [population-genetics-polygenic-risk](population-genetics/polygenic-risk/SKILL.md) — Constructs and validates polygenic risk scores using LDpred2-auto, SBayesRC, MegaPRS, PRS-CS, PROSPER, MUSSEL, BridgePRS, JointPRS, PRSmix, or PGS Catalog Calculator with ancestry-aware reference panels (HapMap3, UKB-LD), ancestry-conditional calibration, and PRS-RS reporting standards.
 - [population-genetics-population-structure](population-genetics/population-structure/SKILL.md) — Infers and describes population structure with PCA (plink2 --pca, smartpca/EIGENSOFT, FlashPCA2), model-based clustering (ADMIXTURE, fastSTRUCTURE), FST estimators (Weir-Cockerham vs Hudson), and f-statistics (f3/f4/D via AdmixTools/admixr), plus Python plotting of PCs and Q barplots.
+- [population-genetics-prs-reporting-gate](population-genetics/prs-reporting-gate/SKILL.md) — Decides what may be said about ONE already-computed polygenic score for ONE person, before any percentile is shown.
 - [population-genetics-rare-variant-association](population-genetics/rare-variant-association/SKILL.md) — Gene and region-based rare-variant aggregation - burden/collapsing, SKAT, SKAT-O, ACAT-V/ACAT-O, annotation-weighted STAAR - with regenie (--vc-tests), SAIGE-GENE+, and the SKAT R package.
 - [population-genetics-scikit-allel-analysis](population-genetics/scikit-allel-analysis/SKILL.md) — In-memory Python population genetics with scikit-allel - GenotypeArray/HaplotypeArray/AlleleCountsArray, diversity (pi, theta, Tajima's D), SFS, FST (Weir-Cockerham, Hudson, Patterson), f3/D admixture stats, LD pruning, PCA, and selection scans (iHS, XP-EHH, nSL, Garud H).
 - [population-genetics-selection-statistics](population-genetics/selection-statistics/SKILL.md) — Scans genomes for natural selection with SFS tests (Tajima's D, Fay & Wu H, Zeng E, SweepFinder2 CLR), haplotype tests (iHS, nSL, XP-EHH, Rsb, H12), and differentiation (FST, PBS) using scikit-allel, selscan, and SweepFinder2.
