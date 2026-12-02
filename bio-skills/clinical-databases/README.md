@@ -29,7 +29,7 @@ Tumour-wide analyses (mutational signatures, TMB, MSI) live in cancer-genomics, 
 - "Check this research array file before any pharmacogenomic call: format, build, no-calls, strand and coverage; show what is withheld"
 - "Filter trio exome to candidate Mendelian variants: rare grpmax FAF95 < 0.0001 + de novo + Exomiser hiPHIVE ranking"
 - "Cross-check ACMG SF v3.2 (Miller 2023; 81 genes including new CALM1/2/3) for incidental findings"
-- "For African-ancestry warfarin patient, apply IWPC algorithm explicitly INCLUDING CYP2C9 *5/*6/*8/*11 (COAG paradigmatic ancestry-algorithm failure)"
+- "Summarize how the IWPC warfarin algorithm performs in African-ancestry cohorts, including the role of CYP2C9 *5/*6/*8/*11 (COAG as the ancestry-algorithm failure example); research only, no individual dose"
 - "Apply Walker 2023 ClinGen Splicing Subgroup: SpliceAI DS_max + SpliceVault aberrant transcript prediction"
 
 ## Requirements

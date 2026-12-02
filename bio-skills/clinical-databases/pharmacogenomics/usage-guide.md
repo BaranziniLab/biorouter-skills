@@ -90,7 +90,7 @@ Tell the agent what to do:
 
 ### Warfarin Cross-Ancestry
 
-> "Apply IWPC warfarin algorithm explicitly INCLUDING CYP2C9 *5/*6/*8/*11 for this African-ancestry patient. Document COAG paradigmatic ancestry-algorithm failure rationale."
+> "For a research summary, describe how the IWPC warfarin algorithm performs in African-ancestry cohorts, including the role of CYP2C9 *5/*6/*8/*11, and document why COAG is the paradigmatic ancestry-algorithm failure. Do not compute a dose for any person."
 
 ## What the Agent Will Do
 
@@ -101,7 +101,7 @@ Tell the agent what to do:
 4. Apply CPIC DPYD activity-score framework (not single-variant logic), scoring both alleles and keeping phase; report a group, never a dose.
 5. Pair TPMT + NUDT15 for thiopurines; apply Maillard 2026 compound-IM dosing.
 6. Require 4-field HLA resolution for PGx screening; distinguish risk-allele from non-risk family members.
-7. For African-ancestry warfarin, explicitly include CYP2C9 *5/*6/*8/*11; document COAG failure rationale.
+7. For African-ancestry warfarin cohorts, explicitly include CYP2C9 *5/*6/*8/*11 in the research summary and document the COAG failure rationale; never produce an individual dose.
 8. Cite both CPIC and DPWG when they disagree.
 
 ## Tips
