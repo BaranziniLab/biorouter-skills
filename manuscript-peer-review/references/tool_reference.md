@@ -194,6 +194,50 @@ The linter flags:
 
 Lexical lint has false positives and false negatives. Human review remains required.
 
+## Finding anchor check (simulated panel)
+
+```bash
+python3 -I "$SKILL_DIR/scripts/check_finding_anchors.py" panel-findings.json manuscript.txt \
+  --quote-match-dir "<installed claim-evidence-integrity folder>/scripts"
+```
+
+`$SKILL_DIR` is the installed manuscript-peer-review folder. The command is run with `-I`; the script
+needs nothing from its own folder, and it sets `dont_write_bytecode`, so it writes nothing into either skill.
+`--quote-match-dir` must be an absolute path to a real folder (not a link) that holds the claim-evidence-integrity
+skill's `_quote_match.py`. Confirm that folder is the installed skill before you run the command: the script loads that file's
+code in order to grade quotes. If the file is missing or does not load, the script stops with exit 2 and
+grades nothing.
+
+Inputs: a findings JSON file (at most 4 MiB, duplicate keys refused) and the manuscript as UTF-8 text or
+Markdown (extract it locally first; this tool has no PDF reader). Neither input may be a link.
+
+Findings file, schema `panel-findings/1`:
+
+- Top level: `schema`, `simulated` (must be `true`), `manuscript_version` (a label), `findings` (a list, which may be
+  empty; there is no quota).
+- Each finding: `id` (unique), `kind` (`evidence`, `missing_reference`, `question`, `other`), `severity`
+  (`critical`, `major`, `minor`), `severity_basis` (`decision_impact` or `field_norm`), `decision_impact`
+  (`invalidates_central_claim` for critical, `limits_central_claim` for major, `limits_secondary_claim` or `local_fix`
+  for minor), and 1 to 10 `anchors`.
+- Anchor: `type` (`quote`, `table`, `figure`, `equation`, `supplement`, `not_reported`) and `location`. A `quote`
+  anchor also carries `quote`, the manuscript's own words, at least four words and at most 1,000 characters.
+- `field_norm_source` is required when `severity_basis` is `field_norm`; without it the finding is flagged for downgrade.
+  A field-norm finding cannot be critical.
+- A `missing_reference` finding cannot be critical and needs `reference_check` with a `manuscript_version` equal to
+  the top-level one and an ISO `checked_on` date.
+
+Quote grades come from the quote matcher: `EXACT` and `INTERLEAVED` (the text is there and the extraction is
+dirty) pass; `PARTIAL` is unresolved and a human looks; `ABSENT` means the quote is not in the manuscript text.
+
+Output is JSON on standard output with finding ids, anchor positions, grades and contract rule ids. It never
+prints a quote, a title or manuscript text. There is no `-o` option; redirect the output only to a place the
+review policy allows.
+
+Exit codes: `0` all checks passed; `1` at least one contract issue, a `PARTIAL` or an `ABSENT` quote; `2` a usage
+or input error (including a matcher folder that cannot be used).
+
+A passing check says the quotes are in the text and the contract is met. It does not say the finding is right.
+
 ## Private output examples
 
 All JSON-reporting CLIs accept:

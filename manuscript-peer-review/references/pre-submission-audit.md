@@ -45,6 +45,10 @@ more than three MAJOR means ready only after another revision round; no BLOCKING
 means ready once each MAJOR has a stated fix or an honest limitation. The counts come from the board.
 Count them by reading the board, or with a script the person runs; never estimate a total.
 
+If the person also ran the optional kill argument (`kill-argument.md`), a verdict of "blocks" there withholds a
+favourable signal here whatever the board counts say, because it names a point the manuscript does not answer.
+The kill argument and its verdict are labelled simulated; they add no BLOCKING count of their own.
+
 ## Weight the checks by study type
 
 Spend the effort where reviewers of this kind of paper look first.
