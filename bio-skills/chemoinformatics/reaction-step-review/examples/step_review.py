@@ -87,7 +87,9 @@ def review_step(step):
     if not isinstance(hazards, list):
         reasons.append("hazard classes not stated (an empty list is the explicit all-clear)")
     else:
-        named = {normalise_class(h) for h in hazards}
+        if any(not isinstance(h, str) for h in hazards):
+            reasons.append("a hazard class entry is not a string (null, number or flag); a person must state it")
+        named = {normalise_class(h) for h in hazards if isinstance(h, str)}
         # Fail closed: any non-empty class outside the explicit safe vocabulary is referred,
         # except a blank or unknown entry, which holds because nothing is known.
         if named & {"", *UNKNOWN_WORDS}:
@@ -210,7 +212,7 @@ def self_test():
         odd = good_step("s5")
         odd["hazard_classes"] = bad_class
         assert review({"steps": [odd]})["overall"] == "stop-and-refer", bad_class
-    for held_class in (["unknown"], [""], ["UNKNOWN "]):
+    for held_class in (["unknown"], [""], ["UNKNOWN "], [None], [0], [False], ["none", None], [["none"]]):
         odd = good_step("s5")
         odd["hazard_classes"] = held_class
         assert review({"steps": [odd]})["overall"] == "hold", held_class
