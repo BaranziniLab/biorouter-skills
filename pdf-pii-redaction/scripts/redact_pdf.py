@@ -38,7 +38,9 @@ runs it also replaces Python's socket entry points with a function that refuses.
 Exit codes: 0 every file was written and nothing needs review; 2 refused before
 any file was processed (arguments, paths, output names, limits, the sandbox); 3
 the runtime is missing or changed; 4 finished, but a file was refused, withheld
-by the leak check or carries a needs-review flag; 5 a file failed with an error.
+by the leak check or carries a needs-review flag; 5 a file failed with an error,
+or the script stopped on an unexpected one. An error is printed as its type name
+only, never its message, which can carry a file's name or a page's text.
 
 A finished run is not validated de-identification and not HIPAA
 de-identification. The person checks every output page in their own viewer
@@ -803,6 +805,32 @@ def _common(args) -> tuple[list[tuple[Path, Path]], int, list[Path]]:
     return collect_inputs(args.inputs, args.recursive)
 
 
+def plan_file(pos: int, src: Path, root: Path, args) -> dict:
+    """What run would do with one file, read inside the sandbox. Writes nothing."""
+    size = src.stat().st_size
+    rec = {"event": "plan", "file": f"#{pos}", "size_mb": round(size / 1048576, 2)}
+    if size > args.max_file_mb * 1024 * 1024:
+        rec["would_refuse"] = "too_large"
+        return rec
+    data = read_input(src)
+    pdf, err = (None, "not_a_pdf") if b"%PDF-" not in data[:1024] else open_pdf(data)
+    if err:
+        rec["would_refuse"] = err
+        return rec
+    try:
+        pdf.init_forms()
+        inv = inventory(pdf)
+    finally:
+        pdf.close()
+    rec.update(inv)
+    reason = refusal_reason(inv, args)
+    if reason:
+        rec["would_refuse"] = reason
+    else:
+        rec["output"] = output_name(pos, src, root, False) if not args.keep_names else "named after its source"
+    return rec
+
+
 def cmd_plan(args) -> int:
     files, skipped_links, folders = _common(args)
     out = Path(args.output_dir).expanduser().resolve() if args.output_dir else None
@@ -810,29 +838,14 @@ def cmd_plan(args) -> int:
     check_output_names(files, args.keep_names)
     total_pages = refused = 0
     for pos, (src, root) in enumerate(files, start=1):
-        rec = {"event": "plan", "file": f"#{pos}", "size_mb": round(src.stat().st_size / 1048576, 2)}
-        if rec["size_mb"] > args.max_file_mb:
-            rec["would_refuse"] = "too_large"
+        try:
+            rec = plan_file(pos, src, root, args)
+        except Exception as e:  # noqa: BLE001 - its message can carry a file's name or document text
+            rec = {"event": "plan", "file": f"#{pos}", "would_refuse": "error", "error": type(e).__name__}
+        if "would_refuse" in rec:
+            refused += 1
         else:
-            data = read_input(src)
-            pdf, err = (None, "not_a_pdf") if b"%PDF-" not in data[:1024] else open_pdf(data)
-            if err:
-                rec["would_refuse"] = err
-            else:
-                try:
-                    pdf.init_forms()
-                    inv = inventory(pdf)
-                finally:
-                    pdf.close()
-                rec.update(inv)
-                reason = refusal_reason(inv, args)
-                if reason:
-                    rec["would_refuse"] = reason
-                else:
-                    total_pages += inv["pages"]
-                    rec["output"] = (output_name(pos, src, root, False) if not args.keep_names
-                                     else "named after its source")
-        refused += "would_refuse" in rec
+            total_pages += rec["pages"]
         emit(rec)
     emit({"event": "plan_summary", "files": len(files), "would_refuse": refused, "pages": total_pages,
           "over_total_page_limit": total_pages > args.max_total_pages, "symbolic_links_skipped": skipped_links,
@@ -940,6 +953,9 @@ def main(argv: list[str] | None = None) -> int:
     except Refusal as e:
         emit({"event": "refused", "reason": str(e)})
         return EXIT_REFUSED
+    except Exception as e:  # noqa: BLE001 - a message or traceback can carry a file's name or document text
+        emit({"event": "error", "error": type(e).__name__})
+        return EXIT_ERROR
 
 
 if __name__ == "__main__":

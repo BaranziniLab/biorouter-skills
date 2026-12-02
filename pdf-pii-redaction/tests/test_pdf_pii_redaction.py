@@ -536,6 +536,83 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(self.file_record([dict(r, event="file") for r in records if r.get("event") == "plan"], 2)["would_refuse"],
                          "attachments")
 
+    # ------------------------------------------------------------ errors print a type name only
+
+    def test_plan_reports_an_unreadable_file_in_a_folder_by_position_only(self):
+        base = self.tmp / "plan-unreadable"
+        base.mkdir()
+        secret = base / "Jane Roe secret.pdf"  # sorts first, so it is #1
+        shutil.copyfile(self.fx / "clean.pdf", secret)
+        shutil.copyfile(self.fx / "clean.pdf", base / "a.pdf")
+        secret.chmod(0)
+        try:
+            if os.access(secret, os.R_OK):
+                self.skipTest("this account can read a file with no permissions")
+            p = subprocess.run([sys.executable, "-I", str(SCRIPTS / "redact_pdf.py"), "plan", str(base)],
+                               capture_output=True, text=True, timeout=600)
+        finally:
+            secret.chmod(0o600)
+        printed = (p.stdout + p.stderr).lower()
+        self.assertNotIn("jane", printed)
+        self.assertNotIn("secret", printed)
+        self.assertNotIn("traceback", printed)
+        records = [json.loads(line) for line in p.stdout.splitlines() if line.strip()]
+        plans = {r["file"]: r for r in records if r.get("event") == "plan"}
+        self.assertEqual(plans["#1"], {"event": "plan", "file": "#1", "would_refuse": "error", "error": "PermissionError"})
+        self.assertNotIn("would_refuse", plans["#2"])  # the next file is still planned
+        self.assertEqual((records[-1]["event"], records[-1]["would_refuse"], p.returncode), ("plan_summary", 1, 4))
+
+    def test_plan_reports_any_error_while_reading_a_file_by_its_type_only(self):
+        import redact_pdf
+
+        args = self._run_args([str(self.fx / "letter.pdf"), str(self.fx / "clean.pdf")], self.tmp / "plan-err-out",
+                              self.tmp / "plan-err-run", command="plan")
+        real, calls = redact_pdf.inventory, []
+
+        def failing_once(pdf):
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError("Patient: Jane Roe MRN: 4527832")  # a message that carries document text
+            return real(pdf)
+
+        redact_pdf.inventory = failing_once
+        out, err = io.StringIO(), io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = redact_pdf.cmd_plan(args)
+        finally:
+            redact_pdf.inventory = real
+        printed = (out.getvalue() + err.getvalue()).lower()
+        self.assertNotIn("jane", printed)
+        self.assertNotIn("4527832", printed)
+        records = [json.loads(line) for line in out.getvalue().splitlines()]
+        self.assertEqual(records[0], {"event": "plan", "file": "#1", "would_refuse": "error", "error": "RuntimeError"})
+        self.assertEqual((records[1]["file"], records[1].get("would_refuse"), records[1]["pages"]), ("#2", None, 1))
+        self.assertEqual((records[-1]["would_refuse"], records[-1]["pages"], code), (1, 1, 4))
+        self.assertFalse((self.tmp / "plan-err-out").exists())
+
+    def test_an_unexpected_error_outside_a_file_prints_its_type_only(self):
+        import redact_pdf
+
+        def failing_collect(*_a, **_k):
+            raise PermissionError(13, "Permission denied", str(self.tmp / "in" / "Jane Roe secret.pdf"))
+
+        saved = redact_pdf.collect_inputs
+        redact_pdf.collect_inputs = failing_collect
+        try:
+            for command in (["plan", str(self.tmp / "in")],
+                            ["run", str(self.tmp / "in"), "--output-dir", str(self.tmp / "unexpected-out")]):
+                out, err = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    code = redact_pdf.main([*command, "--allow-no-os-sandbox"])
+                self.assertEqual(code, 5, command)
+                self.assertEqual([json.loads(line) for line in out.getvalue().splitlines()],
+                                 [{"event": "error", "error": "PermissionError"}], command)
+                self.assertEqual(err.getvalue(), "", command)
+        finally:
+            redact_pdf.collect_inputs = saved
+        self.assertFalse((self.tmp / "unexpected-out").exists())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
