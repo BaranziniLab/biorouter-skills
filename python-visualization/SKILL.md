@@ -9,7 +9,7 @@ metadata:
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/scientific-visualization@ec59a29a03d5c40f73ab40878df04860bc00e876"
   upstream_version: "1.4"
-  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 3 more."
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 4 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 

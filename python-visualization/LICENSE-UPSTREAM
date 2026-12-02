@@ -92,7 +92,7 @@ Copyright 2026 Synthetic Sciences
 This product includes software developed at Synthetic Sciences.
 Licensed under the Apache License, Version 2.0.
 
-The skill's own front matter says "license: MIT" and "adapted-from: alphaXiv OpenResearch orx-figures (MIT)". The alphaXiv/OpenResearch repository's LICENSE (commit e9b80a661ef260729816b3e2675f2143f64ffa34) is the MIT License with the line "Copyright (c) 2026 alphaXiv". Biorouter has not taken any file from alphaXiv directly; the notice is kept here because the OpenScience files carry that lineage.
+The skill's own front matter says "license: MIT" and "adapted-from: alphaXiv OpenResearch orx-figures (MIT)". The alphaXiv/OpenResearch repository's LICENSE (commit e9b80a661ef260729816b3e2675f2143f64ffa34) is the MIT License with the line "Copyright (c) 2026 alphaXiv". Biorouter has not taken any file from the alphaXiv repository directly, but the helpers kept in scripts/figure_recipes.py descend from alphaXiv's orx_figstyle.py through OpenScience's figstyle.py, which says it is adapted from it. alphaXiv is therefore credited as a source of this item (reached through OpenScience), and its MIT notice is reproduced here.
 
 MIT License
 

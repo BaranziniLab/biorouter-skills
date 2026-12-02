@@ -68,14 +68,18 @@ def _color(value: Any) -> str | None:
         return None
 
 
-def _errorbar_sizes(container: Any, limit: int, centers: dict[float, float] | None = None) -> dict[str, Any]:
+def _errorbar_sizes(container: Any, limit: int, centers: list[tuple[float, float]] | None = None) -> dict[str, Any]:
     """Error sizes per point, matched to points by position, not by list index.
 
     Matplotlib leaves an empty segment for a point it could not draw (NaN), and
     an error bar drawn with ``fmt="none"`` has no data line. The centre of each
     segment is taken from the data line when there is one, else from a bar at
     the same position (``centers``); with neither, the segment's own ends are
-    reported and no size is claimed.
+    reported and no size is claimed. Matplotlib draws one segment per data
+    point in order, so when the counts agree the k-th segment belongs to the
+    k-th point even if two points share a position; only when the counts differ
+    is a point found by position, and a position shared by points with
+    different centres is then left without a size.
     """
     out: dict[str, Any] = {}
     data_line = container.lines[0]
@@ -103,12 +107,22 @@ def _errorbar_sizes(container: Any, limit: int, centers: dict[float, float] | No
             where = float(seg[0][fixed])
             lo, hi = sorted((float(seg[0][axis]), float(seg[1][axis])))
             center = None
-            for k, value in enumerate(across):
-                if k < len(along) and _same(value, where):
-                    center = along[k]
-                    break
+            index = len(position)
+            if len(across) == len(segments) and len(along) == len(segments):
+                if _same(across[index], where):
+                    center = along[index]
+            else:
+                found = [along[k] for k, value in enumerate(across)
+                         if k < len(along) and _same(value, where)]
+                if found and all(_same(c, found[0]) for c in found):
+                    center = found[0]
             if center is None and centers is not None and vertical:
-                center = next((c for pos, c in centers.items() if _same(pos, where)), None)
+                if len(centers) == len(segments) and _same(centers[index][0], where):
+                    center = centers[index][1]
+                else:
+                    found = [c for pos, c in centers if _same(pos, where)]
+                    if found and all(_same(c, found[0]) for c in found):
+                        center = found[0]
             position.append(_number(where))
             low_end.append(_number(lo))
             high_end.append(_number(hi))
@@ -202,11 +216,11 @@ def collect_facts(
                 })
             elif isinstance(container, mcont.ErrorbarContainer):
                 line = container.lines[0]
-                centers: dict[float, float] = {}
+                centers: list[tuple[float, float]] = []
                 for other in ax.containers:  # bar tops, for error bars drawn with fmt="none"
                     if isinstance(other, mcont.BarContainer) and other.orientation != "horizontal":
                         for p in other.patches:
-                            centers[p.get_x() + p.get_width() / 2] = p.get_y() + p.get_height()
+                            centers.append((p.get_x() + p.get_width() / 2, p.get_y() + p.get_height()))
                 item = {"kind": "errorbar", "label": label}
                 if line is not None:
                     in_container.add(id(line))

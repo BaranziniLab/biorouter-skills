@@ -91,7 +91,7 @@ print([round(a, 3) for a in aucs])
 
 Predicted against measured, both axes in the same units with identical limits, a 1:1 identity line and the metrics computed in the script, not typed.
 
-- Report error in the units of the measurement (RMSE or mean absolute error), the bias (mean of prediction minus measurement) and the calibration slope. Give R² only with its definition (here 1 minus SSres over SStot, which can be negative for a poor model) and n.
+- Report error in the units of the measurement (RMSE or mean absolute error), the bias (mean of prediction minus measurement) and the calibration slope (the slope of the measurement regressed on the prediction; 1 means the predictions are neither too spread out nor too compressed, and the reverse regression gives a different number). Give R² only with its definition (here 1 minus SSres over SStot, which can be negative for a poor model) and n.
 - A fitted regression line is not the identity line. Draw the identity line always; add a fitted line only when the slope is the point.
 - With thousands of points, use a rasterized scatter with transparency or a hexbin with a labelled count scale, and keep text and axes as vectors.
 - Do not use the training data for a parity plot unless the caption says that is what it is.
@@ -105,7 +105,7 @@ pred = 0.9 * truth + 1.0 + rng.normal(0, 1.5, size=400)
 rmse = float(np.sqrt(np.mean((pred - truth) ** 2)))
 r2 = float(1 - np.sum((truth - pred) ** 2) / np.sum((truth - truth.mean()) ** 2))
 bias = float(np.mean(pred - truth))
-slope, intercept = np.polyfit(truth, pred, 1)        # calibration slope of pred on truth
+slope, intercept = np.polyfit(pred, truth, 1)        # calibration slope: measured regressed on predicted
 
 lo = float(min(truth.min(), pred.min()))
 hi = float(max(truth.max(), pred.max()))
