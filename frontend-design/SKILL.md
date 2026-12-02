@@ -5,8 +5,10 @@ license: Apache-2.0 AND MIT
 user-invocable: false
 metadata:
   version: "1.1.1"
-  origin: adapted
+  origin: "adapted"
   upstream: "anthropics/skills/skills/frontend-design@e4bb5d960d87126ff3b3a8af1a104b7db67560ba; Leonxlnx/taste-skill/skills/taste-skill@84ff339 (v2 single-file, as imported)"
+  credit: "Adapted from anthropics/skills by Anthropic (Apache-2.0) and 1 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from anthropics/skills skills/frontend-design/SKILL.md (Apache-2.0, commit e4bb5d9; identical to anthropics/claude-plugins-official plugins/frontend-design). The "Read the brief first" section and references/taste-rules.md are adapted from Leonxlnx/taste-skill (MIT). Maintenance edits of 2026-12-01 by the Baranzini Lab: a section on research and lab sites. Licences in LICENSE-UPSTREAM. -->

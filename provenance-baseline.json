@@ -274,27 +274,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:structural-economics-theory",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-economics-theory: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:arbor-optimization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "arbor-optimization: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:arbor-optimization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "arbor-optimization: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:anti-ai-writing",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -313,20 +292,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "develop-biorouter-extension: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:frontend-design",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "frontend-design: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:frontend-design",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "frontend-design: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -1790,20 +1755,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "scientific-python-development: python-scientific-documentation/SKILL.md declares license \"Apache-2.0 AND BSD-3-Clause\"; its component python-scientific-documentation says \"BSD-3-Clause\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:phi-deidentification",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "phi-deidentification: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:phi-deidentification",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "phi-deidentification: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV7",

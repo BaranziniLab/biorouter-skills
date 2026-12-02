@@ -5,8 +5,9 @@ user-invocable: true
 license: Apache-2.0
 metadata:
   version: "1.1.1"
-  origin: native
-  upstream: "none (native rewrite, no upstream text copied)"
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from Scientific Agent Skills (K-Dense Inc.)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Arbor Optimization
