@@ -1,10 +1,15 @@
-microscopy-image-analysis 1.0.0: upstream notices
+microscopy-image-analysis 1.1.0: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
 
 ========================================================================
-microscopy-image-analysis includes material from K-Dense-AI/scientific-agent-skills (skills/cellprofiler, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
-Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: renamed from cellprofiler; frontmatter rewritten for Biorouter; text kept.
+microscopy-image-analysis includes material from K-Dense-AI/scientific-agent-skills, Copyright (c) 2025 K-Dense Inc., licensed under MIT, from two folders:
+
+1. skills/cellprofiler, commit ec59a29a03d5c40f73ab40878df04860bc00e876. Changes: renamed from cellprofiler; frontmatter rewritten for Biorouter; text kept and moved from SKILL.md into references/cellprofiler-assay.md with link paths updated.
+2. skills/omero-integration, commit c21d13b3cc2894680229ba9959a53281acb9200e (version 1.6). Changes: condensed into references/omero-image-servers.md with the wording rewritten; its configuration check (scripts/validate_config.py and the needed parts of scripts/omero_common.py) merged into one script, scripts/omero_check_config.py, with its output rewritten.
+
+Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner as the source's CITATION.cff names them.
+Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
 
 MIT License
 

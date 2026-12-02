@@ -55,6 +55,10 @@ Pass `--journal` when the user or upstream skill indicated a target journal; the
 - `1` -- findings present; JSON report on stdout. Surface them in the Programmatic findings section.
 - `2` -- script error (missing dependency, malformed input, timeout, internal exception). The JSON may be empty or incomplete. Do **not** treat as "no findings." Mark the affected section as `unavailable (script error)` and cover it with VLM judgment instead.
 
+`scripts/semantic_checks.py` (spelling, colour-state, caption-groups, limits) follows the same contract and adds one code: `3` means the check could not run (for example no word list for spelling). Report `3` as "not run", never as a pass.
+
+Journal minimums come from `references/journal-specs.json`, the one data file figure-qa owns; when a script and a prose table disagree, the file decides until the journal's author guide says otherwise.
+
 Capture stderr alongside stdout so the error message is preserved:
 ```bash
 "$@" > /tmp/report.json 2> /tmp/report-err.txt; RC=$?
@@ -99,7 +103,7 @@ uv run --with pillow --with pytesseract \
 uv run python "$SCRIPTS_DIR/check_plot_script.py" path/to/plot.py \
     --journal nature > /tmp/plotscript-report.json 2> /tmp/plotscript-err.txt
 ```
-Static AST analysis, no execution. Surface any `library_recommendation` as a suggestion, not a blocker. For `.ipynb`, extract code cells first:
+The script inspects source without executing it. Report `savefig_calls` as observations. An omitted option can come from Matplotlib settings or a keyword spread, and a dynamic argument requires runtime context. Opaque backgrounds suit many final figures. A tight bounding box can change the exported physical dimensions, so measure the rendered file against the target size and background requirements. Surface any `library_recommendation` as a suggestion. For `.ipynb`, extract code cells first:
 ```bash
 uv run --with nbformat python -c "import nbformat,sys; nb=nbformat.read(sys.argv[1],as_version=4); print('\n'.join(c.source for c in nb.cells if c.cell_type=='code'))" notebook.ipynb > /tmp/extracted.py
 uv run python "$SCRIPTS_DIR/check_plot_script.py" /tmp/extracted.py --journal nature > /tmp/plotscript-report.json
@@ -219,7 +223,7 @@ Fill `action` and `hint` for each finding from this table, and use it to choose 
 - Invoked on `examples/out/figure.svg` from scientific-figure: run the SVG branch; all fonts pass; palette compliance not measured (no `--palette`); VLM scores 4-5 across the board; status `ship`.
 - Invoked on a transparent-icons output `brain.png` with `--expect-transparent`: run the raster branch; transparent corners 2/4 with the `threshold` method; note the threshold limitation and suggest `--transparency-method birefnet`; add VLM judgment of the icon itself.
 - Invoked on an ai-full-figure output that requested `--text panel-letter:top-left:"A"`: run the raster branch's text check with `--expect-text "A"`; report a `text_missing` or `text_too_small` finding with `action` and `hint` filled from the table if it fails, or an empty `findings` text row if it passes.
-- Invoked on `plot.py` with `font.size: 7`: run the plot-script branch; report the rcParam font sizes against the journal minimum; flag `savefig_missing_bbox_inches` if applicable; surface a `library_recommendation` if the script uses matplotlib for a chart type better served by another library.
+- Invoked on `plot.py` with `font.size: 7`: run the plot-script branch; report the rcParam font sizes against the journal minimum; record the visible export settings and check the actual dimensions after rendering; surface a `library_recommendation` if the script uses matplotlib for a chart type better served by another library.
 
 ## Constraints
 

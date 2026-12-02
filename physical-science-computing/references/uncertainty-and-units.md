@@ -1,6 +1,6 @@
 <!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills, skills/uncertainty-and-units/SKILL.md at commit ec59a29a03d5 (upstream skill version 1.3, last reviewed upstream 2026-10-01).
      Licence: MIT; see LICENSE-UPSTREAM at the skill root. Changes: upstream
-     frontmatter replaced by this note; sections removed: Citing Scientific Agent Skills; relative paths
+     frontmatter replaced by this note; sections removed: the vendor self-citation section; relative paths
      rewritten to start at the skill root. -->
 
 > Upstream: K-Dense-AI/scientific-agent-skills (`skills/uncertainty-and-units`), MIT. Paths in this guide are relative to the skill folder.
@@ -184,6 +184,8 @@ GUM factor only, not MC sampling. A small-sample t input needs a separate justif
 
 The expression is parsed into an abstract syntax tree and reduced by an explicit walk
 over `+ - * / **` and a fixed list of functions. It is never compiled or executed.
+Exponents must be numeric literals from `-64` through `64`, optionally with a leading
+sign. Each power must have a base and exponent that contain no other power.
 
 The report gives the estimate, `u_c`, sensitivity coefficients, the budget in percent,
 effective degrees of freedom, `k`, `U`, both Monte Carlo coverage intervals, and the

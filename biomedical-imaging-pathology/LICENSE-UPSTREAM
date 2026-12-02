@@ -11,6 +11,8 @@ removed, and its relative paths were rewritten to start at the skill root. Other
 files were copied unchanged unless a line below says otherwise. Files listed as
 excluded were not copied.
 
+Changes: Version 1.1.1 rewords the source-change note at the top of 3 reference guides; no upstream text changes.
+
 - references/pydicom.md and references/pydicom/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/pydicom
   Licence: MIT
@@ -30,6 +32,7 @@ excluded were not copied.
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/histolab
   Licence: Apache-2.0
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under Apache-2.0; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 Attribution requested by upstream authors:
   Scientific Agent Skills: Kassis, T., Agarwal, V., He, Y., Patel, D., and Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065.
@@ -218,7 +221,7 @@ Copyright (c) 2025 K-Dense Inc.
    END OF TERMS AND CONDITIONS
 
 ------------------------------------------------------------
-MIT licence (applies to: imaging-data-commons, pathml, pydicom)
+MIT licence (K-Dense Scientific Agent Skills repository; covers K-Dense's text in every entry above and applies in full to: imaging-data-commons, pathml, pydicom)
 ------------------------------------------------------------
 
 Copyright (c) 2025 K-Dense Inc.

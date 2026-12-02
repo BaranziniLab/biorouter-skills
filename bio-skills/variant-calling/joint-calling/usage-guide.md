@@ -173,9 +173,9 @@ gatk VariantFiltration \
 
 ## Related Skills
 
-- variant-calling/gatk-variant-calling - Single-sample calling and per-sample gVCF generation
+- variant-calling/variant-calling-gatk-workflow - Single-sample calling and per-sample gVCF generation
 - variant-calling/filtering-best-practices - VQSR/VETS and hard filtering details
 - variant-calling/deepvariant - DeepVariant + GLnexus alternative joint calling
-- variant-calling/vcf-manipulation - Merge/subset semantics vs joint genotyping
-- variant-calling/vcf-basics - Genotype-field grammar (`./.` vs `0/0`)
+- variant-calling/variant-calling-vcf-manipulation - Merge/subset semantics vs joint genotyping
+- variant-calling/variant-calling-vcf-basics - Genotype-field grammar (`./.` vs `0/0`)
 - population-genetics/plink-basics - Population analysis of joint calls

@@ -1,13 +1,16 @@
 ---
 name: immunoinformatics-neoantigen-prediction
 description: Identify tumor neoantigens from somatic variants with pVACtools (pVACseq/pVACfuse/pVACbind/pVACvector/pVACview) for personalized cancer vaccines and checkpoint biomarkers. Encodes the field's hard truth that binding prediction is the easy, near-solved part and single-digit-percent PPV lives downstream — so it centers clonality/CCF, HLA LOH (the silent invalidator), expression, proximal-variant phasing, agretopicity/foreignness quality, and the predicted->presented->immunogenic validation tiers. Use when nominating vaccine targets, ranking neoantigens, or building a tumor-to-candidate pipeline. Binding details in mhc-binding-prediction; ranking in immunogenicity-scoring.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: pVACtools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -181,7 +184,7 @@ def drop_lost_allele_candidates(df, lost_alleles, allele_col='HLA Allele'):
 - immunoinformatics/mhc-binding-prediction - the binding step (the solved, low-leverage part); EL abundance bias bites here
 - immunoinformatics/mhc-class-ii-prediction - class II neoantigens for CD4 help (compounded uncertainty)
 - immunoinformatics/immunogenicity-scoring - quality ranking (DAI, foreignness, dissimilarity) of the candidate list
-- clinical-databases/hla-typing - the genotype substrate; wrong calls poison everything
-- clinical-databases/somatic-signatures - clonal neoantigen burden predicts ICI response (McGranahan 2016)
-- variant-calling/variant-calling - upstream somatic SNV/indel calls
+- immunoinformatics/hla-typing - the genotype substrate; wrong calls poison everything
+- cancer-genomics/somatic-signatures - clonal neoantigen burden predicts ICI response (McGranahan 2016)
+- variant-calling/variant-calling-germline-calling - upstream somatic SNV/indel calls
 - workflows/neoantigen-pipeline - the end-to-end orchestration

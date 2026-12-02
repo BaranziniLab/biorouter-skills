@@ -1,13 +1,16 @@
 ---
 name: multi-omics-mofa-integration
 description: Discovers shared and view-specific latent factors across bulk multi-omics blocks (RNA-seq, proteomics, methylation) on a common sample axis with MOFA2's unsupervised Bayesian group factor model, then attributes per-view variance explained and interprets signed factor weights. Covers why a factor is an unsupervised axis of variance and not a pathway, why a factor that correlates with batch is a batch factor, why the per-view variance-explained table is the primary read-out rather than p-values, why raw counts in a Gaussian view make factor 1 the library-size factor, and why MOFA2 handles missing omics-per-sample natively. Use when integrating two or more bulk omics to find joint axes of variation, choosing factor count, labeling factors against metadata, or running enrichment on factor weights. For supervised discriminant integration see mixomics-analysis; for the method decision see integration-design; for single-cell see single-cell/multimodal-integration; for enrichment see pathway-analysis/gsea.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: MOFA2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -196,4 +199,4 @@ Multi-group MOFA (`group` in `create_mofa`) partitions samples so factor activit
 - single-cell/multimodal-integration - Single-cell MOFA+ (CITE-seq/Multiome) plumbing
 - pathway-analysis/gsea - Enrichment of factor weights (mechanics)
 - clinical-biostatistics/survival-analysis - Survival validation using factors as features
-- workflows/multi-omics-pipeline - End-to-end multi-omics integration pipeline
+- multi-omics-integration/multi-omics-integration-pipeline - End-to-end multi-omics integration pipeline

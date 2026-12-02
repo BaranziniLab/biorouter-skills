@@ -88,7 +88,9 @@ Controls may include:
 - secure enclaves;
 - expert review.
 
-There is no universal small-cell threshold that proves HIPAA de-identification. The table generator defaults to 11 only as a conservative operational safeguard and applies complementary suppression within a row. The data steward must select policy.
+There is no universal small-cell threshold that proves HIPAA de-identification. The table generator
+defaults to 11 as an operational safeguard and withholds the entire table when the threshold calls
+for suppression. The data steward must select policy.
 
 ## Template Status Values
 

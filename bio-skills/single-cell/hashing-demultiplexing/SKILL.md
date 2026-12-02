@@ -1,13 +1,16 @@
 ---
 name: single-cell-hashing-demultiplexing
 description: Assign cells to their sample of origin from cell or nucleus hashing (CITE-seq HTOs, MULTI-seq lipid/cholesterol tags, CellPlex CMOs) and call cross-sample doublets using Seurat HTODemux/MULTIseqDemux, hashsolo, demuxEM, GMM-Demux, and demuxmix. Use when assigning pooled hashed cells back to their sample, calling cross-sample doublets from HTO counts, choosing a demultiplexing method, deciding between hashtag and genetic demultiplexing, or rescuing an oversized Negative pile from weak HTO staining or ambient spillover.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Seurat
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -20,6 +23,18 @@ Before using code patterns, verify installed versions match. If versions differ:
 
 If code throws ImportError, AttributeError, or TypeError, introspect the installed
 package and adapt the example to match the actual API rather than retrying.
+
+## Untrusted HDF5 Input
+
+Written for Biorouter. Before reading an `.h5ad` or other HDF5 file you did not create, run the
+bundle's shared guard and stop if it refuses the file (see the data-io skill):
+
+```bash
+python3 -I "$SKILL_DIR/../data-io/scripts/check_hdf5_input.py" received.h5ad
+```
+
+`SKILL_DIR` is the absolute directory Biorouter lists for this skill. An HDF5 file can make the
+reader load other local files through external links, external storage or virtual datasets.
 
 # Hashtag Demultiplexing and Cross-Sample Doublet Calling
 

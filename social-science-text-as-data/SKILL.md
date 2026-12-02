@@ -2,18 +2,20 @@
 name: social-science-text-as-data
 description: Measure concepts in large text collections for social-science and health research, from corpus construction and preprocessing through dictionaries, supervised classifiers, topic models (STM, BERTopic), embeddings and text scaling to large language model annotation, with every measure validated against human-coded labels and its provenance kept. Use for coding speeches, news, social media, clinical or patient free text, open-ended survey answers or documents at scale, sentiment or stance, topic discovery, or checking whether an automated text measure is valid.
 user-invocable: true
-license: Apache-2.0
+license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: native
-  upstream: "none (native rewrite, no upstream text copied)"
+  version: "1.2.0"
+  origin: "adapted"
+  upstream: "wentorai/research-plugins@bf44b3cd web-scraping-ethics-guide (MIT, Wentor AI), rewritten for Biorouter for the corpus collection gate; the rest is native"
+  credit: "Adapted from research-plugins by Wentor AI (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Social Science Text as Data
 
 Text methods turn words into numbers, and the numbers are only as good as the evidence that they
 measure what the paper says they measure. This skill makes validation part of every pipeline.
-It is written for Biorouter and copies no upstream text; its traceability rules follow the same
+It is written for Biorouter; the corpus collection gate adapts MIT-licensed work (see `PROVENANCE.md` and `LICENSE-UPSTREAM`), and the rest copies no upstream text. Its traceability rules follow the same
 pattern as `claim-evidence-integrity`: every measured value points back to the text it came from.
 
 ## Define the measurement task
@@ -27,6 +29,14 @@ Write down, before any modelling:
   or prediction (which documents belong to a class).
 - **The corpus and its frame**: what population of texts it represents, how it was collected,
   what is missing (deleted posts, paywalled articles, non-English text), and the dates covered.
+
+## Corpus collection gate
+
+Before any text is collected from the web, a platform or an account, settle need, source, terms,
+access, people, law, load, storage and a written record, using `references/corpus-collection-gate.md`.
+The agent does not collect on its own initiative, does not work around a block or a login, and
+treats an unknown answer as a closed gate. Transcripts and interview text belong to
+`qualitative-thematic-analysis`, which routes them to de-identification before any model sees them.
 
 ## Choose the method
 

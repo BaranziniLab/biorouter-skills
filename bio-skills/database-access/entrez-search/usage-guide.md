@@ -13,9 +13,10 @@ pip install biopython
 Set the required Entrez identifiers globally:
 
 ```python
+import os
 from Bio import Entrez
-Entrez.email = 'researcher@institution.edu'
-Entrez.api_key = 'optional_api_key'  # raises rate from 3 to 10 req/sec
+Entrez.email = os.environ['NCBI_EMAIL']  # your own address; NCBI requires one
+Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit from 3 to 10 requests a second
 ```
 
 Get an API key at `https://www.ncbi.nlm.nih.gov/account/settings/`. Without it, the 3 req/sec ceiling makes any non-trivial workflow painful.

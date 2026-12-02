@@ -4,9 +4,11 @@ description: Build, simulate and run quantum circuits and quantum-system models 
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/qiskit, skills/cirq, skills/pennylane, skills/qutip)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (Apache-2.0, MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Quantum Scientific Computing
@@ -74,7 +76,7 @@ agreement for anything beyond a small test.
 - Run simulations with the Developer shell in an environment pinned to the versions each guide
   names (Qiskit, Cirq, PennyLane and QuTiP pin different NumPy and Python ranges; separate
   environments avoid conflicts).
-- Large classical simulations can run on Wynton through `ucsf-hpc`. Qiskit Aer has a GPU build;
+- Large classical simulations can run on UCSF CoreHPC (CHPC) through `ucsf-hpc`. Qiskit Aer has a GPU build;
   the general method for moving and benchmarking work on a GPU is in `gpu-compute-optimization`.
 - Units, constants and symbolic derivations around a model go through `physical-science-computing`.
 

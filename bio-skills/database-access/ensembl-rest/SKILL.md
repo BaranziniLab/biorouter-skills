@@ -1,13 +1,16 @@
 ---
 name: ensembl-rest
 description: Query the Ensembl REST API for gene/transcript/protein lookup, sequence retrieval, comparative genomics (Compara), variant effect prediction (VEP), regulatory features, and cross-species ortholog/paralog calls. Use when pulling Ensembl-native data (Ensembl Gene IDs, version-pinned releases, archive endpoints for reproducibility), gene/transcript/exon structure with stable IDs, or VEP for variant annotation. Encodes the 15 req/sec rate limit, archive (e110.rest.ensembl.org) for reproducibility, Ensembl divisions (vertebrates / plants / fungi / metazoa / bacteria), and the symbol-vs-ID stability problem.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: requests
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -109,7 +112,7 @@ Respect `Retry-After` header on HTTP 429. For >5,000 queries, switch to BioMart 
 
 ## VEP (Variant Effect Predictor)
 
-VEP via REST is the right call for ad hoc variant annotation. For batch variant annotation (>1000 variants), download VEP and run locally (`variant-calling/variant-annotation` skill).
+VEP via REST is the right call for ad hoc variant annotation. For batch variant annotation (>1000 variants), download VEP and run locally (`variant-calling/variant-calling-annotation` skill).
 
 REST modes:
 - `/vep/{species}/region/{region}/{allele}` — single variant by coordinate
@@ -117,6 +120,14 @@ REST modes:
 - `/vep/{species}/hgvs/{hgvs_notation}` — by HGVS notation
 
 VEP returns rich annotation: consequence (missense, synonymous, intron), SIFT/PolyPhen scores, gnomAD frequencies (if available), ClinVar significance.
+
+### Privacy: what leaves the machine
+
+Every VEP call (`vep_region`, `vep_hgvs`, `vep_id` in `examples/vep_annotation.py`) sends the variant coordinates and allele, the HGVS string or the rsID to `rest.ensembl.org`, a public web service run by a third party. A rare variant plus a request is identifying, so:
+
+- Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
+- Never send variants from a real person, trio, family or patient sample. Annotate those with a local VEP install on the VCF, on a private model.
+- The shipped functions refuse to run unless the call says `public_variants_confirmed=True`. That flag is a statement you make about the variants, not a switch to set to get past the error.
 
 ## Compara homology
 
@@ -203,14 +214,17 @@ for g in genes_in_region('human', '17:43000000-43200000'):
 
 **Reference (Ensembl REST release 110+):**
 ```python
-def vep_region(species, region, allele):
+def vep_region(species, region, allele, public_variants_confirmed=False):
+    # Sends the variant to rest.ensembl.org: public or synthetic variants only (see Privacy above)
+    if public_variants_confirmed is not True:
+        raise PermissionError('vep_region sends the variant to a public service; pass public_variants_confirmed=True only for synthetic or public variants')
     r = get_with_retry(f'{BASE}/vep/{species}/region/{region}/{allele}')
     return r.json()
 
 
 # BRCA1 missense variant in GRCh38 coordinates (rest.ensembl.org defaults to GRCh38);
 # for GRCh37 coords use https://grch37.rest.ensembl.org instead.
-results = vep_region('human', '17:43044295-43044295:1', 'A')
+results = vep_region('human', '17:43044295-43044295:1', 'A', public_variants_confirmed=True)  # a public textbook variant
 if results:
     for tc in results[0].get('transcript_consequences', [])[:5]:
         print(f'  {tc["gene_symbol"]:<8} {tc["consequence_terms"]}')
@@ -290,7 +304,7 @@ def ld_pairwise(species, var1, var2, population='1000GENOMES:phase_3:CEU'):
 - **Trigger:** VEP REST for 100K variants.
 - **Mechanism:** REST is per-variant; rate-limit makes this infeasible.
 - **Symptom:** Days-long runtime; many 429s.
-- **Fix:** Download VEP and run locally (`variant-calling/variant-annotation` skill); reserve REST for ad hoc <1K variants.
+- **Fix:** Download VEP and run locally (`variant-calling/variant-calling-annotation` skill); reserve REST for ad hoc <1K variants.
 
 ### Wrong species name
 - **Trigger:** Using `Homo_sapiens` instead of `human`, or arbitrary capitalization.
@@ -333,6 +347,6 @@ def ld_pairwise(species, var1, var2, population='1000GENOMES:phase_3:CEU'):
 - biomart-queries - Ensembl BioMart for bulk (>5K) ID mapping
 - ortholog-inference - Compara orthologs via Ensembl REST and other resources
 - uniprot-access - Cross-reference Ensembl IDs in UniProt entries
-- variant-calling/variant-annotation - Local VEP for bulk variant annotation
+- variant-calling/variant-calling-annotation - Local VEP for bulk variant annotation
 - ncbi-datasets-cli - NCBI alternative for genome / gene data
 - entrez-search - NCBI alternative for non-Ensembl queries

@@ -4,7 +4,7 @@ Biorouter's own additions and changes in this folder are licensed under the Apac
 
 ========================================================================
 manuscript-peer-review includes material from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
-Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; a Biorouter section appended.
+Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; the vendor self-citation section removed; a Biorouter section appended.
 
 MIT License
 

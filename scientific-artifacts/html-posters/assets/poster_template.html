@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster title</title>
+<!-- Written for Biorouter. Edit the @page size, the .poster size (same values) and the :root tokens.
+     Colours live only in :root. No inline styles. Rows use fr units, so columns end together;
+     a card whose text does not fit is clipped, and the measure gate reports that as a failure. -->
+<style>
+@page { size: 120cm 90cm; margin: 0; }
+:root {
+  --ink: #1f2933; --paper: #ffffff; --accent: #1f4e79; --highlight: #b8860b; --muted: #5b6770; --rule: #d5dae0;
+  --fs-body: 30pt; --fs-small: 22pt; --fs-head: 40pt; --fs-title: 90pt; --gap: 1.2cm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; }
+.poster { width: 120cm; height: 90cm; display: grid; grid-template-rows: 10cm 1fr 3cm; padding: 1.5cm; gap: var(--gap); }
+.banner { border-bottom: 0.3cm solid var(--accent); }
+.banner h1 { font: 700 var(--fs-title)/1.05 Helvetica, Arial, sans-serif; margin: 0; color: var(--accent); }
+.banner p { margin: 0.4cm 0 0; font-size: var(--fs-small); color: var(--muted); }
+.columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); min-height: 0; }
+.column { display: grid; grid-template-rows: 1fr 1fr; gap: var(--gap); min-height: 0; }
+.column.tall-first { grid-template-rows: 2fr 1fr; }
+.card { border: 2px solid var(--rule); border-top: 0.25cm solid var(--accent); padding: 0.8cm; overflow: hidden; min-height: 0; }
+.card h2 { font: 700 var(--fs-head)/1.1 Helvetica, Arial, sans-serif; margin: 0 0 0.5cm; color: var(--accent); }
+.card p, .card li { font-size: var(--fs-body); line-height: 1.3; margin: 0 0 0.3cm; }
+.card ul { margin: 0; padding-left: 1.2cm; }
+.card img { max-width: 100%; height: auto; display: block; }
+.card figcaption { font-size: var(--fs-small); color: var(--muted); }
+.key { color: var(--highlight); font-weight: 700; }
+.footer { border-top: 2px solid var(--rule); font-size: var(--fs-small); color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="banner">
+    <h1>Claim-first title that states the finding</h1>
+    <p>Authors, affiliations, contact. Venue and poster number.</p>
+  </header>
+  <main class="columns">
+    <section class="column tall-first" data-role="column">
+      <article class="card" data-role="card"><h2>Question</h2><p>One or two lines on why this matters.</p></article>
+      <article class="card" data-role="card"><h2>Method</h2><ul><li>Three short points at most.</li></ul></article>
+    </section>
+    <section class="column" data-role="column">
+      <article class="card" data-role="card"><h2>Result</h2>
+        <figure><img src="assets/figure1.png" data-source="paper" data-asset-id="fig1" alt="Describe the figure"><figcaption>Figure 1 caption copied from the paper.</figcaption></figure></article>
+      <article class="card" data-role="card"><h2>Result</h2>
+        <figure><img src="assets/figure2.png" data-source="paper" data-asset-id="fig2" alt="Describe the figure"><figcaption>Figure 2 caption copied from the paper.</figcaption></figure></article>
+    </section>
+    <section class="column" data-role="column">
+      <article class="card" data-role="card"><h2>Takeaways</h2><ul><li><span class="key">Headline number</span> and what it means.</li></ul></article>
+      <article class="card" data-role="card"><h2>Limits and next steps</h2><p>State the main limitation plainly.</p></article>
+    </section>
+  </main>
+  <footer class="footer" data-role="footer"><span>References, funding, data and code availability.</span><span>Paper link or QR code (made offline).</span></footer>
+</div>
+</body>
+</html>

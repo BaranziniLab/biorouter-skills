@@ -1,16 +1,18 @@
 ---
 name: long-read-splicing
-description: "Analyzes alternative splicing from PacBio Iso-Seq (HiFi, Kinnex/MAS-Iso-seq) and Oxford Nanopore (direct cDNA, direct RNA, R10.4.1+) long-read RNA-seq with full-isoform resolution. Tools include FLAIR (correct/collapse/quantify/diffSplice for PacBio + ONT), IsoQuant (de-novo or annotation-guided isoform discovery 2024 SOTA), Bambu (annotation-aware Bayesian discovery + quantification with Novel Discovery Rate), SQANTI3 (isoform classification: FSM/ISM/NIC/NNC + artifact flags), rMATS-long (event calling on long-read isoforms), and minimap2 (-ax splice:hq for HiFi; -ax splice -k14 for ONT cDNA; add -uf only for direct RNA or stranded cDNA preps). Solves microexon detection, recursive splicing, complex multi-exon isoforms, and DTU without transcript-quantification uncertainty. Use when short-read AS limitations (anchor length, complex isoforms, microexons, recursive splicing, transcript ambiguity) demand full-isoform resolution."
-license: Apache-2.0 AND MIT
+description: "Analyzes differential alternative splicing and isoform usage from PacBio Iso-Seq (HiFi, Kinnex/MAS-Iso-seq) and Oxford Nanopore (direct cDNA, direct RNA, R10.4.1+) long-read RNA-seq with full-isoform resolution. Tools: FLAIR (correct, collapse, quantify, diffSplice for PacBio and ONT), rMATS-long (event calling on long-read isoforms), DTU on long-read counts, single-cell long-read splicing, and minimap2 presets (-ax splice:hq for HiFi; -ax splice -k14 for ONT cDNA; add -uf only for direct RNA or stranded cDNA preps). Use when short-read splicing analysis is limited by anchor length, complex isoforms, microexons or recursive splicing. Full-length isoform discovery, IsoQuant and Bambu, and SQANTI3 classification and filtering are owned by long-read-sequencing/isoseq-analysis."
+license: MIT
 tool_type: mixed
 primary_tool: FLAIR
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
-
 
 ## Version Compatibility
 
@@ -27,6 +29,15 @@ package and adapt the example to match the actual API rather than retrying.
 # Long-Read Splicing Analysis
 
 Full-length long-read sequencing solves problems that short-read AS cannot: anchor-length-limited microexon detection, complex multi-exon isoform deconvolution, recursive splicing in long introns, and transcript-quantification uncertainty in DTU. The 2024-2026 transition: long-read is becoming the splicing default for high-resolution analysis.
+
+## Scope: Differential Splicing Here, Discovery in Long-Read Sequencing
+
+| Step | Component |
+|------|-----------|
+| Basecalling, alignment, full-length isoform discovery, SQANTI3 classification and filtering, isoform catalog | `long-read-sequencing/isoseq-analysis` |
+| Differential splicing and usage between conditions: FLAIR diffSplice, rMATS-long, DTU on long-read counts, single-cell long-read splicing, splicing QC | this component |
+
+Run discovery and filtering first; this component assumes a classified, filtered isoform table and does not re-derive it.
 
 ## When Long-Read Wins
 
@@ -142,100 +153,15 @@ FLAIR (Tang 2020 *Nat Commun*) handles ONT and PacBio with the same workflow. Ou
 
 ## IsoQuant for Discovery + Quantification
 
-**Goal:** De novo or annotation-guided isoform discovery and quantification with high precision.
-
-**Approach:** Run `isoquant.py` with reference + reads + data type; output is GTF + counts.
-
-```bash
-isoquant.py \
-    --reference reference.fa \
-    --genedb gencode.v45.annotation.gtf \
-    --fastq sample1.fastq.gz sample2.fastq.gz \
-    --data_type pacbio_ccs \
-    --output isoquant_output \
-    --threads 16 \
-    --model_construction_strategy default_pacbio
-```
-
-`--data_type` accepts `pacbio_ccs` (HiFi), `nanopore` (ONT), or `assembly`. As of v3.0+, `--genedb` is optional for de novo discovery. IsoQuant (Prjibelski 2023 *Nat Biotech*) is current SOTA for novel transcript reconstruction; pairs well with SQANTI3 for downstream classification.
-
-Memory requirement: >=64 GB for atlas-scale runs.
+Isoform discovery and quantification with IsoQuant is owned by `long-read-sequencing/isoseq-analysis` (`references/discovery-tools-isoquant-bambu-sqanti3.md`). Bring its annotated isoform table back here for differential splicing.
 
 ## Bambu for Annotation-Aware Discovery + Quantification
 
-**Goal:** Joint discovery and quantification with statistical filtering of novel isoforms.
-
-**Approach:** R Bioconductor package; takes BAM + reference annotation + genome; outputs ranged SE objects of known + novel transcripts.
-
-```r
-library(bambu)
-
-bam_files <- c('sample1.bam', 'sample2.bam', 'sample3.bam')
-genome <- 'reference.fa'
-gtf <- 'gencode.v45.annotation.gtf'
-
-bambuAnnotations <- prepareAnnotations(gtf)
-
-se <- bambu(
-    reads = bam_files,
-    annotations = bambuAnnotations,
-    genome = genome,
-    NDR = 0.1,
-    ncore = 8
-)
-
-writeBambuOutput(se, path = 'bambu_output/')
-
-tx_counts <- as.data.frame(assays(se)$counts)
-gene_counts <- transcriptToGeneExpression(se)
-```
-
-Bambu (Chen 2023 *Nat Methods* 20:1187-1195) uses **NDR** (Novel Discovery Rate) as a single, calibrated parameter replacing per-sample heuristics:
-
-| NDR | Interpretation |
-|-----|----------------|
-| 0.05 | Stringent; few novel transcripts; highest precision |
-| 0.1 | Balanced (default) |
-| 0.2-0.3 | Permissive; more novel discoveries; recall over precision |
-
-Excellent for combined discovery + quantification when statistical filtering matters.
+Annotation-aware discovery and quantification with Bambu, including the novel discovery rate, is owned by `long-read-sequencing/isoseq-analysis` (same reference file).
 
 ## SQANTI3 Classification
 
-**Goal:** Classify discovered isoforms relative to reference; flag artifacts (intra-priming, RT-switching).
-
-**Approach:** Run `sqanti3_qc.py` on the isoform GTF; review classification (FSM/ISM/NIC/NNC/antisense/genic/intergenic/fusion) and quality flags.
-
-```bash
-sqanti3_qc.py \
-    --isoforms isoforms.gtf \
-    --refGTF gencode.v45.annotation.gtf \
-    --refFasta reference.fa \
-    --output sqanti3_qc \
-    --aligner_choice minimap2 \
-    --CAGE_peak refTSS_v3.3_human_coordinate.hg38.bed \
-    --polyA_motif_list mouse_and_human.polyA_motif.txt \
-    --cpus 8
-
-sqanti3_filter.py rules \
-    --sqanti_class sqanti3_qc_classification.txt \
-    --filter_isoforms isoforms.fa \
-    --filter_gtf isoforms.gtf \
-    --output sqanti3_filtered
-```
-
-| SQANTI category | Meaning |
-|-----------------|---------|
-| FSM (Full Splice Match) | All junctions match reference |
-| ISM (Incomplete Splice Match) | Subset of reference junctions |
-| NIC (Novel In Catalog) | Novel combination of known junctions |
-| NNC (Novel Not in Catalog) | Contains novel junction |
-| Antisense | Overlaps gene on opposite strand |
-| Genic | Within gene but no junction match |
-| Intergenic | Between genes |
-| Fusion | Spans multiple genes |
-
-SQANTI3 (Pardo-Palacios 2024 *Nat Methods* 21:793-797) is the long-read isoform-curation/QC tool, with structural categories and QC tailored to ONT/PacBio error patterns. **Filter intra-priming and RT-switching** flags before reporting.
+Structural classification (FSM, ISM, NIC, NNC) and artifact flags with SQANTI3 are owned by `long-read-sequencing/isoseq-analysis`: classify and filter the isoform catalog there, then test differential splicing here.
 
 ## rMATS-long for Differential Isoform Analysis on Long-Read Data
 
@@ -357,36 +283,6 @@ Joglekar et al 2024 (*Nat Neurosci* 27:1051-1063) used this approach to map sing
 
 **Fix:** `splice:hq` for HiFi; `splice -k14` for ONT cDNA (unstranded); add `-uf` only for ONT direct RNA or stranded cDNA preps.
 
-### IsoQuant: Memory Pressure
-
-**Trigger:** Atlas-scale cohort or low-RAM environment.
-
-**Mechanism:** IsoQuant builds graph structures across all reads simultaneously.
-
-**Symptom:** OOM kill; very slow runtime.
-
-**Fix:** Increase RAM to >=64 GB; or batch by chromosome.
-
-### Bambu: NDR Mistuning
-
-**Trigger:** NDR=0.5+ or NDR=0.01.
-
-**Mechanism:** NDR controls the precision-recall tradeoff for novel transcripts.
-
-**Symptom:** Too many spurious novel transcripts (high NDR) or missing real novel transcripts (low NDR).
-
-**Fix:** Default NDR=0.1 is balanced; adjust based on validation expectations.
-
-### SQANTI3: RT-Switching Flags
-
-**Trigger:** PacBio/ONT cDNA libraries with template switching artifacts.
-
-**Mechanism:** RT-switching produces chimeric reads spanning two unrelated transcripts; SQANTI3 flags these.
-
-**Symptom:** Many "fusion" transcripts in non-cancer samples; biologically implausible.
-
-**Fix:** Filter out RT-switching flags via `sqanti3_filter.py`; investigate library prep if rate >5%.
-
 ### FLAIR: Short-Read Augmentation Missing
 
 **Trigger:** Running `flair correct` without `--shortread`.
@@ -470,7 +366,7 @@ Pre-R10 ONT (R9.4.1) had ~85-90% junction concordance and is no longer recommend
 - splicing-quantification - Short-read PSI for cross-validation
 - isoform-switching - DTU framework on long-read counts
 - single-cell-splicing - MAS-Iso-seq + 10X integration
-- long-read-sequencing/isoseq-analysis - PacBio Iso-Seq general pipeline (CCS, lima, refine, cluster)
+- long-read-sequencing/isoseq-analysis - Owns isoform discovery, IsoQuant, Bambu and SQANTI3 classification and filtering, and the PacBio Iso-Seq pipeline (CCS, lima, refine, cluster)
 - long-read-sequencing/long-read-alignment - minimap2 splice:hq details
 - long-read-sequencing/long-read-qc - QC for long-read data
 - splice-variant-prediction - Cross-reference variant predictions with full isoforms

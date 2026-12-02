@@ -110,4 +110,4 @@ SPIA output adds NDE, pNDE (over-representation), tA and pPERT (perturbation thr
 - wikipathways - WikiPathways community-pathway enrichment
 - enrichment-visualization - Dot/bar/cnet/emap plots of enrichment results
 - differential-expression/de-results - Source of the gene list and the fold-changes
-- workflows/expression-to-pathways - End-to-end DE-to-enrichment pipeline
+- pathway-analysis/pathway-analysis-pipeline - End-to-end DE-to-enrichment pipeline

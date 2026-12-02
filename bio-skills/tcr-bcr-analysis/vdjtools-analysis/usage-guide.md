@@ -80,5 +80,5 @@ Tell your AI agent what you want to do:
 - repertoire-visualization - Rarefaction, spectratype and overlap figures
 - immcantation-analysis - BCR-aware diversity and clonal analysis
 - specificity-annotation - Pgen-aware interpretation of public clonotypes
-- experimental-design/sample-size - Sequencing depth and power planning
-- workflows/tcr-pipeline - End-to-end orchestration
+- experimental-design/power-analysis - Sequencing depth and power planning
+- tcr-bcr-analysis/tcr-bcr-analysis-pipeline - End-to-end orchestration

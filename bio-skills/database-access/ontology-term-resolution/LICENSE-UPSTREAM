@@ -1,6 +1,7 @@
 Upstream notice for this component. The bundle-level LICENSE-UPSTREAM lists every upstream of the bundle.
 
 K-Dense-AI/scientific-agent-skills (https://github.com/K-Dense-AI/scientific-agent-skills), commit ec59a29, path skills/ontology-term-resolution
+Changes: frontmatter rewritten for Biorouter; the vendor self-citation section removed.
 
 MIT License
 

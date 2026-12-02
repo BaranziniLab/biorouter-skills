@@ -2,9 +2,9 @@
 
 ## Overview
 
-Spatial proteomics analysis from imaging mass cytometry (IMC) and multiplexed ion beam imaging (MIBI) data, treating pixels as the ion counts they are, segmentation as the dominant error source, and the patient as the experimental unit.
+Multiplexed tissue imaging with antibody panels: imaging mass cytometry (IMC), multiplexed ion beam imaging (MIBI), CODEX/PhenoCycler and CyCIF. The skills treat pixels as the ion counts or fluorescence intensities they are, segmentation as the dominant error source, and the patient as the experimental unit. Whole-slide ingest, tissue masks and tiles belong to biomedical-imaging-pathology; this bundle owns everything from a panel image to cell phenotypes, neighbourhoods and patient-level tests.
 
-**Tool type:** mixed | **Primary tools:** steinbock, CATALYST, deepcell, squidpy, napari, diffcyt
+**Tool type:** mixed | **Primary tools:** steinbock, CATALYST, deepcell, squidpy, scimap, napari, diffcyt
 
 ## Skills
 
@@ -17,6 +17,8 @@ Spatial proteomics analysis from imaging mass cytometry (IMC) and multiplexed io
 | differential-analysis | Compare composition and spatial features across conditions with the patient as the unit |
 | interactive-annotation | napari/Mantis annotation and segmentation QC; the pixels-to-cell-table bridge |
 | quality-metrics | Multi-level QC: Poisson-count SNR, spillover-matrix QC, drift, and batch effects |
+| spatial-proteomics | Analyze multiplexed antibody imaging (CODEX/MIBI/IMC/CyCIF) as continuous protein intensity -- arcsinh transform, spillover/batch correction, gating-vs-clustering phenotyping |
+| imaging-mass-cytometry-pipeline | Imaging mass cytometry MCD to patient-level spatial analysis: panel+segmentation+pixel-size commitment, channel-spillover-on-pixels-before-segmentation vs REDSEA-lateral-after, arcsinh-cofactor-1-not-5, aggregate-to-patient (cells/ROIs are not replicates) |
 
 ## Example Prompts
 

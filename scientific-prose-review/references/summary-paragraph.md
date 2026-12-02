@@ -8,7 +8,7 @@ format for abstracts.
 ## Pass 6: Summary Paragraph Structure
 
 Structural review stays a writing review: you verify that a result statement
-exists, is marked, and sits in the right position — you do not judge whether the
+exists, is marked, and sits in the right position; you do not judge whether the
 result is the paper's most important finding, or whether the comparison to prior
 work is fair. Those are content questions and belong to peer review.
 
@@ -20,10 +20,10 @@ conditional rather than as errors.
 
 The reference structure is Nature's, which is prescriptive about both the sequence
 of rhetorical moves and how many sentences each is allowed. Other venues differ in
-budget but rarely in sequence — the funnel from general field to specific result and
+budget but rarely in sequence: the funnel from general field to specific result and
 back out to general significance is close to universal.
 
-**Step 1 — Establish the active parameters.**
+**Step 1: Establish the active parameters.**
 
 If the target venue is not stated, do not stop to ask: use the defaults below and
 invite the author to name the venue so the findings can be checked against its
@@ -35,7 +35,7 @@ given:
 |-----------|---------|-------|
 | Word target | 200 | Nature's stated target for a summary paragraph |
 | Word ceiling | 300 | Applies only when the broader-perspective move is present |
-| Citations in summary | Permitted | Nature requires the summary be fully referenced; most other journals forbid citations in abstracts entirely — if the venue is unknown, report citation findings as conditional, not as errors |
+| Citations in summary | Permitted | Nature requires the summary be fully referenced; most other journals forbid citations in abstracts entirely; if the venue is unknown, report citation findings as conditional, not as errors |
 | Numbers and units | Essential only | See Step 5 |
 | Abbreviations | Essential only | See Pass 4 |
 
@@ -43,7 +43,7 @@ If the user names a different venue or a different limit, use theirs and say so 
 the report header. Do not apply Nature's 200-word target to a journal that allows
 250, and do not flag citations as an error in a venue that requires them.
 
-**Step 2 — Segment the paragraph into moves.**
+**Step 2: Segment the paragraph into moves.**
 
 Assign every sentence to exactly one move. Sentences that fit no move are tagged
 unassigned, which is itself a finding.
@@ -58,31 +58,31 @@ unassigned, which is itself a finding.
 | 6 | General context | 1–2 sentences | Yes | Places the result in a wider frame |
 | 7 | Broader perspective | 2–3 sentences | Optional | Accessible to any scientist; presence raises the word ceiling |
 
-**Step 3 — Check inventory and order.**
+**Step 3: Check inventory and order.**
 
 Report each required move that is absent, and each move that appears out of
 sequence. These are the two failure modes that structural review exists to catch,
 and they are distinct in both kind and severity: a missing move means the paragraph
 does not contain a piece of information the reader needs, and is CRITICAL; a move
 present but out of sequence means the information is all there in an order that
-makes it harder to follow, and is MAJOR. An abstract can fail either way — all
-seven moves scrambled, or five moves in perfect order — and the second is the more
+makes it harder to follow, and is MAJOR. An abstract can fail either way: all
+seven moves scrambled, or five moves in perfect order, and the second is the more
 serious problem, because no amount of reordering fixes a result that was never
 stated.
 
 Move 4 gets its own check because it is the one authors most often omit. Verify that
-an explicit result-claim marker is present — "Here we show," "We found," "We
+an explicit result-claim marker is present, such as "Here we show," "We found," "We
 demonstrate," "We report." An abstract that describes what was studied but never
 states what was found has no move 4, however many sentences sit in that position.
 
-**Step 4 — Check budgets.**
+**Step 4: Check budgets.**
 
 Report per-move sentence counts against the budget table, and the total word count
 against the active target. Over-budget moves usually indicate the background has
 crowded out the result; under-budget moves usually indicate a move is nominally
 present but doing no work.
 
-**Step 5 — Apply the essentiality test to numbers, units, and abbreviations.**
+**Step 5: Apply the essentiality test to numbers, units, and abbreviations.**
 
 Nature instructs authors to avoid numbers, abbreviations, acronyms, and measurements
 unless essential. This is not a prohibition but a relevance filter, and the test is
@@ -97,7 +97,7 @@ whether the quantity *is itself the finding*.
 Flag every failing instance with a concrete revision that either cuts the number or
 converts it to a qualitative statement.
 
-**Step 6 — Accessibility approximation (advisory).**
+**Step 6: Accessibility approximation (advisory).**
 
 Nature's requirement that moves 1–2 be comprehensible to a scientist in any
 discipline cannot be verified mechanically, and this pass does not pretend to. What
@@ -110,7 +110,7 @@ it can do is surface the specific terms most likely to cost an outside reader:
   a gloss.
 
 Report these as **advisory notes**, not as severity-tagged findings. They are
-prompts for the author's judgment — a term that reads as impenetrable jargon to one
+prompts for the author's judgment, since a term that reads as impenetrable jargon to one
 reader is the standard name of the object under study to another, and the author is
 better placed to decide. Say what an outside reader would likely stumble on and
 why; do not assert that the paragraph fails.
@@ -119,7 +119,7 @@ why; do not assert that the paragraph fails.
 
 ### Pass 1: Clutter
 
-**Abstract throat-clearing — flag for deletion.** A summary paragraph is under a
+**Abstract throat-clearing (flag for deletion).** A summary paragraph is under a
 hard word budget and the reader already knows they are reading a paper. Openers
 that announce the act of writing spend words that the result statement needs:
 
@@ -178,7 +178,7 @@ sentence-level checks in Pass 3 still apply.
   front of an editor before it reaches a reviewer.
 - **MAJOR:** moves present but out of sequence, word count over the active
   ceiling, a sentence budget missed by more than one, or a non-essential number
-  or acronym in moves 1–3. These are ordering and proportion problems — the
+  or acronym in moves 1–3. These are ordering and proportion problems: the
   information is all there, and the fix is rearrangement or compression rather
   than new material.
 - **MINOR:** a sentence budget missed by one.
@@ -213,9 +213,9 @@ the author see a missing or misplaced move rather than only reading about it:
 [6 General context]    Our results demonstrate how members of the kinesin-5 family
                        are likely to function in mitosis ...
 [7 Broader]            We anticipate our assay to be a starting point for ...
-[— unassigned]         [any sentence that fits no move]
+[unassigned]           [any sentence that fits no move]
 
-Moves present: 1 2 3 4 5 6 7 — in order
+Moves present: 1 2 3 4 5 6 7, in order
 Sentence budget: 1/2 ✓  3/3 ✓  1/1 ✓  1/1 ✓  3/3 ✓  1/2 ✓  3/3 ✓
 Word count: 250 (target 200; ceiling 300, move 7 present)
 ```
@@ -227,5 +227,5 @@ Mark move 4 with a check only when an explicit result-claim marker is present.
 Lead with the active parameters and the move-tagged rendering, then report Pass 6
 findings, then the abstract-scoped findings from Passes 1, 2, and 4. Structure comes
 first because a missing move usually makes sentence-level edits to the surrounding
-text moot — there is no point polishing a background move that needs to be cut to
+text moot, since there is no point polishing a background move that needs to be cut to
 make room for a result statement. Close with the accessibility notes.

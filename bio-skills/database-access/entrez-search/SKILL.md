@@ -1,13 +1,16 @@
 ---
 name: entrez-search
 description: Search NCBI databases using Biopython Bio.Entrez (ESearch, EInfo, EGQuery, ESpell). Use when finding records by keyword, building reproducible field-qualified queries, navigating the Entrez Query Translator, exploiting the history server for large result sets, handling retmax caps, or interpreting weekly index lag. Covers PubMed, Nucleotide, Protein, Gene, SRA, GEO, Assembly, Taxonomy, ClinVar, dbSNP.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: Bio.Entrez
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -34,11 +37,12 @@ The single most important fact: ESearch returns *UIDs* (PMIDs, GI numbers, gene 
 ## Required Setup
 
 ```python
+import os
 from Bio import Entrez
 import time
 
-Entrez.email = 'researcher@institution.edu'  # NCBI requires; sets User-Agent
-Entrez.api_key = 'YOUR_KEY'                  # 3 -> 10 req/sec; get at ncbi.nlm.nih.gov/account/settings/
+Entrez.email = os.environ['NCBI_EMAIL']  # your own address; NCBI requires one
+Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit from 3 to 10 requests a second
 Entrez.tool = 'project-name'                 # appears in NCBI usage logs; helps if rate-throttled
 ```
 
@@ -77,7 +81,8 @@ EGQuery has been semi-deprecated since the 2022 site refactor — it still works
 |---|---|---|
 | Default `retmax` | 20 | Set explicitly |
 | Legacy esearch.fcgi (no `usehistory`) | **9,999** silent cap | Use history server |
-| `usehistory='y'` + ESearch | 100,000 per page | Page with `retstart` against the WebEnv |
+| `usehistory='y'` + ESearch | `IdList` is still capped per response; the full result set stays on NCBI's server | Pass `WebEnv` and `QueryKey` to EFetch or ELink and page there with `retstart` |
+| Any ESearch `retmax` | NCBI documents a maximum of 10,000 UIDs per request | For databases other than PubMed, repeat the search with a rising `retstart`; for PubMed, `retstart` plus `retmax` cannot pass 10,000, so split the query by date range |
 | EPost (to push IDs server-side) | 200 IDs per call | Chunk to multiple EPost calls; union with QueryKey |
 
 The 9,999 cap is the bug that has shipped in countless lab pipelines: query returns "Count: 78,432" but `IdList` has 9,999 entries and there is no error. Always set `retmax` explicitly and either page or move to `usehistory='y'` whenever `Count > retmax`.

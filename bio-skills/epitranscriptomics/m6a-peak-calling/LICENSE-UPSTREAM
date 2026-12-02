@@ -2,6 +2,10 @@ Upstream notice for this component. The bundle-level LICENSE-UPSTREAM lists ever
 
 GPTomics/bioSkills (https://github.com/GPTomics/bioSkills), commit d91ed3d, archived 2026-08-15
 
+Changes for Biorouter (version 1.2.0): SKILL.md and usage-guide.md point to the shipped
+clip-seq/clip-peak-calling and epitranscriptomics/m6a-clip components instead of a missing one.
+The upstream licence below applies to the retained material.
+
 MIT License
 
 Copyright (c) 2026 GPTomics

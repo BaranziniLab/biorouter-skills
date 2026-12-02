@@ -1,6 +1,6 @@
 # Exemplar plots — non-flow figure anatomy models
 
-`make-figures` carries flow-diagram exemplars (`exemplar_diagrams/{consort,prisma,stard,strobe}/`)
+`make-figures` carries a flow-diagram recipe (`flow_diagram_recipe.md`)
 and a non-flow **checklist** (`critic_rubrics/data_plot.md` §C: ROC, forest, KM, calibration,
 Bland–Altman, confusion matrix). What it lacked is a worked **anatomy model** for the non-flow
 figures — what a complete, publication-grade plot of each type contains, element by element.
@@ -54,15 +54,14 @@ the figure types that do not yet have a generator.
   mirror of `external_validation_comparison.md`): one row per model with a bootstrap-Dice / DeLong
   CI, the **paired Δ vs a strong fairly-tuned reference baseline** with its CI/significance, ranking
   honesty (the paired Δ decides, not marginal-CI overlap; critical-difference / seed-stability), per-structure faceting, and a
-  **matched-budget caption**; no "bold-our-row" cherry-pick. Pairs `design-study` multi-model-comparison
-  design + `calc-sample-size` Test 16 + the `analyze-stats` model_comparison table-type.
+  **matched-budget caption**; no "bold-our-row" cherry-pick. Pairs with `calc-sample-size` Test 16
+  and the `analyze-stats` model_comparison table-type.
 - `segmentation_failure_panel.md` — segmentation usability (**across cases, one model** — the third
   axis beside the two above): every case plotted rather than a bar of means, the **acceptability
   threshold drawn with the fraction below it labelled**, failures coloured by the pre-specified class
   (boundary drift / missed / hallucinated / catastrophic), stratification that explains the tail, and
   a **qualitative panel of the actual worst cases** — an anatomically impossible output is invisible
-  in every summary statistic. Pairs `design-study` segmentation-usability design + `calc-sample-size`
-  Test 17.
+  in every summary statistic. Pairs with `calc-sample-size` Test 17.
 - `km_curve.md` — Kaplan–Meier survival curve: number-at-risk table, censoring marks, CI band,
   median/log-rank/HR annotation, no extrapolation past the thin-risk-set tail, CIF for competing
   risks. Pairs the survival table-type.

@@ -87,4 +87,4 @@ Tell the agent what to do:
 - clinical-databases/myvariant-queries - Multi-database aggregation with ClinVar overlay
 - clinical-databases/variant-prioritization - Rare-disease filtering pipeline
 - clinical-databases/gnomad-frequencies - Population frequency for BS1/BA1 cross-check
-- variant-calling/clinical-interpretation - Clinical reporting workflow
+- clinical-databases/acmg-classification - Clinical reporting workflow

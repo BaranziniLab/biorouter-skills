@@ -4,9 +4,10 @@ description: Audit causal inference designs before estimation or interpretation,
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
-  origin: native
-  upstream: "none (native rewrite, no upstream text copied)"
+  version: "1.1.1"
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from Auto-Empirical Research Skills (Bryce Wang, CoPaper.AI)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Causal Identification Gates
@@ -39,7 +40,7 @@ Require these items before causal language:
 | Event study | Pre-trend visualization, joint pre-trend test, dynamic effects, clear omitted period |
 | Synthetic control | Donor pool justification, pre-fit quality, placebo inference, donor weight inspection |
 | Matching/weighting | Balance table, overlap, calipers/trim rules, estimand clarity, post-match inference |
-| DML | Cross-fitting, nuisance model separation, orthogonal score, held-out diagnostics |
+| DML | Cross-fitting, nuisance model separation, orthogonal score, held-out diagnostics; estimate it with `causal-heterogeneity-policy-learning` |
 | Survival | Proportional hazards check, censoring assumptions, time-varying exposure handling |
 
 ## Red Flags

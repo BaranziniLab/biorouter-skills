@@ -4,10 +4,11 @@ description: "Use when your human partner has explicitly opted into exploratory 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "K-Dense-AI/science-superpowers/skills/establishing-feasibility-first@0374bdf82c2372bdf1667e3c762146c3a29215f5"
-  upstream_licence: "MIT"
+  credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/science-superpowers (skills/establishing-feasibility-first, commit 0374bdf82c23), MIT. Changes: dispatcher and subagent-orchestration skills dropped; references to them and Claude Code tool names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->

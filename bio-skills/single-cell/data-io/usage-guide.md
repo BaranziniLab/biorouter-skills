@@ -76,4 +76,4 @@ Tell the AI agent what is needed:
 - single-cell/clustering - dimensionality reduction and clustering on the loaded object
 - single-cell/multimodal-integration - MuData/h5mu handling for CITE-seq and Multiome
 - spatial-transcriptomics/spatial-data-io - SpatialData/zarr I/O for spatial omics
-- workflows/scrnaseq-pipeline - end-to-end scRNA-seq pipeline that starts from data loading
+- single-cell/single-cell-pipeline - end-to-end scRNA-seq pipeline that starts from data loading

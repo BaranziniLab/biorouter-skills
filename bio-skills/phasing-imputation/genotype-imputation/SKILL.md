@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: Beagle
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -27,7 +27,7 @@ Minimac4 (4.x) uses POSITIONAL arguments (`minimac4 panel.msav target.vcf.gz`); 
 **"Fill in the variants I did not directly measure"** -> Align the (phased or low-coverage) sample to a reference panel of phased haplotypes and infer the untyped alleles via the Li-Stephens HMM - because the output is a posterior over genotypes summarized as a dosage with a self-estimated quality, not a measured call, so the uncertainty must be carried downstream.
 - CLI: `java -jar beagle.jar gt=phased.vcf.gz ref=panel.bref3 map=plink.chr20.map out=imputed` (or `minimac4 panel.msav phased.vcf.gz`, or GLIMPSE2 for low-coverage WGS)
 
-Scope: imputing untyped genotypes from a panel (array data) or from genotype likelihoods (low-coverage WGS), the dosage/quality output, chunking, chrX, and the servers. Phasing the input -> haplotype-phasing. Panel selection/preparation/strand -> reference-panels. Quality metrics and filtering thresholds -> imputation-qc. The GWAS test on the dosages -> population-genetics/association-testing. The genotype likelihoods that low-coverage imputation consumes -> variant-calling/vcf-basics. End-to-end orchestration -> workflows/gwas-pipeline.
+Scope: imputing untyped genotypes from a panel (array data) or from genotype likelihoods (low-coverage WGS), the dosage/quality output, chunking, chrX, and the servers. Phasing the input -> haplotype-phasing. Panel selection/preparation/strand -> reference-panels. Quality metrics and filtering thresholds -> imputation-qc. The GWAS test on the dosages -> population-genetics/association-testing. The genotype likelihoods that low-coverage imputation consumes -> variant-calling/variant-calling-vcf-basics. End-to-end orchestration -> workflows/gwas-pipeline.
 
 ## The Single Most Important Modern Insight -- An Imputed Genotype Is a Posterior, and the Deliverable Is a Dosage Plus a Self-Estimated Quality, Not a Hard Call
 
@@ -154,7 +154,7 @@ The Michigan (now MIS2) and TOPMed servers run Eagle2 phasing + Minimac4 imputat
 | No DS in output | fields not requested | `-f GT,DS,HDS,GP` (Minimac4) / `gp=true ap=true` (Beagle) |
 | Imputation accuracy near zero across a region | build/strand mismatch to the panel | align build and strand first -> reference-panels |
 | Hits do not replicate | cases/controls imputed separately, or hard-called | impute together; regress on dosages -> imputation-qc |
-| Engine errors on multiallelic sites | non-biallelic input | `bcftools norm -m -any` first -> variant-calling/variant-normalization |
+| Engine errors on multiallelic sites | non-biallelic input | `bcftools norm -m -any` first -> variant-calling/variant-calling-normalization |
 | Cannot download HRC/TOPMed | controlled-access panels | use the imputation server |
 
 ## References
@@ -175,8 +175,8 @@ The Michigan (now MIS2) and TOPMed servers run Eagle2 phasing + Minimac4 imputat
 - haplotype-phasing - Pre-phasing the target (required by Minimac4 and IMPUTE5)
 - reference-panels - Select and prepare the panel (the prior) and align build/strand
 - imputation-qc - Filter by DR2/R2/INFO and MAF; the metric is an estimate, not truth
-- variant-calling/vcf-basics - Genotype likelihoods (PL/GL) for low-coverage imputation
-- variant-calling/variant-normalization - Split multiallelics before imputation
+- variant-calling/variant-calling-vcf-basics - Genotype likelihoods (PL/GL) for low-coverage imputation
+- variant-calling/variant-calling-normalization - Split multiallelics before imputation
 - population-genetics/association-testing - GWAS test on the imputed dosages
-- clinical-databases/polygenic-risk - Polygenic scores from imputed dosages
+- population-genetics/polygenic-risk - Polygenic scores from imputed dosages
 - workflows/gwas-pipeline - End-to-end QC -> phase -> impute -> associate

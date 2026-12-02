@@ -2,6 +2,8 @@ LICENSE-UPSTREAM for the `single-cell` bundle.
 
 This bundle redistributes material from the projects below. Each upstream licence and copyright notice follows; every one must stay with any copy of this material.
 
+Changes for Biorouter (1.2.0): data-io/scripts/check_hdf5_input.py is written for Biorouter (Apache-2.0), and README.md and the SKILL.md of every component gained a section pointing to it.
+
 ================================================================
 GPTomics/bioSkills (https://github.com/GPTomics/bioSkills), commit d91ed3d, archived 2026-08-15
 ================================================================

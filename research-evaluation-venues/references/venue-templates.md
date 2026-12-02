@@ -1,6 +1,6 @@
 <!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills, skills/venue-templates/SKILL.md at commit ec59a29a03d5 (upstream skill version 1.6, last reviewed upstream 2026-10-01).
      Licence: MIT; see LICENSE-UPSTREAM at the skill root. Changes: upstream
-     frontmatter replaced by this note; sections removed: Citing Scientific Agent Skills; relative paths
+     frontmatter replaced by this note; sections removed: the vendor self-citation section; relative paths
      rewritten to start at the skill root; the six Elsevier elsarticle files (LPPL) were not copied. -->
 
 > Upstream: K-Dense-AI/scientific-agent-skills (`skills/venue-templates`), MIT. Paths in this guide are relative to the skill folder.
@@ -59,7 +59,7 @@ Do not combine rules from similarly named venues or tracks.
 |---|---|
 | Journal submission and official publisher resources | `references/venue-templates/references/journals_formatting.md` |
 | Conference rules and 2026 verified snapshots | `references/venue-templates/references/conferences_formatting.md` |
-| Poster sizes, layout, and accessibility | `references/venue-templates/references/posters_guidelines.md` |
+| Poster sizes, layout, and accessibility | the `scientific-artifacts` skill, `latex-posters/references/posters_guidelines.md` |
 | NSF, NIH, DOE, DARPA, and foundation proposals | `references/venue-templates/references/grants_requirements.md` |
 | Cross-venue writing comparison | `references/venue-templates/references/venue_writing_styles.md` |
 | Nature and Science writing | `references/venue-templates/references/nature_science_style.md` |
@@ -141,7 +141,7 @@ Use SciENcv and agency-provided common forms where required. Do not recreate bio
 
 | File | Status |
 |---|---|
-| `references/venue-templates/assets/posters/beamerposter_academic.tex` | Venue-agnostic beamerposter scaffold; set dimensions from the event's current presenter instructions |
+| `latex-posters/assets/beamerposter_academic.tex` in the `scientific-artifacts` skill | Venue-agnostic beamerposter scaffold; set dimensions from the event's current presenter instructions |
 
 ## Common Workflows
 

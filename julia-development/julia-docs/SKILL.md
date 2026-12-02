@@ -4,13 +4,13 @@ description: "Read Julia documentation from the command line with `jldocs`, at t
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "JuliaLang/DocBrowser.jl/skills/julia-docs@0146653c42f926e309c4b1739479ad54fc0f9694"
   upstream_licence: "MIT"
 ---
 
-<!-- Adapted for Biorouter from JuliaLang/DocBrowser.jl (skills/julia-docs, commit 0146653c42f9), MIT. Changes: frontmatter rewritten for Biorouter; text kept. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from JuliaLang/DocBrowser.jl (skills/julia-docs, commit 0146653c42f9), MIT. Changes: frontmatter rewritten for Biorouter; maintenance edit of 2026-12-01 by the Baranzini Lab: a version note for Pkg.Apps. See LICENSE-UPSTREAM. -->
 
 # Julia documentation with jldocs
 
@@ -21,6 +21,12 @@ and to memory for anything about Julia names.
 If `jldocs` is not on the `PATH`, look in `~/.julia/bin`. Otherwise install it with
 `julia -e 'using Pkg; Pkg.Apps.add(url="https://github.com/JuliaLang/DocBrowser.jl")'`,
 or, in an environment that has DocBrowser, use `julia --project -m DocBrowser` in its place.
+
+Version note: `Pkg.Apps` and the `julia -m` flag arrived with Julia 1.12, so both need
+Julia 1.12 or later (`julia --version` tells you). On an older Julia, `jldocs` cannot be
+installed this way: ask the person to update Julia (juliaup installs a newer one beside
+the old), or read the docstrings in the REPL (`?name`, `names(Module)`) and the manual for
+the project's Julia version instead.
 
 ## Commands
 

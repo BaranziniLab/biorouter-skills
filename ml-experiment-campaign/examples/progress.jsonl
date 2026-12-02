@@ -1,0 +1,10 @@
+{"step": 100, "loss": 1.25, "val_loss": 1.2, "val_acc": 0.5, "elapsed_hours": 0.4, "gpu_hours_used": 0.4}
+{"step": 200, "loss": 1.1, "val_loss": 1.05, "val_acc": 0.54, "elapsed_hours": 0.8, "gpu_hours_used": 0.8}
+{"step": 300, "loss": 1.0, "val_loss": 0.95, "val_acc": 0.58, "elapsed_hours": 1.2, "gpu_hours_used": 1.2}
+{"step": 400, "loss": 0.95, "val_loss": 0.9, "val_acc": 0.62, "elapsed_hours": 1.6, "gpu_hours_used": 1.6}
+{"step": 500, "loss": 0.93, "val_loss": 0.88, "val_acc": 0.66, "elapsed_hours": 2.0, "gpu_hours_used": 2.0}
+{"step": 600, "loss": 0.92, "val_loss": 0.87, "val_acc": 0.7, "elapsed_hours": 2.4, "gpu_hours_used": 2.4}
+{"step": 700, "loss": 0.919, "val_loss": 0.869, "val_acc": 0.74, "elapsed_hours": 2.8, "gpu_hours_used": 2.8}
+{"step": 800, "loss": 0.918, "val_loss": 0.868, "val_acc": 0.78, "elapsed_hours": 3.2, "gpu_hours_used": 3.2}
+{"step": 900, "loss": 0.9185, "val_loss": 0.8685, "val_acc": 0.82, "elapsed_hours": 3.6, "gpu_hours_used": 3.6}
+{"step": 1000, "loss": 0.9183, "val_loss": 0.8683, "val_acc": 0.86, "elapsed_hours": 4.0, "gpu_hours_used": 4.0}

@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: patchwork
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -291,5 +294,5 @@ plot_grid(..., labels = 'auto')   # auto lowercase a, b, c
 
 - ggplot-visualization (core skill) - Individual ggplot objects
 - python-visualization (core skill) - Python equivalent
-- reporting/figure-export - DPI / format / journal-spec compliance
+- python-visualization - DPI / format / journal-spec compliance
 - data-visualization/color-palettes - Consistent palette across subpanels

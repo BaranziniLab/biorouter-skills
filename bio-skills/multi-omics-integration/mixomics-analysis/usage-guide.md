@@ -80,4 +80,4 @@ Tell your AI agent what you want to do:
 - machine-learning/biomarker-discovery - Biomarker-panel selection and validation
 - pathway-analysis/go-enrichment - Enrichment of the selected features
 - differential-expression/de-results - Single-omic differential expression
-- workflows/multi-omics-pipeline - End-to-end multi-omics integration pipeline
+- multi-omics-integration/multi-omics-integration-pipeline - End-to-end multi-omics integration pipeline

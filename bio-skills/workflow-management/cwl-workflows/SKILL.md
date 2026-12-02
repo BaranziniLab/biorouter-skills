@@ -6,8 +6,11 @@ tool_type: cli
 primary_tool: cwltool
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -192,7 +195,7 @@ toil-cwl-runner --batchSystem slurm wf.cwl job.yml   # same document, at HPC sca
 - workflow-management/wdl-workflows - WDL/Cromwell alternative for the Terra/GATK ecosystem
 - workflow-management/nextflow-pipelines - reactive-dataflow alternative with the nf-core catalog
 - workflow-management/snakemake-workflows - Python/file-pattern alternative for single-lab HPC
-- workflows/fastq-to-variants - an end-to-end variant-calling pipeline these engines orchestrate
+- variant-calling/variant-calling-pipeline - an end-to-end variant-calling pipeline these engines orchestrate
 
 ## References
 

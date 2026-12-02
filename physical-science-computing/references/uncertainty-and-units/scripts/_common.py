@@ -374,7 +374,7 @@ def read_text_file(
 
 
 def parse_expression(text: str) -> ast.Expression:
-    """Parse a measurement model into a validated, bounded expression tree."""
+    """Parse a measurement model with bounded, signed numeric literal exponents."""
 
     if not isinstance(text, str) or not text.strip():
         raise CliError("expression must be a non-empty string")
@@ -419,27 +419,30 @@ def parse_expression(text: str) -> ast.Expression:
             arities = {"atan2": (2,), "hypot": (2,), "log": (1, 2)}
             if len(node.args) not in arities.get(node.func.id, (1,)):
                 raise CliError(f"wrong number of arguments for {node.func.id}")
-        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
-            exponent = node.right
-            if isinstance(exponent, ast.Constant) and isinstance(
-                exponent.value, (int, float)
-            ):
-                if abs(float(exponent.value)) > MAX_LITERAL_EXPONENT:
-                    raise CliError(
-                        f"literal exponents are limited to +/-{MAX_LITERAL_EXPONENT}"
-                    )
-
-    _check_depth(tree.body, 1)
+    _check_tree_limits(tree.body, 1)
     return tree
 
 
-def _check_depth(node: ast.AST, depth: int) -> None:
-    """Reject deeply nested expressions."""
-
+def _check_tree_limits(node: ast.AST, depth: int, *, inside_power: bool = False) -> None:
     if depth > MAX_EXPRESSION_DEPTH:
         raise CliError(f"expression nesting exceeds {MAX_EXPRESSION_DEPTH} levels")
+
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+        if inside_power:
+            raise CliError("a power may not contain another power")
+        inside_power = True
+        exponent = node.right
+        if isinstance(exponent, ast.UnaryOp):
+            exponent = exponent.operand
+        if not isinstance(exponent, ast.Constant):
+            raise CliError("exponents must be signed or unsigned numeric literals")
+        if abs(exponent.value) > MAX_LITERAL_EXPONENT:
+            raise CliError(
+                f"literal exponents are limited to +/-{MAX_LITERAL_EXPONENT}"
+            )
+
     for child in ast.iter_child_nodes(node):
-        _check_depth(child, depth + 1)
+        _check_tree_limits(child, depth + 1, inside_power=inside_power)
 
 
 def expression_variables(tree: ast.Expression) -> list[str]:

@@ -114,7 +114,7 @@ Tell your AI agent what you want to do:
 - atac-seq/co-accessibility - Cicero (ATAC-only fallback)
 - atac-seq/atac-peak-calling - Enhancer candidate generation
 - atac-seq/consensus-peakset - Fixed-width enhancer regions
-- atac-seq/deep-learning-atac - chromBPNet variant effect prediction
+- chip-seq/chip-deep-learning - chromBPNet variant effect prediction
 - atac-seq/single-cell-atac - Per-cell-type scATAC inputs
 - hi-c-analysis/loop-calling - Hi-C / Micro-C contact prediction
 - hi-c-analysis/contact-pairs - Hi-C / Micro-C input

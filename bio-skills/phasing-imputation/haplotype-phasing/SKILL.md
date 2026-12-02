@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: SHAPEIT5
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -27,7 +27,7 @@ SHAPEIT4 to SHAPEIT5 changed the CLI substantially: SHAPEIT5 is a SUITE of binar
 **"Resolve which alleles sit together on each chromosome"** -> Estimate haplotype phase from population linkage disequilibrium via the Li-Stephens HMM - because phase is INFERRED statistically from how haplotypes are shared across a population, not read off the genotype, so a switch error is a model uncertainty (the rate, not zero, is the deliverable), not a typo.
 - CLI: `phase_common --input target.bcf --filter-maf 0.001 --map chr20.b38.gmap.gz --region chr20 --output scaffold.bcf` then `ligate` then `phase_rare` (SHAPEIT5), or Eagle2/Beagle for common-variant phasing
 
-Scope: population/statistical phasing of array or sequence genotypes for imputation input, compound-het/ASE/HLA, and population genetics. Read-backed / molecular single-sample phasing (long reads, Hi-C, 10x linked reads) is a PHYSICALLY DIFFERENT signal -> long-read-sequencing/haplotype-phasing (the two are easily conflated; do not run SHAPEIT on long-read evidence or trust statistical phase for a private clinical variant). Panel choice -> reference-panels. Imputation against a panel -> genotype-imputation. The input VCF and biallelic normalization -> variant-calling/variant-normalization. End-to-end orchestration -> workflows/gwas-pipeline.
+Scope: population/statistical phasing of array or sequence genotypes for imputation input, compound-het/ASE/HLA, and population genetics. Read-backed / molecular single-sample phasing (long reads, Hi-C, 10x linked reads) is a PHYSICALLY DIFFERENT signal -> long-read-sequencing/haplotype-phasing (the two are easily conflated; do not run SHAPEIT on long-read evidence or trust statistical phase for a private clinical variant). Panel choice -> reference-panels. Imputation against a panel -> genotype-imputation. The input VCF and biallelic normalization -> variant-calling/variant-calling-normalization. End-to-end orchestration -> workflows/gwas-pipeline.
 
 ## The Single Most Important Modern Insight -- A Phased Haplotype Is a Statistical Estimate, and Its Error Concentrates Exactly Where the Biology of Interest Lives
 
@@ -101,7 +101,7 @@ Reference-based phasing wins when the cohort is small (a few thousand samples ca
 **Trigger:** phasing male chrX non-PAR as diploid heterozygous. **Mechanism:** males are haploid outside the PARs; a het call there is biologically impossible. **Symptom:** corrupted male chrX phase. **Fix:** pass the male sample list (SHAPEIT5 `--haploids`; Eagle handles mixed ploidy); keep PAR1/PAR2 as separate diploid regions with build-correct coordinates.
 
 ### Multiallelic records fed to a phaser
-**Trigger:** phasing raw multiallelic sites. **Mechanism:** phasers expect biallelic records; a multiallelic record is undefined behavior. **Symptom:** tool errors or mis-phased sites. **Fix:** `bcftools norm -m -any` to split and left-align first -> variant-calling/variant-normalization.
+**Trigger:** phasing raw multiallelic sites. **Mechanism:** phasers expect biallelic records; a multiallelic record is undefined behavior. **Symptom:** tool errors or mis-phased sites. **Fix:** `bcftools norm -m -any` to split and left-align first -> variant-calling/variant-calling-normalization.
 
 ## Quantitative Thresholds
 
@@ -142,7 +142,7 @@ Reference-based phasing wins when the cohort is small (a few thousand samples ca
 - genotype-imputation - Imputation consumes the phased haplotypes (pre-phasing)
 - imputation-qc - Switch-error benchmarking sits alongside imputation quality QC
 - long-read-sequencing/haplotype-phasing - Read-backed / molecular single-sample phasing (a different signal)
-- variant-calling/variant-normalization - Split multiallelics and left-align before phasing
+- variant-calling/variant-calling-normalization - Split multiallelics and left-align before phasing
 - causal-genomics/fine-mapping - Phased haplotypes feed haplotype-level fine-mapping
-- clinical-databases/hla-typing - HLA typing is a high-stakes consumer of long-range phase
+- immunoinformatics/hla-typing - HLA typing is a high-stakes consumer of long-range phase
 - workflows/gwas-pipeline - End-to-end QC -> phase -> impute -> associate

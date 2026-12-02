@@ -5,8 +5,7 @@ clinician accepts, a bounded catastrophic-failure rate, a time saving — the en
 mean of a per-case metric**. Test 15 sizes a mean Dice to a target precision; that calculation says
 nothing about how many cases you need to state an acceptability *rate*, and a study sized for
 metric precision is routinely far too small to bound a failure rate. This is the **size**
-counterpart to the fair-usability **design** in
-`design-study/references/segmentation_failure_characterization_design.md`; decide it before data
+counterpart to the fair-usability **design** (the upstream `design-study` guide is not shipped here); decide it before data
 collection.
 
 ## The endpoint is a proportion, not a mean
@@ -151,8 +150,7 @@ failure rate the design can bound.
 
 ## Cross-links
 
-The usability design this size serves → `design-study`
-`references/segmentation_failure_characterization_design.md`; the single-metric precision (mean Dice
+The usability design this size serves → settle it by hand (the upstream `design-study` guide is not shipped here); the single-metric precision (mean Dice
 per structure) → `segmentation_metric_sample_size.md` (Test 15); the paired between-model delta →
 `multi_model_comparison_sample_size.md` (Test 16); reader-in-the-loop diagnostic sizing →
 `mrmc_reader_study_sample_size.md` (Test 14); presenting the result →

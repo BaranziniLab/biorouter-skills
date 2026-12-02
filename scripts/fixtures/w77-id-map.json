@@ -1,0 +1,768 @@
+{
+ "description": "Old-to-new component id map for the biomedical bundle restructure (W77). Every old name stays a superseded row; no name is reused. Pipelines that stay in workflows keep their names.",
+ "bundle_ids_unchanged": [
+  "workflows",
+  "reporting",
+  "imaging-mass-cytometry",
+  "clinical-databases",
+  "immunoinformatics",
+  "population-genetics"
+ ],
+ "new_bundles": [
+  "cancer-genomics"
+ ],
+ "moves": [
+  {
+   "old_bundle": "clinical-databases",
+   "old_folder": "somatic-signatures",
+   "old_name": "clinical-databases-somatic-signatures",
+   "new_bundle": "cancer-genomics",
+   "new_folder": "somatic-signatures",
+   "new_name": "cancer-genomics-somatic-signatures",
+   "kind": "move",
+   "target": "cancer-genomics/cancer-genomics-somatic-signatures"
+  },
+  {
+   "old_bundle": "clinical-databases",
+   "old_folder": "tumor-mutational-burden",
+   "old_name": "clinical-databases-tumor-mutational-burden",
+   "new_bundle": "cancer-genomics",
+   "new_folder": "tumor-mutational-burden",
+   "new_name": "cancer-genomics-tumor-mutational-burden",
+   "kind": "move",
+   "target": "cancer-genomics/cancer-genomics-tumor-mutational-burden"
+  },
+  {
+   "old_bundle": "clinical-databases",
+   "old_folder": "msi-detection",
+   "old_name": "clinical-databases-msi-detection",
+   "new_bundle": "cancer-genomics",
+   "new_folder": "msi-detection",
+   "new_name": "cancer-genomics-msi-detection",
+   "kind": "move",
+   "target": "cancer-genomics/cancer-genomics-msi-detection"
+  },
+  {
+   "old_bundle": "clinical-databases",
+   "old_folder": "hla-typing",
+   "old_name": "clinical-databases-hla-typing",
+   "new_bundle": "immunoinformatics",
+   "new_folder": "hla-typing",
+   "new_name": "immunoinformatics-hla-typing",
+   "kind": "move",
+   "target": "immunoinformatics/immunoinformatics-hla-typing"
+  },
+  {
+   "old_bundle": "clinical-databases",
+   "old_folder": "polygenic-risk",
+   "old_name": "clinical-databases-polygenic-risk",
+   "new_bundle": "population-genetics",
+   "new_folder": "polygenic-risk",
+   "new_name": "population-genetics-polygenic-risk",
+   "kind": "move",
+   "target": "population-genetics/population-genetics-polygenic-risk"
+  },
+  {
+   "old_bundle": "spatial-transcriptomics",
+   "old_folder": "spatial-proteomics",
+   "old_name": "spatial-transcriptomics-spatial-proteomics",
+   "new_bundle": "imaging-mass-cytometry",
+   "new_folder": "spatial-proteomics",
+   "new_name": "imaging-mass-cytometry-spatial-proteomics",
+   "kind": "move",
+   "target": "imaging-mass-cytometry/imaging-mass-cytometry-spatial-proteomics"
+  },
+  {
+   "old_bundle": "liquid-biopsy",
+   "old_folder": "analytical-validation",
+   "old_name": "analytical-validation",
+   "new_bundle": "liquid-biopsy",
+   "new_folder": "liquid-biopsy-analytical-validation",
+   "new_name": "liquid-biopsy-analytical-validation",
+   "kind": "rename",
+   "target": "liquid-biopsy/liquid-biopsy-analytical-validation"
+  },
+  {
+   "old_bundle": "liquid-biopsy",
+   "old_folder": "cfdna-preprocessing",
+   "old_name": "cfdna-preprocessing",
+   "new_bundle": "liquid-biopsy",
+   "new_folder": "liquid-biopsy-cfdna-preprocessing",
+   "new_name": "liquid-biopsy-cfdna-preprocessing",
+   "kind": "rename",
+   "target": "liquid-biopsy/liquid-biopsy-cfdna-preprocessing"
+  },
+  {
+   "old_bundle": "liquid-biopsy",
+   "old_folder": "ctdna-mutation-detection",
+   "old_name": "ctdna-mutation-detection",
+   "new_bundle": "liquid-biopsy",
+   "new_folder": "liquid-biopsy-ctdna-mutation-detection",
+   "new_name": "liquid-biopsy-ctdna-mutation-detection",
+   "kind": "rename",
+   "target": "liquid-biopsy/liquid-biopsy-ctdna-mutation-detection"
+  },
+  {
+   "old_bundle": "liquid-biopsy",
+   "old_folder": "fragment-analysis",
+   "old_name": "fragment-analysis",
+   "new_bundle": "liquid-biopsy",
+   "new_folder": "liquid-biopsy-fragment-analysis",
+   "new_name": "liquid-biopsy-fragment-analysis",
+   "kind": "rename",
+   "target": "liquid-biopsy/liquid-biopsy-fragment-analysis"
+  },
+  {
+   "old_bundle": "liquid-biopsy",
+   "old_folder": "longitudinal-monitoring",
+   "old_name": "longitudinal-monitoring",
+   "new_bundle": "liquid-biopsy",
+   "new_folder": "liquid-biopsy-longitudinal-monitoring",
+   "new_name": "liquid-biopsy-longitudinal-monitoring",
+   "kind": "rename",
+   "target": "liquid-biopsy/liquid-biopsy-longitudinal-monitoring"
+  },
+  {
+   "old_bundle": "liquid-biopsy",
+   "old_folder": "methylation-based-detection",
+   "old_name": "methylation-based-detection",
+   "new_bundle": "liquid-biopsy",
+   "new_folder": "liquid-biopsy-methylation-based-detection",
+   "new_name": "liquid-biopsy-methylation-based-detection",
+   "kind": "rename",
+   "target": "liquid-biopsy/liquid-biopsy-methylation-based-detection"
+  },
+  {
+   "old_bundle": "liquid-biopsy",
+   "old_folder": "tumor-fraction-estimation",
+   "old_name": "tumor-fraction-estimation",
+   "new_bundle": "liquid-biopsy",
+   "new_folder": "liquid-biopsy-tumor-fraction-estimation",
+   "new_name": "liquid-biopsy-tumor-fraction-estimation",
+   "kind": "rename",
+   "target": "liquid-biopsy/liquid-biopsy-tumor-fraction-estimation"
+  },
+  {
+   "old_bundle": "sequence-io",
+   "old_folder": "batch-processing",
+   "old_name": "batch-processing",
+   "new_bundle": "sequence-io",
+   "new_folder": "sequence-io-batch-processing",
+   "new_name": "sequence-io-batch-processing",
+   "kind": "rename",
+   "target": "sequence-io/sequence-io-batch-processing"
+  },
+  {
+   "old_bundle": "sequence-io",
+   "old_folder": "compressed-files",
+   "old_name": "compressed-files",
+   "new_bundle": "sequence-io",
+   "new_folder": "sequence-io-compressed-files",
+   "new_name": "sequence-io-compressed-files",
+   "kind": "rename",
+   "target": "sequence-io/sequence-io-compressed-files"
+  },
+  {
+   "old_bundle": "sequence-io",
+   "old_folder": "fastq-quality",
+   "old_name": "fastq-quality",
+   "new_bundle": "sequence-io",
+   "new_folder": "sequence-io-fastq-quality",
+   "new_name": "sequence-io-fastq-quality",
+   "kind": "rename",
+   "target": "sequence-io/sequence-io-fastq-quality"
+  },
+  {
+   "old_bundle": "sequence-io",
+   "old_folder": "filter-sequences",
+   "old_name": "filter-sequences",
+   "new_bundle": "sequence-io",
+   "new_folder": "sequence-io-filter-sequences",
+   "new_name": "sequence-io-filter-sequences",
+   "kind": "rename",
+   "target": "sequence-io/sequence-io-filter-sequences"
+  },
+  {
+   "old_bundle": "sequence-io",
+   "old_folder": "format-conversion",
+   "old_name": "format-conversion",
+   "new_bundle": "sequence-io",
+   "new_folder": "sequence-io-format-conversion",
+   "new_name": "sequence-io-format-conversion",
+   "kind": "rename",
+   "target": "sequence-io/sequence-io-format-conversion"
+  },
+  {
+   "old_bundle": "sequence-io",
+   "old_folder": "paired-end-fastq",
+   "old_name": "paired-end-fastq",
+   "new_bundle": "sequence-io",
+   "new_folder": "sequence-io-paired-end-fastq",
+   "new_name": "sequence-io-paired-end-fastq",
+   "kind": "rename",
+   "target": "sequence-io/sequence-io-paired-end-fastq"
+  },
+  {
+   "old_bundle": "sequence-io",
+   "old_folder": "read-sequences",
+   "old_name": "read-sequences",
+   "new_bundle": "sequence-io",
+   "new_folder": "sequence-io-read-sequences",
+   "new_name": "sequence-io-read-sequences",
+   "kind": "rename",
+   "target": "sequence-io/sequence-io-read-sequences"
+  },
+  {
+   "old_bundle": "sequence-io",
+   "old_folder": "sequence-statistics",
+   "old_name": "sequence-statistics",
+   "new_bundle": "sequence-io",
+   "new_folder": "sequence-io-sequence-statistics",
+   "new_name": "sequence-io-sequence-statistics",
+   "kind": "rename",
+   "target": "sequence-io/sequence-io-sequence-statistics"
+  },
+  {
+   "old_bundle": "sequence-io",
+   "old_folder": "write-sequences",
+   "old_name": "write-sequences",
+   "new_bundle": "sequence-io",
+   "new_folder": "sequence-io-write-sequences",
+   "new_name": "sequence-io-write-sequences",
+   "kind": "rename",
+   "target": "sequence-io/sequence-io-write-sequences"
+  },
+  {
+   "old_bundle": "sequence-manipulation",
+   "old_folder": "codon-usage",
+   "old_name": "codon-usage",
+   "new_bundle": "sequence-manipulation",
+   "new_folder": "sequence-manipulation-codon-usage",
+   "new_name": "sequence-manipulation-codon-usage",
+   "kind": "rename",
+   "target": "sequence-manipulation/sequence-manipulation-codon-usage"
+  },
+  {
+   "old_bundle": "sequence-manipulation",
+   "old_folder": "motif-search",
+   "old_name": "motif-search",
+   "new_bundle": "sequence-manipulation",
+   "new_folder": "sequence-manipulation-motif-search",
+   "new_name": "sequence-manipulation-motif-search",
+   "kind": "rename",
+   "target": "sequence-manipulation/sequence-manipulation-motif-search"
+  },
+  {
+   "old_bundle": "sequence-manipulation",
+   "old_folder": "reverse-complement",
+   "old_name": "reverse-complement",
+   "new_bundle": "sequence-manipulation",
+   "new_folder": "sequence-manipulation-reverse-complement",
+   "new_name": "sequence-manipulation-reverse-complement",
+   "kind": "rename",
+   "target": "sequence-manipulation/sequence-manipulation-reverse-complement"
+  },
+  {
+   "old_bundle": "sequence-manipulation",
+   "old_folder": "seq-objects",
+   "old_name": "seq-objects",
+   "new_bundle": "sequence-manipulation",
+   "new_folder": "sequence-manipulation-seq-objects",
+   "new_name": "sequence-manipulation-seq-objects",
+   "kind": "rename",
+   "target": "sequence-manipulation/sequence-manipulation-seq-objects"
+  },
+  {
+   "old_bundle": "sequence-manipulation",
+   "old_folder": "sequence-properties",
+   "old_name": "sequence-properties",
+   "new_bundle": "sequence-manipulation",
+   "new_folder": "sequence-manipulation-sequence-properties",
+   "new_name": "sequence-manipulation-sequence-properties",
+   "kind": "rename",
+   "target": "sequence-manipulation/sequence-manipulation-sequence-properties"
+  },
+  {
+   "old_bundle": "sequence-manipulation",
+   "old_folder": "sequence-slicing",
+   "old_name": "sequence-slicing",
+   "new_bundle": "sequence-manipulation",
+   "new_folder": "sequence-manipulation-sequence-slicing",
+   "new_name": "sequence-manipulation-sequence-slicing",
+   "kind": "rename",
+   "target": "sequence-manipulation/sequence-manipulation-sequence-slicing"
+  },
+  {
+   "old_bundle": "sequence-manipulation",
+   "old_folder": "transcription-translation",
+   "old_name": "transcription-translation",
+   "new_bundle": "sequence-manipulation",
+   "new_folder": "sequence-manipulation-transcription-translation",
+   "new_name": "sequence-manipulation-transcription-translation",
+   "kind": "rename",
+   "target": "sequence-manipulation/sequence-manipulation-transcription-translation"
+  },
+  {
+   "old_bundle": "variant-calling",
+   "old_folder": "consensus-sequences",
+   "old_name": "consensus-sequences",
+   "new_bundle": "variant-calling",
+   "new_folder": "variant-calling-consensus-sequences",
+   "new_name": "variant-calling-consensus-sequences",
+   "kind": "rename",
+   "target": "variant-calling/variant-calling-consensus-sequences"
+  },
+  {
+   "old_bundle": "variant-calling",
+   "old_folder": "gatk-variant-calling",
+   "old_name": "gatk-variant-calling",
+   "new_bundle": "variant-calling",
+   "new_folder": "variant-calling-gatk-workflow",
+   "new_name": "variant-calling-gatk-workflow",
+   "kind": "rename",
+   "target": "variant-calling/variant-calling-gatk-workflow"
+  },
+  {
+   "old_bundle": "variant-calling",
+   "old_folder": "variant-annotation",
+   "old_name": "variant-annotation",
+   "new_bundle": "variant-calling",
+   "new_folder": "variant-calling-annotation",
+   "new_name": "variant-calling-annotation",
+   "kind": "rename",
+   "target": "variant-calling/variant-calling-annotation"
+  },
+  {
+   "old_bundle": "variant-calling",
+   "old_folder": "variant-calling",
+   "old_name": "variant-calling",
+   "new_bundle": "variant-calling",
+   "new_folder": "variant-calling-germline-calling",
+   "new_name": "variant-calling-germline-calling",
+   "kind": "rename",
+   "target": "variant-calling/variant-calling-germline-calling"
+  },
+  {
+   "old_bundle": "variant-calling",
+   "old_folder": "variant-normalization",
+   "old_name": "variant-normalization",
+   "new_bundle": "variant-calling",
+   "new_folder": "variant-calling-normalization",
+   "new_name": "variant-calling-normalization",
+   "kind": "rename",
+   "target": "variant-calling/variant-calling-normalization"
+  },
+  {
+   "old_bundle": "variant-calling",
+   "old_folder": "vcf-basics",
+   "old_name": "vcf-basics",
+   "new_bundle": "variant-calling",
+   "new_folder": "variant-calling-vcf-basics",
+   "new_name": "variant-calling-vcf-basics",
+   "kind": "rename",
+   "target": "variant-calling/variant-calling-vcf-basics"
+  },
+  {
+   "old_bundle": "variant-calling",
+   "old_folder": "vcf-manipulation",
+   "old_name": "vcf-manipulation",
+   "new_bundle": "variant-calling",
+   "new_folder": "variant-calling-vcf-manipulation",
+   "new_name": "variant-calling-vcf-manipulation",
+   "kind": "rename",
+   "target": "variant-calling/variant-calling-vcf-manipulation"
+  },
+  {
+   "old_bundle": "variant-calling",
+   "old_folder": "vcf-statistics",
+   "old_name": "vcf-statistics",
+   "new_bundle": "variant-calling",
+   "new_folder": "variant-calling-vcf-statistics",
+   "new_name": "variant-calling-vcf-statistics",
+   "kind": "rename",
+   "target": "variant-calling/variant-calling-vcf-statistics"
+  },
+  {
+   "old_bundle": "long-read-sequencing",
+   "old_folder": "basecalling",
+   "old_name": "basecalling",
+   "new_bundle": "long-read-sequencing",
+   "new_folder": "long-read-sequencing-basecalling",
+   "new_name": "long-read-sequencing-basecalling",
+   "kind": "rename",
+   "target": "long-read-sequencing/long-read-sequencing-basecalling"
+  },
+  {
+   "old_bundle": "genome-intervals",
+   "old_folder": "bedgraph-handling",
+   "old_name": "bedgraph-handling",
+   "new_bundle": "genome-intervals",
+   "new_folder": "genome-intervals-bedgraph-handling",
+   "new_name": "genome-intervals-bedgraph-handling",
+   "kind": "rename",
+   "target": "genome-intervals/genome-intervals-bedgraph-handling"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "atacseq-pipeline",
+   "old_name": "workflows-atacseq-pipeline",
+   "new_bundle": "atac-seq",
+   "new_folder": "atac-seq-pipeline",
+   "new_name": "atac-seq-pipeline",
+   "kind": "move",
+   "target": "atac-seq/atac-seq-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "biomarker-pipeline",
+   "old_name": "workflows-biomarker-pipeline",
+   "new_bundle": "machine-learning",
+   "new_folder": "machine-learning-pipeline",
+   "new_name": "machine-learning-pipeline",
+   "kind": "move",
+   "target": "machine-learning/machine-learning-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "causal-genomics-pipeline",
+   "old_name": "workflows-causal-genomics-pipeline",
+   "new_bundle": "causal-genomics",
+   "new_folder": "causal-genomics-pipeline",
+   "new_name": "causal-genomics-pipeline",
+   "kind": "move",
+   "target": "causal-genomics/causal-genomics-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "chipseq-pipeline",
+   "old_name": "workflows-chipseq-pipeline",
+   "new_bundle": "chip-seq",
+   "new_folder": "chip-seq-pipeline",
+   "new_name": "chip-seq-pipeline",
+   "kind": "move",
+   "target": "chip-seq/chip-seq-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "clinical-trial-pipeline",
+   "old_name": "workflows-clinical-trial-pipeline",
+   "new_bundle": "clinical-biostatistics",
+   "new_folder": "clinical-biostatistics-pipeline",
+   "new_name": "clinical-biostatistics-pipeline",
+   "kind": "move",
+   "target": "clinical-biostatistics/clinical-biostatistics-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "clip-pipeline",
+   "old_name": "workflows-clip-pipeline",
+   "new_bundle": "clip-seq",
+   "new_folder": "clip-seq-pipeline",
+   "new_name": "clip-seq-pipeline",
+   "kind": "move",
+   "target": "clip-seq/clip-seq-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "cnv-pipeline",
+   "old_name": "workflows-cnv-pipeline",
+   "new_bundle": "copy-number",
+   "new_folder": "copy-number-pipeline",
+   "new_name": "copy-number-pipeline",
+   "kind": "move",
+   "target": "copy-number/copy-number-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "crispr-editing-pipeline",
+   "old_name": "workflows-crispr-editing-pipeline",
+   "new_bundle": "genome-engineering",
+   "new_folder": "genome-engineering-pipeline",
+   "new_name": "genome-engineering-pipeline",
+   "kind": "move",
+   "target": "genome-engineering/genome-engineering-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "crispr-screen-pipeline",
+   "old_name": "workflows-crispr-screen-pipeline",
+   "new_bundle": "crispr-screens",
+   "new_folder": "crispr-screens-pipeline",
+   "new_name": "crispr-screens-pipeline",
+   "kind": "move",
+   "target": "crispr-screens/crispr-screens-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "cytometry-pipeline",
+   "old_name": "workflows-cytometry-pipeline",
+   "new_bundle": "flow-cytometry",
+   "new_folder": "flow-cytometry-pipeline",
+   "new_name": "flow-cytometry-pipeline",
+   "kind": "move",
+   "target": "flow-cytometry/flow-cytometry-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "edna-pipeline",
+   "old_name": "workflows-edna-pipeline",
+   "new_bundle": "ecological-genomics",
+   "new_folder": "ecological-genomics-pipeline",
+   "new_name": "ecological-genomics-pipeline",
+   "kind": "move",
+   "target": "ecological-genomics/ecological-genomics-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "expression-to-pathways",
+   "old_name": "workflows-expression-to-pathways",
+   "new_bundle": "pathway-analysis",
+   "new_folder": "pathway-analysis-pipeline",
+   "new_name": "pathway-analysis-pipeline",
+   "kind": "move",
+   "target": "pathway-analysis/pathway-analysis-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "fastq-to-variants",
+   "old_name": "workflows-fastq-to-variants",
+   "new_bundle": "variant-calling",
+   "new_folder": "variant-calling-pipeline",
+   "new_name": "variant-calling-pipeline",
+   "kind": "move",
+   "target": "variant-calling/variant-calling-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "hic-pipeline",
+   "old_name": "workflows-hic-pipeline",
+   "new_bundle": "hi-c-analysis",
+   "new_folder": "hi-c-analysis-pipeline",
+   "new_name": "hi-c-analysis-pipeline",
+   "kind": "move",
+   "target": "hi-c-analysis/hi-c-analysis-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "imc-pipeline",
+   "old_name": "workflows-imc-pipeline",
+   "new_bundle": "imaging-mass-cytometry",
+   "new_folder": "imaging-mass-cytometry-pipeline",
+   "new_name": "imaging-mass-cytometry-pipeline",
+   "kind": "move",
+   "target": "imaging-mass-cytometry/imaging-mass-cytometry-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "liquid-biopsy-pipeline",
+   "old_name": "liquid-biopsy-pipeline",
+   "new_bundle": "liquid-biopsy",
+   "new_folder": "liquid-biopsy-cfdna-pipeline",
+   "new_name": "liquid-biopsy-cfdna-pipeline",
+   "kind": "move",
+   "target": "liquid-biopsy/liquid-biopsy-cfdna-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "longread-sv-pipeline",
+   "old_name": "workflows-longread-sv-pipeline",
+   "new_bundle": "long-read-sequencing",
+   "new_folder": "long-read-sequencing-pipeline",
+   "new_name": "long-read-sequencing-pipeline",
+   "kind": "move",
+   "target": "long-read-sequencing/long-read-sequencing-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "merip-pipeline",
+   "old_name": "workflows-merip-pipeline",
+   "new_bundle": "epitranscriptomics",
+   "new_folder": "epitranscriptomics-pipeline",
+   "new_name": "epitranscriptomics-pipeline",
+   "kind": "move",
+   "target": "epitranscriptomics/epitranscriptomics-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "metabolic-modeling-pipeline",
+   "old_name": "workflows-metabolic-modeling-pipeline",
+   "new_bundle": "systems-biology",
+   "new_folder": "systems-biology-pipeline",
+   "new_name": "systems-biology-pipeline",
+   "kind": "move",
+   "target": "systems-biology/systems-biology-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "metabolomics-pipeline",
+   "old_name": "workflows-metabolomics-pipeline",
+   "new_bundle": "metabolomics",
+   "new_folder": "metabolomics-pipeline",
+   "new_name": "metabolomics-pipeline",
+   "kind": "move",
+   "target": "metabolomics/metabolomics-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "metagenomics-pipeline",
+   "old_name": "workflows-metagenomics-pipeline",
+   "new_bundle": "metagenomics",
+   "new_folder": "metagenomics-pipeline",
+   "new_name": "metagenomics-pipeline",
+   "kind": "move",
+   "target": "metagenomics/metagenomics-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "methylation-pipeline",
+   "old_name": "workflows-methylation-pipeline",
+   "new_bundle": "methylation-analysis",
+   "new_folder": "methylation-analysis-pipeline",
+   "new_name": "methylation-analysis-pipeline",
+   "kind": "move",
+   "target": "methylation-analysis/methylation-analysis-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "microbiome-pipeline",
+   "old_name": "workflows-microbiome-pipeline",
+   "new_bundle": "microbiome",
+   "new_folder": "microbiome-pipeline",
+   "new_name": "microbiome-pipeline",
+   "kind": "move",
+   "target": "microbiome/microbiome-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "multi-omics-pipeline",
+   "old_name": "workflows-multi-omics-pipeline",
+   "new_bundle": "multi-omics-integration",
+   "new_folder": "multi-omics-integration-pipeline",
+   "new_name": "multi-omics-integration-pipeline",
+   "kind": "move",
+   "target": "multi-omics-integration/multi-omics-integration-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "outbreak-pipeline",
+   "old_name": "workflows-outbreak-pipeline",
+   "new_bundle": "epidemiological-genomics",
+   "new_folder": "epidemiological-genomics-pipeline",
+   "new_name": "epidemiological-genomics-pipeline",
+   "kind": "move",
+   "target": "epidemiological-genomics/epidemiological-genomics-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "proteomics-pipeline",
+   "old_name": "workflows-proteomics-pipeline",
+   "new_bundle": "proteomics",
+   "new_folder": "proteomics-pipeline",
+   "new_name": "proteomics-pipeline",
+   "kind": "move",
+   "target": "proteomics/proteomics-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "riboseq-pipeline",
+   "old_name": "workflows-riboseq-pipeline",
+   "new_bundle": "ribo-seq",
+   "new_folder": "ribo-seq-pipeline",
+   "new_name": "ribo-seq-pipeline",
+   "kind": "move",
+   "target": "ribo-seq/ribo-seq-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "rnaseq-to-de",
+   "old_name": "workflows-rnaseq-to-de",
+   "new_bundle": "differential-expression",
+   "new_folder": "differential-expression-pipeline",
+   "new_name": "differential-expression-pipeline",
+   "kind": "move",
+   "target": "differential-expression/differential-expression-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "scrnaseq-pipeline",
+   "old_name": "workflows-scrnaseq-pipeline",
+   "new_bundle": "single-cell",
+   "new_folder": "single-cell-pipeline",
+   "new_name": "single-cell-pipeline",
+   "kind": "move",
+   "target": "single-cell/single-cell-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "smrna-pipeline",
+   "old_name": "workflows-smrna-pipeline",
+   "new_bundle": "small-rna-seq",
+   "new_folder": "small-rna-seq-pipeline",
+   "new_name": "small-rna-seq-pipeline",
+   "kind": "move",
+   "target": "small-rna-seq/small-rna-seq-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "spatial-pipeline",
+   "old_name": "workflows-spatial-pipeline",
+   "new_bundle": "spatial-transcriptomics",
+   "new_folder": "spatial-transcriptomics-pipeline",
+   "new_name": "spatial-transcriptomics-pipeline",
+   "kind": "move",
+   "target": "spatial-transcriptomics/spatial-transcriptomics-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "splicing-pipeline",
+   "old_name": "splicing-pipeline",
+   "new_bundle": "alternative-splicing",
+   "new_folder": "alternative-splicing-pipeline",
+   "new_name": "alternative-splicing-pipeline",
+   "kind": "move",
+   "target": "alternative-splicing/alternative-splicing-pipeline"
+  },
+  {
+   "old_bundle": "workflows",
+   "old_folder": "tcr-pipeline",
+   "old_name": "workflows-tcr-pipeline",
+   "new_bundle": "tcr-bcr-analysis",
+   "new_folder": "tcr-bcr-analysis-pipeline",
+   "new_name": "tcr-bcr-analysis-pipeline",
+   "kind": "move",
+   "target": "tcr-bcr-analysis/tcr-bcr-analysis-pipeline"
+  },
+  {
+   "old_bundle": "reporting",
+   "old_folder": "jupyter-reports",
+   "old_name": "reporting-jupyter-reports",
+   "new_bundle": "reporting",
+   "new_folder": "jupyter-batch-reports",
+   "new_name": "reporting-jupyter-batch-reports",
+   "kind": "rename",
+   "target": "reporting/reporting-jupyter-batch-reports"
+  },
+  {
+   "old_bundle": "reporting",
+   "old_folder": "quarto-reports",
+   "old_name": "reporting-quarto-reports",
+   "new_bundle": "reporting",
+   "new_folder": "quarto-authoring",
+   "new_name": "reporting-quarto-authoring",
+   "kind": "fold",
+   "note": "quarto-reports is folded into quarto-authoring (references/report-workflows.md and examples)",
+   "target": "reporting/reporting-quarto-authoring"
+  },
+  {
+   "old_bundle": "reporting",
+   "old_folder": "jupyter-to-marimo",
+   "old_name": "reporting-jupyter-to-marimo",
+   "new_bundle": "reporting",
+   "new_folder": "marimo-notebook",
+   "new_name": "reporting-marimo-notebook",
+   "kind": "fold",
+   "note": "jupyter-to-marimo is folded into marimo-notebook (references/jupyter-conversion.md and siblings)",
+   "target": "reporting/reporting-marimo-notebook"
+  }
+ ]
+}

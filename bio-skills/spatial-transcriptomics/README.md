@@ -20,8 +20,8 @@ Analyze spatial transcriptomics and multiplexed-imaging data while respecting th
 | spatial-domains | Identify spatially coherent tissue domains (BANKSY/BayesSpace/STAGATE/GraphST); distinguish a domain from a cell type and a niche, tune the spatial-weight knob, and choose k biologically |
 | spatial-communication | Map ligand-receptor cell-cell communication in space; choose a method by whether distance is modeled, pick the L-R database knowingly, and guard the segmentation-spillover circularity |
 | spatial-multiomics | Integrate spatial RNA with a second modality (protein/ATAC/histone marks); decide vertical same-pixel (MOFA/WNN) vs diagonal serial-section (PASTE/STalign) integration |
-| spatial-proteomics | Analyze multiplexed antibody imaging (CODEX/MIBI/IMC/CyCIF) as continuous protein intensity -- arcsinh transform, spillover/batch correction, gating-vs-clustering phenotyping |
 | spatial-visualization | Plot expression, clusters, and scores on tissue with fork-aware plotters and honest rendering (no interpolation, true spot size, perceptually-uniform colormaps) |
+| spatial-transcriptomics-pipeline | Spatial transcriptomics end-to-end: platform-class fork first (imaging-segment vs sequencing-deconvolve), physical-space neighbors, FDR-gated SVGs, real domain methods, handing off to deconvolution and communication |
 
 ## Example Prompts
 

@@ -1,0 +1,1 @@
+{"model":"decay","bounds":{"A0":[0.1,100],"k":[0.01,10]},"sigma":0.05,"starts":8,"seed":3,"grid":21}

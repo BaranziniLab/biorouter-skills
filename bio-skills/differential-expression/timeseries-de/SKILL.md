@@ -1,13 +1,16 @@
 ---
 name: differential-expression-timeseries-de
-description: Analyzes time-series and longitudinal RNA-seq for differential expression and trajectory structure. Covers DESeq2 LRT with reduced models, time as factor vs continuous vs natural splines, maSigPro (Nueda 2014 for RNA-seq), ImpulseDE2 with explicit impulse-model failure modes, DREAM for repeated measures via linear mixed models, pseudoreplication avoidance, conditional vs marginal modeling, and trajectory clustering with DPGP, Mfuzz (with Schwämmle 2010 fuzzifier estimation), and splines+k-means. Use when modeling time-course or longitudinal expression, choosing factor vs spline, handling repeated measures from the same subject, avoiding pseudoreplication, clustering temporal trajectories, or selecting between dedicated time-course tools and pairwise+LRT.
-license: Apache-2.0 AND MIT
+description: "Analyzes time-series and longitudinal RNA-seq for differential expression and trajectory structure. Covers DESeq2 LRT with reduced models, time as factor vs continuous vs natural splines, maSigPro (Nueda 2014 for RNA-seq), ImpulseDE2 with explicit impulse-model failure modes, DREAM for repeated measures via linear mixed models, pseudoreplication avoidance, conditional vs marginal modeling, and trajectory clustering with DPGP, Mfuzz (with Schwämmle 2010 fuzzifier estimation), and splines+k-means. Use when modeling time-course or longitudinal expression, choosing factor vs spline, handling repeated measures from the same subject, avoiding pseudoreplication, clustering temporal trajectories, or selecting between dedicated time-course tools and pairwise+LRT. Clustering of the time-varying genes is owned by temporal-genomics/temporal-clustering."
+license: MIT
 tool_type: r
 primary_tool: DESeq2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -222,40 +225,7 @@ NOTE: ImpulseDE2 was removed from Bioconductor at the 3.13 release (May 2021); l
 
 ## Trajectory Clustering of DE Genes
 
-**Goal:** After identifying DE-over-time genes, group them by trajectory shape.
-
-**Approach:** Standardize per gene (subtract mean, divide by SD per gene) -- otherwise clusters reflect mean level, not shape. Then apply DPGP (nonparametric), Mfuzz (fuzzy c-means), or splines + k-means.
-
-```r
-library(Mfuzz)
-
-eset <- ExpressionSet(assayData = as.matrix(norm_counts[sig_genes, ]))
-eset_std <- standardise(eset)
-
-m <- mestimate(eset_std)
-cl <- mfuzz(eset_std, c = 9, m = m)
-
-mfuzz.plot(eset_std, cl, mfrow = c(3, 3))
-```
-
-The Mfuzz fuzzifier `m` is critical -- too low gives crisp clusters (loses fuzzy advantage); too high collapses everything. `mestimate()` implements Schwämmle & Jensen 2010 *Bioinformatics* 26:2841 to estimate `m` from the data.
-
-CITATION CARE: the Mfuzz PACKAGE paper is Kumar L, Futschik ME (2007) *Bioinformation* 2(1):5-7 (the journal is *Bioinformation*, NOT *Bioinformatics*). The Schwämmle 2010 paper is the fuzzifier-estimation methodology paper, *Bioinformatics*. Many references confuse the two.
-
-For DPGP (Dirichlet Process Gaussian Process; nonparametric in cluster number AND trajectory shape):
-
-CITATION: McDowell IC, Manandhar D, Vockley CM, Schmid AK, Reddy TE, Engelhardt BE (2018) "Clustering gene expression time series data using an infinite Gaussian process mixture model." *PLoS Comput Biol* 14(1):e1005896. CITATION CARE: this is *PLoS Comp Biol*, NOT *Genome Research* (a common miscitation).
-
-Splines + k-means (fast alternative):
-
-```r
-library(splines)
-spline_coefs <- t(apply(norm_counts[sig_genes, ], 1, function(x) {
-    fit <- lm(x ~ ns(metadata$time, df = 4))
-    coef(fit)
-}))
-km <- kmeans(scale(spline_coefs), centers = 6)
-```
+Grouping the genes that changed over time by trajectory shape is not part of the test and is owned by `temporal-genomics/temporal-clustering` (Mfuzz with fuzzifier estimation, TCseq, DEGreport patterns, tslearn, and the rules for per-gene standardisation, choice of k and enrichment background). Select the time-varying genes here first (LRT, spline DE, maSigPro, ImpulseDE2), then hand that list over. Clustering describes; it never tests which genes are dynamic.
 
 ## Time as the Only Variable (Developmental Series)
 
@@ -313,7 +283,7 @@ Caveats:
 
 **Fix:** `df <= unique_time_points / 2`. For 4 time points, df = 2 (or use factor encoding instead).
 
-### Trajectory clusters dominated by expression level
+### Trajectory clusters dominated by expression level (clustering is in temporal-genomics/temporal-clustering)
 
 **Trigger:** Mfuzz / k-means clustering of trajectories; clusters separate high- vs low-expressed genes rather than shape patterns.
 

@@ -1,13 +1,16 @@
 ---
 name: methylation-dmr-detection
 description: Detects differentially methylated regions (DMRs) from short-read bisulfite (WGBS/RRBS), array, and long-read methylation count tables using dmrseq (permutation region-FDR over the region selection), DSS callDMR (beta-binomial), methylKit tiles, bsseq BSmooth, DMRcate Gaussian-kernel smoothing, metilene, and comb-p. Covers why a DMR is DEFINED by arbitrary thresholds (min-CpGs, max-gap, delta-beta, q) and a smoothing bandwidth, why selecting extreme runs of CpGs then testing them on the same data is post-selection inference, why region q-values are not comparable across tools, and a single-sample domain-segmentation section (PMD, UMR/LMR, MethylSeekR, solo-WCGW) that must run before focal calling on cancer/aging genomes. Use when calling region-level methylation differences, choosing a DMR caller, controlling region-level FDR, or segmenting megabase methylation domains. For per-site testing see differential-cpg-testing; for the methylKit object model see methylkit-analysis.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: dmrseq
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -268,4 +271,4 @@ The warning: running a focal DMR caller on a PMD-bearing genome manufactures tho
 - epigenetic-clocks - Mitotic-clock / solo-WCGW overlap (domain section)
 - pathway-analysis/go-enrichment - CpG-bias-aware enrichment of DMR genes (missMethyl gometh)
 - long-read-sequencing/nanopore-methylation - Pipe modkit bedMethyl counts here for region statistics
-- workflows/methylation-pipeline - End-to-end bisulfite pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end bisulfite pipeline

@@ -11,10 +11,12 @@ Design CRISPR edits and their safety checks: guide RNAs for knockout, off-target
 | Skill | Description |
 |-------|-------------|
 | grna-design | Design and outcome-rank sgRNAs for Cas9/Cas12a knockout (context-valid on-target scoring, frameshift/exon biology) |
+| crispresso-editing | CRISPResso2 single-amplicon / Batch / Pooled / WGS / Compare modes; Cas9 / BE / PE quantification with editing window math (moved from crispr-screens) |
 | off-target-prediction | Nominate and assess off-targets (Cas-OFFinder/CFD, variant-aware, empirical assays, high-fidelity nucleases) |
 | base-editing-design | Design CBE/ABE guides for transitions by window/bystander purity, editor variant, and the three off-target classes |
 | prime-editing-design | Design pegRNA panels and choose the PE2/PE3b/PE5max/PE7 system (PBS/RTT, MMR evasion, epegRNA) |
 | hdr-template-design | Design knock-in donors (ssODN/lssDNA/dsDNA/AAV) with a codon-checked blocking mutation |
+| genome-engineering-pipeline | Target to CRISPR constructs with branching strategies |
 
 ## Example Prompts
 

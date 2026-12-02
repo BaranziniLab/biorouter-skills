@@ -1,10 +1,10 @@
-exploratory-data-analysis 1.0.0: upstream notices
+exploratory-data-analysis 1.0.1: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
 
 ========================================================================
 exploratory-data-analysis includes material from K-Dense-AI/scientific-agent-skills (skills/exploratory-data-analysis, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
-Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: frontmatter rewritten for Biorouter; text kept.
+Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: frontmatter rewritten for Biorouter in 1.0.0, the text otherwise kept. In 1.0.1, the vendor self-citation section is removed, and SKILL.md, references/general_scientific_formats.md and six scripts were changed so that profiles and the distribution screen omit observed extrema, withhold summaries that could reveal a single value, and name data values only by tokens keyed for each run.
 
 MIT License
 

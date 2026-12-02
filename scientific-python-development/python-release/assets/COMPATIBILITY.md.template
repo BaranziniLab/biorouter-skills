@@ -1,0 +1,36 @@
+# Compatibility policy: {{PACKAGE}}
+
+{{PACKAGE}} follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). This document says
+which parts of the package are its public interface and how firmly each is promised. It is updated
+with every release.
+
+**The promise.** Within one major version, code and data written for an earlier `X.y.z` keep working
+with every later `X.*` for the surfaces marked `stable`. A change that breaks a `stable` surface
+needs a new major version.
+
+Tiers: `experimental` (no promise) then `preview` (may change, with a note in the changelog) then
+`stable` (the promise applies).
+
+## Surfaces
+
+| Surface | Tier | Since | Notes |
+|---|---|---|---|
+| Python API: names exported from `{{PACKAGE_IMPORT}}` | preview | | |
+| Command line: `{{COMMAND}}` commands, flags and exit codes | preview | | |
+| File formats read and written | preview | | |
+| Numerical results of the documented methods | preview | | A change of default, seed or algorithm is listed under "Changed" |
+| Supported Python versions | stable | | Dropped only in a minor release, announced one release earlier |
+
+## Deprecations
+
+| Item | Deprecated in | Removable in | Replacement |
+|---|---|---|---|
+| none yet | | | |
+
+## Readiness for 1.0
+
+- [ ] Every surface has a tier, and each `stable` one has a test that would fail if it broke.
+- [ ] A deprecation was announced and carried out once, following the table above.
+- [ ] `CITATION.cff` is current and a DOI is recorded.
+
+Last updated: {{VERSION}} ({{DATE}})

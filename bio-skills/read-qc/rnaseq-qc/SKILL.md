@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: RSeQC
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 

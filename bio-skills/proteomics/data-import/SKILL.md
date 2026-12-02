@@ -1,13 +1,16 @@
 ---
 name: proteomics-data-import
 description: Loads mass-spectrometry data into Python/R and strips the search engine's bookkeeping before any number is trusted -- removes decoys (REV__/Reverse), contaminants (CON__/Potential contaminant), Only-identified-by-site groups, and resolves semicolon razor/leading protein-ID ambiguity in MaxQuant proteinGroups.txt, DIA-NN report.parquet, and mzML/mzXML. Distinguishes Intensity (raw) vs LFQ intensity (MaxLFQ) vs iBAQ, treats a MaxQuant zero as missing (NaN, not log2(-inf)), and inherits the acquisition mode's missingness contract (DDA MNAR vs DIA MCAR). Use when starting an analysis from raw spectra or a search engine output. Downstream normalization and stats are differential-abundance; reporter-ion/MaxLFQ quant is quantification; protein grouping is protein-inference.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: pyOpenMS
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -227,4 +230,4 @@ def assess_missingness(matrix, sample_cols):
 - proteomics-qc - assess run-level identification and quant quality
 - dia-analysis - run DIA-NN to produce the report this skill imports
 - expression-matrix/normalization - general intensity-matrix normalization patterns
-- workflows/proteomics-pipeline - end-to-end pipeline that begins with this import step
+- proteomics/proteomics-pipeline - end-to-end pipeline that begins with this import step

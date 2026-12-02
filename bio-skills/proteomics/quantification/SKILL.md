@@ -1,13 +1,16 @@
 ---
 name: proteomics-quantification
 description: Quantifies protein abundance from mass spectrometry using label-free (LFQ/MaxLFQ, DIA fragment-level), isobaric (TMT/iTRAQ reporter ions, MS2 vs SPS-MS3), and metabolic (SILAC) approaches, including peptide-to-protein summarization (Tukey median polish, MaxLFQ, msqrob), sample-loading and IRS cross-plex normalization, and isotopic impurity correction. Use when turning peptide/PSM/reporter signal into a protein-by-sample abundance matrix for downstream analysis. Statistical testing of that matrix is differential-abundance; DIA quant mechanics and DIA-NN runs are dia-analysis; reading search-engine outputs is data-import; razor/shared-peptide group assignment is protein-inference.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: MSstats
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -291,4 +294,4 @@ def silac_log2_ratio(heavy, light):
 - dia-analysis - DIA fragment-level MaxLFQ and DIA-NN execution
 - differential-expression/de-results - Shared empirical-Bayes and FDR conventions for expression matrices
 - data-visualization/heatmaps-clustering - Visualize the normalized abundance matrix
-- workflows/proteomics-pipeline - End-to-end pipeline that calls this skill for the quant step
+- proteomics/proteomics-pipeline - End-to-end pipeline that calls this skill for the quant step

@@ -18,6 +18,7 @@ Flow, spectral, and mass cytometry (CyTOF) analysis from raw FCS files to differ
 | clustering-phenotyping | FlowSOM/PhenoGraph, type-vs-state markers, metacluster annotation, UMAP for display |
 | differential-analysis | diffcyt DA/DS; sample-as-unit; compositionality; mixed models |
 | bead-normalization | EQ-bead drift correction (normCytof) and cross-batch harmonization (CytoNorm) |
+| flow-cytometry-pipeline | FCS files to differential populations via CATALYST/diffcyt |
 
 ## Example Prompts
 

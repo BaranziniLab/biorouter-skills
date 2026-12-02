@@ -66,4 +66,4 @@ Tell your AI agent what you want to do:
 - immunoinformatics/mhc-class-ii-prediction - CD4/HLA class II binding (open groove, register, DQ pairing)
 - immunoinformatics/neoantigen-prediction - applies class I binding to tumor mutations
 - immunoinformatics/immunogenicity-scoring - the separate, weaker prediction of T-cell response
-- clinical-databases/hla-typing - determine the patient genotype
+- immunoinformatics/hla-typing - determine the patient genotype

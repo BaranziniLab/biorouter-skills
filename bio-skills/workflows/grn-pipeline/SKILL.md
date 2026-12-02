@@ -1,7 +1,7 @@
 ---
 name: workflows-grn-pipeline
 description: Orchestrates gene regulatory network inference from processed single-cell data to regulons and in-silico perturbation, via pySCENIC (RNA-only GRNBoost2 -> cisTarget -> AUCell), SCENIC+ (multiome cisTopic -> pycistarget -> eGRN), and CellOracle perturbation. Use when recognizing that an inferred GRN is UNDIRECTED by default and reporting only the evidence tier delivered (co-expression vs motif-pruned vs enhancer-resolved vs perturbation), matching species/assembly/namespace across the TF-list + cisTarget DB + motif2TF annotation, feeding RAW counts of the cleaned/doublet-free/batch-controlled cells (never imputed/batch-corrected values), running the cisTarget pruning that buys directionality (modules are not regulons without it), or choosing the RNA-only vs multiome path. Hands mechanism to the gene-regulatory-networks component skills; not a re-teach of any single step.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: pySCENIC
 workflow: true
@@ -16,8 +16,11 @@ qc_checkpoints:
   - after_perturbation: "Predicted shifts match known biology"
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -437,5 +440,5 @@ def run_scenic_pipeline(adata_path, tf_list_path, db_paths, motif_annotations_pa
 - atac-seq/co-accessibility - Cicero / SCENIC+ cis-regulatory connections
 - atac-seq/enhancer-gene-linking - ABC / ENCODE-rE2G enhancer-gene mapping
 - atac-seq/motif-deviation - chromVAR for TF motif accessibility
-- workflows/scrnaseq-pipeline - Upstream: provides the cleaned, annotated RNA object for Path A (pySCENIC)
+- single-cell/single-cell-pipeline - Upstream: provides the cleaned, annotated RNA object for Path A (pySCENIC)
 - workflows/multiome-pipeline - Upstream: provides the paired RNA+ATAC object for Path B (SCENIC+)

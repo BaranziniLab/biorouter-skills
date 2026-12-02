@@ -119,7 +119,7 @@ Tell the AI agent what to do:
 
 ## Related Skills
 
-- crispr-screens/crispresso-editing - CRISPResso2 modes and allele tables
+- genome-engineering/crispresso-editing - CRISPResso2 modes and allele tables
 - crispr-screens/library-design - base-editor library design
 - crispr-screens/prime-editing-screens - Orthogonal PE for variant attribution
 - crispr-screens/hit-calling - Variant-level hit aggregation
@@ -127,4 +127,4 @@ Tell the AI agent what to do:
 - crispr-screens/drugz-chemogenomic - drugZ for BE drug-modifier screens
 - crispr-screens/mageck-analysis - MAGeCK MLE for BE screen sgRNA-level analysis
 - clinical-databases/clinvar-lookup - Pathogenicity annotation
-- variant-calling/variant-annotation - VEP for predicted protein effects
+- variant-calling/variant-calling-annotation - VEP for predicted protein effects

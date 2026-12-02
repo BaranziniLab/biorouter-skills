@@ -1,13 +1,16 @@
 ---
 name: clip-seq-binding-site-annotation
 description: Annotate CLIP-seq peaks or crosslink sites to RNA features (5'UTR, CDS, 3'UTR, intron, splice junction, snoRNA, tRNA, ncRNA, repeat elements) with ChIPseeker, RCAS, RBP-Maps (Yeo splicing regulatory maps), and bedtools, applying feature-priority hierarchies, transcript-context resolution, and metagene aggregation. Use when characterizing where in transcripts an RBP binds, comparing peak distribution across regions, generating splicing-regulatory maps relative to alternative-splicing events, or distinguishing exonic vs intronic vs UTR binding.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: ChIPseeker
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -326,7 +329,7 @@ plotHeatmap -m matrix.gz -o metagene_heatmap.png
 - clip-seq/clip-motif-analysis - Motif discovery within annotated regions
 - clip-seq/differential-clip - Cross-condition annotated peaks for regulatory maps
 - clip-seq/ago-clip-mirna-targets - 3' UTR seed-matched site annotation
-- clip-seq/m6a-clip - Stop-codon-proximal m6A annotation
+- epitranscriptomics/m6a-clip - Stop-codon-proximal m6A annotation
 - genome-intervals/gtf-gff-handling - GTF preparation for annotation
 - genome-intervals/interval-arithmetic - bedtools intersect patterns
 - alternative-splicing/differential-splicing - Cassette exon tables for RBP-Maps

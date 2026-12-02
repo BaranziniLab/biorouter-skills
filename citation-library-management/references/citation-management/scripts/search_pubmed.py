@@ -357,11 +357,6 @@ def main():
     )
     
     parser.add_argument(
-        '--api-key',
-        help='NCBI API key (or set NCBI_API_KEY env var)'
-    )
-    
-    parser.add_argument(
         '--email',
         help='Email for Entrez (or set NCBI_EMAIL env var)'
     )
@@ -391,7 +386,7 @@ def main():
         pub_types = [pt.strip() for pt in args.publication_types.split(',')]
     
     # Search PubMed
-    searcher = PubMedSearcher(api_key=args.api_key, email=args.email)
+    searcher = PubMedSearcher(email=args.email)
     pmids = searcher.search(
         query,
         max_results=args.limit,

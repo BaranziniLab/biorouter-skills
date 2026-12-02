@@ -70,12 +70,12 @@ name = "mylib"
 version = "0.1.0"
 description = "Scientific computing library"
 dependencies = [
-    "numpy>=1.24",
-    "scipy>=1.11",
+    "numpy>=2.2",
+    "scipy>=1.15",
 ]
 
 [project.optional-dependencies]
-viz = ["matplotlib>=3.7", "seaborn>=0.12"]
+viz = ["matplotlib>=3.10", "seaborn>=0.13"]
 
 # Development dependencies
 [tool.pixi.feature.dev.dependencies]
@@ -103,7 +103,7 @@ myst-parser = ">=2.0"
 # Build dependencies
 [tool.pixi.feature.build.dependencies]
 build = "*"
-twine = "*"
+twine = "*"   # or use uv build and uv publish (see python-packaging)
 
 [tool.pixi.environments]
 default = { features = [], solve-group = "default" }
@@ -148,14 +148,14 @@ pre-commit = { depends-on = ["format", "lint", "test-fast"] }
 [project]
 dependencies = [
     # Core scientific stack: prefer conda-forge (optimized builds)
-    "numpy>=1.24",           # MKL or OpenBLAS optimized
-    "scipy>=1.11",           # optimized BLAS/LAPACK
-    "pandas>=2.0",           # optimized pandas
-    "matplotlib>=3.7",       # compiled components
-    "scikit-learn>=1.3",     # optimized algorithms
+    "numpy>=2.2",            # MKL or OpenBLAS optimized
+    "scipy>=1.15",           # optimized BLAS/LAPACK
+    "pandas>=2.3",           # optimized pandas
+    "matplotlib>=3.10",      # compiled components
+    "scikit-learn>=1.6",     # optimized algorithms
 
     # Geospatial/climate: conda-forge essential (C/Fortran deps)
-    "xarray>=2023.1",
+    "xarray>=2025.1",
     "netcdf4>=1.6",
     "h5py>=3.9",
     "rasterio>=1.3",         # GDAL dependency
@@ -195,7 +195,7 @@ internal-pkg = { path = "../internal-pkg", editable = true }
 name = "nature-paper-2024"
 version = "1.0.0"
 description = "Analysis for Nature Paper 2024"
-requires-python = ">=3.11,<3.12"  # pin Python version range
+requires-python = ">=3.11,<3.12"  # an exact reproduction pin for one paper; new projects use a floor only (">=3.12")
 
 dependencies = [
     "python=3.11.6",      # exact Python version

@@ -1,13 +1,16 @@
 ---
 name: blast-searches
 description: Run remote BLAST searches against NCBI servers using Biopython Bio.Blast.NCBIWWW. Use when identifying unknown sequences, finding homologs, picking the correct BLAST program (blastn/blastp/blastx/tblastn/tblastx/psiblast/megablast/dc-megablast), interpreting Karlin-Altschul E-values, avoiding the max_target_seqs trap (Shah 2019), choosing composition-based statistics, or limiting searches by organism. Covers RID lifecycle, database choice (nt/nr/refseq_select/swissprot), word-size and CBS taxonomy.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: Bio.Blast.NCBIWWW
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -311,5 +314,5 @@ handle = NCBIWWW.qblast('tblastn', 'nr', query, hitlist_size=500, format_type='X
 - local-blast - Faster, unlimited local BLAST+ pipelines and database build
 - remote-homology - PSI-BLAST, jackhmmer, HHblits, MMseqs2, DIAMOND, Foldseek for distant homology
 - ortholog-inference - Reciprocal best hit, OrthoFinder, OMA for orthology
-- sequence-io/read-sequences - Load query sequences from FASTA
+- sequence-io/sequence-io-read-sequences - Load query sequences from FASTA
 - entrez-fetch - Fetch full records for BLAST hits

@@ -76,4 +76,4 @@ Tell your AI agent what you want to do:
 - machine-learning/model-validation - Predictor training, cross-validation, leakage (clocks apply frozen models)
 - clinical-biostatistics/survival-analysis - Survival/mortality modeling of age acceleration
 - ewas-design - Age-acceleration association study design
-- workflows/methylation-pipeline - End-to-end methylation pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end methylation pipeline

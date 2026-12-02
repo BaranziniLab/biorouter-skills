@@ -58,7 +58,7 @@ Tell your AI agent what you want to do:
 - structural-variants - Chimeras flagged here fabricate SVs
 - genome-assembly/long-read-assembly - Subsample by quality before assembling
 - read-qc/quality-reports - General short-read-oriented QC
-- sequence-io/sequence-statistics - FASTA/FASTQ summary statistics
+- sequence-io/sequence-io-sequence-statistics - FASTA/FASTQ summary statistics
 
 ## Resources
 - [NanoPack / NanoPlot](https://github.com/wdecoster/nanopack)

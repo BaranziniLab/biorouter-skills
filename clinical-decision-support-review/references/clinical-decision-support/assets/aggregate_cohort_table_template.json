@@ -9,7 +9,7 @@
     "data_level": "synthetic",
     "raw_rows_supplied": false,
     "patient_care_use": false,
-    "disclosure_policy": "Synthetic demonstration using an operational minimum cell size and complementary suppression.",
+    "disclosure_policy": "Synthetic demonstration of full-table withholding when the operational threshold calls for suppression.",
     "human_review": "A data steward and statistician must review any non-synthetic release."
   },
   "intended_use": "Research description only; not for patient care or live clinical use.",

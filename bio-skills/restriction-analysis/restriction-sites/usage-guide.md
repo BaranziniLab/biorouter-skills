@@ -123,4 +123,4 @@ EcoRI.is_ambiguous()  # False (True for N-spacer sites like BstXI; NOT for IUPAC
 - enzyme-selection - Choose enzymes by cut frequency, overhang, methylation, or compatible ends
 - fragment-analysis - Turn cut positions into fragment sizes and gel patterns
 - golden-gate-assembly - Screen a part for internal Type IIS sites
-- sequence-io/read-sequences - Load the sequence to search
+- sequence-io/sequence-io-read-sequences - Load the sequence to search

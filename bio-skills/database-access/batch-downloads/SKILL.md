@@ -1,13 +1,16 @@
 ---
 name: batch-downloads
 description: Download large datasets from NCBI efficiently using EPost, history server, batching, rate limiting, and retry logic. Use when bulk-fetching tens of thousands of sequences, pulling all results of a large ESearch, designing reproducible pipelines, comparing E-utilities to NCBI Datasets v2 CLI, or implementing checksum-validated downloads. Encodes WebEnv TTL (~8h), EPost 200-ID limit, retmax caps, parallelization design, and integrity verification.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: Bio.Entrez
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -34,10 +37,11 @@ This skill encodes (a) when to use each retrieval strategy, (b) the precise rate
 ## Required Setup
 
 ```python
+import os
 from Bio import Entrez
 import time
-Entrez.email = 'researcher@institution.edu'
-Entrez.api_key = 'YOUR_KEY'  # 3 -> 10 req/sec; mandatory for bulk
+Entrez.email = os.environ['NCBI_EMAIL']  # your own address; NCBI requires one
+Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit from 3 to 10 requests a second
 Entrez.tool = 'project-name'
 ```
 

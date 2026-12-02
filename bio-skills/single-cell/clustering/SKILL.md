@@ -1,13 +1,16 @@
 ---
 name: single-cell-clustering
 description: Dimensionality reduction and graph-based clustering for single-cell RNA-seq with Scanpy (Python) and Seurat (R). Resolves which algorithm to use (Leiden vs Louvain), how many PCs and neighbors to set, how to sweep and validate resolution, when a split is over-clustering, and why post-clustering marker p-values are not valid inference. Use when clustering cells, choosing a clustering resolution, deciding whether two clusters are one population, building a UMAP/tSNE, or judging whether clusters are real.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Seurat
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -20,6 +23,18 @@ Before using code patterns, verify installed versions match. If versions differ:
 
 If code throws ImportError, AttributeError, or TypeError, introspect the installed
 package and adapt the example to match the actual API rather than retrying.
+
+## Untrusted HDF5 Input
+
+Written for Biorouter. Before reading an `.h5ad` or other HDF5 file you did not create, run the
+bundle's shared guard and stop if it refuses the file (see the data-io skill):
+
+```bash
+python3 -I "$SKILL_DIR/../data-io/scripts/check_hdf5_input.py" received.h5ad
+```
+
+`SKILL_DIR` is the absolute directory Biorouter lists for this skill. An HDF5 file can make the
+reader load other local files through external links, external storage or virtual datasets.
 
 # Single-Cell Clustering
 

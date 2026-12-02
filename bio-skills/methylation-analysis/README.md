@@ -20,6 +20,7 @@ DNA methylation analysis across both major platforms: short-read bisulfite/EM-se
 | cell-type-deconvolution | Reference-based/free cell-fraction estimation; cell-type-resolved EWAS |
 | epigenetic-clocks | DNAm age and age acceleration (Horvath/GrimAge/DunedinPACE); reliability, EPICv2 dropout |
 | ewas-design | EWAS confounding hierarchy, batch/SVA, genomic inflation/BACON, thresholds, replication |
+| methylation-analysis-pipeline | Bisulfite/EM-seq to DMRs: conversion-rate gate (lambda + pUC19) before any beta, Bismark align/dedup, --no_overlap calling, M-bias trim, coverage-filtered count-model testing, selection-aware dmrseq/DSS |
 
 ## Example Prompts
 

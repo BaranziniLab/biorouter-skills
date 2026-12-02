@@ -69,5 +69,5 @@ Tell your AI agent what you want to do:
 - off-target-prediction - pegRNA spacer and PE3 nicking-guide off-target considerations
 - hdr-template-design - Large-insertion alternative (HDR/HITI)
 - crispr-screens/prime-editing-screens - Pooled prime-editing screen analysis
-- crispr-screens/crispresso-editing - Quantify intended-edit vs indel rates from amplicons
-- variant-calling/variant-annotation - Identify the pathogenic variant to correct or install
+- genome-engineering/crispresso-editing - Quantify intended-edit vs indel rates from amplicons
+- variant-calling/variant-calling-annotation - Identify the pathogenic variant to correct or install

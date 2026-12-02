@@ -1,13 +1,16 @@
 ---
 name: pathway-wikipathways
 description: Tests a gene list (ORA, enrichWP) or a ranked gene vector (GSEA, gseWP) against the WikiPathways community-curated pathway collection with clusterProfiler and rWikiPathways. Covers why a WikiPathways result is a snapshot of a live, monthly-updated database (enrichWP/gseWP/gson_WP silently pull data.wikipathways.org/current/), why reproducibility requires pinning a dated GMT via downloadPathwayArchive(date=, format='gmt'), why the WP GMT is Entrez-keyed so symbols and Ensembl silently overlap nothing, why universe=NULL gives a biased all-WP-genes background, how to split the name%version%wpid%org term, and why WikiPathways (CC0, no peer review) complements KEGG/Reactome. Use when running open community-pathway enrichment, covering a non-model WP species, catching disease/drug pathways missing from KEGG/Reactome, or needing a reproducible dated analysis. The gene list comes from differential-expression/de-results; visualize with enrichment-visualization.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: rWikiPathways
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -208,4 +211,4 @@ get_wp_organisms()                       # plural accessor; the string must matc
 - reactome-pathways - Reactome curated-pathway enrichment (the primary DB WP complements)
 - enrichment-visualization - Dot/bar/cnet/emap/GSEA plots of the enrichment result
 - differential-expression/de-results - Source of the gene list and the ranking statistic
-- workflows/expression-to-pathways - End-to-end DE-to-enrichment pipeline
+- pathway-analysis/pathway-analysis-pipeline - End-to-end DE-to-enrichment pipeline

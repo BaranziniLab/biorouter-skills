@@ -91,4 +91,4 @@ Tell your AI agent what you want to do:
 - clinical-biostatistics/bayesian-trials - Bayesian platform, BOIN/CRM/EWOC
 - clinical-biostatistics/trial-reporting - Reporting per CONSORT 2025
 - clinical-biostatistics/survival-analysis - Adaptive TTE
-- experimental-design/sample-size - General methods
+- experimental-design/power-analysis - General methods

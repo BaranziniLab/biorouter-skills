@@ -90,7 +90,7 @@ Tell your AI agent:
 
 ## Related Skills
 
-- clip-seq/m6a-clip - DART-seq part of m6A toolkit
+- epitranscriptomics/m6a-clip - DART-seq part of m6A toolkit
 - clip-seq/clip-deep-learning - Computational target prediction
 - clip-seq/ago-clip-mirna-targets - AGO-CLIP comparison
 - single-cell/preprocessing - scSTAMP processing

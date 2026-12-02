@@ -1,6 +1,6 @@
 <!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills, skills/citation-management/SKILL.md at commit ec59a29a03d5 (upstream skill version 2.3, last reviewed upstream 2026-09-30).
      Licence: MIT; see LICENSE-UPSTREAM at the skill root. Changes: upstream
-     frontmatter replaced by this note; sections removed: Integration with Other Skills, Citing Scientific Agent Skills; relative paths
+     frontmatter replaced by this note; sections removed: Integration with Other Skills, the vendor self-citation section; relative paths
      rewritten to start at the skill root. -->
 
 > Upstream: K-Dense-AI/scientific-agent-skills (`skills/citation-management`), MIT. Paths in this guide are relative to the skill folder.
@@ -73,10 +73,12 @@ A URL with no DOI in its path is resolved through the `citation_doi` meta tag
 publishers embed on article pages, then handed to CrossRef. Producers use a shared citation-key scheme; metadata differences can still
 produce different keys. Confirm duplicates by DOI and bibliographic identity.
 
-### Phase 2.5: Metadata Enrichment via Web Search (MANDATORY)
+### Phase 2.5: Metadata Gap Filling (optional)
 
-APIs routinely return incomplete records. Run this **after** extraction and **before**
-formatting. Investigate missing bibliographic fields against the publisher record
+APIs routinely return incomplete records. This pass is optional; run it **after**
+extraction and **before** formatting when the person wants gaps filled, and report the
+gaps when not. Queries hold public terms only (title, first author, journal, year of a
+published work), never manuscript sentences or unpublished titles. Investigate missing bibliographic fields against the publisher record
 and log each source. Online-first articles may have no volume/pages yet; some use
 an article number or have no DOI. Preserve the actual publication state, use the
 style-appropriate article-number field, and never invent pages, volume, or DOI.
@@ -97,7 +99,7 @@ python references/citation-management/scripts/search_openalex.py "<exact title>"
 > you must use a shell, single-quote every substituted value and escape embedded quotes
 > as `'\''`. Validate any citation key against `^[A-Za-z0-9]+$` before it reaches a path.
 
-Per-field search strategies, the four search options, and the logging format are in
+Per-field lookup order, the rules for queries, and the logging format are in
 [references/citation-management/references/core_workflow.md](references/citation-management/references/core_workflow.md).
 
 ### Phase 3: BibTeX Formatting

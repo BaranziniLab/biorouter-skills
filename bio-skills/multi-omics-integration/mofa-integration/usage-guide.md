@@ -80,4 +80,4 @@ Tell your AI agent what you want to do:
 - single-cell/multimodal-integration - Single-cell MOFA+ (CITE-seq/Multiome)
 - pathway-analysis/gsea - Enrichment of factor weights
 - clinical-biostatistics/survival-analysis - Survival validation using factors as features
-- workflows/multi-omics-pipeline - End-to-end multi-omics integration pipeline
+- multi-omics-integration/multi-omics-integration-pipeline - End-to-end multi-omics integration pipeline

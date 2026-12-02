@@ -4,13 +4,13 @@ description: "Make a Julia package work with arrays whose axes do not start at 1
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/freshen-generic-axes@225ce60094c1ecb823b3cb7abf2fd390185643ef"
   upstream_licence: "MIT"
 ---
 
-<!-- Adapted for Biorouter from timholy/claude_config (skills/freshen-generic-axes, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from timholy/claude_config (skills/freshen-generic-axes, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents; maintenance edit of 2026-12-01 by the Baranzini Lab: the Julia session wording names the julia_eval or open-REPL fallback. See LICENSE-UPSTREAM. -->
 
 The contract being enforced is in `references/julia-generic-indexing.md`: a function
 taking `AbstractArray` promises to work for any array, and `a = b[idxs]` implies
@@ -76,7 +76,7 @@ that the algorithm requires 1-based indexing.
 
 ## 4. Scaffold wrap-and-compare tests
 
-For each candidate, run it on the plain input, then on the same data wrapped two ways, and assert the result is consistent. Iterate in the MCP Julia session (with TestEnv + Revise) so recompilation is amortized; this is the pattern, adapt per signature:
+For each candidate, run it on the plain input, then on the same data wrapped two ways, and assert the result is consistent. Iterate in a persistent Julia session (a Julia MCP server's `julia_eval` when one is connected, otherwise one `julia` REPL kept open in a terminal; with TestEnv + Revise) so recompilation is amortized; this is the pattern, adapt per signature:
 
 ```julia
 @testset "generic axes: $name" for (name, x) in (("vec", randn(5)), ("mat", randn(4, 3)))

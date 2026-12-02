@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: maftools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -235,7 +238,7 @@ For canonical isoform: maftools uses the canonical UniProt isoform by default. F
 ## Related Skills
 
 - data-visualization/oncoprint-mutation-matrices - Cohort-wide mutation matrix
-- variant-calling/variant-annotation - Annotate HGVSp upstream
+- variant-calling/variant-calling-annotation - Annotate HGVSp upstream
 - clinical-databases/variant-prioritization - Filter variants before lollipop
 - data-visualization/color-palettes - CVD-safe class palettes
 - structural-biology/structure-navigation - 3D protein structure for hotspot interpretation

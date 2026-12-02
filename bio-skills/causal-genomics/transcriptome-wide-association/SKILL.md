@@ -1,13 +1,16 @@
 ---
 name: causal-genomics-transcriptome-wide-association
 description: Performs gene-level association from GWAS summary statistics via genetically predicted tissue expression using FUSION, PrediXcan, S-PrediXcan, S-MultiXcan, UTMOST, MOSTWAS, kTWAS, EpiXcan, TIGAR-V2, and probabilistic fine-mapping with FOCUS and MA-FOCUS. Use when running TWAS from GWAS sumstats, prioritising candidate causal genes from a GWAS lead locus, picking single-tissue vs cross-tissue models, identifying LD-induced TWAS false positives, choosing ancestry-matched prediction weights, fine-mapping co-regulated TWAS hits, or triangulating TWAS with cis-eQTL Mendelian randomization and colocalization to nominate a causal gene.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: FUSION
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
 
@@ -467,4 +470,4 @@ A defensible TWAS report includes every item below in methods or supplement:
 - differential-expression/deseq2-basics - Generating eQTL count data for custom prediction-weight training
 - single-cell/preprocessing - Cell-type-resolved eQTL panels for sc-TWAS
 - workflows/gwas-pipeline - End-to-end GWAS pipeline producing TWAS input
-- variant-calling/variant-annotation - Functional annotation of TWAS / FOCUS top variants
+- variant-calling/variant-calling-annotation - Functional annotation of TWAS / FOCUS top variants

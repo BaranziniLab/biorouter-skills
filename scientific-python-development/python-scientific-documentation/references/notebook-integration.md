@@ -310,9 +310,9 @@ data = pd.read_csv(filename)
 **List requirements in notebook**:
 ```python
 # This notebook requires:
-# - numpy >= 1.20
-# - pandas >= 1.3
-# - matplotlib >= 3.4
+# - numpy >= 2.2
+# - pandas >= 2.3
+# - matplotlib >= 3.10
 ```
 
 **Or check programmatically**:
@@ -443,12 +443,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install dependencies
         run: |

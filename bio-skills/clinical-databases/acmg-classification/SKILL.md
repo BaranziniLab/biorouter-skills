@@ -1,13 +1,16 @@
 ---
 name: clinical-databases-acmg-classification
-description: Applies ACMG/AMP 2015 framework with ClinGen SVI specifications, Tavtigian 2018/2020 Bayesian point system, Abou Tayoun 2018 PVS1 decision tree, Pejaver 2022 and Bergquist 2025 calibrated PP3/BP4 thresholds for REVEL/BayesDel/AlphaMissense, Brnich 2020 PS3/BS3 OddsPath, Walker 2023 SpliceAI splicing framework, and AMP/ASCO/CAP 2017 tumor tiers. Use when classifying germline variants P / LP / VUS / LB / B, applying VCEP-specific CSpec rules, computing Whiffin BS1, or assigning cancer Tier I-IV per Li 2017.
+description: "Applies ACMG/AMP 2015 framework with ClinGen SVI specifications, Tavtigian 2018/2020 Bayesian point system, Abou Tayoun 2018 PVS1 decision tree, Pejaver 2022 and Bergquist 2025 calibrated PP3/BP4 thresholds for REVEL/BayesDel/AlphaMissense, Brnich 2020 PS3/BS3 OddsPath, Walker 2023 SpliceAI splicing framework, and AMP/ASCO/CAP 2017 tumor tiers. Use when classifying germline variants P / LP / VUS / LB / B, applying VCEP-specific CSpec rules, computing Whiffin BS1, or assigning cancer Tier I-IV per Li 2017. Also covers the choice between the germline, somatic-actionability and somatic-oncogenicity frameworks (Horak 2022), reading ClinVar assertions as leads by review status, and reanalysis of stored classifications; the consequence calls that feed PVS1 come from variant-calling/variant-calling-annotation."
 license: Apache-2.0 AND MIT
 tool_type: python
 primary_tool: requests
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "adapted"
+  credit: "Adapted from bioSkills by GPTomics (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -173,6 +176,15 @@ AMP/ASCO/CAP somatic variant interpretation; four tiers:
 **Knowledgebases:** OncoKB (MSKCC; Chakravarty 2017), CIViC (Griffith 2017 *Nat Genet* 49:170), CGI (Tamborero 2018), JAX-CKB, COSMIC. **OncoKB Levels** (1-4 therapeutic) map to AMP tiers loosely.
 
 The **Variant Interpretation for Cancer Consortium (VICC) Meta-Knowledgebase** standards (2024-2025) harmonize across knowledgebases. ClinGen Somatic VCEPs are emerging (started 2022).
+
+## Framework Choice, Somatic Oncogenicity, ClinVar Leads and Reanalysis
+
+This component owns variant classification, including what used to live in `variant-calling/clinical-interpretation` (merged here; that component keeps its row and name as a superseded entry).
+
+- Which framework answers the question (germline ACMG/AMP, somatic AMP/ASCO/CAP tiers, somatic ClinGen/CGC/VICC oncogenicity), and the Horak 2022 point scale: `references/framework-choice-and-oncogenicity.md`.
+- ClinVar star ratings and review status as leads, grpmax filtering allele frequency against a disease-specific ceiling, and the reanalysis loop that re-scores stored VUS against newer ClinVar and gnomAD releases: `references/clinvar-leads-and-reanalysis.md`.
+- A triage ranking example that is explicitly not an ACMG classification: `examples/clinical_filter.py`.
+- Boundary: `variant-calling/variant-calling-annotation` produces the consequence, transcript and predictor columns; this component decides what they count for. Do not copy a VEP or SnpEff impact bucket into PVS1.
 
 ## Decision Tree by Variant Type
 
@@ -414,6 +426,14 @@ def apply_bs1_ba1(grpmax_faf95, max_credible_af, ba1_threshold=0.05):
 | ACMG SF v3.2 | 81 genes | Miller 2023 |
 | Cancer Tier I-A | FDA drug + same tumor + this biomarker | Li 2017 |
 
+## Privacy: what leaves the machine
+
+The example functions `genebe_api` send every variant you give them (coordinates, HGVS strings or rsIDs) to GeneBe (api.genebe.net), a public web service run by a third party. A rare variant plus a request is identifying, so:
+
+- Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
+- Never send variants from a real person, trio, family or patient sample. Annotate those from a local copy of the database (a local ClinVar VCF, a local gnomAD table or Hail table) on a private model.
+- The shipped functions refuse to run unless the call says `public_variants_confirmed=True`. That flag is a statement you make about the variants, not a switch to set to get past the error.
+
 ## Common Errors
 
 | Symptom | Cause | Solution |
@@ -469,4 +489,4 @@ def apply_bs1_ba1(grpmax_faf95, max_credible_af, ba1_threshold=0.05):
 - clinical-databases/clinvar-lookup - ClinVar evidence aggregation
 - clinical-databases/gnomad-frequencies - BS1/BA1 with Whiffin FAF95
 - clinical-databases/myvariant-queries - Aggregated annotation pull
-- variant-calling/clinical-interpretation - Clinical reporting workflow
+- variant-calling/variant-calling-annotation - Consequence, MANE Select transcript and predictor columns that feed PVS1 and PP3/BP4 (the former variant-calling/clinical-interpretation component is merged into this one)

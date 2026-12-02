@@ -6,11 +6,9 @@ Nextflow is a reactive-dataflow workflow engine: processes are wired together by
 
 ## Prerequisites
 
-```bash
-# Install Nextflow (requires a Java 17+ JVM)
-curl -s https://get.nextflow.io | bash
+Use Nextflow from your existing environment with Java 17 or newer. If Nextflow is missing and your environment uses Bioconda, install it from that channel.
 
-# Or via conda
+```bash
 conda install -c bioconda nextflow
 
 # A container runtime for reproducible per-process software:
@@ -77,5 +75,5 @@ Tell your AI agent what you want to do:
 
 - workflow-management/nf-core-pipelines - Run and configure community pipelines (the running counterpart to this authoring skill)
 - workflow-management/snakemake-workflows - Pull/goal-oriented alternative for Python shops and file-pattern logic
-- workflows/rnaseq-to-de - End-to-end RNA-seq quantification to differential expression
+- differential-expression/differential-expression-pipeline - End-to-end RNA-seq quantification to differential expression
 - read-qc/quality-reports - QC steps a pipeline orchestrates (FastQC/MultiQC)

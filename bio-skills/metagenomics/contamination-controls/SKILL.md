@@ -1,13 +1,16 @@
 ---
 name: metagenomics-contamination-controls
 description: Cleans a shotgun metagenome of everything that is not the target community before profiling - host-read depletion (Hostile, bowtie2/T2T-CHM13), reagent/kitome contamination control with blanks and decontam, mock-community validation, and depth-adequacy checks (Nonpareil). Covers why a metagenomic result is a position in a choice-chain rather than a direct observation, why extraction is the experiment, why a low-biomass community can be entirely kitome, why absence means not-detectable-by-this-chain, and why a confident classifier call can still be wrong when the reference is contaminated. Use when designing controls, removing host reads, identifying reagent contaminants, validating with mocks, or judging whether a low-biomass result is real. For adapter/quality trimming see read-qc; for MAG-level decontamination see genome-assembly/metagenome-assembly.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: decontam
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -148,4 +151,4 @@ Depth is set by the question: dominant taxa need a few million reads, rare-patho
 - metagenome-visualization - Plot blanks alongside samples; depth-adequacy curves
 - read-qc/adapter-trimming - Generic adapter/quality trimming before this step
 - genome-assembly/metagenome-assembly - MAG-level decontamination (a different, genome-level problem)
-- workflows/metagenomics-pipeline - End-to-end pipeline with a controls/depletion stage up front
+- metagenomics/metagenomics-pipeline - End-to-end pipeline with a controls/depletion stage up front

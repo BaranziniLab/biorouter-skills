@@ -1,13 +1,16 @@
 ---
 name: causal-genomics-effector-gene-prioritization
 description: Maps GWAS-implicated loci to candidate effector (causal) genes by integrating variant-to-gene (V2G) features via Open Targets L2G (Mountjoy 2021), MAGMA gene-based association (de Leeuw 2015), FUMA SNP2GENE, cS2G combined SNP-to-gene scores (Gazal 2022), Polygenic Priority Scores (PoPS, Weeks 2023), FLAMES, INQUISIT, DEPICT, and enhancer-gene predictors (ABC, ENCODE-rE2G). Use when narrowing a GWAS lead locus to a candidate causal gene, picking between proximity, eQTL-based, and similarity-based prioritizers, integrating multi-evidence streams (fine-mapping, colocalization, ABC enhancer-gene, distance, chromatin), reconciling discordant L2G vs PoPS calls, prioritizing tissue-specific eQTL evidence, or triangulating across at least three independent lines of evidence for a publication-grade effector-gene nomination.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: MAGMA
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
 
@@ -419,10 +422,10 @@ Concordance scoring is conservative; some real causal genes score 2-of-6 because
 - causal-genomics/proteome-mr-drug-target - pQTL-based effector-gene nomination for drug targets
 - atac-seq/enhancer-gene-linking - ABC and ENCODE-rE2G enhancer-gene predictions feeding distal-regulation evidence
 - atac-seq/atac-peak-calling - Generating enhancer candidates from matched-tissue ATAC
-- atac-seq/deep-learning-atac - chromBPNet variant-effect prediction as 7th evidence stream for non-coding effector inference
+- chip-seq/chip-deep-learning - chromBPNet variant-effect prediction as 7th evidence stream for non-coding effector inference
 - gene-regulatory-networks/coexpression-networks - Gene co-expression features feeding PoPS
 - gene-regulatory-networks/scenic-regulons - TF-target regulons as supporting evidence at regulatory loci
 - pathway-analysis/go-enrichment - Pathway context for effector-gene candidates
 - population-genetics/association-testing - Upstream GWAS summary-statistic generation
-- variant-calling/variant-annotation - Coding-consequence annotation for effector-gene variants
+- variant-calling/variant-calling-annotation - Coding-consequence annotation for effector-gene variants
 - workflows/gwas-pipeline - End-to-end GWAS pipeline producing effector-gene-prioritisation input

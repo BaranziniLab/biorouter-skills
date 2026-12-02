@@ -4,9 +4,11 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.2.0"
+  origin: "third-party"
   upstream: "obra/superpowers/skills/writing-plans@22f0b463e7a5e579904dd6211a520321035526f7 (v7.0.2)"
+  credit: "From superpowers by Jesse Vincent (MIT) and 1 more, packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Writing Plans
@@ -72,6 +74,13 @@ independently testable deliverable.
 
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
+
+## Assumptions and Defaults
+
+[Every preference the person did not settle, the default you chose, and one
+line on why. One line each. Name data by path or description and never copy
+identifiers, rows, values or credentials into this list, because plans are
+committed and often pushed. Write "none" when nothing was left open.]
 
 ## Global Constraints
 
@@ -183,6 +192,8 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
 
 ## Execution Handoff
+
+If the person asks for revisions to a plan you already wrote, the revised plan replaces the old one in full: write the whole plan again, not a patch against it. If they reject the plan without giving you enough to write a replacement, answer the concern and keep planning without producing a new plan. If a follow-up only asks a question, answer it and leave the plan as it is.
 
 After saving and self-reviewing the plan, link it for your human partner
 to read. If they have already explicitly supplied an execution method, ask

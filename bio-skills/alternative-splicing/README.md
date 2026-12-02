@@ -17,6 +17,7 @@ Alternative splicing analysis for short-read and long-read RNA-seq, covering eve
 | splice-variant-prediction | SpliceAI/Pangolin/MMSplice/SpliceVault for variant impact; ClinGen SVI 2023 framework |
 | outlier-splicing-detection | FRASER 2.0, OUTRIDER, LeafcutterMD, DROP for rare-disease aberrant splicing detection |
 | long-read-splicing | Full-isoform splicing from PacBio Iso-Seq / ONT (FLAIR, IsoQuant, Bambu, SQANTI3, rMATS-long) |
+| alternative-splicing-pipeline | Bulk short-read alternative splicing from FASTQ to differential splicing: cohort-consistent STAR 2-pass (shared junction DB), event-level rMATS/leafcutter and isoform-level DTU (dtuScaledTPM + stageR), reconciled, with sashimi plots |
 
 ## Example Prompts
 - "Quantify exon skipping events from my RNA-seq BAMs with rMATS-turbo"

@@ -80,4 +80,4 @@ Tell your AI agent what you want to do:
 - methylkit-analysis - methylKit import of the coverage/cytosine report
 - long-read-sequencing/nanopore-methylation - Native long-read MM/ML modification calling
 - causal-genomics/mendelian-randomization - mQTL / causal follow-up of allele-specific methylation
-- workflows/methylation-pipeline - End-to-end bisulfite pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end bisulfite pipeline

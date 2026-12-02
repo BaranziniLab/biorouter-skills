@@ -1,20 +1,22 @@
 ---
 name: clinical-biostatistics-make-figures
 description: "Use when a paper needs publication-ready figures or a visual abstract. Makes ROC, forest, calibration, Kaplan-Meier and Bland-Altman plots, CONSORT/STARD/PRISMA flow diagrams, confusion matrices, pipeline diagrams and journal visual abstracts, checking the journal's AI-image policy first."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Python
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "Aperivue/medsci-skills@7e9d133"
   upstream_path: "skills/make-figures"
-  upstream_licence: "MIT"
+  origin: "third-party"
+  credit: "From medsci-skills by Aperivue (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-> **Biorouter note.** Adapted from Aperivue/medsci-skills (MIT), where `/name` commands refer to sibling skills of that suite. Read them as: `/analyze-stats`, `/calc-sample-size` and `/make-figures` are components of this bundle; `/write-paper` is `scientific-manuscript-writing` and `/self-review` is `manuscript-peer-review` (both Core skills, when installed); `/search-lit` is `open-literature-discovery` or the LiteratureAgent extension; `/meta-analysis` is `systematic-review-prisma`; `/check-reporting` is the reporting-checklist section of `replication-package-audit`. `/deidentify`, `/model-assessment`, `/define-variables`, `/clean-data`, `/write-protocol` and `/design-ai-benchmarking` have no Biorouter equivalent here: follow the step by hand and, for patient data, de-identify with your institution's approved process before any file reaches a model.
+> **Biorouter note.** Adapted from Aperivue/medsci-skills (MIT), where `/name` commands refer to sibling skills of that suite. Read them as: `/analyze-stats`, `/calc-sample-size` and `/make-figures` are components of this bundle; `/write-paper` is `scientific-manuscript-writing` and `/self-review` is `manuscript-peer-review` (both Core skills, when installed); `/search-lit` is `open-literature-discovery` or the LiteratureAgent extension; `/meta-analysis` is `systematic-review-prisma`; `/check-reporting` is the reporting-checklist section of `replication-package-audit`; `/deidentify` is `phi-deidentification` when installed. For `/model-assessment`, `/define-variables`, `/clean-data`, `/write-protocol` and `/design-ai-benchmarking`, follow the step by hand. For patient data, use your institution's approved de-identification process before any file reaches a model.
 
-> **Not shipped from upstream:** the `templates/` folder (third-party CONSORT, SPIRIT and STARD guideline documents, CC BY 4.0) and the rendered exemplar images in `references/exemplar_diagrams/`. The `scripts/build_*_template.py` scripts regenerate the PRISMA, STROBE and visual-abstract templates, and the guideline documents can be downloaded from their publishers.
+> **Not shipped from upstream:** the `templates/` folder (third-party CONSORT, SPIRIT and STARD guideline documents, CC BY 4.0) and the `references/exemplar_diagrams/` folder. The `scripts/build_*_template.py` scripts regenerate the PRISMA, STROBE and visual-abstract templates, and the guideline documents can be downloaded from their publishers.
 
 # Make-Figures Skill
 
@@ -25,7 +27,7 @@ Before reading any data file, check whether it might contain Protected Health In
 1. If `*_deidentified.*` files exist in the working directory, use those preferentially.
 2. If only raw CSV/Excel files exist (no `*_deidentified.*` counterpart), ask the user, in their
    language, whether the data contains patient identifiers (names, national ID / RRN, contact
-   details, etc.) and, if so, to de-identify it first with the `/deidentify` skill.
+   details, etc.) and, if so, to use their institution's approved de-identification process first.
 3. If the user confirms the data is already de-identified or contains no PHI, proceed.
 
 ## Reference Files
@@ -53,7 +55,7 @@ Publisher pages set the floor; a journal's own guide can be stricter (JACC is an
 
 **Hard rule**: For JACC, NEJM, or any "unknown" target journal, **never** use Gemini / DALL-E / Midjourney / Stable Diffusion / Nano Banana to create images that will appear in figures, Central Illustrations, or graphical abstracts. AI text-editing of the manuscript prose remains acceptable subject to standard disclosure.
 
-### Default workflow when AI images are not allowed
+### Illustration workflow
 
 1. **SMART Servier Medical Art** — https://smart.servier.com/, CC BY 4.0, free, 3,000+ vector medical icons (anatomy, organs, ethnicity-specific human figures, drugs, devices). Commercial / journal use allowed. **Required attribution** (1 line in figure legend OR methods):
    > Anatomical icons modified from SMART Servier Medical Art (CC BY 4.0).
@@ -74,18 +76,7 @@ manuscript/figures/_legacy/              # archived prior versions
 
 Composition scripts should load only from `_assets_servier/` and `_assets_data/`. If a script imports from `_assets_ai/`, treat it as a policy violation for JACC/NEJM/unknown targets.
 
-### AI Image Generation (Optional)
-
-AI illustration is a supplementary option: every figure and visual abstract can be completed without an API key. If `GEMINI_API_KEY` is set, `generate_image.py` can generate illustrations (procedural schematics, anatomical illustrations), subject to the policy table and hard rule above:
-
-```bash
-python ${CLAUDE_SKILL_DIR}/scripts/generate_image.py \
-  "Clean medical illustration of a CT-guided lung biopsy procedure, \
-   flat vector style, white background, no text" \
-  --output output.png --aspect 16:9
-```
-
-If `GEMINI_API_KEY` is not set, use `${CLAUDE_SKILL_DIR}/references/medical_illustration_sources.md`.
+See `${CLAUDE_SKILL_DIR}/references/medical_illustration_sources.md` for illustration sources and attribution.
 
 ---
 
@@ -93,7 +84,7 @@ If `GEMINI_API_KEY` is not set, use `${CLAUDE_SKILL_DIR}/references/medical_illu
 
 European Radiology made graphical abstracts mandatory for all Original Articles from first revision
 (Jan 2025); other journals encourage or accept them (status list in `template_guide.md`). Check the
-target journal profile (`write-paper/references/journal_profiles/`) for its visual abstract
+target journal's author instructions for its visual abstract
 requirements before starting.
 
 ### Workflow
@@ -114,7 +105,6 @@ requirements before starting.
    2. Free illustration from Servier Medical Art or NIAID BioArt
       (see `${CLAUDE_SKILL_DIR}/references/medical_illustration_sources.md`)
    3. Manual drawing in PPT/Keynote/Figma
-   4. AI generation via `generate_image.py --style medical` (only if GEMINI_API_KEY set)
 4. **Generate using the script:**
    ```bash
    python ${CLAUDE_SKILL_DIR}/scripts/generate_visual_abstract.py \
@@ -195,8 +185,8 @@ cognitive-load checklist.
 
 **For reporting-guideline figures**, also load
 `${CLAUDE_SKILL_DIR}/references/reporting_guideline_figure_map.md` — which guideline mandates which
-figures and whether this skill ships an official template (✅), generic flow only (⚠️), or needs
-manual production (❌). Critical for AI-extension guidelines (CONSORT-AI, STARD-AI, TRIPOD+AI,
+figures and whether this skill supports an official template or data plot (✅), generic flow only (⚠️),
+or manual production (❌). Critical for AI-extension guidelines (CONSORT-AI, STARD-AI, TRIPOD+AI,
 CLAIM 2024, DECIDE-AI).
 
 **For medical AI / engineering pipeline figures** (DICOM workflow, annotation pipeline, federated
@@ -301,11 +291,8 @@ that cannot run (physical width without DPI metadata, OCR without `pytesseract`)
      with the manuscript).
    - For AI-extension guidelines or pipeline figures, also check against the
      `reporting_guideline_figure_map.md` row / `pipeline_concepts_medical_ai.md` loaded in Step 1.
-3. Read the `_why.md` design notes in `${CLAUDE_SKILL_DIR}/references/exemplar_diagrams/{type}/`
-   — hierarchy, whitespace, typography, emphasis, colour. **They are the anchors.** Where a rendered
-   exemplar is bundled (`template_output*.png`), Read 1–2 of those too. Figures cropped from
-   published papers are not shipped (see that directory's README); a user's own local exemplars can
-   be used instead. For a non-flow data plot, read the matching anatomy model in
+3. Review hierarchy, whitespace, typography, emphasis and colour. Use the user's local exemplars
+   if available. For a non-flow data plot, read the matching anatomy model in
    `${CLAUDE_SKILL_DIR}/references/exemplar_plots/` (e.g., `forest_plot.md`).
 4. Score every rubric item as PASS / PARTIAL / FAIL with a one-line note,
    using the format at the bottom of the rubric file.
@@ -427,7 +414,7 @@ unavailable.
 | Pipeline Diagram | **D2** (legacy) | Until pipeline-diagram support is added to the R script |
 
 YAML config → `Rscript ${CLAUDE_SKILL_DIR}/scripts/generate_flow_diagram.R --type <t> --config <yaml> --out <prefix>` →
-PDF + 300/600 dpi PNG. Templates in `references/exemplar_diagrams/{strobe,consort,prisma,stard}/template_input.yaml`.
+PDF + 300/600 dpi PNG.
 Read `${CLAUDE_SKILL_DIR}/references/flow_diagram_recipe.md` when generating a flow diagram (YAML
 schema, fixed style, per-project `create_figure1.R` pattern, D2 fallback); a ROC curve or forest
 plot needs none of it.
@@ -460,44 +447,54 @@ those by eye against the diagram.
 
 ### Official Reporting Guideline Templates → `templates/official/`
 
-When a journal requires the canonical, statement-issued template (rather than the auto-laid-out R
-version), use the bundled official files in
-`templates/official/{prisma2020,consort2010,stard2015,spirit2013}/`.
+When a journal requires the canonical, statement-issued template, fetch it from the publisher.
+Run the commands below from your project root. The downloader stores files in the project's
+`templates/official/{prisma2020,consort2025,stard2015,spirit2025}/` folders.
 
-| Guideline | What ships | When to use |
+| Guideline | Template | When to use |
 |-----------|-----------|-------------|
-| PRISMA 2020 | Locally built `.pptx` (4 variants) + `fill_prisma_template.py` | Reviewer asks for the official PRISMA 2020 layout, or you want editable PowerPoint instead of an R-rendered PDF. |
-| STROBE (cohort) | Parametric `.pptx` builder `build_strobe_template.py` (YAML config) | Cohort/case-control Figure 1 when co-authors want PowerPoint they can hand-edit. Optional left-side phase column: omit `stages:` for the plain STROBE convention; include it for the PRISMA-style Identification/Screening/Inclusion/Analysis column. Pair with `generate_flow_diagram.R --type strobe` for the vector PDF/TIFF submission file. |
+| PRISMA 2020 | Original flow diagram `.docx` files from the PRISMA Statement site | Journal or reviewer requires the publisher's template. If the downloader fails, obtain the original `.docx` from the site. |
 | CONSORT 2025 | Official `.docx` flow diagram + checklist | RCT submissions to journals that mandate the consort-spirit.org template. |
 | STARD 2015 | Official `.pdf` flow diagram + `.docx` checklist | Diagnostic accuracy studies; flow diagram is fixed PDF, checklist is editable. |
 | SPIRIT 2025 | Official `.docx` participant timeline + checklist | Trial protocols. |
 
-Refresh / fill workflow:
+```bash
+bash "${CLAUDE_SKILL_DIR}/scripts/fetch_official_templates.sh"
+```
+
+### Editable PowerPoint Templates Built Locally
+
+Use the PRISMA 2020 PowerPoint adaptation for editable co-author review or when the journal
+accepts an adapted layout. Keep the attribution to the published PRISMA 2020 layout in the
+generated slide footer.
 
 ```bash
-# Refresh from canonical sources (CC-BY 4.0 / public-statement licenses)
-bash ${CLAUDE_SKILL_DIR}/scripts/fetch_official_templates.sh
-
-# Build PRISMA 2020 .pptx (one-time; site blocks programmatic .docx fetch)
+# Build the adapted PRISMA 2020 layout.
 python3 ${CLAUDE_SKILL_DIR}/scripts/build_prisma2020_template.py \
     --variant new \
-    --out ${CLAUDE_SKILL_DIR}/templates/official/prisma2020/PRISMA_2020_flow_new_v1.pptx
+    --out templates/adapted/prisma2020/PRISMA_2020_flow_new_v1.pptx
 
 # Fill counts — positional 10-tuple matching most SR/MA workflows:
 #   n_db, n_dup, n_screened, n_screen_excluded,
 #   n_sought, n_assessed, n_excl_r1, n_excl_r2, n_excl_r3, n_studies
 python3 ${CLAUDE_SKILL_DIR}/scripts/fill_prisma_template.py \
-    --template ${CLAUDE_SKILL_DIR}/templates/official/prisma2020/PRISMA_2020_flow_new_v1.pptx \
+    --template templates/adapted/prisma2020/PRISMA_2020_flow_new_v1.pptx \
     --counts "315,122,186,7,111,204,102,84,3,15" \
     --out fig1_prisma_filled.pptx
 
 # Or use full JSON mapping for studies with non-standard PRISMA splits
 python3 ${CLAUDE_SKILL_DIR}/scripts/fill_prisma_template.py \
-    --template ${CLAUDE_SKILL_DIR}/templates/official/prisma2020/PRISMA_2020_flow_new_v1.pptx \
+    --template templates/adapted/prisma2020/PRISMA_2020_flow_new_v1.pptx \
     --counts-file my_counts.json \
     --out fig1_prisma_filled.pptx
 
-# STROBE — parametric single-script builder (cohort study; spine structure varies per study).
+```
+
+The STROBE builder makes an editable cohort or case-control Figure 1 for co-authors. Omit
+`stages:` for the plain STROBE convention or include it for the PRISMA-style phase column.
+Use `generate_flow_diagram.R --type strobe` for the vector PDF/TIFF submission workflow.
+
+```bash
 # YAML schema: stages, spine (id/stage/text), exclusions (after/text). Consecutive same-stage
 # rows share one phase label automatically.
 python3 ${CLAUDE_SKILL_DIR}/scripts/build_strobe_template.py \
@@ -527,7 +524,7 @@ For STROBE the canonical KJR/Radiology/BMJ submission flow is:
 2. Build the editable PowerPoint companion via `build_strobe_template.py` so co-authors and senior reviewers can adjust prose/positioning before sign-off.
 3. Re-export the final PPTX to PDF/TIFF only after co-author edits are integrated.
 
-See `templates/official/NOTES.md` for licenses, attribution, and refresh notes.
+Check the publisher's terms and attribution requirements before reusing a downloaded template.
 
 ---
 

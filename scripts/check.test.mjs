@@ -220,3 +220,48 @@ test('a retired extension may pass its name to the skill that took over its job,
   assert.equal(d2(check(ext({ reason: 'x' }))).length, 1);
   assert.equal(d2(check(ext({ reason: 'x', name_passes_to: 'skill:beta' }))).length, 1);
 });
+
+test('a superseded component keeps its folder only as the generated redirect stub', () => {
+  const supersede = (catalog) => {
+    const g = catalog.items.find((r) => r.id === 'gamma');
+    g.components.two = { ...g.components.two, status: 'superseded_by:alpha', display_name: 'Gamma Two' };
+    return g;
+  };
+  // The old content is still there, so the folder is not just a stub.
+  assert.deepEqual(rules(run(({ catalog }) => supersede(catalog))), ['components:inactive-two:gamma']);
+  const stub = (catalog, root, extra = '') => {
+    const g = supersede(catalog);
+    const entry = g.components.two;
+    const text = stubFiles({ id: entry.name, display_name: entry.display_name, status: entry.status, version: g.version }, catalog)['SKILL.md'];
+    fs.rmSync(path.join(root, 'bio-skills/gamma/two'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'bio-skills/gamma/two'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'bio-skills/gamma/two/SKILL.md'), text + extra);
+  };
+  assert.deepEqual(rules(run(({ catalog, root }) => stub(catalog, root))), []);
+  // A hand-edited stub, and a stub beside other files, both fail.
+  assert.deepEqual(rules(run(({ catalog, root }) => stub(catalog, root, '\nextra\n'))), ['components:inactive-two:gamma']);
+  assert.deepEqual(
+    rules(run(({ catalog, root }) => {
+      stub(catalog, root);
+      fs.writeFileSync(path.join(root, 'bio-skills/gamma/two/usage-guide.md'), 'old\n');
+    })),
+    ['components:inactive-two:gamma'],
+  );
+  // A removed component keeps no folder, stub or not.
+  assert.deepEqual(
+    rules(run(({ catalog }) => {
+      supersede(catalog).components.two.status = 'removed';
+    })),
+    ['components:inactive-two:gamma'],
+  );
+});
+
+test('a_real_stub_has_the_shape_the_app_reads', () => {
+  // The app (J-P06, skill_catalog.rs) carries a saved choice from the stub's
+  // `name` to the target named in `metadata.status`, so both must be exact.
+  const file = new URL('../bio-skills/machine-learning/causal-ml-dml/SKILL.md', import.meta.url);
+  const text = fs.readFileSync(file, 'utf8');
+  assert.match(text, /^name: machine-learning-causal-ml-dml$/m);
+  assert.match(text, /^ {2}status: "superseded_by:causal-heterogeneity-policy-learning"$/m);
+  assert.match(text, /^description: "Moved: /m);
+});

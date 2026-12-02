@@ -13,9 +13,10 @@ conda install -c conda-forge ncbi-datasets-cli
 ```
 
 ```python
+import os
 from Bio import Entrez
-Entrez.email = 'researcher@institution.edu'
-Entrez.api_key = 'YOUR_KEY'  # Get at ncbi.nlm.nih.gov/account/settings/; mandatory for bulk
+Entrez.email = os.environ['NCBI_EMAIL']  # your own address; NCBI requires one
+Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit from 3 to 10 requests a second
 Entrez.tool = 'project-name'
 ```
 

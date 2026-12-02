@@ -1,119 +1,89 @@
 ---
 name: microscopy-image-analysis
-description: "Runs reproducible CellProfiler microscopy pipelines for nuclear segmentation, cell counts, and per-object fluorescence measurements. Supports image/channel manifests, headless batch execution, segmentation overlays, and measurement QC for 2D fluorescence assays."
+description: "Routes microscopy image analysis to the right method and checks it: Cellpose, StarDist and scikit-image segmentation recipes, a CellProfiler nuclei assay, cell tracking, 3D and time-lapse notes, OME-Zarr and bioimage.io model use, OMERO image servers, and segmentation QC with measurement validity. For fluorescence and brightfield cell images, not clinical imaging or whole-slide pathology."
 license: Apache-2.0 AND MIT
-compatibility: "Python 3.12+ with numpy and tifffile for current helper-only dependencies; a separate CellProfiler 4.2.8 application/container for segmentation. Full CellProfiler has older native dependencies. Network access is needed for installation only. No credentials required."
+compatibility: "Python 3.12 with numpy, scipy, scikit-image and tifffile for the bundled helpers (pinned uv run lines in each script). Cellpose, StarDist, CellProfiler, TrackMate, btrack and omero-py are separate installs the person chooses; a GPU helps Cellpose and StarDist. Network access is needed for installation only. No credentials are required except for an OMERO server the person names."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   origin: "adapted"
-  upstream: "K-Dense-AI/scientific-agent-skills/skills/cellprofiler@ec59a29a03d5c40f73ab40878df04860bc00e876"
-  upstream_licence: "MIT"
-  upstream_author: "K-Dense Inc."
-  upstream_version: "1.1"
+  upstream: "K-Dense-AI/scientific-agent-skills/skills/cellprofiler@ec59a29a03d5c40f73ab40878df04860bc00e876; skills/omero-integration@c21d13b3cc2894680229ba9959a53281acb9200e"
+  upstream_version: "1.1; 1.6"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/cellprofiler, commit ec59a29a03d5), MIT. Changes: renamed from cellprofiler; frontmatter rewritten for Biorouter; text kept. See LICENSE-UPSTREAM. -->
+# Microscopy image analysis
 
-# CellProfiler quantitative microscopy
+Start here, pick one route, then read only that route's reference. Every route ends in the same
+two checks: look at overlays on a stratified sample, and confirm that the number you report
+means what its name says (see [references/segmentation-qc.md](references/segmentation-qc.md)).
 
-Use this skill when a user needs a repeatable CellProfiler `.cppipe`, nuclear counts, nuclear
-fluorescence, or batch microscopy measurements. The bundled assay accepts **one 2D grayscale
-TIFF nuclear channel per field**, with black-is-zero (MINISBLACK) pixels and bright nuclei on a
-dark background. Palette and white-is-zero TIFFs need an explicit conversion. For volumetric
-segmentation, multichannel cell painting, or tissue-specific models, design a separate pipeline
-and validate those assumptions rather than silently projecting or splitting the images.
+## Choose a route
 
-The official application and manual remain **4.2.8**. PyPI publishes **4.2.8.1**; its seven
-modules used here and embedded Threshold module match the 4.2.8 source, but this review did
-not execute that native distribution. Keep the helper environment separate from CellProfiler's
-older dependency stack; see the runtime reference for the verification boundary.
+| You have | Route | Read |
+|---|---|---|
+| Fluorescence nuclei, 2D, one channel, a repeatable plate or batch count | CellProfiler assay (kept as one route) | [references/cellprofiler-assay.md](references/cellprofiler-assay.md) |
+| Cells or nuclei of varied shape or stain, 2D or 3D, a pretrained generalist is acceptable | Cellpose | [references/segmentation-routes.md](references/segmentation-routes.md) |
+| Round or star-convex nuclei, crowded, fluorescence or H&E nuclei patches | StarDist | [references/segmentation-routes.md](references/segmentation-routes.md) |
+| Clean, high-contrast objects, a quick baseline, or a cross-check of a deep model | scikit-image classical pipeline | [references/segmentation-routes.md](references/segmentation-routes.md) |
+| A time series where cells must be followed, or divisions and lineages | Tracking | [references/tracking-3d-timelapse.md](references/tracking-3d-timelapse.md) |
+| A z-stack or volume, anisotropic voxels, light-sheet or confocal | 3D | [references/tracking-3d-timelapse.md](references/tracking-3d-timelapse.md) |
+| Large or multiscale data, a shared pretrained model, an OME-TIFF or Zarr store | Formats and models | [references/formats-ome-zarr-bioimageio.md](references/formats-ome-zarr-bioimageio.md) |
+| Images that live on an OMERO server | OMERO | [references/omero-image-servers.md](references/omero-image-servers.md) |
+| An existing segmentation to screen or to score against manual labels | QC | [references/segmentation-qc.md](references/segmentation-qc.md) |
 
-## Workflow
+If the request is better served elsewhere, say so and route it:
 
-1. Establish the acquisition unit: plate, well, site, time point if present, pixel size, nuclear
-   channel identity, camera bit depth, exposure, and biological replicate. Keep original image
-   intensities. Convert proprietary formats explicitly with Bio-Formats before using this helper.
-2. Create the CSV manifest below. `image_path` is absolute or relative to the manifest; sample IDs use letters, digits, dots, dashes, or underscores; sample IDs
-   and plate/well/site combinations are unique. Use a nonnumeric sample ID such as `sample_001`:
-   LoadData infers column types and can otherwise turn `001` into `1`. Avoid surrounding
-   whitespace in identifiers. TIFFs must be uint8 or uint16, single plane/series/resolution, and
-   nonconstant. The helper rejects RGB, z-stacks, and float images rather than guessing channels.
-3. Use [assets/nuclei.cppipe](assets/nuclei.cppipe) as a starting pipeline: LoadData →
-   IdentifyPrimaryObjects → intensity/size measurements → outline overlay → CSV export.
-   The initial diameter range is 8–80 **pixels**, with global Otsu thresholding, no threshold
-   smoothing, and border objects excluded. Calibrate this
-   range from representative images and acquisition pixel size before comparing conditions.
-4. Run a small pilot spanning controls, low/high density, dim images, and plate edges. Inspect
-   saved overlays for missed nuclei, splits, merges, and edge exclusions. Adjust thresholding
-   and declumping in CellProfiler, export the tuned `.cppipe`, and pass `--pipeline` to preserve
-   it. Do not choose settings separately for each treatment to make their counts agree.
-5. Freeze the tuned pipeline and analyze the batch. Review input saturation warnings, zero
-   counts, count/area distributions, and control behavior. Aggregation for inference belongs at
-   the biological replicate level; thousands of cells from one well are not independent wells.
+- Clinical imaging, DICOM, radiology and whole-slide pathology go to `biomedical-imaging-pathology`.
+- MRI, EEG, MEG, diffusion and brain calcium imaging go to `neuroimaging-analysis`; datasets organised in BIDS go to `bids-neuroimaging`.
+- Multiplexed IMC data go to `imaging-mass-cytometry`.
+- Cell images inside a spatial transcriptomics experiment (nuclei for transcript assignment, tissue alignment) go to `spatial-transcriptomics`.
+- Screening published figures for duplicated or manipulated panels is not measurement and goes to `research-integrity-forensics`.
 
-## Run the bounded assay
+## Before choosing a method
 
-From this skill directory, create `images.csv`:
+1. Write down the acquisition unit: plate, well, field, z, channel, time point, pixel size and
+   z step in physical units, bit depth, exposure, and the biological replicate. Segmentation
+   settings depend on pixel size, and a count is only meaningful against a defined unit.
+2. Keep the original pixel values. Work on a copy for display. Convert proprietary formats once
+   with Bio-Formats (or bioio) and record the tool and version.
+3. Decide the measurement before the method: a count, an area, a mean or integrated intensity,
+   a ratio between channels, a track property. The measurement decides which errors matter.
+   Intensity needs good boundaries and no saturation; a count tolerates a ragged boundary but not
+   merges.
+4. Pilot on a small set that spans controls, sparse and dense fields, dim images and edges. Fix
+   the settings, then run the batch. Never tune settings per condition to make groups agree.
+5. Segment, then QC, then measure. Save the label image next to the raw image, with the command,
+   tool versions, model name and parameters, so a result can be rebuilt.
 
-```csv
-sample_id,image_path,plate,well,site
-control_A01_1,images/control_A01_1_DAPI.tif,Plate1,A01,1
-```
+## What this skill will not do for you
 
-```bash
-python scripts/nuclei_assay.py prepare images.csv load_data.csv
-python scripts/nuclei_assay.py run images.csv results --executable cellprofiler
-python scripts/nuclei_assay.py summarize results
-```
+- It does not declare a segmentation correct. A count or a model score is not proof.
+- It does not pool cells as if independent. Inference runs on the biological replicate, with
+  cells nested inside wells and wells inside replicates.
+- It does not run a pretrained model or script of unknown origin; see the model notes in
+  [references/formats-ome-zarr-bioimageio.md](references/formats-ome-zarr-bioimageio.md).
+- It never connects to an image server the person has not named, and never reads credentials
+  outside the named OMERO_* variables.
 
-`run` requires a fresh/empty output directory and executes CellProfiler with `-c -r`, a saved
-pipeline copy, `--data-file`, output folder, and `--done-file`. Success requires exit code zero,
-a `Complete` marker, and valid measurement tables. It records the command, pipeline checksum,
-input image checksums, and sample QC in `assay_qc.json` before execution, retaining `failed`
-status and the error if execution or output validation fails. CellProfiler output goes to
-`cellprofiler.log`. Rerun in a new output folder. `summarize` checks CSV contents independently;
-it does not prove an engine run completed.
+## Bundled helpers
 
-Custom pipelines must preserve `DNA`, `Nuclei`, `Metadata_Sample`, integer-dtype scaling, and
-the unprefixed single-object `Image.csv`/`Nuclei.csv` export contract. Keep the required
-intensity/area measurements. A renamed object set or different intensity scale needs a
-corresponding helper adaptation, not an unchecked `--pipeline` substitution.
+All run offline and print JSON. Each states its pinned `uv run --with` line in its header.
 
-The executable can also be the CellProfiler application launcher or a local container launcher;
-see [references/runtime-and-qc.md](references/runtime-and-qc.md) for the container target,
-filesystem mapping, and verification evidence. `prepare` and `summarize` work without CellProfiler.
+- `scripts/classical_segment.py`: Gaussian, threshold, watershed baseline for one 2D image.
+- `scripts/segmentation_qc.py`: `qc` screens a label image; `compare` scores it against manual labels.
+- `scripts/selftest.py`: known-answer checks on invented images; run it after installing the pins.
+- `scripts/omero_check_config.py`: validates named OMERO_* settings locally, contacting nothing.
+- `scripts/nuclei_assay.py` and `assets/nuclei.cppipe`: the CellProfiler route.
 
-## Interpret the outputs
+## Related skills
 
-- `Image.csv`: one image/field row, including `Count_Nuclei` and acquisition metadata.
-- `Nuclei.csv`: one accepted object per row, with mean/integrated DNA intensity, area, and shape.
-- `*_nuclei.png`: green nuclear boundaries over the input image for visual QC.
-- `pipeline.cppipe` and `cellprofiler.done`: the exact pipeline copy and engine completion marker.
-- `assay_qc.json`: run status, unique image/object keys, exact counts, finite mean/integrated
-  intensity and positive area checks, field mean area in pixels, and storage saturation flags.
-
-LoadData ignores camera metadata for scaling in this asset and divides by the integer storage
-maximum: uint8 → 255, uint16 → 65535. A 12-bit camera stored in uint16 therefore has a maximum
-near 0.0625. Do not compare intensities across different bit depths, exposures, gains, or staining
-batches without an explicit calibration. A saturated image can pass segmentation while its
-intensity measurement is unusable. Illumination correction and background subtraction are
-assay-specific additions; this starter does neither.
-
-The saturation fraction only counts pixels at the **storage maximum**. A 12-bit detector may
-saturate at 4095 while the uint16 storage maximum is 65535; inspect the known acquisition ceiling
-separately. Integrated intensity sums pixel values and may exceed 1; only per-pixel mean
-intensity is constrained to 0–1. The field's mean nuclear intensity weights each nucleus
-equally, rather than weighting each pixel equally.
-
-A count check cannot prove correct segmentation. Inspect overlays and independently annotated
-fields; report boundary exclusions and segmentation errors alongside the biological result.
-The optional synthetic engine test targets a known three-nucleus example, not assay performance
-on unseen cell types. It was skipped in the current review because no engine was configured.
+`biomedical-imaging-pathology`, `neuroimaging-analysis`, `imaging-mass-cytometry`,
+`spatial-transcriptomics`, `figure-qa` (publication panels), `statistical-modeling-bayes`
+(nested designs), `ucsf-hpc` (GPU and cluster runs).
 
 ## Sources
 
-- [Official example pipelines](https://cellprofiler.org/examples): choose an assay-specific starting point.
-- [CellProfiler 4.2.8 manual](https://cellprofiler-manual.s3.amazonaws.com/CellProfiler-4.2.8/index.html): module settings and interpretation.
-- [Headless batch processing](https://cellprofiler-manual.s3.amazonaws.com/CellProfiler-4.2.8/help/other_batch.html): command-line execution.
-- [Current application download](https://cellprofiler.org/releases) and [PyPI distribution](https://pypi.org/project/cellprofiler/): distinct release targets.
+See `LICENSE-UPSTREAM` and `PROVENANCE.md`. Cellpose, StarDist, scikit-image, TrackMate, btrack,
+OME-NGFF and bioimage.io are described from their public documentation, in original wording.

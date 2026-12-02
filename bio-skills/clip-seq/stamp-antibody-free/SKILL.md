@@ -1,13 +1,16 @@
 ---
 name: clip-seq-stamp-antibody-free
 description: Profiles RNA-binding protein targets without antibody or UV crosslinking using STAMP (APOBEC1-RBP fusion, C-to-U editing), scSTAMP (single-cell), TRIBE/HyperTRIBE (ADAR-RBP, A-to-I editing), DART-seq (APOBEC1-YTH for m6A), or Bullseye/SAILOR edit-site detection pipelines. Use when antibody is unavailable or specificity is doubtful, when single-cell RBP profiling is needed (scSTAMP), or when in vivo RBP profiling without UV is preferred.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: STAMP
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -52,8 +55,8 @@ Methodology evolves; the Brannan lab / Yeo lab 2021 paper is canonical. Verify d
 ## STAMP vs m6A-Specific Methods
 
 For m6A profiling specifically, antibody-free choices include:
-- **DART-seq (APOBEC1-YTH fusion):** This skill covers the methodology, but for m6A detection see clip-seq/m6a-clip. Only ~44% of DART edits fall within DRACH motifs (Guo 2025); strong off-target component.
-- **GLORI (Liu 2023):** Antibody-free, chemical, stoichiometric single-base m6A; this is the new (2023) gold standard for m6A. See clip-seq/m6a-clip.
+- **DART-seq (APOBEC1-YTH fusion):** This skill covers the methodology, but for m6A detection see epitranscriptomics/m6a-clip. Only ~44% of DART edits fall within DRACH motifs (Guo 2025); strong off-target component.
+- **GLORI (Liu 2023):** Antibody-free, chemical, stoichiometric single-base m6A; this is the new (2023) gold standard for m6A. See epitranscriptomics/m6a-clip.
 - **m6Anet (Hendra 2022):** Nanopore direct RNA m6A; high AUC on HEK293T.
 
 If the use case is m6A profiling, the m6a-clip skill is the canonical reference; this skill (stamp-antibody-free) focuses on the broader RBP-editing-fusion paradigm where the target is not m6A but the RBP's RNA targets.
@@ -273,7 +276,7 @@ awk '$5 == "C" && $9 ~ /U/ && $11 >= 0.1' jacusa_edits.tsv > stamp_edits_filtere
 
 ## Related Skills
 
-- clip-seq/m6a-clip - DART-seq is part of the m6A toolkit
+- epitranscriptomics/m6a-clip - DART-seq is part of the m6A toolkit
 - clip-seq/clip-deep-learning - Computational target prediction
 - clip-seq/ago-clip-mirna-targets - AGO-CLIP for comparison
 - single-cell/preprocessing - scSTAMP downstream

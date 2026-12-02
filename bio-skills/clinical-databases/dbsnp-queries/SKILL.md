@@ -1,13 +1,16 @@
 ---
 name: clinical-databases-dbsnp-queries
 description: Resolves rsIDs, navigates RsMergeArch/SNPHistory merge chains, and converts between rsID, SPDI, HGVS, and VCF representations using the dbSNP Build 156 JSON architecture. Use when normalizing variant identifiers, joining variant databases by cluster ID, or tracking deprecated rsIDs through historical merges.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: myvariant
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -201,10 +204,38 @@ def spdi_to_rsid(spdi_str):
     rsids = r.json().get('data', {}).get('rsids', [])
     return rsids[0] if rsids else None
 
+REFSEQ_CHROMOSOMES = {
+    'GRCh38': {
+        '1': 'NC_000001.11', '2': 'NC_000002.12', '3': 'NC_000003.12', '4': 'NC_000004.12',
+        '5': 'NC_000005.10', '6': 'NC_000006.12', '7': 'NC_000007.14', '8': 'NC_000008.11',
+        '9': 'NC_000009.12', '10': 'NC_000010.11', '11': 'NC_000011.10', '12': 'NC_000012.12',
+        '13': 'NC_000013.11', '14': 'NC_000014.9', '15': 'NC_000015.10', '16': 'NC_000016.10',
+        '17': 'NC_000017.11', '18': 'NC_000018.10', '19': 'NC_000019.10', '20': 'NC_000020.11',
+        '21': 'NC_000021.9', '22': 'NC_000022.11', 'X': 'NC_000023.11', 'Y': 'NC_000024.10',
+        'MT': 'NC_012920.1',
+    },
+    'GRCh37': {
+        '1': 'NC_000001.10', '2': 'NC_000002.11', '3': 'NC_000003.11', '4': 'NC_000004.11',
+        '5': 'NC_000005.9', '6': 'NC_000006.11', '7': 'NC_000007.13', '8': 'NC_000008.10',
+        '9': 'NC_000009.11', '10': 'NC_000010.10', '11': 'NC_000011.9', '12': 'NC_000012.11',
+        '13': 'NC_000013.10', '14': 'NC_000014.8', '15': 'NC_000015.9', '16': 'NC_000016.9',
+        '17': 'NC_000017.10', '18': 'NC_000018.9', '19': 'NC_000019.9', '20': 'NC_000020.10',
+        '21': 'NC_000021.8', '22': 'NC_000022.10', 'X': 'NC_000023.10', 'Y': 'NC_000024.9',
+        'MT': 'NC_012920.1',
+    },
+}
+
+
+def refseq_accession(chrom, assembly='GRCh38'):
+    '''Chromosome name ('7', 'chr7', 'chrX', 'M') -> RefSeq accession, or None if unknown.'''
+    name = str(chrom).removeprefix('chr').upper()
+    name = 'MT' if name == 'M' else name
+    return REFSEQ_CHROMOSOMES.get(assembly, {}).get(name)
+
+
 def vcf_to_canonical_spdi(chrom, pos, ref, alt, assembly='GRCh38'):
     '''VCF (1-based) -> SPDI (0-based, right-aligned).'''
-    refseq_map = {('1', 'GRCh38'): 'NC_000001.11', ('17', 'GRCh38'): 'NC_000017.11'}
-    refseq = refseq_map.get((str(chrom).lstrip('chr'), assembly))
+    refseq = refseq_accession(chrom, assembly)
     if refseq is None:
         return None
     raw_spdi = f'{refseq}:{pos - 1}:{ref}:{alt}'
@@ -299,6 +330,14 @@ def alfa_frequency(rsid, ancestry='Total'):
 | HGVS position | 1-based, fully-closed | HGVS nomenclature |
 | ALFA samples | ~1M individuals across 12 ancestries (2024 release) | NCBI dbGaP aggregation |
 | Bulk download chunks | One file per chromosome (`refsnp-chr{N}.json.bz2`) | NCBI FTP |
+
+## Privacy: what leaves the machine
+
+Every example function that sends a variant, HGVS string or rsID to a web service (`refsnp`, `resolve_merge_chain`, `vcf_to_canonical_spdi`, `spdi_to_rsid`, `hgvs_to_canonical_spdi`, `alfa_population_frequencies` and `batch_normalize_rsids`) sends it to NCBI Variation Services, and `batch_normalize_rsids` also to myvariant.info. Both are public web services run by third parties. A rare variant plus a request is identifying, so:
+
+- Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
+- Never send variants from a real person, trio, family or patient sample. Annotate those from a local copy of the database (a local ClinVar VCF, a local gnomAD table or Hail table) on a private model.
+- The shipped functions refuse to run unless the call says `public_variants_confirmed=True`. That flag is a statement you make about the variants, not a switch to set to get past the error.
 
 ## Common Errors
 

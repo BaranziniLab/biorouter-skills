@@ -66,4 +66,4 @@ read-qc/quality-filtering - Drop low-quality reads and trim ends
 read-qc/fastp-workflow - All-in-one QC + trim, including 2-color poly-G
 read-qc/contamination-screening - Resolve bimodal-GC or unexpected overrepresented sequences
 read-qc/rnaseq-qc - Transcriptome QC on the aligned BAM
-sequence-io/sequence-statistics - Programmatic per-file sequence summaries
+sequence-io/sequence-io-sequence-statistics - Programmatic per-file sequence summaries

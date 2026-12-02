@@ -6,10 +6,9 @@ nf-core is a curated collection of community-built Nextflow pipelines (rnaseq, s
 
 ## Prerequisites
 
-```bash
-# Nextflow (JVM required: Java 17+)
-curl -s https://get.nextflow.io | bash
+Use Nextflow from your existing environment with Java 17 or newer. If Nextflow is missing, obtain it through your platform's approved software channel.
 
+```bash
 # nf-core helper tools (list/download pipelines, scaffold/lint your own)
 pip install nf-core
 
@@ -74,5 +73,5 @@ Tell your AI agent what you want to do:
 
 - workflow-management/nextflow-pipelines - Author your own Nextflow pipeline when no community pipeline fits
 - workflow-management/snakemake-workflows - Rule-based alternative engine for pipeline authoring
-- workflows/rnaseq-to-de - Take an nf-core/rnaseq count matrix into differential expression
+- differential-expression/differential-expression-pipeline - Take an nf-core/rnaseq count matrix into differential expression
 - read-qc/quality-reports - Interpret the FastQC/MultiQC QC surface a pipeline emits

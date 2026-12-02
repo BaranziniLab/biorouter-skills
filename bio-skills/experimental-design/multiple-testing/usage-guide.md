@@ -64,7 +64,7 @@ Tell your AI agent what you want to do:
 ## Related Skills
 
 - power-analysis - The FDR target feeds the power calculation
-- sample-size - Replicate number depends on the FDR threshold chosen here
+- power-analysis - Power and sample size (sample size is merged into it); replicate number depends on the FDR threshold chosen here
 - batch-design - Surrogate variables change the effective number of tests
 - differential-expression/de-results - Where the padj column is applied to a DE table
 - population-genetics/association-testing - GWAS genome-wide significance machinery

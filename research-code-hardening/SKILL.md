@@ -1,176 +1,96 @@
 ---
 name: research-code-hardening
-description: "Use when research or scientific code must be trustworthy — verifiably correct, regression-safe, and numerically stable. Triggers: harden this code, is this numerically correct, add regression tests vs known results, make the research code robust."
-license: Apache-2.0 AND BSD-3-Clause
+description: "Use when research or scientific code must be shown correct before its numbers are relied on, as in a paper. Triggers: harden this code, is this numerically correct, golden test, regression baseline, known analytic result, tolerance, float equality, numerical stability, seeds and determinism, input validation, recovery of known parameters, cross-implementation check, does a rerun give the same answer."
+license: Apache-2.0 AND BSD-3-Clause AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   origin: "adapted"
-  upstream: "uw-ssec/savvy/plugins/ai-research-workflows/skills/hardening-research-code@e1084bba4ef18cfe9ce16a459e69df1ebe5018b0"
-  upstream_licence: "BSD-3-Clause"
+  upstream: "uw-ssec/savvy/plugins/ai-research-workflows/skills/hardening-research-code@dcfafa2439acd27826389a84db8a16ec2e169cca"
+  credit: "Adapted from savvy by UW-SSEC, University of Washington (BSD-3-Clause) and 5 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/ai-research-workflows/skills/hardening-research-code, commit e1084bba4ef1), BSD-3-Clause. Changes: renamed from hardening-research-code; frontmatter rewritten for Biorouter; references to savvy skills not shipped here replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/ai-research-workflows/skills/hardening-research-code, commit dcfafa2439ac), BSD-3-Clause. The criteria table, the tolerance rule, the workflow and the red flags follow that skill and are changed for Biorouter; the guides under references/ add Biorouter's own sections and adapt further sources named in PROVENANCE.md. See LICENSE-UPSTREAM. -->
 
-# Hardening Research Code
+# Research Code Hardening
 
-Make research and scientific code trustworthy: correct, regression-safe, and
-numerically stable by establishing explicit criteria and backing them with
-targeted tests.
+Make research code trustworthy: state what "correct" means, test it, and show each test can fail. Default mode: direct. Make the changes and report them; switch to proposing each test and tolerance first when the user asks, or when a change would alter scientific results.
 
-## Interaction mode
-
-This skill leans **Direct** by default: make the changes and report them. Switch to a collaborative mode (propose each test and tolerance, wait for approval) when the user asks for it or when a change would alter scientific results.
-
-## Purpose
-
-Research code often starts as exploratory scripts. Hardening turns it into
-trustworthy software: outputs are verifiably correct, regressions are caught
-automatically, and numerical behavior is documented and bounded.
+Not for pytest or testthat mechanics (the `python-testing` skill of scientific-python-development and `r-testthat` of r-package-development), for checking that a finished package reruns and reproduces a paper (`replication-package-audit`), or for checking a claim against the numbers behind it (`verifying-results-before-claiming` in science-superpowers).
 
 ## Iron Law: a regression baseline is not a correctness check
 
-Pinning the current outputs proves only that behavior *hasn't changed* — not
-that it is *right*. Never label outputs as a verified or "golden" baseline until
-they are checked against an independent reference (analytic limit, reference
-implementation, published result, or invariant).
+Pinned outputs prove only that behaviour has not changed. Before pinning, check whether an analytic, reference, published or invariant criterion (table below) is reasonably derivable, and test against it first. Label every pinned value that was not checked against an independent reference `UNVERIFIED`, in the test and in its data file, and tell the user it shows no change, not correctness. Recovering known parameters from synthetic data checks the method, not the pinned values.
 
-**Before falling back to regression-pinning, you MUST confirm no analytic limit,
-reference implementation, or invariant is reasonably derivable.** If one is,
-verify against it first — "the output looks plausible" is not verification. If
-you pin outputs that have NOT been independently verified, label the baseline
-`UNVERIFIED` so it is never mistaken for established-correct values, and say so
-to whoever relies on it.
+## Quick reference: correctness criteria
 
-## Establish correctness criteria
+| Criterion | Example | Test shape |
+|---|---|---|
+| Analytic or closed form | on-bin sine gives one nonzero one-sided bin | exact expected value |
+| Reference implementation | numpy, scipy, a second language | same input, both outputs, stated tolerance |
+| Published result | a paper's table | reproduce within its stated error |
+| Invariant or property | probabilities in [0, 1] summing to 1; counts are integers | many inputs plus edge cases |
+| Recovery | simulate with known parameters, fit, compare | bias, coverage, interval width |
+| Stability | shuffled order, float32 against float64, thread count | bounded, numbers reported |
+| Regression (fallback) | current outputs | pinned, `UNVERIFIED` unless verified |
 
-Before writing any test, decide what "correct" means for this code:
+## Tolerances
 
-- **Analytical / closed-form solutions** — does the code reproduce a result
-  that can be derived by hand or from first principles? (e.g., the discrete
-  Fourier transform of a pure sine wave has a single nonzero bin.)
-- **Reference implementations** — does it match a trusted, established library
-  or codebase on shared inputs?
-- **Published results** — does it reproduce a table, figure, or metric from a
-  paper within stated tolerances?
-- **Conservation laws / invariants** — does a physical or mathematical
-  invariant hold? (e.g., total energy is conserved, probability sums to 1,
-  a rotation matrix has determinant 1.)
+Never use exact float equality:
 
-Document the chosen criterion explicitly before writing tests. A test without
-a stated criterion is uninterpretable when it fails.
-
-## Techniques
-
-### Golden / reference tests
-
-Compute expected outputs from a trusted source — an analytic formula, a
-reference implementation, or a published dataset — and assert that the code
-under test matches those outputs within tolerance. Store expected values and
-any input data in a versioned file alongside the tests.
-
-### Numerical-tolerance comparisons
-
-Never use exact float equality. Always use absolute or relative tolerances
-appropriate to the domain:
-
-```
-# strategy-level pseudocode — defer mechanics to python-testing skill
-assert |result - expected| < atol + rtol * |expected|
+```python
+assert abs(result - expected) <= atol + rtol * abs(expected)
 ```
 
-Document the tolerance choice: what physical or numerical argument justifies
-it? If tolerance is tightened or loosened later, the justification must be
-updated.
-
-Choosing the bound: start from the floating-point floor — roughly machine
-epsilon times the number of accumulating operations (`atol ≈ N · eps · scale`)
-— and widen only for a documented reason (iterative-solver tolerance, stochastic
-variance). Use `rtol` for values spanning orders of magnitude, `atol` for values
-near zero. **Never tune the tolerance to make a failing test pass** — a bound
-chosen to fit the result is a silent correctness hole; derive it from the
-numerics, not the output.
-
-### Regression tests pinned to accepted outputs
-
-Use this only **after** confirming no analytic limit, reference implementation,
-or invariant is reasonably derivable (see the Iron Law) — a regression baseline
-is a fallback, not a substitute for verification. When it genuinely is the only
-option: run the code on canonical inputs, check the outputs against whatever
-partial criteria you can (ranges, signs, invariants, expected trends), and pin
-them. Future runs must stay within tolerance of that baseline. **If the pinned
-values were not verified against an independent reference, label the baseline
-`UNVERIFIED`** so it is never mistaken for established-correct output. Update the
-baseline deliberately, with a commit message explaining why the output changed.
-
-### Stability checks
-
-Perturb inputs, random seeds, data types (e.g., float32 vs float64), or batch
-sizes, and verify that outputs vary by a bounded amount. A result that changes
-dramatically under small perturbations is not trustworthy, regardless of how
-close it is to a reference on the nominal input.
-
-### Property / invariant checks
-
-Assert structural properties that must hold regardless of the specific input
-values: symmetry, monotonicity, conservation, idempotence, or range bounds.
-These catch whole classes of bugs that value-comparison tests miss.
-
-## Deferral
-
-Defer pytest fixtures, parametrization, `numpy.testing` / `torch.testing`
-assertion mechanics, and CI configuration to the
-`python-testing` skill of the scientific-python-development bundle. This skill is the
-research-specific strategy layer: **what** to validate and **why**. Apply the
-same principles to R, Julia, Fortran, or any other runtime.
+Derive the bound from the numerics. Start at `atol` of about `N * eps * scale` (N accumulating operations; for a sum, scale is the sum of absolute values, not the size of the result), and widen it only for a documented reason such as solver tolerance, truncation error or stochastic variance. Justify every bound in the test, including `atol` values and near-zero thresholds. **Never tune a tolerance to make a failing test pass.**
 
 ## Workflow
 
-1. **Pick criteria** — choose from the options in "Establish correctness
-   criteria" above; document the choice in a comment or README near the tests.
-2. **Add the smallest tests that capture them** — one test per criterion; avoid
-   testing implementation details.
-3. **Run — and confirm each test can fail.** Confirm the tests pass on the
-   current codebase, then confirm each correctness test actually *fails* when its
-   criterion is violated (perturb the expected value or the input, watch it go
-   red, then restore). A test that has never been seen to fail proves nothing.
-4. **Record tolerances and reference-data location** — note the tolerance
-   values and where reference/golden data lives. Record test-data provenance
-   too (content hashes, retrieval dates, lockfile references).
+1. **Pick criteria** and state each in its test's docstring. Read `references/techniques.md` first.
+2. **Check what goes in.** Validate inputs at the boundary and write a contract for each pipeline stage's output (`references/input-validation-and-contracts.md`). Run `scripts/science_lint.py` over the code for the numerical and reproducibility patterns that are cheap to find.
+3. **Write one small test per criterion**, on observable outputs, across inputs that break numerics: even and odd sizes, float32, empty and single-row inputs, all-equal values, missing data.
+4. **Run, then see each test fail.** Perturb the expected value or the input, watch it go red, restore, watch it go green. A test never seen to fail proves nothing.
+5. **A test that fails on the current code is a finding**, not a test to loosen. Report the criterion with expected and actual values, and note the defect in the test's docstring. Fix the code only when the cause is clear and in scope; otherwise leave the test failing, marked as an expected failure with the reason, and ask. Say whether results already produced are affected.
+6. **Report** the tolerances, where reference data lives, pass or fail, the seen-to-fail evidence, the perturbation numbers and every `UNVERIFIED` baseline.
 
-## Red flags — STOP, you're locking in a wrong result
+## Guides
 
-The deadline temptation is to pin whatever the script prints and call it hardened:
+Open the one the code needs. Each ends with what to report.
+
+| When the code | Read |
+|---|---|
+| reads files, tables or arguments, or hands results from one step to the next | `references/input-validation-and-contracts.md` |
+| fills in a default when data is missing, or catches an error and carries on | `references/silent-degradation.md` |
+| gives a different answer on a rerun, another machine, or with more threads | `references/determinism.md` |
+| estimates something and you want to know whether the estimate and its interval can be believed | `references/recovery-and-coverage.md` |
+| handles genomic coordinates, identifiers, counts, p-values or other biomedical quantities | `references/biomedical-invariants.md` |
+| fits a model, optimises, inverts a matrix or sums small probabilities | `references/estimation-numerics.md` |
+| has a second implementation to agree with, or is being ported | `references/cross-implementation.md` |
+| must run on someone else's machine, on data you have not seen | `references/rerunnable-code.md` |
+| is about to change how a result is computed, and you want to know what moves | `references/dry-run-before-change.md` |
+
+`scripts/science_lint.py` is a standard-library Python 3 linter for Python research code; run it as `python3 -I scripts/science_lint.py path/to/code`. It reports patterns that are often wrong (exact float comparison, global random state, a matrix inverse, a product of densities or a log of summed exponentials, an optimiser result used where no success flag is ever read, a bare `except`, `log(1 + x)` and `fillna(0)`) and leaves the question of correctness to the tests. `scripts/recovery_demo.py` is a worked example of recovery and coverage on invented data, and `scripts/contract_check.py` checks a table against a small JSON contract.
+
+## Red flags: stop, you may be locking in a wrong result
 
 | Thought | Reality |
 |---|---|
-| "The output looks plausible, I'll pin it as the baseline" | Plausible ≠ correct. Check a derivable reference/invariant first; otherwise label it `UNVERIFIED`. |
-| "There's an analytic case but it'd take a while to derive" | That derivation is the correctness anchor. Do it before pinning, or mark the baseline `UNVERIFIED`. |
-| "`float ==` is fine here, it's the same machine" | It won't be the same machine in CI or for the next person. Use tolerances. |
-| "I'll widen the tolerance so the test passes" | Tuning the bound to the result hides the bug. Derive the bound from the numerics. |
-| "It passed on the first run, so it's correct" | A test never seen to fail proves nothing. Make it go red, then green. |
+| "Looks plausible, I will pin it" | Check a reference, or label it `UNVERIFIED`. |
+| "It has been right for years" | Untested is not verified. |
+| "`==` is fine, same machine" | CI and the next person are not the same machine. |
+| "Widen rtol so CI passes" | A bound fitted to the result hides the bug. Derive it. |
+| "The missing values just become zero" | Never tested and tested normal are different states. See `references/silent-degradation.md`. |
+| "I set the seed, so it is reproducible" | One seed in one library, one thread count and one machine. See `references/determinism.md`. |
+| "The two languages agree, so both are right" | Only if the inputs, the options and the tolerance were the same. See `references/cross-implementation.md`. |
 
-## Common Mistakes
+## Limits
 
-- **Exact float equality** — using `==` on floating-point results fails on trivially different hardware or library versions; always use absolute or relative tolerances appropriate to the domain.
-- **Tests with no stated correctness criterion** — a test that asserts a specific number without explaining why that number is correct is uninterpretable when it fails; document the analytical, reference, or published-result source for each expected value.
-- **Un-versioned reference data** — storing golden outputs in a file without a version tag, content hash, or commit reference means a silent data change can break tests with no explanation; version reference data alongside the tests.
-- **Testing implementation details** — asserting internal intermediate values rather than observable outputs couples tests to the implementation; test at the boundary where the correctness criterion applies.
+Passing tests show that the stated criteria hold, not that the science is right. The independent reference is usually derived by the same agent that writes the tests, so a person should read each stated criterion and its derivation before a baseline is relied on.
 
-## Quality checklist
+## Related skills
 
-Before marking hardening complete:
-
-- [ ] Correctness criteria are stated explicitly for each test
-- [ ] Each baseline is verified against an independent reference, or labeled `UNVERIFIED`
-- [ ] Each correctness test has been seen to fail when its criterion is violated
-- [ ] All numerical comparisons use tolerances, not exact float equality
-- [ ] Reference / golden data is versioned and its location is recorded
-- [ ] Tests run in CI without manual intervention
-- [ ] A failing test provides enough output to diagnose the problem
-
-## Cross-references
-
-Pairs with superpowers' `test-driven-development` and `verification-before-completion` (writing
-the tests first and confirming the work before claiming it is done) and with science-superpowers'
-`verifying-results-before-claiming` (checking the scientific result, not only the code).
+- `python-testing` and `r-testthat`: the mechanics of the tests this skill decides on.
+- `replication-package-audit`: audits a finished package before release; this skill makes the code robust while it is written.
+- `verifying-results-before-claiming` (science-superpowers) and `superpowers`: the habits of checking a result before saying it is done.
+- `code-modernization`: moves legacy code to a new language or version and proves the behaviour unchanged; its `references/translation-parity.md` is the table to fill when two implementations must agree.

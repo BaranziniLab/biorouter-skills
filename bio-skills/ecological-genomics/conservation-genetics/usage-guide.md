@@ -100,4 +100,4 @@ Tell your AI agent what you want to do:
 - ecological-genomics/species-delimitation - Taxonomic unit definition (cite Sukumaran-Knowles caveat for ESU/MU)
 - population-genetics/population-structure - Population stratification, STRUCTURE/ADMIXTURE for substructure inference
 - population-genetics/selection-statistics - Genome-wide selection signatures including iHS, XP-EHH
-- variant-calling/vcf-basics - VCF preparation from RAD-seq or WGS data
+- variant-calling/variant-calling-vcf-basics - VCF preparation from RAD-seq or WGS data

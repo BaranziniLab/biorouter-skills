@@ -97,8 +97,6 @@ Same field mapping as EUR, with these differences:
    - Manually edit the template to add matching placeholder text, OR
    - Add custom matching rules to `generate_visual_abstract.py`
 4. Add a section to this guide documenting the shape map.
-5. Update the journal profile in `write-paper/references/journal_profiles/` with
-   the visual abstract requirement status and template name.
 
 ## JACC Central Illustration Template
 

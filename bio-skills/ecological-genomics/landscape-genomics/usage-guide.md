@@ -90,4 +90,4 @@ Tell your AI agent what you want to do:
 - ecological-genomics/community-ecology - Environmental gradient analysis (PERMANOVA + PERMDISP) for species composition
 - population-genetics/selection-statistics - Selection scans in human population genetics (iHS, XP-EHH)
 - population-genetics/population-structure - STRUCTURE / ADMIXTURE for substructure inference
-- variant-calling/vcf-basics - VCF preparation from RAD-seq or WGS
+- variant-calling/variant-calling-vcf-basics - VCF preparation from RAD-seq or WGS

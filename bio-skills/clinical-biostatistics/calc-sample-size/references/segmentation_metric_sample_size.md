@@ -6,8 +6,8 @@ comparison, precisely enough to separate the models. The diagnostic-accuracy cal
 Riley prediction-model calc (Tests 12–13) do not apply: the outcome is a per-case **overlap /
 boundary** score (Dice, HD95, NSD), bounded and often skewed, not a proportion or a risk. This is
 the **design-time** case count for a segmentation study — including the external cohort a genuine
-generalization claim needs (see `design-study/references/combine_models_ablation_design.md` and
-`venue_accept_recipe.md`).
+generalization claim needs. Settle the comparator and ablation design first, by hand
+(the upstream `design-study` guide is not shipped here).
 
 ## Why a proportion/events calculation is the wrong tool
 
@@ -49,7 +49,7 @@ stabilizing view or report the full distribution, since a symmetric ±δ mislead
 A model comparison on the **same cases** is **paired**: size on the **SD of the per-case
 *difference*** (usually much smaller than the marginal SD, because easy cases are easy for both) or,
 for an "as good as" claim, a **non-inferiority margin** on Dice. This is the calculation behind the
-ablation contrasts in `combine_models_ablation_design.md` (un-adapted base, best single component,
+usual ablation contrasts (un-adapted base, best single component,
 direct-train-vs-transfer). Size each contrast with the **power** formula for a paired difference,
 n = ((z_{1−α/2} + z_{1−β})·SD_Δ/Δ)² (non-inferiority: (z_{1−α} + z_{1−β}) and Δ + M), in
 `multi_model_comparison_sample_size.md` § Metric-specific paired sizing. Do not reuse the precision
@@ -76,5 +76,5 @@ does so only about half the time (50% power).
 
 Metric **selection** (Dice + a boundary/agreement metric, per-structure) → `/model-assessment`;
 validation design + the split-leakage gate → `/model-assessment`; the comparator/ablation the size
-serves → `design-study/references/combine_models_ablation_design.md`; presenting the across-cohort
+serves → settle it by hand (the upstream `design-study` guide is not shipped here); presenting the across-cohort
 result → `make-figures` `exemplar_plots/external_validation_comparison.md`.

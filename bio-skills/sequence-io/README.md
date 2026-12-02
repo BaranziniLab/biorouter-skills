@@ -10,15 +10,15 @@ Sequence file input/output operations using Biopython's Bio.SeqIO module. Handle
 
 | Skill | Description |
 |-------|-------------|
-| read-sequences | Parse FASTA, FASTQ, GenBank, and 40+ formats; choose streaming vs in-memory vs on-disk index (parse/read/to_dict/index/index_db) |
-| write-sequences | Write SeqRecord objects to sequence files, with the per-format field requirements (molecule_type, phred_quality) |
-| format-conversion | Convert between formats with SeqIO.convert and re-encode FASTQ offsets, flagging lossy conversions (GenBank to FASTA drops features) |
-| compressed-files | Read, write, and index gzip, bzip2, xz, and BGZF files; the BGZF-vs-gzip seekability asymmetry and virtual offsets |
-| fastq-quality | Access Phred scores, filter/trim by quality, and decide the Sanger/Solexa/Illumina encoding before parsing |
-| filter-sequences | Stream-filter sequences by length, ID, GC content, N content, or regex without desyncing paired reads |
-| batch-processing | Process many files (count, merge, split, convert) memory-safely; choose SeqIO vs index_db vs pysam/pyfastx |
-| sequence-statistics | Calculate N50/L50, auN, NG50/NGA50, length/GC distributions, and summary statistics |
-| paired-end-fastq | Handle R1/R2 pairs, interleave/deinterleave, and filter both mates together with orphan routing |
+| sequence-io-read-sequences | Parse FASTA, FASTQ, GenBank, and 40+ formats; choose streaming vs in-memory vs on-disk index (parse/read/to_dict/index/index_db) |
+| sequence-io-write-sequences | Write SeqRecord objects to sequence files, with the per-format field requirements (molecule_type, phred_quality) |
+| sequence-io-format-conversion | Convert between formats with SeqIO.convert and re-encode FASTQ offsets, flagging lossy conversions (GenBank to FASTA drops features) |
+| sequence-io-compressed-files | Read, write, and index gzip, bzip2, xz, and BGZF files; the BGZF-vs-gzip seekability asymmetry and virtual offsets |
+| sequence-io-fastq-quality | Access Phred scores, filter/trim by quality, and decide the Sanger/Solexa/Illumina encoding before parsing |
+| sequence-io-filter-sequences | Stream-filter sequences by length, ID, GC content, N content, or regex without desyncing paired reads |
+| sequence-io-batch-processing | Process many files (count, merge, split, convert) memory-safely; choose SeqIO vs index_db vs pysam/pyfastx |
+| sequence-io-sequence-statistics | Calculate N50/L50, auN, NG50/NGA50, length/GC distributions, and summary statistics |
+| sequence-io-paired-end-fastq | Handle R1/R2 pairs, interleave/deinterleave, and filter both mates together with orphan routing |
 
 ## Example Prompts
 

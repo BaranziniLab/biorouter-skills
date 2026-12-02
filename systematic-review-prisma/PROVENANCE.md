@@ -20,7 +20,7 @@ How each source asks to be cited:
 - [medsci-skills](https://github.com/Aperivue/medsci-skills): Yoojin Nam, Jinhoon Jeong and Namkug Kim. Deterministic Integrity Gates for LLM-Assisted Clinical Manuscript Preparation: An Auditable Biomedical Informatics Architecture. arXiv:2606.09500 (2026).
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: The initial Biorouter adaptation wrote SKILL.md, edited references/literature-review.md, references/meta-analysis-bayesian.md, references/meta-analysis-pipeline.md and 2 more files, and renamed 5 files. It retained 7311 of 7351 upstream lines unchanged, changed 40 and added 179 lines for Biorouter. This release updates the guidance for recording screening and full-text retrieval, reconciling PRISMA 2020 flow counts and finding the available figure workflow.
+Changes for Biorouter: The initial Biorouter adaptation wrote SKILL.md, edited references/literature-review.md, references/meta-analysis-bayesian.md, references/meta-analysis-pipeline.md and 2 more files, and renamed 5 files. It retained 7311 of 7351 upstream lines unchanged, changed 40 and added 179 lines for Biorouter. This release updates the guidance for recording screening and full-text retrieval, reconciling PRISMA 2020 flow counts and finding the available figure workflow. Version 1.1.2 rewords the source-change note at the top of 1 reference guide; no upstream text changes.
 
 ## References
 

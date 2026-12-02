@@ -8,6 +8,23 @@ import requests
 import pandas as pd
 
 
+PRIVACY_NOTE = (
+    'Privacy: this call sends variant coordinates, HGVS strings or rsIDs to {svc}, '
+    'a public web service run by a third party. Send only synthetic or public '
+    'variants (a published ClinVar or gnomAD entry, a textbook example). Never send '
+    'variants from a real person, trio, family or patient sample: a rare variant '
+    'plus a request is identifying. For private data use a local copy of the '
+    'database (a local ClinVar VCF, a local gnomAD table).'
+)
+
+
+def require_public_variants(public_variants_confirmed, service):
+    '''Refuse to contact a public lookup service unless the caller states, in code,
+    that every variant sent is synthetic or already public.'''
+    if public_variants_confirmed is not True:
+        raise PermissionError(PRIVACY_NOTE.format(svc=service))
+
+
 # Pejaver 2022 AJHG -- calibrated thresholds for REVEL.
 # Pattern: lower bound <= score < upper bound triggers the indicated code.
 REVEL_THRESHOLDS = [
@@ -221,11 +238,15 @@ def classify_with_subsumption(criteria_assigned):
     return tavtigian_classify(filtered)
 
 
-def genebe_api(hgvs):
+def genebe_api(hgvs, public_variants_confirmed=False):
     '''Query GeneBe automated ACMG classifier (Stawiński 2024).
 
     Open-source; Tavtigian-point-system-based; comparable to VarSome (commercial).
+
+    EGRESS: sends the variant to api.genebe.net. Synthetic or already-public variants
+    only (see PRIVACY_NOTE); pass public_variants_confirmed=True to confirm that.
     '''
+    require_public_variants(public_variants_confirmed, 'GeneBe (api.genebe.net)')
     r = requests.get('https://api.genebe.net/cloud/api-public/v1/variant',
                      params={'variant': hgvs, 'genome': 'hg38'},
                      timeout=30)

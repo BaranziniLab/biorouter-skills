@@ -114,4 +114,4 @@ Tell the AI agent what to do in natural language:
 - population-genetics/linkage-disequilibrium - LD matrix construction
 - population-genetics/association-testing - Upstream GWAS summary statistics
 - workflows/gwas-pipeline - End-to-end GWAS to fine-mapping pipeline
-- variant-calling/variant-annotation - Annotate credible-set variants
+- variant-calling/variant-calling-annotation - Annotate credible-set variants

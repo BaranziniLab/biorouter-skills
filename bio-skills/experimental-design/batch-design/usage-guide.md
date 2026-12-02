@@ -65,7 +65,7 @@ Tell your AI agent what you want to do:
 
 - randomization-blocking - The experimental unit, randomization, and blocking concepts behind a good batch layout
 - power-analysis - Account for blocking/batch factors in the power calculation
-- sample-size - Balanced designs assume equal n per group
+- power-analysis - Power and sample size (sample size is merged into it); balanced designs assume equal n per group
 - differential-expression/batch-correction - Executes ComBat-seq/RUVSeq/SVA on real data
 - single-cell/batch-integration - scRNA-seq integration (Harmony, scVI, Seurat anchors)
 - machine-learning/model-validation - Batch confounding is a data-leakage source for ML

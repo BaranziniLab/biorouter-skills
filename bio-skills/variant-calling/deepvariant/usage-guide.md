@@ -168,10 +168,10 @@ bcftools stats output.vcf.gz | grep TSTV
 
 ## Related Skills
 
-- variant-calling/variant-calling - Engine-selection table (DeepVariant vs GATK vs DRAGEN) and lightweight bcftools calling
-- variant-calling/gatk-variant-calling - GATK HaplotypeCaller alternative with joint calling and VQSR/VETS
+- variant-calling/variant-calling-germline-calling - Engine-selection table (DeepVariant vs GATK vs DRAGEN) and lightweight bcftools calling
+- variant-calling/variant-calling-gatk-workflow - GATK HaplotypeCaller alternative with joint calling and VQSR/VETS
 - variant-calling/joint-calling - GATK reference-confidence joint genotyping, the alternative to GLnexus
-- variant-calling/vcf-basics - View and query VCF output
+- variant-calling/variant-calling-vcf-basics - View and query VCF output
 - variant-calling/filtering-best-practices - Post-call filtering for callers that expose hard-filter annotations (not DeepVariant)
-- variant-calling/vcf-statistics - QC metrics for called variants
+- variant-calling/variant-calling-vcf-statistics - QC metrics for called variants
 - long-read-sequencing/clair3-variants - Long-read alternative, especially for ONT R9.4

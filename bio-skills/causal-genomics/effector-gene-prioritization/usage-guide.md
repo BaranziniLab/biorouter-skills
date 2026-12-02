@@ -132,5 +132,5 @@ Tell the AI agent what to do:
 - gene-regulatory-networks/scenic-regulons - TF-target regulons as supporting evidence
 - pathway-analysis/go-enrichment - Pathway context for candidate effector genes
 - population-genetics/association-testing - Upstream GWAS summary-statistic generation
-- variant-calling/variant-annotation - Coding-consequence annotation
+- variant-calling/variant-calling-annotation - Coding-consequence annotation
 - workflows/gwas-pipeline - End-to-end GWAS pipeline producing input

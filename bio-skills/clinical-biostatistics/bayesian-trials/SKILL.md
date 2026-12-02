@@ -1,14 +1,17 @@
 ---
 name: clinical-biostatistics-bayesian-trials
 description: Designs Bayesian clinical trials including Phase I dose-finding (BOIN, CRM, EWOC, mTPI-2), meta-analytic-predictive (MAP) priors with robust mixtures for external data borrowing, EXNEX for basket trials, hierarchical models for safety AE (Berry-Berry), Bayesian platform trials (I-SPY 2, GBM AGILE, REMAP-CAP), and posterior probability stopping rules. Covers FDA Bayesian Devices Guidance (2010), FDA Bayesian Methodology in Drugs Draft (January 2026), BOIN Fit-for-Purpose qualification (December 2021), and Project Optimus dose-optimisation. Use when designing dose-finding studies, platform trials, or sensitivity analyses with informative priors.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: RBesT
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -486,4 +489,4 @@ mcmc_result <- mcmc_sample(result, n_chains = 4, n_iter = 4000)
 - clinical-biostatistics/trial-reporting - Bayesian inference reporting per CONSORT 2025
 - clinical-biostatistics/missing-data-sensitivity - Bayesian rbmi imputation
 - machine-learning/biomarker-discovery - Bayesian HTE for biomarker subgroups
-- experimental-design/sample-size - General methods
+- experimental-design/power-analysis - General methods

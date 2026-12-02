@@ -11,10 +11,15 @@ removed, and its relative paths were rewritten to start at the skill root. Other
 files were copied unchanged unless a line below says otherwise. Files listed as
 excluded were not copied.
 
+Changes: Version 1.1.1 rewords the source-change note at the top of 3 reference guides; no upstream text changes.
+
 - references/clinical-decision-support.md and references/clinical-decision-support/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/clinical-decision-support
   Licence: MIT
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  Changed for Biorouter (1.1.1): scripts/cohort_table_generator.py withholds the whole table when
+  any group or cell needs suppression and keeps group ids out of its diagnostics; the cohort and
+  privacy guides and the cohort table template say so.
 
 - references/treatment-plans.md and references/treatment-plans/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/treatment-plans

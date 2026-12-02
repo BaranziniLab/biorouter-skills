@@ -22,6 +22,8 @@ Pyzotero 1.15.2 exports exceptions from `pyzotero.errors` (also from `pyzotero`)
 
 ## Read Errors
 
+`httpx2` is the HTTP package Pyzotero depends on (listed in the requirements of pyzotero 1.15.2 and 1.17.0 on PyPI, checked 2026-12-01); it is not a typo for `httpx`.
+
 ```python
 import httpx2
 from pyzotero.errors import ResourceNotFoundError, UserNotAuthorisedError

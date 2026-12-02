@@ -6,8 +6,11 @@ tool_type: cli
 primary_tool: Nextflow
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -236,7 +239,7 @@ For any mainstream analysis (RNA-seq, variant calling, ATAC, methylation, amplic
 
 - workflow-management/nf-core-pipelines - Run and configure community pipelines (the RUNNING counterpart to this authoring skill)
 - workflow-management/snakemake-workflows - Pull/goal-oriented alternative for Python shops and file-pattern logic
-- workflows/rnaseq-to-de - End-to-end RNA-seq quantification to differential expression
+- differential-expression/differential-expression-pipeline - End-to-end RNA-seq quantification to differential expression
 - read-qc/quality-reports - QC steps a pipeline orchestrates (FastQC/MultiQC)
 
 ## References

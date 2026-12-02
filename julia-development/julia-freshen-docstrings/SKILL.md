@@ -4,13 +4,13 @@ description: "Audit and improve the docstrings of a Julia package's exported and
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/freshen-docstrings@225ce60094c1ecb823b3cb7abf2fd390185643ef"
   upstream_licence: "MIT"
 ---
 
-<!-- Adapted for Biorouter from timholy/claude_config (skills/freshen-docstrings, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from timholy/claude_config (skills/freshen-docstrings, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents; maintenance edit of 2026-12-01 by the Baranzini Lab: the Julia session wording names the julia_eval or open-REPL fallback. See LICENSE-UPSTREAM. -->
 
 ## 1. Audit docstrings
 
@@ -30,7 +30,7 @@ Conclude with a summary of recommendations about any changes that cross threshol
 
 Write new docstrings and fix approved issues. A docstring states what the symbol does and the contract it holds for a reader who has only the repository — not its history or how it came to be (`references/code-comments.md`). When making changes, instead of reading full source files, where possible use targeted reads/writes using the file and line numbers extracted during the audit. To avoid changing line numbers for future edits, this may require you to edit files starting at the end and working your way towards the beginning.
 
-Any examples should be tested via MCP to be certain they work. You may take it for granted that the user has issued `using M` prior to running the example. Other setup, module-qualification, etc., should be spelled out.
+Any examples should be run in a persistent Julia session (a Julia MCP server's `julia_eval` when one is connected, otherwise one `julia` REPL kept open in a terminal) to be certain they work. You may take it for granted that the user has issued `using M` prior to running the example. Other setup, module-qualification, etc., should be spelled out.
 
 After writing examples, check whether the package has a `docs/` directory with a Documenter.jl build. If it does, the doctests will be exercised there. If it does not, check `test/runtests.jl` and add doctest coverage if absent: add `Documenter` as a test dependency in `Project.toml` (in `[extras]` and `[targets]`, with a `[compat]` entry of `"1"`), then add to `runtests.jl`:
 ```julia

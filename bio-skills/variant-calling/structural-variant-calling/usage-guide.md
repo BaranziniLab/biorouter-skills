@@ -85,7 +85,7 @@ Tell your AI agent what you want to do:
 
 - copy-number/cnvkit-analysis - read-depth CNV detection for dosage changes complementing junction-based SV callers
 - long-read-sequencing/structural-variants - full long-read SV pipelines
-- variant-calling/consensus-sequences - applying variants to a reference and phasing before haplotype extraction
-- variant-calling/vcf-manipulation - view and query SV VCF files
+- variant-calling/variant-calling-consensus-sequences - applying variants to a reference and phasing before haplotype extraction
+- variant-calling/variant-calling-vcf-manipulation - view and query SV VCF files
 - variant-calling/filtering-best-practices - general variant filtering principles
-- variant-calling/variant-annotation - annotate SVs with functional information
+- variant-calling/variant-calling-annotation - annotate SVs with functional information

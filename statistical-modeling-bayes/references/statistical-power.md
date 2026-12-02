@@ -1,6 +1,6 @@
 <!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills, skills/statistical-power/SKILL.md at commit ec59a29a03d5 (upstream skill version 1.3, last reviewed upstream 2026-10-01).
      Licence: MIT; see LICENSE-UPSTREAM at the skill root. Changes: upstream
-     frontmatter replaced by this note; sections removed: Related skills, Citing Scientific Agent Skills; relative paths
+     frontmatter replaced by this note; sections removed: Related skills, the vendor self-citation section; relative paths
      rewritten to start at the skill root. -->
 
 > Upstream: K-Dense-AI/scientific-agent-skills (`skills/statistical-power`), MIT. Paths in this guide are relative to the skill folder.

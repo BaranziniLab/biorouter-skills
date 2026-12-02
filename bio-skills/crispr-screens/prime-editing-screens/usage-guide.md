@@ -133,8 +133,8 @@ Tell the AI agent what to do:
 
 - crispr-screens/library-design - pegRNA library design
 - crispr-screens/base-editing-analysis - Orthogonal BE for variant attribution
-- crispr-screens/crispresso-editing - CRISPResso2 PE mode
+- genome-engineering/crispresso-editing - CRISPResso2 PE mode
 - crispr-screens/hit-calling - Per-variant hit calling
 - crispr-screens/screen-qc - Editing-efficiency QC
-- variant-calling/variant-annotation - Annotate edited variants
+- variant-calling/variant-calling-annotation - Annotate edited variants
 - clinical-databases/clinvar-lookup - Pathogenicity annotation

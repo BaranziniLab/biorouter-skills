@@ -1,18 +1,20 @@
 ---
 name: clinical-biostatistics-analyze-stats
 description: "Use when data needs statistical analysis. Runs reproducible Python/R code for Table 1, diagnostic accuracy, agreement, regression, survival, propensity score, survey-weighted and repeated-measures models, with publication tables. Sample size is /calc-sample-size; pooling studies is /meta-analysis."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Python
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "Aperivue/medsci-skills@7e9d133"
   upstream_path: "skills/analyze-stats"
-  upstream_licence: "MIT"
+  origin: "third-party"
+  credit: "From medsci-skills by Aperivue (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-> **Biorouter note.** Adapted from Aperivue/medsci-skills (MIT), where `/name` commands refer to sibling skills of that suite. Read them as: `/analyze-stats`, `/calc-sample-size` and `/make-figures` are components of this bundle; `/write-paper` is `scientific-manuscript-writing` and `/self-review` is `manuscript-peer-review` (both Core skills, when installed); `/search-lit` is `open-literature-discovery` or the LiteratureAgent extension; `/meta-analysis` is `systematic-review-prisma`; `/check-reporting` is the reporting-checklist section of `replication-package-audit`. `/deidentify`, `/model-assessment`, `/define-variables`, `/clean-data`, `/write-protocol` and `/design-ai-benchmarking` have no Biorouter equivalent here: follow the step by hand and, for patient data, de-identify with your institution's approved process before any file reaches a model.
+> **Biorouter note.** Adapted from Aperivue/medsci-skills (MIT), where `/name` commands refer to sibling skills of that suite. Read them as: `/analyze-stats`, `/calc-sample-size` and `/make-figures` are components of this bundle; `/write-paper` is `scientific-manuscript-writing` and `/self-review` is `manuscript-peer-review` (both Core skills, when installed); `/search-lit` is `open-literature-discovery` or the LiteratureAgent extension; `/meta-analysis` is `systematic-review-prisma`; `/check-reporting` is the reporting-checklist section of `replication-package-audit`; `/deidentify` is `phi-deidentification` when installed. For `/model-assessment`, `/define-variables`, `/clean-data`, `/write-protocol`, `/design-study` and `/design-ai-benchmarking`, follow the step by hand. For patient data, use your institution's approved de-identification process before any file reaches a model.
 
 # Statistical Analysis Skill
 
@@ -26,11 +28,11 @@ Before reading any data file, check whether it might contain Protected Health In
 1. If `*_deidentified.*` files exist in the working directory, use those.
 2. If only raw CSV/Excel files exist, ask the user whether the data contain patient identifiers
    (names, national ID / RRN, contact details); if so, have them de-identify it first with
-   `/deidentify`.
+   `phi-deidentification` (when installed) or their institution's approved process.
 3. Proceed once the user confirms the data are de-identified or contain no PHI.
 4. **NEVER** display raw PHI values (names, phone numbers, RRN) in your output, because console
    output is copied into transcripts and drafts. If you encounter them, warn the user and suggest
-   `/deidentify`.
+   `phi-deidentification` (when installed) or their institution's approved process.
 
 ## Reference Files
 
@@ -391,8 +393,10 @@ The rules below have no separate guide.
   item produces a *negative* item-rest correlation and can make alpha negative — a coding bug,
   **not** evidence of a multidimensional construct; do not defend it as one. `likert_summary.py`
   prints per-item item-rest correlations, flags negative ones as reverse-code suspects, warns on
-  a negative alpha, and applies the recode with `--reverse-items E3 ...`. To screen at cleaning
-  time, run `python3 "${CLAUDE_SKILL_DIR}/../clean-data/scripts/check_reverse_coding.py"`.
+  a negative alpha, and applies the recode with `--reverse-items E3 ...`. The upstream
+  `/clean-data` screening script is not shipped here: to screen, run
+  `references/templates/likert_summary.py` once without `--reverse-items`, then rerun it with the
+  items it flags that are worded negatively.
 
 ### Covariate Pitfalls: Structural Zeros & Dose/Duration Variables
 
@@ -404,8 +408,15 @@ smoking status, grams/week under alcohol use, cessation duration under former sm
   zero* — known to be 0 by definition of the category, not missing. Imputing it (MICE/MNAR)
   fabricates a dose for unexposed subjects and corrupts the exposure contrast. Before imputing a
   dose/duration column, set the implied zero explicitly (`IF status == 'never' THEN dose = 0`)
-  and impute only the genuinely missing residual among the exposed. `/clean-data` flags `never`
-  rows with a NULL dose (`scripts/check_structural_zero.py`).
+  and impute only the genuinely missing residual among the exposed. The upstream `/clean-data`
+  check for this is not shipped here; flag and set the rows directly before imputing:
+
+  ```python
+  never = df["smoking_status"].eq("never")
+  missing_dose = never & df["pack_years"].isna()
+  print(f"never-smokers with a missing dose: {int(missing_dose.sum())}")
+  df.loc[missing_dose, "pack_years"] = 0  # structural zero, set before imputation
+  ```
 - **Complete-case collapse (adjust for status, not dose):** a dose variable in a complete-case
   model drops the unexposed stratum wholesale when its zeros are stored as NULL, collapsing n
   (commonly 40–60%) and distorting subgroup estimates. Adjust for the **categorical status**

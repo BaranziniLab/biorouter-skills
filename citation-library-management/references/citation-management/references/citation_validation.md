@@ -49,7 +49,7 @@ Invalid: doi:10.1038/... (should omit "doi:" prefix in BibTeX)
 
 **Manual check**:
 1. Copy DOI from BibTeX
-2. Visit https://doi.org/10.1038/nature12345
+2. Visit https://doi.org/10.5555/example.nature1
 3. Verify it redirects to correct article
 4. Check metadata matches
 
@@ -182,8 +182,8 @@ author = {Smith, John Andrew}
 author = {Smith, John and Doe, Jane}
 author = {Smith, John and Doe, Jane and Johnson, Mary}
 
-% For many authors
-author = {Smith, John and Doe, Jane and others}
+% For many authors, list them all (the style truncates the printed list)
+author = {Smith, John and Doe, Jane and Johnson, Mary and Roe, Pat}
 
 % Incorrect
 author = {John Smith}  % First Last format (not recommended)
@@ -315,12 +315,12 @@ url = {bit.ly/...}  % URL shortener (not permanent)
 **Exact duplicates** (same DOI):
 ```bibtex
 @article{Smith2024a,
-  doi = {10.1038/nature12345},
+  doi = {10.5555/example.nature1},
   ...
 }
 
 @article{Smith2024b,
-  doi = {10.1038/nature12345},  % Same DOI!
+  doi = {10.5555/example.nature1},  % Same DOI!
   ...
 }
 ```
@@ -377,8 +377,8 @@ python scripts/validate_citations.py references.bib
 **Output**:
 ```
 Warning: Possible duplicate entries:
-  - Smith2024a (DOI: 10.1038/nature12345)
-  - Smith2024b (DOI: 10.1038/nature12345)
+  - Smith2024a (DOI: 10.5555/example.nature1)
+  - Smith2024b (DOI: 10.5555/example.nature1)
   Recommendation: Keep one entry, remove the other.
 ```
 
@@ -518,7 +518,7 @@ Examine validation report:
     {
       "entries": ["Smith2024a", "Smith2024b"],
       "reason": "same_doi",
-      "doi": "10.1038/nature12345"
+      "doi": "10.5555/example.nature1"
     }
   ]
 }
@@ -738,7 +738,7 @@ title = {Study of H\textsubscript{2}O}  % H₂O
 % Or use UTF-8 with proper LaTeX packages
 ```
 
-### Issue 3: Incomplete Extraction (REQUIRES WEB SEARCH)
+### Issue 3: Incomplete Extraction
 
 **Problem**: Extracted metadata missing fields (volume, pages, DOI, issue number).
 
@@ -748,46 +748,16 @@ title = {Study of H\textsubscript{2}O}  % H₂O
 - Incomplete database record
 - Online-first publication without final pagination
 
-**Solution — MANDATORY web search to fill gaps**:
+**Solution**: look the entry up again, from the cheapest source first. This is optional, and a gap that stays a gap is reported, not guessed.
 
-1. **Identify the missing fields** by scanning the BibTeX entry for empty or absent `volume`, `pages`, `number`, `doi` fields.
-
-2. **Search for the missing metadata using web search** (parallel-web skill):
-   ```bash
-   # Search by author + title to find complete citation info
-   parallel-cli search "AUTHOR_NAME PAPER_TITLE JOURNAL volume pages DOI" \
-     --json --max-results 10 \
-     -o sources/search_citation_CITATIONKEY.json
-   ```
-
-3. **If DOI is known, extract from DOI resolver page**:
-   ```bash
-   parallel-cli extract "https://doi.org/DOI_HERE" --json \
-     --objective "extract volume, issue number, page range, publication date" \
-     -o sources/extract_doi_CITATIONKEY.json
-   ```
-
-4. **If DOI is unknown, search for it**:
-   ```bash
-   parallel-cli search "AUTHOR_NAME PAPER_TITLE JOURNAL_NAME DOI" \
-     --json --max-results 10 \
-     -o sources/search_find_doi_CITATIONKEY.json
-   ```
-
-5. **Try alternative metadata sources**:
-   - CrossRef API (via DOI): Most reliable for volume/pages
-   - PubMed (via PMID): Good for biomedical papers
-   - Google Scholar: Manual browser fallback for hard-to-find papers
-   - Publisher website: Last resort
-
-6. **Update the BibTeX entry** with the found metadata and log:
-   ```
-   [HH:MM:SS] METADATA ENRICHED: [CitationKey] - added volume, pages, doi ✅
-   ```
-
-7. **If truly unfindable** (rare), add a note field:
+1. Identify the missing fields by scanning the entry for absent `volume`, `pages`, `number` or `doi`.
+2. With a DOI, read the Crossref record (`doi_to_bibtex.py` or `extract_metadata.py`). With a PMID, read the PubMed record. OpenAlex (`search_openalex.py`) often carries a field the other omits.
+3. Without a DOI, search by exact title and first author through LiteratureAgent when it is installed, and accept a match only when title, first author and year agree. Queries hold public terms only: never manuscript sentences, unpublished titles or patient details.
+4. The publisher page, or a manual lookup by the person in a browser, is the last resort.
+5. Update the entry with what the record says and keep a log line for each change.
+6. If a field is truly unavailable, say why in the log. Add a `note` field only when the style or the reader needs it:
    ```bibtex
-   note = {Complete pagination not yet assigned — online-first publication}
+   note = {Complete pagination not yet assigned, online-first publication}
    ```
 
 Verify applicable fields against the publisher record. Online-first volume/pages, DOI-less articles, and article-number journals are valid cases; log the reason for absence and use the style-appropriate locator without fabricating metadata.

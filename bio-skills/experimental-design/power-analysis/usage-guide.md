@@ -1,4 +1,4 @@
-# Power Analysis Usage Guide
+# Power and Sample Size Usage Guide
 
 ## Overview
 
@@ -9,7 +9,7 @@ This guide covers calculating statistical power for high-dimensional genomics ex
 ```r
 # R/Bioconductor
 install.packages('BiocManager')
-BiocManager::install(c('RNASeqPower', 'PROPER', 'DESeq2', 'edgeR'))
+BiocManager::install(c('RNASeqPower', 'ssizeRNA', 'PROPER', 'DESeq2', 'edgeR'))
 install.packages('pwr')
 
 # powsimR (GitHub; pin a commit for reproducibility)
@@ -24,6 +24,9 @@ Tell your AI agent what you want to do:
 - "Should I sequence deeper or add samples on a fixed budget?"
 - "Estimate power for my scRNA-seq disease-versus-control comparison"
 - "Is reporting observed power a valid way to explain my non-significant result?"
+- "How many biological replicates for bulk RNA-seq to detect 1.5-fold at 80% power, FDR 0.05?"
+- "Estimate dispersion from my pilot and size the full study"
+- "Is my budget-fixed n of 6 adequate, and what FDR does it actually achieve?"
 
 ## Example Prompts
 
@@ -62,7 +65,6 @@ Tell your AI agent what you want to do:
 
 ## Related Skills
 
-- sample-size - The inverse problem: minimum replicates for a target power at a target FDR
 - randomization-blocking - The experimental unit defines what is replicated
 - batch-design - Account for batch/blocking factors in the power model
 - differential-expression/deseq2-basics - Estimating dispersions from pilot data

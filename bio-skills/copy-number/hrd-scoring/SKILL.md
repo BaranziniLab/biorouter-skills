@@ -1,13 +1,16 @@
 ---
 name: copy-number-hrd-scoring
 description: Quantify homologous recombination deficiency (HRD) from tumor copy number using the three genomic-scar metrics — loss of heterozygosity (LOH), large-scale state transitions (LST), and telomeric allelic imbalance (TAI) — with scarHRD, and via the whole-genome HRDetect and CHORD models. Covers the genomic instability score, the PARP-inhibitor clinical context, whole-genome-doubling correction, and the scar-versus-state distinction. Use when computing an HRD score for PARP-inhibitor eligibility, deriving LOH/LST/TAI scars from allele-specific copy number, deciding between scar-based and mutational-signature HRD methods, or interpreting an HRD result in a BRCA-reverted or low-purity tumor.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: scarHRD
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -177,5 +180,5 @@ Three points separate a correct HRD interpretation from a naive one:
 - copy-number/subclonal-copy-number - Whole-genome-doubling detection for LST correction
 - copy-number/recurrent-cnv - Copy-number signatures, including the HRD-associated signature
 - copy-number/cnv-annotation - Annotating HR-pathway gene copy-number status
-- clinical-databases/somatic-signatures - SNV mutational signature 3 (HRD substitution signature)
+- cancer-genomics/somatic-signatures - SNV mutational signature 3 (HRD substitution signature)
 - clinical-databases/variant-prioritization - BRCA1/2 and HR-pathway variant interpretation

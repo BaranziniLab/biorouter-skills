@@ -18,10 +18,10 @@ Map and analyze protein-RNA interactions from CLIP-seq family methods (eCLIP, iC
 | binding-site-annotation | ChIPseeker `tssRegion=c(-100,100) level='transcript'` (default is for ChIP); RBP-Maps splicing regulatory metagene (Yeo 1400nt cassette); RCAS for ncRNA-aware; RepeatMasker overlap as separate axis; metagene 5'UTR / CDS / 3'UTR; per-RBP-class expectations |
 | clip-qc | preseq lc_extrap library complexity (>= 1M unique); FRiP per RBP class (>= 0.005 narrow); IDR rescue + self-consistency < 2 (ENCODE); SMInput vs IgG rationale; RSeQC read distribution metagene; antibody validation on KD lysate WB |
 | differential-clip | DEWSeq sliding-window NB GLM (Schwarzl + Hentze) with interaction design `~ type + condition + type:condition`; Flipper Skipper-companion; edgeR / limma-voom on consensus peakset; KD validation by WB; aggregation of adjacent significant windows |
-| m6a-clip | miCLIP2 + m6Aboost ML (eCLIP-pipeline compatible, Kortel 2021); GLORI antibody-free stoichiometric (Liu 2023, new gold standard); DART-seq APOBEC1-YTH; m6Anet nanopore direct RNA; MeRIP-seq; DRACH motif constraint; cross-method discordance |
 | stamp-antibody-free | STAMP / scSTAMP (APOBEC1-RBP, C->U editing) and TRIBE / HyperTRIBE (ADAR, A->I) for antibody-free profiling; Bullseye / SAILOR / JACUSA2 edit-site detection; deaminase-only control mandatory; per-cell pseudobulk for scSTAMP |
 | ago-clip-mirna-targets | Chimeric eCLIP / miR-eCLIP probe enrichment; CLEAR-CLIP chimeras (Moore 2015); HEAP Halo-Ago2 mouse; Hyb pipeline with bowtie2 mode; canonical 7mer-m8 / 8mer seeds + non-canonical 3' compensatory; miRNA expression filter |
 | clip-deep-learning | RBPNet sequence-to-CL distribution at single-nt (Horlacher 2023); RNAProt RNN classifier (AUC 87-89%); GraphProt2 GCN with structure; DeepCLIP; DeepRiPe; chromosome-split prevents leakage; variant-effect prediction; saliency + TF-MoDISco interpretation |
+| clip-seq-pipeline | CLIP-seq (eCLIP/iCLIP/iCLIP2/iCLIP3/irCLIP/PAR-CLIP) from FASTQ to ENCODE-stringent binding sites (log2 FC >= 3 AND -log10 p >= 3), single-nt crosslink maps, ChIPseeker annotation, motif registration (HOMER + mCross), with optional DEWSeq differential binding |
 
 ## Example Prompts
 
@@ -113,7 +113,7 @@ pip install rbpnet rnaprot graphprot2 deepclip biopython
 - **genome-intervals** - BED/GTF operations for annotation
 - **alternative-splicing** - Cassette-exon tables for RBP-Maps splicing regulatory analysis
 - **differential-expression** - DESeq2 / edgeR engines for differential CLIP
-- **epitranscriptomics** - MeRIP-seq + m6A-specific tools (cross-referenced from m6a-clip)
+- **epitranscriptomics** - MeRIP-seq + m6A-specific tools; the m6a-clip component (miCLIP2, GLORI, DART-seq, m6Anet) moved there
 - **small-rna-seq** - TargetScan / miRDB integration for AGO-CLIP miRNA targets
 - **single-cell** - scSTAMP / scTRIBE / coCLIP downstream
 - **long-read-sequencing** - dirCLIP and m6Anet nanopore CLIP

@@ -1,13 +1,16 @@
 ---
 name: long-read-sequencing-clair3-variants
 description: Calls germline small variants (SNPs and indels) from Oxford Nanopore and PacBio HiFi long reads with Clair3, a two-stage (pileup + full-alignment) deep-learning caller, selecting the chemistry- and basecaller-version-matched model, enabling read-based phasing, and benchmarking against GIAB with stratification. Covers why the model string is the experiment (no auto-detection, silent degradation on mismatch), why ONT homopolymer/STR indels are the residual error whole-genome F1 hides, and the somatic/trio/RNA boundary to the ClairS/Clair3-Trio family. Use when calling germline SNVs/indels from ONT or HiFi BAMs, choosing a Clair3 model, phasing variants, or benchmarking long-read calls.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: Clair3
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -153,5 +156,5 @@ hap.py giab_truth.vcf.gz clair3_out/merge_output.vcf.gz \
 - medaka-polishing - ONT consensus; medaka diploid variant calling is deprecated in favor of Clair3
 - structural-variants - SVs are out of Clair3's scope (Sniffles2/cuteSV)
 - variant-calling/deepvariant - DeepVariant native ONT/HiFi models (neck-and-neck on R10)
-- variant-calling/vcf-statistics - Summarize/filter the VCF Clair3 emits
+- variant-calling/variant-calling-vcf-statistics - Summarize/filter the VCF Clair3 emits
 - clinical-databases/variant-prioritization - Prioritize the called variants

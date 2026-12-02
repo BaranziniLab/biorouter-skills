@@ -5,11 +5,11 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.9 or later, standard library only; openpyxl for .xlsx files. Runs locally and makes no network calls."
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   origin: "adapted"
   upstream: "Aperivue/medsci-skills/skills/deidentify@7e9d133dd0216c29b0e030729e3719c3db5e0973"
-  upstream_licence: "MIT"
-  upstream_author: "Aperivue"
+  credit: "Adapted from medsci-skills by Aperivue (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from Aperivue/medsci-skills (skills/deidentify, commit 7e9d133dd021), MIT. Changes: SKILL.md rewritten for an agent that never sees raw data; scripts/safe_harbor.py added; deidentify.py, locale packs and references kept. See LICENSE-UPSTREAM. -->

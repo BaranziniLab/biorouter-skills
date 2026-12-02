@@ -171,20 +171,58 @@ good_unit_ids = metrics.query(query).index.values
 clean = sorting.select_units(good_unit_ids)
 ```
 
-### Model-based (UnitRefine / Hugging Face)
+### Model-based (UnitRefine, local checked folder)
+
+Load models only through `staged_model`, which runs `scripts/model_folder_check.py stage`
+against the folder's recorded manifest and the manifest SHA-256 that `record` printed, in the
+same step as the load, and returns a private copy of the checked bytes with the approved types.
+Stop if it refuses. Never pass `trust_model=True` or `repo_id`, and never read the approved types
+from the manifest file. See [AUTOMATED_CURATION.md](AUTOMATED_CURATION.md#unitrefine).
 
 ```python
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
 import spikeinterface.curation as sc
 
-labels = sc.model_based_label_units(
-    sorting_analyzer=analyzer,
-    repo_id="SpikeInterface/UnitRefine_noise_neural_classifier",
-    trust_model=True,
-)
-# labels -> DataFrame with 'prediction' and 'probability' columns
+SKILL_DIR = Path("/absolute/skill/directory")  # the folder Biorouter lists for this skill
+CHECKER = SKILL_DIR / "references/neuropixels-analysis/scripts/model_folder_check.py"
 
-# Load a model object explicitly (e.g. to inspect feature_names_in_)
-model, model_info = sc.load_model(repo_id="SpikeInterface/toy_tetrode_model", trusted=["numpy.dtype"])
+
+def staged_model(folder, manifest, manifest_sha256):
+    """Check a model folder against its pinned manifest; return a private copy and the approved types."""
+    run = subprocess.run(
+        [sys.executable, "-I", str(CHECKER), "stage", str(folder),
+         "--manifest", str(manifest), "--manifest-sha256", manifest_sha256],
+        capture_output=True, text=True,
+    )
+    report = json.loads(run.stdout) if run.returncode == 0 else {}
+    if report.get("status") != "match":
+        raise RuntimeError("model folder check refused: " + (run.stdout or run.stderr).strip())
+    return Path(report["model_folder"]), report["trusted_types"]
+
+
+folder, trusted = staged_model(
+    "/absolute/project/models/unitrefine_noise_neural",
+    "/absolute/project/curation/unitrefine_noise_neural.manifest.json",
+    "<manifest_sha256 that record printed for this manifest>",
+)
+try:
+    labels = sc.model_based_label_units(
+        sorting_analyzer=analyzer,
+        model_folder=folder,
+        trusted=trusted,
+        enforce_metric_params=True,
+    )
+    # labels -> DataFrame with 'prediction' and 'probability' columns
+
+    # Load a model object explicitly (e.g. to inspect feature_names_in_)
+    model, model_info = sc.load_model(model_folder=folder, trusted=trusted)
+finally:
+    shutil.rmtree(folder)
 ```
 
 ### Manual edits

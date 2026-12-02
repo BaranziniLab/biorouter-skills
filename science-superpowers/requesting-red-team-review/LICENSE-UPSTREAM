@@ -1,4 +1,4 @@
-science-superpowers 1.0.0: upstream notices
+science-superpowers 1.1.0: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
 
@@ -36,3 +36,139 @@ software-development methodology to a computational-science methodology.
 Superpowers is also MIT licensed. The skill content here is original; the
 plugin-packaging mechanics (session-start bootstrap hook, multi-harness
 manifests, version-sync tooling) are modeled on that project.
+
+========================================================================
+science-superpowers includes material from wanshuiyin/Auto-claude-code-research-in-sleep (skills/research-implement-feature, skills/experiment-audit and skills/result-to-claim, commit da5ccc2a6bdf560631c0236c4902797a5a30c37a),
+Copyright (c) 2026 wanshuiyin, licensed under MIT. Changes: rewritten in Biorouter's words as declaring-implementation-assumptions/SKILL.md, requesting-red-team-review/SKILL.md, requesting-red-team-review/reviewer.md and verifying-results-before-claiming/SKILL.md; its reviewer routing, effort tiers and hook machinery are not taken.
+
+MIT License
+
+Copyright (c) 2026 wanshuiyin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+science-superpowers includes material from brycewang-stanford/p-hacking-skills (skills/07-phack-immunization, commit 73b6fe6e5559df93ca6ed7a8c1fcf2ccf934bd03),
+Copyright (c) 2026 Bryce Wang, licensed under MIT. Changes: rewritten in Biorouter's words in preregistering-analysis/SKILL.md; the eval/prompts folder, which carries no licence of its own, is not used.
+
+MIT License
+
+Copyright (c) 2026 Bryce Wang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+science-superpowers includes material from hsantanna88/clo-author (.claude/skills/strategize, commit 142c9f7d5e7199cd099039aa3c91732bafad8945),
+Copyright (c) 2026 Hugo Sant'Anna, licensed under MIT. Changes: rewritten in Biorouter's words in preregistering-analysis/SKILL.md. That LICENSE adds: "Portions of this software are derived from claude-code-my-workflow, Copyright (c) 2026 Pedro H. C. Sant'Anna, used under the MIT License." Both copyright lines are kept here.
+
+MIT License
+
+Copyright (c) 2026 Hugo Sant'Anna
+
+Portions of this software are derived from claude-code-my-workflow,
+Copyright (c) 2026 Pedro H. C. Sant'Anna, used under the MIT License.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+science-superpowers includes material from James-Traina/compound-science (skills/workflows-compound, commit 1ddb81fffbd95656322eed3577bee2080135d1af),
+Copyright (c) 2026 James Traina, licensed under MIT. Changes: shortened and rewritten as the solutions note in investigating-anomalous-results/SKILL.md. Its README says the plugin is inspired by the compound-engineering plugin by Every (https://every.to); that pattern is credited, and no text of the Every plugin is used.
+
+MIT License
+
+Copyright (c) 2026 James Traina
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+science-superpowers includes material from K-Dense-AI/k-dense-byok (server/pi-packages/kady-notebook/plan-schema.ts and docs/lab-notebook.md, commit 6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0),
+Copyright (c) 2026 K-Dense, licensed under MIT. Changes: rewritten in Biorouter's words in preregistering-analysis/SKILL.md. The source asks to be cited as: Brueckner AM, Patel D, He Y, Kassis T. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026).
+
+MIT License
+
+Copyright (c) 2026 K-Dense
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+Ideas only, no text taken: Imbad0202/academic-research-skills-codex (CC BY-NC 4.0, Copyright (c) 2026 Cheng-I Wu) and scunning1975/MixtapeTools (no licence file; Scott Cunningham). The fallacy reference and the own-every-number audit are written in original wording; see PROVENANCE.md.

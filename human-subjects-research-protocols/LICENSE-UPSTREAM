@@ -1,0 +1,105 @@
+human-subjects-research-protocols 1.0.0: upstream notices
+
+Biorouter's own text, scripts and tests in this folder are licensed under the Apache License 2.0
+(see the LICENSE file of BaranziniLab/biorouter-skills). Copyright 2026 Baranzini Lab, University
+of California, San Francisco. Made by the Baranzini Lab (Wanjun Gu, UCSF).
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
+
+The regulatory summaries were written from the primary sources named in references/sources.md
+(45 CFR part 46, 21 CFR parts 50 and 56, 45 CFR 164, 42 CFR part 11, NIH, ICMJE and SPIRIT 2025
+pages), each read on 2026-12-01. They are U.S. government works or the authors' published
+statements, summarised here in the skill's own words with no text copied.
+
+Material adapted from the three projects below is under the MIT licence of each. Nothing was copied
+file for file; each passage was rewritten for Biorouter and for an agent that never decides what an
+IRB decides.
+
+========================================================================
+human-subjects-research-protocols includes material adapted from Marazii/research-co-pilot (skills/ethics-committee/SKILL.md, commit 404dd5836da5f9e2febe7bb8360754727068dc99), licensed under MIT.
+Credited to Maya Arazi (CITATION.cff: Arazi, M., research-co-pilot, version 0.10.0, doi 10.5281/zenodo.20186491).
+Changes: the committee-style self-audit became references/ethics-review-mode.md. The checklist topics (consent process, vulnerable groups, deception and debriefing, compensation, data plan, conflicts, dissemination, online and AI issues, jurisdiction notes), the panel option and the pre-submission self-audit were rewritten and shortened. The decision letter with Approve and Decline outcomes was removed; the output is a readiness note that ends with the institution's decision. Jurisdiction rows were reduced to questions for the institution.
+
+MIT License
+
+Copyright (c) 2026 Maya Arazi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+human-subjects-research-protocols includes material adapted from K-Dense-AI/k-dense-byok (server/src/agent/subagents.ts, the ethics-reviewer entry, commit 6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0), licensed under MIT.
+Credited to K-Dense, with Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis (CITATION.cff). Cite: Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074.
+Changes: the reviewer prompt became the issue record and the list of topics in references/ethics-review-mode.md (artifact, affected parties, severity, likelihood, reversibility, mitigation and owner; mandatory precondition, must-fix risk, recommended safeguard, monitoring need; no definitive legal judgments). The model-facing contract blocks were not taken.
+
+MIT License
+
+Copyright (c) 2026 K-Dense
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+human-subjects-research-protocols includes material adapted from aipoch/medical-research-skills (awesome-med-research-skills/Protocol Design/inclusion-exclusion-criteria-builder and endpoint-definition-designer, commit e12621d6a3bdc8ef2def65d467bcf0590cbf761a), licensed under MIT.
+Credited to AIpoch (the two skills carry the frontmatter author AIPOCH; the only commit author on their folders is lisiyang).
+Changes: two ideas were rewritten in the skill's own words in references/protocol-completeness.md: the clarify-first rule before drafting, and the separation of eligibility, outcomes and adjustment variables with the list of common criterion and endpoint defects. Provenance was traced per skill before use: each carries license MIT and a Source line to the repository, neither states an upstream copy, and every commit touching their folders is by one author. A code search for a distinctive sentence returned nothing, even for the source repository, so it settled nothing. The other Protocol Design skills were not used.
+
+MIT License
+
+Copyright (c) 2026 AIpoch
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+Ideas only, no text or code taken
+
+- Academic Research Skills (Codex edition) by Cheng-I Wu, Imbad0202/academic-research-skills-codex at
+  d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b (CC BY-NC 4.0): the plain wording "institutional
+  determination required" as the output pathway of a determination, from one reference file read
+  (its IRB decision tree). The licence bars commercial use, so nothing was copied; the wording in
+  this skill is the skill's own.

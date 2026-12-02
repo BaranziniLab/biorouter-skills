@@ -1,13 +1,16 @@
 ---
 name: metagenomics-strain-tracking
 description: Resolves and compares bacterial strains below the species level from shotgun metagenomes with inStrain (popANI/conANI microdiversity), StrainPhlAn (marker-SNV consensus phylogeny and nGD), MIDAS2, metaSNV, and StrainGE, plus genome-vs-genome ANI (skani/fastANI/MASH) for isolate/MAG comparison. Covers why a strain is a threshold not a thing, why ANI answers same-genome while popANI/nGD answer same-population-in-situ, the 99.999% popANI and per-species nGD definitions, the coverage detection limit (absence is not absence), why sharing is not transmission direction, and mapping to the dataset's own dRep MAGs. Use when detecting shared strains, tracking transmission, resolving within-host strain dynamics, or deconvoluting co-occurring strains. For pure-culture isolate outbreak SNP trees see epidemiological-genomics; for MAG assembly see genome-assembly/metagenome-assembly.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: inStrain
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -165,4 +168,4 @@ skani dist genomeA.fasta genomeB.fasta   # prefer skani over fastANI: robust on 
 - kraken-classification - Species presence before strain resolution
 - genome-assembly/metagenome-assembly - dRep MAGs to map against; long-read deconvolution
 - epidemiological-genomics/amr-surveillance - Isolate outbreak SNP/cgMLST trees from pure cultures
-- workflows/metagenomics-pipeline - End-to-end shotgun analysis
+- metagenomics/metagenomics-pipeline - End-to-end shotgun analysis

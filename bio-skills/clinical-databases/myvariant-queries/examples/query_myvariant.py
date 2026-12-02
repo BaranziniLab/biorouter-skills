@@ -10,6 +10,23 @@ import time
 
 mv = myvariant.MyVariantInfo()
 
+
+PRIVACY_NOTE = (
+    'Privacy: this call sends variant coordinates, HGVS strings or rsIDs to {svc}, '
+    'a public web service run by a third party. Send only synthetic or public '
+    'variants (a published ClinVar or gnomAD entry, a textbook example). Never send '
+    'variants from a real person, trio, family or patient sample: a rare variant '
+    'plus a request is identifying. For private data use a local copy of the '
+    'database (a local ClinVar VCF, a local gnomAD table).'
+)
+
+
+def require_public_variants(public_variants_confirmed, service):
+    '''Refuse to contact a public lookup service unless the caller states, in code,
+    that every variant sent is synthetic or already public.'''
+    if public_variants_confirmed is not True:
+        raise PermissionError(PRIVACY_NOTE.format(svc=service))
+
 CLINICAL_FIELDS = [
     'clinvar.clinical_significance',
     'clinvar.review_status',
@@ -32,11 +49,15 @@ CLINICAL_FIELDS = [
 ]
 
 
-def annotate_variants(hgvs_list, chunk_size=1000, sleep=0.5):
+def annotate_variants(hgvs_list, chunk_size=1000, sleep=0.5, public_variants_confirmed=False):
     '''Batch-annotate a list of variants. Returns (DataFrame, versions_dict).
+
+    Sends every variant to myvariant.info. Pass public_variants_confirmed=True only
+    when all of them are synthetic or already public (see PRIVACY_NOTE).
 
     Records _meta.src per-source versions for reproducibility.
     '''
+    require_public_variants(public_variants_confirmed, 'myvariant.info')
     rows = []
     versions = None
     for i in range(0, len(hgvs_list), chunk_size):
@@ -134,7 +155,8 @@ if __name__ == '__main__':
 
     print('\nBatch annotating 4 test variants...')
     test = ['chr7:g.140453136A>T', 'rs121913529', 'rs1800566', 'rs104894155']
-    df, src_versions = annotate_variants(test)
+    # These four are well-known public variants and rsIDs, not sample data.
+    df, src_versions = annotate_variants(test, public_variants_confirmed=True)
     print(df[['variant', 'rsid', 'clinvar_sig', 'gnomad_grpmax_faf95',
               'alphamissense', 'revel', 'cadd_phred']].to_string(index=False))
     print(f'\ndbNSFP version recorded: {src_versions.get("dbnsfp", "n/a")}')

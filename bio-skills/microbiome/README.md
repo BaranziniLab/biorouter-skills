@@ -16,6 +16,7 @@ Amplicon (16S rRNA / ITS / 18S) sequencing analysis from demultiplexed reads to 
 | differential-abundance | Compositional differential abundance via a consensus of ALDEx2, ANCOM-BC2, MaAsLin2, and LinDA (Nearing-2022 tool disagreement) |
 | functional-prediction | Predict functional potential from 16S with PICRUSt2 (NSTI-gated, potential not activity, taxonomy-conditioned) |
 | qiime2-workflow | QIIME2 artifact/provenance framework that ties the amplicon pipeline together (.qza/.qzv, semantic types, import/export, provenance replay) |
+| microbiome-pipeline | 16S amplicon to differential taxa with DADA2 and ALDEx2 |
 
 ## Example Prompts
 

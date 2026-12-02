@@ -97,14 +97,88 @@ def _split_top_level(body: str) -> List[str]:
     return parts
 
 
-def parse_bibtex(content: str) -> List[Dict]:
+_MONTHS = {name: full for name, full in zip(
+    ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'],
+    ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+     'September', 'October', 'November', 'December'])}
+_MACRO_CHAIN = re.compile(rf'{_FIELD_TOKEN}(?:\s*#\s*{_FIELD_TOKEN})*')
+
+
+def _is_quoted(value: str) -> bool:
+    """True when the whole value is one double-quoted string."""
+    if len(value) < 2 or value[0] != '"' or value[-1] != '"':
+        return False
+    depth = 0
+    for index, char in enumerate(value):
+        if char == '{':
+            depth += 1
+        elif char == '}':
+            depth -= 1
+        elif char == '"' and depth == 0 and 0 < index < len(value) - 1:
+            return False
+    return True
+
+
+def _is_macro_value(raw: str) -> bool:
+    """True for a value that is a macro name or a ``#`` concatenation."""
+    raw = raw.strip()
+    if not raw or raw.isdigit():
+        return False
+    return not (_is_outer_braced(raw) or _is_quoted(raw))
+
+
+def _expand_value(raw: str, strings: Dict[str, str]) -> str:
+    """Replace macro names and ``#`` joins in a raw value with their text."""
+    pieces = []
+    parts: List[str] = []
+    buffer: List[str] = []
+    depth, in_quote = 0, False
+    for char in raw:
+        if char == '"' and depth == 0:
+            in_quote = not in_quote
+        elif char == '{':
+            depth += 1
+        elif char == '}':
+            depth -= 1
+        if char == '#' and depth == 0 and not in_quote:
+            parts.append(''.join(buffer))
+            buffer = []
+        else:
+            buffer.append(char)
+    parts.append(''.join(buffer))
+    for part in parts:
+        part = part.strip()
+        if _is_outer_braced(part) or _is_quoted(part):
+            pieces.append(_unwrap(part))
+        elif part.isdigit():
+            pieces.append(part)
+        else:
+            name = part.lower()
+            pieces.append(strings.get(name) or _MONTHS.get(name) or part)
+    return ''.join(pieces)
+
+
+def _on_comment_line(content: str, at: int) -> bool:
+    """True when the ``@`` at this offset sits on a full-line ``%`` comment."""
+    line_start = content.rfind('\n', 0, at) + 1
+    return content[line_start:at].lstrip().startswith('%')
+
+
+def parse_bibtex(content: str, expand: bool = False) -> List[Dict]:
     """Parse BibTeX source into entry dictionaries.
 
-    Each entry is ``{'type', 'key', 'fields', 'raw'}`` with ``fields`` an
-    ``OrderedDict`` of lowercased field names to their unwrapped values.
+    Each entry is ``{'type', 'key', 'fields', 'raw', 'macros'}`` with
+    ``fields`` an ``OrderedDict`` of lowercased field names to their unwrapped
+    values. Text on a full-line ``%`` comment is skipped, so an entry that
+    ``bib_repair.py`` commented out is not read as live. A field whose value is
+    a macro name or a ``#`` join (``journal = jrnl``) is listed in ``macros``
+    with its raw text; ``expand=True`` replaces such values in ``fields`` with
+    the text of the matching ``@string`` (or the month name for ``jan`` to
+    ``dec``), which is what exporters and checkers need.
     Malformed or unterminated entries are skipped rather than raised on.
     """
     entries: List[Dict] = []
+    strings: Dict[str, str] = {}
     length = len(content)
     position = 0
 
@@ -118,7 +192,7 @@ def parse_bibtex(content: str) -> List[Dict]:
             cursor += 1
         entry_type = content[at + 1:cursor].lower()
 
-        if not entry_type:
+        if not entry_type or _on_comment_line(content, at):
             position = at + 1
             continue
 
@@ -153,6 +227,11 @@ def parse_bibtex(content: str) -> List[Dict]:
 
         position = end + 1
 
+        if entry_type == 'string':
+            match = _FIELD_NAME.match(content[cursor + 1:end])
+            if match:
+                strings[match.group(1).lower()] = _unwrap(match.group(2))
+            continue
         if entry_type in _NON_ENTRY_TYPES:
             continue
 
@@ -167,6 +246,7 @@ def parse_bibtex(content: str) -> List[Dict]:
             continue
 
         fields: "OrderedDict[str, str]" = OrderedDict()
+        macros: "OrderedDict[str, str]" = OrderedDict()
         for chunk in chunks[1:]:
             if not chunk.strip():
                 continue
@@ -174,7 +254,10 @@ def parse_bibtex(content: str) -> List[Dict]:
             if not match:
                 continue
             name = match.group(1).lower()
-            value = _unwrap(match.group(2))
+            raw_value = match.group(2).strip()
+            if _is_macro_value(raw_value):
+                macros[name] = raw_value
+            value = _unwrap(raw_value)
             fields[name] = _decode_identifier(name, value)
 
         entries.append({
@@ -182,27 +265,43 @@ def parse_bibtex(content: str) -> List[Dict]:
             'key': citation_key_text,
             'fields': fields,
             'raw': content[at:end + 1],
+            'macros': macros,
         })
+
+    if expand:
+        for entry in entries:
+            for name, raw_value in entry['macros'].items():
+                entry['fields'][name] = _expand_value(raw_value, strings)
 
     return entries
 
 
 def parse_bibtex_file(filepath: str) -> List[Dict]:
-    """Parse a BibTeX file, reporting read errors rather than raising."""
+    """Parse a BibTeX file (macros expanded), reporting read errors rather than raising."""
     try:
         with open(filepath, 'r', encoding='utf-8') as handle:
-            return parse_bibtex(handle.read())
+            return parse_bibtex(handle.read(), expand=True)
     except OSError as error:
         print(f'Error reading file: {error}', file=sys.stderr)
         return []
 
 
-def render_entry(entry_type: str, key: str, fields: Dict[str, str]) -> str:
+def render_entry(entry_type: str, key: str, fields: Dict[str, str],
+                 macro_fields: Optional[Dict[str, str]] = None) -> str:
     """Render one entry with fields in a stable order and aligned values.
 
     Field values are literal text with a fixed set of BibTeX/TeX escapes.
     Empty values are dropped. Invalid structural tokens raise ValueError.
+    ``macro_fields`` maps a field name to a raw macro value (``jrnl`` or
+    ``jan # jun``) that is written back unbraced so an ``@string`` keeps
+    working; only macro names joined by ``#`` are accepted.
     """
+    macro_fields = {k.lower(): v for k, v in (macro_fields or {}).items()}
+    for name, raw in macro_fields.items():
+        if not _MACRO_CHAIN.fullmatch(raw.strip()):
+            raise ValueError(f'Unsupported macro value for {name}: {raw!r}')
+        fields = dict(fields)
+        fields[name] = raw
     if not _ENTRY_TYPE.fullmatch(entry_type) or entry_type.lower() in _NON_ENTRY_TYPES:
         raise ValueError(f'Invalid BibTeX entry type: {entry_type!r}')
     if not _CITATION_KEY.fullmatch(key):
@@ -226,7 +325,9 @@ def render_entry(entry_type: str, key: str, fields: Dict[str, str]) -> str:
     width = max(len(name) for name in present)
     lines = [f'@{entry_type}{{{key},']
     rendered = [
-        f'  {name.ljust(width)} = {{{_render_field(name, value)}}}'
+        f'  {name.ljust(width)} = ' + (
+            macro_fields[name].strip() if name in macro_fields
+            else f'{{{_render_field(name, value)}}}')
         for name, value in present.items()
     ]
     lines.append(',\n'.join(rendered))

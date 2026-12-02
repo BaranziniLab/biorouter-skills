@@ -83,5 +83,5 @@ Tell your AI agent what you want to do:
 
 - ggplot-visualization (core skill) - Individual ggplot subpanels
 - python-visualization (core skill) - Python equivalent
-- reporting/figure-export - DPI / format / journal-spec
+- python-visualization - DPI / format / journal-spec
 - data-visualization/color-palettes - Consistent palette across panels

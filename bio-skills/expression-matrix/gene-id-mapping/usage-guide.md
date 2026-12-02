@@ -210,6 +210,6 @@ def validate_mapping(original_ids, mapping, expected_mapped_pct=0.8):
 
 - expression-matrix/counts-ingest - Load count data
 - expression-matrix/metadata-joins - Add annotations
-- rna-quantification/tximport-workflow - Uses tx2gene mapping
+- expression-matrix/counts-ingest - Uses tx2gene mapping
 - pathway-analysis/go-enrichment - Requires Entrez IDs
 - pathway-analysis/kegg-pathways - Requires Entrez IDs

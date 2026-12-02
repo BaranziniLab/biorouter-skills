@@ -1,0 +1,49 @@
+Third-party notices for the Biorouter skill "causal-heterogeneity-policy-learning"
+============================================================
+
+SKILL.md is Biorouter-original text, Copyright 2026 Baranzini Lab, University of
+California, San Francisco, licensed under the Apache License, Version 2.0.
+
+references/average-effect-dml.md and scripts/average_effect_dml.py are adapted from the
+upstream project below. The text was rewritten in Biorouter's words and reorganised; the
+procedures, the pitfall list and the connections to OLS, IV and the lasso follow the source.
+The two functions of the script (post-double-selection lasso and cross-fitted partialling
+out) follow the source's functions in structure and were rewritten: the script adds group
+folds, out-of-fold diagnostics returned as values, a linear-nuisance self-check and a
+simulated-data demonstration, and drops the source's repeated-fit helper and printing.
+
+- references/average-effect-dml.md and scripts/average_effect_dml.py
+  Source: https://github.com/James-Traina/compound-science/tree/1ddb81fffbd95656322eed3577bee2080135d1af
+  Files read: skills/causal-ml/references/high-dim-cross-fitting.md and
+  skills/causal-ml/references/connections-traditional.md
+  Licence: MIT
+  Copyright: Copyright (c) 2026 James Traina
+
+The source describes its workflow pattern as inspired by the EveryInc compound-engineering
+plugin (MIT, Every); no file from that project is used here.
+
+------------------------------------------------------------
+MIT licence (applies to: references/average-effect-dml.md, scripts/average_effect_dml.py)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 James Traina
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

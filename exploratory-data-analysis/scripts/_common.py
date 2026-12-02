@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import os
+import secrets
 import stat
 import tempfile
 from collections.abc import Iterable, Mapping
@@ -29,6 +30,13 @@ MAX_NPZ_MEMBERS = 128
 MAX_NPZ_UNCOMPRESSED_BYTES = 128 * MIB
 MAX_COMPRESSION_RATIO = 100.0
 MAX_IMAGE_PIXELS = 100_000_000
+AGGREGATE_DISCLOSURE_NOTICE = (
+    "Aggregates can equal or reveal input values. Tokens are pseudonyms: tokens of data "
+    "values are keyed with a secret drawn for each run, and tokens of names are deterministic. "
+    "Treat this output as potentially identifying. Assess disclosure risk and obtain "
+    "authorization before generating output or exposing input, context, or output to any model "
+    "or other recipient."
+)
 
 
 class CliError(ValueError):
@@ -328,8 +336,35 @@ def emit_markdown(
     )
 
 
+# A secret drawn once for each run and never written out. Tokens of data values
+# (cells, group, split and entity labels, sequence titles) are keyed with it, so
+# nobody can test a guessed value against a token, and tokens from two runs
+# cannot be matched. Written for Biorouter by the Baranzini Lab (Wanjun Gu, UCSF).
+_VALUE_TOKEN_KEY = secrets.token_bytes(32)
+
+
+def value_token(value: str, *, kind: str) -> str:
+    """Return a token of a data value, keyed with this run's secret.
+
+    Equal values get equal tokens within one run, so counts and overlaps still
+    work. Without the key, which only this process holds, a token reveals
+    nothing about the value it stands for.
+    """
+
+    digest = hashlib.blake2s(
+        f"{kind}\0{value}".encode("utf-8", errors="surrogatepass"),
+        digest_size=8,
+        key=_VALUE_TOKEN_KEY,
+    ).hexdigest()
+    return f"{kind}_{digest}"
+
+
 def stable_token(value: str, *, kind: str) -> str:
-    """Return a deterministic pseudonymous token; this is not anonymization."""
+    """Return a deterministic pseudonymous token of a name; this is not anonymization.
+
+    Use it only for names a person may need to match across runs (columns,
+    fields, files). Data values use value_token.
+    """
 
     digest = hashlib.blake2s(
         f"eda-v1.1\0{kind}\0{value}".encode("utf-8", errors="surrogatepass"),

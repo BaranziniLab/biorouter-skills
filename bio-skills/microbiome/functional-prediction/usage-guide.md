@@ -76,4 +76,4 @@ Tell your AI agent what you want to do:
 - qiime2-workflow - The q2-picrust2 plugin path inside QIIME2
 - metagenomics/functional-profiling - MEASURED shotgun function (HUMAnN); the predicted-vs-measured wall
 - pathway-analysis/go-enrichment - Reading/enriching the predicted KO/MetaCyc lists
-- workflows/microbiome-pipeline - End-to-end amplicon pipeline
+- microbiome/microbiome-pipeline - End-to-end amplicon pipeline

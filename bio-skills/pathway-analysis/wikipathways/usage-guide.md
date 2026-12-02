@@ -97,4 +97,4 @@ For GSEA results read `NES` (sign = direction along the ranking) and `core_enric
 - gsea - Gene Set Enrichment Analysis mechanics
 - enrichment-visualization - Visualization of enrichment results
 - differential-expression/de-results - Source of the gene list and ranking statistic
-- workflows/expression-to-pathways - End-to-end DE-to-enrichment pipeline
+- pathway-analysis/pathway-analysis-pipeline - End-to-end DE-to-enrichment pipeline

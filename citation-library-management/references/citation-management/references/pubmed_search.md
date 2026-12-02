@@ -180,7 +180,7 @@ French[Language]
 
 **DOI**:
 ```
-10.1038/nature12345[DOI]
+10.5555/example.nature1[DOI]
 ```
 
 **PMID (PubMed ID)**:
@@ -359,7 +359,7 @@ NCBI provides programmatic access via E-utilities (Entrez Programming Utilities)
 - Better performance
 - Identify your project
 
-**Get API key**: https://www.ncbi.nlm.nih.gov/account/
+**Get API key**: https://www.ncbi.nlm.nih.gov/account/. Set it as `NCBI_API_KEY` in the environment. The bundled script has no `--api-key` flag, so the key never sits on a command line.
 
 ### ESearch - Search PubMed
 

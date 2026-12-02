@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: MAFFT
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -462,7 +465,7 @@ Before proceeding to downstream analysis, verify alignment quality:
 - alignment/structural-alignment - Foldseek, TM-align, Foldmason for the dark proteome
 - alignment/alignment-trimming - ClipKIT, trimAl, BMGE post-MSA column filtering
 - phylogenetics/modern-tree-inference - Build phylogenetic trees from MSAs
-- sequence-io/read-sequences - Read input sequences for alignment
+- sequence-io/sequence-io-read-sequences - Read input sequences for alignment
 
 ## References
 

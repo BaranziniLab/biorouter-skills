@@ -1,13 +1,16 @@
 ---
 name: genome-intervals-bed-file-basics
 description: Handles BED-format genomic intervals (BED3 through BED12, narrowPeak/broadPeak) and the coordinate-system substrate the whole interval category rests on, with bedtools (CLI) and pybedtools/pyranges/pandas (Python). Covers the 0-based half-open vs 1-based-closed convention boundary and the start-1/end-unchanged conversion, the silent failures (chrom-name mismatch, CRLF, lexicographic-vs-version sort under -sorted), genome/chrom.sizes generation, sorting contracts, BED12 block invariants, validation, makewindows, cross-assembly liftover (liftOver/CrossMap), and BED<->VCF/BAM/FASTA conversion. Use when reading, creating, validating, sorting, lifting between genome builds, or converting interval files, preparing inputs for bedtools/tabix/bigBed, or debugging an off-by-one or empty-overlap result.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: bedtools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -205,4 +208,4 @@ BED12 is a referentially-integral structure, not a flat table. `blockStarts` are
 - gtf-gff-handling - 1-based annotation parsing and the parent/child gene-model hierarchy
 - coverage-analysis - Per-base depth that becomes bedGraph intervals
 - alignment-files/sam-bam-basics - BAM-to-BED conversion and the SAM-1-based vs BAM-0-based distinction
-- variant-calling/vcf-basics - VCF POS (1-based) to BED conversion and indel left-anchoring
+- variant-calling/variant-calling-vcf-basics - VCF POS (1-based) to BED conversion and indel left-anchoring

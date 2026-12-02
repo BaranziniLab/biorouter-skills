@@ -17,6 +17,7 @@ Constraint-based / genome-scale metabolic modeling: draft reconstruction from ge
 | context-specific-models | Tissue/condition-specific models via GIMME/iMAT/CORDA (troppo, corda) |
 | community-metabolic-modeling | Multi-species community FBA and cross-feeding with MICOM / SMETANA |
 | strain-design | Growth-coupled knockout design with StrainDesign (OptKnock/RobustKnock/MCS) |
+| systems-biology-pipeline | Protein FASTA to flux predictions: reconstruction-tool locks the identifier namespace, medium-IS-the-model (set before FBA), biomass-objective drives every flux, MEMOTE-is-well-formedness-not-correctness, iterative curation with energy-generating-cycle removal |
 
 ## Example Prompts
 

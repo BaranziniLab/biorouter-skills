@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: Bio.Restriction
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -177,7 +177,7 @@ print(validate_overhang_set(['AATG', 'GCTT', 'TACT', 'GGGG']))
 - restriction-sites - Find any enzyme's sites in a part
 - fragment-analysis - Predict fragments to verify an assembly digest
 - genome-engineering/grna-design - Design constructs that this assembly will build
-- sequence-manipulation/transcription-translation - Confirm domestication kept the reading frame
+- sequence-manipulation/sequence-manipulation-transcription-translation - Confirm domestication kept the reading frame
 
 ## References
 

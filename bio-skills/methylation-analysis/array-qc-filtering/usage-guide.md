@@ -76,4 +76,4 @@ Tell your AI agent what you want to do:
 - ewas-design - Chip/position batch correction and study design
 - cell-type-deconvolution - Cohort composition QC
 - differential-cpg-testing - Downstream per-CpG testing on the filtered matrix
-- workflows/methylation-pipeline - End-to-end pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end pipeline

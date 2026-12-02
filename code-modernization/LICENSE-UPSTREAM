@@ -261,3 +261,62 @@ To re-check: download the Source URL and run `shasum -a 256` on it; the digest
 must equal the one above and the one of mermaid.min.js in this folder. The
 report inlines this file only when the system has at least one diagram.
 
+========================================================================
+code-modernization includes material from James-Traina/compound-science (agents/review/numerical-auditor.md, commit 1ddb81fffbd95656322eed3577bee2080135d1af),
+Copyright (c) 2026 James Traina, licensed under MIT. Changes: the cross-language protocol's difference classes and trap table restated and extended as references/translation-parity.md.
+
+The README says the plugin's structure follows Every's compound-engineering plugin (MIT); no text of that plugin is used here.
+
+MIT License
+
+Copyright (c) 2026 James Traina
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+code-modernization includes material from hsantanna88/clo-author (.claude/skills/analyze/config/replication-tolerances.json, .claude/skills/analyze/SKILL.md, commit 142c9f7d5e7199cd099039aa3c91732bafad8945),
+Copyright (c) 2026 Hugo Sant'Anna, licensed under MIT. Changes: the replication tolerances used as the starting tolerances of the parity table.
+
+The LICENSE adds: Portions of this software are derived from claude-code-my-workflow, Copyright (c) 2026 Pedro H. C. Sant'Anna, used under the MIT License. Both lines are kept in LICENSE-UPSTREAM.
+
+MIT License
+
+Copyright (c) 2026 Hugo Sant'Anna
+
+Portions of this software are derived from claude-code-my-workflow,
+Copyright (c) 2026 Pedro H. C. Sant'Anna, used under the MIT License.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+

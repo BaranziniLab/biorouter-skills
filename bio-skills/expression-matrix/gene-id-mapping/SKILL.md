@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: biomaRt
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -473,7 +476,7 @@ CRITICAL: the tx2gene MUST use the same versioning convention as the Salmon/kall
 - normalization - Biotype filtering before normalization
 - sparse-handling - Single-cell row metadata in AnnData
 - differential-expression/de-results - Annotating DE results; gene-symbol display
-- rna-quantification/tximport-workflow - Detailed tximport + tx2gene workflow
+- expression-matrix/counts-ingest - Detailed tximport + tx2gene workflow
 - pathway-analysis/go-enrichment - Entrez IDs required
 - pathway-analysis/kegg-pathways - Entrez IDs; strain-specific organism codes
 - database-access/biomart-queries - General biomaRt patterns

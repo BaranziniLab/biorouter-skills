@@ -1,13 +1,16 @@
 ---
 name: epitranscriptomics-m6a-peak-calling
 description: Calls m6A peaks from MeRIP-seq / m6A-seq paired IP-vs-input data using exomePeak2 (transcript-aware, GC-bias-corrected Poisson GLM), MeTPeak (HMM over sliding windows), MACS3/MACS2 with --nomodel --broad --keep-dup all (genome-wide broad alternative), and DRACH motif enrichment via HOMER or ggseqlogo as a sanity check (NOT a filter). Covers BED12 vs narrowPeak output, exonic vs intronic peak handling, multi-tool reconciliation (intersection vs union), the m6A-vs-m6Am ambiguity at 5'UTR peaks that antibody methods cannot resolve, and orthogonal validation (miCLIP/GLORI/m6A-SAC-seq/m6Anet). Use when calling peaks from paired IP/input genome BAMs, choosing exomePeak2 (transcript-aware default) vs MACS3 (broad genomic) vs MeTPeak (HMM-smoothed low-coverage), confirming DRACH enrichment as a sanity check on the peak set, reconciling differing peak sets across tools, validating MeRIP peaks against single-base methods, interpreting 5' peaks where m6Am contamination is possible, or recommending a consensus strategy.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: exomePeak2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -334,7 +337,7 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 | "Were failed IPs checked for?" | Replicate IPs inspected via plotFingerprint AND per-transcript IP/input ratio distribution in merip-preprocessing BEFORE peak calling |
 | "What's the cross-replicate peak overlap?" | Reported per pair; expect ~80% within-lab per McIntyre 2020 |
 | "Was the peak set intersected with m6A-Atlas?" | Yes — common-core overlap reported as a confidence anchor; novel peaks flagged for orthogonal validation |
-| "Why weren't m6A-CLIP peaks called here?" | miCLIP / m6A-CLIP single-nucleotide methods live in `clip-seq/peak-calling`; this skill is for fragment-level MeRIP peak calling |
+| "Why weren't m6A-CLIP peaks called here?" | miCLIP / m6A-CLIP single-nucleotide methods live in `epitranscriptomics/m6a-clip`, and their peak callers in `clip-seq/clip-peak-calling`; this skill is for fragment-level MeRIP peak calling |
 
 ## References
 
@@ -359,14 +362,15 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 
 - merip-preprocessing - IP/input BAM preparation, library complexity QC, and IP enrichment QC upstream of peak calling
 - m6a-differential - Compare peak sets between conditions; uses peaks called here as input
+- epitranscriptomics/m6a-clip - Single-nucleotide m6A methods (miCLIP2, GLORI, DART-seq) for orthogonal validation; it moved here from clip-seq
 - m6anet-analysis - Orthogonal validation of MeRIP peaks via ONT direct-RNA single-nucleotide resolution
 - modification-visualization - Metagene, browser-track, and peak-centred heatmap rendering of called peaks
-- clip-seq/peak-calling - miCLIP / m6A-CLIP single-nucleotide validation methods (PureCLIP, PEKA, paraclu)
+- clip-seq/clip-peak-calling - Single-nucleotide CLIP peak callers (PureCLIP, Paraclu) for miCLIP / m6A-CLIP validation
 - clip-seq/clip-motif-analysis - Antibody-CLIP motif analysis context for cross-validation
 - chip-seq/peak-calling - General sliding-window IP-vs-input peak calling (MACS3 design lineage)
 - chip-seq/peak-annotation - Annotation of peaks against gene features (re-usable for m6A)
 - read-alignment/star-alignment - Splice-aware STAR alignment defaults referenced by merip-preprocessing
 - rna-quantification/featurecounts-counting - Peak count matrix construction (input to m6a-differential)
 - pathway-analysis/go-enrichment - GO enrichment on gene lists derived from peak-bearing transcripts
-- variant-calling/vcf-basics - Cross-reference m6A peaks against A-to-I edit sites (sometimes confounded)
+- variant-calling/variant-calling-vcf-basics - Cross-reference m6A peaks against A-to-I edit sites (sometimes confounded)
 - data-visualization/multipanel-figures - Combining metagene + heatmap + volcano for figures

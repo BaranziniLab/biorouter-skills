@@ -82,3 +82,13 @@ Most publisher content was verified 2026-10-01. Nature final submission and Cell
 - **[SEABORN-LINE]** [seaborn.lineplot](https://seaborn.pydata.org/generated/seaborn.lineplot.html) — `units` with `estimator=None` for individual trajectories; missing rows can be dropped before line construction, so use explicit Matplotlib gaps for missing observations.
 
 Native checks verify technical behavior, not truth of data, inferential calibration, full-file accessibility, or publisher acceptance. The PDF inspector reports only first-page declared font resources; it does not traverse nested XObjects or all pages. Source artifacts and smoke outputs stay outside the shipped skill.
+
+## Added in 1.1.0 (comparison, evaluation and concept figures)
+
+- **[OPENSCI-FIG]** synthetic-sciences/openscience `backend/cli/skills/core/figures` at commit fea7c5e8c5b7 (Apache-2.0): benchmark bars, ablation deltas, Pareto and matrix recipes; adapted, with changes listed in `LICENSE-UPSTREAM`.
+- **[KDENSE-MPL-SNS]** K-Dense-AI/scientific-agent-skills `skills/matplotlib` and `skills/seaborn` at commit c21d13b3cc28: notes on headless backends, the Seaborn 0.13 `errorbar` API, `errorbar` size semantics and KDE boundary bias. Their per-skill licence fields name the Matplotlib licence and BSD-3-Clause, so Biorouter wrote its own text and re-measured each point; no text is copied.
+- **[TAYLOR-2001]** Taylor, K. E. (2001). Summarizing multiple aspects of model performance in a single diagram. Journal of Geophysical Research 106(D7), 7183 to 7192. Geometry of the Taylor diagram.
+- **[NADEAU-BENGIO-2003]** Nadeau, C. and Bengio, Y. (2003). Inference for the generalization error. Machine Learning 52, 239 to 281. Variance correction for scores from repeated resampling.
+- **Ideas only, written in original words:** ChenLiu-1996/figures4papers (CC BY-NC 4.0), jihe520/MathModelAgent (non-commercial notice, no licence grant) and HKUSTDial/Supervisor-Skills `figure-designer` (CC BY-NC-SA 4.0). No text, code or figure from them is used.
+- Every example in the three new reference files was run on invented data with Matplotlib 3.11.2, NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.9.1; TeX behavior was measured with TeX Live 2026.
+

@@ -63,5 +63,5 @@ Tell your AI agent what you want to do:
 - linkage-disequilibrium - LD pruning and clumping on QC'd genotypes
 - population-structure - PCA and ADMIXTURE after QC and relatedness pruning
 - association-testing - GWAS with `--glm` on the filtered fileset
-- variant-calling/vcf-basics - VCF generation and manipulation before conversion
+- variant-calling/variant-calling-vcf-basics - VCF generation and manipulation before conversion
 - phasing-imputation/genotype-imputation - imputed dosages that enter as `.pgen`

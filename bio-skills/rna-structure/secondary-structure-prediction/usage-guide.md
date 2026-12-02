@@ -77,4 +77,4 @@ Tell your AI agent what you want to do:
 - covariation-analysis - Statistically validate a predicted conserved structure with R-scape
 - genome-annotation/ncrna-annotation - Genome-wide ncRNA annotation
 - small-rna-seq/target-prediction - miRNA-target prediction using accessibility
-- sequence-manipulation/sequence-properties - Sequence composition and GC content
+- sequence-manipulation/sequence-manipulation-sequence-properties - Sequence composition and GC content

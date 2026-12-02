@@ -74,4 +74,4 @@ Tell your AI agent what you want to do:
 - metagenome-visualization - Plot blanks alongside samples
 - read-qc/adapter-trimming - Generic trimming before this step
 - genome-assembly/metagenome-assembly - MAG-level decontamination
-- workflows/metagenomics-pipeline - End-to-end pipeline with a controls stage
+- metagenomics/metagenomics-pipeline - End-to-end pipeline with a controls stage

@@ -1,12 +1,13 @@
 ---
 name: survey-weights-complex-samples
-description: Analyse data from complex survey designs (NHANES, NHIS, BRFSS, ACS PUMS, CPS, DHS, IPUMS and institutional surveys) with design-based inference, setting up weights, strata, clusters (PSUs), finite population corrections and replicate weights, estimating means, proportions, totals and regressions for the whole population and subgroups, and building weights with nonresponse adjustment, raking and trimming. Use with R survey or srvyr, Python samplics, or Stata svy, whenever survey weights or a sampling design are involved.
+description: Analyse data from complex survey designs (NHANES, NHIS, BRFSS, ACS PUMS, CPS, DHS, IPUMS and institutional surveys) with design-based inference, setting up weights, strata, clusters (PSUs), finite population corrections and replicate weights, estimating means, proportions, totals and regressions for the whole population and subgroups, and building weights with nonresponse adjustment, raking and trimming. Use with R survey or srvyr, Python svy (pinned) or legacy samplics, or Stata svy, including plausible values pooled with Rubin's rules, whenever survey weights or a sampling design are involved.
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
-  origin: native
-  upstream: "none (native rewrite, no upstream text copied)"
+  version: "1.2.0"
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Survey Weights and Complex Samples
@@ -53,7 +54,13 @@ rep <- svrepdesign(weights = ~PWGTP, repweights = "PWGTP[0-9]+", type = "success
                    mse = TRUE, data = pums)
 ```
 
-Python with `samplics`:
+Python with `svy`: it is MIT licensed, built on Polars, and its interface changes between
+releases, so install an exact version (`uv add "svy==0.37.0"`), read that version's documentation
+before writing code, and reproduce one estimate and its standard error in R `survey` before
+trusting the rest. Details, plausible values and the tools that are not design-based are in
+`references/python-svy-plausible-values.md`.
+
+Legacy Python with `samplics` (kept for existing code):
 
 ```python
 from samplics.estimation import TaylorEstimator
@@ -80,11 +87,15 @@ prefixes; `svy, subpop(...)` for subgroups.
    when planning or interpreting precision.
 5. **Regression with weights is design-based inference.** Use `svyglm` or `svy:` models, not
    `glm(weights = )`, which treats weights as frequency or precision weights and gets the
-   standard errors wrong. Use quasi-binomial or quasi-Poisson families for binary and count
+   standard errors wrong. The same holds in Python: `statsmodels` WLS and clustered errors from
+   `pyfixest` are not design-based inference (see the reference file). Use quasi-binomial or quasi-Poisson families for binary and count
    outcomes in `svyglm`.
 6. **Missing data**: weighting does not fix item nonresponse. Impute within the design
    (`mitools` with `survey`, or `svy` with `mi estimate`) and combine with Rubin's rules.
-7. **Combine cycles correctly**, keeping strata and PSUs distinct across cycles as the survey
+7. **Plausible values** (PISA, TIMSS, NAEP and similar): analyse each plausible value with the
+   full design, then pool the estimates and variances with Rubin's rules; never average the
+   values first or use only one. See `references/python-svy-plausible-values.md`.
+8. **Combine cycles correctly**, keeping strata and PSUs distinct across cycles as the survey
    documents.
 
 ## Building weights for your own survey

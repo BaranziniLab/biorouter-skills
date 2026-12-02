@@ -1,4 +1,4 @@
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills skills/scientific-slides (MIT, commit ec59a29; see ../../LICENSE-UPSTREAM). `scripts/pdf_to_images.py` is not included (it needs PyMuPDF, AGPL-3.0): render pages with `pdftoppm` or LibreOffice. Paths written as `skills/scientific-slides/scripts/` mean `$SKILL_DIR/scientific-slides/scripts/`. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills skills/scientific-slides (MIT, commit ec59a29; see ../../LICENSE-UPSTREAM). `scripts/pdf_to_images.py` is not included (it needs PyMuPDF, AGPL-3.0): render pages with `pdftoppm` or LibreOffice. Paths written as `skills/scientific-slides/scripts/` mean `$SKILL_DIR/scientific-slides/scripts/`. Changes for Biorouter 2026-12: the `research-lookup` skill and `scripts/pdf_to_images.py` are not part of Biorouter, so the text names the literature tools that are installed and `pdftoppm` instead. -->
 
 # PowerPoint Design Guide for Scientific Presentations
 
@@ -8,7 +8,7 @@ This guide provides comprehensive instructions for creating professional scienti
 
 **CRITICAL**: Avoid dry, text-heavy presentations. Scientific slides should be:
 - **Visually engaging**: High-quality images, figures, diagrams on EVERY slide
-- **Research-backed**: Citations from research-lookup for credibility (8-15 papers minimum)
+- **Research-backed**: Citations to real papers, found with the literature tools that are installed or the `scientific-research` skill, for credibility (8-15 papers minimum)
 - **Modern design**: Contemporary color palettes, not default themes
 - **Minimal text**: 3-4 bullets with 4-6 words each, visuals do the talking
 - **Professional polish**: Consistent but varied layouts, generous white space
@@ -492,11 +492,11 @@ slide.addChart(pptx.ChartType.bar, [
 ### Render Slides to Images
 
 After creating the presentation, export it to PDF with LibreOffice and render each page
-with the bundled script (run from the repository root):
+with `pdftoppm` from Poppler:
 
 ```bash
 soffice --headless --convert-to pdf --outdir review presentation.pptx
-python skills/scientific-slides/scripts/pdf_to_images.py review/presentation.pdf review/slide --dpi 100
+pdftoppm -png -r 100 review/presentation.pdf review/slide
 ```
 
 LibreOffice substitutes fonts that are not installed, so line breaks can differ from
@@ -543,7 +543,7 @@ markitdown template.pptx > inventory.md
 2. **Render the template** to see its layouts:
 ```bash
 soffice --headless --convert-to pdf --outdir template_review template.pptx
-python skills/scientific-slides/scripts/pdf_to_images.py template_review/template.pdf template_review/slide
+pdftoppm -png -r 100 template_review/template.pdf template_review/slide
 ```
 
 3. **Analyze layouts** and document which slides to use
@@ -560,7 +560,7 @@ python skills/scientific-slides/scripts/validate_presentation.py output.pptx --d
 
 ### Do's (Make Presentations Engaging)
 
-- ✅ Use research-lookup to find 8-15 papers for citations
+- ✅ Find 8-15 real papers for citations with the installed literature tools or the `scientific-research` skill, and check each one
 - ✅ Add HIGH-QUALITY visuals to EVERY slide (figures, images, diagrams, icons)
 - ✅ Choose MODERN color palette reflecting your topic (not defaults)
 - ✅ Keep text MINIMAL (3-4 bullets, 4-6 words each)
@@ -577,7 +577,7 @@ python skills/scientific-slides/scripts/validate_presentation.py output.pptx --d
 - ❌ Don't create text-only slides (add visuals to EVERY slide)
 - ❌ Don't use default themes unchanged (customize for your topic)
 - ❌ Don't have all bullet-point slides (vary layouts)
-- ❌ Don't skip research-lookup (presentations need citations too)
+- ❌ Don't skip the literature search (presentations need citations too)
 - ❌ Don't cram too much text on one slide
 - ❌ Don't use tiny fonts (<24pt for body)
 - ❌ Don't rely solely on color
@@ -640,7 +640,7 @@ python skills/scientific-slides/scripts/validate_presentation.py output.pptx --d
 **PowerPoint Tooling Documentation**:
 - [PptxGenJS](https://gitbrent.github.io/PptxGenJS/docs/): programmatic creation
 - [python-pptx](https://python-pptx.readthedocs.io/): template editing
-- `scripts/pdf_to_images.py` and `scripts/validate_presentation.py`: rendering and checks bundled with this skill
+- `scripts/validate_presentation.py`: a check bundled with this skill; render pages with `pdftoppm` (Poppler)
 
 ## Quick Reference
 

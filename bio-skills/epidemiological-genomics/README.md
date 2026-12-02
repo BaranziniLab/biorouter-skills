@@ -15,6 +15,7 @@ Pathogen surveillance and outbreak genomics from raw reads to public-health-acti
 | phylodynamics | Time-scaled trees (TreeTime, BEAST2 with BICEPS / BDSKY / MASCOT / ORC clock); recombination masking via Gubbins / ClonalFrameML mandatory for bacteria; date-randomisation tests; structured-coalescent migration (MASCOT, MASCOT-GLM); UShER + matUtils for pandemic-scale; multi-chain BEAST2 convergence diagnostics |
 | transmission-inference | outbreaker2 / TransPhylo / phybreak / BadTrIP / SCOTTI / transcluster; pathogen-specific SNP cluster thresholds (TB <=12 / Walker 2013; MRSA <=15 / Coll 2017; C. diff <=2 / Eyre 2013; Klebs <=21 / Snitkin 2012); within-host diversity and transmission bottleneck (McCrone 2018; Lythgoe 2021); HIV-TRACE subtype-aware clustering; Bayesian source attribution |
 | variant-surveillance | Nextstrain Augur + Auspice; Pangolin UShER mode (pangoLEARN deprecated mid-2023); Nextclade clade + QC; wastewater deconvolution (Freyja, COJAC, alcov, lineagespot); ARTIC primer scheme version awareness (V3 / V4.1 / V5.3.2 / Midnight 1200); pangolin-data and Nextclade dataset version pinning; recombinant X-prefix detection |
+| epidemiological-genomics-pipeline | Pathogen isolates to transmission networks: bacterial (snippy/Gubbins/IQ-TREE/TreeTime/TransPhylo) vs viral (Nextstrain) fork, one-reference commitment, mandatory recombination-masking, TempEst temporal-signal gate, pathogen-specific cluster thresholds |
 
 ## Example Prompts
 

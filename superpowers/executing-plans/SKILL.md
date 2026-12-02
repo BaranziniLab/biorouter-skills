@@ -4,9 +4,11 @@ description: Use when executing an implementation plan in the current session as
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.2.0"
+  origin: "third-party"
   upstream: "obra/superpowers/skills/executing-plans@22f0b463e7a5e579904dd6211a520321035526f7 (v7.0.2)"
+  credit: "From superpowers by Jesse Vincent (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Executing Plans

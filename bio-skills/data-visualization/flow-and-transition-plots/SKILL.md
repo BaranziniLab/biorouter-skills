@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: ggalluvial
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
 
@@ -238,4 +241,4 @@ CONSORT is a *required* element in randomized trial publication (CONSORT 2010 st
 - data-visualization/upset-plots - Alternative for set-intersection rather than flow
 - clinical-biostatistics/trial-reporting - CONSORT diagrams in trial publication
 - single-cell/trajectory-inference - Cell-state transition data for alluvial
-- workflows/biomarker-pipeline - Pipeline filtering flows
+- machine-learning/machine-learning-pipeline - Pipeline filtering flows

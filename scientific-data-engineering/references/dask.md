@@ -1,6 +1,6 @@
 <!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills, skills/dask/SKILL.md at commit ec59a29a03d5 (upstream skill version 1.4, last reviewed upstream 2026-09-30).
      Licence: BSD-3-Clause; see LICENSE-UPSTREAM at the skill root. Changes: upstream
-     frontmatter replaced by this note; sections removed: Citing Scientific Agent Skills; relative paths
+     frontmatter replaced by this note; sections removed: the vendor self-citation section; relative paths
      rewritten to start at the skill root. -->
 
 > Upstream: K-Dense-AI/scientific-agent-skills (`skills/dask`), BSD-3-Clause. Paths in this guide are relative to the skill folder.

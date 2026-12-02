@@ -2,7 +2,7 @@
 
 ## Overview
 
-Postdoc-grade ingestion, ID mapping, metadata joining, normalization, and sparse handling for RNA-seq count matrices (bulk and single-cell). Encodes the silent-miscounting traps (featureCounts -p v2.0.2 API break, STAR strandedness column choice, salmon NumReads sum, lengthScaledTPM-is-not-TPM), the HGNC rename and PAR_Y suffix gotchas, the alphabetical reference level / interaction resultsNames pitfalls, the TMM/RLE catastrophic failure modes (MYC, apoptosis, viral host shutoff, prokaryotic stress), and the R/Python sparse interop transpose.
+Postdoc-grade ingestion, ID mapping, metadata joining, normalization, and sparse handling for RNA-seq count matrices (bulk and single-cell). Adds bulk immune deconvolution with its scale, signature and statistics traps. Encodes the silent-miscounting traps (featureCounts -p v2.0.2 API break, STAR strandedness column choice, salmon NumReads sum, lengthScaledTPM-is-not-TPM), the HGNC rename and PAR_Y suffix gotchas, the alphabetical reference level / interaction resultsNames pitfalls, the TMM/RLE catastrophic failure modes (MYC, apoptosis, viral host shutoff, prokaryotic stress), and the R/Python sparse interop transpose.
 
 **Tool type:** mixed | **Primary tools:** tximport, pandas, DESeq2, edgeR, anndata, scanpy, biomaRt, AnnotationDbi, scipy.sparse
 
@@ -10,10 +10,11 @@ Postdoc-grade ingestion, ID mapping, metadata joining, normalization, and sparse
 
 | Skill | Description |
 |-------|-------------|
-| counts-ingest | featureCounts/HTSeq/STAR/salmon/kallisto/RSEM/10X/H5AD import; tximport countsFromAbundance decision tree; featureCounts -p API break; STAR column choice; tximeta provenance |
+| counts-ingest | featureCounts/HTSeq/STAR/salmon/kallisto/RSEM/10X/H5AD import; tximport countsFromAbundance decision tree and the full tximport workflow (references/tximport-workflow.md); featureCounts -p API break; STAR column choice; tximeta provenance |
 | gene-id-mapping | Ensembl/Entrez/HGNC/UniProt/MANE mapping; Ensembl version stripping with _PAR_Y preservation; SEPT/MARCH/MARC HGNC renames; biomaRt version pinning; cross-species orthology |
+| immune-deconvolution | Enrichment scoring (ssGSEA, GSVA) versus reference deconvolution (CIBERSORT, EPIC, quanTIseq); input scale and gene-ID checks; scores are not cell fractions; gene-set overlap, purity and shared-marker traps; per-cell-type group tests with false-discovery control; a runnable ssGSEA scorer |
 | metadata-joins | Sample alignment; alphabetical reference level trap; LRT reduced-model rules; interaction resultsNames trap; repeated measures (dream); sample swap detection (XIST/Y, somalier); SABV |
-| normalization | TMM/TMMwsp/RLE/upper-quartile; VST/rlog visualization-only; log-CPM; spike-in SBN; scran for single-cell; GC correction (cqn, EDASeq); failure modes under MYC/viral/prokaryotic stress |
+| normalization | TMM/TMMwsp/RLE/upper-quartile; VST/rlog visualization-only; log-CPM; spike-in SBN; scran for single-cell; GC correction (cqn, EDASeq); failure modes under MYC/viral/prokaryotic stress; count-matrix QC (references/count-matrix-qc.md) |
 | sparse-handling | dgCMatrix/dgRMatrix/dgTMatrix; R/Python interop transpose; HDF5 vs Zarr; HDF5SE + DelayedArray; scanpy backed mode; 10X formats; dense conversion blow-up; ~10-15% density crossover; Dask + Zarr |
 
 ## Example Prompts

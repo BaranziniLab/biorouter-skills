@@ -6,8 +6,11 @@ tool_type: cli
 primary_tool: cromwell
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -188,8 +191,8 @@ Do not hand-roll joint genotyping or CRAM->GVCF: WARP publishes production-vette
 - workflow-management/cwl-workflows - Vendor-neutral portable spec; choose it over WDL when handing a pipeline across institutions
 - workflow-management/nextflow-pipelines - Channel/dataflow engine + nf-core; choose it for dynamic/streaming cloud pipelines
 - workflow-management/snakemake-workflows - Python-native pull engine for HPC and file-pattern logic
-- workflows/fastq-to-variants - The end-to-end variant-calling analysis a GATK WDL orchestrates
-- variant-calling/gatk-variant-calling - The GATK Best Practices steps WDL encodes for Terra/WARP
+- variant-calling/variant-calling-pipeline - The end-to-end variant-calling analysis a GATK WDL orchestrates
+- variant-calling/variant-calling-gatk-workflow - The GATK Best Practices steps WDL encodes for Terra/WARP
 
 ## References
 

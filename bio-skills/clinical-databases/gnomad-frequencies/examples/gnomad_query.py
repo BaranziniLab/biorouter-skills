@@ -7,17 +7,37 @@ import requests
 import myvariant
 import pandas as pd
 
+
+PRIVACY_NOTE = (
+    'Privacy: this call sends variant coordinates, HGVS strings or rsIDs to {svc}, '
+    'a public web service run by a third party. Send only synthetic or public '
+    'variants (a published ClinVar or gnomAD entry, a textbook example). Never send '
+    'variants from a real person, trio, family or patient sample: a rare variant '
+    'plus a request is identifying. For private data use a local copy of the '
+    'database (a local ClinVar VCF, a local gnomAD table).'
+)
+
+
+def require_public_variants(public_variants_confirmed, service):
+    '''Refuse to contact a public lookup service unless the caller states, in code,
+    that every variant sent is synthetic or already public.'''
+    if public_variants_confirmed is not True:
+        raise PermissionError(PRIVACY_NOTE.format(svc=service))
+
 GNOMAD_API = 'https://gnomad.broadinstitute.org/api'
 
 BOTTLENECK_GROUPS = {'ami', 'asj', 'fin', 'remaining'}
 
 
-def query_variant_v4(chrom, pos, ref, alt):
+def query_variant_v4(chrom, pos, ref, alt, public_variants_confirmed=False):
     '''Query a single variant in gnomAD v4 via GraphQL. Returns exome + genome data + grpmax FAF95.
+
+    EGRESS: sends the variant id to gnomad.broadinstitute.org (see PRIVACY_NOTE).
 
     grpmax_faf95 is the ACMG-grade frequency: 95% lower-CI of AF, excluding bottleneck groups
     (AMI, ASJ, FIN, REMAINING) by design. Use this -- NOT raw AF -- for BS1/BA1 application.
     '''
+    require_public_variants(public_variants_confirmed, 'gnomad.broadinstitute.org')
     query = '''
     query VariantById($variantId: String!) {
       variant(variantId: $variantId, dataset: gnomad_r4) {
@@ -56,7 +76,7 @@ def grpmax_faf95(payload):
     Bottleneck groups (AMI, ASJ, FIN, REMAINING) are excluded by design.
     '''
     if payload is None:
-        return {'faf95': 0.0, 'grpmax_ancestry': None, 'source': 'absent'}
+        return {'faf95': None, 'grpmax_ancestry': None, 'source': 'absent'}
     exome = payload.get('exome')
     if exome and exome.get('faf95') and exome['faf95'].get('popmax') is not None:
         return {
@@ -73,7 +93,8 @@ def grpmax_faf95(payload):
             'source': 'genome',
             'pass': 'PASS' in (genome.get('filters') or []) or not genome.get('filters')
         }
-    return {'faf95': 0.0, 'grpmax_ancestry': None, 'source': 'absent'}
+    # gnomAD holds the variant but reports no FAF95: not the same as absent (no PM2)
+    return {'faf95': None, 'grpmax_ancestry': None, 'source': 'no_faf95'}
 
 
 def max_credible_af(prevalence, max_allelic_contribution=1.0, max_genetic_contribution=1.0,
@@ -92,16 +113,20 @@ def max_credible_af(prevalence, max_allelic_contribution=1.0, max_genetic_contri
     return (prevalence * max_genetic_contribution * max_allelic_contribution) / (penetrance * 2)
 
 
-def apply_acmg_freq_codes(faf95_val, max_credible, ba1_threshold=0.05):
+def apply_acmg_freq_codes(faf95_val, max_credible, ba1_threshold=0.05, source='absent'):
     '''Apply ClinGen SVI BS1/BA1/PM2_Supporting criteria from grpmax_faf95.
 
     BA1 (stand-alone benign): default 5% in non-bottleneck group. VCEPs override
     (Hearing Loss = 0.5% AR). Check the relevant VCEP CSpec.
     BS1: gene-specific max-credible-AF via Whiffin formula.
     PM2_Supporting: absent or ultra-rare (downgraded from PM2_Moderate in SVI 2020).
+    Pass grpmax_faf95()['source'] as `source`: PM2 needs true absence ('absent'). A variant
+    gnomAD holds without a FAF95 ('no_faf95') gets no code; check its AC and AN directly.
     '''
-    if faf95_val is None or faf95_val == 0.0:
-        return 'PM2_Supporting'
+    if faf95_val is None:
+        return 'PM2_Supporting' if source == 'absent' else None
+    if faf95_val == 0.0:
+        return 'PM2_Supporting'  # observed, but the filtering AF rounds to zero
     if faf95_val > ba1_threshold:
         return 'BA1'
     if faf95_val > max_credible:
@@ -141,8 +166,13 @@ def query_gene_constraint_v4(gene_symbol):
     return gene
 
 
-def annotate_variant_list(variants):
-    '''Batch-annotate variants with gnomAD v4 grpmax FAF95 via myvariant.info aggregator.'''
+def annotate_variant_list(variants, public_variants_confirmed=False):
+    '''Batch-annotate variants with gnomAD v4 grpmax FAF95 via myvariant.info aggregator.
+
+    EGRESS: sends every variant to myvariant.info. Synthetic or already-public variants
+    only (see PRIVACY_NOTE). For a real cohort use the local Hail filter below.
+    '''
+    require_public_variants(public_variants_confirmed, 'myvariant.info')
     mv = myvariant.MyVariantInfo()
     fields = ['gnomad_exome.faf95', 'gnomad_exome.af.af', 'gnomad_genome.faf95',
               'gnomad_exome.an.an']
@@ -192,7 +222,7 @@ if __name__ == '__main__':
     hcm_threshold = max_credible_af(prevalence=1/500, max_genetic_contribution=0.30,
                                      max_allelic_contribution=0.10, penetrance=0.80)
     print(f'HCM gene-specific max-credible-AF (MYH7-like): {hcm_threshold:.6f}')
-    code = apply_acmg_freq_codes(grpmax_info['faf95'], hcm_threshold)
+    code = apply_acmg_freq_codes(grpmax_info['faf95'], hcm_threshold, source=grpmax_info['source'])
     print(f'ACMG frequency code: {code}')
 
     scn2a_constraint = query_gene_constraint_v4('SCN2A')

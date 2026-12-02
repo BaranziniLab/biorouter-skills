@@ -1,0 +1,123 @@
+{
+  "schema_version": "1",
+  "note": "Synthetic example with invented content. Replace every value. Gates stay undetermined until the person shows evidence.",
+  "record_id": "HYP-EXAMPLE-001",
+  "human_owner": "Name of the accountable person",
+  "observation": {
+    "statement": "In an invented dataset, samples run in batch 2 show higher marker M than samples run in batch 1.",
+    "provenance": "Invented example; no real data.",
+    "selected_after_viewing_results": "undetermined",
+    "uncertainties": ["Batch and sample group overlap for 6 of 40 samples."]
+  },
+  "research_question": {
+    "statement": "Does the higher marker M in batch 2 reflect a biological difference between the sample groups?",
+    "question_type": "associational",
+    "population_or_system": "Invented cohort of 40 samples",
+    "exposure_or_condition": "Sample group A versus group B",
+    "outcome": "Marker M level",
+    "timeframe": "Single measurement"
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Group A has a true biological elevation of marker M.",
+      "mechanism": "Group A carries a pathway change that raises M.",
+      "status": "candidate",
+      "explanatory_class": "proposed mechanism",
+      "assumptions": ["Marker M assay is linear over the observed range."],
+      "boundary_conditions": ["Applies to the invented cohort only."]
+    },
+    {
+      "id": "H2",
+      "statement": "The difference is a batch effect: batch 2 reads higher whatever the group.",
+      "mechanism": "A calibration shift between batches.",
+      "status": "candidate",
+      "explanatory_class": "measurement artifact",
+      "assumptions": [],
+      "boundary_conditions": []
+    },
+    {
+      "id": "H3",
+      "statement": "Group A samples were chosen for batch 2 because they were collected later, and collection time is associated with M.",
+      "mechanism": "Storage time changes M.",
+      "status": "candidate",
+      "explanatory_class": "confounding",
+      "assumptions": [],
+      "boundary_conditions": []
+    }
+  ],
+  "null_hypotheses": [
+    {
+      "id": "N1",
+      "statement": "Mean marker M is equal in group A and group B after adjusting for batch.",
+      "decision_rule": "Interval estimate of the adjusted difference, decided before the outcome is viewed."
+    }
+  ],
+  "predictions": [
+    {
+      "id": "P1",
+      "hypothesis_id": "H1",
+      "observable": "Adjusted group difference in M within batch 2 only samples and within batch 1 only samples",
+      "conditions": "Samples of both groups present in both batches",
+      "expected_pattern": "Group A is higher than group B in both batches.",
+      "falsifier": "The group difference vanishes inside each batch.",
+      "rival_ids": ["H2"],
+      "expected_if_rival": "H2 expects the difference to follow the batch, not the group.",
+      "indeterminate_result": "Too few samples of one group in a batch to estimate a difference."
+    },
+    {
+      "id": "P2",
+      "hypothesis_id": "H2",
+      "observable": "M in the same reference material run in both batches",
+      "conditions": "Identical reference aliquots in each batch",
+      "expected_pattern": "Reference reads higher in batch 2.",
+      "falsifier": "Reference reads the same in both batches.",
+      "rival_ids": ["H1"],
+      "expected_if_rival": "H1 expects the reference to read the same in both batches.",
+      "indeterminate_result": "Reference aliquots degraded or differed in handling."
+    },
+    {
+      "id": "P3",
+      "hypothesis_id": "H3",
+      "observable": "M plotted against storage time within each group",
+      "conditions": "Storage time recorded for each sample",
+      "expected_pattern": "M rises with storage time in both groups.",
+      "falsifier": "No relationship between storage time and M.",
+      "rival_ids": ["H1", "H2"],
+      "expected_if_rival": "H1 and H2 expect no relationship once group and batch are accounted for.",
+      "indeterminate_result": "Storage time is missing for more than a quarter of samples."
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "rationale": "A marker unrelated to the proposed pathway measured on the same samples shares batch and storage bias.",
+      "expected_result": "No group difference once batch is adjusted.",
+      "failure_implication": "A group difference here means the control is invalid or bias is larger than assumed."
+    }
+  ],
+  "separating_experiment": {
+    "description": "Run reference aliquots and a balanced re-run of 12 samples of each group across both batches.",
+    "separates": ["H1", "H2", "H3"]
+  },
+  "analysis_plan": {
+    "confirmatory_or_exploratory": "exploratory",
+    "decision_rule": "Compare the pattern in P1 to P3 against each rival's expectation; report the interval estimates.",
+    "multiplicity": "One confirmatory contrast; everything else exploratory.",
+    "preregistration_status": "undetermined"
+  },
+  "gates": {
+    "human_subjects": "undetermined",
+    "animal_research": "undetermined",
+    "biosafety": "undetermined",
+    "dual_use": "undetermined",
+    "data_governance": "undetermined",
+    "regulatory": "undetermined"
+  },
+  "gate_evidence": {},
+  "ai_use": {
+    "agent_suggested_rivals": ["H3"],
+    "person_listed_rivals_first": true,
+    "sensitive_data_sent_to_other_service": "undetermined"
+  }
+}

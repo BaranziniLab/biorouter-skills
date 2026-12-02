@@ -1,0 +1,65 @@
+bibliometric-science-mapping 1.0.0: upstream notices
+
+Biorouter's own text, script and tests in this folder are licensed under the Apache License 2.0
+(see the LICENSE file of BaranziniLab/biorouter-skills). Copyright 2026 Baranzini Lab, University
+of California, San Francisco. Made by the Baranzini Lab (Wanjun Gu, UCSF).
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
+
+Material adapted from the two projects below is under the MIT licence of each. Nothing was copied
+file for file; each passage was rewritten for Biorouter. bibmap.py, the coverage, merging,
+disambiguation, normalisation and reporting guidance, and the tests were written by the lab.
+The OpenAlex skill's command-line program and install steps were not taken.
+
+========================================================================
+bibliometric-science-mapping includes material adapted from wentorai/research-plugins (skills/literature/metadata/bibliometrix-guide, skills/literature/metadata/citation-network-guide, skills/literature/discovery/literature-mapping-guide, commit bf44b3cd617fa94c8a1b254c5d1987142ca3d631), licensed under MIT.
+Credited to Wentor AI (commits by the account SylvanL).
+Changes: the guides' list of citation network types, the metric and tool overviews and the map-building steps were rewritten in references/normalisation-and-clustering.md and references/tools.md. The reading of sparse map areas as research gaps was reversed. No code was copied.
+
+MIT License
+
+Copyright (c) 2026 Wentor AI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+bibliometric-science-mapping includes material adapted from shiquda/openalex-skill (skills/openalex/SKILL.md, commit 74d434dff402a6c34bddb67a1e819249ca6f11c9), licensed under MIT.
+Credited to shiquda.
+Changes: the skill's entity types, identifier rules, filter, group-by and ORCID filter patterns were rewritten as plain OpenAlex REST API patterns in references/openalex-recipes.md. Its command-line program, install and key-storage steps were not taken.
+
+MIT License
+
+Copyright (c) 2026 shiquda
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

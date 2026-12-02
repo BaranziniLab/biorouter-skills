@@ -61,7 +61,7 @@ Tell your AI agent what you want to do:
 - medaka-polishing - medaka diploid calling is deprecated in favor of Clair3
 - structural-variants - SVs (out of Clair3 scope)
 - variant-calling/deepvariant - DeepVariant native ONT/HiFi models
-- variant-calling/vcf-statistics - Summarize/filter the VCF
+- variant-calling/variant-calling-vcf-statistics - Summarize/filter the VCF
 
 ## Resources
 - [Clair3 GitHub](https://github.com/HKU-BAL/Clair3)

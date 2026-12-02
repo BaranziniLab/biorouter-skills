@@ -1,13 +1,16 @@
 ---
 name: epitranscriptomics-m6anet-analysis
 description: Detects m6A modifications from Oxford Nanopore direct-RNA-seq (DRS) signal using m6Anet (multiple-instance-learning over DRACH 5-mer signal). Covers the upstream pipeline (Dorado/Guppy basecalling -> minimap2 map-ont -> nanopolish eventalign -> m6anet dataprep -> m6anet inference), per-site vs per-read probability including the mod_ratio stoichiometry column, the DRACH-only constraint, minimum-coverage thresholds (20-50 reads/site), multi-condition comparison via xPore/Nanocompore/ELIGOS, Dorado native modification calling (RNA004, 2024+), and the cDNA-vs-DRS distinction (cDNA Nanopore CANNOT detect modifications). Use when calling m6A from ONT DRS without immunoprecipitation, choosing m6Anet vs xPore vs Nanocompore vs ELIGOS vs Dorado native, interpreting probability_modified vs mod_ratio vs per-read probabilities, deciding between m6Anet (known DRACH sites) and Dorado/Remora (genome-wide screening), pinning RNA002 vs RNA004 chemistry and basecaller versions, or troubleshooting eventalign/dataprep failures.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: m6Anet
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -400,10 +403,10 @@ Nanocompore reports `GMM_logit_pvalue`, `KS_dwell_pvalue`, `KS_intensity_pvalue`
 - m6a-peak-calling - MeRIP fragment-level peaks for orthogonal validation comparison
 - m6a-differential - Per-site direct-RNA modification rate comparable to MeRIP differential at named loci
 - modification-visualization - Metagene and browser-track rendering of m6Anet site calls
-- long-read-sequencing/basecalling - Upstream Dorado / Guppy basecalling fundamentals
+- long-read-sequencing/long-read-sequencing-basecalling - Upstream Dorado / Guppy basecalling fundamentals
 - long-read-sequencing/long-read-alignment - General minimap2 alignment patterns
 - long-read-sequencing/long-read-qc - Direct RNA QC (yield, length distribution, basecall accuracy)
 - long-read-sequencing/nanopore-methylation - DNA methylation calling sibling (different chemistry, related framework)
 - read-alignment/star-alignment - Splice-aware alignment for cross-method comparison context
-- variant-calling/vcf-basics - General per-site variant call framework (analogue)
+- variant-calling/variant-calling-vcf-basics - General per-site variant call framework (analogue)
 - rna-quantification/featurecounts-counting - For cross-method site-vs-MeRIP-peak comparison

@@ -59,7 +59,7 @@ Tell your AI agent what you want to do:
 - basecalling - Direct-RNA chemistry and cDNA vs direct-RNA tradeoffs
 - alternative-splicing/long-read-splicing - Long-read splicing (define the boundary)
 - alternative-splicing/isoform-switching - Differential isoform usage downstream
-- rna-quantification/tximport-workflow - Transcript-level quantification downstream
+- expression-matrix/counts-ingest - Transcript-level quantification downstream
 - genome-annotation/eukaryotic-gene-prediction - Isoforms as annotation evidence
 
 ## Resources

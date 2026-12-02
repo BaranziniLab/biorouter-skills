@@ -118,13 +118,21 @@ test('build: two-argument builds are unchanged, whatever the row says', () => {
   assert.ok(!names(buildItemZip(fx.root, fx.catalog.items[0])).includes('alpha/LICENSE'), 'the builder never decides by itself');
 });
 
-test('build: a released format 1 row still builds to its recorded digest (ralph)', () => {
+// A row whose folder files are still deferred is built as before format 2. A source change raises the version and
+// clears release.sha256 until scripts/release.mjs records the published digest, so every deferred row that records a
+// digest has the folder of its published archive and must build to that digest byte for byte. (This test named one
+// row, ralph, until ralph's own folder files arrived with its 1.2.0.)
+test('build: every released row whose folder files are deferred still builds to its recorded digest', () => {
   const catalog = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'catalog.json'), 'utf8'));
-  const ralph = catalog.items.find((r) => r.id === 'ralph');
-  assert.ok(ralph.release.sha256, 'ralph records a digest');
-  const opts = archiveOptions(REPO_ROOT, ralph, catalog);
-  assert.deepEqual(opts, { addLicence: false });
-  assert.equal(sha256(buildItemZip(REPO_ROOT, ralph, opts)), ralph.release.sha256);
+  const baseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, PROVENANCE_BASELINE_FILE), 'utf8'));
+  const deferred = new Set(baseline.baseline_violations.filter((e) => e.rule === 'PV9' && String(e.subject).startsWith('folder:')).map((e) => e.subject.slice('folder:'.length)));
+  const rows = catalog.items.filter((r) => deferred.has(r.id) && r.release?.sha256);
+  assert.ok(rows.length > 0, 'at least one released row still has deferred folder files');
+  for (const r of rows) {
+    const opts = archiveOptions(REPO_ROOT, r, catalog);
+    assert.deepEqual(opts, { addLicence: false }, `${r.id} is built as before format 2`);
+    assert.equal(sha256(buildItemZip(REPO_ROOT, r, opts)), r.release.sha256, `${r.id} builds to its recorded digest`);
+  }
 });
 
 function stubZip(files) {

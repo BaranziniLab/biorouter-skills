@@ -1,13 +1,16 @@
 ---
 name: variant-calling-structural-variant-calling
 description: Call structural variants (>=50 bp deletions, insertions, inversions, duplications, translocations) from short- or long-read data by reconstructing four orthogonal signals (discordant pairs, split reads via the SA tag, read depth, local assembly). Covers Manta, DELLY, LUMPY/smoove, GRIDSS2, SvABA for short reads and Sniffles2, cuteSV, pbsv, dipcall/PAV for long reads, each mapped to the signals it fuses and the blind spots that follow. Use when choosing an SV caller from its signal set and failure modes, decoding the SVLEN-sign / symbolic-vs-BND / CIPOS VCF representation minefield, force-genotyping a cohort matrix instead of unioning discovery VCFs, merging populations with sequence-aware Truvari vs position-only SURVIVOR, parameterizing a Truvari benchmark, or deciding when short-read insertion recall forces a switch to long reads. Not for pure copy-number dosage (see copy-number/cnvkit-analysis).
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: manta
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -267,17 +270,17 @@ sniffles --input s1.snf s2.snf s3.snf --vcf population.vcf   # combine scales li
 | Zero INS recall | LUMPY/smoove has no INS representation | use an assembly caller or long reads |
 | Short-read INS recall "only ~40%" | benchmarked vs a long-read truth set | physics limit, not caller fault; ~30-50% is the ceiling |
 | GRIDSS raw VCF looks like noise | it is a breakpoint GRAPH, not a callset | run GRIPSS -> PURPLE -> LINX |
-| `-H 1` haplotype consensus is chimeric | genotypes were unphased | phase first (see variant-calling/consensus-sequences) |
+| `-H 1` haplotype consensus is chimeric | genotypes were unphased | phase first (see variant-calling/variant-calling-consensus-sequences) |
 | Truvari F1 not reproducible | reported without parameters | state refdist/pctsize/pctseq/sizemin and whether GT was compared |
 
 ## Related Skills
 
 - copy-number/cnvkit-analysis - read-depth CNV detection for dosage changes with breakpoints in unmappable repeats (complements junction-based SV callers)
 - long-read-sequencing/structural-variants - full long-read SV pipelines (Sniffles2, cuteSV, pbsv, assembly-based)
-- variant-calling/consensus-sequences - applying variants to a reference; phasing before `-H` haplotype extraction; why symbolic SVs are not consensus-able
-- variant-calling/vcf-manipulation - view, query, and reshape SV VCFs
+- variant-calling/variant-calling-consensus-sequences - applying variants to a reference; phasing before `-H` haplotype extraction; why symbolic SVs are not consensus-able
+- variant-calling/variant-calling-vcf-manipulation - view, query, and reshape SV VCFs
 - variant-calling/filtering-best-practices - general VCF filtering principles applicable to SV callsets
-- variant-calling/variant-annotation - functional annotation of SVs (gene overlap, population AF, pathogenicity)
+- variant-calling/variant-calling-annotation - functional annotation of SVs (gene overlap, population AF, pathogenicity)
 - alignment-files/alignment-filtering - BAM preparation and quality filtering before SV calling
 
 ## References

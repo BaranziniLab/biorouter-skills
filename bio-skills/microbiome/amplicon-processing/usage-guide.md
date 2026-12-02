@@ -87,4 +87,4 @@ Tell your AI agent what you want to do:
 - metagenomics/kraken-classification - Shotgun (not amplicon) read classification
 - metagenomics/abundance-estimation - Shared compositional/normalization theory
 - phylogenetics/tree-io - Phylogenetic tree for UniFrac / Faith PD
-- workflows/microbiome-pipeline - End-to-end amplicon pipeline
+- microbiome/microbiome-pipeline - End-to-end amplicon pipeline

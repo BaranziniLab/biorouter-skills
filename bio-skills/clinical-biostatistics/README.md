@@ -23,8 +23,9 @@ Postdoc/regulatory-grade statistical analysis methods for clinical trial data, s
 | adaptive-designs | Group-sequential (rpact, gsDesign), blinded/unblinded SSR, Mehta-Pocock promising zone, RAR ethics (Hey-Kimmelman vs Berry; Robertson 2023 review), Bayesian platforms (I-SPY 2, REMAP-CAP), ICH E20 Step 2b/3 draft (June 2025) |
 | bayesian-trials | BOIN (FDA Fit-for-Purpose Dec 2021), CRM/EWOC/mTPI-2, MAP + robust MAP via RBesT, EXNEX basket trials, Berry-Berry AE hierarchical, Spiegelhalter skeptical priors, FDA Bayesian Methodology Jan 2026 draft |
 | analyze-stats | Run reproducible statistical analyses for medical research: Table 1, diagnostic accuracy, agreement, regression, survival, propensity score |
-| calc-sample-size | Calculate sample size and power for clinical, prediction-model and reader studies, with a written justification |
+| calc-sample-size | Sample size and power for observational, diagnostic-accuracy, agreement, prediction-model and reader studies, with a written justification; trial endpoints are power-and-sample-size, omics experiments are experimental-design/power-analysis |
 | make-figures | Publication-ready medical figures: ROC, forest, calibration, Kaplan-Meier, flow diagrams, visual abstracts |
+| clinical-biostatistics-pipeline | CDISC data to ICH E9(R1) estimand-driven analysis: FDA 2023 marginal-vs-conditional logistic, MMRM/reference-based MI, modern HTE subgroup methods, graphical multiplicity, survival, CONSORT 2025 reporting |
 
 ## Example Prompts
 

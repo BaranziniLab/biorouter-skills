@@ -76,5 +76,5 @@ Tell your AI agent what you want to do:
 - rare-variant-association - gene-based aggregation (burden, SKAT, SKAT-O, ACAT) below the single-variant MAC floor
 - causal-genomics/fine-mapping - from an associated locus to a credible set of causal variants
 - causal-genomics/mendelian-randomization - GWAS variants as instruments for causal inference
-- clinical-databases/polygenic-risk - PRS built from association sumstats
+- population-genetics/polygenic-risk - PRS built from association sumstats
 - phasing-imputation/genotype-imputation - imputed dosages that enter --glm

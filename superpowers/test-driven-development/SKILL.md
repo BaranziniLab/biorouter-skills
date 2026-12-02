@@ -4,9 +4,11 @@ description: Use when implementing any feature or bugfix, before writing impleme
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.2.0"
+  origin: "third-party"
   upstream: "obra/superpowers/skills/test-driven-development@22f0b463e7a5e579904dd6211a520321035526f7 (v7.0.2)"
+  credit: "From superpowers by Jesse Vincent (MIT) and 1 more, packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Test-Driven Development (TDD)
@@ -319,6 +321,10 @@ Can't check all boxes? You skipped TDD. Start over.
 | Test too complicated | Design too complicated. Simplify interface. |
 | Must mock everything | Code too coupled. Use dependency injection. |
 | Test setup huge | Extract helpers. Still complex? Simplify design. |
+
+## Separating the roles
+
+For high-stakes work, split the test writer, the implementer and the refactorer so the test cannot bend toward code already in mind. The role table, a table for judging whether a red is valid, a test-smell scan and notes on fakes and characterization tests are in [isolated-roles.md](isolated-roles.md).
 
 ## Debugging Integration
 

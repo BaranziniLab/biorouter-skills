@@ -4,7 +4,7 @@
 
 This skill drives postdoc-grade antimicrobial-resistance surveillance from bacterial WGS. It covers acquired AMR gene detection (AMRFinderPlus, ResFinder 4.0, CARD-RGI, abricate), chromosomal point-mutation calling (PointFinder, AMRFinderPlus species mode, TB-Profiler, Mykrobe), mobile-genetic-element context (MOB-suite, PlasmidFinder, MobileElementFinder), and phenotype prediction against EUCAST / CLSI breakpoints. Cross-tool reporting is harmonised through hAMRonization to the PHA4GE schema, and TB drug-resistance prediction is interpreted against the WHO 2nd-edition catalogue. The skill is decision-grade: it tells the agent when to switch from AMRFinderPlus to TB-Profiler, how to handle WHO Group 3 (Uncertain) calls without misleading clinicians, when heteroresistance demands deep read-based variant calling, and when to insist on long-read assembly for plasmid resolution.
 
-Distinct from `metagenomics/amr-detection` (community-level ARG quantification, not isolate-focused) and from `variant-calling/variant-calling` (which owns SNP-calling mechanics that this skill consumes).
+Distinct from `metagenomics/amr-detection` (community-level ARG quantification, not isolate-focused) and from `variant-calling/variant-calling-germline-calling` (which owns SNP-calling mechanics that this skill consumes).
 
 ## Prerequisites
 
@@ -93,7 +93,7 @@ Tell the AI agent what surveillance question to answer:
 - transmission-inference - SNP-cluster / outbreak transmission inference for resistant clones
 - variant-surveillance - Lineage-level antiviral-drug-resistance tracking
 - metagenomics/amr-detection - Community ARG quantification (not isolate AMR)
-- variant-calling/variant-calling - Per-isolate SNP calling for point-mutation panels
+- variant-calling/variant-calling-germline-calling - Per-isolate SNP calling for point-mutation panels
 - variant-calling/filtering-best-practices - MAF threshold discipline for heteroresistance
 - long-read-sequencing/long-read-alignment - Plasmid context resolution
 - comparative-genomics/whole-genome-alignment - Reference-based coordinate handling

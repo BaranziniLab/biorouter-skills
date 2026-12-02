@@ -90,4 +90,4 @@ Tell your AI agent what you want to do:
 - clinical-biostatistics/trial-reporting - Bayesian inference reporting
 - clinical-biostatistics/missing-data-sensitivity - Bayesian rbmi
 - machine-learning/biomarker-discovery - Bayesian HTE
-- experimental-design/sample-size - General methods
+- experimental-design/power-analysis - General methods

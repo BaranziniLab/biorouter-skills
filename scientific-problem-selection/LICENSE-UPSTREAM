@@ -1,10 +1,18 @@
-scientific-problem-selection 1.0.0: upstream notices
+scientific-problem-selection 1.1.0: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
 
+This skill includes material adapted from six projects. Each is used under its own licence, reproduced in full under its entry: the Apache License 2.0 for the first, then the MIT License for the five that follow it. The skill's `license` line is the SPDX expression of everything in this folder. Files and what each source gave:
+
+- SKILL.md and references/01 to 09: anthropics/knowledge-work-plugins (Apache-2.0).
+- references/11-idea-slate.md: wanshuiyin/Auto-claude-code-research-in-sleep, aipoch/medical-research-skills (MIT).
+- references/10-idea-stress-test.md: glebis/claude-skills, andrehuang/research-companion (MIT).
+- references/12-competing-hypotheses.md, assets/hypothesis-record.template.json, scripts/check_hypothesis_record.py: K-Dense-AI/scientific-agent-skills (MIT).
+- references/14-project-triage.md: andrehuang/research-companion (MIT).
+
 ========================================================================
 scientific-problem-selection includes material from anthropics/knowledge-work-plugins (bio-research/skills/scientific-problem-selection, commit 0e0fcacddcc892eb92a1b7873ff9d68159c47571),
-Copyright Anthropic, PBC (the upstream licence file names no holder; attributed to the repository owner), licensed under Apache-2.0. Changes: frontmatter rewritten for Biorouter; the agent named generically instead of Claude; text otherwise kept.
+Copyright Anthropic, PBC (the upstream licence file names no holder; attributed to the repository owner), licensed under Apache-2.0. Changes: frontmatter rewritten for Biorouter; the agent named generically instead of Claude; in version 1.1.0 the Time Paradox paragraph in SKILL.md is reworded, the audience and outcome lists are shortened, and four entry options, a rules section and a routing table are added; the rest of the text is kept.
 
 anthropics/knowledge-work-plugins has no NOTICE file. The skill's own LICENSE.txt (Apache-2.0) is kept in this folder.
 
@@ -219,3 +227,148 @@ pre-requisites, statements, recorded-cams
 , data, input()
 
 ]
+
+------------------------------------------------------------------------------
+wanshuiyin/Auto-claude-code-research-in-sleep
+Source: https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep (skills/idea-creator/SKILL.md, templates/IDEA_CANDIDATES_TEMPLATE.md)
+Commit: da5ccc2a6bdf560631c0236c4902797a5a30c37a
+Licence: MIT
+Changes: the five lenses, the generate-then-filter order, the objective-only elimination, the best-case and strongest-objection step, the pilot with a pre-written interpretation, and the killed-ideas and switch logs were rewritten for biomedical research and for Biorouter in references/11-idea-slate.md. Every reviewer backend, GPU and experiment-queue step, research-wiki write and shell helper was left out.
+
+MIT License
+
+Copyright (c) 2026 wanshuiyin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+K-Dense-AI/scientific-agent-skills
+Source: https://github.com/K-Dense-AI/scientific-agent-skills (skills/hypothesis-generation)
+Commit: c21d13b3cc2894680229ba9959a53281acb9200e
+Licence: MIT
+Changes: the object model, the rival and null structure, the discriminating-prediction rules, the record fields and the gate vocabulary were rewritten and shortened in references/12-competing-hypotheses.md and assets/hypothesis-record.template.json; scripts/check_hypothesis_record.py is a new, much smaller checker with the same exit codes. The gates start undetermined. The skill's citation section for the vendor, its other scripts, templates and references were not taken.
+
+MIT License
+
+Copyright (c) 2025 K-Dense Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+aipoch/medical-research-skills
+Source: https://github.com/aipoch/medical-research-skills (awesome-med-research-skills/Evidence Insight/medical-research-gap-finder)
+Commit: e12621d6a3bdc8ef2def65d467bcf0590cbf761a
+Licence: MIT
+Changes: the gap types and the rule that rejects pseudo-gaps were rewritten as the gap-type tag and the pseudo-gap paragraph of references/11-idea-slate.md. The literature-retrieval steps, the Google Scholar and Web of Science steps and the output tables were not taken.
+
+MIT License
+
+Copyright (c) 2026 AIpoch
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+andrehuang/research-companion
+Source: https://github.com/andrehuang/research-companion (skills/research-companion/SKILL.md, agents/brainstormer.md, agents/research-strategist.md)
+Commit: 733e9e8e1ae798e2752b1fc7b829fa8f0904b885
+Licence: MIT
+Changes: the project-triage table, the pivot and stop advice, the opportunity-cost and scooping-risk modes, the watch list and the conclusion-first test were rewritten for biomedical research in references/14-project-triage.md and references/10-idea-stress-test.md. The session pipeline, agent orchestration, memory writes and Google Scholar alert advice were left out. The upstream builds on an essay by Nicholas Carlini; none of that essay is included.
+
+MIT License
+
+Copyright (c) 2026 Andre Huang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+glebis/claude-skills
+Source: https://github.com/glebis/claude-skills (balanced, decision-toolkit)
+Commit: 6ad40256007c8085389440616fb3bfdc63cdbe61
+Licence: MIT
+Changes: the pre-mortem, the bias counter-questions, the opportunity-cost comparison, the scenario matrix and the probability anchors were rewritten for research decisions in references/10-idea-stress-test.md, with a corrected scenario example whose outcomes are mutually exclusive and exhaustive and a corrected pre-mortem citation. The HTML wizard, the voice summary, the integrations, the learnings section, the sketch renderer and the author-specific examples were not taken.
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

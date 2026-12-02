@@ -83,4 +83,4 @@ Tell your AI agent what you want to do:
 - data-visualization/upset-plots - Set-intersection alternative
 - clinical-biostatistics/trial-reporting - CONSORT in trial publication
 - single-cell/trajectory-inference - Cell-state transitions to visualize
-- workflows/biomarker-pipeline - Pipeline filtering flows
+- machine-learning/machine-learning-pipeline - Pipeline filtering flows

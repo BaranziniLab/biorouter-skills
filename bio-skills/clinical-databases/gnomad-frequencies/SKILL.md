@@ -1,13 +1,16 @@
 ---
 name: clinical-databases-gnomad-frequencies
 description: Queries gnomAD v4 (807k samples), v3, v2.1.1, and constraint metrics with grpmax FAF95, bottleneck-group exclusion, LOEUF interpretation, SV/CNV/mtDNA catalogs, and Whiffin max-credible-AF framework. Use when filtering rare variants, applying ACMG BS1/BA1, ranking genes by LoF intolerance, or selecting between v2 (GRCh37 + chrX/Y constraint) and v4 (GRCh38 + 807k samples).
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: requests
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -183,22 +186,26 @@ def query_variant(chrom, pos, ref, alt, dataset='gnomad_r4'):
 
 
 def grpmax_faf95(payload):
-    '''Extract the grpmax FAF95; the ACMG-grade frequency. Excludes bottleneck groups.'''
-    exome = payload.get('exome') if payload else None
-    if exome and exome.get('faf95'):
-        return {
-            'faf95': exome['faf95'].get('popmax'),
-            'grpmax_ancestry': exome['faf95'].get('popmax_population'),
-            'source': 'exome'
-        }
-    genome = payload.get('genome') if payload else None
-    if genome and genome.get('faf95'):
-        return {
-            'faf95': genome['faf95'].get('popmax'),
-            'grpmax_ancestry': genome['faf95'].get('popmax_population'),
-            'source': 'genome'
-        }
-    return {'faf95': 0.0, 'grpmax_ancestry': None, 'source': 'absent'}
+    '''Extract the grpmax FAF95; the ACMG-grade frequency. Excludes bottleneck groups.
+
+    Returns faf95=None whenever gnomAD gives no usable value, and says why in `source`:
+      'exome' / 'genome' : a FAF95 was found
+      'absent'           : the variant is not in gnomAD at all (payload is None)
+      'no_faf95'         : gnomAD holds the variant but reports no FAF95 for it
+    None is never 0.0, and 'no_faf95' is never 'absent': only true absence supports PM2.
+    '''
+    if payload is None:
+        return {'faf95': None, 'grpmax_ancestry': None, 'source': 'absent'}
+    for source in ('exome', 'genome'):
+        block = payload.get(source)
+        faf = block.get('faf95') if block else None
+        if faf and faf.get('popmax') is not None:
+            return {
+                'faf95': faf['popmax'],
+                'grpmax_ancestry': faf.get('popmax_population'),
+                'source': source
+            }
+    return {'faf95': None, 'grpmax_ancestry': None, 'source': 'no_faf95'}
 ```
 
 ## ACMG BS1/BA1 Application
@@ -223,14 +230,17 @@ def max_credible_af(prevalence, max_allelic_contribution=1.0, max_genetic_contri
     return (prevalence * max_genetic_contribution * max_allelic_contribution) / (penetrance * 2)
 
 
-def apply_bs1_ba1(grpmax_faf95_val, max_credible, ba1_threshold=0.05):
+def apply_bs1_ba1(grpmax_faf95_val, max_credible, ba1_threshold=0.05, source='absent'):
     '''Apply ClinGen SVI BS1/BA1 criteria.
 
     BA1 default 5% per ClinGen SVI; VCEP-specific overrides exist (Hearing Loss = 0.5%).
     BS1 = max-credible-AF specific to gene+disease.
+    Pass grpmax_faf95()['source'] as `source`. PM2_Supporting needs true absence
+    ('absent'); a variant gnomAD holds without a FAF95 ('no_faf95') gets no code here,
+    so check its AC and AN directly.
     '''
     if grpmax_faf95_val is None:
-        return 'PM2_Supporting'  # Absent or ultra-rare
+        return 'PM2_Supporting' if source == 'absent' else None
     if grpmax_faf95_val > ba1_threshold:
         return 'BA1'
     if grpmax_faf95_val > max_credible:
@@ -381,6 +391,14 @@ def filter_rare_variants_hail(input_vcf, max_grpmax_faf95=0.0001, output_path='f
 | v4 sample size | 730,947 exomes + 76,215 genomes = 807,162 | gnomAD v4.0 release Nov 2023 |
 | Bottleneck groups (excluded from grpmax) | AMI, ASJ, FIN, REMAINING | gnomAD v4 documentation |
 | API rate limit | None published; ~10 req/s practical | gnomAD browser GraphQL |
+
+## Privacy: what leaves the machine
+
+The example function `query_variant_v4` sends the variant id to the gnomAD browser (gnomad.broadinstitute.org), and `annotate_variant_list` sends every variant you give it (coordinates, HGVS strings or rsIDs) to myvariant.info. Both are public web services run by third parties. A rare variant plus a request is identifying, so:
+
+- Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
+- Never send variants from a real person, trio, family or patient sample. Annotate those from a local copy of the database (a local ClinVar VCF, a local gnomAD table or Hail table) on a private model.
+- The shipped functions refuse to run unless the call says `public_variants_confirmed=True`. That flag is a statement you make about the variants, not a switch to set to get past the error.
 
 ## Common Errors
 

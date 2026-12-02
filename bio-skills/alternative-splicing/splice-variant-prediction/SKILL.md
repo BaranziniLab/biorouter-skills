@@ -1,13 +1,16 @@
 ---
 name: splice-variant-prediction
 description: Predicts whether a DNA variant alters mRNA splicing using sequence-based deep-learning tools — SpliceAI (10kb context dilated CNN, clinical default), Pangolin (multi-tissue), MMSplice (modular per-region CNN with calibrated ΔPSI), SpliceTransformer/TrASPr (tissue-aware transformers), SpliceVault (empirical 300K-RNA lookup of likely mis-splicing outcomes), CADD-Splice (composite score). Applies the ClinGen SVI 2023 framework for ACMG/AMP variant interpretation (PVS1, PP3, BP4 evidence codes), HGVS splicing nomenclature (c.123+1G>A, c.123-3T>G, r.spl?), extended-window scoring for deep-intronic pseudoexons, tissue-specific predictions, branchpoint variant detection (BPHunter, LaBranchoR), and splice-switching ASO design. Use when interpreting splice impact of clinical variants, prioritizing VUS, identifying deep-intronic pathogenic variants, or designing ASOs.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: SpliceAI
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
 
@@ -430,8 +433,8 @@ Always check ClinVar first for existing classifications; cross-reference with gn
 - splicing-qc - MaxEntScan + library QC for confirming predicted impact
 - splicing-quantification - Empirical PSI from RNA-seq to validate predictions
 - outlier-splicing-detection - FRASER2/DROP for RNA-seq confirmation in clinical samples
-- variant-calling/clinical-interpretation - Broader ACMG/AMP variant interpretation framework
-- variant-calling/variant-annotation - VEP plugin integration for SpliceAI
+- clinical-databases/acmg-classification - Broader ACMG/AMP variant interpretation framework
+- variant-calling/variant-calling-annotation - VEP plugin integration for SpliceAI
 
 ## References
 

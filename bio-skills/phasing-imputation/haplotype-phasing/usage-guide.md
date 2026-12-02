@@ -62,7 +62,7 @@ Tell your AI agent what you want to do:
 - genotype-imputation - Imputation consumes the phased haplotypes (pre-phasing)
 - imputation-qc - Switch-error benchmarking alongside imputation quality QC
 - long-read-sequencing/haplotype-phasing - Read-backed / molecular single-sample phasing
-- variant-calling/variant-normalization - Split multiallelics and left-align before phasing
+- variant-calling/variant-calling-normalization - Split multiallelics and left-align before phasing
 - causal-genomics/fine-mapping - Phased haplotypes feed haplotype-level fine-mapping
-- clinical-databases/hla-typing - HLA typing is a high-stakes consumer of long-range phase
+- immunoinformatics/hla-typing - HLA typing is a high-stakes consumer of long-range phase
 - workflows/gwas-pipeline - End-to-end QC -> phase -> impute -> associate

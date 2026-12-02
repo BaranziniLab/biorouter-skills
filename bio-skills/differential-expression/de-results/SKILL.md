@@ -1,13 +1,16 @@
 ---
 name: de-results
-description: Extracts, filters, annotates, and exports differential expression results from DESeq2 or edgeR with proper handling of padj=NA (independent filtering, Cook's outliers, all-zero), multiple-testing correction choice (BH vs Storey q-value vs IHW vs lfsr), TREAT vs post-hoc fold-change filtering, p-value histogram diagnostics, gene annotation via org.db/biomaRt/mygene, GSEA preranked input, ORA background construction, replication reality (Schurch 2016 small-n result), and SABV/sex-stratified reporting. Use when extracting and interpreting DE results, troubleshooting padj=NA, choosing FDR method, preparing ranked lists for pathway analysis, annotating gene IDs, or comparing DESeq2 vs edgeR outputs.
-license: Apache-2.0 AND MIT
+description: "Extracts, filters, annotates and exports differential expression results from DESeq2 or edgeR, with the three meanings of padj=NA (independent filtering, Cook's outliers, all-zero), TREAT versus post-hoc fold-change filtering, p-value histogram diagnostics, gene annotation via org.db/biomaRt/mygene, GSEA preranked input, ORA background construction, replication reality at small n and SABV/sex-stratified reporting. Use when extracting and interpreting DE results, troubleshooting padj=NA, preparing ranked lists for pathway analysis, annotating gene IDs, or comparing DESeq2 and edgeR outputs. The choice and theory of the FDR method (BH, BY, Storey q-value, IHW, Bonferroni, Holm) is owned by experimental-design/multiple-testing."
+license: MIT
 tool_type: r
 primary_tool: DESeq2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -41,22 +44,21 @@ A second axis: at n>=7 per group, `DESeq()` also REPLACES outlier counts via `re
 
 ## Algorithmic Taxonomy
 
+The correction methods themselves (BH, BY, Storey q-value, IHW, local FDR, Bonferroni, Holm) and the FDR-versus-FWER choice are written once, in `experimental-design/multiple-testing`. This component keeps only what is specific to a DE results table:
+
 | Method | What it computes | When to use | Failure mode |
 |--------|------------------|-------------|--------------|
-| BH (`p.adjust(method='BH')`, DESeq2 default `pAdjustMethod='BH'`) | FDR at fixed alpha; Benjamini-Hochberg 1995 | Default for most RNA-seq DE | Assumes independence or PRDS; many overlapping tests violate |
-| Storey q-value (`qvalue::qvalue`) | q-value using estimated pi_0 | Genome-scale with many true nulls | Pi_0 estimation can fail at small test counts |
-| IHW (`results(filterFun=ihw)`, Ignatiadis 2016 *Nat Methods* 13:577) | Weighted BH with covariate-informed weights | Modern default for DESeq2; +5-20% discoveries at same FDR | Covariate MUST be independent under null |
-| ashr local false sign rate (`lfsr` / `svalue`, with `svalue=TRUE`) | P(sign of estimate is wrong) | When effect-direction certainty is what matters | Conservative lower bound on FDR; not interchangeable with padj |
-| BY (`p.adjust(method='BY')`) | Benjamini-Yekutieli; arbitrary dependence | Strongly correlated tests | Uniformly conservative; rarely needed for DE |
-| Holm / Bonferroni | FWER | Small confirmatory test sets | Far too conservative for genome-scale |
-| TREAT / `lfcThreshold=` | FDR for "|LFC| > tau" hypothesis | Pre-specified biologically meaningful threshold | tau must be set BEFORE looking at data |
+| DESeq2 `padj` and edgeR `FDR` | BH-adjusted p-values on the tested genes (DESeq2's default) | Standard bulk DE | `NA` carries one of three meanings (table above); never drop `NA` rows blindly |
+| TREAT / `lfcThreshold=` | FDR for the hypothesis that \|LFC\| exceeds a threshold | A pre-specified biologically meaningful fold change | the threshold must be set before looking at the data |
+| ashr local false sign rate (`svalue=TRUE`) | P(sign of the estimate is wrong) | When direction certainty is what matters | not interchangeable with `padj` |
+| Other adjustment, weighting or filtering choices | see experimental-design/multiple-testing | Choosing between BH, IHW, q-value, BY | follow that component's decision tree |
 
 ## Decision Tree by Scenario
 
 | Scenario | Recommended approach | Why |
 |----------|---------------------|-----|
 | Standard bulk DE, two groups | DESeq2 results with default BH; report padj < 0.05 | Default works |
-| Want more power at same FDR | `results(dds, filterFun = ihw)` | IHW typically gains 5-20% |
+| Want more power at same FDR | `results(dds, filterFun = ihw)`; method choice in experimental-design/multiple-testing | IHW replaces independent filtering with covariate weighting |
 | Pre-specified biological fold-change matters | `results(dds, lfcThreshold = log2(1.5), altHypothesis = 'greaterAbs')` OR `glmTreat(fit, lfc = log2(1.5))` | Post-hoc `padj<0.05 & abs(LFC)>1` does NOT control FDR for the magnitude claim |
 | Ranking for GSEA preranked | `stat` (Wald Z) for DESeq2 OR shrunken LFC | Never use unshrunken LFC -- low-count noise dominates |
 | ORA input | Subset by padj<0.05; background = ALL TESTED genes (post-independent-filtering) | Background = "all genes in genome" is wrong; pre-filtering already excluded many |
@@ -116,32 +118,20 @@ tr <- glmTreat(fit, coef = 2, lfc = log2(1.5))
 
 What a reviewer is really probing with a "200 genes >2x changed at FDR 5%" claim: is the FDR for the change>2x claim or for the change-non-zero claim? Post-hoc filtering controls FDR only for the latter. TREAT (or `lfcThreshold=`) controls FDR for the former. McCarthy & Smyth 2009 *Bioinformatics* 25:765 is the canonical citation.
 
-## IHW for Better Power
+## Choosing the Adjustment Method
 
-**Goal:** Gain 5-20% more discoveries at the same FDR by weighting p-values with a covariate (typically baseMean) that informs power but is independent of the null.
+**Goal:** Pick and apply the multiple-testing method for a DE table without re-deriving the theory here.
 
-**Approach:** `results(dds, filterFun = ihw)` replaces independent filtering with Ignatiadis 2016 hypothesis weighting.
+**Approach:** The theory, the dependence assumptions, IHW, the Storey q-value, independent filtering and the Python default trap are in `experimental-design/multiple-testing`. In DESeq2 the two calls that change the table are:
 
 ```r
 library(IHW)
-res_ihw <- results(dds, filterFun = ihw, alpha = 0.05)
+res_ihw <- results(dds, filterFun = ihw, alpha = 0.05)     # replaces independent filtering with IHW weights
 ```
 
-When IHW does NOT help:
-- Small number of tests (<5000 after filtering) -- not enough data to learn weights
-- Covariate is treatment-correlated (violates the null-independence requirement)
-- Covariate uninformative about test power
+IHW does not help with few tests (under about 5000 after filtering), a covariate that is correlated with the treatment, or a covariate that says nothing about power. A q-value column is added by `qvalue::qvalue()` on the finite p-values.
 
-Storey q-value as an alternative (different framework -- estimates pi_0 fraction of true nulls):
-
-```r
-library(qvalue)
-qv <- qvalue(res$pvalue[!is.na(res$pvalue)])
-res$qvalue <- NA
-res$qvalue[!is.na(res$pvalue)] <- qv$qvalues
-```
-
-ashr lfsr (local false sign rate -- probability the estimated direction is wrong):
+ashr lfsr (local false sign rate: the probability that the estimated direction is wrong):
 
 ```r
 res_ashr <- lfcShrink(dds, coef = 'condition_treated_vs_control',
@@ -149,7 +139,7 @@ res_ashr <- lfcShrink(dds, coef = 'condition_treated_vs_control',
 res_ashr$svalue  # FDR-like, based on lfsr; requires svalue=TRUE
 ```
 
-`svalue=TRUE` is required to populate the `svalue` column; the default returns the standard `pvalue`/`padj` columns only. lfsr and padj are NOT interchangeable. lfsr asks "P(sign wrong)"; padj asks "expected fraction of false discoveries". When reporting, state which.
+`svalue=TRUE` is required to populate the `svalue` column; the default returns the standard `pvalue`/`padj` columns only. lfsr and padj are not interchangeable: lfsr asks how likely the sign is wrong, padj asks what fraction of the called genes are false positives.
 
 ## P-value Histogram Diagnostics
 
@@ -370,6 +360,7 @@ Concordance >70% at the top 500: robust. <60%: suspect filtering, normalization,
 - deseq2-basics - Generate DESeq2 results; design, contrasts, LRT, shrinkage
 - edger-basics - Generate edgeR results; QL F-test, TREAT, voom
 - de-visualization - P-value histogram, MA plot, volcano with shrunken LFC, heatmap, sample distance
+- experimental-design/multiple-testing - Owns BH, BY, q-value, IHW, independent filtering and the FDR-versus-FWER choice; this component keeps padj=NA meanings, TREAT and the results table
 - batch-correction - Include batch in design (vs Nygaard 2016 cardinal sin)
 - timeseries-de - LRT-with-reduced-model patterns for time
 - expression-matrix/gene-id-mapping - ID conversion, HGNC renames, ortholog mapping

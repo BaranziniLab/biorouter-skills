@@ -8,6 +8,23 @@ import time
 from cyvcf2 import VCF
 import pandas as pd
 
+
+PRIVACY_NOTE = (
+    'Privacy: this call sends variant coordinates, HGVS strings or rsIDs to {svc}, '
+    'a public web service run by a third party. Send only synthetic or public '
+    'variants (a published ClinVar or gnomAD entry, a textbook example). Never send '
+    'variants from a real person, trio, family or patient sample: a rare variant '
+    'plus a request is identifying. For private data use a local copy of the '
+    'database (a local ClinVar VCF, a local gnomAD table).'
+)
+
+
+def require_public_variants(public_variants_confirmed, service):
+    '''Refuse to contact a public lookup service unless the caller states, in code,
+    that every variant sent is synthetic or already public.'''
+    if public_variants_confirmed is not True:
+        raise PermissionError(PRIVACY_NOTE.format(svc=service))
+
 EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils'
 ALLELE_REG = 'https://reg.clinicalgenome.org'
 
@@ -42,8 +59,13 @@ def clinvar_summary(variation_id):
     }
 
 
-def car_id(hgvs_g):
-    '''Resolve HGVS-g to ClinGen Allele Registry CA ID. Build/transcript-agnostic.'''
+def car_id(hgvs_g, public_variants_confirmed=False):
+    '''Resolve HGVS-g to ClinGen Allele Registry CA ID. Build/transcript-agnostic.
+
+    EGRESS: sends the HGVS string to reg.clinicalgenome.org. Synthetic or already-public
+    variants only (see PRIVACY_NOTE).
+    '''
+    require_public_variants(public_variants_confirmed, 'the ClinGen Allele Registry')
     r = requests.put(f'{ALLELE_REG}/allele',
                      headers={'Content-Type': 'text/plain'},
                      data=hgvs_g, timeout=30)
@@ -77,14 +99,16 @@ def lookup_local_vcf(clinvar_vcf, chrom, pos, ref, alt):
     return None
 
 
-def batch_resolve_to_car_then_clinvar(hgvs_list, sleep=0.34):
+def batch_resolve_to_car_then_clinvar(hgvs_list, sleep=0.34, public_variants_confirmed=False):
     '''Resolve HGVS-g list to CA IDs, then query ClinVar via linked VariationID.
 
     sleep=0.34s -> ~3 req/s to stay under default NCBI rate limit without API key.
+    EGRESS: every HGVS string goes to the ClinGen Allele Registry (see PRIVACY_NOTE).
     '''
+    require_public_variants(public_variants_confirmed, 'the ClinGen Allele Registry')
     rows = []
     for hgvs in hgvs_list:
-        ca = car_id(hgvs)
+        ca = car_id(hgvs, public_variants_confirmed=True)
         if ca is None:
             rows.append({'hgvs': hgvs, 'ca_id': None, 'vcv': None})
             time.sleep(sleep)

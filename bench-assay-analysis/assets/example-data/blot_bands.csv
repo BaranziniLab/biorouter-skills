@@ -1,0 +1,9 @@
+sample,group,target,normalizer,blot
+control1,control,900,5000,1
+control2,control,966.6666667,5000,1
+control3,control,1033.333333,5000,1
+control4,control,1100,5000,1
+treated1,treated,1800,5000,1
+treated2,treated,1933.333333,5000,1
+treated3,treated,2066.666667,5000,1
+treated4,treated,2200,5000,1

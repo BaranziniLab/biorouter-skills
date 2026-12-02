@@ -2,9 +2,11 @@
 
 ## Overview
 
-Single-cell genomics with Seurat (R) and Scanpy (Python). Covers the core scRNA-seq workflow (loading, QC, ambient/doublet removal, normalization, batch integration, clustering, marker detection, and cell-type annotation) plus differential abundance, trajectory inference and RNA velocity, cell-cell and metabolite communication, multimodal CITE-seq/Multiome integration, scATAC-seq, Perturb-seq, and lineage tracing.
+Single-cell genomics with Seurat (R) and Scanpy (Python). Covers the core scRNA-seq workflow (loading, QC, ambient/doublet removal, normalization, batch integration, clustering, marker detection, and cell-type annotation) plus differential abundance, trajectory inference and RNA velocity, cell-cell and metabolite communication, multimodal CITE-seq/Multiome integration, and lineage tracing. Single-cell ATAC analysis lives in atac-seq and Perturb-seq analysis lives in crispr-screens.
 
-**Tool type:** mixed | **Primary tools:** Seurat, Scanpy, Pertpy, Cassiopeia, MeboCost
+**Tool type:** mixed | **Primary tools:** Seurat, Scanpy, Cassiopeia, MeboCost
+
+Before reading an `.h5ad` or other HDF5 file you did not create, run the shared guard `data-io/scripts/check_hdf5_input.py` (written for Biorouter) and stop if it refuses the file.
 
 ## Skills
 
@@ -18,6 +20,7 @@ Single-cell genomics with Seurat (R) and Scanpy (Python). Covers the core scRNA-
 | clustering | Graph-based clustering and dimensionality reduction; Leiden vs Louvain, sweeping and validating resolution, and why post-clustering marker p-values are not inference |
 | markers-annotation | Cluster marker detection and manual cell-type labeling; marker ranking vs pseudobulk condition DE, with the double-dipping caveat |
 | cell-annotation | Automated reference-based label transfer with CellTypist, SingleR, Azimuth, scANVI, scmap; rejection thresholds and novel-vs-artifact triage |
+| reference-mapping | Embedding-based atlas mapping and label transfer (scArches, scANVI, Symphony, scPoli, popV) with out-of-distribution gating; moved from machine-learning |
 | cnv-inference | Infer large-scale CNVs from tumor scRNA-seq to separate malignant from normal cells and call subclones (inferCNV, copyKAT, Numbat, SCEVAN) |
 | differential-abundance | Test cell-type proportion/composition changes between conditions with Milo, scCODA, sccomp, propeller; compositional-simplex and replicate-unit caveats |
 | trajectory-inference | Pseudotime, fate probabilities, and RNA velocity with PAGA, Slingshot, Monocle3, Palantir, scVelo, CellRank 2; topology-first method choice and velocity validation |
@@ -25,6 +28,7 @@ Single-cell genomics with Seurat (R) and Scanpy (Python). Covers the core scRNA-
 | multimodal-integration | Classify multimodal tasks by anchor structure and pick a joint method (WNN, totalVI, MultiVI, MOFA+, GLUE, Seurat v5 bridge), denoising CITE-seq ADT background first |
 | lineage-tracing | Lineage trees and clonal dynamics from CRISPR scars, barcodes, or mtDNA with Cassiopeia, Startle, CoSpar; solver choice under homoplasy/dropout, state-vs-fate |
 | metabolite-communication | Metabolite-mediated communication by enzyme-to-sensor scoring (MEBOCOST), with scFEA/Compass/NeuronChat; a doubly-inferred, validation-required layer |
+| single-cell-pipeline | 10x data to annotated cells: made-once counting commitments, ambient-before-doublet-before-normalize, per-sample QC before merge, integrate-then-cluster (never test on integrated values), pseudobulk DE + differential abundance |
 
 ## Example Prompts
 
@@ -54,13 +58,8 @@ Single-cell genomics with Seurat (R) and Scanpy (Python). Covers the core scRNA-
 - "Load my CITE-seq data with both RNA and ADT"
 - "Run WNN clustering combining RNA and protein"
 - "Analyze my 10X Multiome data"
-- "Process my scATAC-seq data with Signac"
-- "Run chromVAR motif analysis on scATAC"
-- "Find differentially accessible peaks"
 - "Which cells in my tumor scRNA-seq are malignant?"
 - "Infer copy-number and call tumor subclones with Numbat"
-- "Analyze my Perturb-seq CRISPR screen"
-- "Find genes affected by each perturbation"
 - "Build lineage tree from CRISPR barcodes"
 - "Track clonal dynamics with CoSpar"
 - "Find ligand-receptor communication between my cell types"
@@ -79,10 +78,6 @@ install.packages('Seurat')
 remotes::install_github('chris-mcginnis-ucsf/DoubletFinder')
 BiocManager::install('scDblFinder')
 
-# R (Signac for scATAC)
-install.packages('Signac')
-BiocManager::install(c('chromVAR', 'motifmatchr', 'JASPAR2020'))
-
 # R (differential abundance)
 BiocManager::install('miloR')
 install.packages('sccomp')
@@ -95,8 +90,8 @@ remotes::install_github(c('navinlabcode/copykat', 'AntonioDeFalco/SCEVAN'))
 # Python (hashtag demultiplexing)
 pip install solo-sc pegasuspy demuxEM
 
-# Python (differential abundance, perturbation, lineage, metabolite communication)
-pip install sccoda pertpy cassiopeia-lineage cospar mebocost
+# Python (differential abundance, lineage, metabolite communication)
+pip install sccoda cassiopeia-lineage cospar mebocost
 ```
 
 ## Related Skills

@@ -98,7 +98,8 @@ Reference inputs:
 - m6a-differential - Compare peak sets between conditions
 - m6anet-analysis - Orthogonal validation via ONT direct-RNA
 - modification-visualization - Metagene, browser tracks, heatmaps
-- clip-seq/peak-calling - miCLIP / m6A-CLIP single-nucleotide validation
+- clip-seq/clip-peak-calling - miCLIP / m6A-CLIP single-nucleotide validation
+- epitranscriptomics/m6a-clip - Single-nucleotide m6A mapping methods
 - chip-seq/peak-calling - General IP-vs-input peak calling concepts
 - chip-seq/peak-annotation - Gene-feature annotation
 - rna-quantification/featurecounts-counting - Peak count matrices for downstream differential

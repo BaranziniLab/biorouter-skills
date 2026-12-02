@@ -1,13 +1,16 @@
 ---
 name: clinical-biostatistics-subgroup-analysis
 description: Performs subgroup and heterogeneous treatment effect (HTE) analyses for clinical trials. Covers Mantel-Haenszel pooling, Breslow-Day, interaction tests in regression, RERI for additive interaction, modern data-adaptive HTE methods (STEPP, SIDES, causal forests, X/R-learners), Bayesian shrinkage (Dixon-Simon, MAP, EXNEX), graphical multiplicity (Bretz-Maurer), and credibility frameworks (Sun BMJ, EMA 2019). Use when analyzing treatment effects across patient subgroups for regulatory submissions or precision-medicine claims.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: statsmodels
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -23,6 +26,8 @@ If code throws ImportError, AttributeError, or TypeError, introspect the install
 # Subgroup Analysis and Heterogeneous Treatment Effects
 
 **"Analyze treatment effects across subgroups"** -> Test whether treatment effects differ across pre-specified or data-discovered subgroups using interaction tests, stratified estimators, modern data-adaptive HTE methods, or Bayesian shrinkage -- with explicit declaration of confirmatory vs exploratory intent and credibility assessment.
+
+**Scope.** This skill keeps prespecified trial subgroups and interaction tests. For data-adaptive heterogeneity in observational or trial data (causal forests, meta-learners, calibration and RATE tests, policy trees and double machine learning), use `causal-heterogeneity-policy-learning`.
 
 ## The Senn Foundation -- Why Most Subgroup Claims Are Wrong
 
@@ -432,3 +437,4 @@ Sun et al 2012 *BMJ* systematic review found that of 207 trials reporting subgro
 - clinical-biostatistics/trial-reporting - CONSORT 2025 + EMA 2019 reporting of subgroup analyses
 - experimental-design/multiple-testing - General multiplicity correction methods
 - machine-learning/biomarker-discovery - HTE for biomarker-defined subgroups
+- causal-heterogeneity-policy-learning - Data-adaptive HTE, causal forests, policy trees and double machine learning

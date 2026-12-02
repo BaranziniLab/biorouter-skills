@@ -1,13 +1,16 @@
 ---
 name: atac-seq-footprinting
 description: Detect transcription factor binding footprints in ATAC-seq using TOBIAS, HINT-ATAC, Wellington, or scprinter. Use when identifying bound TF sites within accessible regions, correcting Tn5 insertion bias before footprinting, choosing between cleavage-based and aggregate-based footprinters, or comparing differential TF activity between conditions.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: tobias
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -95,7 +98,7 @@ Tn5 dimers cut both strands of DNA but with a 9 bp staggered offset. The cleavag
 | HINT-ATAC dinucleotide | HMM-integrated dinucleotide bias | Built into HINT pipeline; less control |
 | Naked-DNA empirical | Sequence Tn5 on protein-free DNA | Gold standard for non-model organisms; expensive wet-lab |
 
-For non-model organisms (no published Tn5 bias model), naked-DNA control is required. chromBPNet's bias model is the modern standard for human/mouse and outperforms TOBIAS at low-complexity sequence contexts (Pampari 2024). See atac-seq/deep-learning-atac.
+For non-model organisms (no published Tn5 bias model), naked-DNA control is required. chromBPNet's bias model is the modern standard for human/mouse and outperforms TOBIAS at low-complexity sequence contexts (Pampari 2024). See chip-seq/chip-deep-learning.
 
 ## In Silico Variant Effect at Footprinted TF Motifs
 
@@ -103,7 +106,7 @@ For non-model organisms (no published Tn5 bias model), naked-DNA control is requ
 
 **Mechanism:** Sequence-based DL models (chromBPNet, Enformer) predict per-base accessibility at ref vs alt allele; combined with footprint evidence (TOBIAS bound site overlap), this produces a mechanistic hypothesis: "variant disrupts binding of TF X at enhancer Y."
 
-**Workflow:** Run TOBIAS BINDetect to identify bound motif sites; for variants in bound sites, score with chromBPNet (atac-seq/deep-learning-atac) for ref/alt log2FC; |log2FC| > 1 supports functional disruption. Cross-reference with allele-specific accessibility (atac-seq/allele-specific-accessibility) for observed evidence.
+**Workflow:** Run TOBIAS BINDetect to identify bound motif sites; for variants in bound sites, score with chromBPNet (chip-seq/chip-deep-learning) for ref/alt log2FC; |log2FC| > 1 supports functional disruption. Cross-reference with allele-specific accessibility (chip-seq/allele-specific-binding) for observed evidence.
 
 ## Per-TF Footprinting Failure Modes
 
@@ -288,8 +291,8 @@ JASPAR motifs are conservatively curated; HOCOMOCO is comprehensive for human/mo
 - atac-seq/atac-qc - Confirm depth >= 50M before footprinting
 - atac-seq/single-cell-atac - scprinter for single-cell footprinting
 - atac-seq/motif-deviation - Complementary chromVAR for accessibility variability
-- atac-seq/deep-learning-atac - chromBPNet bias correction alternative; in silico variant effect at footprints
-- atac-seq/allele-specific-accessibility - Observed allelic imbalance at TF-bound sites
+- chip-seq/chip-deep-learning - chromBPNet bias correction alternative; in silico variant effect at footprints
+- chip-seq/allele-specific-binding - Observed allelic imbalance at TF-bound sites
 - chip-seq/peak-annotation - Cross-validate footprints with ChIP peaks
-- sequence-manipulation/motif-search - Underlying motif scanning patterns
+- sequence-manipulation/sequence-manipulation-motif-search - Underlying motif scanning patterns
 - gene-regulatory-networks/scenic-regulons - Downstream regulatory network inference
