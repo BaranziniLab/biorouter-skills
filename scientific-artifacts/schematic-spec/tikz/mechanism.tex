@@ -1,0 +1,28 @@
+% Mechanism skeleton: entities as nodes, signed edges, one highlighted path.
+% Edge style carries the sign: pointed arrow activates, flat bar inhibits.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{mechblue}{HTML}{0072B2}
+\definecolor{mechgrey}{HTML}{595959}
+\tikzset{
+  ent/.style={draw=mechgrey, circle, minimum size=1.5cm, font=\sffamily\small, align=center,
+              fill=white, line width=0.8pt},
+  hot/.style={ent, draw=mechblue, fill=mechblue!10, line width=1.3pt},
+  act/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, draw=mechgrey},
+  inh/.style={-{Bar[width=4.5mm, line width=1.3pt]}, line width=0.9pt, draw=mechgrey, shorten >=1pt},
+  hotact/.style={act, draw=mechblue, line width=1.5pt},
+  lab/.style={font=\sffamily\scriptsize, text=mechgrey, fill=white, inner sep=1pt},
+}
+\begin{document}
+\begin{tikzpicture}[node distance=2.2cm]
+  \node[ent] (a) {[[A]]};
+  \node[hot, right=of a] (b) {[[B]]};
+  \node[ent, right=of b] (c) {[[C]]};
+  \node[ent, below=of b] (d) {[[D]]};
+  \draw[hotact] (a) -- (b) node[lab, midway, above] {activates};
+  \draw[hotact] (b) -- (c) node[lab, midway, above] {activates};
+  \draw[inh] (d) -- (b) node[lab, midway, right] {inhibits};
+  \draw[inh] (c) to[bend left=35] (a);
+\end{tikzpicture}
+\end{document}
