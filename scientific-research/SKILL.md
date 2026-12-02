@@ -4,9 +4,10 @@ description: "Run a research question end to end: scoping, literature review, hy
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: lab
-  upstream: "none (lab-original)"
+  version: "1.1.1"
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Scientific Research
@@ -52,8 +53,8 @@ Retrieve real sources; never recall them from memory.
 - For every source, capture: title, authors, year, venue, and a stable ID (DOI / PMID / arXiv). Drop anything you cannot resolve to a real identifier.
 - Summarize per-source, then synthesize across sources. Note agreements, contradictions, and gaps — the gaps often *are* the contribution.
 
-### 3. Hypothesis generation
-From the synthesis, propose testable hypotheses. For each: state the mechanism, the prediction, and what evidence would confirm or refute it. Rank by novelty × testability. Mark which are already settled in the literature (don't re-propose known results).
+### 3. Hypothesis generation and problem choice
+From the synthesis, load `scientific-problem-selection`. It owns this stage: its slate mode when no question has been chosen yet, its selection mode to choose between candidate questions or stress-test one, and its hypothesis mode for rival explanations of an observation, each with a null, a prediction that would fail it and the experiment that separates the rivals. For each hypothesis state the mechanism, the prediction, and what evidence would confirm or refute it. Mark which are already settled in the literature (don't re-propose known results). A hypothesis is a proposal, not a finding. If that skill is not installed, say so and that it can be added from BAAM, then write the rivals, null and refuting observations yourself.
 
 ### 4. Analysis planning
 Translate a hypothesis into a concrete plan: data source, variables, model, assumptions, sample-size / power reasoning, confounders, and the pre-registered decision rule (what result means what *before* you look). For execution, hand off:
@@ -83,6 +84,7 @@ Draft to the target format (review, abstract, methods, grant aim). For a manuscr
 | Knowledge-graph reasoning (gene/disease/drug) | **SPOKEAgent**, **PrimeKGAgent** extensions |
 | Cohorts / EHR / OMOP queries | **CDWAgent**, **UCSFOMOPAgent** extensions |
 | Empirical analysis stage | `empirical-research-router` |
+| Choosing the problem, idea slate, rival hypotheses, project triage | `scientific-problem-selection` |
 | Scientific method gates | `science-superpowers` |
 | Omics / sequencing analysis | matching Biomedical bundle |
 | Stats / ML execution | `clinical-biostatistics`, `machine-learning` bundles, `statistical-modeling-bayes`, `python-scripting`, `r-scripting` |
