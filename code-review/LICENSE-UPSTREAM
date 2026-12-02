@@ -218,6 +218,59 @@ Changes: the code-review command rewritten as SKILL.md for Biorouter (subagent t
    limitations under the License.
 
 ------------------------------------------------------------------------------
+anthropics/claude-plugins-official (security-guidance, second commit)
+Source: https://github.com/anthropics/claude-plugins-official (plugins/security-guidance/hooks/review_api.py, the investigate and refute prompts; plugins/security-guidance/hooks/patterns.py, the pattern categories)
+Commit: 0fbfda5a91f4adc311daca25acc99132f40f0b6e
+Licence: Apache-2.0 (the licence file of plugins/security-guidance names no copyright holder; the source has no NOTICE file). The Apache License 2.0 text above applies.
+Changes: references/security-investigate-refute.md reworks the investigate method and the refute grounds into a method for a person reading a diff in Biorouter, with the refute stage rebuilt (nothing in the reviewed change can clear a finding, a refutation must cite code, an unrefuted candidate survives) and outbound-data and agent-writable-configuration checks added; scripts/prefilter-rules.json and scripts/prefilter.py are a different program with their own rules, written for this skill. The plugin's hooks, review service calls and configuration are not included.
+
+------------------------------------------------------------------------------
+openai/codex
+Source: https://github.com/openai/codex (codex-rs/prompts/templates/review/rubric.md; codex-rs/skills/src/assets/samples/review-agent/SKILL.md; codex-rs/prompts/src/review_request.rs, the review targets)
+Commit: b9e830fb986ae478ce59c3c97408bdfa1bd5ddab
+Licence: Apache-2.0. The Apache License 2.0 text above applies.
+Notice: the repository's NOTICE file is carried below, as published. Its paragraph about Ratatui concerns terminal interface code that this skill does not use.
+Changes: references/severity-scale.md and references/review-targets.md restate the flag conditions, the P0 to P3 scale, the finding form, the four review targets, the base-branch comparison and the read-only contract in new wording for Biorouter, with the git and gh commands made safe to run on an untrusted repository, the JSON output replaced by prose for a person, and the instruction files read from the base revision.
+
+NOTICE file of openai/codex
+
+OpenAI Codex
+Copyright 2025 OpenAI
+
+This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
+Copyright (c) 2016-2022 Florian Dehau
+Copyright (c) 2023-2025 The Ratatui Developers
+
+------------------------------------------------------------------------------
+anomalyco/opencode
+Source: https://github.com/anomalyco/opencode (packages/core/src/plugin/command/review.txt)
+Commit: 449c128a5b225efcf986201d57519697d8bb7fe1
+Licence: MIT
+Changes: references/review-targets.md and references/severity-scale.md take the untracked-file step, the rule to read the whole file around a diff, the behaviour-change and obvious-performance points and the output rules, reworded for Biorouter, with data files, credential files and notebook outputs never read.
+
+MIT License
+
+Copyright (c) 2025 opencode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
 posit-dev/skills
 Source: https://github.com/posit-dev/skills (posit-dev/critical-code-reviewer/SKILL.md, posit-dev/review-testing/SKILL.md)
 Commit: 951959403f4ecc9d0274adf35538fc67153b6f31
