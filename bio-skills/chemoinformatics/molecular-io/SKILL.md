@@ -1,12 +1,12 @@
 ---
 name: molecular-io
 description: Reads, writes, and converts molecular file formats (SMILES, InChI, SDF V2000/V3000, MOL2, PDB, and BinaryCIF) using RDKit and Open Babel with rigorous handling of aromaticity perception, stereochemistry, implicit/explicit hydrogens, kekulization, and salt/fragment separation. Use when loading chemical libraries, debugging parse failures, or preparing molecules for downstream standardization, descriptor calculation, or docking.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: RDKit
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

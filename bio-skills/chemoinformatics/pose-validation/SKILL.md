@@ -1,12 +1,12 @@
 ---
 name: pose-validation
 description: Validates docked / generated protein-ligand poses using PoseBusters physical-validity tests, strain energy quantification, geometric checks (planarity, vdW overlap, bond/angle distortion), and pose-energy reasonableness. Use when QC-ing docking results, comparing classical vs ML docking outputs, or filtering pose lists before SAR analysis.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: PoseBusters
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
