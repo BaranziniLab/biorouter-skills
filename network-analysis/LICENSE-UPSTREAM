@@ -1,0 +1,86 @@
+network-analysis 1.0.0: upstream notices
+
+Biorouter's own text, scripts and tests in this folder are licensed under the Apache License 2.0
+(see the LICENSE file of BaranziniLab/biorouter-skills). Copyright 2026 Baranzini Lab, University
+of California, San Francisco. Made by the Baranzini Lab (Wanjun Gu, UCSF).
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
+
+The method guidance for building, importing and exporting, measuring, sampling and drawing graphs
+in SKILL.md and in references/graph-construction-and-io.md, centrality-paths-and-communities.md,
+null-models.md (the generator list), large-graphs.md and visualization.md is adapted from the
+NetworkX skill of K-Dense-AI/scientific-agent-skills (skills/networkx, skill version 1.4, commit
+c21d13b3cc2894680229ba9959a53281acb9200e). Nothing was copied file for file: each passage was
+rewritten for Biorouter, several code recipes were rewritten and run on invented data, and new
+warnings were added (for example the NetworkX 3.7 Leiden default objective). The community
+stability, null model, network medicine, social network and dual-use material, the four scripts, the
+tests and the example data were written for Biorouter. The papers cited in the references are
+cited, not reproduced.
+
+Licence of the adapted material. The skill's own licence field reads "3-clause BSD license" and does
+not name a holder. The repository's LICENSE.md is the MIT licence with the copyright line "Copyright
+(c) 2025 K-Dense Inc.". Both are kept below, and the BSD-3-Clause notice carries the same holder.
+
+Attribution requested by upstream authors:
+  Scientific Agent Skills: Kassis, T., Agarwal, V., He, Y., Patel, D., and Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065.
+
+========================================================================
+network-analysis includes material adapted from K-Dense-AI/scientific-agent-skills (skills/networkx, commit c21d13b3cc2894680229ba9959a53281acb9200e), Copyright (c) 2025 K-Dense Inc., licensed under BSD-3-Clause (the skill's licence field) and MIT (the repository's LICENSE.md).
+Credited to K-Dense Inc. and, as the history of that skill names them, Timothy Kassis (all eight commits to skills/networkx at the pin); the preferred citation also names Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner.
+Changes: rewritten in Biorouter's words and reorganised into five references; code recipes rewritten and tested; added a Leiden objective warning, an analysis contract, hard rules for people networks and harm-directed requests, and sections on null models, stability and network medicine.
+
+BSD-3-Clause licence
+------------------------------------------------------------
+
+Copyright (c) 2025 K-Dense Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------------------------------------------------
+MIT licence of the K-Dense-AI/scientific-agent-skills repository
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2025 K-Dense Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

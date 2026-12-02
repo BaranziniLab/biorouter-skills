@@ -1,0 +1,7 @@
+# invented seed genes (module 1)
+G001
+G004
+G006
+G009
+G012
+G015
