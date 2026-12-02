@@ -223,11 +223,14 @@ def build_samplesheet(rows, scheme="https", strandedness="auto"):
                 problems.append("%s: paired run without exactly one _1 and one _2 file (a third unpaired file is ignored, never guessed)" % run)
                 continue
             fq1, fq2 = r1[0], r2[0]
+            sums = {f: m for f, m in zip(files, md5s)}
+            md5_1, md5_2 = sums[fq1], sums[fq2]
         elif layout == "SINGLE":
             if len(files) != 1:
                 problems.append("%s: single-end run lists %d files" % (run, len(files)))
                 continue
             fq1, fq2 = files[0], ""
+            md5_1, md5_2 = md5s[0], ""
         else:
             problems.append("%s: library layout %r is not PAIRED or SINGLE" % (run, layout))
             continue
@@ -242,7 +245,7 @@ def build_samplesheet(rows, scheme="https", strandedness="auto"):
                 problems.append("%s: listed twice" % run)
                 continue
             seen[run] = True
-            sheet.append({"sample": sample, "fastq_1": urls[0], "fastq_2": urls[1], "strandedness": strandedness, "run_accession": run, "md5_1": md5s[0], "md5_2": md5s[1] if len(md5s) > 1 else ""})
+            sheet.append({"sample": sample, "fastq_1": urls[0], "fastq_2": urls[1], "strandedness": strandedness, "run_accession": run, "md5_1": md5_1, "md5_2": md5_2})
     return sheet, problems
 
 

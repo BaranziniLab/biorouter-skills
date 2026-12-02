@@ -32,6 +32,18 @@ class ArchiveTests(unittest.TestCase):
         self.assertTrue(sheet[0]["fastq_1"].startswith("https://ftp.sra.ebi.ac.uk/"))
         self.assertTrue(sheet[0]["fastq_2"].endswith("_2.fastq.gz"))
 
+    def test_md5s_follow_their_files_when_an_unpaired_file_is_listed_first(self):
+        base = "ftp.sra.ebi.ac.uk/vol1/fastq/ERR000/ERR000009/ERR000009"
+        row = dict(PAIRED, run_accession="ERR000009", fastq_ftp=";".join([base + ".fastq.gz", base + "_1.fastq.gz", base + "_2.fastq.gz"]),
+                   fastq_md5=";".join(["a" * 32, "b" * 32, "c" * 32]))
+        sheet, problems = m.build_samplesheet([row])
+        self.assertEqual(problems, [])
+        self.assertTrue(sheet[0]["fastq_1"].endswith("_1.fastq.gz"))
+        self.assertEqual((sheet[0]["md5_1"], sheet[0]["md5_2"]), ("b" * 32, "c" * 32))
+        reordered = dict(row, fastq_ftp=";".join([base + "_2.fastq.gz", base + ".fastq.gz", base + "_1.fastq.gz"]))
+        sheet, _ = m.build_samplesheet([reordered])
+        self.assertEqual((sheet[0]["md5_1"], sheet[0]["md5_2"]), ("c" * 32, "a" * 32))
+
     def test_bad_runs_are_reported_not_guessed(self):
         no_files = dict(PAIRED, run_accession="ERR000002", fastq_ftp="", fastq_md5="")
         bad_md5 = dict(PAIRED, run_accession="ERR000003", fastq_md5="zz;yy")
