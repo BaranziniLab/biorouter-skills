@@ -65,15 +65,6 @@ TEMPLATES = {
             "requirements": "Author-year citations using elsarticle-harv.bst from CTAN.",
         },
     },
-    "posters": {
-        "beamerposter": {
-            "file": "beamerposter_academic.tex",
-            "full_name": "Venue-agnostic beamerposter scaffold",
-            "status": "Set dimensions and orientation from the event's current presenter instructions.",
-            "source": None,
-            "requirements": "A0 portrait by default; customize size before use.",
-        }
-    },
     "grants": {
         "nsf": {
             "file": "nsf_proposal_template.tex",
@@ -165,7 +156,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--venue", help="Venue or agency name")
     parser.add_argument(
         "--type",
-        choices=["journals", "posters", "grants", "all"],
+        choices=["journals", "grants", "all"],
         dest="template_type",
         help="Template category",
     )

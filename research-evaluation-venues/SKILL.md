@@ -1,6 +1,6 @@
 ---
 name: research-evaluation-venues
-description: Choose where to publish or present work and get it ready for that venue's current rules. Builds a tiered venue shortlist with a fallback order, checks policies that can block a submission (preprints, data, ethics, public access), explains journal metrics and checks that a journal is legitimate, scans a blind-review copy for author identity left in file properties and text, compares a manuscript with limits the author copied from the venue, and triages desk-rejection risk. Also holds journal, conference, grant and poster formatting guides and scaffolds, and a bounded guide for low-stakes, evidence-traceable evaluation of scholarly work. Use for venue shortlists and fit, formatting and anonymity rules, page limits, checking a submission file, journal metrics and predatory-journal questions, or public-access compliance.
+description: Choose where to publish or present work and get it ready for that venue's current rules. Builds a tiered venue shortlist with a fallback order, checks policies that can block a submission (preprints, data, ethics, public access), explains journal metrics and checks that a journal is legitimate, scans a blind-review copy for author identity left in file properties and text, compares a manuscript with limits the author copied from the venue, and triages desk-rejection risk. Also holds journal, conference and grant formatting guides and scaffolds, and a bounded guide for low-stakes, evidence-traceable evaluation of scholarly work. Use for venue shortlists and fit, formatting and anonymity rules, page limits, checking a submission file, journal metrics and predatory-journal questions, or public-access compliance.
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
@@ -18,10 +18,10 @@ What it is not for:
 
 - Refereeing someone else's submitted paper, or answering reviewers: `manuscript-peer-review`.
 - Taking the person's own paper through submission, revision and resubmission: `empirical-paper-submission-rr`.
-- Choosing a funder, building a funding plan or writing a proposal: `grant-funding-strategy`. The grant and poster guides that remain here are formatting aids, kept until those topics have their own skills.
+- Choosing a funder, building a funding plan or writing a proposal: `grant-funding-strategy`. The grant guides that remain here are formatting aids, kept until that topic has its own skill.
 - Writing the manuscript: `scientific-manuscript-writing`. Prose polish: `scientific-prose-review`. Figures: `figure-qa`. Claims against evidence: `claim-evidence-integrity`.
 - LaTeX source checks and builds: `latex-manuscript-workbench`, where it is installed. This skill never builds a LaTeX document.
-- Figures and layout of a poster for presentation: `scientific-artifacts`.
+- Figures and layout of a poster for presentation, and the LaTeX poster scaffold and guidelines that moved there: `scientific-artifacts` (`latex-posters/GUIDE.md`).
 
 ## 1. Choose the venue
 
@@ -43,7 +43,7 @@ For journal metrics (JIF, CiteScore, SJR, SNIP, h5-index, Eigenfactor) and for c
 | Compare a manuscript with limits the author copied from the venue (abstract and main words, title length, keywords, PDF pages) | `scripts/declared_limits_check.py` |
 | Inspect a compiled PDF for page count and fonts | `references/venue-templates/scripts/validate_format.py` |
 | Venue-specific writing patterns and examples (abstracts, introductions) | `references/venue-templates/assets/examples/` and the guide's references |
-| Start from a drafting scaffold: Nature-style article, PLOS ONE, NeurIPS wrapper, NIH Specific Aims, NSF proposal, academic poster | `references/venue-templates.md` (under `references/venue-templates/assets/`) |
+| Start from a drafting scaffold: Nature-style article, PLOS ONE, NeurIPS wrapper, NIH Specific Aims, NSF proposal | `references/venue-templates.md` (under `references/venue-templates/assets/`) |
 
 Instructions change every cycle. Verify against the venue's live author guidelines and record the date checked. The bundled scaffolds are plain `article` or `beamer` drafting aids, not official templates. This skill bundles no publisher class or `.bst` file: for Elsevier, Springer Nature, ACM, IEEE, NeurIPS and others, link to the official template and note its licence, then build in your own working folder. Elsevier `elsarticle` is on CTAN (LPPL) and is not bundled.
 
@@ -78,5 +78,5 @@ Use `references/scholar-evaluation.md` for low-stakes, evidence-traceable feedba
 | `references/public-access-compliance.md` | Funder, institution and venue public-access questions |
 | `references/desk-reject-triage.md` | Four-question triage with evidence |
 | `references/blind-review-residue.md` | The residue scanner, its limits and fixes, and the limits check |
-| `references/venue-templates.md` | Currency rule, verification-first workflow, journal, conference, grant and poster scaffolds, final compliance checklist |
+| `references/venue-templates.md` | Currency rule, verification-first workflow, journal, conference and grant scaffolds, where the poster scaffold went, final compliance checklist |
 | `references/scholar-evaluation.md` | Responsible developmental evaluation, rubric design and validation, evidence records, independent rating, agreement, reporting |

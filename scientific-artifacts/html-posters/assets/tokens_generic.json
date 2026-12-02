@@ -1,0 +1,9 @@
+{
+  "note": "Two hues plus neutrals. Edit the :root block of the poster to match; the style gate refuses colours not listed here.",
+  "ink": "#1f2933",
+  "paper": "#ffffff",
+  "accent": "#1f4e79",
+  "highlight": "#b8860b",
+  "muted": "#5b6770",
+  "rule": "#d5dae0"
+}
