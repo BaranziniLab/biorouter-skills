@@ -2,10 +2,10 @@
 name = "research-pipeline"
 version = "0.1.0"
 dependencies = [
-    "python>=3.11",
-    "numpy>=1.24",
-    "pandas>=2.0",
-    "xarray>=2023.1",
+    "python>=3.12",
+    "numpy>=2.2",
+    "pandas>=2.3",
+    "xarray>=2025.1",
 ]
 
 # Development tools
@@ -34,7 +34,7 @@ nvidia-ml-py = ">=12.0"
 
 # Production optimizations
 [tool.pixi.feature.prod.dependencies]
-python = "3.11.*"  # pin exact version
+python = "3.12.*"  # pin exact version
 
 # Define environments combining features
 [tool.pixi.environments]

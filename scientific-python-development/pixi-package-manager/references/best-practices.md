@@ -2,7 +2,7 @@
 
 ## Project Setup
 - [ ] Use `pixi init --format pyproject` for new projects
-- [ ] Set explicit Python version constraint (`python>=3.11,<3.13`)
+- [ ] Set explicit Python version constraint (for example `python>=3.12`; set a lower bound that follows SPEC 0 and no upper cap unless a dependency forces one)
 - [ ] Organize dependencies by source (conda vs PyPI)
 - [ ] Create separate features for dev, test, docs environments
 - [ ] Define useful tasks for common workflows

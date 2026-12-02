@@ -1,6 +1,6 @@
 [tool.ruff]
-# Target Python 3.10+
-target-version = "py310"
+# Target Python 3.12+ (the SPEC 0 floor used across these templates)
+target-version = "py312"
 
 # Line length (match black default)
 line-length = 88
@@ -53,7 +53,7 @@ indent-style = "space"
 
 [tool.mypy]
 # Python version
-python_version = "3.10"
+python_version = "3.12"
 
 # Strictness options (start lenient, increase gradually)
 check_untyped_defs = true

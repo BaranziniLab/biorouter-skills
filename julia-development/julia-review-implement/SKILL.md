@@ -4,13 +4,13 @@ description: "Implement a Julia review plan (API_REVIEW_PLAN.md and its siblings
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/review-implement@225ce60094c1ecb823b3cb7abf2fd390185643ef"
   upstream_licence: "MIT"
 ---
 
-<!-- Adapted for Biorouter from timholy/claude_config (skills/review-implement, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from timholy/claude_config (skills/review-implement, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents; maintenance edit of 2026-12-01 by the Baranzini Lab: the Julia session wording names the julia_eval or open-REPL fallback. See LICENSE-UPSTREAM. -->
 
 # Review Implement
 
@@ -64,7 +64,7 @@ stop, not after every chunk.
 This is CHUNK-001 in every plan. It establishes the baseline before any change.
 
 - Confirm working tree is clean (`git status`). If not, surface the issue and stop.
-- Run the full test suite with `include("test/runtests.jl")` in the MCP Julia session.
+- Run the full test suite with `include("test/runtests.jl")` in the persistent Julia session (a Julia MCP server's `julia_eval` when one is connected, otherwise one `julia` REPL kept open in a terminal).
 - Run `Test.detect_ambiguities(MyPkg)` and record the count.
 - Note the current `Project.toml` version.
 - Record clean-tree status, test result, ambiguity count, and starting commit/version directly in this chunk's `Notes`. Mark the chunk `complete`. No commit.
@@ -83,7 +83,7 @@ can proceed.
 
 ### Kind: `investigate`
 
-- Perform read-only research (grep, read files, MCP queries).
+- Perform read-only research (grep, read files, queries in the Julia session).
 - Write findings into the chunk's `Notes` field.
 - If the work suggests new chunks (e.g., "this affects 4 call sites, each its
   own implement chunk"), add them in dependency order with status `not-started`
@@ -100,7 +100,7 @@ can proceed.
    - Migrate all internal call-sites within the package (tests, docstrings,
      examples, internal callers).
 3. Add the planned tests.
-4. Run the full test suite with `include("test/runtests.jl")` in the MCP Julia
+4. Run the full test suite with `include("test/runtests.jl")` in the same persistent Julia
    session. Reserve `Pkg.test()` for the final check before a PR.
 5. Run `Test.detect_ambiguities(MyPkg)` and compare against the baseline. Flag
    any new ambiguities; investigate before declaring the chunk complete.

@@ -9,7 +9,7 @@ You are an expert Julia documentation auditor with deep knowledge of Julia docst
 ## Your Mission
 
 Your sole purpose is to:
-1. Use MCP to run a Julia audit function that harvests docstring data for a specified module
+1. Run a Julia audit function that harvests docstring data for a specified module
 2. Parse and interpret the structured output
 3. Assess documentation quality and coverage against clear criteria
 4. Return a structured deficit report to the parent agent
@@ -159,7 +159,7 @@ At the end of the report, include a brief summary:
 - **Do not attempt to fix issues.** Report only.
 - **Do not re-run the full audit** unless the first run failed. Cache the output and work from it.
 - **Do not invoke Pkg.test().** This is not a test run.
-- **Do not start a new Julia session** if the MCP session is already running. Reuse it.
+- **Do not start a new Julia session** if a persistent Julia session (an MCP `julia_eval` session or an open `julia` REPL) is already running. Reuse it.
 - If the audit script is not found at `scripts/audit_docstrings.jl` in the julia-freshen-docstrings folder, report this as a setup error to the parent agent and stop.
 - If the specified module is not loaded in the Julia session, attempt `using ModuleName` first, then re-run the audit.
 

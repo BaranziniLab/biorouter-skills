@@ -4,14 +4,14 @@ description: "Use when the user asks about setting up docs for a Python package,
 license: Apache-2.0 AND BSD-3-Clause
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   origin: "third-party"
   upstream: "uw-ssec/savvy/plugins/scientific-python-development/skills/scientific-documentation@e1084bba4ef18cfe9ce16a459e69df1ebe5018b0"
   credit: "From savvy by UW-SSEC, University of Washington (BSD-3-Clause), packaged for Biorouter by the Baranzini Lab."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/scientific-python-development/skills/scientific-documentation, commit e1084bba4ef1), BSD-3-Clause. Changes: renamed from scientific-documentation; frontmatter rewritten for Biorouter; body text kept. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/scientific-python-development/skills/scientific-documentation, commit e1084bba4ef1), BSD-3-Clause. Changes: renamed from scientific-documentation; frontmatter rewritten for Biorouter; maintenance edits of 2026-12-01 by the Baranzini Lab: one Python 3.12 floor with current NumPy and SciPy floors, pinned GitHub Actions, uv build and publish, and a Sphinx extension list that no longer enables napoleon beside numpydoc. See LICENSE-UPSTREAM. -->
 
 # Scientific Python Documentation
 
@@ -70,15 +70,13 @@ End-to-end sequence for a new project. Run each step and verify before proceedin
 extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.autosummary",
-    "sphinx.ext.napoleon",      # NumPy/Google docstrings
     "sphinx.ext.mathjax",
     "sphinx.ext.intersphinx",
     "sphinx.ext.viewcode",
-    "numpydoc",
+    "numpydoc",                 # NumPy docstrings; do not also enable sphinx.ext.napoleon
     "myst_parser",
 ]
 html_theme = "pydata_sphinx_theme"
-napoleon_numpy_docstring = True
 autosummary_generate = True
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),

@@ -4,7 +4,7 @@ description: "Add ExplicitImports.jl checks to a Julia package and make its impo
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/freshen-explicit-imports@225ce60094c1ecb823b3cb7abf2fd390185643ef"
   upstream_licence: "MIT"

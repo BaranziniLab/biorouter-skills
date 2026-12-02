@@ -102,7 +102,7 @@ python -c "import mypackage.module"
 
 **Check**:
 1. Docstrings exist in source code
-2. Napoleon extension enabled (for NumPy-style)
+2. `numpydoc` enabled for NumPy-style docstrings (or `sphinx.ext.napoleon` if you chose it instead; never both)
 3. Correct autodoc directive syntax
 
 **Solution**:
@@ -437,7 +437,7 @@ plugins:
 
 ## Version-Specific Issues
 
-### numpy.typing not recognized (Python < 3.9)
+### numpy.typing not recognized (NumPy older than 1.20)
 
 **Problem**: `import numpy.typing` fails
 

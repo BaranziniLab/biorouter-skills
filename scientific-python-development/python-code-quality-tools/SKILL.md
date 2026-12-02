@@ -4,14 +4,14 @@ description: "Use when the user asks about setting up linting, type checking, co
 license: Apache-2.0 AND BSD-3-Clause
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   origin: "third-party"
   upstream: "uw-ssec/savvy/plugins/scientific-python-development/skills/code-quality-tools@e1084bba4ef18cfe9ce16a459e69df1ebe5018b0"
   credit: "From savvy by UW-SSEC, University of Washington (BSD-3-Clause), packaged for Biorouter by the Baranzini Lab."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/scientific-python-development/skills/code-quality-tools, commit e1084bba4ef1), BSD-3-Clause. Changes: renamed from code-quality-tools; frontmatter rewritten for Biorouter; body text kept. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from uw-ssec/savvy (plugins/scientific-python-development/skills/code-quality-tools, commit e1084bba4ef1), BSD-3-Clause. Changes: renamed from code-quality-tools; frontmatter rewritten for Biorouter; maintenance edits of 2026-12-01 by the Baranzini Lab: one Python 3.12 floor with current NumPy and SciPy floors, pinned GitHub Actions, uv build and publish, and a Sphinx extension list that no longer enables napoleon beside numpydoc. See LICENSE-UPSTREAM. -->
 
 # Code Quality Tools for Scientific Python
 
@@ -38,13 +38,14 @@ mypy --strict src/             # strict mode
 # Pre-commit
 pre-commit install              # register git hook (once per clone)
 pre-commit run --all-files      # run on whole repo
-pre-commit autoupdate           # bump hook versions
+pre-commit autoupdate           # bump hook versions (run it after copying any config below)
+pre-commit autoupdate --freeze  # same, but pin each hook to a full commit SHA
 ```
 
 ### Minimal `pyproject.toml` (scientific Python)
 ```toml
 [tool.ruff]
-target-version = "py310"
+target-version = "py312"
 line-length = 88
 
 [tool.ruff.lint]
@@ -59,7 +60,7 @@ fixable = ["ALL"]
 convention = "numpy"
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.12"
 check_untyped_defs = true
 warn_return_any = true
 show_error_codes = true
@@ -71,15 +72,17 @@ ignore_missing_imports = true
 
 ### Minimal `.pre-commit-config.yaml`
 ```yaml
+# The rev values are examples that were current on 2026-12-01. Run `pre-commit autoupdate`
+# after you copy this file; do not trust a version copied from a document.
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.6.0
+    rev: v0.17.6
     hooks:
       - id: ruff
         args: [--fix]
       - id: ruff-format
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.11.0
+    rev: v2.4.1
     hooks:
       - id: mypy
         args: [--ignore-missing-imports]
@@ -103,7 +106,7 @@ Non-obvious gotchas:
 - **MyPy `ignore_missing_imports`**: set per-module in `[[tool.mypy.overrides]]`, not globally — global ignores hide real errors in your own code.
 - **Pre-commit mypy vs CI mypy**: mypy in pre-commit runs without your installed package, so imports of your own package fail. Either pass `--ignore-missing-imports` in pre-commit args or keep mypy in CI only.
 - **Legacy code with hundreds of ruff errors**: use `ruff check --add-noqa .` to baseline all existing violations with `# noqa` comments, then enforce clean code going forward. Remove `# noqa` comments incrementally.
-- **`from __future__ import annotations`**: required as the first import for any file using forward references or `X | Y` union syntax on Python < 3.10.
+- **`from __future__ import annotations`**: not needed at the 3.12 floor these templates use. Add it as the first import only if your package supports an older Python and a file uses `X | Y` unions or forward references.
 
 ---
 
