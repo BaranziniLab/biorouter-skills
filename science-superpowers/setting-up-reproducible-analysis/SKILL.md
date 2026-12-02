@@ -4,13 +4,15 @@ description: "Use when starting analysis work that needs isolation, or before ex
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "K-Dense-AI/science-superpowers/skills/setting-up-reproducible-analysis@0374bdf82c2372bdf1667e3c762146c3a29215f5"
-  upstream_licence: "MIT"
+  credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/science-superpowers (skills/setting-up-reproducible-analysis, commit 0374bdf82c23), MIT. Changes: dispatcher and subagent-orchestration skills dropped; references to them and Claude Code tool names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- 1.1.0: the Python environment steps use uv, and the references to a Claude Code worktree tool are removed. Biorouter's own change, no new upstream text. -->
 
 # Setting Up a Reproducible Analysis
 
@@ -48,9 +50,9 @@ Honor any declared preference. If declined, work in place and continue to Step 2
 
 ## Step 1: Create Isolated Workspace
 
-**Native tools first.** If you have a native worktree tool (`EnterWorktree`, `WorktreeCreate`, a `/worktree` command, a `--worktree` flag), use it and skip to Step 2. Using `git worktree add` when a native tool exists creates phantom state the harness can't manage.
+**Your own tools first.** If this session's tool list or the application you are running in offers a worktree command or flag, use it and skip to Step 2. Using `git worktree add` by hand when the application already manages worktrees creates state it cannot track.
 
-**Git fallback** (only if no native tool):
+**Git fallback** (only if no such tool exists):
 
 ```bash
 # Prefer an existing .worktrees/ (must be git-ignored), else default to it
@@ -66,16 +68,17 @@ If `git worktree add` fails with a sandbox permission error, tell your human par
 A reproducible result needs a pinned environment. Detect and set one up:
 
 ```bash
-# Python
+# Python: uv, with a project-local .venv (install uv first if it is missing: https://docs.astral.sh/uv/)
 if [ -f environment.yml ]; then conda env create -f environment.yml || conda env update -f environment.yml; fi
-if [ -f requirements.txt ]; then python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt; fi
-if [ -f pyproject.toml ]; then python -m venv .venv && . .venv/bin/activate && pip install -e .; fi
+if [ -f uv.lock ]; then uv sync --frozen; fi
+if [ ! -f uv.lock ] && [ -f pyproject.toml ]; then uv venv .venv && uv pip install --python .venv/bin/python -e .; fi
+if [ ! -f uv.lock ] && [ ! -f pyproject.toml ] && [ -f requirements.txt ]; then uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt; fi
 
 # R
 if [ -f renv.lock ]; then Rscript -e 'renv::restore()'; fi
 ```
 
-**If no environment file exists, create one** and record exact versions (a lockfile, `pip freeze > requirements.txt`, `conda env export`, or `renv::snapshot()`). Record the language runtime version too. An analysis run against unpinned dependencies is not reproducible.
+**If no environment file exists, create one** and record exact versions (a `uv.lock` from `uv lock`, or `uv pip freeze > requirements.txt`, `conda env export`, or `renv::snapshot()`). Record the language runtime version too. An analysis run against unpinned dependencies is not reproducible.
 
 ## Step 3: Fix Random Seeds
 
@@ -130,7 +133,7 @@ Ready to execute <topic>
 |-----------|--------|
 | Already in a linked worktree | Skip creation (Step 0) |
 | In a submodule | Treat as normal repo |
-| Native worktree tool available | Use it |
+| The application offers a worktree tool | Use it |
 | No environment file | Create one + record a lockfile |
 | Stochastic step | Use the recorded global seed |
 | Need to transform raw data | Write a new derived artifact; never edit raw |
@@ -143,7 +146,7 @@ Ready to execute <topic>
 - Leave seeds unset for anything stochastic
 - Edit raw data in place
 - Skip the baseline reproducibility check
-- Use `git worktree add` when a native worktree tool exists
+- Use `git worktree add` by hand when the application offers its own worktree tool
 
 **Always:**
 - Detect existing isolation first
