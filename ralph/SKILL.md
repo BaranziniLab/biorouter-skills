@@ -5,8 +5,10 @@ license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
   version: "1.2.0"
-  origin: adapted
+  origin: "adapted"
   upstream: "snarktank/ralph@6c53cb0b831ebe8739c6a003e22af14902d8b0b5"
+  credit: "Adapted from ralph by snarktank (MIT) and 2 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from snarktank/ralph (Ryan Carson, MIT; licence text in LICENSE-UPSTREAM), itself based on Geoffrey Huntley's Ralph pattern (https://ghuntley.com/ralph). -->
@@ -167,11 +169,14 @@ Take a PRD (the file from Phase 1, or a markdown / pasted PRD the user already h
       ],
       "priority": 1,
       "passes": false,
+      "blocked": false,
       "notes": ""
     }
   ]
 }
 ```
+
+`blocked` is `false` until a person is needed to unblock the story (see [`agent-instructions.md`](agent-instructions.md), "Blocked stories"). `passes` and `blocked` are never both useful: a story that passes is done.
 
 ## Story Size: The Number One Rule
 
@@ -218,6 +223,18 @@ Each criterion must be something the agent can CHECK.
 - "Good UX"
 - "Handles edge cases"
 
+### Research stories
+
+For analysis and data work, "tests pass" is not enough, and "the result looks right" cannot be checked. Write criteria a later reader can verify on invented or public data:
+
+- "Running `scripts/summarise.py` on `fixtures/synthetic.csv` writes `out/summary.csv` with the columns `group`, `n`, `mean`"
+- "The mean of group A on the synthetic fixture equals 4.2 within 1e-6"
+- "Two runs with the same seed write byte-identical files (same SHA-256)"
+- "The script exits with a message, and writes no output, when the input has a missing column"
+- "No output file contains an identifier column"
+
+A criterion is a deliverable carried out as specified, never a particular scientific result. Do not write "p is below 0.05" or "the effect is positive" as acceptance criteria, because a story could then pass only by changing the analysis until the result appears. Real patient or participant data stays out of the loop: stories run on fixtures, and the person runs the real data by hand.
+
 ### Always add as final criterion
 ```
 "Typecheck passes"
@@ -240,9 +257,10 @@ Frontend stories are NOT complete until visually verified.
 1. Each user story in the PRD becomes one JSON entry
 2. IDs are sequential — `US-001`, `US-002`, …
 3. `priority` reflects dependency order, then document order
-4. All stories start with `passes: false` and empty `notes`
+4. All stories start with `passes: false`, `blocked: false` and empty `notes`
 5. `branchName` is derived from the feature name, kebab-case, prefixed `ralph/`
-6. Always append `"Typecheck passes"` to every story's acceptance criteria
+6. Always append `"Typecheck passes"` to every story's acceptance criteria (for a project with no type checker, use the project's own check, such as `"Lint passes"`)
+7. Every story starts with `blocked: false`
 
 ## Splitting Large PRDs
 
@@ -367,11 +385,37 @@ Before writing a new `prd.json`, check if there is an existing one from a differ
 Once `prd.json` is in place, point Ralph at it with the prompt in [`agent-instructions.md`](agent-instructions.md). Each iteration:
 
 1. Reads `prd.json` and `progress.txt`
-2. Picks the highest-priority `passes: false` story
-3. Implements, runs quality checks, commits
-4. Marks `passes: true` and appends to `progress.txt`
+2. Picks the highest-priority story with `passes: false` that is not blocked
+3. Implements, runs quality checks, commits only the files it changed
+4. Marks `passes: true` with evidence a later reader can check, and appends a summary to `progress.txt`
 
-Ralph stops automatically when every story is `passes: true`.
+The loop stops when every story is `passes: true` or `blocked: true`, when an iteration meets a refusal, or when the same story fails for the same reason three iterations running.
+
+## A loop in Biorouter
+
+An iteration is one fresh run with no memory except `prd.json`, `progress.txt` and `AGENTS.md`. Two ways to run it:
+
+**In the chat.** Ask Biorouter to work through the stories, one at a time, with the Ralph prompt. It is the simplest route and keeps everything in the chat's privacy tier and permission mode. Nothing leaves the chat, and each approval the mode asks for still appears.
+
+**In your own terminal.** For many unattended iterations, you can run the loop yourself, with a cap and the status helper:
+
+```bash
+SKILL_DIR=path/to/ralph        # the folder this skill was installed into
+for i in $(seq 1 20); do       # a hard cap on iterations
+  python3 -I "$SKILL_DIR/scripts/prd_status.py" prd.json; status=$?
+  [ "$status" -eq 0 ] || break
+  biorouter run -i "$SKILL_DIR/agent-instructions.md" --max-turns 60 || break
+done
+echo "stopped at iteration $i, helper status $status (10 finished, 11 only blocked stories left)"
+```
+
+`prd_status.py` prints the next story and exits 0, exits 10 when every story passes and 11 when only blocked stories remain, and exits 2 on a file it cannot read. The loop runs in the model and permission mode you started `biorouter run` with, so start it yourself, in your own terminal, with the model you chose. An agent should not start it from a chat's shell, because a run started that way is a new process outside the chat's privacy checks.
+
+Always cap the iterations. After a restart of the computer, the loop stays stopped until you start it again. It never pushes: you review the branch and push it yourself. Read any change to an `AGENTS.md` file before you start the next iteration.
+
+# Where the stop rules come from
+
+The blocked state, the no-progress check and the refusal stop are adapted from the goal continuation prompt of OpenAI Codex (Apache-2.0) and the goal-loop prompts of opencode (MIT), reworded for Biorouter. See `LICENSE-UPSTREAM`.
 
 # Related skills
 
