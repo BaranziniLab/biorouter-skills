@@ -18,7 +18,7 @@ Before reading an `.h5ad` or other HDF5 file you did not create, run the shared 
 | hashing-demultiplexing | Assign pooled hashed cells to their sample of origin and call cross-sample doublets from HTO counts (HTODemux, hashsolo, demuxEM, GMM-Demux) |
 | batch-integration | Integrate batches with Harmony, scVI/scANVI, Seurat, fastMNN, Scanorama, or BBKNN; method choice by design, over-correction diagnosis, and scIB scoring without metric gaming |
 | clustering | Graph-based clustering and dimensionality reduction; Leiden vs Louvain, sweeping and validating resolution, and why post-clustering marker p-values are not inference |
-| markers-annotation | Cluster marker detection and manual cell-type labeling; marker ranking vs pseudobulk condition DE, with the double-dipping caveat |
+| markers-annotation | Cluster marker detection and cell-type labeling; marker ranking vs pseudobulk condition DE, with the double-dipping caveat; evidence-graded and whole-object labelling; three-view subcluster markers and macrophage and T-cell program libraries |
 | cell-annotation | Automated reference-based label transfer with CellTypist, SingleR, Azimuth, scANVI, scmap; rejection thresholds and novel-vs-artifact triage |
 | reference-mapping | Embedding-based atlas mapping and label transfer (scArches, scANVI, Symphony, scPoli, popV) with out-of-distribution gating; moved from machine-learning |
 | cnv-inference | Infer large-scale CNVs from tumor scRNA-seq to separate malignant from normal cells and call subclones (inferCNV, copyKAT, Numbat, SCEVAN) |

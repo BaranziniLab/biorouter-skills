@@ -1,15 +1,15 @@
 ---
 name: single-cell-markers-annotation
-description: Detect cluster marker genes and assign manual cell type labels in single-cell RNA-seq using Scanpy (Python) and Seurat (R). Use when finding genes that distinguish clusters, ranking markers for annotation, scoring gene signatures, hand-labeling clusters, or deciding between Wilcoxon marker ranking and pseudobulk condition DE.
+description: Detect cluster marker genes and assign cell type labels in single-cell RNA-seq using Scanpy (Python) and Seurat (R). Use when finding genes that distinguish clusters, ranking markers for annotation, scoring gene signatures, hand-labeling clusters, checking a label against evidence, labelling a whole object, naming macrophage or T-cell subclusters from marker programs, or deciding between Wilcoxon marker ranking and pseudobulk condition DE.
 license: MIT
 tool_type: mixed
 primary_tool: Seurat
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
-  origin: "third-party"
-  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  origin: "adapted"
+  credit: "Adapted from bioSkills by GPTomics (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -205,6 +205,22 @@ A marker is a conditional statement, not a property of a gene: a marker in blood
 | NaN / degenerate logFC and p-values from marker ranking | Only one cluster present, so the "vs rest" reference is empty | Marker ranking needs >=2 groups; subcluster the population or report it as a single homogeneous type |
 | "DE genes" between conditions but no gene changed per cell | Subpopulation proportions shifted (compositional confound) | Pair condition DE with single-cell/differential-abundance |
 
+## Check a label against evidence
+
+A label is a claim. Before keeping one, list what it predicts (genes that should be present, genes that should be absent), read those genes' fractions expressing inside and outside the cluster, test the leading rival, look for a second lineage in the cluster, and grade the support as strong, partial, weak or unassigned. Label every cell in the object, with `Unassigned` where no label survives, and keep the evidence table beside the labels. Steps, the evidence record and the rules for letting a language model help are in `references/active-evidence-annotation.md`. Use the provider and key already set up in Biorouter; never fetch shared keys or route requests through a relay.
+
+## Macrophage and T-cell subclusters
+
+For a myeloid or T-cell subcluster, compare it three ways (against sibling subclusters, against the rest of the object, and against cells outside the parent lineage), then match the three marker lists to a named program. Name the state by its marker program, not by M1 or M2, and keep stress, interferon and cycling programs as states with cautions.
+
+| Reference | Use it for |
+|-----------|-----------|
+| `references/subcluster-marker-views.md` and `scripts/subcluster_marker_views.py` | The three marker views for one parent population; the script runs the shared HDF5 guard on the file first |
+| `references/macrophage-programs.md` | Tumour-associated, resident-like, interferon, inflammatory, stress and monocyte-like macrophage programs, with tissue modifiers |
+| `references/t-cell-programs.md` | Naive, memory, cytotoxic, exhausted, regulatory, follicular helper, resident memory, gamma-delta and MAIT programs, with an identity gate |
+
+The program libraries are marker-gene hypotheses from published human studies. They are research aids, not diagnostic tools, and each program needs checking in the dataset at hand. Adapted from the CASSIA project's reference library (Xie and colleagues, MIT); see `LICENSE-UPSTREAM`.
+
 ## Related Skills
 
 - clustering - Cluster cells before finding markers
@@ -217,6 +233,7 @@ A marker is a conditional statement, not a property of a gene: a marker in blood
 
 ## References
 
+- Xie E, Cheng L, Shireman J, Cai Y, Liu J, Mohanty C, Dey M, Kendziorski C. CASSIA: a multi-agent large language model for automated and interpretable cell annotation. Nat Commun 2025, doi 10.1038/s41467-025-67084-x - the evidence-checking idea and the program libraries adapted here.
 - Squair et al. 2021, Nat Commun 12:5692 - cells-as-replicates inflate false positives; top DE methods aggregate to pseudobulk.
 - Crowell et al. 2020, Nat Commun 11:6077 - muscat; pseudobulk gives well-calibrated FDR for multi-sample multi-condition DS analysis.
 - Neufeld et al. 2024, Biostatistics 25(1):270-287 - count splitting / valid post-clustering inference; Poisson thinning breaks under overdispersion.
