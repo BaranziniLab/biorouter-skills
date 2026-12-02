@@ -155,48 +155,6 @@
   "baseline_violations": [
     {
       "rule": "PV9",
-      "subject": "folder:scientific-research",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-research: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-research",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-research: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:empirical-research-router",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "empirical-research-router: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:empirical-research-router",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "empirical-research-router: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:causal-identification-gates",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "causal-identification-gates: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:causal-identification-gates",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "causal-identification-gates: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:replication-package-audit",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -218,66 +176,10 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:empirical-benchmark-harness",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "empirical-benchmark-harness: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:empirical-benchmark-harness",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "empirical-benchmark-harness: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:open-science-review",
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "open-science-review: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:scientific-data-engineering",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-data-engineering: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-data-engineering",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-data-engineering: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:statistical-modeling-bayes",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "statistical-modeling-bayes: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:statistical-modeling-bayes",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "statistical-modeling-bayes: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:scientific-machine-learning",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-machine-learning: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-machine-learning",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-machine-learning: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -295,34 +197,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:neurophysiology-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "neurophysiology-analysis: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:neurophysiology-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "neurophysiology-analysis: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:quantum-scientific-computing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "quantum-scientific-computing: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:quantum-scientific-computing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "quantum-scientific-computing: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:materials-informatics",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -334,20 +208,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "materials-informatics: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:biomedical-imaging-pathology",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "biomedical-imaging-pathology: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:biomedical-imaging-pathology",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "biomedical-imaging-pathology: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -365,52 +225,10 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:econometrics-toolkit",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "econometrics-toolkit: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:econometrics-toolkit",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "econometrics-toolkit: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:taste-skill",
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "taste-skill: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:simulation-optimization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "simulation-optimization: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:simulation-optimization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "simulation-optimization: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:physical-science-computing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "physical-science-computing: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:physical-science-computing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "physical-science-computing: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -425,20 +243,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "drug-discovery-benchmarks: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:clinical-decision-support-review",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-decision-support-review: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:clinical-decision-support-review",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-decision-support-review: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -460,20 +264,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "grant-funding-strategy: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:regulatory-quality-systems",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "regulatory-quality-systems: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:regulatory-quality-systems",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "regulatory-quality-systems: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -505,20 +295,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:qualitative-thematic-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "qualitative-thematic-analysis: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:qualitative-thematic-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "qualitative-thematic-analysis: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:financial-accounting-econometrics",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -533,48 +309,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:survey-weights-complex-samples",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "survey-weights-complex-samples: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:survey-weights-complex-samples",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "survey-weights-complex-samples: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:psychometrics-sem-measurement",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "psychometrics-sem-measurement: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:psychometrics-sem-measurement",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "psychometrics-sem-measurement: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:social-science-text-as-data",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "social-science-text-as-data: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:social-science-text-as-data",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "social-science-text-as-data: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:econ-finance-data-sources",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -582,38 +316,10 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:empirical-paper-submission-rr",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "empirical-paper-submission-rr: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:empirical-paper-submission-rr",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "empirical-paper-submission-rr: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:structural-economics-theory",
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "structural-economics-theory: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:causal-heterogeneity-policy-learning",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "causal-heterogeneity-policy-learning: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:causal-heterogeneity-policy-learning",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "causal-heterogeneity-policy-learning: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -645,20 +351,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:hugging-science-resource-discovery",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "hugging-science-resource-discovery: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:hugging-science-resource-discovery",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "hugging-science-resource-discovery: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:molecular-dynamics",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -670,62 +362,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "molecular-dynamics: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:general-time-series-forecasting",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "general-time-series-forecasting: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:general-time-series-forecasting",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "general-time-series-forecasting: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:bids-neuroimaging",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "bids-neuroimaging: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:bids-neuroimaging",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "bids-neuroimaging: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:clinical-ai-modeling",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-ai-modeling: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:clinical-ai-modeling",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-ai-modeling: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:computational-fluid-dynamics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "computational-fluid-dynamics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:computational-fluid-dynamics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "computational-fluid-dynamics: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -932,20 +568,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:hookify",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "hookify: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:hookify",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "hookify: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:code-modernization",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -1020,20 +642,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "alignment: structural-alignment/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component structural-alignment says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:alignment",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "alignment: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:alignment",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "alignment: front matter credits differ from the catalog in alignment-io/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), alignment-trimming/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), msa-parsing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), msa-statistics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), multiple-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), pairwise-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), structural-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -1183,27 +791,6 @@
       "note": "alternative-splicing: splicing-quantification/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component splicing-quantification says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:alternative-splicing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "alternative-splicing: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:alternative-splicing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "alternative-splicing: front matter credits differ from the catalog in differential-splicing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), isoform-switching/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), long-read-splicing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), outlier-splicing-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), sashimi-plots/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), single-cell-splicing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), splice-variant-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), splicing-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), splicing-quantification/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:atac-seq:allele-specific-accessibility/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "atac-seq: allele-specific-accessibility/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component allele-specific-accessibility says \"MIT\""
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:atac-seq:atac-peak-calling/SKILL.md",
       "wp": "PROV-S4",
@@ -1230,13 +817,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "atac-seq: consensus-peakset/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component consensus-peakset says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:atac-seq:deep-learning-atac/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "atac-seq: deep-learning-atac/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component deep-learning-atac says \"MIT\""
     },
     {
       "rule": "PV8",
@@ -1279,20 +859,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "atac-seq: single-cell-atac/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component single-cell-atac says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:atac-seq",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "atac-seq: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:atac-seq",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "atac-seq: front matter credits differ from the catalog in allele-specific-accessibility/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), atac-peak-calling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), atac-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), co-accessibility/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), consensus-peakset/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), deep-learning-atac/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), differential-accessibility/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), enhancer-gene-linking/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), footprinting/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), motif-deviation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), nucleosome-positioning/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), single-cell-atac/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -1370,20 +936,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "causal-genomics: transcriptome-wide-association/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component transcriptome-wide-association says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:causal-genomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "causal-genomics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:causal-genomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "causal-genomics: front matter credits differ from the catalog in colocalization-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), effector-gene-prioritization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), fine-mapping/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), genetic-correlation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), genomic-sem/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), heritability-partitioning/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), mediation-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), mendelian-randomization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), pleiotropy-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), proteome-mr-drug-target/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), transcriptome-wide-association/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -1520,13 +1072,6 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:chip-seq:allele-specific-binding/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chip-seq: allele-specific-binding/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component allele-specific-binding says \"MIT\""
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:chip-seq:chip-deep-learning/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -1601,146 +1146,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "chip-seq: super-enhancers/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component super-enhancers says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:chip-seq",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chip-seq: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:chip-seq",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chip-seq: front matter credits differ from the catalog in allele-specific-binding/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), chip-deep-learning/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), chipseq-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), chipseq-visualization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), chromatin-state-segmentation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), cut-and-run-tag/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), differential-binding/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), motif-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), peak-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), peak-calling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), spike-in-normalization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), super-enhancers/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:adaptive-designs/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: adaptive-designs/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component adaptive-designs says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:analyze-stats/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: analyze-stats/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component analyze-stats says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:bayesian-trials/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: bayesian-trials/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component bayesian-trials says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:calc-sample-size/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: calc-sample-size/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component calc-sample-size says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:categorical-tests/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: categorical-tests/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component categorical-tests says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:cdisc-data-handling/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: cdisc-data-handling/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component cdisc-data-handling says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:effect-measures/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: effect-measures/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component effect-measures says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:logistic-regression/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: logistic-regression/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component logistic-regression says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:make-figures/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: make-figures/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component make-figures says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:missing-data-sensitivity/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: missing-data-sensitivity/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component missing-data-sensitivity says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:multiplicity-graphical/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: multiplicity-graphical/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component multiplicity-graphical says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:power-and-sample-size/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: power-and-sample-size/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component power-and-sample-size says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:subgroup-analysis/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: subgroup-analysis/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component subgroup-analysis says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:survival-analysis/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: survival-analysis/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component survival-analysis says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-biostatistics:trial-reporting/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: trial-reporting/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component trial-reporting says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:clinical-biostatistics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:clinical-biostatistics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-biostatistics: front matter credits differ from the catalog in adaptive-designs/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), analyze-stats/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), bayesian-trials/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), calc-sample-size/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), categorical-tests/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), cdisc-data-handling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), effect-measures/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), logistic-regression/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), make-figures/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), missing-data-sensitivity/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), multiplicity-graphical/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), power-and-sample-size/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), subgroup-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), survival-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), trial-reporting/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:clinical-databases:acmg-classification/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-databases: acmg-classification/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component acmg-classification says \"MIT\""
     },
     {
       "rule": "PV8",
@@ -1820,20 +1225,6 @@
       "note": "clinical-databases: variant-prioritization/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component variant-prioritization says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:clinical-databases",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-databases: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:clinical-databases",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clinical-databases: front matter credits differ from the catalog in acmg-classification/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), clinvar-lookup/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), dbsnp-queries/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), gnomad-frequencies/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), hla-typing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), msi-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), myvariant-queries/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), pharmacogenomics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), polygenic-risk/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), somatic-signatures/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), tumor-mutational-burden/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), variant-prioritization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:clip-seq:ago-clip-mirna-targets/SKILL.md",
       "wp": "PROV-S4",
@@ -1905,31 +1296,10 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:clip-seq:m6a-clip/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clip-seq: m6a-clip/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component m6a-clip says \"MIT\""
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:clip-seq:stamp-antibody-free/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "clip-seq: stamp-antibody-free/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component stamp-antibody-free says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:clip-seq",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clip-seq: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:clip-seq",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "clip-seq: front matter credits differ from the catalog in ago-clip-mirna-targets/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), binding-site-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), clip-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), clip-deep-learning/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), clip-motif-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), clip-peak-calling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), clip-preprocessing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), clip-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), crosslink-site-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), differential-clip/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), m6a-clip/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), stamp-antibody-free/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -2021,20 +1391,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "comparative-genomics: whole-genome-duplication/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component whole-genome-duplication says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:comparative-genomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "comparative-genomics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:comparative-genomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "comparative-genomics: front matter credits differ from the catalog in ancestral-reconstruction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), comparative-annotation-projection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), gene-family-evolution/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), gene-tree-species-tree-reconciliation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), genome-distance-and-species-delineation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), hgt-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), introgression-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), ortholog-inference/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), pangenome-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), positive-selection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), synteny-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), whole-genome-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), whole-genome-duplication/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -2164,13 +1520,6 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:crispr-screens:crispresso-editing/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "crispr-screens: crispresso-editing/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component crispresso-editing says \"MIT\""
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:crispr-screens:drugz-chemogenomic/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -2231,20 +1580,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "crispr-screens: screen-qc/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component screen-qc says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:crispr-screens",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "crispr-screens: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:crispr-screens",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "crispr-screens: front matter credits differ from the catalog in bagel-essentiality/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), base-editing-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), batch-correction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), combinatorial-screens/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), copy-number-correction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), crispresso-editing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), drugz-chemogenomic/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), hit-calling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), in-vivo-screens/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), jacks-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), library-design/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), mageck-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), perturb-seq-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), prime-editing-screens/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), screen-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -2373,153 +1708,6 @@
       "note": "data-visualization: volcano-and-ma-plots/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component volcano-and-ma-plots says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:data-visualization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "data-visualization: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:data-visualization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "data-visualization: front matter credits differ from the catalog in circos-plots/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), color-palettes/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), dimensionality-reduction-plots/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), distribution-plots/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), flow-and-transition-plots/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), forest-funnel-plots/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), genome-tracks/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), heatmaps-clustering/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), interactive-visualization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), lollipop-protein-maps/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), manhattan-qq-locuszoom/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), multipanel-figures/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), network-visualization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), oncoprint-mutation-matrices/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), sequence-logos/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), statistical-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), upset-plots/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), volcano-and-ma-plots/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:batch-downloads/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: batch-downloads/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component batch-downloads says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:biomart-queries/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: biomart-queries/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component biomart-queries says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:blast-searches/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: blast-searches/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component blast-searches says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:ensembl-rest/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: ensembl-rest/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component ensembl-rest says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:entrez-fetch/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: entrez-fetch/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component entrez-fetch says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:entrez-link/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: entrez-link/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component entrez-link says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:entrez-search/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: entrez-search/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component entrez-search says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:geo-data/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: geo-data/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component geo-data says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:interaction-databases/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: interaction-databases/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component interaction-databases says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:local-blast/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: local-blast/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component local-blast says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:ncbi-datasets-cli/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: ncbi-datasets-cli/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component ncbi-datasets-cli says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:ontology-term-resolution/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: ontology-term-resolution/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component ontology-term-resolution says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:open-literature-discovery/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: open-literature-discovery/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component open-literature-discovery says \"Apache-2.0\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:ortholog-inference/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: ortholog-inference/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component ortholog-inference says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:remote-homology/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: remote-homology/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component remote-homology says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:sra-data/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: sra-data/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component sra-data says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:database-access:uniprot-access/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: uniprot-access/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component uniprot-access says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:database-access",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:database-access",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "database-access: front matter credits differ from the catalog in batch-downloads/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), biomart-queries/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), blast-searches/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), ensembl-rest/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), entrez-fetch/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), entrez-link/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), entrez-search/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), geo-data/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), interaction-databases/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), local-blast/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), ncbi-datasets-cli/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), ontology-term-resolution/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), open-literature-discovery/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), ortholog-inference/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), remote-homology/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), sra-data/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), uniprot-access/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:differential-expression:batch-correction/SKILL.md",
       "wp": "PROV-S4",
@@ -2556,31 +1744,10 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:differential-expression:pydeseq2/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "differential-expression: pydeseq2/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component pydeseq2 says \"Apache-2.0\""
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:differential-expression:timeseries-de/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "differential-expression: timeseries-de/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component timeseries-de says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:differential-expression",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "differential-expression: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:differential-expression",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "differential-expression: front matter credits differ from the catalog in batch-correction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), de-results/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), de-visualization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), deseq2-basics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), edger-basics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), pydeseq2/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), timeseries-de/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -2640,104 +1807,6 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:epidemiological-genomics:amr-surveillance/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epidemiological-genomics: amr-surveillance/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component amr-surveillance says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:epidemiological-genomics:pathogen-typing/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epidemiological-genomics: pathogen-typing/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component pathogen-typing says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:epidemiological-genomics:phylodynamics/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epidemiological-genomics: phylodynamics/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component phylodynamics says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:epidemiological-genomics:transmission-inference/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epidemiological-genomics: transmission-inference/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component transmission-inference says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:epidemiological-genomics:variant-surveillance/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epidemiological-genomics: variant-surveillance/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component variant-surveillance says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:epidemiological-genomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epidemiological-genomics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:epidemiological-genomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epidemiological-genomics: front matter credits differ from the catalog in amr-surveillance/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), pathogen-typing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), phylodynamics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), transmission-inference/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), variant-surveillance/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:epitranscriptomics:m6a-differential/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epitranscriptomics: m6a-differential/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component m6a-differential says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:epitranscriptomics:m6a-peak-calling/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epitranscriptomics: m6a-peak-calling/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component m6a-peak-calling says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:epitranscriptomics:m6anet-analysis/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epitranscriptomics: m6anet-analysis/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component m6anet-analysis says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:epitranscriptomics:merip-preprocessing/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epitranscriptomics: merip-preprocessing/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component merip-preprocessing says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:epitranscriptomics:modification-visualization/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epitranscriptomics: modification-visualization/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component modification-visualization says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:epitranscriptomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epitranscriptomics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:epitranscriptomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "epitranscriptomics: front matter credits differ from the catalog in m6a-differential/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), m6a-peak-calling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), m6anet-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), merip-preprocessing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), modification-visualization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:experimental-design:batch-design/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -2763,27 +1832,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "experimental-design: randomization-blocking/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component randomization-blocking says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:experimental-design:sample-size/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "experimental-design: sample-size/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component sample-size says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:experimental-design",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "experimental-design: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:experimental-design",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "experimental-design: front matter credits differ from the catalog in batch-design/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), multiple-testing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), power-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), randomization-blocking/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), sample-size/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -2819,20 +1867,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "expression-matrix: sparse-handling/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component sparse-handling says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:expression-matrix",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "expression-matrix: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:expression-matrix",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "expression-matrix: front matter credits differ from the catalog in counts-ingest/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), gene-id-mapping/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), metadata-joins/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), normalization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), sparse-handling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -3010,20 +2044,6 @@
       "note": "genome-annotation: repeat-annotation/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component repeat-annotation says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:genome-annotation",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "genome-annotation: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:genome-annotation",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "genome-annotation: front matter credits differ from the catalog in annotation-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), annotation-transfer/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), eukaryotic-gene-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), functional-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), ncrna-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), prokaryotic-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), repeat-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:genome-assembly:assembly-polishing/SKILL.md",
       "wp": "PROV-S4",
@@ -3134,20 +2154,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "genome-engineering: prime-editing-design/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component prime-editing-design says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:genome-engineering",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "genome-engineering: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:genome-engineering",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "genome-engineering: front matter credits differ from the catalog in base-editing-design/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), grna-design/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), hdr-template-design/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), off-target-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), prime-editing-design/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -3396,27 +2402,6 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:immunoinformatics:tcr-epitope-binding/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "immunoinformatics: tcr-epitope-binding/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component tcr-epitope-binding says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:immunoinformatics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "immunoinformatics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:immunoinformatics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "immunoinformatics: front matter credits differ from the catalog in epitope-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), immunogenicity-scoring/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), mhc-binding-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), mhc-class-ii-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), neoantigen-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), tcr-epitope-binding/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:liquid-biopsy:analytical-validation/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -3542,39 +2527,11 @@
       "note": "long-read-sequencing: structural-variants/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component structural-variants says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:long-read-sequencing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "long-read-sequencing: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:long-read-sequencing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "long-read-sequencing: front matter credits differ from the catalog in basecalling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), clair3-variants/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), haplotype-phasing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), isoseq-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), long-read-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), long-read-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), medaka-polishing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), nanopore-methylation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), structural-variants/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:machine-learning:atlas-mapping/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "machine-learning: atlas-mapping/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component atlas-mapping says \"MIT\""
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:machine-learning:biomarker-discovery/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "machine-learning: biomarker-discovery/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component biomarker-discovery says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:machine-learning:causal-ml-dml/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "machine-learning: causal-ml-dml/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component causal-ml-dml says \"Apache-2.0\""
     },
     {
       "rule": "PV8",
@@ -3596,20 +2553,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "machine-learning: survival-analysis/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component survival-analysis says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:machine-learning",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "machine-learning: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:machine-learning",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "machine-learning: front matter credits differ from the catalog in atlas-mapping/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), biomarker-discovery/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), causal-ml-dml/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), model-validation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), omics-classifiers/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), prediction-explanation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), survival-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -3745,20 +2688,6 @@
       "note": "metagenomics: strain-tracking/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component strain-tracking says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:metagenomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "metagenomics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:metagenomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "metagenomics: front matter credits differ from the catalog in abundance-estimation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), amr-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), contamination-controls/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), functional-profiling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), kraken-classification/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), metagenome-visualization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), metaphlan-profiling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), strain-tracking/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:methylation-analysis:array-preprocessing/SKILL.md",
       "wp": "PROV-S4",
@@ -3883,20 +2812,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "microbiome: taxonomy-assignment/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component taxonomy-assignment says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:microbiome",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "microbiome: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:microbiome",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "microbiome: front matter credits differ from the catalog in amplicon-processing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), differential-abundance/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), diversity-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), functional-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), qiime2-workflow/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), taxonomy-assignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -4100,20 +3015,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "phylogenetics: tree-visualization/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component tree-visualization says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:phylogenetics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "phylogenetics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:phylogenetics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "phylogenetics: front matter credits differ from the catalog in bayesian-inference/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), distance-calculations/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), divergence-dating/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), modern-tree-inference/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), species-trees/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), tree-io/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), tree-manipulation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), tree-visualization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -4326,20 +3227,6 @@
       "note": "read-alignment: star-alignment/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component star-alignment says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:read-alignment",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "read-alignment: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:read-alignment",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "read-alignment: front matter credits differ from the catalog in bowtie2-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), bwa-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), hisat2-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), star-alignment/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:read-qc:adapter-trimming/SKILL.md",
       "wp": "PROV-S4",
@@ -4401,90 +3288,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "read-qc: front matter credits differ from the catalog in adapter-trimming/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), contamination-screening/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), fastp-workflow/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), quality-filtering/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), quality-reports/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), rnaseq-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), umi-processing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:automated-qc-reports/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: automated-qc-reports/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component automated-qc-reports says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:figure-export/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: figure-export/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component figure-export says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:jupyter-notebook/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: jupyter-notebook/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component jupyter-notebook says \"Apache-2.0\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:jupyter-reports/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: jupyter-reports/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component jupyter-reports says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:jupyter-to-marimo/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: jupyter-to-marimo/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component jupyter-to-marimo says \"Apache-2.0\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:marimo-notebook/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: marimo-notebook/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component marimo-notebook says \"Apache-2.0\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:publication-tables/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: publication-tables/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component publication-tables says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:quarto-authoring/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: quarto-authoring/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component quarto-authoring says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:quarto-reports/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: quarto-reports/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component quarto-reports says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:reporting:rmarkdown-reports/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: rmarkdown-reports/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component rmarkdown-reports says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:reporting",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:reporting",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "reporting: front matter credits differ from the catalog in automated-qc-reports/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), figure-export/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), jupyter-notebook/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), jupyter-reports/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), jupyter-to-marimo/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), marimo-notebook/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), publication-tables/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), quarto-authoring/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), quarto-reports/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), rmarkdown-reports/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -4600,38 +3403,10 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:rna-quantification:count-matrix-qc/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "rna-quantification: count-matrix-qc/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component count-matrix-qc says \"MIT\""
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:rna-quantification:featurecounts-counting/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "rna-quantification: featurecounts-counting/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component featurecounts-counting says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:rna-quantification:tximport-workflow/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "rna-quantification: tximport-workflow/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component tximport-workflow says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:rna-quantification",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "rna-quantification: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:rna-quantification",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "rna-quantification: front matter credits differ from the catalog in alignment-free-quant/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), count-matrix-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), featurecounts-counting/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), tximport-workflow/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -4921,20 +3696,6 @@
       "note": "single-cell: trajectory-inference/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component trajectory-inference says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:single-cell",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "single-cell: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:single-cell",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "single-cell: front matter credits differ from the catalog in batch-integration/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), cell-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), cell-communication/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), clustering/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), cnv-inference/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), data-io/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), differential-abundance/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), doublet-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), hashing-demultiplexing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), lineage-tracing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), markers-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), metabolite-communication/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), multimodal-integration/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), preprocessing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), trajectory-inference/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:small-rna-seq:differential-mirna/SKILL.md",
       "wp": "PROV-S4",
@@ -5090,97 +3851,6 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:alphafold-predictions/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: alphafold-predictions/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component alphafold-predictions says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:binding-site-detection/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: binding-site-detection/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component binding-site-detection says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:geometric-analysis/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: geometric-analysis/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component geometric-analysis says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:interface-analysis/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: interface-analysis/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component interface-analysis says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:modern-structure-prediction/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: modern-structure-prediction/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component modern-structure-prediction says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:protein-language-models/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: protein-language-models/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component protein-language-models says \"Apache-2.0\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:structure-io/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: structure-io/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component structure-io says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:structure-modification/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: structure-modification/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component structure-modification says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:structure-navigation/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: structure-navigation/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component structure-navigation says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:structure-preparation/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: structure-preparation/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component structure-preparation says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:structural-biology:structure-validation/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: structure-validation/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component structure-validation says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:structural-biology",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:structural-biology",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "structural-biology: front matter credits differ from the catalog in alphafold-predictions/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), binding-site-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), geometric-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), interface-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), modern-structure-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), protein-language-models/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), structure-io/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), structure-modification/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), structure-navigation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), structure-preparation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), structure-validation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:systems-biology:community-metabolic-modeling/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -5278,20 +3948,6 @@
       "note": "tcr-bcr-analysis: vdjtools-analysis/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component vdjtools-analysis says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:tcr-bcr-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "tcr-bcr-analysis: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:tcr-bcr-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "tcr-bcr-analysis: front matter credits differ from the catalog in immcantation-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), mixcr-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), repertoire-visualization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), scirpy-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), specificity-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), vdjtools-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:temporal-genomics:circadian-rhythms/SKILL.md",
       "wp": "PROV-S4",
@@ -5332,27 +3988,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "temporal-genomics: trajectory-modeling/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component trajectory-modeling says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:temporal-genomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "temporal-genomics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:temporal-genomics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "temporal-genomics: front matter credits differ from the catalog in circadian-rhythms/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), differential-rhythmicity/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), periodicity-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), temporal-clustering/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), temporal-grn/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), trajectory-modeling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:variant-calling:clinical-interpretation/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "variant-calling: clinical-interpretation/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component clinical-interpretation says \"MIT\""
     },
     {
       "rule": "PV8",
@@ -5439,20 +4074,6 @@
       "note": "variant-calling: vcf-statistics/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component vcf-statistics says \"MIT\""
     },
     {
-      "rule": "PV9",
-      "subject": "folder:variant-calling",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "variant-calling: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:variant-calling",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "variant-calling: front matter credits differ from the catalog in clinical-interpretation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), consensus-sequences/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), deepvariant/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), filtering-best-practices/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), gatk-variant-calling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), joint-calling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), structural-variant-calling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), variant-annotation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), variant-calling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), variant-normalization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), vcf-basics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), vcf-manipulation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), vcf-statistics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:workflow-management:cwl-workflows/SKILL.md",
       "wp": "PROV-S4",
@@ -5486,20 +4107,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "workflow-management: wdl-workflows/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component wdl-workflows says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:workflow-management",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "workflow-management: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:workflow-management",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "workflow-management: front matter credits differ from the catalog in cwl-workflows/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), nextflow-pipelines/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), nf-core-pipelines/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), snakemake-workflows/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), targets-pipelines/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), wdl-workflows/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -5804,34 +4411,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:exploratory-data-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "exploratory-data-analysis: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:exploratory-data-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "exploratory-data-analysis: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:figure-qa",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "figure-qa: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:figure-qa",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "figure-qa: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:high-performance-r",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -5999,34 +4578,6 @@
       "note": "manuscript-peer-review: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
-      "rule": "PV9",
-      "subject": "folder:microscopy-image-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "microscopy-image-analysis: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:microscopy-image-analysis",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "microscopy-image-analysis: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:python-visualization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "python-visualization: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:python-visualization",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "python-visualization: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
       "rule": "PV8",
       "subject": "frontmatter-licence:r-package-development:r-cli/SKILL.md",
       "wp": "PROV-S4",
@@ -6186,48 +4737,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "science-superpowers: front matter credits differ from the catalog in designing-the-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), establishing-feasibility-first/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), executing-analysis/SKILL.md (metadata.credit, metadata.curated_by), framing-research-questions/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), investigating-anomalous-results/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), preregistering-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), receiving-critical-review/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), reporting-and-archiving-findings/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), requesting-red-team-review/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), setting-up-reproducible-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), surveying-prior-work/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), verifying-results-before-claiming/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:scientific-manuscript-writing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-manuscript-writing: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-manuscript-writing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-manuscript-writing: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:scientific-problem-selection",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-problem-selection: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-problem-selection",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-problem-selection: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:scientific-prose-review",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-prose-review: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:scientific-prose-review",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "scientific-prose-review: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
