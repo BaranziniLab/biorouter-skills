@@ -1,5 +1,10 @@
 # Review and execution scope — 2026-10-01
 
+> **Upstream verification record.** This file is K-Dense's record of how the upstream uncertainty and units skill was
+> checked at the commit this guide was taken from. It describes their environment and dates, not
+> checks run by Biorouter, and it is kept so the provenance of the neighbouring guides is
+> visible. Biorouter's own changes are listed in `PROVENANCE.md`.
+
 This skill targets Pint 0.26.1, uncertainties 3.2.3, NumPy 2.5.3 and SciPy 1.18.1,
 executed together on Python 3.13.3 in an isolated environment. Pint now requires
 Python 3.12+ and NumPy 2+. Core local workflows require no credentials or service API.

@@ -1,5 +1,10 @@
 # Astropy review and verification
 
+> **Upstream verification record.** This file is K-Dense's record of how the upstream Astropy skill was
+> checked at the commit this guide was taken from. It describes their environment and dates, not
+> checks run by Biorouter, and it is kept so the provenance of the neighbouring guides is
+> visible. Biorouter's own changes are listed in `PROVENANCE.md`.
+
 Reviewed 2026-09-30 against official stable **Astropy 8.0.1** documentation,
 release notes, PyPI metadata and installed 8.0.1 source. Python 3.11+ and NumPy
 2+ are required. The installed test stack used NumPy 2.5.1 and SciPy 1.18.1.
