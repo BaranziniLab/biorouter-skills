@@ -76,7 +76,7 @@ agreement for anything beyond a small test.
 - Run simulations with the Developer shell in an environment pinned to the versions each guide
   names (Qiskit, Cirq, PennyLane and QuTiP pin different NumPy and Python ranges; separate
   environments avoid conflicts).
-- Large classical simulations can run on Wynton through `ucsf-hpc`. Qiskit Aer has a GPU build;
+- Large classical simulations can run on UCSF CoreHPC (CHPC) through `ucsf-hpc`. Qiskit Aer has a GPU build;
   the general method for moving and benchmarking work on a GPU is in `gpu-compute-optimization`.
 - Units, constants and symbolic derivations around a model go through `physical-science-computing`.
 

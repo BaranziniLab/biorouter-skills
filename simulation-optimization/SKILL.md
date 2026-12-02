@@ -7,7 +7,7 @@ metadata:
   version: "1.2.0"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/simpy, skills/pymoo); wanshuiyin/Auto-claude-code-research-in-sleep@da5ccc2a6bdf560631c0236c4902797a5a30c37a (skills/dse-loop)"
-  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT, Apache-2.0) and 1 more."
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT, Apache-2.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -112,7 +112,7 @@ validators:
 | `references/simpy/scripts/validate_simulation_config.py`, `references/pymoo/scripts/multi_objective_example.py` | SimPy and pymoo checks and examples |
 
 Each script has a `selftest` command and prints its usage with no arguments. Many replications
-or expensive evaluations parallelise well on Wynton through `ucsf-hpc`. Results and fronts go
+or expensive evaluations parallelise well on UCSF CoreHPC (CHPC) through `ucsf-hpc`. Results and fronts go
 through `python-visualization`. A sweep or an optimisation run starts only after the person
 has approved the plan: the command, the parameters and ranges, the data, the budget and
 where outputs go.

@@ -82,7 +82,7 @@ section (`references/imaging-data-commons/references/licensing_and_citation.md`)
   needs are native dependencies, so check the guide's installation section first. PathML itself
   is GPL-2.0 licensed, which matters if the project will redistribute code that imports it.
 - Large tile datasets and their storage layout: `scientific-data-engineering`; GPU inference on
-  Wynton: `ucsf-hpc`.
+  UCSF CoreHPC (CHPC): `ucsf-hpc`.
 
 ## Guides in this skill
 

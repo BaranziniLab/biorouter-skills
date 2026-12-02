@@ -1,12 +1,14 @@
 ---
 name: gpu-compute-optimization
-description: Make scientific Python faster on NVIDIA GPUs and prove the result is still correct, choosing the least disruptive layer (CuPy, cuDF, cuML, cuGraph, cuVS, cuCIM, KvikIO, Numba-CUDA, Warp), benchmarking fairly against the CPU baseline, and running the job on Wynton GPU nodes or Modal. Use when NumPy, SciPy, pandas, scikit-learn, NetworkX or image-processing code is slow, when someone mentions CUDA, GPU memory, kernels, profiling, data transfer bottlenecks, multi-GPU work, or where to get a GPU.
+description: Make scientific Python faster on NVIDIA GPUs and prove the result is still correct, choosing the least disruptive layer (CuPy, cuDF, cuML, cuGraph, cuVS, cuCIM, KvikIO, Numba-CUDA, Warp), benchmarking fairly against the CPU baseline, and running the job on UCSF CoreHPC (CHPC) GPU nodes or Modal. Use when NumPy, SciPy, pandas, scikit-learn, NetworkX or image-processing code is slow, when someone mentions CUDA, GPU memory, kernels, profiling, data transfer bottlenecks, multi-GPU work, or where to get a GPU.
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/optimize-for-gpu)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # GPU Compute Optimization
@@ -27,7 +29,8 @@ Answer these with the person before porting anything:
    millions of rows, distance computations, graph algorithms, image filters and model training
    usually are. Branch-heavy code on small inputs usually is not.
 3. **Does the data fit in GPU memory**, or can it be streamed in chunks? Check VRAM on the
-   target GPU (46 GB on a Wynton L40S, 80 GB on an H200).
+   assigned GPU. NVIDIA rates the H200 at 141 GB per GPU. Available memory depends on the
+   allocation, so check `nvidia-smi` inside the job. [NVIDIA H200 specifications](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/supported-mig-profiles.html#h200-mig-profiles)
 4. **What is the acceptable tolerance?** GPUs often compute in a different order or in lower
    precision. Agree on a tolerance (absolute and relative) before measuring speed.
 
@@ -67,10 +70,12 @@ loading, mixed precision and batch size, covered with the training code in
 
 ## Where to run it
 
-- **Wynton (UCSF).** Use the `ucsf-hpc` skill's GPU job templates: the `gpu` partition for
+- **UCSF CoreHPC (CHPC, Slurm).** Use the `ucsf-hpc` skill's GPU job templates: the `gpu` partition for
   NVIDIA L40S (1 or 2 per node, `#SBATCH --gres=gpu:1`) and the `pod` partition for H200
-  (`#SBATCH --gres=gpu:nvidia_h200:1`, up to 8 per node). Load the CUDA module that matches the
-  installed RAPIDS or CuPy wheels.
+  (`#SBATCH --gres=gpu:nvidia_h200:1`, up to 8 per node). Check the installation guide for the
+  chosen RAPIDS or CuPy package to see whether it needs a site CUDA module. Wynton jobs use
+  [Son of Grid Engine](https://wynton.ucsf.edu/hpc/get-started/hello-world-job.html). Wynton accepts only data classified P1 or P2
+  in UCSF's protection levels (public or internal use only); higher levels such as P3 or P4 do not belong there. UCSF plans to retire Wynton by February 2027. [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed)
 - **Modal.** Run the `modal` CLI through the Developer shell: write the job as a Modal app with a
   GPU type in the function decorator, test with `modal run`, and deploy only when it works. The
   person signs in with `modal token new` themselves; never handle the token. Modal bills by GPU

@@ -96,7 +96,7 @@ critical and best-practice violation before upload to DANDI. Raw data layout and
 ## In Biorouter
 
 Run pipelines with the Developer shell in a pinned environment. Kilosort4 needs an NVIDIA GPU:
-use `ucsf-hpc` for a Wynton GPU job, and `gpu-compute-optimization` if a custom step is slow.
+use `ucsf-hpc` for a UCSF CoreHPC (CHPC) GPU job, and `gpu-compute-optimization` if a custom step is slow.
 
 ## Guides in this skill
 

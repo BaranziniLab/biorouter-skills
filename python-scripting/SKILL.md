@@ -4,9 +4,10 @@ description: "Python house style: uv for environments and packages, a project-lo
 license: Apache-2.0
 user-invocable: false
 metadata:
-  version: "1.1.0"
-  origin: lab
-  upstream: "none (lab-original)"
+  version: "1.1.1"
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Python Scripting Conventions
@@ -20,7 +21,7 @@ Always use `uv` for package management unless it is genuinely infeasible (e.g., 
 - Create virtual environments with: `uv venv .venv`
 - Install packages with: `uv pip install <pkg>`
 - Place the `.venv` inside the project or study-specific folder, never in a shared location
-- Never use `pip install` directly when `uv` is available
+- Use `uv` when it is available. Follow the installation instructions in `ucsf-hpc` for existing CoreHPC Miniforge environments, including `python -m pip` inside the activated environment.
 
 ## Comments
 

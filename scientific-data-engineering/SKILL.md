@@ -28,7 +28,7 @@ Before choosing a tool, find out (run the commands; do not guess):
    window, a spatial tile, a set of samples. The access pattern decides the layout far more than
    total size does.
 3. **Memory and compute.** RAM on the machine that will run it, cores, and whether a cluster
-   (Wynton through `ucsf-hpc`) or a GPU is available.
+   (UCSF CoreHPC (CHPC) through `ucsf-hpc`) or a GPU is available.
 
 If the data fits comfortably in memory (under about a fifth of RAM after loading) and is read
 once, plain pandas or data.table is fine. Say so and stop: the cheapest pipeline is the one you
@@ -101,7 +101,7 @@ or when the computation is arbitrary Python that Polars expressions cannot expre
 
 ## In Biorouter
 
-- Run conversions and benchmarks with the Developer shell; long jobs belong on Wynton through
+- Run conversions and benchmarks with the Developer shell; long jobs belong on UCSF CoreHPC (CHPC) through
   `ucsf-hpc`, and GPU dataframes (cuDF, cupy) through `gpu-compute-optimization`.
 - LaminDBAgent, when installed, registers and queries LaminDB artifacts as tools; this skill
   holds the method it should follow.

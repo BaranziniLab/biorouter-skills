@@ -3893,7 +3893,7 @@
         {
           "version": "1.1.1",
           "date": "2026-12-01",
-          "note": "LICENSE-UPSTREAM now carries the K-Dense repository MIT notice and states the licence K-Dense gives each adapted skill"
+          "note": "Names CoreHPC as the UCSF cluster covered by ucsf-hpc; LICENSE-UPSTREAM now carries the K-Dense repository MIT notice and states the licence K-Dense gives each adapted skill"
         }
       ],
       "work_package": "WP-16a",
@@ -5264,6 +5264,11 @@
           "note": "rebuilt from template: scikit-learn, PyTorch Lightning, Transformers, PyTorch Geometric and SHAP guides adapted from K-Dense"
         },
         {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "Names CoreHPC as the UCSF cluster covered by ucsf-hpc."
+        },
+        {
           "version": "1.2.0",
           "date": "2026-12-01",
           "note": "LICENSE-UPSTREAM now carries the K-Dense repository MIT notice and states the licence K-Dense gives each adapted skill; Adds benchmark and ablation discipline (null models, positive controls, baseline reproduction, held-out budget, experiment-loop gates, seed variance), a guide and script for comparing runs with paired intervals, and an embedding anisotropy check with a runnable script and invented demo data."
@@ -5827,7 +5832,7 @@
         {
           "version": "1.1.1",
           "date": "2026-12-01",
-          "note": "Loads curation models only from a private copy of a local folder checked in the same step against a recorded SHA-256 manifest whose own SHA-256 is pinned, with the object types that check returns; no trust_model=True or Hugging Face repository ids"
+          "note": "Names CoreHPC as the UCSF cluster covered by ucsf-hpc; Loads curation models only from a private copy of a local folder checked in the same step against a recorded SHA-256 manifest whose own SHA-256 is pinned, with the object types that check returns; no trust_model=True or Hugging Face repository ids"
         }
       ],
       "work_package": "WP-16a",
@@ -6200,7 +6205,7 @@
         {
           "version": "1.1.1",
           "date": "2026-12-01",
-          "note": "LICENSE-UPSTREAM now carries the K-Dense repository MIT notice and states the licence K-Dense gives each adapted skill"
+          "note": "Names CoreHPC as the UCSF cluster covered by ucsf-hpc; LICENSE-UPSTREAM now carries the K-Dense repository MIT notice and states the licence K-Dense gives each adapted skill"
         }
       ],
       "work_package": "WP-16a",
@@ -6218,7 +6223,7 @@
       "kind": "skill",
       "category": "core",
       "path": "materials-informatics",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "aliases": [],
       "job": "materials.structures-and-phase-equilibria",
@@ -6410,7 +6415,7 @@
       "release": {
         "tag": "skill-materials-informatics",
         "asset": "materials-informatics.zip",
-        "sha256": "ec87c0fc416ea786aa0f27c1bb5daefd896524304919f54b6f76efb55e143951"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -6422,6 +6427,11 @@
           "version": "1.1.0",
           "date": "2026-11-22",
           "note": "rebuilt from template: pymatgen and pycalphad guides adapted from K-Dense"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "Names CoreHPC as the UCSF cluster covered by ucsf-hpc."
         }
       ],
       "work_package": "WP-16a",
@@ -6820,7 +6830,7 @@
         {
           "version": "1.1.1",
           "date": "2026-12-01",
-          "note": "LICENSE-UPSTREAM now carries the K-Dense repository MIT notice and states the licence K-Dense gives each adapted skill; the OMERO route names omero-py or the server web API instead of the retired OMEROAgent"
+          "note": "Names CoreHPC as the UCSF cluster covered by ucsf-hpc; LICENSE-UPSTREAM now carries the K-Dense repository MIT notice and states the licence K-Dense gives each adapted skill; the OMERO route names omero-py or the server web API instead of the retired OMEROAgent"
         }
       ],
       "work_package": "WP-16a",
@@ -8446,6 +8456,11 @@
           "note": "rebuilt from template: SimPy and pymoo guides adapted from K-Dense; no what-if-oracle content"
         },
         {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "Names CoreHPC as the UCSF cluster covered by ucsf-hpc."
+        },
+        {
           "version": "1.2.0",
           "date": "2026-12-01",
           "note": "LICENSE-UPSTREAM now carries the K-Dense repository MIT notice and states the licence K-Dense gives each adapted skill; adds mathematical programming with a post-solve audit, global sensitivity analysis, Bayesian and surrogate optimisation with person approval of each physical step, and a logged black-box sweep loop adapted from ARIS dse-loop; four scripts; routing rows"
@@ -9888,7 +9903,7 @@
       "kind": "skill",
       "category": "core",
       "path": "gpu-compute-optimization",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "aliases": [],
       "job": "compute.gpu-acceleration",
@@ -9907,7 +9922,7 @@
       "distinct_from": [
         {
           "id": "ucsf-hpc",
-          "boundary": "ucsf-hpc owns getting a GPU node on Wynton (SLURM partitions, modules, job scripts); this skill owns making the code fast and correct on that GPU"
+          "boundary": "ucsf-hpc covers Slurm partitions, modules and GPU job templates on UCSF CoreHPC (CHPC). This skill covers making the code fast and correct on that GPU."
         },
         {
           "id": "high-performance-r",
@@ -10013,9 +10028,34 @@
         ],
         "ideas_from": [],
         "data_and_services": [],
-        "references": [],
+        "references": [
+          {
+            "name": "UCSF CoreHPC Slurm overview",
+            "url": "https://calendar.ucsf.edu/event/introduction-to-core-hpc-9326",
+            "credit": "University of California, San Francisco",
+            "what": "Identifies CoreHPC as a Slurm site."
+          },
+          {
+            "name": "Wynton scheduler guide",
+            "url": "https://wynton.ucsf.edu/hpc/get-started/hello-world-job.html",
+            "credit": "UCSF Wynton HPC",
+            "what": "Identifies Wynton’s scheduler and its job commands."
+          },
+          {
+            "name": "NVIDIA H200 memory specifications",
+            "url": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/supported-mig-profiles.html#h200-mig-profiles",
+            "credit": "NVIDIA",
+            "what": "Lists the H200 rating and memory fractions for GPU instances."
+          },
+          {
+            "name": "UCSF Wynton transition timeline",
+            "url": "https://ars.ucsf.edu/wynton-transition-keeping-you-informed",
+            "credit": "UCSF Academic Research Services",
+            "what": "Documents the P1–P2 data restriction and February 2027 transition deadline."
+          }
+        ],
         "refused_sources": [],
-        "changes": "SKILL.md is mostly written for Biorouter (68 of its 69 lines); edited: references/optimize-for-gpu.md; 1 file renamed from its source name. Of 6371 lines taken from its sources, 6358 are kept unchanged and 13 changed; 76 lines are written for Biorouter.",
+        "changes": "SKILL.md is mostly written for Biorouter, including its CoreHPC and Wynton guidance. The adapted guide is edited and one file is renamed. The library references retain their upstream text.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -10023,7 +10063,7 @@
       "release": {
         "tag": "skill-gpu-compute-optimization",
         "asset": "gpu-compute-optimization.zip",
-        "sha256": "77e3d0891ece74a92fc88d357472871cd2f3a7c402cbf35c9f72a6fbcf9d5340"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -10035,6 +10075,11 @@
           "version": "1.1.0",
           "date": "2026-11-22",
           "note": "rebuilt from template: optimize-for-gpu guide adapted from K-Dense; names the ucsf-hpc GPU templates and the modal CLI that replaces ModalAgent"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "Distinguishes CoreHPC from Wynton and corrects the H200 memory rating."
         }
       ],
       "work_package": "WP-16a",
@@ -13528,7 +13573,7 @@
       "kind": "skill",
       "category": "core",
       "path": "python-scripting",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "aliases": [],
       "job": "python.house-style",
@@ -13578,7 +13623,7 @@
       "release": {
         "tag": "skill-python-scripting",
         "asset": "python-scripting.zip",
-        "sha256": "a68c3b9520368026044214c88ca3b767d06aeeac1a4dd38f1531d2dd78636236"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -13590,6 +13635,11 @@
           "version": "1.1.0",
           "date": "2026-11-22",
           "note": "routes packaging, testing and docs to scientific-python-development"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "Documents the package installation exception for CoreHPC Miniforge environments."
         }
       ],
       "contributors": [
@@ -14347,11 +14397,11 @@
       "kind": "skill",
       "category": "core",
       "path": "ucsf-hpc",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "aliases": [],
       "job": "compute.ucsf-chpc-cluster",
-      "summary": "SSH setup, SLURM job templates (CPU/GPU/H200), file transfer, module management, and common pitfalls for the UCSF CHPC cluster.",
+      "summary": "SSH setup, Slurm job templates (CPU/GPU/H200), file transfer, module management and common pitfalls for UCSF CoreHPC (CHPC).",
       "keywords": [
         "ucsf",
         "chpc",
@@ -14370,7 +14420,7 @@
       "distinct_from": [
         {
           "id": "gpu-compute-optimization",
-          "boundary": "covers access, SLURM templates and safe operation on UCSF CHPC; gpu-compute-optimization covers making code fast on a GPU"
+          "boundary": "ucsf-hpc covers access, Slurm templates and safe operation on UCSF CoreHPC (CHPC). gpu-compute-optimization covers making code fast on a GPU."
         },
         {
           "id": "ml-experiment-campaign",
@@ -14409,7 +14459,56 @@
         ],
         "ideas_from": [],
         "data_and_services": [],
-        "references": [],
+        "references": [
+          {
+            "name": "UCSF CoreHPC Slurm overview",
+            "url": "https://calendar.ucsf.edu/event/introduction-to-core-hpc-9326",
+            "credit": "University of California, San Francisco",
+            "what": "Identifies CoreHPC as a Slurm site."
+          },
+          {
+            "name": "Wynton scheduler guide",
+            "url": "https://wynton.ucsf.edu/hpc/get-started/hello-world-job.html",
+            "credit": "UCSF Wynton HPC",
+            "what": "Identifies Wynton’s scheduler and its job commands."
+          },
+          {
+            "name": "Slurm sbatch reference",
+            "url": "https://slurm.schedmd.com/sbatch.html",
+            "credit": "SchedMD",
+            "what": "Documents literal directives and filename substitutions."
+          },
+          {
+            "name": "NVIDIA H200 memory specifications",
+            "url": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/supported-mig-profiles.html#h200-mig-profiles",
+            "credit": "NVIDIA",
+            "what": "Lists the H200 rating and memory fractions for GPU instances."
+          },
+          {
+            "name": "PyTorch wheel indexes",
+            "url": "https://pytorch.org/get-started/previous-versions/",
+            "credit": "PyTorch",
+            "what": "Lists matching PyTorch and torchvision wheels for CUDA 12.6."
+          },
+          {
+            "name": "JAX installation guide",
+            "url": "https://docs.jax.dev/en/latest/installation.html#nvidia-gpu",
+            "credit": "JAX",
+            "what": "Documents the CUDA 12 extra, driver requirements and library lookup."
+          },
+          {
+            "name": "NGC PyTorch 25.06 release notes",
+            "url": "https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/rel-25-06.html",
+            "credit": "NVIDIA",
+            "what": "Lists the container’s CUDA version and driver compatibility guidance."
+          },
+          {
+            "name": "UCSF Wynton transition timeline",
+            "url": "https://ars.ucsf.edu/wynton-transition-keeping-you-informed",
+            "credit": "UCSF Academic Research Services",
+            "what": "Documents the P1–P2 data restriction and February 2027 transition deadline."
+          }
+        ],
         "refused_sources": [],
         "changes": null,
         "maintained_here": false
@@ -14419,7 +14518,7 @@
       "release": {
         "tag": "skill-ucsf-hpc",
         "asset": "ucsf-hpc.zip",
-        "sha256": "a0d7616e591e98ed723d141037827257828dc8d6c94c884794bd05413b7ab155"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -14431,6 +14530,11 @@
           "version": "1.1.0",
           "date": "2026-11-22",
           "note": "absorbs UCSFHPCAgent's ucsf-hpc-compute rules as section 11"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-11-30",
+          "note": "Fixes Slurm log paths and updates the scheduler, H200 memory and CUDA installation guidance."
         }
       ],
       "contributors": [

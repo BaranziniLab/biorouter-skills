@@ -4,9 +4,11 @@ description: Analyse, convert and query crystalline and inorganic materials with
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/pymatgen, skills/pycalphad)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Materials Informatics
@@ -75,7 +77,7 @@ Route elsewhere for:
 
 Run calculations with the Developer shell in an environment pinned to the guide's versions
 (pymatgen releases often change APIs). Heavy DFT post-processing or large screening runs go to
-Wynton through `ucsf-hpc`. Phase-diagram and band-structure figures go through
+UCSF CoreHPC (CHPC) through `ucsf-hpc`. Phase-diagram and band-structure figures go through
 `python-visualization` and `figure-qa`.
 
 ## Guides in this skill
