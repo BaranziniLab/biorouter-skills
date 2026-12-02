@@ -1,0 +1,38 @@
+{
+  "agreed_by_person": true,
+  "run": "R007",
+  "rules": [
+    {
+      "id": "finite-loss",
+      "type": "nonfinite",
+      "field": "loss"
+    },
+    {
+      "id": "plateau",
+      "type": "no_improvement",
+      "field": "val_loss",
+      "direction": "min",
+      "window": 4,
+      "min_delta": 0.002
+    },
+    {
+      "id": "time",
+      "type": "max_elapsed_hours",
+      "field": "elapsed_hours",
+      "limit": 6
+    },
+    {
+      "id": "budget",
+      "type": "max_value",
+      "field": "gpu_hours_used",
+      "limit": 12
+    },
+    {
+      "id": "floor",
+      "type": "min_value",
+      "field": "val_acc",
+      "limit": 0.55,
+      "after_step": 300
+    }
+  ]
+}
