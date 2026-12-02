@@ -7,6 +7,7 @@ import argparse
 
 from _capabilities import capability_for_path
 from _common import (
+    AGGREGATE_DISCLOSURE_NOTICE,
     DEFAULT_MAX_FILE_BYTES,
     DEFAULT_MAX_ROWS,
     bounded_file_limit,
@@ -21,7 +22,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
             "Compare classical and robust summaries on bounded CSV/TSV data. "
-            "The command never deletes, winsorizes, transforms, or imputes source data."
+            "The command never deletes, winsorizes, transforms, or imputes source data. "
+            f"{AGGREGATE_DISCLOSURE_NOTICE}"
         )
     )
     parser.add_argument("input", help="Local .csv or .tsv path inside --root")
@@ -58,7 +60,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--reveal-identifiers",
         action="store_true",
-        help="Emit sanitized column identifiers; values remain redacted",
+        help="Emit sanitized column identifiers in place of tokens",
     )
     parser.add_argument("--output", help="Optional local .json output path")
     parser.add_argument(

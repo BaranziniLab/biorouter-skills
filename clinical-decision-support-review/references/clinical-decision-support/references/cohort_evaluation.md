@@ -117,13 +117,15 @@ Never derive a threshold on the evaluation cohort and present it as validated wi
 The table generator implements:
 
 - a configurable minimum cell size;
-- primary suppression for small nonzero cells;
-- an additional within-row suppression when exactly one group cell is suppressed;
-- group-level suppression when denominators are too small;
+- full-table withholding when a group or cell requires suppression;
 - bounded groups and rows;
-- omission of raw values and identifiers.
+- aggregate-only input.
 
-The default threshold is a conservative operational setting, not a universal rule. The helper does not model row/column dependencies, overlapping groups, or prior releases, so its within-row suppression does not guarantee protection from reconstruction. All supplied counts must remain internally consistent even if a group is suppressed. Validation errors prevent table export. CSV labels and summaries are escaped as text for spreadsheet use. It does not address all differencing, linkage, longitudinal, geographic, genomic, or rare-combination risks. Follow an approved disclosure policy and privacy review.
+The default threshold is an operational setting. The helper withholds the table when the
+threshold calls for suppression because it cannot model dependencies between rows, columns,
+overlapping groups or prior releases. Count validation still applies to the whole input. Use
+non-identifying titles, labels and summaries. CSV escaping treats those fields as spreadsheet
+text. Follow the existing disclosure policy and privacy review for tables that pass the threshold.
 
 ## Interpretation Template
 

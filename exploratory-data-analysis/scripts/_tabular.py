@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import bisect
 import csv
 import hashlib
 import heapq
@@ -16,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from _common import (
+    AGGREGATE_DISCLOSURE_NOTICE,
     DEFAULT_MAX_ROWS,
     MAX_COLUMNS,
     MAX_FIELD_CHARS,
@@ -24,7 +26,7 @@ from _common import (
     bounded_integer,
     display_identifier,
     finite_number,
-    stable_token,
+    value_token,
 )
 
 
@@ -34,6 +36,22 @@ DISTRIBUTION_SAMPLE_SIZE = 4096
 MAX_DISTRIBUTION_COLUMNS = 64
 MAX_DISTINCT_GROUPS = 1000
 MAX_TRACKED_LEAKAGE_KEYS = 200_000
+# Disclosure floor for value-derived numeric summaries (means, spreads,
+# quantiles). A summary is withheld when it could reveal one row's value or
+# the value every row shares; see value_summary_withheld_reason.
+MIN_VALUE_SUMMARY_COUNT = 10
+VALUE_TRACKING_LIMIT = 1024
+QUANTILE_METHOD = (
+    f"Each quantile is the mean of the {MIN_VALUE_SUMMARY_COUNT} sampled values nearest its "
+    "position, reported only when those values are all equal or all different and at least "
+    f"{2 * MIN_VALUE_SUMMARY_COUNT} values were sampled; otherwise it is null."
+)
+VALUE_SUMMARY_FLOOR = (
+    f"Means, spreads and quantiles are withheld for a numeric column with fewer than "
+    f"{MIN_VALUE_SUMMARY_COUNT} values, a single repeated value, or fewer than "
+    f"{MIN_VALUE_SUMMARY_COUNT} values outside the values shared by at least "
+    f"{MIN_VALUE_SUMMARY_COUNT} rows."
+)
 
 
 @dataclass
@@ -178,20 +196,53 @@ class PrioritySample:
         return [value for _, value in self._heap]
 
 
-def _quantile(sorted_values: Sequence[float], probability: float) -> float | None:
-    if not sorted_values:
+def _window_range(
+    count: int, probability: float, width: int = MIN_VALUE_SUMMARY_COUNT
+) -> tuple[int, int] | None:
+    """The `width` sorted positions nearest a quantile, as [start, stop)."""
+
+    if count < 2 * width:
         return None
-    if len(sorted_values) == 1:
-        return float(sorted_values[0])
-    position = probability * (len(sorted_values) - 1)
-    lower = math.floor(position)
-    upper = math.ceil(position)
-    if lower == upper:
-        return float(sorted_values[lower])
-    weight = position - lower
-    return float(
-        sorted_values[lower] * (1.0 - weight) + sorted_values[upper] * weight
-    )
+    position = probability * (count - 1)
+    start = math.floor(position - (width - 1) / 2 + 0.5)
+    start = min(max(start, 0), count - width)
+    return start, start + width
+
+
+def _window_quantile(
+    sorted_values: Sequence[float],
+    probability: float,
+    *,
+    width: int = MIN_VALUE_SUMMARY_COUNT,
+) -> float | None:
+    """Mean of the `width` sorted values nearest a quantile position, or None.
+
+    No reported quantile is a single observed value. A window that mixes a
+    repeated value with others is withheld, because the shared value can be
+    known from elsewhere and its difference would reveal the rest.
+    """
+
+    bounds = _window_range(len(sorted_values), probability, width)
+    if bounds is None:
+        return None
+    window = sorted_values[bounds[0] : bounds[1]]
+    if len(set(window)) not in (1, width):
+        return None
+    return math.fsum(window) / width
+
+
+def _reveals_small_difference(
+    first: tuple[int, int], second: tuple[int, int], floor: int = MIN_VALUE_SUMMARY_COUNT
+) -> bool:
+    """True when one sorted range holds the other and they differ by 1 to floor - 1 values.
+
+    The means of two such ranges, with their sizes, reveal the sum of the
+    few values only one of them holds.
+    """
+
+    (a0, a1), (b0, b1) = first, second
+    nested = (a0 <= b0 and b1 <= a1) or (b0 <= a0 and a1 <= b1)
+    return nested and 0 < abs((a1 - a0) - (b1 - b0)) < floor
 
 
 @dataclass
@@ -206,13 +257,13 @@ class ColumnAccumulator:
     text: int = 0
     mean: float = 0.0
     m2: float = 0.0
-    minimum: float | None = None
-    maximum: float | None = None
     text_length_total: int = 0
     maximum_text_length: int = 0
     unique_tokens: set[str] = field(default_factory=set)
     unique_truncated: bool = False
     frequent_tokens: Counter[str] = field(default_factory=Counter)
+    value_counts: dict[float, int] = field(default_factory=dict)
+    untracked_numeric: int = 0
     sample: PrioritySample = field(init=False)
 
     def __post_init__(self) -> None:
@@ -229,7 +280,7 @@ class ColumnAccumulator:
         if is_missing(value, missing_tokens):
             self.missing += 1
             return
-        token = stable_token(value, kind="value")
+        token = value_token(value, kind="value")
         if len(self.unique_tokens) < 4096:
             self.unique_tokens.add(token)
         elif token not in self.unique_tokens:
@@ -253,13 +304,41 @@ class ColumnAccumulator:
         delta = number - self.mean
         self.mean += delta / self.numeric
         self.m2 += delta * (number - self.mean)
-        self.minimum = number if self.minimum is None else min(self.minimum, number)
-        self.maximum = number if self.maximum is None else max(self.maximum, number)
+        tracked = self.value_counts.get(number)
+        if tracked is not None:
+            self.value_counts[number] = tracked + 1
+        elif len(self.value_counts) < VALUE_TRACKING_LIMIT:
+            self.value_counts[number] = 1
+        else:
+            self.untracked_numeric += 1
         self.sample.add(
             number,
             row_index=row_index,
             column_index=self.column_index,
         )
+
+    def value_summary_withheld_reason(self) -> str | None:
+        """Why value-derived summaries of this column must be withheld, or None.
+
+        Values shared by at least MIN_VALUE_SUMMARY_COUNT rows are treated as
+        knowable. Every other value is rare. A mean reveals the sum of the rare
+        values once the common ones are known, so it needs at least
+        MIN_VALUE_SUMMARY_COUNT rare rows, or none and more than one common
+        value. A single repeated value would reveal every row's value.
+        """
+
+        floor = MIN_VALUE_SUMMARY_COUNT
+        if self.numeric < floor:
+            return f"fewer_than_{floor}_numeric_values"
+        rare_rows = sum(count for count in self.value_counts.values() if count < floor)
+        if self.untracked_numeric:
+            # Untracked values may be common; only a verified floor passes.
+            return None if rare_rows >= floor else "rare_values_not_verified"
+        if len(self.value_counts) == 1:
+            return "single_repeated_value"
+        if 0 < rare_rows < floor:
+            return f"fewer_than_{floor}_values_outside_common_values"
+        return None
 
     def as_report(self, *, column_id: str) -> dict[str, Any]:
         observed = self.total - self.missing
@@ -287,22 +366,30 @@ class ColumnAccumulator:
         }
         if self.numeric:
             sample = sorted(self.sample.values())
-            report["numeric_aggregates"] = {
+            withheld = self.value_summary_withheld_reason()
+            aggregates: dict[str, Any] = {
                 "count": self.numeric,
-                "mean": self.mean,
-                "sample_standard_deviation": (
-                    math.sqrt(self.m2 / (self.numeric - 1))
-                    if self.numeric > 1
-                    else None
-                ),
-                "minimum": self.minimum,
-                "q1": _quantile(sample, 0.25),
-                "median": _quantile(sample, 0.5),
-                "q3": _quantile(sample, 0.75),
-                "maximum": self.maximum,
+                "mean": None,
+                "sample_standard_deviation": None,
+                "minimum": None,
+                "q1": None,
+                "median": None,
+                "q3": None,
+                "maximum": None,
                 "quantiles_from_bounded_sample": len(sample) < self.numeric,
                 "quantile_sample_count": len(sample),
+                "value_summaries_withheld": withheld is not None,
+                "withheld_reason": withheld,
             }
+            if withheld is None:
+                aggregates["mean"] = self.mean
+                aggregates["sample_standard_deviation"] = math.sqrt(
+                    self.m2 / (self.numeric - 1)
+                )
+                aggregates["q1"] = _window_quantile(sample, 0.25)
+                aggregates["median"] = _window_quantile(sample, 0.5)
+                aggregates["q3"] = _window_quantile(sample, 0.75)
+            report["numeric_aggregates"] = aggregates
         if self.text:
             report["text_aggregates"] = {
                 "count": self.text,
@@ -327,7 +414,7 @@ def profile_table(
     missing_tokens: Iterable[str] | None = None,
     reveal_identifiers: bool = False,
 ) -> dict[str, Any]:
-    """Build a bounded aggregate profile without emitting cell values."""
+    """Build a bounded aggregate profile with suppressed extrema and small summaries."""
 
     missing = normalize_missing_tokens(missing_tokens)
     header: list[str] = []
@@ -397,6 +484,11 @@ def profile_table(
             "Dtypes are inferred from scanned text and are not a data dictionary.",
             "Quantiles use a deterministic bounded sample when numeric counts exceed the sample limit.",
             "Duplicate counts use exact hashes only until the documented tracking cap.",
+            "The minimum and maximum fields are null because exact observed numeric extrema are suppressed.",
+            VALUE_SUMMARY_FLOOR,
+            QUANTILE_METHOD,
+            "The raw-values flag describes direct cell output.",
+            AGGREGATE_DISCLOSURE_NOTICE,
         ],
     }
 
@@ -495,33 +587,70 @@ def _distribution_report(
     numeric_count: int,
     nonnumeric_count: int,
     missing_count: int,
+    withheld_reason: str | None,
 ) -> dict[str, Any]:
     ordered = sorted(values)
+    counts = {
+        "numeric_count": numeric_count,
+        "nonnumeric_count": nonnumeric_count,
+        "missing_count": missing_count,
+    }
     if not ordered:
+        return {**counts, "status": "no_finite_numeric_values_sampled"}
+    size = len(ordered)
+    if withheld_reason is None and 0 < numeric_count - size < MIN_VALUE_SUMMARY_COUNT:
+        # The column mean in the tabular profile, against this sample's mean,
+        # would reveal the sum of the few values the sample left out.
+        withheld_reason = f"sample_omits_fewer_than_{MIN_VALUE_SUMMARY_COUNT}_values"
+    if withheld_reason is not None:
         return {
-            "numeric_count": numeric_count,
-            "nonnumeric_count": nonnumeric_count,
-            "missing_count": missing_count,
-            "status": "no_finite_numeric_values_sampled",
+            **counts,
+            "status": "value_summaries_withheld",
+            "withheld_reason": withheld_reason,
         }
-    q1 = _quantile(ordered, 0.25)
-    median = _quantile(ordered, 0.5)
-    q3 = _quantile(ordered, 0.75)
-    assert q1 is not None and median is not None and q3 is not None
-    iqr = q3 - q1
-    lower_fence = q1 - 1.5 * iqr
-    upper_fence = q3 + 1.5 * iqr
-    inliers = [value for value in ordered if lower_fence <= value <= upper_fence]
-    absolute_deviations = sorted(abs(value - median) for value in ordered)
-    mad = _quantile(absolute_deviations, 0.5)
-    trim = int(len(ordered) * 0.1)
-    trimmed = ordered[trim : len(ordered) - trim] if trim and len(ordered) > 2 * trim else ordered
-    winsorized = list(ordered)
-    if trim and len(ordered) > 2 * trim:
-        low = ordered[trim]
-        high = ordered[-trim - 1]
-        winsorized = [min(max(value, low), high) for value in ordered]
+    quantiles: dict[float, float | None] = {}
+    # Every mean reported below covers a range of sorted positions; no range
+    # may hold another while differing from it by only a few values.
+    reported: list[tuple[int, int]] = [(0, size)]
+    for probability in (0.25, 0.5, 0.75):
+        quantiles[probability] = _window_quantile(ordered, probability)
+        bounds = _window_range(size, probability)
+        if quantiles[probability] is not None and bounds is not None:
+            reported.append(bounds)
+    q1, median, q3 = quantiles[0.25], quantiles[0.5], quantiles[0.75]
+    mad = None
+    deviation_bounds = _window_range(size, 0.5)
+    if median is not None and deviation_bounds is not None:
+        deviations = sorted(abs(value - median) for value in ordered)
+        window = deviations[deviation_bounds[0] : deviation_bounds[1]]
+        zeros = sum(1 for value in window if value == 0)
+        # Values equal to a pure-window median have a known deviation of 0;
+        # a window mixing such zeros with others reveals the others' sum.
+        if zeros in (0, len(window)):
+            mad = math.fsum(window) / len(window)
+
+    def admitted(bounds: tuple[int, int]) -> bool:
+        if bounds[1] <= bounds[0]:
+            return False
+        if any(_reveals_small_difference(bounds, other) for other in reported):
+            return False
+        reported.append(bounds)
+        return True
+
+    iqr = lower_fence = upper_fence = outside = without_fence = None
+    if q1 is not None and q3 is not None:
+        iqr = q3 - q1
+        lower_fence = q1 - 1.5 * iqr
+        upper_fence = q3 + 1.5 * iqr
+        inliers = (bisect.bisect_left(ordered, lower_fence), bisect.bisect_right(ordered, upper_fence))
+        outside = size - (inliers[1] - inliers[0])
+        if admitted(inliers):
+            without_fence = statistics.fmean(ordered[inliers[0] : inliers[1]])
     raw_mean = statistics.fmean(ordered)
+    trim = int(size * 0.1)
+    trimmed_mean = None
+    if trim and admitted((trim, size - trim)):
+        trimmed_mean = statistics.fmean(ordered[trim : size - trim])
     transformed: dict[str, Any] = {
         "raw_skewness_moment": _moment_skew(ordered),
     }
@@ -536,9 +665,7 @@ def _distribution_report(
         )
         transformed["candidate"] = "signed_log1p"
     return {
-        "numeric_count": numeric_count,
-        "nonnumeric_count": nonnumeric_count,
-        "missing_count": missing_count,
+        **counts,
         "bounded_numeric_sample_count": len(ordered),
         "sample_is_bounded": len(ordered) < numeric_count,
         "location_and_scale": {
@@ -555,13 +682,15 @@ def _distribution_report(
         "outlier_sensitivity": {
             "iqr_fence_low": lower_fence,
             "iqr_fence_high": upper_fence,
-            "outside_iqr_fence_count_in_sample": len(ordered) - len(inliers),
-            "mean_without_iqr_fence_values": (
-                statistics.fmean(inliers) if inliers else None
+            "outside_iqr_fence_count_in_sample": outside,
+            "mean_without_iqr_fence_values": without_fence,
+            "ten_percent_trimmed_mean": trimmed_mean,
+            # Withheld: with the trimmed mean it reveals the sum of the two
+            # sampled values at the winsorizing boundaries.
+            "ten_percent_winsorized_mean": None,
+            "raw_minus_trimmed_mean": (
+                raw_mean - trimmed_mean if trimmed_mean is not None else None
             ),
-            "ten_percent_trimmed_mean": statistics.fmean(trimmed),
-            "ten_percent_winsorized_mean": statistics.fmean(winsorized),
-            "raw_minus_trimmed_mean": raw_mean - statistics.fmean(trimmed),
             "values_were_not_deleted_or_modified": True,
         },
         "transformation_sensitivity": {
@@ -641,6 +770,11 @@ def audit_distributions(
             numeric_count=accumulator.numeric,
             nonnumeric_count=accumulator.text,
             missing_count=accumulator.missing,
+            withheld_reason=(
+                accumulator.value_summary_withheld_reason()
+                if accumulator.numeric
+                else None
+            ),
         )
         if accumulator.numeric:
             reports.append({"column_id": column_id, **report})
@@ -656,6 +790,20 @@ def audit_distributions(
             "Transformation comparisons are exploratory diagnostics, not automatic recommendations.",
             "No hypothesis tests, p-values, imputations, or causal claims are produced.",
             "If later tests are run, define the hypothesis family and multiplicity procedure first.",
+            VALUE_SUMMARY_FLOOR,
+            QUANTILE_METHOD,
+            (
+                f"The median absolute deviation is the mean of the {MIN_VALUE_SUMMARY_COUNT} absolute "
+                "deviations nearest the middle; it is null when those mix values equal to the median "
+                "with others."
+            ),
+            (
+                "A mean of a subset is null when it and another reported mean cover nested sets "
+                f"that differ by 1 to {MIN_VALUE_SUMMARY_COUNT - 1} values, and the winsorized mean "
+                "is always null, because their difference would reveal the values in between."
+            ),
+            "The raw-values flag describes direct cell output.",
+            AGGREGATE_DISCLOSURE_NOTICE,
         ],
         "raw_values_emitted": False,
     }
@@ -739,18 +887,18 @@ def audit_missingness_and_leakage(
         group_token: str | None = None
         split_token: str | None = None
         if group_index is not None and not is_missing(row[group_index], missing):
-            group_token = stable_token(row[group_index], kind="group")
+            group_token = value_token(row[group_index], kind="group")
             update_partition(by_group, group_token, row)
         if split_index is not None:
             if is_missing(row[split_index], missing):
                 missing_split_rows += 1
             else:
-                split_token = stable_token(row[split_index], kind="split")
+                split_token = value_token(row[split_index], kind="split")
                 update_partition(by_split, split_token, row)
         if split_token is None:
             return
         if entity_index is not None and not is_missing(row[entity_index], missing):
-            entity_token = stable_token(row[entity_index], kind="entity")
+            entity_token = value_token(row[entity_index], kind="entity")
             if entity_token in entity_splits or len(entity_splits) < MAX_TRACKED_LEAKAGE_KEYS:
                 entity_splits.setdefault(entity_token, set()).add(split_token)
             elif entity_token not in entity_splits:

@@ -17,7 +17,7 @@ from _common import (
     checked_input_file,
     emit_json,
     run_cli,
-    stable_token,
+    value_token,
 )
 
 
@@ -125,7 +125,7 @@ def inspect_sequence_file(
                 if total_bases + len(sequence) > max_bases:
                     truncated = True
                     break
-                token = stable_token(title, kind="sequence_id")
+                token = value_token(title, kind="sequence_id")
                 if token in identifier_tokens:
                     duplicate_identifier_count += 1
                 identifier_tokens.add(token)

@@ -38,8 +38,11 @@ All bundled CLIs:
 8. write private (`0600`) outputs atomically and refuse overwrite unless
    `--force` is explicit.
 
-Hashes/tokens are deterministic pseudonyms, not anonymization. A file hash or a
-low-cardinality value token can still be linkable.
+Hashes and tokens are pseudonyms, not anonymization. Tokens of data values are
+keyed with a secret drawn for each run, so they match only within one report and
+cannot be tested against guessed values. Tokens of names and file hashes are
+deterministic and can be linked across runs, and the counts beside any token
+still describe the data.
 
 ## CSV and TSV
 

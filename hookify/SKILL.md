@@ -4,9 +4,10 @@ description: Turn project guardrails into real, enforced Biorouter hooks — rul
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: adapted
-  upstream: "anthropics/claude-plugins-official/plugins/hookify@de573bd84695c6657b28f05ffe32c37bb54d1f55"
+  version: "1.1.1"
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from the hookify plugin (Anthropic)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from anthropics/claude-plugins-official/plugins/hookify (Apache License 2.0). -->
@@ -51,14 +52,14 @@ Append (or merge) one hook block per confirmed rule into `<project>/.biorouter/h
 |---|---|---|
 | `warn` on a tool input | `PreToolUse` (matcher = tool name) | `command` hook, exit 0, prints `{"systemMessage":"…"}` → a non-blocking yellow notice |
 | `block` a shell command | `PreToolUse` matcher `developer__shell` | inspect `.tool_input.command`; if it matches, `echo reason >&2; exit 2` → the call is denied and the reason is fed back to the model |
-| `block` a file edit | `PreToolUse` matcher `developer__text_editor` | inspect `.tool_input.path` / `.tool_input.file_text` / `.tool_input.new_str`; block the same way |
+| `block` a file edit | `PreToolUse` matcher `developer__text_editor` | inspect `.tool_input.path` and `.tool_input.file_path` / `.tool_input.file_text` / `.tool_input.new_str`; block the same way |
 | `block` finishing without tests | `Stop` | run the project's test command; `exit 2` with the failure as the reason so the turn can't end red |
 | fuzzy / judgment-based rule | any event | a `prompt` hook — an LLM judge returns `{"ok":false,"reason":"…"}` to block |
 
 Two things to know about the matcher and the payload:
 
 - **The matcher matches the tool *name* only** (`developer__shell`, `developer__text_editor`, or a regex / `a|b` alternation), not the command text. So content checks (`rm -rf`, `console.log`, a path) happen *inside* the hook's shell script, which reads the event JSON from stdin.
-- **The payload fields** for the built-in Developer tools: shell → `.tool_input.command`; text editor → `.tool_input.command` (`view`/`write`/`str_replace`/`insert`), `.tool_input.path`, `.tool_input.file_text` (on write), `.tool_input.new_str` (on str_replace/insert).
+- **The payload fields** for the built-in Developer tools: shell → `.tool_input.command`; text editor → `.tool_input.command` (`view`/`write`/`str_replace`/`insert`), `.tool_input.path`, `.tool_input.file_text` (on write), `.tool_input.new_str` (on str_replace/insert). Some editing tools name the target `.tool_input.file_path` instead of `.tool_input.path`, so a path rule reads both keys and checks every value it finds.
 
 The generated scripts use `jq` to read those fields. If `jq` isn't available, fall back to `grep`/`sed` on the raw stdin. A hook that errors fails *open* (the action proceeds), so keep the scripts simple and defensive — note in the file that a broken script silently disables its guardrail.
 
@@ -104,9 +105,11 @@ hooks:
           timeout: 15
           command: |
             input=$(cat)
-            path=$(printf '%s' "$input" | jq -r '.tool_input.path // ""')
-            if printf '%s' "$path" | grep -qE '(^|/)\.env($|\.)|/credentials|/secrets|\.pem$|id_rsa'; then
-              echo "Editing a sensitive file ($path) is blocked by hookify. Keep credentials out of the repo and confirm the file is gitignored." >&2
+            # Editing tools name the target either path or file_path; check both.
+            paths=$(printf '%s' "$input" | jq -r '[.tool_input.path?, .tool_input.file_path?] | .[] | strings')
+            hit=$(printf '%s\n' "$paths" | grep -m1 -E '(^|/)\.env($|\.)|/credentials|/secrets|\.pem$|id_rsa')
+            if [ -n "$hit" ]; then
+              echo "Editing a sensitive file ($hit) is blocked by hookify. Keep credentials out of the repo and confirm the file is gitignored." >&2
               exit 2
             fi
 

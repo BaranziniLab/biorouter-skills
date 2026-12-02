@@ -7,7 +7,16 @@ import hashlib
 import re
 from typing import Any
 
-from _common import (
+import sys
+from pathlib import Path
+
+# Run as `python3 -I`, which leaves this folder off sys.path: import the
+# bundled helpers from the script's own folder, never the working folder,
+# and write no bytecode cache into the installed skill.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from _common import (  # noqa: E402
     InputError,
     Issue,
     emit_report,
@@ -20,7 +29,7 @@ from _common import (
     require_object,
     run,
 )
-from validate_manifest import validate_source_manifest
+from validate_manifest import validate_source_manifest  # noqa: E402
 
 TOOL = "audit_claims"
 REQUIRED_FIELDS = {

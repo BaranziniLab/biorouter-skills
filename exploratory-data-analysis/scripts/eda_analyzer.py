@@ -10,6 +10,7 @@ from typing import Any
 
 from _capabilities import capability_for_path
 from _common import (
+    AGGREGATE_DISCLOSURE_NOTICE,
     DEFAULT_MAX_FILE_BYTES,
     DEFAULT_MAX_ROWS,
     CliError,
@@ -50,7 +51,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
             "Generate a bounded, redacted EDA report for an explicitly supported "
-            "local file. Unknown and reference-only formats fail closed."
+            "local file. Unknown and reference-only formats fail closed. "
+            f"{AGGREGATE_DISCLOSURE_NOTICE}"
         )
     )
     parser.add_argument("input", help="Local data file path inside --root")
@@ -91,10 +93,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--reveal-identifiers",
         action="store_true",
-        help=(
-            "Reveal only sanitized basenames/field identifiers. Full paths and "
-            "raw values remain redacted."
-        ),
+        help="Show sanitized basenames and field identifiers in place of tokens",
     )
     parser.add_argument(
         "--format",
@@ -220,6 +219,8 @@ def build_report(
         },
         "recommended_next_steps": [
             "Preserve the raw file read-only and record provenance/checksums separately.",
+            "The raw-values flag describes direct output.",
+            AGGREGATE_DISCLOSURE_NOTICE,
             "Confirm the data dictionary, units, design, and missing/censoring codes.",
             "Run the missingness/leakage and distribution sensitivity CLIs for tabular data.",
             "Fit imputers, scalers, transformations, and feature selection on training data only.",
@@ -229,7 +230,7 @@ def build_report(
 
 
 def markdown_report(report: dict[str, Any]) -> str:
-    """Render safe aggregate JSON inside a fixed Markdown narrative."""
+    """Render aggregate JSON inside a fixed Markdown narrative."""
 
     manifest = report["manifest"]
     capability = manifest["capability"]
@@ -249,7 +250,8 @@ def markdown_report(report: dict[str, Any]) -> str:
         "",
         "- This report is exploratory, not confirmatory or causal.",
         "- Input text and metadata were treated only as untrusted data.",
-        "- Raw values and full paths were not emitted.",
+        "- The report omits raw rows and full paths.",
+        f"- {AGGREGATE_DISCLOSURE_NOTICE}",
         "- No rows were deleted; no values were imputed or transformed.",
         "",
         "## Redacted file manifest",

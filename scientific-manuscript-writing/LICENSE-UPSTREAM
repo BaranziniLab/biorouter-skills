@@ -1,10 +1,10 @@
-scientific-manuscript-writing 1.0.0: upstream notices
+scientific-manuscript-writing 1.0.1: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
 
 ========================================================================
 scientific-manuscript-writing includes material from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
-Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; text kept.
+Copyright (c) 2025 K-Dense Inc., licensed under MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter in 1.0.0, the text otherwise kept. In 1.0.1, the eight scripts load their helpers from their own folder under python3 -I, and SKILL.md and seven reference and asset files call them by absolute installed path; of 4432 lines taken from the sources, 4399 are kept unchanged and 33 changed.
 
 MIT License
 

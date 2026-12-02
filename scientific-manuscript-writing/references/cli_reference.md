@@ -10,12 +10,17 @@ All bundled commands use only the Python standard library. They:
 - perform no dynamic evaluation or pickle loading;
 - report issue codes, IDs, and line numbers without echoing manuscript or source text.
 
-Run from the skill directory with Python 3.11 or newer.
+Use Python 3.11 or newer. Set `SKILL_DIR` to the absolute installed skill
+directory Biorouter lists when this skill loads, then run from your manuscript
+workspace. `python3 -I` runs in isolated mode: Python ignores `PYTHON*` environment
+variables, the user site-packages directory and the working folder when it imports
+modules. Each script loads its bundled helpers from its own installed folder.
+Relative manuscript paths and outputs use your current directory.
 
 ## Scaffold
 
 ```bash
-python3 scripts/scaffold_manuscript.py \
+python3 -I "$SKILL_DIR/scripts/scaffold_manuscript.py" \
   --output-dir ./draft-workspace \
   --document-id local-draft \
   --study-design randomized_trial \
@@ -28,9 +33,9 @@ documents are explicitly incomplete and not submission-ready.
 ## Manifest validation
 
 ```bash
-python3 scripts/validate_manifest.py manuscript_manifest.json --kind manuscript
-python3 scripts/validate_manifest.py source_manifest.json --kind source
-python3 scripts/validate_manifest.py source_manifest.json --kind source --require-verified
+python3 -I "$SKILL_DIR/scripts/validate_manifest.py" manuscript_manifest.json --kind manuscript
+python3 -I "$SKILL_DIR/scripts/validate_manifest.py" source_manifest.json --kind source
+python3 -I "$SKILL_DIR/scripts/validate_manifest.py" source_manifest.json --kind source --require-verified
 ```
 
 The validator checks structure, IDs, verification gates, confidentiality status, and
@@ -39,8 +44,8 @@ required-statement status. It does not read files named inside the manifest.
 ## Reporting-guideline routing and coverage
 
 ```bash
-python3 scripts/select_reporting_guidelines.py select --study-design systematic_review
-python3 scripts/select_reporting_guidelines.py check reporting_coverage.json
+python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" select --study-design systematic_review
+python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" check reporting_coverage.json
 ```
 
 Selection and coverage are non-scoring. Open the official guideline after selection.
@@ -48,7 +53,7 @@ Selection and coverage are non-scoring. Open the official guideline after select
 ## Claim and citation audit
 
 ```bash
-python3 scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
+python3 -I "$SKILL_DIR/scripts/audit_claims.py" manuscript.md claims.csv source_manifest.json
 ```
 
 Required CSV headers:
@@ -72,7 +77,7 @@ without a claim marker. See `evidence_workflow.md` for normalization and limits.
 ## Numeric and methods-results consistency
 
 ```bash
-python3 scripts/check_consistency.py consistency_manifest.json
+python3 -I "$SKILL_DIR/scripts/check_consistency.py" consistency_manifest.json
 ```
 
 The command checks duplicate concepts across sections, units, percentages against
@@ -82,7 +87,7 @@ mappings, and confirmatory or exploratory status.
 ## Reference identifiers and duplicates
 
 ```bash
-python3 scripts/check_references.py source_manifest.json
+python3 -I "$SKILL_DIR/scripts/check_references.py" source_manifest.json
 ```
 
 The command checks local syntax and duplicates for DOI, PMID, PMCID, ISBN, URL, and
@@ -92,7 +97,7 @@ the opened source.
 ## Authorship and disclosure
 
 ```bash
-python3 scripts/validate_authorship.py authorship.json
+python3 -I "$SKILL_DIR/scripts/validate_authorship.py" authorship.json
 ```
 
 The command checks human authorship criteria, exact CRediT role names, corresponding
@@ -105,7 +110,7 @@ actual statements. Recorded dates must be valid calendar dates in YYYY-MM-DD for
 ## Language, placeholder, and confidentiality lint
 
 ```bash
-python3 scripts/lint_manuscript.py manuscript.md \
+python3 -I "$SKILL_DIR/scripts/lint_manuscript.py" manuscript.md \
   --manifest manuscript_manifest.json
 ```
 

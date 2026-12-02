@@ -7,6 +7,7 @@ import argparse
 
 from _capabilities import capability_for_path
 from _common import (
+    AGGREGATE_DISCLOSURE_NOTICE,
     DEFAULT_MAX_FILE_BYTES,
     DEFAULT_MAX_ROWS,
     CliError,
@@ -22,7 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
             "Profile bounded local CSV/TSV rows with aggregate statistics. "
-            "Raw cell values and full paths are never emitted."
+            f"Exact numeric extrema are suppressed. {AGGREGATE_DISCLOSURE_NOTICE}"
         )
     )
     parser.add_argument("input", help="Local .csv or .tsv path inside --root")
@@ -54,7 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--reveal-identifiers",
         action="store_true",
-        help="Emit sanitized column identifiers; values remain redacted",
+        help="Emit sanitized column identifiers instead of identifier tokens",
     )
     parser.add_argument("--output", help="Optional local .json output path")
     parser.add_argument(

@@ -6,6 +6,8 @@ Single-cell genomics with Seurat (R) and Scanpy (Python). Covers the core scRNA-
 
 **Tool type:** mixed | **Primary tools:** Seurat, Scanpy, Pertpy, Cassiopeia, MeboCost
 
+Before reading an `.h5ad` or other HDF5 file you did not create, run the shared guard `data-io/scripts/check_hdf5_input.py` (written for Biorouter) and stop if it refuses the file.
+
 ## Skills
 
 | Skill | Description |

@@ -6,7 +6,7 @@ unverified document. Use the Markdown scaffold and structured registries instead
 
 ## Safe default
 
-1. Generate a workspace with `scripts/scaffold_manuscript.py`.
+1. Generate a workspace with the scaffold command in the [Local CLI Reference](../references/cli_reference.md).
 2. Keep the `DRAFT — NOT FOR SUBMISSION` banner while any placeholder or verification
    gate remains.
 3. Draft in plain Markdown. Apply publisher formatting only after content verification.
