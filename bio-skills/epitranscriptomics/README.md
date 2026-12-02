@@ -4,14 +4,14 @@
 
 Detection, quantification, differential analysis, and visualisation of RNA modifications (primarily m6A / N6-methyladenosine, with secondary coverage of m6Am and m5C) from MeRIP-seq / m6A-seq antibody-IP data and Oxford Nanopore direct-RNA-sequencing (ONT DRS) signal data. Covers the full pipeline from raw FASTQ / POD5 to publication figures with explicit handling of the antibody-vs-chemistry tradeoff and the m6A-vs-m6Am cross-reactivity that defines the field's main analytical pitfall.
 
-**Tool type:** mixed | **Primary tools:** exomePeak2, MeTPeak, MACS3, m6Anet, xPore, Guitar, deepTools
+**Tool type:** mixed | **Primary tools:** MACS3, MeTPeak, m6Anet, xPore, Guitar, deepTools
 
 ## Skills
 
 | Skill | Description |
 |-------|-------------|
 | merip-preprocessing | Trim, splice-aware-align (STAR / HISAT2), and QC paired IP/input MeRIP-seq libraries; saturation curves; explicit do-NOT-dedup convention for non-UMI MeRIP |
-| m6a-peak-calling | Call m6A peaks with exomePeak2 / MeTPeak / MACS3; confirm DRACH motif as a sanity check (NOT a filter); flag 5'UTR m6A-vs-m6Am ambiguity |
+| m6a-peak-calling | Call m6A peaks with MACS3 / MeTPeak (exomePeak2 is legacy, Bioconductor 3.18 only); confirm DRACH motif as a sanity check (NOT a filter); flag 5'UTR m6A-vs-m6Am ambiguity |
 | m6a-clip | Single-nucleotide m6A methods: miCLIP2 + m6Aboost, GLORI antibody-free, DART-seq, m6Anet; antibody-based versus antibody-free comparison (moved from clip-seq) |
 | m6a-differential | Differential m6A between conditions via exomePeak2 / QNB / RADAR / MeTDiff; handle stoichiometry-vs-expression-vs-IP-efficiency confound; effect-size filtering |
 | m6anet-analysis | ONT direct-RNA m6A calling with m6Anet, xPore, Nanocompore, ELIGOS, and Dorado native modification calling; per-site vs per-read interpretation; DRACH-only constraint |

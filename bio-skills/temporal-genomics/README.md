@@ -4,12 +4,12 @@
 
 Analyze temporal patterns in omics time-series data, with the postdoc-level guardrails that make the calls trustworthy: sampling-design constraints (Nyquist floor, >=2 cycles, evenness), the multiple-testing and null-model pitfalls specific to rhythm/periodicity screens, and the causal-inference ceiling of bulk temporal networks. Covers known-period rhythm detection and differential rhythmicity, unknown-period discovery, temporal profile clustering, GAM/changepoint trajectory modeling, and dynamic gene regulatory network inference.
 
-**Tool type:** mixed | **Primary tools:** CosinorPy, MetaCycle, scipy/astropy, Mfuzz, mgcv, statsmodels
+**Tool type:** mixed | **Primary tools:** statsmodels (harmonic cosinor), MetaCycle, scipy/astropy, Mfuzz, mgcv, statsmodels
 
 ## Skills
 | Skill | Description |
 |-------|-------------|
-| circadian-rhythms | Test known-period (usually 24h) rhythmicity and estimate phase/amplitude in a single condition with cosinor, JTK_CYCLE/eJTK, ARSER, RAIN, MetaCycle; rAMP effect-size filter against over-detection |
+| circadian-rhythms | Test known-period (usually 24h) rhythmicity and estimate phase/amplitude in a single condition with cosinor (statsmodels harmonic regression), JTK_CYCLE/eJTK, ARSER, RAIN, MetaCycle; rAMP effect-size filter against over-detection |
 | differential-rhythmicity | Compare rhythms BETWEEN conditions/genotypes/tissues (gain/loss/phase/amplitude change) with LimoRhyde, dryR, compareRhythms; the detect-then-Venn anti-pattern and the DE-vs-DR distinction |
 | periodicity-detection | Discover unknown-period signals with Lomb-Scargle (generalized, uneven-sampling), wavelets (cone-of-influence, red-noise significance), autocorrelation, and Welch PSD |
 | temporal-clustering | Group genes by temporal profile shape with Mfuzz soft c-means, TCseq, DEGreport, and DTW (tslearn) after selecting temporally variable genes |
@@ -27,8 +27,9 @@ Analyze temporal patterns in omics time-series data, with the postdoc-level guar
 ## Requirements
 ```bash
 # Python
-pip install cosinorpy scipy astropy pywavelets tslearn ruptures statsmodels scikit-learn
-# Note: CosinorPy 3.1 requires numpy<2.0 (it calls the removed np.round_)
+pip install scipy astropy pywavelets tslearn ruptures statsmodels scikit-learn
+# Optional, in its own environment: pip install "numpy<2.0" cosinorpy
+# (CosinorPy 3.1 requires numpy<2.0 because it calls the removed np.round_)
 
 # R (CRAN)
 install.packages(c('MetaCycle', 'mgcv', 'segmented', 'bnlearn', 'limorhyde'))

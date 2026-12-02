@@ -6,14 +6,14 @@ This is the GLUE skill for the microbiome category. QIIME2's value is not a diff
 
 This skill owns the machinery: the artifact/type/provenance model, import (Casava/manifest/EMP/BIOM), export, the Metadata object, provenance replay, and the q2cli vs Artifact API interfaces. It DEFERS every scientific choice to the five sibling skills - denoising parameters to amplicon-processing, classifier/database choice to taxonomy-assignment, sampling depth and diversity metrics to diversity-analysis, differential-abundance tool choice to differential-abundance, and PICRUSt2 to functional-prediction. Shotgun metagenomics uses a different distribution (moshpit) and lives in the metagenomics category.
 
-The release model is a moving target: QIIME2 is calendar-versioned (`YYYY.RELEASE`), ships as separate distributions (amplicon/moshpit/pathogenome/tiny), the framework was rebranded `rachis` in 2026.1, and the `amplicon` distribution is being renamed `qiime2` in 2026.4. Verify the current release and distribution names against the live install page before pinning anything.
+The release model is a moving target: QIIME2 is calendar-versioned (`YYYY.RELEASE`), ships as separate distributions (amplicon/moshpit/pathogenome/tiny), the framework is now called `rachis` (formerly the QIIME 2 Framework), and the QIIME 2 Library lists the marker-gene (amplicon) distribution as `qiime2`. The version floor for this skill is 2026.1; the latest release in the Library on 2026-12-01 was 2026.10. Verify the current release and distribution names against the live install page before pinning anything.
 
 ## Prerequisites
 
 Install QIIME2 as its own conda environment from the current distribution YAML. The exact filename/URL changes every release - pull it from the live install page (library.qiime2.org / amplicon-docs.qiime2.org), do not hard-code an old URL.
 
 ```bash
-# 2026.1-era amplicon distribution (verify the current filename on the install page)
+# Amplicon distribution at the 2026.1 floor (use the current release's file; verify the filename on the install page)
 conda env create \
   --name qiime2-amplicon-2026.1 \
   --file https://data.qiime2.org/distro/amplicon/qiime2-amplicon-2026.1-py310-linux-conda.yml

@@ -5,6 +5,10 @@
 
 set -euo pipefail
 
+# Image tag in one place. 1.6.1 is the tested tag; check the current release (github.com/google/deepvariant/releases)
+# and its model-type tokens before a real run, then set DV_VERSION=<tag> in the environment.
+DV_VERSION=${DV_VERSION:-1.6.1}
+
 BAM=${1:-sample.bam}
 REFERENCE=${2:-reference.fa}
 OUTPUT_PREFIX=${3:-deepvariant_output}
@@ -14,7 +18,7 @@ THREADS=${5:-8}               # shards for the CPU-bound make_examples stage
 echo "=== DeepVariant: ${MODEL_TYPE} mode ==="
 echo "BAM: $BAM  Reference: $REFERENCE"
 
-docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
+docker run -v "${PWD}:/data" google/deepvariant:${DV_VERSION} \
     /opt/deepvariant/bin/run_deepvariant \
     --model_type=${MODEL_TYPE} \
     --ref=/data/${REFERENCE} \

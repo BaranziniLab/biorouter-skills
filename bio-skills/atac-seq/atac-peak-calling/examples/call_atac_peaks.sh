@@ -1,9 +1,10 @@
 #!/bin/bash
 # Reference: MACS2 2.2.9+, MACS3 3.0+, samtools 1.19+, idr 2.0.4+, bedtools 2.31+ | Verify API if version differs
-# ENCODE 4 ATAC-seq peak-calling pipeline: per-replicate MACS2 + pseudoreplicate IDR self-consistency.
+# ENCODE 4 ATAC-seq peak-calling pipeline: per-replicate MACS3 (ENCODE parameters) + pseudoreplicate IDR self-consistency.
 # `-f BAM --shift -75 --extsize 150` is the ENCODE pattern; `-f BAMPE` would silently ignore --shift/--extsize.
 
 set -euo pipefail
+MACS=${MACS:-macs3}   # macs3 callpeak takes the same arguments as macs2; set MACS=macs2 only to reproduce an ENCODE-processed peak set exactly
 
 REP1=${1:-rep1.filt.dedup.bam}
 REP2=${2:-rep2.filt.dedup.bam}
@@ -15,7 +16,7 @@ mkdir -p $OUTDIR/{rep1,rep2,pooled,psr1_1,psr1_2,psr2_1,psr2_2,idr}
 
 call_peaks() {
     local bam=$1 name=$2 outdir=$3
-    macs2 callpeak \
+    "$MACS" callpeak \
         -t $bam \
         -f BAM -g $GENOME \
         -n $name --outdir $outdir \
@@ -30,7 +31,7 @@ call_peaks $REP1 rep1 $OUTDIR/rep1
 call_peaks $REP2 rep2 $OUTDIR/rep2
 
 # 2. Pooled
-macs2 callpeak \
+"$MACS" callpeak \
     -t $REP1 $REP2 \
     -f BAM -g $GENOME -n pooled --outdir $OUTDIR/pooled \
     --nomodel --shift -75 --extsize 150 --keep-dup all -B --SPMR -p 0.01

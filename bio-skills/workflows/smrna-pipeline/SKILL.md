@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of small-rna-seq/small-rna-seq-pipel
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   status: "superseded_by:small-rna-seq/small-rna-seq-pipeline"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

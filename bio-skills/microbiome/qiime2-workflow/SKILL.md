@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: QIIME2
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -15,7 +15,7 @@ metadata:
 
 ## Version Compatibility
 
-Reference examples tested with: QIIME2 2026.1+ (amplicon distribution; framework now `rachis`), provenance-lib 2024.10+.
+Reference examples tested with: QIIME2 2026.1+ (the one version floor for this skill; the latest release listed in the QIIME 2 Library on 2026-12-01 was 2026.10), provenance-lib 2024.10+. The framework is now called `rachis` (formerly the QIIME 2 Framework, "Q2F"); the marker-gene (amplicon) distribution is what this skill uses.
 
 Before using code patterns, verify installed versions match. If versions differ:
 - CLI: `qiime --version`, `qiime info`, then `qiime <plugin> <action> --help` to confirm flags
@@ -23,7 +23,7 @@ Before using code patterns, verify installed versions match. If versions differ:
 If code throws ImportError, AttributeError, or TypeError, introspect the installed
 package and adapt the example to match the actual API rather than retrying.
 
-The QIIME2 release tag (calendar-versioned `YYYY.RELEASE`, e.g. `2026.1`) defines the plugin API AND the `.qza` artifact format; an sklearn taxonomy classifier `.qza` trained under one release may need retraining under another (the classifier is pinned to its scikit-learn version). The conda env name encodes the release and distribution (`qiime2-amplicon-2026.1`; renamed toward `rachis-qiime2-<release>` in 2026.4). Names and the install YAML URL are moving targets - verify the current release and distribution names against the live install page before pinning anything.
+The QIIME2 release tag (calendar-versioned `YYYY.RELEASE`, e.g. `2026.1`) defines the plugin API AND the `.qza` artifact format; an sklearn taxonomy classifier `.qza` trained under one release may need retraining under another (the classifier is pinned to its scikit-learn version). The conda env name encodes the release and distribution (for example `qiime2-amplicon-2026.1` in older instructions; the QIIME 2 Library lists the marker-gene distribution as `qiime2` for each release, with env files under `<release>/amplicon/`). Names and the install YAML URL are moving targets - verify the current release and distribution names against the live install page before pinning anything.
 
 # QIIME2 Amplicon Workflow
 
@@ -205,7 +205,7 @@ Export DROPS the QIIME2 wrapper and the provenance - the exported TSV has no his
 **Trigger:** an integer subject/batch/timepoint column with no `#q2:types` row. **Mechanism:** inference casts an all-integer column to numeric. **Symptom:** an ID enters a model as a continuous covariate; nonsensical group results. **Fix:** add a `#q2:types` row annotating ID-like columns `categorical`; validate with Keemei.
 
 ### Mixing distributions
-**Trigger:** expecting amplicon plugins in `moshpit`, or shotgun assembly in `amplicon`. **Mechanism:** distributions are curated, partially-disjoint plugin sets. **Symptom:** "plugin not found." **Fix:** amplicon/marker-gene -> `amplicon` distribution (renamed `qiime2` in 2026.4); shotgun -> `moshpit` (and -> metagenomics); pin both distribution and release.
+**Trigger:** expecting amplicon plugins in `moshpit`, or shotgun assembly in `amplicon`. **Mechanism:** distributions are curated, partially-disjoint plugin sets. **Symptom:** "plugin not found." **Fix:** amplicon/marker-gene -> the amplicon distribution (listed as `qiime2` in the QIIME 2 Library); shotgun -> `moshpit` (and -> metagenomics); pin both distribution and release.
 
 ## Quantitative Thresholds
 
@@ -229,7 +229,7 @@ Most scientific magic numbers live in the five sibling skills, not here - this s
 | Import fails on the manifest | V1/V2 confusion, relative paths, wrong delimiter | V2 TSV, absolute paths, tab-separated header `sample-id` |
 | A `.qzv` rejected as an action input | Visualizations are terminal | feed the `.qza` it was made from |
 | Action treats an ID column as continuous | no `#q2:types` row | annotate the column `categorical`; validate with Keemei |
-| Plugin not found | wrong distribution installed | install the `amplicon` (a.k.a. `qiime2` in 2026.4) distribution |
+| Plugin not found | wrong distribution installed | install the amplicon distribution (listed as `qiime2` in the QIIME 2 Library) |
 
 ## References
 

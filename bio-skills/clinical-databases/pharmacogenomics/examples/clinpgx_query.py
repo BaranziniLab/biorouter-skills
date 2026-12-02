@@ -1,4 +1,4 @@
-'''Pharmacogenomics research helpers: PharmGKB evidence lookup + fail-closed phenotype grouping.
+'''Pharmacogenomics research helpers: ClinPGx (formerly PharmGKB) evidence lookup + fail-closed phenotype grouping.
 
 RESEARCH USE ONLY. Nothing here produces a dose, a drug choice or a treatment change.
 Reference: requests 2.31+ | Verify CPIC guideline versions if differs.
@@ -13,12 +13,15 @@ Fail-closed rules, each tested in test_pgx_fail_closed.py:
   * CYP2C19 *2/*17 is Intermediate, not Normal.
 
 A real person's genotype (a diplotype, carried rsIDs, a VCF) belongs only in a chat on a
-private model. The PharmGKB calls below send only public gene symbols.
+private model. The ClinPGx calls below send only public gene symbols. For routine lookups the
+Public Bio Databases extension (unifiedpublicdatabaselookupagent) reaches the same service.
 '''
 
 import re
 
-PHARMGKB = 'https://api.pharmgkb.org/v1'
+# PharmGKB was renamed ClinPGx; the API moved from api.pharmgkb.org to api.clinpgx.org (v1 paths unchanged,
+# except that guideline records are served by data/guidelineAnnotation).
+CLINPGX = 'https://api.clinpgx.org/v1'
 
 # RESEARCH USE ONLY. These functions group genotypes into CPIC phenotype categories for
 # a cohort or an evidence review. They never produce a dose, a drug choice or a treatment
@@ -209,13 +212,13 @@ def dpyd_activity(allele_a, allele_b, all_table_variants_called=False):
                     'DPYD guideline for the specific drug; apply it with a clinician.'}
 
 
-def pharmgkb_clinical_annotations(gene_symbol):
-    '''PharmGKB clinical annotations for a gene; PharmGKB level 1A/1B/2A/2B/3/4.
+def clinpgx_clinical_annotations(gene_symbol):
+    '''ClinPGx clinical annotations for a gene; ClinPGx level 1A/1B/2A/2B/3/4.
 
-    Sends only a public gene symbol to PharmGKB, never a genotype.
+    Sends only a public gene symbol to ClinPGx, never a genotype.
     '''
     import requests
-    r = requests.get(f'{PHARMGKB}/data/clinicalAnnotation',
+    r = requests.get(f'{CLINPGX}/data/clinicalAnnotation',
                      params={'view': 'base', 'location.genes.symbol': gene_symbol},
                      timeout=30)
     r.raise_for_status()
@@ -223,9 +226,9 @@ def pharmgkb_clinical_annotations(gene_symbol):
 
 
 def cpic_guidelines(gene_symbol):
-    '''CPIC guidelines for a gene via PharmGKB API.'''
+    '''CPIC guideline annotations for a gene via the ClinPGx API (public gene symbol only).'''
     import requests
-    r = requests.get(f'{PHARMGKB}/data/guideline',
+    r = requests.get(f'{CLINPGX}/data/guidelineAnnotation',
                      params={'view': 'base', 'relatedGenes.symbol': gene_symbol, 'source': 'CPIC'},
                      timeout=30)
     r.raise_for_status()
@@ -302,7 +305,8 @@ if __name__ == '__main__':
         print(f"  {n['allele']}: not screened ({n['reason']})")
 
     if '--live' in sys.argv:
-        print('\n=== PharmGKB clinical annotations for CYP2D6 (first 5; sends the gene symbol only) ===')
-        for ann in pharmgkb_clinical_annotations('CYP2D6')[:5]:
-            drug = ann['chemicals'][0]['name'] if ann.get('chemicals') else '?'
-            print(f"  CYP2D6 + {drug}: Level {ann.get('levelOfEvidence', '?')}")
+        print('\n=== ClinPGx clinical annotations for CYP2D6 (first 5; sends the gene symbol only) ===')
+        for ann in clinpgx_clinical_annotations('CYP2D6')[:5]:
+            drug = ann['relatedChemicals'][0]['name'] if ann.get('relatedChemicals') else '?'
+            level = (ann.get('levelOfEvidence') or {}).get('term', '?')
+            print(f"  CYP2D6 + {drug}: Level {level}")

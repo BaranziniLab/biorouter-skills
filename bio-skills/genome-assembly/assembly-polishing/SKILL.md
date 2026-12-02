@@ -1,13 +1,16 @@
 ---
 name: genome-assembly-assembly-polishing
-description: Decides whether and how to polish a draft genome assembly to raise consensus accuracy (QV) with read-type-matched tools - Racon and medaka (ONT consensus), dorado polish, Polypolish and pypolca (Illumina, repeat-aware), Pilon (legacy short-read), NextPolish/NextPolish2, Hapo-G (haplotype-aware), ntEdit, and DeepPolisher/PEPPER-Margin-DeepVariant for human. Covers the do-not-polish-HiFi rule, the medaka basecaller-model footgun, held-out Merqury QV as the only honest stop signal, and the haplotype-collapse trap. Use when correcting homopolymer indels or residual SNPs in a long-read assembly, deciding if a HiFi assembly needs polishing, or choosing an ONT vs hybrid vs short-read polishing chain.
+description: Decides whether and how to polish a draft genome assembly to raise consensus accuracy (QV) with read-type-matched tools - medaka (ONT consensus, run directly on the assembler draft; Racon only when no matched medaka model exists), dorado polish, Polypolish and pypolca (Illumina, repeat-aware), Pilon (legacy short-read), NextPolish/NextPolish2, Hapo-G (haplotype-aware), ntEdit, and DeepPolisher/PEPPER-Margin-DeepVariant for human. Covers the do-not-polish-HiFi rule, the medaka basecaller-model footgun, held-out Merqury QV as the only honest stop signal, and the haplotype-collapse trap. Use when correcting homopolymer indels or residual SNPs in a long-read assembly, deciding if a HiFi assembly needs polishing, or choosing an ONT vs hybrid vs short-read polishing chain.
 license: Apache-2.0 AND MIT
 tool_type: cli
 primary_tool: Pilon
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -22,7 +25,7 @@ The **medaka consensus model** matters more than the medaka binary version: the 
 # Assembly Polishing
 
 **"Polish my genome assembly"** -> Decide whether base-level consensus correction is warranted, then apply a read-type-matched polisher and measure the gain with held-out k-mers - or, for an already-accurate assembly, decline.
-- CLI: `racon reads.fq aln.sam draft.fa` then `medaka_consensus -i reads.fq -d draft.fa -o out -m <model>` (ONT); `polypolish polish draft.fa f1.sam f2.sam` + `pypolca run` (hybrid/short); `merqury.sh reads.meryl asm.fa out` (measure QV before/after)
+- CLI: `medaka_consensus -i reads.fq -d draft.fa -o out -m <model>` (ONT, one pass on the assembler draft); `racon reads.fq aln.sam draft.fa` only when no matched medaka model exists; `polypolish polish draft.fa f1.sam f2.sam` + `pypolca run` (hybrid/short); `merqury.sh reads.meryl asm.fa out` (measure QV before/after)
 
 ## The Single Most Important Modern Insight -- Polishing Is Being Engineered Out, and Reflexive Polishing Does Net Harm
 
@@ -37,8 +40,8 @@ Polishing is transitional infrastructure: indispensable in the CLR/early-ONT err
 
 | Tool | Citation | Role | When |
 |------|----------|------|------|
-| Racon | Vaser 2017 *Genome Res* | POA read-to-assembly consensus; fast workhorse | first-pass ONT/CLR self-polish (1-4 rounds); needs minimap2 SAM/PAF |
-| medaka | nanoporetech/medaka (software) | ONT neural-network consensus | one pass *after* Racon; model MUST match basecaller |
+| Racon | Vaser 2017 *Genome Res* | POA read-to-assembly consensus; fast workhorse | fallback self-polish (1-4 rounds) for ONT/CLR data that has no matched medaka model; needs minimap2 SAM/PAF |
+| medaka | nanoporetech/medaka (software) | ONT neural-network consensus | one pass directly on the Flye (or other assembler) draft; model MUST match basecaller |
 | dorado polish | ONT/dorado (software) | modern ONT consensus, owns basecalling context | the emerging medaka replacement; verify current status |
 | Polypolish | Wick & Holt 2022 *PLoS Comput Biol* | Illumina polish using ALL alignments (`bwa mem -a`) | repeat-rich long-read assemblies; best-in-class short-read polish |
 | pypolca | Bouras 2024 *Microb Genom* (POLCA: Zimin 2020) | fast Illumina SNP/indel correction | pair with Polypolish (modern bacterial practice) |
@@ -56,9 +59,10 @@ Polishing is transitional infrastructure: indispensable in the CLR/early-ONT err
 |----------------------|-------------|-----|
 | PacBio HiFi only | **Do NOT polish by default** -> check Merqury QV first | already ~Q40-50; Racon/Pilon lower QV + collapse haplotypes |
 | HiFi with a real Merqury QV deficit | NextPolish2 or DeepPolisher | repeat/phase-aware; won't overcorrect het sites |
-| ONT-only, noisy (R9 / R10 hac) | Racon (1-4 rounds) -> medaka (1 pass), or dorado polish | canonical ONT chain; neural consensus on the ONT error model |
+| ONT-only, noisy (R9 / R10 hac) with a matched medaka model | medaka (1 pass, directly on the draft), or dorado polish | neural consensus on the ONT error model; a Racon pre-step adds nothing once the model matches |
+| ONT or CLR data with no matched medaka model (old basecaller, PacBio CLR) | Racon (1-4 rounds, stop at the QV plateau) | Racon needs no trained model; rebasecall instead if the reads can be redone |
 | ONT-only, human/diploid | PEPPER-Margin-DeepVariant or DeepPolisher | haplotype-aware; preserves both alleles |
-| Long-read draft + Illumina (hybrid) | long-read pass, then Polypolish + pypolca | SR fixes residual homopolymer indels Racon/medaka missed |
+| Long-read draft + Illumina (hybrid) | long-read pass (medaka), then Polypolish + pypolca | SR fixes residual homopolymer indels medaka missed |
 | Short-read-only assembly (SPAdes) | usually no polishing needed | Illumina is already ~Q40+; structural sins survive anyway |
 | HiFi + Illumina | use Illumina k-mers for *evaluation*, not correction | Merqury hybrid QV, not a polishing pass |
 | Heterozygous / repeat-rich genome | Polypolish (`-a`), Hapo-G, NextPolish2 - or none | non-haplotype-aware polishers erase het / homogenize paralogs |
@@ -66,21 +70,23 @@ Polishing is transitional infrastructure: indispensable in the CLR/early-ONT err
 | Complaint is "fragmented" not "low QV" | -> not polishing (scaffolding/gap-filling) | polishing fixes bases, not contiguity |
 | Map reads before polishing | short -> read-alignment/bwa-alignment; long -> long-read-sequencing/long-read-alignment | polishers consume a BAM/SAM/PAF, not raw reads |
 
-## The Canonical ONT Chain: Racon -> medaka
+## The Canonical ONT Chain: medaka Directly on the Assembler Draft
 
-**Racon** does the bulk cheap consensus from the long reads themselves; it is a standalone consensus module and does NOT map - the SAM/PAF is supplied. Re-map every round (1-4 rounds; gains decay fast).
+**medaka** applies an ONT-trained neural model for the consensus - exactly ONE pass, run directly on the Flye (or other assembler) draft with the model that matches the basecaller. It is not an iterate-many-times tool; running medaka twice is a tell. A Racon pre-step is obsolete here: the maintained medaka guidance runs it directly on the assembler output, so a Racon round before it only adds work and changes the draft the model sees. Boundary with the sibling skill: this skill owns the *strategy* (whether to polish, which chain, how to judge it); long-read-sequencing/medaka-polishing owns the medaka mechanics, model tables, the `--bacteria` model and the haploid variant mode.
+
+```bash
+medaka_consensus -i reads.fq.gz -d flye_out/assembly.fasta -o medaka_out -t 16 \
+  -m r1041_e82_400bps_sup_v5.0.0          # model MUST match basecaller+chemistry+caller+version
+```
+
+### Racon fallback: only when no matched medaka model exists
+
+**Racon** does cheap consensus from the long reads themselves; it is a standalone consensus module and does NOT map - the SAM/PAF is supplied. Use it only when the reads were made with a basecaller or chemistry that has no matching medaka model (PacBio CLR, an old basecaller you cannot redo). Re-map every round (1-4 rounds; gains decay fast), measure QV each round, and stop at the plateau. Do not follow Racon with a mismatched medaka model to "finish" the job; that is the failure the model rule below describes.
 
 ```bash
 minimap2 -t 16 -ax map-ont draft.fasta reads.fq.gz > aln.sam   # map-pb for PacBio CLR
 racon -t 16 reads.fq.gz aln.sam draft.fasta > racon1.fasta
 # re-map reads to racon1.fasta and repeat for round 2... measure QV each round, stop at plateau
-```
-
-**medaka** applies an ONT-trained neural model for the final consensus - exactly ONE pass after the Racon rounds (it is not an iterate-many-times tool; running medaka twice is a tell). For medaka mechanics and model tables see long-read-sequencing/medaka-polishing; this skill owns the *strategy*.
-
-```bash
-medaka_consensus -i reads.fq.gz -d racon_final.fasta -o medaka_out -t 16 \
-  -m r1041_e82_400bps_sup_v5.0.0          # model MUST match basecaller+chemistry+caller+version
 ```
 
 Recent basecallers embed the model in the FASTQ so medaka auto-selects; if the data was basecalled with an old/unknown caller, pick manually from `medaka tools list_models`, and treat a stale/deprecated model name as a reason to rebasecall rather than proceed.
@@ -150,8 +156,8 @@ Use a held-out set or a *different platform* than was polished with (polish with
 | Threshold | Source | Rationale |
 |-----------|--------|-----------|
 | HiFi assembly ~Q40-50 already | HiFi read accuracy | starting point too high for mapping-based polishing to help |
-| Racon 1-4 rounds, stop at QV plateau | Vaser 2017 + practice | gains decay after ~1-2; extra rounds flip correct bases |
-| medaka exactly 1 pass after Racon | medaka design | trained-model pass, not an iterative tool |
+| Racon 1-4 rounds, only without a matched medaka model; stop at QV plateau | Vaser 2017 + practice | gains decay after ~1-2; extra rounds flip correct bases |
+| medaka exactly 1 pass, directly on the assembler draft | medaka design | trained-model pass, not an iterative tool; no Racon pre-step |
 | Polypolish `--careful` <5x; +pypolca 5-25x; default >25x | Bouras 2024 *Microb Genom* | depth-tiered to avoid false-positive repeat edits |
 | QV40 (~1 err/10 kb) "reference-grade"; Q50 (~1/100 kb) modern aspiration; CHM13 ~Q73 | field convention; Mc Cartney 2022 | QV = -10*log10(error rate); report measured QV + method |
 | Merqury k from `best_k.sh` (k=21 human-scale) | Rhie 2020 *Genome Biol* | wrong k silently degrades QV/completeness |
@@ -188,11 +194,11 @@ Use a held-out set or a *different platform* than was polished with (polish with
 
 ## Related Skills
 
-- long-read-assembly - Produces the contiguous-but-error-prone contigs this skill polishes
+- long-read-assembly - Produces the contiguous-but-error-prone contigs this skill polishes (Flye drafts go straight to medaka)
 - short-read-assembly - Source of Illumina reads for hybrid/short-read polishing
 - hifi-assembly - HiFi assemblies that usually should NOT be polished
 - assembly-qc - Merqury QV before/after is the polishing stop signal
 - read-alignment/bwa-alignment - Map short reads to the draft for Polypolish/Pilon
-- long-read-sequencing/long-read-alignment - minimap2 mapping of long reads for Racon
-- long-read-sequencing/medaka-polishing - medaka mechanics and model tables; this skill owns the strategy
+- long-read-sequencing/long-read-alignment - minimap2 mapping of long reads for the Racon fallback
+- long-read-sequencing/medaka-polishing - medaka mechanics, model tables, `--bacteria` and haploid variant mode; this skill owns the strategy and the Racon fallback
 - workflows/genome-assembly-pipeline - End-to-end QC -> assemble -> polish -> scaffold -> QC

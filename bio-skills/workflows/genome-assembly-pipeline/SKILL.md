@@ -26,7 +26,7 @@ qc_checkpoints:
   - final_three_axis_qc: "Contiguity (auN/NG50 vs profiled size) + completeness (BUSCO/compleasm) + correctness (Merqury QV) all reported; never N50 alone"
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -74,7 +74,8 @@ Raw reads (+ optional Hi-C, trio, short reads)
     |  large/heterozygous euk     -> long-read or HiFi, NOT short reads
     v
 [3. Polish IF needed] ---> genome-assembly/assembly-polishing
-    |   noisy long-read assemblies: Racon -> medaka (model MUST match basecaller).
+    |   noisy ONT assemblies: one medaka pass directly on the Flye draft (model MUST match basecaller);
+    |   Racon only for data with no matched medaka model.
     |   Do NOT polish HiFi reflexively (often net-harmful). Measure with Merqury QV,
     |   not the reads polished with. Skip entirely for SPAdes/HiFi when QV is already high.
     v
@@ -159,9 +160,11 @@ flye --nano-hq ont.fq.gz --meta --out-dir metaflye_out --threads 16    # --meta 
 Polishing is read-type-matched and conditional. Route to genome-assembly/assembly-polishing.
 
 ```bash
-# Noisy long-read assembly: medaka with the MATCHING model. medaka_consensus does its own
-# read-to-assembly alignment from -i/-d (no separate minimap2/BAM step needed); add a Racon
-# round upstream only if the assembler did not already polish - see assembly-polishing.
+# Noisy ONT assembly: ONE medaka pass directly on the Flye draft, with the MATCHING model.
+# medaka_consensus does its own read-to-assembly alignment from -i/-d (no separate minimap2/BAM
+# step needed). No Racon pre-step; Racon is only the fallback for data with no matched medaka
+# model - see assembly-polishing, which owns the strategy and the boundary with
+# long-read-sequencing/medaka-polishing.
 medaka_consensus -i ont.fq.gz -d flye_out/assembly.fasta -o medaka_out -t 16 \
     -m r1041_e82_400bps_sup_v5.0.0   # MUST match the basecaller model used to call the reads
 # For a BACTERIAL isolate, prefer the methylation-aware bacterial model (medaka 2.0+):
@@ -213,7 +216,7 @@ merqury.sh reads.meryl final.fasta merqury_out          # QV + k-mer completenes
 | Symptom | Cause | Fix |
 |---------|-------|-----|
 | Assembly ~1.5-2x profiled size, high BUSCO-Duplicated | uncollapsed haplotigs (false duplication) | purge_dups; check half-coverage depth peak; do not over-purge real segmental duplications |
-| Contiguous but gene models frameshift | noisy long-read assembly not polished | Racon -> medaka (matched model); measure QV |
+| Contiguous but gene models frameshift | noisy long-read assembly not polished | one medaka pass (matched model) on the draft; Racon only without a matched model; measure QV |
 | QV drops after polishing | over-polishing an already-accurate (HiFi) assembly | stop polishing; HiFi rarely needs short-read polish |
 | medaka consensus worse than input | wrong basecaller model string | set `-m` to the model the reads were basecalled with |
 | Fewer contigs than expected but repeats collapsed | `--nano-raw` used on R10 reads | re-run Flye with `--nano-hq` |
@@ -227,7 +230,7 @@ merqury.sh reads.meryl final.fasta merqury_out          # QV + k-mer completenes
 - genome-assembly/long-read-assembly - Flye/Canu path for noisy ONT/CLR reads
 - genome-assembly/hifi-assembly - hifiasm phased path for PacBio HiFi
 - genome-assembly/metagenome-assembly - metaFlye/metaSPAdes + binning for community samples
-- genome-assembly/assembly-polishing - Racon/medaka/Pilon, applied only when needed
+- genome-assembly/assembly-polishing - medaka (Racon only as fallback), Polypolish/pypolca, Pilon, applied only when needed
 - genome-assembly/contamination-detection - FCS-GX/BlobToolKit (single organism) vs CheckM2/GUNC (MAG)
 - genome-assembly/scaffolding - YaHS Hi-C scaffolding and contact-map curation
 - genome-assembly/assembly-qc - Three-axis QC: auN/NG50 + BUSCO + Merqury QV

@@ -1,20 +1,25 @@
 #!/bin/bash
-# Reference: racon 1.5+, medaka 2.0+, minimap2 2.26+, merqury 1.3+, meryl 1.4+ | Verify API if version differs
-# Read-type-matched ONT polishing (Racon rounds -> one medaka pass) with held-out Merqury QV
-# at every step. The QV curve is the stop signal; "changes made" is NOT. Polish with ONT,
-# evaluate with INDEPENDENT Illumina k-mers to avoid the circularity trap.
+# Reference: medaka 2.0+, racon 1.5+, minimap2 2.26+, merqury 1.3+, meryl 1.4+ | Verify API if version differs
+# Read-type-matched ONT polishing with held-out Merqury QV at every step. The QV curve is the
+# stop signal; "changes made" is NOT. Polish with ONT, evaluate with INDEPENDENT Illumina
+# k-mers to avoid the circularity trap.
+#
+# Default path: ONE medaka pass directly on the assembler draft (no Racon pre-step), with the
+# model that matches the basecaller. Fallback: pass the word "none" as the model when no
+# matched medaka model exists (PacBio CLR, an old basecaller you cannot redo); the script then
+# runs Racon for up to MAX_ROUNDS rounds and stops at the QV plateau.
 set -euo pipefail
 
 DRAFT=$1            # Flye/Canu ONT draft assembly (FASTA)
 ONT_READS=$2       # ONT reads used to polish (FASTQ)
 EVAL_READS=$3      # INDEPENDENT eval reads, ideally Illumina (different platform than polishing)
 GENOME_SIZE=$4     # expected genome size in bp, e.g. 5000000 (for Merqury best_k.sh)
-MEDAKA_MODEL=$5    # MUST match basecaller+chemistry+caller+version, e.g. r1041_e82_400bps_sup_v5.0.0
+MEDAKA_MODEL=$5    # MUST match basecaller+chemistry+caller+version, e.g. r1041_e82_400bps_sup_v5.0.0; "none" = Racon fallback
 OUTDIR=${6:-polish_out}
 
 THREADS=16         # tune to host; mapping + consensus are CPU-bound
-MAX_ROUNDS=4       # Racon gains decay after ~1-2; >4 just flips correct bases (Vaser 2017)
-PLATEAU_DELTA=0.5  # stop when QV rises by less than 0.5 between rounds (empirical plateau)
+MAX_ROUNDS=4       # Racon fallback only: gains decay after ~1-2; >4 just flips correct bases (Vaser 2017)
+PLATEAU_DELTA=0.5  # Racon fallback only: stop when QV rises by less than 0.5 between rounds
 
 mkdir -p "$OUTDIR"
 
@@ -33,31 +38,35 @@ current=$DRAFT
 prev_qv=$(measure_qv "$current" "input")
 echo "Input QV: $prev_qv"
 
-for i in $(seq 1 "$MAX_ROUNDS"); do
-    minimap2 -t "$THREADS" -ax map-ont "$current" "$ONT_READS" > "$OUTDIR/racon_$i.sam"
-    racon -t "$THREADS" "$ONT_READS" "$OUTDIR/racon_$i.sam" "$current" > "$OUTDIR/racon_$i.fasta"
-    current="$OUTDIR/racon_$i.fasta"
+if [ "$MEDAKA_MODEL" = "none" ]; then
+    # Racon fallback: no matched medaka model, so no neural pass. Re-map every round.
+    for i in $(seq 1 "$MAX_ROUNDS"); do
+        minimap2 -t "$THREADS" -ax map-ont "$current" "$ONT_READS" > "$OUTDIR/racon_$i.sam"   # map-pb for PacBio CLR
+        racon -t "$THREADS" "$ONT_READS" "$OUTDIR/racon_$i.sam" "$current" > "$OUTDIR/racon_$i.fasta"
+        current="$OUTDIR/racon_$i.fasta"
 
-    qv=$(measure_qv "$current" "racon$i")
-    gain=$(awk -v a="$qv" -v b="$prev_qv" 'BEGIN{print a-b}')
-    echo "Racon round $i: QV $qv (gain $gain)"
+        qv=$(measure_qv "$current" "racon$i")
+        gain=$(awk -v a="$qv" -v b="$prev_qv" 'BEGIN{print a-b}')
+        echo "Racon round $i: QV $qv (gain $gain)"
 
-    # Stop at the plateau (or if QV fell - polishing made it worse).
-    stop=$(awk -v g="$gain" -v d="$PLATEAU_DELTA" 'BEGIN{print (g < d) ? 1 : 0}')
-    if [ "$stop" -eq 1 ]; then
-        echo "QV plateaued/fell after round $i; stopping Racon"
-        break
-    fi
-    prev_qv=$qv
-done
-
-# Exactly ONE medaka pass after Racon. The model MUST match the basecaller or the consensus
-# silently degrades. Omit -m to let medaka auto-detect from the FASTQ header when possible.
-medaka_consensus -i "$ONT_READS" -d "$current" -o "$OUTDIR/medaka" -t "$THREADS" -m "$MEDAKA_MODEL"
-final="$OUTDIR/medaka/consensus.fasta"
+        # Stop at the plateau (or if QV fell - polishing made it worse).
+        stop=$(awk -v g="$gain" -v d="$PLATEAU_DELTA" 'BEGIN{print (g < d) ? 1 : 0}')
+        if [ "$stop" -eq 1 ]; then
+            echo "QV plateaued/fell after round $i; stopping Racon"
+            break
+        fi
+        prev_qv=$qv
+    done
+    final="$current"
+else
+    # Exactly ONE medaka pass, directly on the draft. The model MUST match the basecaller or the
+    # consensus silently degrades. Omit -m to let medaka auto-detect from the FASTQ header when possible.
+    medaka_consensus -i "$ONT_READS" -d "$DRAFT" -o "$OUTDIR/medaka" -t "$THREADS" -m "$MEDAKA_MODEL"
+    final="$OUTDIR/medaka/consensus.fasta"
+fi
 
 final_qv=$(measure_qv "$final" "final")
-echo "Final QV after medaka: $final_qv"
+echo "Final QV: $final_qv"
 
 # Honest verdict: keep the polish only if QV actually rose vs the unpolished input.
 input_qv=$(awk '{print $4}' "$OUTDIR/qv_input.qv")

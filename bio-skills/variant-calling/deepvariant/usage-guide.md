@@ -7,17 +7,23 @@ Deep learning variant calling using Google's DeepVariant for high-accuracy germl
 ## Prerequisites
 
 ```bash
+# One variable holds the image tag; every command below reads it. 1.6.1 is the tag these examples were
+# tested with. DeepVariant releases often (latest seen on GitHub, 2026-12-01: v1.10.0), so before a real run
+# check the current release and its notes (github.com/google/deepvariant/releases), then set the tag here.
+# Newer releases add or rename --model_type tokens and image tags; confirm them with --helpfull on that image.
+DV_VERSION=1.6.1
+
 # Docker (recommended)
-docker pull google/deepvariant:1.6.1
+docker pull google/deepvariant:${DV_VERSION}
 
 # GPU version
-docker pull google/deepvariant:1.6.1-gpu
+docker pull google/deepvariant:${DV_VERSION}-gpu
 
 # DeepTrio (separate image tag)
-docker pull google/deepvariant:deeptrio-1.6.1
+docker pull google/deepvariant:deeptrio-${DV_VERSION}
 
 # Singularity
-singularity pull docker://google/deepvariant:1.6.1
+singularity pull docker://google/deepvariant:${DV_VERSION}
 ```
 
 Input is a sorted, indexed, duplicate-marked BAM/CRAM. Do NOT run BQSR first -- DeepVariant learned its error model from raw base qualities and BQSR slightly lowers its accuracy.
@@ -100,7 +106,7 @@ Tell your AI agent what you want to do:
 ### Basic WGS
 
 ```bash
-docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
+docker run -v "${PWD}:/data" google/deepvariant:${DV_VERSION} \
     /opt/deepvariant/bin/run_deepvariant \
     --model_type=WGS \
     --ref=/data/reference.fa \
@@ -113,7 +119,7 @@ docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
 ### Exome/Targeted Sequencing
 
 ```bash
-docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
+docker run -v "${PWD}:/data" google/deepvariant:${DV_VERSION} \
     /opt/deepvariant/bin/run_deepvariant \
     --model_type=WES \
     --ref=/data/reference.fa \
@@ -126,7 +132,7 @@ docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
 ### GPU Acceleration
 
 ```bash
-docker run --gpus all -v "${PWD}:/data" google/deepvariant:1.6.1-gpu \
+docker run --gpus all -v "${PWD}:/data" google/deepvariant:${DV_VERSION}-gpu \
     /opt/deepvariant/bin/run_deepvariant \
     --model_type=WGS \
     --ref=/data/reference.fa \

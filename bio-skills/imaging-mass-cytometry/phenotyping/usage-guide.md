@@ -37,7 +37,7 @@ Tell your AI agent what you want to do:
 
 ## What the Agent Will Do
 
-1. Transform the matrix with the IMC arcsinh cofactor (~1), keeping raw counts and treating zeros as real low counts.
+1. Transform the matrix with the IMC arcsinh cofactor (start near 1, tune per dataset and report it), keeping raw counts and treating zeros as real low counts.
 2. Pick clustering vs classification from the decision tree (Astir for rule-based lineage; CellSighter when labels exist and spillover is heavy; Pixie/Leiden for exploration).
 3. Cluster or classify on lineage markers, separating activation-state markers into a second layer.
 4. Diagnose any biologically-impossible double-positive by mapping it onto the image and checking border/donor-adjacency.
@@ -45,7 +45,7 @@ Tell your AI agent what you want to do:
 
 ## Tips
 
-- Do not reuse the suspension-CyTOF cofactor 5; IMC single-cell means use ~1.
+- Do not reuse the suspension-CyTOF cofactor 5 by default; IMC single-cell means start near 1, and every dataset still gets its own check.
 - A tidy double-positive cluster is a segmentation/spillover diagnosis until the image proves otherwise.
 - Channel compensation (CATALYST) and lateral-spillover compensation (REDSEA) are different fixes; running one does not handle the other, and neither fixes a merged segment.
 - A near-zero Astir Unknown rate is suspicious (over-confident); a high rate flags a mis-specified panel/dictionary.

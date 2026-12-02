@@ -1,12 +1,12 @@
 ---
 name: epitranscriptomics-m6a-differential
-description: Identifies differential m6A methylation between conditions from MeRIP-seq paired IP/input data using exomePeak2 (GC-bias-aware differential via its bam_ip/bam_input control + bam_treated_ip/bam_treated_input treatment arms), QNB beta-binomial, MeTDiff HMM, and RADAR, plus the paired-symmetric edgeR/DESeq2-on-peak-counts route when batch/lot covariates need fixed-effect handling that exomePeak2's API does not accept. Covers paired vs unpaired vs interaction designs, batch confounding and per-lot meta-analysis, the stoichiometry-vs-expression-vs-IP-efficiency confound, and effect-size filtering against under-powered N=2 designs. Use when comparing m6A across two or more conditions, choosing between exomePeak2/QNB/RADAR/MeTDiff for a design, handling batch confounding when exomePeak2's API is too rigid, distinguishing real hyper/hypo-methylation from expression shifts, applying effect-size thresholds, or planning orthogonal stoichiometry validation (GLORI/SAC-seq/m6Anet mod_ratio).
+description: Identifies differential m6A methylation between conditions from MeRIP-seq paired IP/input data. The primary route counts reads on one merged peak set and fits an IP-by-condition interaction in DESeq2 (or edgeR), which also takes batch, antibody-lot and patient covariates; QNB beta-binomial, MeTDiff HMM and RADAR are the purpose-built alternatives, and exomePeak2 (deprecated in Bioconductor 3.19, removed in 3.20) is kept only for pinned legacy environments. Covers paired vs unpaired vs interaction designs, batch confounding, the stoichiometry-vs-expression-vs-IP-efficiency confound, and effect-size filtering against under-powered N=2 designs. Use when comparing m6A across two or more conditions, choosing between the count-on-peaks interaction model, QNB, RADAR and MeTDiff for a design, handling batch confounding, distinguishing real hyper/hypo-methylation from expression shifts, applying effect-size thresholds, or planning orthogonal stoichiometry validation (GLORI/SAC-seq/m6Anet mod_ratio).
 license: MIT
 tool_type: r
-primary_tool: exomePeak2
+primary_tool: DESeq2
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -15,61 +15,91 @@ metadata:
 
 ## Version Compatibility
 
-Reference examples tested with: exomePeak2 1.14+ (Bioconductor 3.18+), QNB 1.1.11 (GitHub `lzcyzm/QNB`), MeTDiff (GitHub, bundled with MeTPeak), RADAR 0.2.4+ (GitHub `scottzijiezhang/RADAR`), DESeq2 1.42+, edgeR 4.0+, GenomicFeatures 1.54+, ggplot2 3.5+, GenomicAlignments 1.38+, Rsubread 2.16+.
+Reference examples tested with: DESeq2 1.42+, edgeR 4.0+, Rsubread 2.16+, rtracklayer, QNB 1.1.11 (GitHub `lzcyzm/QNB`), MeTDiff (GitHub, bundled with MeTPeak), RADAR 0.2.4+ (GitHub `scottzijiezhang/RADAR`), GenomicFeatures 1.54+, ggplot2 3.5+, GenomicAlignments 1.38+. Legacy only: exomePeak2 1.14 (Bioconductor 3.18).
+
+**exomePeak2 is deprecated.** It was deprecated in Bioconductor 3.19 and removed in 3.20: the 3.19 package page already reads "removed from Bioconductor", and a current Bioconductor release does not offer it (checked against bioconductor.org on 2026-12-01). The count-on-peaks interaction model below is therefore the primary route; the exomePeak2 section is for an environment pinned to Bioconductor 3.18 and is not a recommendation for new work.
 
 Before using code patterns, verify installed versions match. If versions differ:
-- R: `packageVersion('exomePeak2')` then `?exomePeak2` to verify parameters
+- R: `packageVersion('DESeq2')` then `?results` to verify the contrast and coefficient names
 - R: `packageVersion('QNB')` then `?qnbtest` to confirm argument signature
 
-If R throws `unused argument` or `argument is missing`, the API moved between Bioconductor minor releases; consult `?exomePeak2` directly. QNB function signature has been stable since 2017 but the GitHub source has occasional changes; pin the commit SHA.
+If R throws `unused argument` or `argument is missing`, the API moved between Bioconductor minor releases; consult the help page of the installed function directly. QNB function signature has been stable since 2017 but the GitHub source has occasional changes; pin the commit SHA.
 
-exomePeak2's differential interface is NOT a `mode=` argument — populate the `bam_treated_ip=` and `bam_treated_input=` arguments alongside the standard `bam_ip=` / `bam_input=` (control arm) to trigger paired differential calling. `peak_calling_mode` is a separate argument controlling locus scope (`exon` | `full_transcript` | `whole_genome`). Verify against `?exomePeak2` and Bioconductor 3.20+ release notes. QNB is on GitHub only; install via `devtools::install_github('lzcyzm/QNB')`. RADAR is on GitHub only; install via `devtools::install_github('scottzijiezhang/RADAR')`; its differential workflow is `countReads -> normalizeLibrary -> adjustExprLevel -> filterBins -> diffIP -> reportResult`.
+For legacy exomePeak2 (Bioconductor 3.18 only), the differential interface is NOT a `mode=` argument - populate `bam_treated_ip=` and `bam_treated_input=` alongside the standard `bam_ip=` / `bam_input=` (control arm); `peak_calling_mode` is a separate argument controlling locus scope (`exon` | `full_transcript` | `whole_genome`). QNB is on GitHub only; install via `devtools::install_github('lzcyzm/QNB')`. RADAR is on GitHub only; install via `devtools::install_github('scottzijiezhang/RADAR')`; its differential workflow is `countReads -> normalizeLibrary -> adjustExprLevel -> filterBins -> diffIP -> reportResult`.
 
 # Differential m6A Analysis
 
 **"Compare m6A methylation between my conditions"** -> Quantify how much each m6A peak's IP/input enrichment shifts between conditions, after normalising for transcript-abundance changes (which all show up in input) and for IP-efficiency drift (which the design matrix and within-run replicates control for). Then apply effect-size filtering to distinguish real biology from the technical noise floor that all MeRIP differential methods inherit (McIntyre 2020 *Sci Rep* 10:6590: between-study m6A peak overlap is ~45% median; differential calls within that noise envelope routinely fail to replicate). Critically: a higher MeRIP signal in condition A vs B can mean (1) more transcripts of the peak-bearing gene, (2) more methylation per transcript, OR (3) higher IP efficiency in batch A — distinguishing requires careful normalisation or an orthogonal absolute-stoichiometry method.
 
-- R: `exomePeak2::exomePeak2(bam_ip, bam_input, bam_treated_ip, bam_treated_input, ...)` -- integrated peak + differential GLM (modern default)
+- R: `DESeq2` on featureCounts-on-peaks counts with design `~ condition + fraction + condition:fraction` -- the interaction is the change in IP enrichment; takes batch / lot / patient terms (primary route)
 - R: `QNB::qnbtest(control_ip, treated_ip, control_input, treated_input)` -- beta-binomial for small N (Liu 2017 *BMC Bioinformatics* 18:387)
 - R: `RADAR::diffIP()` then `reportResult()` -- Poisson-NB on peak windows with TMM normalisation (Zhang 2019 *Genome Biol* 20:294)
 - R: `MeTDiff::metdiff()` -- HMM-based differential paired with MeTPeak
-- R: edgeR / DESeq2 on featureCounts-on-peaks matrix -- defensible for paired symmetric designs with strong input normalisation; also the route for arbitrary batch / lot covariates exomePeak2's API does not accept
+- R: `exomePeak2::exomePeak2(bam_ip, bam_input, bam_treated_ip, bam_treated_input, ...)` -- legacy only (Bioconductor 3.18), deprecated in 3.19 and removed in 3.20
 
 ## The Single Most Important Modern Insight -- IP fold-change between conditions conflates stoichiometry change with expression change and IP efficiency drift
 
-A higher m6A peak signal in condition A vs B can mean ANY of: (1) more transcripts of the peak-bearing gene (expression up; the input increases proportionally, so the ratio should not change — but residual normalisation noise leaks through), (2) more methylation per transcript (stoichiometry up; the real biology of interest), (3) higher IP efficiency in batch A (technical; antibody lot, IP day, RNA prep). Differential MeRIP WITHOUT per-window input-normalisation OR an orthogonal stoichiometry-aware method (GLORI Liu 2023 *Nat Biotechnol* 41:355; SAC-seq Hu 2022 *Nat Biotechnol* 40:1210; MAZTER-seq Garcia-Campos 2019 *Cell* 178:731; m6Anet per-read modification rate) cannot separate the three. exomePeak2 differential mode, QNB, RADAR, and MeTDiff all implement per-window IP/input ratio modelling, but each has different default normalisations and the choice matters. Equally critical: McIntyre 2020 *Sci Rep* 10:6590 showed that "differential" m6A peaks from MeRIP-seq routinely do not replicate between independent studies in nominally identical conditions. The empirical noise floor is high; effect-size filtering (|log2FC| >= 0.5 minimum, often >= 1) AND replicate-direction concordance (the change is consistent in direction across replicates) AND minimum N=3 per condition are needed for differential calls to survive replication. For any absolute stoichiometry claim ("this peak is 80% methylated in tumour vs 20% in normal"), require an orthogonal stoichiometry method, not MeRIP alone.
+A higher m6A peak signal in condition A vs B can mean ANY of: (1) more transcripts of the peak-bearing gene (expression up; the input increases proportionally, so the ratio should not change - but residual normalisation noise leaks through), (2) more methylation per transcript (stoichiometry up; the real biology of interest), (3) higher IP efficiency in batch A (technical; antibody lot, IP day, RNA prep). Differential MeRIP WITHOUT per-window input-normalisation OR an orthogonal stoichiometry-aware method (GLORI Liu 2023 *Nat Biotechnol* 41:355; SAC-seq Hu 2022 *Nat Biotechnol* 40:1210; MAZTER-seq Garcia-Campos 2019 *Cell* 178:731; m6Anet per-read modification rate) cannot separate the three. The count-on-peaks interaction model, QNB, RADAR, and MeTDiff (and legacy exomePeak2) all implement per-window IP/input ratio modelling, but each has different default normalisations and the choice matters. Equally critical: McIntyre 2020 *Sci Rep* 10:6590 showed that "differential" m6A peaks from MeRIP-seq routinely do not replicate between independent studies in nominally identical conditions. The empirical noise floor is high; effect-size filtering (|log2FC| >= 0.5 minimum, often >= 1) AND replicate-direction concordance (the change is consistent in direction across replicates) AND minimum N=3 per condition are needed for differential calls to survive replication. For any absolute stoichiometry claim ("this peak is 80% methylated in tumour vs 20% in normal"), require an orthogonal stoichiometry method, not MeRIP alone.
 
 ## Algorithmic Taxonomy
 
 | Tool / mode | Mechanism | Inputs | Output | Strength | Fails when |
 |-------------|-----------|--------|--------|----------|------------|
-| exomePeak2 differential (Liu 2022) | Transcript-windowed Poisson GLM with GC-bias correction; integrated peak + differential | control IP/input BAM vectors + treated IP/input BAM vectors + TxDb + BSgenome | Differential peaks with log2FC + FDR per peak | Most use cases; integrates with peak calling; modern default | Small-N (<=2) overdispersion poorly estimated; top-level API does NOT accept arbitrary covariates (use DESeq2/edgeR for batch-aware designs) |
+| Count-on-peaks with IP x condition interaction (DESeq2 / edgeR) | Negative-binomial GLM on counts over one merged peak set; design `~ condition + fraction + condition:fraction`; the interaction term is the change in IP/input enrichment | peak count matrix over IP and input libraries + sample sheet | Differential peaks with log2FC + FDR per peak | Primary route; any design (paired, batch, lot, time, genotype x treatment); familiar, maintained tooling | Small-N (<=2) dispersion poorly estimated; needs one merged peak set and per-fraction size factors; no GC-bias correction (check GC against the log2FC) |
+| exomePeak2 differential (Liu 2022), legacy | Transcript-windowed Poisson GLM with GC-bias correction; integrated peak + differential | control IP/input BAM vectors + treated IP/input BAM vectors + TxDb + BSgenome | Differential peaks with log2FC + FDR per peak | Only in a Bioconductor 3.18 environment | Deprecated in Bioconductor 3.19, removed in 3.20; two-group API, no arbitrary covariates |
 | QNB (Liu 2017 *BMC Bioinformatics* 18:387) | Quad-negative-binomial joint model of IP, input, condition | per-peak count matrices (4 matrices: ip1, ip2, input1, input2) | Differential peaks with p-value + log2 RR | Designed for small N (2-3 per group); handles overdispersion explicitly | Requires pre-computed count matrices; not integrated with peak calling |
 | MeTDiff (bundled with MeTPeak) | HMM + Beta-binomial differential paired with MeTPeak | paired IP/input BAM + GTF + condition factor | Differential peaks per window | Pairs naturally with MeTPeak output; HMM smoothing helps low-coverage | GitHub-only; less benchmarked than exomePeak2 / QNB |
 | RADAR (Zhang 2019 *Genome Biol* 20:294) | Poisson-NB with TMM normalisation; reproducibility-aware | paired IP/input BAM + condition factor | Differential peaks with logFC + FDR | Explicit replicate-variance modeling; reproducibility-aware framework | GitHub-only; slower than exomePeak2 |
 | DRME (Liu 2016 *Anal Biochem* 499:15) | Count-based small-sample alternative | per-peak count matrices | Differential peaks | Sister to QNB from same group; small-N alternative | Less benchmarked than QNB / exomePeak2 |
-| edgeR / DESeq2 on peak counts | Generic RNA-seq differential framework applied to featureCounts-on-peaks | peak count matrix + sample sheet | Differential peaks with log2FC + FDR | Familiar; flexible designs; well-tested in RNA-seq | Treats peak counts as RNA counts; loses IP/input pairing structure; defensible only for paired symmetric designs with strong input normalisation |
+| edgeR / DESeq2 on peak counts WITHOUT the fraction interaction | Generic RNA-seq differential framework applied to IP counts alone | IP-only peak count matrix + sample sheet | Differential peaks with log2FC + FDR | Quick screen | Treats peak counts as RNA counts and loses the input: expression changes read as methylation changes. Always include the input libraries and the `condition:fraction` term |
 | Ratio-of-ratios (heuristic) | Compute per-peak log2 (IP_A / Input_A) - log2 (IP_B / Input_B) per sample, then t-test | per-peak count matrix | per-peak t-test | Transparent; no model assumptions | No multiple-testing correction; ignores overdispersion; not recommended for primary analysis |
 
 ## Decision Tree by Scenario
 
 | Scenario | Recommended | Why wrong choices fail |
 |----------|-------------|------------------------|
-| Standard 3-vs-3 paired-design MeRIP differential | exomePeak2 with `bam_ip` (ctrl) + `bam_treated_ip` (treat) and matching inputs | QNB usable but designed for smaller N; edgeR/DESeq2 loses IP/input pairing |
-| Very small N (2 vs 2) | QNB (designed for small-sample overdispersion); supplement with exomePeak2 if possible | edgeR / DESeq2 dispersion estimation collapses; exomePeak2 GLM also struggles at N=2 |
-| Paired design (patient as blocking factor) | QNB per-pair then aggregate; OR featureCounts-on-peaks -> DESeq2 with `~patient + condition` design; exomePeak2 cannot encode patient blocking via its top-level API | Unpaired analysis inflates within-group variance |
-| Interaction design (genotype × treatment) | featureCounts-on-peaks -> DESeq2 / edgeR with interaction term; exomePeak2 top-level API is two-group only | QNB pairwise only; build interaction model from pairwise contrasts manually |
-| Batch confounding (antibody lot, sequencing run, IP day) | Include batch as fixed effect in DESeq2 / edgeR model on featureCounts-on-peaks matrix; OR run exomePeak2 per-batch and meta-analyse | Pooling cross-batch counts without batch term attributes lot-effect to condition |
-| Time-course differential | featureCounts-on-peaks -> DESeq2 / limma with time as numeric covariate; OR pairwise time-point exomePeak2 contrasts | Naive group-vs-group ignores time structure |
+| Standard 3-vs-3 MeRIP differential | count-on-peaks DESeq2 with the `condition:fraction` interaction, input libraries included | QNB usable but designed for smaller N; IP-only DESeq2 loses the input and calls expression changes |
+| Very small N (2 vs 2) | QNB (designed for small-sample overdispersion); supplement with the DESeq2 interaction model if possible | edgeR / DESeq2 dispersion estimation is unreliable at N=2 |
+| Paired design (patient as blocking factor) | QNB per-pair then aggregate; OR featureCounts-on-peaks -> DESeq2 with `patient` added to the interaction design (`~ patient + condition + fraction + condition:fraction`; check the model matrix is full rank) | Unpaired analysis inflates within-group variance |
+| Interaction design (genotype × treatment) | featureCounts-on-peaks -> DESeq2 / edgeR with a three-way genotype:treatment:fraction design (or the fraction interaction within each stratum) | QNB pairwise only; build interaction model from pairwise contrasts manually |
+| Batch confounding (antibody lot, sequencing run, IP day) | Include batch as fixed effect in the DESeq2 / edgeR interaction model on the featureCounts-on-peaks matrix; OR fit per batch and meta-analyse | Pooling cross-batch counts without batch term attributes lot-effect to condition |
+| Time-course differential | featureCounts-on-peaks -> DESeq2 / limma with time as numeric covariate and its interaction with fraction; OR pairwise time-point interaction contrasts | Naive group-vs-group ignores time structure |
 | Stoichiometry claims (not just enrichment) | NOT MeRIP differential -- orthogonal GLORI / SAC-seq / m6Anet per-read | MeRIP IP fold-change is relative; cannot give per-molecule stoichiometry |
-| Cross-batch differential (different antibody lots) | featureCounts-on-peaks -> DESeq2 / edgeR with `lot` in design; OR run exomePeak2 per-lot then meta-analyse; ideally avoid confounding lot with condition at the experimental-design stage | Lot effect inflates false positives; exomePeak2 top-level API cannot encode lot |
+| Cross-batch differential (different antibody lots) | featureCounts-on-peaks -> DESeq2 / edgeR with `lot` in design; OR fit per lot then meta-analyse; ideally avoid confounding lot with condition at the experimental-design stage | Lot effect inflates false positives |
 | Validation of differential calls | Run >=2 differential methods; require concordant direction across replicates AND |log2FC| > 0.5 minimum (>= 1 stringent); orthogonal validation at top hits | Single-method differential calls within technical noise floor (per McIntyre 2020) |
 | Visualising differential peaks | Volcano plot with |log2FC| + FDR thresholds; MA plot to inspect normalisation; per-peak boxplot for top hits | Single number summaries hide stoichiometry vs expression confound |
 | Wanting to test a single gene / locus | Targeted: per-peak boxplot across replicates with condition factor; manual t-test or Wilcoxon at high-coverage peak | Whole-transcriptome differential testing wastes multiple-testing budget for single-locus questions |
 
-Methodology evolves; before any high-stakes differential analysis, web-search "exomePeak2 differential mode Bioconductor 3.20" and "MeRIP differential benchmark McIntyre" for current consensus parameters.
+Methodology evolves; before any high-stakes differential analysis, web-search "MeRIP-seq differential methylation benchmark" and "McIntyre 2020 MeRIP reproducibility" for current consensus parameters.
 
-## exomePeak2 Differential Workflow
+## Count-on-Peaks Differential with an IP x Condition Interaction (primary route)
+
+**Goal:** Identify m6A peaks whose IP enrichment over input changes between conditions, so that a change in transcript abundance (which moves IP and input together) is not called as a change in methylation.
+
+**Approach:** Call ONE merged peak set on all IP libraries together (MACS3 with `--keep-dup all`, or MeTPeak; see m6a-peak-calling), count reads from every IP and input library over exactly those intervals with featureCounts, then fit a negative-binomial GLM with the design `~ condition + fraction + condition:fraction`, where `fraction` is `input` or `ip`. The interaction coefficient is the log2 change in IP-over-input enrichment between conditions; expression changes enter the `condition` main effect and cancel. Add `batch`, `antibody_lot` or `patient` terms ahead of `condition` when they vary. Estimate size factors inside each fraction: IP libraries are enriched for the peaks by construction, so one median-of-ratios factor across IP and input libraries mixes two different compositions.
+
+```r
+library(DESeq2)
+# counts: peaks x libraries (featureCounts on the merged peak set); coldata: sample, condition (ctrl/treat), fraction (input/ip), + covariates
+coldata$condition <- factor(coldata$condition, levels = c('ctrl', 'treat'))
+coldata$fraction  <- factor(coldata$fraction,  levels = c('input', 'ip'))
+dds <- DESeqDataSetFromMatrix(counts, coldata, design = ~ condition + fraction + condition:fraction)
+sf <- numeric(ncol(dds))
+for (f in levels(coldata$fraction)) {                      # size factors within each fraction
+    i <- coldata$fraction == f
+    sf[i] <- sizeFactors(estimateSizeFactors(dds[, i]))
+}
+sizeFactors(dds) <- sf
+dds <- DESeq(dds)
+res <- results(dds, name = 'conditiontreat.fractionip')    # the interaction = differential enrichment
+sig <- subset(as.data.frame(res), padj < 0.05 & abs(log2FoldChange) > 0.5)
+```
+
+`examples/differential_m6a.R` is the full script (featureCounts on a sample sheet, covariate terms, volcano, CSV output) and carries a `--selftest` mode that runs the model on invented counts: it recovers most of 80 planted enrichment changes and calls none of 40 expression-only peaks. Check three things before trusting a table: the dispersion plot (`plotDispEsts`), that the model matrix is full rank when a covariate is added (a covariate nested inside condition cannot be estimated), and the relation between the interaction log2FC and GC content of the peaks, because this route has no GC-bias correction of its own. Samples that share one RNA preparation (an IP and its input) are not independent; with a `patient` or `prep` block, include it as above rather than ignoring it.
+
+## Legacy: exomePeak2 Differential Workflow (Bioconductor 3.18 only)
+
+Use this only inside an environment pinned to Bioconductor 3.18. The package was deprecated in 3.19 and removed in 3.20, so it will not install on a current release.
 
 **Goal:** Identify m6A peaks that differ in methylation level between conditions, controlling for transcript-abundance differences (via input normalisation) and GC bias (via internal correction), with an integrated peak-calling + differential pipeline.
 
@@ -119,7 +149,7 @@ library(QNB)
 library(Rsubread)
 library(rtracklayer)
 
-peaks <- import('exomepeak2_output/m6a_run1/peaks.bed')
+peaks <- import('merged_peaks.bed')   # one peak set called on all IP libraries (MACS3 --keep-dup all, or MeTPeak)
 peak_saf <- data.frame(
     GeneID = paste0('peak_', seq_along(peaks)),
     Chr    = as.character(seqnames(peaks)),
@@ -258,7 +288,7 @@ The caption is intentional: MeRIP differential reports CHANGES IN ENRICHMENT RAT
 
 **Symptom:** "Differential" peaks at high-abundance transcripts; effect sizes track batch rather than condition; reanalysis with `batch` in the model removes most differential peaks.
 
-**Fix:** Include `antibody_lot` / `batch` / `prep_day` as a fixed effect in a DESeq2 / edgeR model on featureCounts-on-peaks counts; OR run exomePeak2 separately per lot and meta-analyse the per-lot differential peak sets; OR re-design the experiment to avoid lot-condition confounding. exomePeak2's top-level API does NOT accept arbitrary covariates — DESeq2 / edgeR is the route when covariate handling is required.
+**Fix:** Include `antibody_lot` / `batch` / `prep_day` as a fixed effect in a DESeq2 / edgeR model on featureCounts-on-peaks counts; OR fit each lot separately and meta-analyse the per-lot differential peak sets; OR re-design the experiment to avoid lot-condition confounding. DESeq2 / edgeR is the route when covariate handling is required.
 
 ### exomePeak2 invoked with a fabricated `mode=` argument
 
@@ -274,7 +304,7 @@ The caption is intentional: MeRIP differential reports CHANGES IN ENRICHMENT RAT
 
 **Mechanism:** Peak counts reflect both IP enrichment AND transcript abundance. Generic RNA-seq DE on peak counts mixes the two; size-factor normalisation on IP-only counts loses the input-pair information.
 
-**Fix:** edgeR / DESeq2 on peak counts is defensible ONLY for paired symmetric designs where input is modelled as an offset (per-sample size factor on input counts AND per-sample size factor on IP counts, then differential on the ratio). For most uses, exomePeak2 / QNB / RADAR's purpose-built models are more appropriate.
+**Fix:** IP-only counts are not defensible. Include the input libraries, estimate size factors within each fraction, and read the `condition:fraction` interaction (see the workflow above); QNB / RADAR are the purpose-built alternatives.
 
 ### Counting reads at peaks WITHOUT featureCounts strand-awareness
 
@@ -288,9 +318,9 @@ The caption is intentional: MeRIP differential reports CHANGES IN ENRICHMENT RAT
 
 | Pattern | Likely cause | Action |
 |---------|--------------|--------|
-| exomePeak2 calls a differential peak; QNB does not | Different dispersion estimates; QNB more conservative at low coverage | Trust intersection; report concordant set as high-confidence |
+| The interaction model calls a differential peak; QNB does not | Different dispersion estimates; QNB more conservative at low coverage | Trust intersection; report concordant set as high-confidence |
 | Most "differential" peaks fall at high-abundance housekeeping transcripts | Expression / IP-efficiency confound | Check log2FC vs input log2FC; if correlated, batch effect or expression-driven |
-| RADAR vs exomePeak2 disagree on direction | Different normalisation (TMM vs internal) | Inspect normalisation diagnostic; choose method aligned with experimental design |
+| RADAR vs the DESeq2 interaction model disagree on direction | Different normalisation (TMM vs per-fraction median-of-ratios) | Inspect normalisation diagnostic; choose method aligned with experimental design |
 | Differential peaks anti-correlated with RNA-seq DE | Expression conflated with methylation in the differential model | Re-run with stronger input normalisation; consider per-peak ratio normalisation |
 | Single differential peak survives across all methods | High-confidence call | Orthogonally validate (GLORI / SAC-seq) at the named locus |
 | Differential calls scatter randomly across genome | Underpowered; technical noise dominates | Increase N; apply stricter effect-size filter; report null result honestly |
@@ -334,14 +364,14 @@ The caption is intentional: MeRIP differential reports CHANGES IN ENRICHMENT RAT
 |----------|----------|
 | "How many replicates per condition?" | N=3 minimum; N=4-5 preferred; rationale McIntyre 2020 |
 | "What's the effect-size threshold?" | |log2FC| >= 0.5 minimum; results table reports effect size alongside FDR |
-| "Was batch / antibody lot controlled for?" | Yes — `antibody_lot` included as fixed effect in DESeq2 model on featureCounts-on-peaks counts (exomePeak2's top-level API does not accept covariates); per-lot exomePeak2 + meta-analysis when DESeq2 path infeasible; lot-condition confounding assessed |
+| "Was batch / antibody lot controlled for?" | Yes - `antibody_lot` included as fixed effect in the DESeq2 interaction model on featureCounts-on-peaks counts; per-lot fits + meta-analysis when the joint model is infeasible; lot-condition confounding assessed |
 | "Does the differential signal track expression changes?" | Cross-checked log2FC vs input log2FC per peak; only peaks with strong IP/input ratio shift reported as differential |
 | "Was orthogonal validation done?" | Top hits orthogonally validated via GLORI / m6Anet / per-locus assay |
-| "Why exomePeak2 over QNB?" | exomePeak2 default for standard 3-vs-3; QNB used for small-N sensitivity analyses; both reported as concordance check |
+| "Why the interaction model over QNB?" | The interaction model is the default for standard 3-vs-3 and takes covariates; QNB used for small-N sensitivity analyses; both reported as concordance check |
 | "What about absolute stoichiometry?" | MeRIP differential reports relative enrichment changes; absolute stoichiometry requires GLORI / SAC-seq |
-| "Was the right normalisation used?" | Per-window IP/input ratio normalisation; exomePeak2 internal; alternative TMM (RADAR) compared |
+| "Was the right normalisation used?" | Per-fraction size factors with the IP/input interaction; alternative TMM (RADAR) compared |
 | "How does this replicate in independent studies?" | Cross-study peak overlap reported; differential subset checked against published m6A-Atlas |
-| "Why not edgeR / DESeq2?" | Generic RNA-seq DE on peak counts loses IP/input pairing structure; used only for sensitivity analysis with paired symmetric design |
+| "Why DESeq2 on peak counts?" | The input libraries and the `condition:fraction` interaction keep the IP/input structure; IP-only RNA-seq DE would not, and is not used |
 
 ## References
 
