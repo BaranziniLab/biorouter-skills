@@ -1,21 +1,20 @@
 ---
 name: scientific-prose-review
-description: "Reviews and edits the writing in scientific and engineering research: journal and conference papers, thesis chapters, and abstracts. Cuts clutter, revives smothered verbs, fixes sentence and paragraph structure, and checks that terms, acronyms and numbers are consistent. Use this skill whenever someone wants their own research writing reviewed, tightened, clarified or made to flow, or checked for wordiness, passive voice or consistency, at any length: a whole manuscript, one section, a paragraph, or a single pasted sentence, even if they never say \"manuscript\" or \"review\". Also use it for abstracts and summary paragraphs: whether the main result is stated clearly, the structure follows the journal's expectations, and the length fits. Also checks an edited text against its original, so that a revision leaves every number, citation, label, formula, hedge and claim strength as the author wrote it. Do not use for technical peer review of methods or results, statistics, citation formatting, translation, or writing new text."
-license: CC-BY-4.0 AND Apache-2.0
+description: "Reviews and edits the writing in scientific and engineering research: journal and conference papers, thesis chapters, and abstracts. Cuts clutter, revives smothered verbs, fixes sentence and paragraph structure, and checks that terms, acronyms and numbers are consistent. Use this skill whenever someone wants their own research writing reviewed, tightened, clarified or made to flow, or checked for wordiness, passive voice or consistency, at any length: a whole manuscript, one section, a paragraph, or a single pasted sentence, even if they never say \"manuscript\" or \"review\". Also use it for abstracts and summary paragraphs: whether the main result is stated clearly, the structure follows the journal's expectations, and the length fits. It can also build a reverse outline to test the argument, polish a draft and return revised text, check an edited text against its original so that every number, citation, label, formula, hedge and claim strength survives, check claim strength against the study design, write accepted edits into the file as conflict markers, and run an offline pre-pass for acronyms, readability and missing manuscript blocks. Do not use for technical peer review of methods or results, statistics, citation formatting, translation, or writing new text."
+license: Apache-2.0 AND CC-BY-4.0 AND MIT
 user-invocable: true
 metadata:
   version: "1.1.0"
   origin: "adapted"
   upstream: "labarba/sciwrite/skills/sciwrite@5b2ef3bb4477d69c61e0480359894ac04136bb32"
   upstream_version: "1.0.0"
-  credit: "Adapted from sciwrite by Lorena A. Barba (CC-BY-4.0) and 1 more."
+  credit: "Adapted from sciwrite by Lorena A. Barba (CC-BY-4.0) and 2 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from labarba/sciwrite (skills/sciwrite, commit 5b2ef3bb4477), CC-BY-4.0. Changes: renamed from sciwrite; frontmatter rewritten for Biorouter; the evals folder left out; text otherwise unchanged. See LICENSE-UPSTREAM.
-     Version 1.1.0 adds the edit-preservation check (scripts/check_edit_preserves.py, references/claim-strength.md), written for Biorouter with the claim-strength ladder and the preservation tiers adapted from Yila-AI/sci-ssci-skills (Apache-2.0); that code and reference are licensed Apache-2.0, the rest of the folder CC-BY-4.0. -->
+<!-- Adapted for Biorouter from labarba/sciwrite (skills/sciwrite, commit 5b2ef3bb4477), CC-BY-4.0. Changes: renamed from sciwrite; frontmatter rewritten for Biorouter; the evals folder left out. Version 1.1.0 adds, written for Biorouter and marked "Biorouter addition" where they appear: the reverse outline, polish mode, claim calibration by study design, the second-language pass, apply mode, long-manuscript mode, the methods-paper move set for Pass 6, the offline pre-pass, the dash rule that replaces the dash advice in Pass 3, and the edit-preservation check (scripts/check_edit_preserves.py, references/claim-strength.md), whose claim-strength ladder and preservation tiers are adapted from Yila-AI/sci-ssci-skills (Apache-2.0). scripts/apply_conflict_markers.py is adapted from christopherkenny/skills (MIT) and scripts/prose_prepass.py from glebis/claude-skills (MIT). Em dashes in the upstream text are replaced by other punctuation, to follow the dash rule. The rest of the text is unchanged. See LICENSE-UPSTREAM. -->
 
-# Manuscript Writing Review — Scientific Clarity and Precision
+# Manuscript Writing Review: Scientific Clarity and Precision
 
 ## Purpose
 
@@ -40,8 +39,14 @@ When the user asks for a writing review, determine which mode to use:
 | **targeted** | "fix passive voice," "clean up clutter" | Run only the relevant audit pass(es) |
 | **interactive** | "walk me through improving this" | Go paragraph by paragraph, showing before/after with explanations |
 | **abstract-review** | "review my abstract," "check my summary paragraph" | Run Pass 6, plus Passes 1, 2, and 4 scoped to the abstract |
+| **reverse-outline** (Biorouter addition) | "does my argument hold," "outline what I wrote," "is the structure right" | Build and test a reverse outline; no line edits. See [references/reverse-outline.md](references/reverse-outline.md) |
+| **polish** (Biorouter addition) | "polish this," "fix the wording and give it back" | Return revised text with safe edits applied and meaning-risk edits as proposals. See [references/polish-mode.md](references/polish-mode.md) |
+| **claim-calibration** (Biorouter addition) | "is this claim too strong," "do my verbs match my design" | Compare claim strength with the study design. See [references/claim-calibration.md](references/claim-calibration.md) |
+| **apply** (Biorouter addition) | "apply these edits," "let me accept them one by one" | Write accepted edits into a copy as conflict markers. See [references/apply-mode.md](references/apply-mode.md) |
+| **long-manuscript** (Biorouter addition) | a thesis, a chapter, a very long article | Section reviewers plus one consolidating editor. See [references/long-manuscript-mode.md](references/long-manuscript-mode.md) |
+| **prepass** (Biorouter addition) | "check acronyms," "quick check before I submit" | Run the offline script and report. See "The offline pre-pass" below |
 
-Default to **full-review** if ambiguous.
+Default to **full-review** if ambiguous. A request to polish, apply or calibrate is never ambiguous: use those modes. In **full-review** of a document with several sections, build the reverse outline first and report its findings before the passes.
 
 ## Gotchas
 
@@ -76,13 +81,18 @@ Mistakes that are easy to make in a writing review, and how to avoid them.
 **Working on files**
 - Do not edit the manuscript unless the author asks. A review is a report.
 - When asked to apply revisions, apply only the ones the author accepted, keep
-  the file's formatting, and summarize what changed. For LaTeX, suggest
-  `latexdiff` to produce a marked-up copy for coauthors.
+  the file's formatting, and summarize what changed. Use apply mode (conflict
+  markers, on a copy or a clean working tree) rather than rewriting the file.
+  For LaTeX, suggest `latexdiff` to produce a marked-up copy for coauthors.
+- Confidential text stays where the author put it. Do not send a manuscript to
+  a model, service or person the author did not approve, and never send someone
+  else's manuscript under review anywhere. The pre-pass script makes no
+  network request.
 - In a long manuscript, review section by section, but run Passes 4 and 5 on
   the whole document: renamed terms and mismatched numbers usually sit far
   apart.
 
-## Checking a revision against the original
+## Checking a revision against the original (Biorouter addition)
 
 A revision must leave what the author claimed where the author left it. Whenever you apply revisions to a file, return an edited version of a pasted passage, or are asked whether an edit is safe, run the preservation check before you hand the text back:
 
@@ -142,12 +152,12 @@ Strip every sentence to its cleanest components. Flag and replace:
 | A number of | Several / Many |
 | On the basis of | Based on |
 | In light of the fact that | Because / Since |
-| It is worth noting that | (delete — just state the point) |
+| It is worth noting that | (delete; just state the point) |
 | It is important to note that | (delete) |
 | It is interesting to note that | (delete) |
 | In terms of | (rewrite to be specific) |
 
-**Dead-weight introductory phrases — flag for deletion:**
+**Dead-weight introductory phrases (flag for deletion):**
 
 - "As it is well known..." → replace with a direct citation
 - "It should be emphasized that..."
@@ -195,7 +205,7 @@ Example:
 - Passive: "The activation of channels is induced by the depletion of stores."
 - Active: "Depleting stores activates channels."
 
-**Nominalization ("smothered verbs") — resurrect the verb:**
+**Nominalization ("smothered verbs"): resurrect the verb**
 
 | Smothered form | Resurrected verb |
 |----------------|-----------------|
@@ -227,6 +237,11 @@ This pass checks how sentences are built and how they join into paragraphs. In
 full and section reviews it also checks each section against
 [references/section-guidance.md](references/section-guidance.md).
 
+**Before the sentences: the reverse outline (Biorouter addition).** In a full
+review, or whenever the paragraphs seem to wander, build the reverse outline in
+[references/reverse-outline.md](references/reverse-outline.md) first. Fix a
+paragraph that serves the wrong claim before line editing it.
+
 **Buried predicate audit:** Count words between subject and main verb. If more
 than ~12 words intervene, the predicate is buried. Recommend restructuring.
 
@@ -237,8 +252,11 @@ than ~12 words intervene, the predicate is buried. Recommend restructuring.
 
 **Punctuation for efficiency:**
 - Use a **colon** to set up a list or specific explanation, replacing wordy openings
-- Use a **dash (—)** for emphatic parentheticals or to merge sentences where a
-  transition feels forced
+- **Dash rule (Biorouter addition).** Do not recommend a dash as punctuation.
+  Where the text uses one, offer a comma, a colon, parentheses or a new
+  sentence, whichever keeps the meaning, and let the author choose. Leave dashes
+  inside quotations, ranges and compound terms (en dash in "5–10", hyphens
+  in "well-known") alone. This matches the rule in the anti-ai-writing skill.
 - Use **semicolons** to link closely related independent clauses, reducing the
   need for transition words
 
@@ -307,7 +325,10 @@ two things are being described or one.
   depends on the field: DNA and RNA for nearly everyone; CFD, FEM or PIV in an
   engineering journal, but not in a general-science one.
 - Verify that every acronym is defined at first use in the Abstract AND in the
-  main text (readers do not read linearly). Many journals also require each
+  main text (readers do not read linearly). The abstract and the body are
+  separate scopes: a definition in one does not cover the other. For a file,
+  `scripts/prose_prepass.py --checks acronyms` does this deterministically,
+  with a biomedical allowlist (see "The offline pre-pass"). Many journals also require each
   Table and Figure legend to stand alone; check legends when the journal is
   unknown or requires it, and report undefined acronyms there as MINOR.
 
@@ -327,10 +348,17 @@ afford.
   when you can see the figures (as images or their underlying data). If you have
   only the text, say that you skipped it; do not guess what a figure shows.
 
-**Citation integrity — the "Telephone Game" audit:**
+**Claim strength against the design (Biorouter addition).** Compare how strongly
+each claim is worded with what the study design can support, using the ladder
+and the design table in
+[references/claim-calibration.md](references/claim-calibration.md). Report a
+mismatch with a weaker wording and with what evidence the stronger wording
+would need. Never change the strength yourself.
+
+**Citation integrity, the "Telephone Game" audit:**
 Flag any statistic presented as established fact but cited only through secondary
 sources (reviews, textbooks). Recommend the author verify the primary source.
-Common pattern: "According to [Review, 2020], the prevalence is 15–62%..." — but
+Common pattern: "According to [Review, 2020], the prevalence is 15–62%..." but
 the original studies behind those numbers may have very different scopes.
 
 ### Pass 6: Summary Paragraph Structure
@@ -342,7 +370,64 @@ paragraph in which every sentence is clear but the result is never stated is a
 worse abstract than a cluttered one that says what the authors found.
 
 Follow the six-step procedure in
-[references/summary-paragraph.md](references/summary-paragraph.md).
+[references/summary-paragraph.md](references/summary-paragraph.md). When the
+paper's contribution is a method, a software tool or a resource rather than a
+finding, use the move set in
+[references/methods-paper-moves.md](references/methods-paper-moves.md)
+(Biorouter addition) and say that you did.
+
+## The offline pre-pass (Biorouter addition)
+
+`scripts/prose_prepass.py` is a deterministic first look at a Markdown, text
+or simple LaTeX file. It needs only Python 3, makes no network request, reads
+no file but the one named, and prints findings as JSON. Run it before the
+passes on a whole manuscript, and use its output as leads, not as verdicts.
+
+```
+python3 -I scripts/prose_prepass.py manuscript.md
+python3 -I scripts/prose_prepass.py manuscript.md --checks acronyms,dashes --allow TLR
+```
+
+- `acronyms`: an acronym used before it is defined, or never defined. The
+  abstract and the body are separate scopes. A biomedical allowlist (DNA, PCR,
+  MRI, BMI and similar) is skipped; add the readers' own with `--allow`.
+- `readability`: an estimated grade level per section, with the hardest
+  sentences listed. It counts syllables and sentence length only. Technical
+  terms raise it, so it finds candidates for Pass 1 and 3, nothing more.
+- `structure`: methods, data availability, funding and competing-interest
+  blocks that are absent. Journals differ on where these go, so report them as
+  conditional.
+- `links`: relative Markdown links whose target is missing from the
+  document's folder, or points outside it. Web links are never followed. A
+  link check that reaches the network is not part of this skill.
+- `dashes`: em dashes and double hyphens, for the dash rule.
+
+Review each finding before it reaches the author: the script cannot tell a
+defined term from a coincidence of capitals, and it judges a table row only by
+the text around it. The tests in `scripts/tests/` are for maintainers and
+run on invented text.
+
+## Other modes (Biorouter additions)
+
+**Polish mode.** Returns revised text. Safe edits are made; edits that could
+change meaning, claim strength or who did what are listed as proposals.
+Read [references/polish-mode.md](references/polish-mode.md) first.
+
+**Second-language pass.** An optional extra for authors who say English is
+not their first language: articles, tense, prepositions, word choice. Read
+[references/eal-pass.md](references/eal-pass.md).
+
+**Apply mode.** Writes accepted edits into a copy of the file as git conflict
+markers, one block per edit, with `scripts/apply_conflict_markers.py`. Read
+[references/apply-mode.md](references/apply-mode.md).
+
+**Long-manuscript mode.** Section reviewers run in parallel, and one editor
+merges their reports and carries every error it finds to all of its other
+occurrences. Read [references/long-manuscript-mode.md](references/long-manuscript-mode.md).
+
+If `scripts/check_edit_preserves.py` is present in this folder, run it in
+polish and apply modes to compare numbers, citation keys, negations and hedges
+before and after.
 
 ## Output Format
 
@@ -356,23 +441,32 @@ Produce a structured report with this skeleton:
 ### Summary
 [2–3 sentence overall assessment: dominant issues, overall clarity level]
 
-### Pass 1: Clutter — [N issues found]
+### Reverse outline
+[Full review of a multi-section document only: the outline and at most five
+findings from it. See references/reverse-outline.md]
+
+### Pass 1: Clutter ([N issues found])
 [Findings, grouped and formatted as described under "Reporting findings" below]
 
-### Pass 2: Voice and Verbs — [N issues found]
+### Pass 2: Voice and Verbs ([N issues found])
 [Same format]
 
-### Pass 3: Sentence and Paragraph Architecture — [N issues found]
+### Pass 3: Sentence and Paragraph Architecture ([N issues found])
 [Same format]
 
-### Pass 4: Terminology — [N issues found]
+### Pass 4: Terminology ([N issues found])
 [Same format]
 
-### Pass 5: Numbers and Citations — [N issues found]
+### Pass 5: Numbers and Citations ([N issues found])
 [Same format]
 
-### Pass 6: Summary Paragraph Structure — [N issues found]
+### Pass 6: Summary Paragraph Structure ([N issues found])
 [Only when an abstract was reviewed; contents in references/summary-paragraph.md]
+
+### Claim calibration
+[Only when a claim is worded more strongly than the study design allows: the
+claim, the rung it sits on, the rung the design reaches, and two options.
+See references/claim-calibration.md]
 
 ### Minor edits
 [All MINOR findings as a compact list: location, original → revision. No rationale.]
@@ -462,12 +556,12 @@ Follow the output order in
 
 Tag each finding with a severity:
 
-- **CRITICAL** — Actively misleads the reader (wrong number, term inconsistency
+- **CRITICAL**: Actively misleads the reader (wrong number, term inconsistency
   that implies a different variable, passive voice that hides important
   accountability).
-- **MAJOR** — Significantly impairs clarity (buried predicates, heavy nominalization,
+- **MAJOR**: Significantly impairs clarity (buried predicates, heavy nominalization,
   dense clutter).
-- **MINOR** — Worth fixing but does not impede understanding (slight wordiness,
+- **MINOR**: Worth fixing but does not impede understanding (slight wordiness,
   optional style improvements).
 
 Pass 6 findings have their own severity rules in
