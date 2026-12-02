@@ -1,0 +1,35 @@
+{
+  "schema": "variant-phewas.input.v1",
+  "variant": {"ref": "C", "alt": "T"},
+  "datasets": [
+    {
+      "id": "A",
+      "samples": ["group-1"],
+      "catalog": ["ICD10:X10", "ICD10:X20", "ICD10:X30"],
+      "records": [
+        {"outcome_key": "ICD10:X10", "status": "ok", "ref": "C", "alt": "T", "beta": 0.20, "se": 0.03, "p": 1e-10},
+        {"outcome_key": "ICD10:X20", "status": "ok", "ref": "C", "alt": "T", "beta": 0.01, "se": 0.03, "p": 0.74},
+        {"outcome_key": "ICD10:X30", "status": "ok", "ref": "C", "alt": "T", "beta": -0.02, "se": 0.04, "p": 0.62}
+      ]
+    },
+    {
+      "id": "B",
+      "samples": ["group-2"],
+      "catalog": ["ICD10:X10", "ICD10:X20", "ICD10:X30"],
+      "records": [
+        {"outcome_key": "ICD10:X10", "status": "ok", "ref": "T", "alt": "C", "beta": -0.18, "se": 0.04, "p": 2e-6},
+        {"outcome_key": "ICD10:X20", "status": "ok", "ref": "C", "alt": "T", "beta": 0.02, "se": 0.05, "p": 0.69},
+        {"outcome_key": "ICD10:X30", "status": "dataset_unreachable"}
+      ]
+    },
+    {
+      "id": "C",
+      "samples": ["group-1", "group-3"],
+      "catalog": ["ICD10:X10", "ICD10:X20"],
+      "records": [
+        {"outcome_key": "ICD10:X10", "status": "ok", "ref": "C", "alt": "T", "beta": 0.15, "se": 0.02, "p": 1e-12},
+        {"outcome_key": "ICD10:X20", "status": "ok", "ref": "C", "alt": "T", "beta": 0.00, "se": 0.02, "p": 0.99}
+      ]
+    }
+  ]
+}

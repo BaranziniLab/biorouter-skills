@@ -6,9 +6,9 @@ tool_type: python
 primary_tool: prs_reporting_gate.py
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   origin: "adapted"
-  credit: "Adapted from ClawBio by Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026 (MIT)."
+  credit: "Adapted from ClawBio by Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026; Aviv Madar; David De Lorenzo (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
