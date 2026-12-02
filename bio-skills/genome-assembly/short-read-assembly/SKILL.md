@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: SPAdes
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 

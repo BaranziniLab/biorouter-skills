@@ -19,7 +19,7 @@ qc_checkpoints:
   - after_metagene: "Guitar metagene shows the stop-codon/3'UTR-proximal peak; else STOP (IP failure)"
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

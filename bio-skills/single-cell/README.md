@@ -29,6 +29,7 @@ Before reading an `.h5ad` or other HDF5 file you did not create, run the shared 
 | lineage-tracing | Lineage trees and clonal dynamics from CRISPR scars, barcodes, or mtDNA with Cassiopeia, Startle, CoSpar; solver choice under homoplasy/dropout, state-vs-fate |
 | metabolite-communication | Metabolite-mediated communication by enzyme-to-sensor scoring (MEBOCOST), with scFEA/Compass/NeuronChat; a doubly-inferred, validation-required layer |
 | single-cell-pipeline | 10x data to annotated cells: made-once counting commitments, ambient-before-doublet-before-normalize, per-sample QC before merge, integrate-then-cluster (never test on integrated values), pseudobulk DE + differential abundance |
+| genotype-demultiplexing | Donor assignment and doublets from natural genetic variants with cellSNP-lite and Vireo, no hashtags needed |
 
 ## Example Prompts
 
@@ -66,6 +67,7 @@ Before reading an `.h5ad` or other HDF5 file you did not create, run the shared 
 - "Which cell types signal to my macrophages, and through what ligands?"
 - "Analyze metabolite-receptor signaling between cell types"
 - "Find metabolite-mediated communication in my tumor microenvironment"
+- "Assign cells in this pooled 4-donor run to donors with cellSNP-lite and Vireo"
 
 ## Requirements
 

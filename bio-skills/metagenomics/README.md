@@ -19,6 +19,9 @@ Read-based taxonomic and functional profiling of shotgun metagenomes. Decision-g
 | strain-tracking | inStrain/StrainPhlAn strain resolution; a strain is a threshold, not a thing |
 | metagenome-visualization | Honest figures and community statistics from profiler tables |
 | metagenomics-pipeline | Metagenomic reads to taxonomic and functional profiles, controls-first |
+| virome-analysis | Viral contig calls with geNomad, CheckV and VirSorter2, vOTU clustering, vConTACT3 taxonomy and iPHoP host prediction, each labelled as a prediction |
+| clinical-pathogen-detection | Research-only review of clinical mNGS: controls, host fraction, read-alignment confirmation, no diagnosis |
+| epidemiological-typing | Strain-level typing and relatedness from metagenomes: depth, mixtures and species-specific thresholds |
 
 ## Example Prompts
 
@@ -29,6 +32,7 @@ Read-based taxonomic and functional profiling of shotgun metagenomes. Decision-g
 - "Quantify the resistome of my metagenome reads and report ARG abundance, not resistance"
 - "Detect whether a strain is shared between my paired samples"
 - "Profile functional pathways without dropping the unmapped fraction"
+- "Predict the viral contigs in my virome assembly, grade their completeness and cluster them into species-level units"
 
 ## Requirements
 

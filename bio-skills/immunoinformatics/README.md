@@ -16,6 +16,7 @@ Computational immunology: MHC class I and class II binding/presentation, tumor n
 | immunogenicity-scoring | Rank candidates by likely T-cell response (NeoFox, PRIME2.0, fitness model); rank-don't-threshold |
 | epitope-prediction | B-cell (BepiPred-3.0/DiscoTope-3.0) and T-cell epitopes; the maturity asymmetry, conformational dominance |
 | hla-typing | T1K (class I + II + KIR), HLA-LA, OptiType, arcasHLA (RNA-seq), StarPhase / FuFiHLA long-read, HIBAG SNP-array imputation, CIWD v3.0.0, TCE3 core/non-core |
+| antibody-informatics | Antibody numbering, CDRs, germline and clonal assignment, Fv structure models and liability screens (analysis only, not design) |
 
 ## Example Prompts
 
@@ -25,6 +26,7 @@ Computational immunology: MHC class I and class II binding/presentation, tumor n
 - "Rank these neoantigens by immunogenicity within the patient, keeping features visible"
 - "Identify conformational B-cell epitopes on this antigen from its AlphaFold model"
 - "Cluster my TCR repertoire and annotate clusters with known specificities"
+- "Number these heavy and light chains in IMGT, list the CDRs and flag sequence liabilities"
 
 ## Requirements
 

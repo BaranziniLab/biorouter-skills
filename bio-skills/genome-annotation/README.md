@@ -17,6 +17,7 @@ Annotate assembled genomes with repeat masking, gene prediction (prokaryotic and
 | functional-annotation | GO/KEGG/Pfam/EC assignment with eggNOG-mapper and InterProScan, tiered by evidence |
 | annotation-qc | Completeness and sanity with BUSCO, OMArk, CheckM2, and a gene-set sanity panel |
 | annotation-transfer | Liftover (liftOver/CrossMap) and projection (Liftoff/miniprot/TOGA) between assemblies |
+| bgc-and-defence-systems | Biosynthetic gene clusters (antiSMASH, BiG-SCAPE) and anti-phage defence systems (DefenseFinder, PADLOC) with completeness and context |
 
 ## Example Prompts
 
@@ -28,6 +29,7 @@ Annotate assembled genomes with repeat masking, gene prediction (prokaryotic and
 - "Is my annotation good enough to publish - run BUSCO on the proteome and the genome"
 - "Transfer annotations from the reference to my new assembly and validate them"
 - "Predict genes in my fungal genome with Funannotate including UTRs and isoforms"
+- "Find the biosynthetic gene clusters and defence systems in this genome and say which are partial"
 
 ## Requirements
 
