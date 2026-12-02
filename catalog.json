@@ -6801,7 +6801,7 @@
       "kind": "skill",
       "category": "core",
       "path": "geospatial-science",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "status": "active",
       "aliases": [],
       "job": "geospatial.vector-and-raster-analysis",
@@ -7009,7 +7009,7 @@
       "release": {
         "tag": "skill-geospatial-science",
         "asset": "geospatial-science.zip",
-        "sha256": "142d195935cecf281344007267f4d24c2f4e58daddcd738c9b4cffede4c64989"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -7026,6 +7026,11 @@
           "version": "1.1.1",
           "date": "2026-12-01",
           "note": "the source-change note in 2 reference guides no longer names the vendor promotional citation section that was already removed"
+        },
+        {
+          "version": "1.1.2",
+          "date": "2026-12-02",
+          "note": "adds generated provenance and credits for the GeoPandas and GeoMaster guides"
         }
       ],
       "work_package": "WP-16a",
