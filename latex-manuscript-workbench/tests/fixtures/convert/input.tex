@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{tikz}
+\title{Known Answer Paper}
+\author{Jane Roe \and John Poe}
+\date{March 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that $x=42$.
+\end{abstract}
+\section{Introduction}\label{sec:intro}
+The answer is 42~\cite{smith2020} as in \citet{jones2021} and \citep[p.~5]{smith2020}. See Figure~\ref{fig:plot} and Eq.~\eqref{eq:ans}.
+This is \textbf{bold}, \emph{italic}, \texttt{code} and 50\% of 3\_4 costs \$5.
+
+\begin{itemize}
+\item First item
+\item Second with $\alpha_i^2$
+\end{itemize}
+
+\begin{equation}\label{eq:ans}
+  \frac{a}{b} = \sum_{i=1}^{n} \alpha_i x_i \le \infty, \quad \mathbb{R}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\linewidth]{plot}
+\caption{A square.}\label{fig:plot}
+\end{figure}
+
+\begin{table}
+\begin{tabular}{lcr}
+\toprule
+A & B & C \\
+\midrule
+1 & 2 & 3 \\
+\bottomrule
+\end{tabular}
+\caption{Numbers.}\label{tab:n}
+\end{table}
+
+\foo{bar}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
