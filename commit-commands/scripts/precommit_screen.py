@@ -16,7 +16,8 @@ Checks, each a hit that stops the commit:
   data-path           a folder named like raw, private or patient data
   notebook-outputs    a notebook with stored cell outputs
   credential-file     a file named like a credential, key or environment file
-  secret-scan         findings from check_secrets.py (needs --secrets-script)
+  secret-scan         findings from check_secrets.py --staged --include-source (needs --secrets-script):
+                      credential-style files in full, other text files for known token shapes only
 
 Exit status: 0 clean, 1 at least one hit, 2 bad usage or git unreadable,
 3 the screen was incomplete (the secret scan did not run and was not waived
@@ -195,26 +196,37 @@ def screen(repo: Repo, a) -> list:
     return hits
 
 
+GAP_IGNORED = ("binary file (not read as text)",)
+
+
 def run_secret_scan(script: str, cwd: str) -> tuple:
-    """Run check_secrets.py on the staged files. Returns (status, line count). Output is not relayed."""
+    """Run check_secrets.py on every staged file. Returns (status, hit count, files read, gaps).
+
+    gaps maps a reason to a count for staged files the scan did not read. A binary
+    file is reported but does not make the scan incomplete; any other gap does.
+    Output is not relayed beyond those counts."""
     p = Path(script)
     if not p.is_file():
-        return "missing", 0
+        return "missing", 0, 0, {}
     try:
-        r = subprocess.run([sys.executable, "-I", str(p), "--staged", "--fail-on", "medium", "--json", cwd],
+        r = subprocess.run([sys.executable, "-I", str(p), "--staged", "--include-source", "--fail-on", "medium", "--json", cwd],
                            capture_output=True, text=True, timeout=300, shell=False, check=False,
                            env={"PATH": os.environ.get("PATH", os.defpath), "HOME": os.environ.get("HOME", "")})
     except (subprocess.TimeoutExpired, OSError):
-        return "failed", 0
-    if r.returncode == 0:
-        return "clean", 0
+        return "failed", 0, 0, {}
+    if r.returncode not in (0, 1):
+        return "failed", 0, 0, {}
+    try:
+        doc = json.loads(r.stdout)
+    except ValueError:
+        return "failed", 0, 0, {}
+    gaps = {k: v.get("count", 0) for k, v in (doc.get("not_inspected") or {}).items()}
+    read = int(doc.get("inspected_files") or 0)
     if r.returncode == 1:
-        try:
-            findings = json.loads(r.stdout).get("findings", [])
-        except ValueError:
-            findings = []
-        return "hits", len(findings)
-    return "failed", 0
+        return "hits", len(doc.get("findings", [])), read, gaps
+    if any(k not in GAP_IGNORED for k in gaps):
+        return "incomplete", 0, read, gaps
+    return "clean", 0, read, gaps
 
 
 def main(argv: list | None = None) -> int:
@@ -233,18 +245,24 @@ def main(argv: list | None = None) -> int:
         except Fail as e:
             print(f"cannot screen: {e}", file=sys.stderr)
             return 2
-        scan_status = "waived"
+        scan_status, read, gaps = "waived", 0, {}
         if not a.no_secret_scan:
-            scan_status, n = run_secret_scan(a.secrets_script, repo.cwd) if a.secrets_script else ("not run", 0)
+            scan_status, n, read, gaps = run_secret_scan(a.secrets_script, repo.cwd) if a.secrets_script else ("not run", 0, 0, {})
             if scan_status == "hits":
                 hits.append(("secret-scan", "(see check_secrets.py)", f"{n} likely secret(s) in staged files; run check_secrets.py --staged to see where"))
     for category, path, reason in hits:
         print(f"STOP {category}: {safe(path)} ({reason})")
-    print(f"secret scan: {scan_status}")
+    detail = ""
+    if scan_status in ("clean", "hits", "incomplete"):
+        detail = f" ({read} staged file(s) read"
+        if gaps:
+            detail += "; not read: " + ", ".join(f"{k} x{v}" for k, v in sorted(gaps.items()))
+        detail += "; source files are checked for known token shapes only, not for passwords in code)"
+    print(f"secret scan: {scan_status}{detail}")
     if hits:
         print("Stop here. Unstage or fix each hit, or confirm a specific path with the person and pass --allow <path>.")
         return 1
-    if scan_status in ("not run", "missing", "failed"):
+    if scan_status in ("not run", "missing", "failed", "incomplete"):
         print("The file screen is clean but the secret scan did not complete. Run check_secrets.py --staged, or get the person's waiver.")
         return 3
     print("Clean: nothing staged matched the screen.")

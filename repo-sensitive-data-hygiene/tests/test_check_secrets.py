@@ -129,6 +129,37 @@ class FixturesMustBeFound(Base):
         self.assertEqual(p.returncode, 0, p.stdout)
 
 
+class FormatSpecificCredentials(Base):
+    def kinds(self, rel, text):
+        self.write(rel, text)
+        return [f for f in self.findings()["findings"] if f["where"] == rel]
+
+    def test_netrc_one_line_and_many_lines(self):
+        pw = "Zx9vB3nM7qL2pK5t"
+        self.assertTrue(self.kinds(".netrc", f"default login bob password {pw}\n"))
+        self.assertTrue(self.kinds("a/.netrc", f"machine h login u password {pw}\n"))
+        multi = f"machine h\n  login u\n  password {pw}\n"
+        self.assertTrue(self.kinds("_netrc", multi))
+        self.assertFalse(self.kinds("b/.netrc", "machine h login u password changeme\n"))
+
+    def test_npmrc_auth_token(self):
+        tok = "q7Lm2Xv9Rb4Ns8Kc1Wd5Ye3Zf6Hg0Jp1"
+        self.assertTrue(self.kinds(".npmrc", f"//registry.npmjs.org/:_authToken={tok}\n"))
+        self.assertTrue(self.kinds("a/.npmrc", f"_authToken={tok}\n"))
+        self.assertFalse(self.kinds("b/.npmrc", "//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n"))
+
+    def test_pgpass_and_pgpassword(self):
+        self.assertTrue(self.kinds(".pgpass", "db.example:5432:research:analyst:Zx9vB3nM7qL2pK5t\n"))
+        self.assertTrue(self.kinds("a/.pgpass", "*:*:*:analyst:short1\n"))
+        self.assertFalse(self.kinds("b/.pgpass", "# a comment\n\n"))
+        self.assertTrue(self.kinds(".env", "PGPASSWORD=Zx9vB3nM7qL2pK5t\n"))
+
+    def test_values_are_not_printed(self):
+        self.write(".netrc", "machine h login u password Zx9vB3nM7qL2pK5t\n")
+        p = self.scan()
+        self.assertNotIn("Zx9vB3nM7qL2pK5t", p.stdout + p.stderr)
+
+
 class CommentedOutSecrets(Base):
     def test_a_commented_out_token_is_still_found_but_a_plain_comment_is_not(self):
         self.write(".env", f"# OPENAI_API_KEY={OPENAI}\n# the password is set in the vault, token rotation monthly\n")
@@ -291,6 +322,17 @@ class History(Base):
         self.assertEqual([f["where"] for f in report["findings"]], [".env"])
         self.assertEqual(report["findings"][0]["source"], "staged")
         self.assertEqual(self.findings()["findings"], [])
+
+    def test_include_source_reads_ordinary_source_for_token_shapes(self):
+        self.init_repo()
+        self.write("app.py", f'KEY = "{ANTHROPIC}"\n')
+        self.write("plain.py", 'password = "hunter2hunter2"\nprint(1)\n')
+        self.write("img.bin", "a\x00b")
+        git(self.root, "add", "app.py", "plain.py", "img.bin")
+        self.assertEqual(self.findings("--staged")["findings"], [])
+        report = self.findings("--staged", "--include-source")
+        self.assertEqual([f["where"] for f in report["findings"]], ["app.py"])
+        self.assertIn("binary file (not read as text)", report["not_inspected"])
 
     def test_staged_works_in_a_linked_worktree(self):
         self.init_repo()

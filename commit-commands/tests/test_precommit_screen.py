@@ -126,6 +126,22 @@ class Screen(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("secret scan: clean", p.stdout)
 
+    @unittest.skipUnless(HAVE_CHECK, "the hygiene skill is not beside this one")
+    def test_a_token_in_ordinary_source_stops_the_commit(self):
+        self.stage("app.py", f'KEY = "{KEY}"\n')
+        p = self.screen(scan=True)
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("STOP secret-scan", p.stdout)
+        self.assertNotIn(KEY, p.stdout + p.stderr)
+
+    @unittest.skipUnless(HAVE_CHECK, "the hygiene skill is not beside this one")
+    def test_clean_output_reports_coverage_and_its_limit(self):
+        self.stage("app.py", "print(1)\n")
+        p = self.screen(scan=True)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("1 staged file(s) read", p.stdout)
+        self.assertIn("known token shapes only", p.stdout)
+
     def test_repository_configuration_runs_nothing(self):
         self.stage("a.txt")
         canary = self.tmp / "canary"

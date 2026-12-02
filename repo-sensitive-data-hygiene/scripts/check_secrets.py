@@ -71,6 +71,9 @@ BEARER_RE = re.compile(r"(?i)\bbearer\s+([A-Za-z0-9._~+/-]{20,}=*)")
 NAME_HINT = re.compile(
     r"(^|_)(API_?KEY|KEY|TOKEN|SECRET|PASS(WORD|WD)?|PWD|PRIVATE|CREDENTIALS?|AUTH|DSN|"
     r"WEBHOOK|SESSION|COOKIE|SIGNING|ENCRYPTION|CLIENT_SECRET|BEARER)($|_)", re.I)
+# A secret word fused to a prefix or at the end of a name (PGPASSWORD, _authToken, MYAPIKEY).
+NAME_SUFFIX = re.compile(r"(PASSWORD|PASSWD|SECRET|APIKEY|ACCESSTOKEN|ACCESS_TOKEN)$|AUTH_?TOKEN", re.I)
+NPMRC_RE = re.compile(r"(?i)(?:^|[:\s])(_auth|_authToken|_password)\s*=\s*[\"']?([^\"'#\s]{1,4096})")
 NAME_SAFE = re.compile(
     r"^(PATH|HOME|SHELL|USER|LOGNAME|LANG|LC_.*|TERM.*|PWD|OLDPWD|SHLVL|TMPDIR|EDITOR|PAGER|"
     r"XPC_.*|SSH_AUTH_SOCK|SSH_AGENT_PID|GPG_TTY|COLORTERM|DISPLAY|WAYLAND_DISPLAY|"
@@ -176,7 +179,7 @@ def classify_value(name: str, value: str):
     upper = name.split(".")[-1].upper()
     if NAME_SAFE.match(upper):
         return None
-    if NAME_HINT.search(upper):
+    if NAME_HINT.search(upper) or NAME_SUFFIX.search(upper):
         if len(v) >= 12 and entropy(v) >= 3.0 and " " not in v:
             return "high", "secret-like name, random-looking value"
         if len(v) >= 6 and " " not in v:
@@ -202,6 +205,7 @@ def scan_line(line: str, line_no: int, findings: list, seen: set) -> None:
             m = ASSIGN_RE.match(line)
             if m:
                 pairs = [(m.group(1), m.group(2))]
+        pairs += [(m.group(1), m.group(2)) for m in NPMRC_RE.finditer(line)]
         for name, value in pairs:
             c = classify_value(name, value)
             if c:
@@ -237,6 +241,61 @@ def scan_text(text: str) -> list:
     for i, line in enumerate(text.splitlines(), 1):
         scan_line(line, i, findings, seen)
     return findings
+
+
+def _password_finding(line_no, name: str, value: str):
+    """One finding for a password a file format keeps in a fixed place, or None."""
+    v = value.strip()
+    if PLACEHOLDER.match(v) or v.startswith(REFERENCE_PREFIXES):
+        return None
+    c = classify_value(name, v)
+    if c is None and v:
+        c = ("medium", "password in a credentials file")
+    if c is None:
+        return None
+    return {"line": line_no, "name": safe_label(name, 40), "severity": c[0], "label": c[1], "length": len(v)}
+
+
+def netrc_findings(text: str) -> list:
+    """A .netrc is a stream of keyword and value words, on one line or many.
+    The word after 'password' is the secret, whatever 'machine' or 'default' says."""
+    out: list = []
+    for line_no, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("#"):
+            continue
+        words = line[:MAX_LINE_CHARS].split()
+        for i, w in enumerate(words[:-1]):
+            if w.lower() in ("password", "passwd"):
+                f = _password_finding(line_no, "password", words[i + 1])
+                if f:
+                    out.append(f)
+    return out
+
+
+def pgpass_findings(text: str) -> list:
+    """A .pgpass line is host:port:database:user:password, with \\ and \: as escapes."""
+    out: list = []
+    for line_no, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        fields, cur, esc = [], [], False
+        for ch in line[:MAX_LINE_CHARS].rstrip("\r"):
+            if esc:
+                cur.append(ch)
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == ":":
+                fields.append("".join(cur))
+                cur = []
+            else:
+                cur.append(ch)
+        fields.append("".join(cur))
+        if len(fields) >= 5:
+            f = _password_finding(line_no, "password", fields[4])
+            if f:
+                out.append(f)
+    return out
 
 
 def notebook_findings(raw: bytes) -> list | None:
@@ -301,8 +360,17 @@ def classify_path(rel: str):
     return None
 
 
+# --include-source keeps only findings that rest on a token's own shape, so
+# ordinary code is not flagged for its variable names.
+SOURCE_LABELS = {label for label, _ in VALUE_PATTERNS} | {"private key", "bearer token"}
+
+
 def scan_blob(rel: str, kind: str, raw: bytes) -> list:
     """Findings for one file's bytes. Pure: no I/O."""
+    if kind == "source":
+        if b"\x00" in raw[:4096]:
+            return None
+        return [f for f in scan_text(raw.decode("utf-8", errors="replace")) if f["label"] in SOURCE_LABELS]
     if kind == "binary-key":
         return [{"line": None, "name": "(file)", "severity": "medium",
                  "label": "key store file by name", "length": len(raw)}]
@@ -314,6 +382,11 @@ def scan_blob(rel: str, kind: str, raw: bytes) -> list:
             return nb
     text = raw.decode("utf-8", errors="replace")
     findings = scan_text(text)
+    base = rel.rsplit("/", 1)[-1].lower()
+    if base in (".netrc", "_netrc"):
+        findings += netrc_findings(text)
+    elif base == ".pgpass":
+        findings += pgpass_findings(text)
     if kind == "key" and not any(f["label"] == "private key" for f in findings):
         if PRIVATE_KEY_RE.search(text):
             findings.append({"line": 1, "name": "(PEM block)", "severity": "high",
@@ -612,14 +685,16 @@ def scan_history(git: Git, rep: Report, max_each: int, max_blobs: int, max_total
         rep.add(where, kind, found, path)
 
 
-def scan_staged(git: Git, rep: Report, max_each: int, max_total: int) -> None:
+def scan_staged(git: Git, rep: Report, max_each: int, max_total: int, include_source: bool = False) -> None:
     base = ["diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR", "--no-ext-diff", "--no-textconv"]
     names = [p for p in git.run(base).decode("utf-8", "replace").split("\0") if p]
     picked = []
     for path in names:
         kind = classify_path(path)
         if kind is None:
-            continue
+            if not include_source:
+                continue
+            kind = "source"
         if "\n" in path:
             rep.skip("staged path with a newline", path)
             continue
@@ -628,9 +703,13 @@ def scan_staged(git: Git, rep: Report, max_each: int, max_total: int) -> None:
         if body is None:
             rep.skip("staged: " + (why or "unreadable"), path)
             continue
+        found = scan_blob(path, kind, body)
+        if found is None:
+            rep.skip("binary file (not read as text)", path)
+            continue
         rep.inspected_files += 1
         rep.inspected_bytes += len(body)
-        rep.add("staged", kind, scan_blob(path, kind, body), path)
+        rep.add("staged", kind, found, path)
 
 
 # --------------------------------------------------------------------- output
@@ -673,6 +752,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("root", nargs="?", default=".", help="the project root (default: the current folder)")
     ap.add_argument("--history", action="store_true", help="also read every reachable commit through git plumbing")
     ap.add_argument("--staged", action="store_true", help="read the staged copies of files instead of the working tree")
+    ap.add_argument("--include-source", action="store_true", help="with --staged, also read every other staged text file for high-confidence token shapes (names alone are not judged)")
     ap.add_argument("--fail-on", choices=["high", "medium", "low"], default="medium", help="lowest severity that gives exit status 1 (default medium)")
     ap.add_argument("--min-severity", choices=["high", "medium", "low"], default="low", help="lowest severity to show (default low)")
     ap.add_argument("--json", action="store_true", help="print a JSON report (still no values)")
@@ -697,7 +777,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with tempfile.TemporaryDirectory(prefix="check-secrets-") as tmp:
             if args.staged:
-                scan_staged(Git(root, tmp), rep, args.max_file_bytes, args.max_total_bytes)
+                scan_staged(Git(root, tmp), rep, args.max_file_bytes, args.max_total_bytes, args.include_source)
             else:
                 scan_tree(root, rep, args.max_file_bytes, args.max_files, args.max_total_bytes)
                 if args.history:
