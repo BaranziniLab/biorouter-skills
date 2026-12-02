@@ -47466,7 +47466,7 @@
       "release": {
         "tag": "skill-manuscript-peer-review",
         "asset": "manuscript-peer-review.zip",
-        "sha256": null
+        "sha256": "2da22a912dd2fe691b8f7cd1fe3f942b450781ec2052ed00825372af0418e879"
       },
       "id": "manuscript-peer-review",
       "display_name": "Manuscript Peer Review",
