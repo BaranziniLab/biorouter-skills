@@ -605,7 +605,7 @@ def main():
     parser.add_argument(
         '--check-dois',
         action='store_true',
-        help='Verify DOIs resolve correctly (slow)'
+        help='RETIRED: prints the replacement command and exits 2 (use claim-evidence-integrity verify_refs.py)'
     )
     
     parser.add_argument(
@@ -636,7 +636,17 @@ def main():
     )
     
     args = parser.parse_args()
-    
+
+    if args.check_dois:
+        print("--check-dois was retired in citation-library-management 1.2.1 and does nothing now.\n"
+              "It only asked whether a DOI was registered. For a whole-list check (identifier against\n"
+              "the record, authors, retraction and correction notices) run claim-evidence-integrity's\n"
+              "verifier, after approval to send the public DOIs:\n"
+              "  python3 \"$CEI_DIR/scripts/verify_refs.py\" references.bib --project-root . --ids-only\n"
+              "CEI_DIR is the claim-evidence-integrity skill directory. Run this script again without\n"
+              "--check-dois for the local structure checks.", file=sys.stderr)
+        sys.exit(2)
+
     # Validate file
     validator = CitationValidator()
     report = validator.validate_file(

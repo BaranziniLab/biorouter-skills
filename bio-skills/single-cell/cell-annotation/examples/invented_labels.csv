@@ -1,0 +1,4 @@
+cluster,lineage,label,ontology_id,markers_cited,contradicting_markers,confidence
+0,T cell,T cell,CL:0000084,CD3E;CD3D;TRAC,,high
+1,B cell,B cell,CL:0000236,MS4A1;CD79A,,high
+2,possible doublet,possible doublet,,,CD3E;CD79A,medium

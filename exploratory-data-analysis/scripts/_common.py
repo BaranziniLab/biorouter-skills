@@ -156,8 +156,13 @@ def checked_input_file(
     root: str | os.PathLike[str] = ".",
     suffixes: Iterable[str] | None = None,
     max_bytes: int = DEFAULT_MAX_FILE_BYTES,
+    allow_larger: bool = False,
 ) -> Path:
-    """Return a bounded regular local file inside root, rejecting all symlinks."""
+    """Return a bounded regular local file inside root, rejecting all symlinks.
+
+    `allow_larger` skips the size limit, for a tool that reads only the head or
+    the metadata of the file (file_pointer.py). Every other check still applies.
+    """
 
     max_bytes = bounded_file_limit(max_bytes)
     raw = os.fspath(value)
@@ -180,7 +185,7 @@ def checked_input_file(
         raise CliError("the input must be a regular file")
     if info.st_nlink != 1:
         raise CliError("multiply linked input files are not accepted")
-    if info.st_size > max_bytes:
+    if info.st_size > max_bytes and not allow_larger:
         raise CliError(
             f"the input is {info.st_size} bytes; the configured limit is {max_bytes}"
         )

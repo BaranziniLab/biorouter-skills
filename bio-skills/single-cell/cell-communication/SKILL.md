@@ -6,10 +6,10 @@ tool_type: mixed
 primary_tool: LIANA
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
-  origin: "third-party"
-  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  origin: "adapted"
+  credit: "Adapted from bioSkills by GPTomics (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -138,6 +138,41 @@ results = cpdb_statistical_analysis_method.call(
 # DEG-driven escape from one-vs-rest: cpdb_degs_analysis_method.call(..., degs_file_path=...)
 ```
 
+## CellPhoneDB Modes and Spatial Context
+
+CellPhoneDB v5 has three analysis modes, and the choice follows the question. Use the version you installed as the authority on argument and file names: check its help before running, and record the version.
+
+| Mode | Entry point (v5) | Answers | Use when | Watch for |
+|------|------------------|---------|----------|-----------|
+| Simple | `cpdb_analysis_method` | Mean expression of each pair per cell-type pair, no test | A quick look, or a resource comparison | No p-values; do not call a pair significant |
+| Statistical | `cpdb_statistical_analysis_method` | Which pairs are enriched against a label-permutation null | Discovery across all cell-type pairs | Label permutation treats cells as replicates; set and record a seed |
+| DEG-based | `cpdb_degs_analysis_method` | Which pairs involve at least one gene you already chose as differential | A targeted question about a condition | The gene list is only as good as the contrast behind it; use replicate-aware pseudobulk differential expression, not cells as replicates |
+
+Setup that applies to all three:
+
+- **Input.** Human gene symbols (map orthologs from a local, versioned table, with the release recorded, and send no expression values or sample metadata to any outside service); normalised, unscaled counts; cell-type labels without numbers-only names or dashes.
+- **Look at the data without leaking it.** To find the label column, print column names, types and the number of levels. Print the values of one column only, the one the person confirms as the cell-type label, and cap it at 50 levels. Other columns often hold donor, sample, diagnosis or date values. If the data may be identifiable, run in a private chat on a private model. Open large files with `backed='r'`.
+- **Write a minimal object** for CellPhoneDB: normalised `X`, gene symbols and barcodes only, filtered to genes in the database, in a new run folder. Do not copy `obs` columns, `obsm` or `uns` into it. Fail when a named layer is missing instead of falling back to `X`.
+- **Install and database.** Install an exact version (5.0.1 at the time of writing) into a project environment, with the person's agreement, and record it. Download the database with CellPhoneDB's own function into the run folder, name the release tag, and record the tag and the SHA-256 of `cellphonedb.zip`. Stop if a later run finds a different hash. Do not use `~/.cpdb`.
+- **File types.** Give CellPhoneDB only `.txt`, `.tsv`, `.csv` or `.h5ad` files made in this analysis. Never a `.pickle` or `.h5` from elsewhere, because its readers unpickle.
+- **Outputs.** v5 writes tab-separated `<analysis>_<name>_<suffix>.txt` files such as `statistical_analysis_significant_means_<suffix>.txt`, not `means.csv`. Pass an explicit `output_suffix`, and do not overwrite an earlier run.
+- **Direction.** Interactions are directional: sender|receiver is not receiver|sender.
+- **Filtering.** Match cell types and genes exactly (on the interaction id and on the split partners), not by substring: a filter for "CD4" must not match CD40, and "T cell" must not match every column that contains it.
+- **Memory.** CellPhoneDB makes a dense genes by cells table and the statistical mode permutes it, 1000 times by default. Subset to database genes first, estimate the dense size, and downsample large cell types when it would exceed the machine.
+
+**Spatial context with microenvironments.** To restrict testing to cell types that share tissue, give CellPhoneDB a two-column file mapping each **cell type** to a microenvironment name (not each barcode: CellPhoneDB rejects a file whose entries are not cell types present in the metadata). Build the groups from regions you trust, such as domains from spatial-domains, and state how they were defined. A shared microenvironment is a filter, not evidence of contact, and Visium spots hold several cells (deconvolve first).
+
+```python
+import pandas as pd
+
+# invented regions; cell types, not barcodes, in the first column
+pd.DataFrame({'cell_type': ['T cell', 'Macrophage', 'Epithelial'],
+              'microenvironment': ['Niche1', 'Niche1', 'Niche2']}
+             ).to_csv('microenvs.tsv', sep='\t', index=False)
+```
+
+Check the column headers your installed version expects before writing this file.
+
 ## Pathway Probability (CellChat v2)
 
 **Goal:** Summarize communication at the signaling-pathway level with sender/receiver roles.
@@ -239,3 +274,4 @@ best_ligands <- ligand_activities %>% top_n(30, aupr_corrected) %>% arrange(-aup
 - Luo J, et al. ESICCC: evaluation, selection, and integration of cell-cell communication inference methods. Genome Res 33(10):1788-1805 (2023). [benchmark]
 - Young MD, Behjati S. SoupX removes ambient RNA contamination from droplet-based single-cell RNA sequencing data. GigaScience 9(12):giaa151 (2020).
 - van den Brink SC, et al. Single-cell sequencing reveals dissociation-induced gene expression in tissue subpopulations. Nat Methods 14(10):935-936 (2017).
+- Genentech, Inc. SpatialAgent (MIT), commit 521ea0374451: the three-mode and microenvironment outline of its CellPhoneDB guide, rewritten here with corrections.

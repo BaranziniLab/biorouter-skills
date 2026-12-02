@@ -18,17 +18,20 @@ Before reading an `.h5ad` or other HDF5 file you did not create, run the shared 
 | hashing-demultiplexing | Assign pooled hashed cells to their sample of origin and call cross-sample doublets from HTO counts (HTODemux, hashsolo, demuxEM, GMM-Demux) |
 | batch-integration | Integrate batches with Harmony, scVI/scANVI, Seurat, fastMNN, Scanorama, or BBKNN; method choice by design, over-correction diagnosis, and scIB scoring without metric gaming |
 | clustering | Graph-based clustering and dimensionality reduction; Leiden vs Louvain, sweeping and validating resolution, and why post-clustering marker p-values are not inference |
-| markers-annotation | Cluster marker detection and manual cell-type labeling; marker ranking vs pseudobulk condition DE, with the double-dipping caveat |
-| cell-annotation | Automated reference-based label transfer with CellTypist, SingleR, Azimuth, scANVI, scmap; rejection thresholds and novel-vs-artifact triage |
+| markers-annotation | Cluster marker detection and cell-type labeling; marker ranking vs pseudobulk condition DE, with the double-dipping caveat; evidence-graded and whole-object labelling; three-view subcluster markers and macrophage and T-cell program libraries |
+| cell-annotation | Automated reference-based label transfer with CellTypist, SingleR, Azimuth, scANVI, scmap; rejection thresholds, novel-vs-artifact triage, and checked LLM-assisted hierarchical labelling |
 | reference-mapping | Embedding-based atlas mapping and label transfer (scArches, scANVI, Symphony, scPoli, popV) with out-of-distribution gating; moved from machine-learning |
 | cnv-inference | Infer large-scale CNVs from tumor scRNA-seq to separate malignant from normal cells and call subclones (inferCNV, copyKAT, Numbat, SCEVAN) |
 | differential-abundance | Test cell-type proportion/composition changes between conditions with Milo, scCODA, sccomp, propeller; compositional-simplex and replicate-unit caveats |
 | trajectory-inference | Pseudotime, fate probabilities, and RNA velocity with PAGA, Slingshot, Monocle3, Palantir, scVelo, CellRank 2; topology-first method choice and velocity validation |
-| cell-communication | Consensus-first ligand-receptor inference (LIANA) with CellPhoneDB, CellChat, NicheNet; every call is a co-expression proxy to validate orthogonally |
+| cell-communication | Consensus-first ligand-receptor inference (LIANA) with CellPhoneDB, CellChat, NicheNet; the three CellPhoneDB modes and microenvironments; every call is a co-expression proxy to validate orthogonally |
 | multimodal-integration | Classify multimodal tasks by anchor structure and pick a joint method (WNN, totalVI, MultiVI, MOFA+, GLUE, Seurat v5 bridge), denoising CITE-seq ADT background first |
 | lineage-tracing | Lineage trees and clonal dynamics from CRISPR scars, barcodes, or mtDNA with Cassiopeia, Startle, CoSpar; solver choice under homoplasy/dropout, state-vs-fate |
 | metabolite-communication | Metabolite-mediated communication by enzyme-to-sensor scoring (MEBOCOST), with scFEA/Compass/NeuronChat; a doubly-inferred, validation-required layer |
 | single-cell-pipeline | 10x data to annotated cells: made-once counting commitments, ambient-before-doublet-before-normalize, per-sample QC before merge, integrate-then-cluster (never test on integrated values), pseudobulk DE + differential abundance |
+| genotype-demultiplexing | Donor assignment and doublets from natural genetic variants with cellSNP-lite and Vireo, no hashtags needed |
+| raw-to-counts | FASTQ to counts with Cell Ranger, STARsolo, alevin-fry or kb-python; chemistry, reference, introns for nuclei, ambient RNA and cell calling |
+| pseudobulk-differential-state | Condition differences within a cell type by pseudobulk with edgeR, DESeq2 or limma-voom; aggregation, replicate limits and reporting |
 
 ## Example Prompts
 
@@ -66,6 +69,7 @@ Before reading an `.h5ad` or other HDF5 file you did not create, run the shared 
 - "Which cell types signal to my macrophages, and through what ligands?"
 - "Analyze metabolite-receptor signaling between cell types"
 - "Find metabolite-mediated communication in my tumor microenvironment"
+- "Assign cells in this pooled 4-donor run to donors with cellSNP-lite and Vireo"
 
 ## Requirements
 

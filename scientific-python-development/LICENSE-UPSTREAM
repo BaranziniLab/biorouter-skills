@@ -38,7 +38,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ========================================================================
 scientific-python-development includes material from anomalyco/opencode (.opencode/skills/unit-tests, commit 449c128a5b225efcf986201d57519697d8bb7fe1),
-Copyright (c) 2025 opencode, licensed under MIT, and from glebis/claude-skills (skills/release, agent-cli, name-audition, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
+Copyright (c) 2025 opencode, licensed under MIT, and from glebis/claude-skills (skills/release, agent-cli, name-audition, repo-prep, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
 Copyright (c) 2025-2026 Gleb Kalinin, licensed under MIT.
 
 - scientific-python-development/python-testing/references/fast-reliable-tests.md, scientific-python-development/python-testing/assets/time-control-example.py, r-package-development/r-testthat (section "Fast, reliable tests")
@@ -53,7 +53,7 @@ Copyright (c) 2025-2026 Gleb Kalinin, licensed under MIT.
   Licence: MIT
   Copyright: Copyright (c) 2025-2026 Gleb Kalinin
   Author as the licence publishes it: Gleb Kalinin (GitHub account glebis).
-  Changes: the release skill's workflow, tier and deprecation idea and standards table are rewritten for a Python package released from a person's own repository, with confirmations before every commit, tag, push and publish; its release.py engine, config file, issue-tracker hook and personal references are not taken. The agent-cli skill's NDJSON envelope idea is rewritten as assets/_agent_output.py with safety rules added; its package scaffold, MIT-by-default licence, personal project notes and example data are not taken. The name-audition skill is reduced to a checklist of read-only registry checks; its WHOIS and DNS script, its image-generation and slide stages and its web-search stages are not taken. The CITATION.cff and Zenodo steps, the templates and scripts/check_release_files.py are written for Biorouter.
+  Changes: the release skill's workflow, tier and deprecation idea and standards table are rewritten for a Python package released from a person's own repository, with confirmations before every commit, tag, push and publish; its release.py engine, config file, issue-tracker hook and personal references are not taken. The agent-cli skill's NDJSON envelope idea is rewritten as assets/_agent_output.py with safety rules added; its package scaffold, MIT-by-default licence, personal project notes and example data are not taken. The name-audition skill is reduced to a checklist of read-only registry checks; its WHOIS and DNS script, its image-generation and slide stages and its web-search stages are not taken. The CITATION.cff and Zenodo steps, the templates and scripts/check_release_files.py are written for Biorouter. The repo-prep skill's one-pass preparation of a repository for publication is rewritten in new wording as python-release/references/release-and-cite.md, with its license script, personal profile and promotional block, interview service, transcript reading, default public repository and European compliance module not taken.
 
 ------------------------------------------------------------
 MIT licence (applies to: python-testing: references/fast-reliable-tests.md and assets/time-control-example.py)

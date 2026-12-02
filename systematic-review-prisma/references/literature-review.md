@@ -91,7 +91,7 @@ review is in [references/literature-review/references/example_workflow.md](refer
 
 ### Quality and Reproducibility
 1. **Assess study quality**: Use appropriate quality assessment tools
-2. **Verify citations and claims**: Run verify_citations.py for DOI registration/metadata, then compare the reference and the cited claim with the actual source
+2. **Verify citations and claims**: Run `claim-evidence-integrity`'s `verify_refs.py` on the reference list (identifiers, authors and retraction notices; `verify_citations.py` was retired), then compare the reference and the cited claim with the actual source
 3. **Document methodology**: Provide enough detail for others to reproduce
 4. **Follow guidelines**: Use PRISMA for systematic reviews
 
@@ -129,7 +129,7 @@ review is in [references/literature-review/references/example_workflow.md](refer
 ### Bundled Resources
 
 **Scripts:**
-- `references/literature-review/scripts/verify_citations.py`: Check DOI registration and retrieve Crossref metadata for manual review
+- `references/literature-review/scripts/verify_citations.py`: retired stub; prints the replacement command and exits 2
 - `references/literature-review/scripts/generate_pdf.py`: Convert markdown to professional PDF
 - `references/literature-review/scripts/search_databases.py`: Process, deduplicate, and format search results
 
@@ -168,7 +168,8 @@ uv tool install "parallel-web-tools[cli]==0.9.3"
 
 ### Python tooling
 ```bash
-uv run --isolated --with requests==2.34.2 python references/literature-review/scripts/verify_citations.py review.md
+# Whole-list check, after approval to send the public DOIs (CEI_DIR is the claim-evidence-integrity skill directory)
+python3 "$CEI_DIR/scripts/verify_refs.py" review.md --project-root . --ids-only
 ```
 
 ### Required System Tools

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Call accessible chromatin regions from ATAC-seq BAM files. Covers MACS2/MACS3 (ENCODE default), Genrich (joint replicates), MACS3 hmmratac (HMM-based), and downstream IDR for reproducible peak sets. Adapts ENCODE 4 ATAC-seq pipeline conventions for shift-extend modeling, pseudoreplicate consistency, and blacklist/greylist filtering.
+Call accessible chromatin regions from ATAC-seq BAM files. Covers MACS3 (leading; MACS2 takes the same arguments and is the ENCODE-processed default), Genrich (joint replicates), MACS3 hmmratac (HMM-based), and downstream IDR for reproducible peak sets. Adapts ENCODE 4 ATAC-seq pipeline conventions for shift-extend modeling, pseudoreplicate consistency, and blacklist/greylist filtering.
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ Tell your AI agent what you want to do:
 ## Example Prompts
 
 ### ENCODE 4 Pipeline
-> "Run the ENCODE 4 ATAC-seq peak-calling pipeline: per-replicate MACS2 with `-p 0.01`, then pseudoreplicate split + IDR with `--idr-threshold 0.10` for self-consistency, and IDR `<= 0.05` for true replicates. Apply ENCODE Nself <= 2 rule to flag failing libraries."
+> "Run the ENCODE 4 ATAC-seq peak-calling pipeline: per-replicate MACS3 (ENCODE parameters) with `-p 0.01`, then pseudoreplicate split + IDR with `--idr-threshold 0.10` for self-consistency, and IDR `<= 0.05` for true replicates. Apply ENCODE Nself <= 2 rule to flag failing libraries."
 
 ### Joint Replicate Calling with Genrich
 > "Call ATAC peaks jointly across three replicates with Genrich, removing chrM (`-e chrM`), filtering ENCODE blacklist (`-E hg38-blacklist.v2.bed`), and removing PCR duplicates inside Genrich (`-r`)."
@@ -62,7 +62,7 @@ Tell your AI agent what you want to do:
 
 | Situation | Caller |
 |-----------|--------|
-| 2-3 replicates, depth >= 25M | MACS2 ENCODE pipeline + IDR |
+| 2-3 replicates, depth >= 25M | MACS3 with the ENCODE parameters + IDR (MACS2 only to match an ENCODE-processed set) |
 | 1 sample, no replicates | MACS3 callpeak `-q 0.05` (no IDR) |
 | Want NFR + flanking nucleosomes | MACS3 hmmratac |
 | Joint multi-rep with built-in chrM/blacklist | Genrich `-j -e chrM -E blacklist` |
@@ -92,7 +92,7 @@ Both ratios > 2 means the library is rejected per ENCODE 4 standards.
 
 ## Tips
 
-- ENCODE pipeline uses MACS2 with `-p 0.01` (loose, for IDR), not `-q 0.05`. Tighten only if NOT running IDR.
+- ENCODE pipeline uses `-p 0.01` (loose, for IDR), not `-q 0.05`. Tighten only if NOT running IDR.
 - `-f BAMPE` silently ignores `--shift/--extsize`. To use shift modeling, use `-f BAM` and treat ends as single reads.
 - `--keep-dup all` is mandatory for ATAC: Tn5 generates legitimate duplicate cuts at hyperaccessible sites.
 - Always remove chrM before peak calling (`samtools view -h sample.bam | grep -v "chrM"`); chrM accumulates ATAC reads at >50% of total in poor preps.

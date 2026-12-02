@@ -1,6 +1,8 @@
 #!/bin/bash
 # Reference: STAR 2.7.11+, samtools 1.19+, exomePeak2 1.14+, Guitar 2.18+ | Verify API if version differs
-# Complete MeRIP-seq pipeline (single-condition peak call; for differential populate bam_treated_ip/input)
+# Complete MeRIP-seq pipeline (single-condition peak call). exomePeak2 is Bioconductor 3.18 only (deprecated 3.19,
+# removed 3.20): on a current Bioconductor call peaks with MACS3 --keep-dup all or MeTPeak instead, and for differential use the
+# count-on-peaks DESeq2 interaction in epitranscriptomics/m6a-differential (examples/differential_m6a.R).
 set -e
 
 SAMPLE_SHEET=$1    # CSV: sample,read1,read2,type (IP or Input),condition

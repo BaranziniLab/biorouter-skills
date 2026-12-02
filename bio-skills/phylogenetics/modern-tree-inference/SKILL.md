@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: IQ-TREE2
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -17,8 +17,10 @@ metadata:
 
 Reference examples tested with: IQ-TREE 2.2+ / 2.3+, RAxML-NG 1.2+.
 
+**IQ-TREE 3 note.** IQ-TREE 3 is the current release line: the latest release is v3.1.4 (2026-09-10; confirmed against github.com/iqtree/iqtree3 on 2026-12-01), IQ-TREE 2's last release was v2.4.0 (2025-02-07), and the bioconda `iqtree` package now installs version 3.1.4. The version-3 executable is `iqtree3` (a `-aa` build, `iqtree3-aa`, is also built from the source). The commands in this skill are written for IQ-TREE 2.x and use the `iqtree2` name; the options shown (`-m MFP`, `-B`, `-bnni`, `-alrt`, `-T`, `--gcf`, `--scfl`) are IQ-TREE 2 options that the 3.x line carries on, but run `iqtree3 --help` and `iqtree3 --version` to confirm each flag on the build you have, and swap the binary name (the example scripts read it from the `IQTREE` variable). Record the exact version in a methods section; ModelFinder's multi-threading strategy changed in 3.x, so thread counts can change run times though not the model class.
+
 Before using code patterns, verify installed versions match. If versions differ:
-- CLI: `iqtree2 --version` then `iqtree2 --help` to confirm flags
+- CLI: `iqtree2 --version` (or `iqtree3 --version`) then `--help` to confirm flags
 - CLI: `raxml-ng --version` then `raxml-ng --help` to confirm flags
 
 If code throws an unrecognized-argument or model-parse error, introspect the installed tool and adapt the example to match the actual API rather than retrying.

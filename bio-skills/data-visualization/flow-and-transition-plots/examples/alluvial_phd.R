@@ -58,7 +58,7 @@ p_sankey <- sankeyNetwork(Links = links, Nodes = nodes,
                           fontSize = 11, nodeWidth = 30, height = 300, width = 700)
 # Static export via webshot2 if PDF needed
 
-# 5. CONSORT TRIAL FLOW
+# 5. CONSORT TRIAL FLOW (participant flow, CONSORT 2025 items 22a-22b; item 13a in CONSORT 2010)
 library(consort)
 
 g <- add_box(txt = 'Assessed for eligibility (n=200)')

@@ -2,12 +2,13 @@
 
 ## Overview
 
-Identify differential m6A methylation between conditions from MeRIP-seq using exomePeak2 differential mode, QNB beta-binomial, RADAR, MeTDiff, and (in the defensible paired-symmetric case) edgeR / DESeq2 on featureCounts-on-peaks matrices. Covers paired / interaction / batch designs, the stoichiometry-vs-expression-vs-IP-efficiency confound that all MeRIP differential methods inherit, normalisation choice, the McIntyre 2020 reproducibility caveat, effect-size filtering as a guardrail, and orthogonal-validation routes for absolute stoichiometry claims.
+Identify differential m6A methylation between conditions from MeRIP-seq by counting reads on one merged peak set and fitting an IP x condition interaction in DESeq2 / edgeR (the primary route, which also takes batch, lot and patient covariates), with QNB beta-binomial, RADAR and MeTDiff as alternatives. exomePeak2 was deprecated in Bioconductor 3.19 and removed in 3.20, so it is a legacy route only. Covers paired / interaction / batch designs, the stoichiometry-vs-expression-vs-IP-efficiency confound that all MeRIP differential methods inherit, normalisation choice, the McIntyre 2020 reproducibility caveat, effect-size filtering as a guardrail, and orthogonal-validation routes for absolute stoichiometry claims.
 
 ## Prerequisites
 
 ```r
-BiocManager::install(c('exomePeak2', 'GenomicFeatures', 'BSgenome.Hsapiens.UCSC.hg38',
+# exomePeak2 is not installable on Bioconductor 3.20 or later (deprecated 3.19, removed 3.20); do not add it.
+BiocManager::install(c('GenomicFeatures', 'BSgenome.Hsapiens.UCSC.hg38',
                        'DESeq2', 'edgeR', 'Rsubread', 'rtracklayer', 'GenomicAlignments',
                        'GenomicRanges'))
 devtools::install_github('lzcyzm/QNB')
@@ -24,7 +25,7 @@ Reference inputs:
 
 ## Quick Start
 
-- "Run exomePeak2 differential mode with 3 control and 3 treatment paired IP/input BAMs"
+- "Run differential m6A with 3 control and 3 treatment IP/input libraries: count on a merged peak set and fit the IP x condition interaction in DESeq2"
 - "Run QNB beta-binomial differential on pre-called peaks for a small-N (2 vs 2) design"
 - "Build a volcano plot of differential m6A peaks with effect-size and FDR thresholds"
 - "Include antibody lot as a fixed effect in the differential design matrix"
@@ -35,9 +36,9 @@ Reference inputs:
 
 ### Standard Differential
 
-> "Run exomePeak2 differential mode on 3 control IP/input pairs and 3 treatment IP/input pairs against GRCh38 + GENCODE v44 GTF; use BSgenome for GC correction; export differential peaks with log2FC and FDR."
+> "Call one merged peak set with MACS3 (--keep-dup all) on all IP libraries, count every IP and input library on it, and fit ~ condition + fraction + condition:fraction in DESeq2 with size factors within each fraction; export the interaction results with log2FC and FDR."
 
-> "Run QNB beta-binomial differential on pre-called exomePeak2 peaks with featureCounts-derived count matrices; condition factor is ctrl vs treat."
+> "Run QNB beta-binomial differential on pre-called MACS3 peaks with featureCounts-derived count matrices; condition factor is ctrl vs treat."
 
 ### Complex Designs
 
@@ -67,19 +68,19 @@ Reference inputs:
 
 ### RADAR / MeTDiff Sensitivity
 
-> "Run RADAR diffIP() on the same data as a sensitivity analysis; report concordance with exomePeak2 differential calls."
+> "Run RADAR diffIP() on the same data as a sensitivity analysis; report concordance with the DESeq2 interaction calls."
 
 > "Run MeTDiff (paired with MeTPeak peak calling); report 2-tool consensus differential set."
 
 ## What the Agent Will Do
 
 1. Verify BAM and GTF chromosome naming consistency (chr1 vs 1)
-2. Build TxDb from matched GTF
+2. Call or load ONE merged peak set (MACS3 `--keep-dup all` or MeTPeak) and check it uses the same chromosome names
 3. Inspect sample-sheet metadata for batch / antibody-lot confounding with condition
-4. Build `experiment_design` data.frame including condition + any blocking factors (batch, lot, patient)
-5. Run exomePeak2 differential mode as primary analysis
+4. Build the sample sheet: sample, condition, fraction (input or ip) and any blocking factors (batch, lot, patient)
+5. Count with featureCounts and fit `~ condition + fraction + condition:fraction` in DESeq2 (size factors within each fraction) as the primary analysis
 6. Run QNB (for small-N) or RADAR (for replicate-variance-aware) as sensitivity analysis
-7. Compute count matrices via featureCounts if QNB / DESeq2 path is requested
+7. Reuse the same count matrices for the QNB sensitivity analysis
 8. Apply effect-size threshold (|log2FC| >= 0.5 minimum) AND FDR < 0.05 AND replicate-direction concordance
 9. Cross-check differential signal against input log2FC to flag expression-driven false positives
 10. Render volcano + MA plots; per-peak boxplot for top hits
@@ -89,7 +90,7 @@ Reference inputs:
 
 ## Tips
 
-- exomePeak2 differential mode is the field default for standard 3-vs-3; QNB for small-N (2-vs-2); RADAR when replicate variance is a concern.
+- The DESeq2 interaction model is the default for standard 3-vs-3 and for any design with covariates; QNB for small-N (2-vs-2); RADAR when replicate variance is a concern.
 - N=2 is under-powered. N=3 is the practical minimum (McIntyre 2020). N=4-5 preferred.
 - Always include antibody lot / batch / IP day in the design matrix when they vary across conditions.
 - MeRIP differential reports CHANGES IN ENRICHMENT RATIO, NOT changes in absolute stoichiometry. Use "increased / decreased enrichment" terminology unless orthogonally validated.
@@ -97,7 +98,7 @@ Reference inputs:
 - Effect-size filter is non-negotiable. |log2FC| >= 0.5 minimum, >= 1 for high-stakes claims.
 - Cross-method concordance is the reproducibility anchor. Run >=2 methods and report concordant set.
 - McIntyre 2020 documented ~45% median between-lab peak overlap. Differential calls within this noise envelope routinely do not replicate.
-- exomePeak2 has NO `mode=` argument; differential is triggered by populating `bam_treated_ip` + `bam_treated_input` alongside the control-arm `bam_ip` + `bam_input`. `peak_calling_mode` is a separate argument controlling locus scope (`'exon' | 'full_transcript' | 'whole_genome'`).
+- Legacy exomePeak2 (Bioconductor 3.18 only) has NO `mode=` argument; differential is triggered by populating `bam_treated_ip` + `bam_treated_input` alongside the control-arm `bam_ip` + `bam_input`.
 - featureCounts strand-specificity matters; verify protocol and pass `strandSpecific=` correctly.
 
 ## Related Skills

@@ -21,6 +21,8 @@ Protein structure analysis using Biopython's Bio.PDB module and modern predictio
 | alphafold-predictions | Retrieve AlphaFold DB models and read pLDDT as per-residue confidence (low = disorder), PAE for inter-domain placement, downstream-use limits |
 | modern-structure-prediction | Predict structures/complexes with ESMFold, AlphaFold3, Chai-1, Boltz; choose a predictor by input and reconcile via pLDDT/PAE/pTM/ipTM |
 | protein-language-models | Generate ESM-style protein embeddings and variant-effect features with compute/resource checks |
+| structure-analysis-rules | Adapted rules, in order: numbering first, variant-to-structure mapping through SIFTS with a residue-name check, choosing the entry, ensemble RMSF after superposition, script-first figures, what leaves the machine, and file text treated as data (research use only) |
+| structure-rendering | Render a structure to PNG with open-source PyMOL from coordinate files only; refuses scripts and sessions; colour by chain, secondary structure or confidence |
 
 ## Example Prompts
 
@@ -51,6 +53,9 @@ Protein structure analysis using Biopython's Bio.PDB module and modern predictio
 - "Run AlphaFold3 on my protein complex and judge the interface by ipTM"
 - "Compare predictions from ESMFold, Chai-1, and Boltz-1"
 - "Generate ESM embeddings for this protein family"
+- "Map this UniProt variant onto a PDB entry and tell me the chain and author residue, or that it cannot be mapped"
+- "Which of these PDB entries should I use for the ligand pocket, and why did the others lose?"
+- "Fold this unpublished sequence on this machine only, with no MSA server, and list what leaves the computer"
 
 ## Requirements
 
@@ -71,6 +76,7 @@ pip install fair-esm chai-lab boltz
 
 ## Related Skills
 
+- **biosecurity-dual-use-screening** - Screen a sequence of concern before any design or function-changing structure work
 - **alignment** - structural-alignment for cross-protein fold comparison and Foldseek/TM-align search
 - **sequence-io** - Read sequences to compare with structure-derived sequences
 - **sequence-manipulation** - Analyze extracted protein sequences

@@ -2,6 +2,8 @@ LICENSE-UPSTREAM for the `population-genetics` bundle.
 
 This bundle redistributes material from the projects below. Each upstream licence and copyright notice follows; every one must stay with any copy of this material.
 
+Changes for Biorouter (1.3.0): variant-phewas/ and sequence-polymorphism/ are new. Their text restates, in new wording, the method of skills/snp-phewas (author Aviv Madar) and skills/dnasp (author David De Lorenzo) of ClawBio/ClawBio at the commit named below; the statistics follow the DnaSP 6 authors (Rozas, Ferrer-Mata, Sanchez-DelBarrio, Guirao-Rico, Librado, Ramos-Onsins, Sanchez-Gracia; Mol Biol Evol 34:3299-3302, 2017). No ClawBio code, tests, example inputs or data are copied; scripts/orient_and_compare.py, scripts/polymorphism_basics.py and their self-tests are written for Biorouter (Apache-2.0).
+
 Changes for Biorouter (1.2.0): prs-reporting-gate/ is new. Its rule order, reason codes and numeric limits follow the PRS applicability gate of ClawBio/ClawBio (credit: Rinat Rizvanov, Manuel Corpas), restated in new wording, and its score audit follows the audits of prs-abstain (ClawBio Hackathon Berlin 2026). No upstream code is copied; scripts/prs_reporting_gate.py and scripts/self_test.py are written for Biorouter (Apache-2.0), and the sample-overlap rules are added here.
 
 ================================================================

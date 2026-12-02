@@ -1,0 +1,25 @@
+{
+  "accessed": "2026-12-01",
+  "drugs": [
+    {
+      "asked": "drug one",
+      "kegg_id": "D00001",
+      "matched_name": "Invented drug one",
+      "confirmed": true
+    },
+    {
+      "asked": "drug two",
+      "kegg_id": "D00002",
+      "matched_name": "Invented drug two",
+      "confirmed": true
+    }
+  ],
+  "ddi_response": {
+    "status": 403,
+    "requested_ids": [
+      "D00001",
+      "D00002"
+    ],
+    "body": ""
+  }
+}

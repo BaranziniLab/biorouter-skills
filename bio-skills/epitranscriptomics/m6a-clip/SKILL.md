@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: miCLIP2
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "adapted"
   credit: "Adapted from bioSkills by GPTomics (MIT)."
@@ -32,7 +32,7 @@ If code throws unexpected errors, introspect the installed package and adapt the
 - CLI (GLORI antibody-free): `GLORI-tools` Python pipeline; output is per-A m6A fraction (stoichiometric)
 - CLI (DART-seq editing): `Bullseye` or `SAILOR` pipeline; identify C->U editing sites; filter by DRACH; cross-check against APOBEC1-only control
 - CLI (m6Anet nanopore): `m6anet inference` on nanopolish eventalign output; per-site probability of m6A
-- CLI (MeRIP-seq peak calling): `exomePeak2` in R for peak-level m6A from IP+input MeRIP libraries
+- CLI (MeRIP-seq peak calling): `macs3 callpeak --nomodel --broad --keep-dup all` or `MeTPeak` for peak-level m6A from IP+input MeRIP libraries (exomePeak2 was removed from Bioconductor 3.20; see m6a-peak-calling)
 
 The m6A field is rapidly evolving (2022-2026); single-base methods (GLORI, m6Anet) have largely replaced antibody-based miCLIP for new studies, but miCLIP2 remains the most common because of its eCLIP-like processing pipeline. Cross-method discordance means high-confidence m6A reporting should require concordance across at least two orthogonal methods.
 
@@ -314,7 +314,7 @@ awk -F'\t' 'NR>1 && $5 >= 0.9' m6anet_out/data.indiv_proba.csv > m6Anet_high.tsv
 | Isoform-resolved m6A | m6Anet (nanopore) | Long reads preserve isoforms |
 | Mettl3 KO calibration available | miCLIP2 + m6Aboost; OR nanocompore | KO is the m6A negative control |
 | In vivo, no UV | DART-seq | No UV CL needed |
-| Initial discovery (low cost) | MeRIP-seq + exomePeak2 + m6ACali | Cheapest |
+| Initial discovery (low cost) | MeRIP-seq + MACS3 / MeTPeak + m6ACali | Cheapest |
 | Long RNAs (> 5 kb) | miCLIP2 or m6Anet (not GLORI) | GLORI degrades long RNAs |
 | Variant in m6A context | GLORI single-base + variant-effect | Stoichiometric reveals dosage |
 | m6Am at 5' cap | miCLIP2 (distinguishes via context) | The 5'-cap-adjacent A |

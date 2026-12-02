@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "message": {
+    "DOI": "10.9999/known.preprint",
+    "title": [
+      "Invented cohort study of synthetic markers"
+    ],
+    "author": [
+      {
+        "family": "Ravenscroft",
+        "given": "A"
+      },
+      {
+        "family": "Idowu",
+        "given": "B"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "type": "posted-content",
+    "subtype": "preprint",
+    "relation": {
+      "is-preprint-of": [
+        {
+          "id": "10.9999/published.version",
+          "id-type": "doi"
+        }
+      ]
+    }
+  }
+}

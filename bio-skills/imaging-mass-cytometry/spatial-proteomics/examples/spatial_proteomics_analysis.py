@@ -21,12 +21,14 @@ def load_imc():
     return adata
 
 
-def transform_intensities(adata, cofactor=5):
+def transform_intensities(adata, cofactor=1):
     """Variance-stabilize metal-channel intensities with arcsinh.
 
-    cofactor=5 is the CyTOF convention, not auto-optimal for imaging -- too
-    small over-expands near-zero noise into spurious positive populations, so
-    it should be sanity-checked per dataset. This is NOT log1p-of-counts:
+    The cofactor depends on the platform: ~1 for IMC single-cell means (the
+    default here, because the demo data are IMC means), ~5 for IMC pixels and
+    suspension CyTOF, no field default for CODEX, CyCIF or MIBI. Too small
+    over-expands near-zero noise into spurious positive populations, so tune
+    and sanity-check it per dataset and report the value. This is NOT log1p-of-counts:
     intensity has no Poisson/NB count process.
     """
     adata.layers['intensity'] = adata.X.copy()
@@ -52,7 +54,7 @@ if __name__ == '__main__':
     print('Cell types:')
     print(adata.obs['cell type'].value_counts())
 
-    adata = transform_intensities(adata, cofactor=5)
+    adata = transform_intensities(adata, cofactor=1)
     print(f'\nIntensity range after arcsinh: {adata.X.min():.2f} to {adata.X.max():.2f}')
 
     adata = neighborhood_enrichment(adata)

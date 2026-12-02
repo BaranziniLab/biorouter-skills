@@ -1,0 +1,28 @@
+% Cohort or sample flow skeleton: counts at every step, exclusions to the side.
+% The counts here are invented. Every number on a real figure comes from the analysis log.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{flowgrey}{HTML}{595959}
+\tikzset{
+  flowstep/.style={draw=flowgrey, fill=white, minimum width=4.6cm, minimum height=1.0cm,
+               font=\sffamily\small, align=center, line width=0.8pt},
+  excl/.style={draw=flowgrey, dashed, fill=white, minimum width=4.2cm, minimum height=0.9cm,
+               font=\sffamily\scriptsize, align=left, line width=0.7pt},
+  flow/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, draw=flowgrey},
+}
+\begin{document}
+\begin{tikzpicture}[node distance=0.9cm]
+  \node[flowstep] (a) {Records identified\\ $n=1000$};
+  \node[flowstep, below=of a] (b) {Records screened\\ $n=900$};
+  \node[flowstep, below=of b] (c) {Included in analysis\\ $n=700$};
+  \coordinate (m1) at ($(a)!0.5!(b)$);
+  \coordinate (m2) at ($(b)!0.5!(c)$);
+  \node[excl, anchor=west] (e1) at ($(m1)+(3.0,0)$) {Duplicates removed\\ $n=100$};
+  \node[excl, anchor=west] (e2) at ($(m2)+(3.0,0)$) {Excluded\\ missing outcome $n=150$\\ failed quality check $n=50$};
+  \draw[flow] (a) -- (b);
+  \draw[flow] (b) -- (c);
+  \draw[flow] (m1) -- (e1.west);
+  \draw[flow] (m2) -- (e2.west);
+\end{tikzpicture}
+\end{document}

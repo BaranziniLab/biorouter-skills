@@ -7,7 +7,9 @@ Maximum-likelihood phylogenetics with IQ-TREE2 and RAxML-NG. An ML tree maximize
 ## Prerequisites
 
 ```bash
-# IQ-TREE2 (model selection, UFBoot2, SH-aLRT, concordance factors, AU test, PMSF all built in)
+# IQ-TREE (model selection, UFBoot2, SH-aLRT, concordance factors, AU test, PMSF all built in)
+# The bioconda package now carries IQ-TREE 3 (executable iqtree3); commands here use the IQ-TREE 2 name iqtree2.
+# Run `iqtree3 --help` to confirm each flag, or pin an IQ-TREE 2.x build to run them as written.
 conda install -c bioconda iqtree
 
 # RAxML-NG (very large trees, transfer bootstrap, precise branch lengths, checkpointing)

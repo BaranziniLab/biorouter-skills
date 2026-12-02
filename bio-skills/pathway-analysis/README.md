@@ -18,6 +18,9 @@ Functional enrichment of gene lists and ranked gene vectors against curated gene
 | gene-set-interpretation | Names what a small gene list does and checks each claim against saved g:Profiler evidence with an independent read-only subagent; no-R route, database version recorded |
 | enrichment-visualization | enrichplot dot/bar/cnet/emap/tree/GSEA plots; the figure-is-a-modeling-choice and redundancy-collapse decision, encoding choices, required pre-steps |
 | pathway-analysis-pipeline | DE results to functional enrichment (GO, KEGG, Reactome, GSEA) with prokaryotic support and multi-condition comparison |
+| python-enrichment | Over-representation and prerank enrichment in Python with gseapy and g:Profiler; background, versions and what is sent to public services |
+| activity-inference | Pathway and transcription-factor activity per sample with decoupler, PROGENy and CollecTRI; method choice and what a score means |
+| gene-set-retrieval | Find, fetch and record gene sets with a retrieval ledger of source, release, checksum, mapping loss and licence |
 
 ## Choosing a Method
 

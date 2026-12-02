@@ -9,7 +9,7 @@ import os
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('pharmgkb_query', os.path.join(HERE, 'pharmgkb_query.py'))
+spec = importlib.util.spec_from_file_location('clinpgx_query', os.path.join(HERE, 'clinpgx_query.py'))
 pq = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pq)
 

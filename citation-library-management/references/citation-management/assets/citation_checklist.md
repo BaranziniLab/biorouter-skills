@@ -27,7 +27,7 @@ Use this checklist to ensure your citations are accurate, complete, and properly
 - [ ] DOIs resolve correctly to the article
 - [ ] No DOI prefix in the BibTeX field (no "doi:" or "https://doi.org/")
 - [ ] Metadata from CrossRef matches your BibTeX entry
-- [ ] Run: `python scripts/validate_citations.py references.bib --check-dois`
+- [ ] Run `claim-evidence-integrity`'s `verify_refs.py references.bib --ids-only` (with approval to send the public DOIs); `validate_citations.py --check-dois` was retired
 
 ### ✓ Formatting Consistency
 
@@ -89,7 +89,6 @@ python scripts/format_bibtex.py references.bib \
 
 ```bash
 python scripts/validate_citations.py clean_references.bib \
-  --check-dois \
   --report validation_report.json \
   --verbose
 ```
@@ -336,8 +335,8 @@ python scripts/extract_metadata.py \
 # Basic validation
 python scripts/validate_citations.py references.bib
 
-# With DOI checking (slow but thorough)
-python scripts/validate_citations.py references.bib --check-dois
+# DOI checking, record matching and retraction status: claim-evidence-integrity's verify_refs.py
+python3 "$CEI_DIR/scripts/verify_refs.py" references.bib --project-root . --ids-only
 
 # Generate report
 python scripts/validate_citations.py references.bib \
@@ -369,7 +368,7 @@ python scripts/format_bibtex.py references.bib \
 
 **Recommended**:
 1. Format, deduplicate, and sort
-2. Validate with `--check-dois`
+2. Validate structure here, then run `claim-evidence-integrity`'s `verify_refs.py` on the list
 3. Fix all errors and warnings
 4. Manually verify top citations
 5. Re-validate after fixes

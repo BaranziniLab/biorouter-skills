@@ -4,19 +4,20 @@
 
 Detection, quantification, differential analysis, and visualisation of RNA modifications (primarily m6A / N6-methyladenosine, with secondary coverage of m6Am and m5C) from MeRIP-seq / m6A-seq antibody-IP data and Oxford Nanopore direct-RNA-sequencing (ONT DRS) signal data. Covers the full pipeline from raw FASTQ / POD5 to publication figures with explicit handling of the antibody-vs-chemistry tradeoff and the m6A-vs-m6Am cross-reactivity that defines the field's main analytical pitfall.
 
-**Tool type:** mixed | **Primary tools:** exomePeak2, MeTPeak, MACS3, m6Anet, xPore, Guitar, deepTools
+**Tool type:** mixed | **Primary tools:** MACS3, MeTPeak, m6Anet, xPore, Guitar, deepTools
 
 ## Skills
 
 | Skill | Description |
 |-------|-------------|
 | merip-preprocessing | Trim, splice-aware-align (STAR / HISAT2), and QC paired IP/input MeRIP-seq libraries; saturation curves; explicit do-NOT-dedup convention for non-UMI MeRIP |
-| m6a-peak-calling | Call m6A peaks with exomePeak2 / MeTPeak / MACS3; confirm DRACH motif as a sanity check (NOT a filter); flag 5'UTR m6A-vs-m6Am ambiguity |
+| m6a-peak-calling | Call m6A peaks with MACS3 / MeTPeak (exomePeak2 is legacy, Bioconductor 3.18 only); confirm DRACH motif as a sanity check (NOT a filter); flag 5'UTR m6A-vs-m6Am ambiguity |
 | m6a-clip | Single-nucleotide m6A methods: miCLIP2 + m6Aboost, GLORI antibody-free, DART-seq, m6Anet; antibody-based versus antibody-free comparison (moved from clip-seq) |
 | m6a-differential | Differential m6A between conditions via exomePeak2 / QNB / RADAR / MeTDiff; handle stoichiometry-vs-expression-vs-IP-efficiency confound; effect-size filtering |
 | m6anet-analysis | ONT direct-RNA m6A calling with m6Anet, xPore, Nanocompore, ELIGOS, and Dorado native modification calling; per-site vs per-read interpretation; DRACH-only constraint |
 | modification-visualization | Guitar metagene (stop-codon enrichment QC anchor), peak-centred heatmaps, IP/Input paired browser tracks (pyGenomeTracks / ggcoverage), DRACH sequence logos, 5'UTR / CDS / 3'UTR stacked bars |
 | epitranscriptomics-pipeline | MeRIP-seq FASTQ to differential m6A peaks: NO dedup for non-UMI (duplicates are signal), IP-vs-Input enrichment, exomePeak2 four-BAM differential, DRACH set-level sanity, Guitar stop-codon go/no-go |
+| rna-editing-and-nanopore-modifications | A-to-I editing from RNA-seq and non-m6A nanopore modifications, with the controls each needs |
 
 ## Example Prompts
 
@@ -27,6 +28,7 @@ Detection, quantification, differential analysis, and visualisation of RNA modif
 - "Compare m6A between WT and METTL3-KO with xPore Bayesian diffmod on ONT direct-RNA data"
 - "Render the canonical Guitar metagene plot confirming stop-codon enrichment; pair with the 5'UTR / CDS / 3'UTR stacked bar; render a DRACH sequence logo from peak centres"
 - "Build a pyGenomeTracks browser figure of paired IP / Input / log2 IP-over-Input tracks at the METTL3 locus"
+- "Call A-to-I editing sites from my RNA-seq with matched DNA and report the share in Alu repeats"
 
 ## Requirements
 

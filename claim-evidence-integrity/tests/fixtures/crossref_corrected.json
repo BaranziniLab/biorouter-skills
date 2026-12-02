@@ -1,0 +1,44 @@
+{
+  "status": "ok",
+  "message": {
+    "DOI": "10.9999/known.corrected",
+    "title": [
+      "Invented cohort study of synthetic markers"
+    ],
+    "author": [
+      {
+        "family": "Ravenscroft",
+        "given": "A"
+      },
+      {
+        "family": "Idowu",
+        "given": "B"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "type": "journal-article",
+    "updated-by": [
+      {
+        "DOI": "10.9999/notice.2",
+        "type": "correction",
+        "label": "Correction",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2022,
+              1,
+              9
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

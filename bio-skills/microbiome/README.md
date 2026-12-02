@@ -17,6 +17,7 @@ Amplicon (16S rRNA / ITS / 18S) sequencing analysis from demultiplexed reads to 
 | functional-prediction | Predict functional potential from 16S with PICRUSt2 (NSTI-gated, potential not activity, taxonomy-conditioned) |
 | qiime2-workflow | QIIME2 artifact/provenance framework that ties the amplicon pipeline together (.qza/.qzv, semantic types, import/export, provenance replay) |
 | microbiome-pipeline | 16S amplicon to differential taxa with DADA2 and ALDEx2 |
+| co-occurrence-networks | Compositionally aware association networks (SPIEC-EASI, SparCC, FlashWeave, NetCoMi) with stability checks |
 
 ## Example Prompts
 
@@ -26,6 +27,7 @@ Amplicon (16S rRNA / ITS / 18S) sequencing analysis from demultiplexed reads to 
 - "Find differentially abundant taxa with a consensus of compositional methods"
 - "Predict KEGG/MetaCyc functional potential from 16S with PICRUSt2 and report NSTI"
 - "Filter host mitochondria/chloroplast reads and remove reagent contaminants from low-biomass samples"
+- "Build a SPIEC-EASI network from my genus-level counts after a prevalence filter and check edge stability"
 
 ## Requirements
 

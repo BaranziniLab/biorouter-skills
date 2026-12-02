@@ -124,7 +124,13 @@ Check completeness, venue conformance, and agreement with the manuscript.
 python references/citation-management/scripts/validate_citations.py references.bib --report report.json
 python references/citation-management/scripts/validate_citations.py references.bib --venue nature
 python references/citation-management/scripts/validate_citations.py references.bib --manuscript paper.tex
-python references/citation-management/scripts/validate_citations.py references.bib --check-dois     # slow; hits CrossRef
+```
+
+To check that every reference is real, correctly described and not retracted, use `claim-evidence-integrity`'s verifier instead (`validate_citations.py --check-dois` was retired in 1.2.1 and now prints this command):
+
+```bash
+# CEI_DIR is the claim-evidence-integrity skill directory; run only after the person approves sending the public DOIs
+python3 "$CEI_DIR/scripts/verify_refs.py" references.bib --project-root . --ids-only
 ```
 
 The script exits non-zero on high-severity errors — missing required fields,

@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of chip-seq/chipseq-chip-deep-learni
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   status: "superseded_by:chip-seq/chipseq-chip-deep-learning"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

@@ -1,0 +1,272 @@
+{
+ "seed": 20261201,
+ "notes": 60,
+ "by_kind": {
+  "ADDRESS": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "AGE": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "DATE": {
+   "found": 180,
+   "of": 180,
+   "recall": 1.0
+  },
+  "EMAIL": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "ID": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "ORG": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "PERSON": {
+   "found": 270,
+   "of": 300,
+   "recall": 0.9
+  },
+  "PHONE": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "PLACE": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "SSN": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "ZIP": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  }
+ },
+ "by_bucket": {
+  "address": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "age": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "date": {
+   "found": 180,
+   "of": 180,
+   "recall": 1.0
+  },
+  "email": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "id": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "name_invented_bare": {
+   "found": 0,
+   "of": 30,
+   "recall": 0.0
+  },
+  "name_invented_coref": {
+   "found": 30,
+   "of": 30,
+   "recall": 1.0
+  },
+  "name_invented_cued": {
+   "found": 90,
+   "of": 90,
+   "recall": 1.0
+  },
+  "name_listed_bare": {
+   "found": 30,
+   "of": 30,
+   "recall": 1.0
+  },
+  "name_listed_coref": {
+   "found": 30,
+   "of": 30,
+   "recall": 1.0
+  },
+  "name_listed_cued": {
+   "found": 90,
+   "of": 90,
+   "recall": 1.0
+  },
+  "org": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "phone": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "place": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "ssn": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  },
+  "zip": {
+   "found": 60,
+   "of": 60,
+   "recall": 1.0
+  }
+ },
+ "hand_written_tuned_on": {
+  "found": 44,
+  "of": 48,
+  "recall": 0.917,
+  "by_kind": {
+   "ADDRESS": {
+    "found": 1,
+    "of": 1,
+    "recall": 1.0
+   },
+   "AGE": {
+    "found": 2,
+    "of": 2,
+    "recall": 1.0
+   },
+   "DATE": {
+    "found": 6,
+    "of": 6,
+    "recall": 1.0
+   },
+   "EMAIL": {
+    "found": 1,
+    "of": 1,
+    "recall": 1.0
+   },
+   "ID": {
+    "found": 2,
+    "of": 2,
+    "recall": 1.0
+   },
+   "ORG": {
+    "found": 4,
+    "of": 4,
+    "recall": 1.0
+   },
+   "PERSON": {
+    "found": 19,
+    "of": 22,
+    "recall": 0.864
+   },
+   "PHONE": {
+    "found": 2,
+    "of": 2,
+    "recall": 1.0
+   },
+   "PLACE": {
+    "found": 4,
+    "of": 5,
+    "recall": 0.8
+   },
+   "SSN": {
+    "found": 1,
+    "of": 1,
+    "recall": 1.0
+   },
+   "URL": {
+    "found": 1,
+    "of": 1,
+    "recall": 1.0
+   },
+   "ZIP": {
+    "found": 1,
+    "of": 1,
+    "recall": 1.0
+   }
+  }
+ },
+ "hand_written_held_out": {
+  "found": 30,
+  "of": 39,
+  "recall": 0.769,
+  "by_kind": {
+   "ADDRESS": {
+    "found": 2,
+    "of": 2,
+    "recall": 1.0
+   },
+   "AGE": {
+    "found": 1,
+    "of": 2,
+    "recall": 0.5
+   },
+   "DATE": {
+    "found": 5,
+    "of": 5,
+    "recall": 1.0
+   },
+   "EMAIL": {
+    "found": 1,
+    "of": 1,
+    "recall": 1.0
+   },
+   "ID": {
+    "found": 4,
+    "of": 4,
+    "recall": 1.0
+   },
+   "ORG": {
+    "found": 0,
+    "of": 2,
+    "recall": 0.0
+   },
+   "PERSON": {
+    "found": 11,
+    "of": 17,
+    "recall": 0.647
+   },
+   "PHONE": {
+    "found": 3,
+    "of": 3,
+    "recall": 1.0
+   },
+   "PLACE": {
+    "found": 3,
+    "of": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "all_identifiers": {
+  "found": 990,
+  "of": 1020,
+  "recall": 0.971
+ },
+ "benign_text": {
+  "words": 3811,
+  "spans_found": 0,
+  "spans_per_1000_words": 0.0
+ }
+}

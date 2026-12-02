@@ -1,0 +1,27 @@
+% Layered skeleton: stacked layers, bottom up, with a labelled brace for the part the paper adds.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\definecolor{layerblue}{HTML}{0072B2}
+\definecolor{layergreen}{HTML}{009E73}
+\definecolor{layergrey}{HTML}{595959}
+\tikzset{
+  layer/.style={draw=layergrey, fill=white, minimum width=7cm, minimum height=0.9cm,
+                font=\sffamily\small, line width=0.8pt, align=center},
+  newlayer/.style={layer, draw=layerblue, fill=layerblue!10, line width=1.2pt},
+  lab/.style={font=\sffamily\scriptsize, text=layergrey},
+}
+\begin{document}
+\begin{tikzpicture}[node distance=0pt]
+  \node[layer] (l1) {[[Data layer]]};
+  \node[layer, above=2mm of l1] (l2) {[[Representation layer]]};
+  \node[newlayer, above=2mm of l2] (l3) {[[Method added by this paper]]};
+  \node[layer, above=2mm of l3] (l4) {[[Application layer]]};
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, layergrey]
+    ($(l3.north east)+(0.3,0)$) -- ($(l3.south east)+(0.3,0)$)
+    node[lab, midway, right=6pt] {new};
+  \draw[-{Stealth[length=2mm]}, layergrey, line width=0.8pt]
+    ($(l1.west)+(-0.5,0)$) -- ($(l4.west)+(-0.5,0)$)
+    node[lab, midway, left, rotate=90, anchor=south] {data flows up};
+\end{tikzpicture}
+\end{document}

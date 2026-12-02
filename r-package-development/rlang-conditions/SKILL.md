@@ -4,7 +4,7 @@ description: "Use when developing R packages that need to handle errors, warning
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   origin: "third-party"
   upstream: "jsperger/llm-r-skills/skills/rlang-conditions@7a10126fafd6d19b340da2661c7559b120264ffb"
   credit: "From llm-r-skills by John Sperger (MIT), packaged for Biorouter by the Baranzini Lab."

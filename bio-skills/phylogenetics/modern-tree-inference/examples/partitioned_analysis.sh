@@ -3,8 +3,9 @@
 # Partitioned multi-gene analysis with per-partition models, merging, and
 # concordance factors. The branch-length linkage flag is what people get wrong:
 #   -p edge-linked PROPORTIONAL (default/recommended), -q edge-equal, -Q edge-unlinked.
-# NOT spot-runnable offline: needs the iqtree2 binary and real alignments.
+# NOT spot-runnable offline: needs the IQ-TREE binary and real alignments.
 set -euo pipefail
+IQTREE=${IQTREE:-iqtree2}   # use IQTREE=iqtree3 for the current IQ-TREE 3 release; confirm the flags with $IQTREE --help
 
 CONCAT="${1:-concatenated.fasta}"
 OUT="part_out"
@@ -24,14 +25,14 @@ EOF
 # -p           edge-linked proportional BLs (one rate multiplier per partition)
 # -m MFP+MERGE per-partition models + greedy BIC merge of partitions that match
 # -rcluster 10 relaxed clustering: only test top 10% most-similar pairs (tractable)
-iqtree2 -s "$CONCAT" -p "$OUT/partitions.nex" -m MFP+MERGE -rcluster 10 \
+"$IQTREE" -s "$CONCAT" -p "$OUT/partitions.nex" -m MFP+MERGE -rcluster 10 \
         -B 1000 -bnni -alrt 1000 -T AUTO --seed 12345 --prefix "$OUT/part"
 
 # Concordance factors expose nodes the concatenated bootstrap over-reads.
 # -S builds one separate gene tree per partition (no concatenation); --gcf/--scfl
 # then score the fixed concat tree against those per-locus trees and the sites.
-iqtree2 -s "$CONCAT" -S "$OUT/partitions.nex" -m MFP -T AUTO --prefix "$OUT/loci"
-iqtree2 -te "$OUT/part.treefile" -s "$CONCAT" \
+"$IQTREE" -s "$CONCAT" -S "$OUT/partitions.nex" -m MFP -T AUTO --prefix "$OUT/loci"
+"$IQTREE" -te "$OUT/part.treefile" -s "$CONCAT" \
         --gcf "$OUT/loci.treefile" --scfl 100 -T 4 --prefix "$OUT/concord"
 
 echo "Partitioned tree: $OUT/part.treefile"

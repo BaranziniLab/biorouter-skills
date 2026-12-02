@@ -92,7 +92,7 @@ Tell your AI agent what you want to do:
 - genome-assembly/long-read-assembly - Flye/Canu for noisy ONT/CLR
 - genome-assembly/hifi-assembly - hifiasm phased HiFi assembly
 - genome-assembly/metagenome-assembly - metaFlye/metaSPAdes + binning
-- genome-assembly/assembly-polishing - Racon/medaka/Pilon, applied conditionally
+- genome-assembly/assembly-polishing - medaka (Racon only as fallback), Pilon, applied conditionally
 - genome-assembly/contamination-detection - FCS-GX/BlobToolKit vs CheckM2/GUNC
 - genome-assembly/scaffolding - YaHS Hi-C scaffolding and curation
 - genome-assembly/assembly-qc - Three-axis QC with Merqury QV

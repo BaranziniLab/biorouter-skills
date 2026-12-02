@@ -1,0 +1,30 @@
+% Pipeline skeleton: a left-to-right method overview with a branch and a feedback arrow.
+% Replace every [[PLACEHOLDER]] with a name that matches a Methods heading.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\definecolor{stageblue}{HTML}{0072B2}
+\definecolor{stageorange}{HTML}{E69F00}
+\definecolor{stagegrey}{HTML}{595959}
+\tikzset{
+  stage/.style={draw=stagegrey, rounded corners=2pt, fill=white, minimum width=2.6cm,
+                minimum height=1.1cm, align=center, font=\sffamily\small, line width=0.8pt},
+  keystage/.style={stage, draw=stageorange, fill=stageorange!12, line width=1.2pt},
+  flow/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, draw=stagegrey},
+  note/.style={font=\sffamily\scriptsize, text=stagegrey, align=center},
+}
+\begin{document}
+\begin{tikzpicture}[node distance=1.0cm and 0.9cm]
+  \node[stage] (input) {[[Input data]]};
+  \node[stage, right=of input] (prep) {[[Preprocessing]]};
+  \node[keystage, right=of prep] (model) {[[Main method]]};
+  \node[stage, right=of model] (out) {[[Output]]};
+  \node[stage, below=of model] (check) {[[Validation]]};
+  \draw[flow] (input) -- (prep);
+  \draw[flow] (prep) -- (model);
+  \draw[flow] (model) -- (out);
+  \draw[flow] (model) -- (check);
+  \draw[flow, dashed] (check.west) -| (prep.south) node[note, pos=0.25, above] {revise};
+  \node[note, above=2mm of model] {focal step};
+\end{tikzpicture}
+\end{document}
