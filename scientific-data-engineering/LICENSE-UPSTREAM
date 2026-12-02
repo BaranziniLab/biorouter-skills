@@ -11,6 +11,8 @@ removed, and its relative paths were rewritten to start at the skill root. Other
 files were copied unchanged unless a line below says otherwise. Files listed as
 excluded were not copied.
 
+Changes: Version 1.1.1 rewords the source-change note at the top of 5 reference guides; no upstream text changes.
+
 - references/polars.md and references/polars/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/polars
   Licence: MIT (upstream licence field points at the Polars project licence, https://github.com/pola-rs/polars/blob/main/LICENSE, which is MIT)
