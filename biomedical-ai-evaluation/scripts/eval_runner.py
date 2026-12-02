@@ -292,9 +292,16 @@ def run(args, sleep=time.sleep):
                 ctx["workdir"] = workdir
             retries = 0
             result = error = None
+            case_cost = 0.0
             while True:
                 attempted += 1
                 result, error = call_with_ceiling(adapter, {k: v for k, v in case.items()}, ctx, args.timeout_s)
+                attempt_usage = (result or {}).get("usage") if isinstance(result, dict) else None
+                attempt_cost = cost_of(attempt_usage, prices)
+                if attempt_cost is None:
+                    attempt_cost = args.per_call_cap_usd    # unknown usage, or a call that failed or timed out, is charged at the worst case
+                case_cost += attempt_cost
+                spent += attempt_cost                       # every attempt counts toward the ceiling before the next one starts
                 if error is not None and is_transient(error) and not isinstance(error, TimeoutError) and retries < args.max_retries:
                     retries += 1
                     sleep(rng.uniform(0, min(60.0, args.backoff_s * (2 ** retries))))
@@ -303,10 +310,7 @@ def run(args, sleep=time.sleep):
                     continue
                 break
             usage = (result or {}).get("usage") if isinstance(result, dict) else None
-            cost = cost_of(usage, prices)
-            if cost is None:
-                cost = args.per_call_cap_usd        # unknown usage is charged at the worst case
-            spent += cost
+            cost = case_cost
             base = {"case_id": cid, "rep": rep, "model": (result or {}).get("model") if isinstance(result, dict) else None,
                     "usage": usage, "retries": retries, "cost_usd": round(cost, 6), "variant": args.variant}
             failure = None

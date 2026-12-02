@@ -87,9 +87,24 @@ def mcnemar_exact(b, c):
     return min(1.0, 2.0 * _binom_cdf(k, n, 0.5))
 
 
-def noise_floor(n_cases, repeats, p=0.5):
-    """Rough half-width of a 95 percent interval on a pass rate at n cases and R repeats."""
-    return Z95 * math.sqrt(p * (1 - p) / (n_cases * repeats))
+def noise_floor(n_cases, repeats=1, p=0.5):
+    """Half-width of a 95 percent interval on ONE pass rate, from case sampling.
+
+    Repeats of the same case do not add independent cases, so they do not shrink this term:
+    it depends on n_cases only. Repeats reduce only within-case decoding noise, which is a
+    separate and usually smaller part. The repeats argument is accepted and ignored here.
+    """
+    return Z95 * math.sqrt(p * (1 - p) / n_cases)
+
+
+def paired_floor(n_cases, discordance=0.3):
+    """Half-width of a 95 percent interval on the DIFFERENCE of two pass rates over the same cases.
+
+    discordance is the share of cases where the two systems disagree (one passes, one fails).
+    The per-case difference has variance about equal to that share, so the half-width is
+    1.96 * sqrt(discordance / n). Use the observed share from a pilot when you have one.
+    """
+    return Z95 * math.sqrt(discordance / n_cases)
 
 
 def paired_bootstrap(a, b, draws=5000, seed=0):
@@ -169,7 +184,10 @@ def main(argv=None):
     elif args.cmd == "mcnemar":
         out = {"b": args.b, "c": args.c, "p_two_sided_exact": mcnemar_exact(args.b, args.c)}
     elif args.cmd == "floor":
-        out = {"cases": args.cases, "repeats": args.repeats, "half_width_at_p50": noise_floor(args.cases, args.repeats)}
+        out = {"cases": args.cases, "repeats": args.repeats,
+               "single_rate_half_width_at_p50": noise_floor(args.cases, args.repeats),
+               "paired_difference_half_width_at_30pct_discordance": paired_floor(args.cases, 0.3),
+               "note": "repeats do not shrink either figure; only more cases do"}
     elif args.cmd == "paired":
         out = compare(_load_scores(args.a), _load_scores(args.b))
     else:

@@ -48,12 +48,20 @@ the same as a case that always passes.
 
 Before the first full pass work out whether the evaluation can see the change you care about.
 
-- Noise floor: the half-width of the 95 percent interval on the difference at your n and repeats.
-  For a pass rate it is roughly `1.96 * sqrt(0.25 / (n * R))`; 25 cases at two repeats is about 14
-  points, 100 at two is about 7 (`eval_stats.py floor n R`).
-- Put it beside the headroom (the ceiling minus the baseline) and the smallest improvement anyone
-  would act on. If the noise floor is larger than either, say so with the numbers and choose among:
-  more repeats (cheapest), more cases, a continuous or pairwise metric in place of a binary one.
+- Noise floor, single pass rate: the 95 percent half-width from case sampling is
+  `1.96 * sqrt(p(1-p) / n)`, about `0.98 / sqrt(n)` at p = 0.5. It depends on the number of cases n.
+  Repeats of the same case are not new cases, so they do not shrink it: 25 cases give about 20
+  points however many repeats you run, and 100 give about 10 (`eval_stats.py floor n R`).
+- Noise floor, difference between two systems on the same cases: `1.96 * sqrt(d / n)`, where d is
+  the share of cases on which the two disagree (30 percent is a common planning figure, so 25
+  cases give about 21 points and 100 give about 11). Take d from a pilot when you have one. This
+  is the figure to compare with the improvement you hope to see.
+- Repeats only average out within-case decoding noise (the same case passing on one run and
+  failing on the next). They help when that noise is large, which a pilot shows, and not otherwise.
+- Put the floor beside the headroom (the ceiling minus the baseline) and the smallest improvement
+  anyone would act on. If it is larger than either, say so with the numbers and choose among: more
+  cases (the only fix for the case-sampling part), a continuous or pairwise metric in place of a
+  binary one, or a larger effect worth testing.
 - A cut in training and test parts is drawn at random, stratified by the main tag, never by baseline
   score. Selecting the worst cases for development buys regression to the mean: they improve on a
   re-run by chance alone.

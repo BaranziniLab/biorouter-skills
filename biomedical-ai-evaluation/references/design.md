@@ -63,7 +63,7 @@ Decide it in the design, not after a surprising score.
 ## 2.5 Size, and whether you can see the effect
 
 Settle the size now with the arithmetic in `analysis.md` (noise floor). If the smallest effect you
-would act on is smaller than the noise floor at your n and repeats, change n, repeats or the metric
+would act on is smaller than the noise floor at your n, change n or the metric
 before spending anything.
 
 ## 2.6 Tier and spend, decided up front

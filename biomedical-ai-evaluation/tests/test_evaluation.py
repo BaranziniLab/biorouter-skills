@@ -68,9 +68,12 @@ class StatsTests(unittest.TestCase):
         self.assertEqual(eval_stats.mcnemar_exact(0, 0), 1.0)
         self.assertEqual(eval_stats.mcnemar_exact(5, 5), 1.0)
 
-    def test_noise_floor_matches_the_rule_of_thumb(self):
-        self.assertAlmostEqual(eval_stats.noise_floor(25, 2), 0.1386, places=3)
-        self.assertLess(eval_stats.noise_floor(100, 2), 0.075)
+    def test_noise_floor_depends_on_cases_not_repeats(self):
+        self.assertAlmostEqual(eval_stats.noise_floor(25, 2), 0.196, places=3)
+        self.assertEqual(eval_stats.noise_floor(25, 1), eval_stats.noise_floor(25, 10))
+        self.assertAlmostEqual(eval_stats.noise_floor(100, 2), 0.098, places=3)
+        self.assertGreater(eval_stats.paired_floor(100, 0.3), 0.10)
+        self.assertLess(eval_stats.paired_floor(100, 0.1), eval_stats.paired_floor(100, 0.3))
 
     def test_kappa_and_holm(self):
         self.assertAlmostEqual(eval_stats.cohen_kappa(list("aabb"), list("aabb")), 1.0)
@@ -357,6 +360,17 @@ class RunnerTests(Scratch):
         self.assertEqual(len(rows), 2)
         self.assertLessEqual(sum(r["cost_usd"] for r in rows), 0.0100)
         self.assertIn("spend ceiling", out)
+
+    def test_every_retry_attempt_counts_toward_the_spend_ceiling(self):
+        adapter = self.path("rl2.py")
+        write(adapter, 'class RateLimitError(Exception):\n    status_code = 429\n'
+                       'def run(case, ctx):\n    raise RateLimitError("slow down")\n')
+        cases = make_case_files(self.path("one2"), n=1)
+        code, out = self.go(self.args(cases=cases, adapter=adapter, max_spend_usd="0.0100", per_call_cap_usd="0.0050"),
+                            sleep=lambda s: None)
+        summary = json.loads(out.strip().splitlines()[-1])
+        self.assertLessEqual(summary["spent_usd"], 0.0100 + 1e-9)
+        self.assertLessEqual(summary["attempted_calls"], 2)
 
     def test_unknown_usage_is_charged_at_the_worst_case(self):
         adapter = self.path("a2.py")
