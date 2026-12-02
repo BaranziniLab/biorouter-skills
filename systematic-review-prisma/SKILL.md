@@ -4,7 +4,7 @@ description: Run a systematic, scoping or rapid review and meta-analysis end to 
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.3"
+  version: "1.1.4"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/literature-review); Aperivue/medsci-skills@7e9d133dd0216c29b0e030729e3719c3db5e0973 (skills/meta-analysis); choxos/BiostatAgent@a55c0591107181cdac9ce78813dc0abac3281caa (plugins/r-tidy-modeling/skills/meta-analysis, plugins/bayesian-modeling/skills/meta-analysis)"
   credit: "Adapted from medsci-skills by Aperivue (MIT) and 2 more."
@@ -104,6 +104,10 @@ it never replaces the second reviewer.
   person's open R session through gptr Agent.
 - `scientific-research` orchestrates a broader research question and calls this skill for the
   review itself.
+- For finding and mapping papers without a protocol (a reading list, related work, a landscape of a
+  field, a novelty check or a scheduled digest) use `literature-landscape-review`. When the person
+  then wants a reproducible protocol-driven review, take its search log, dedup ledger and tested
+  query set into phase 2 here; this skill adds the protocol, dual screening and pooling.
 
 ## Guides in this skill
 

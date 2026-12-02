@@ -1,0 +1,320 @@
+Third-party material in this skill
+==================================
+
+This skill includes material adapted from the projects listed below. Each is used
+under its own licence: the MIT licence text is given once after the entries, with
+each holder's copyright line in the entry, and the Apache-2.0 text is given once at
+the end. Biorouter's own text and changes are licensed under Apache-2.0 (the LICENSE
+file of BaranziniLab/biorouter-skills). The skill's `license` line is the SPDX
+expression of everything in this folder. references/untrusted-content.md is the
+shared file of the BAAM skills, copied byte for byte.
+
+Ideas only, no text or code taken, and so no licence text shipped: mims-harvard/ToolUniverse
+(Apache-2.0, Shanghua Gao and the ToolUniverse team; cite Gao et al., arXiv:2509.23426),
+kthorn/research-superpower (MIT, Copyright (c) 2025 Research Superpowers Contributors),
+wentorai/research-plugins (MIT, Copyright (c) 2026 Wentor AI), shiquda/openalex-skill
+(MIT, Copyright (c) 2026 shiquda), glebis/claude-skills weekly-digest (MIT, Copyright
+(c) 2025-2026 Gleb Kalinin) and google-deepmind/science-skills clinical_trials_database
+(prose CC BY 4.0, Google LLC). Their pins and the measurements that no text was taken
+are in PROVENANCE.md.
+
+------------------------------------------------------------------------------
+wanshuiyin/Auto-claude-code-research-in-sleep (ARIS), skills/novelty-check/SKILL.md
+Source: https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/da5ccc2a6bdf560631c0236c4902797a5a30c37a/skills/novelty-check
+Commit: da5ccc2a6bdf560631c0236c4902797a5a30c37a
+Licence: MIT
+Copyright (c) 2026 wanshuiyin
+Credit as published: wanshuiyin; the file's author in the history is Yang Ruofeng.
+Used for: references/novelty.md (the verdict limits and the report layout).
+Changes: review-model names, tool names, the numeric score and every dash removed; the verdict limits are otherwise as published; the report fields are reordered and the closing steps are Biorouter's own.
+
+------------------------------------------------------------------------------
+synthetic-sciences/openscience, backend/cli/skills/core/literature-review
+Source: https://github.com/synthetic-sciences/openscience/tree/fea7c5e8c5b710069a765cb07fbfea844440fb6b/backend/cli/skills/core/literature-review
+Commit: fea7c5e8c5b710069a765cb07fbfea844440fb6b
+Licence: Apache-2.0
+Copyright 2026 InkVell Inc. (Synthetic Sciences)
+Credit as published: Synthetic Sciences; the SKILL.md was written by Ishaan Gangwani. The file's own front matter names the MIT licence of the K-Dense and alphaXiv work it derives from; the repository is Apache-2.0 and this entry follows the repository. The repository's NOTICE file lists third-party material that this folder does not take.
+Used for: SKILL.md and references/search.md (the retrieval rules: one window and priority fixed first, a round budget by difficulty, a round per concrete gap, dedup by identifier, ranking by topical fit, reading before claiming, discovery size).
+Changes: rewritten for Biorouter's extensions, verifier and ledger; the tools, the K-Dense scripts and the references folder of the source are not shipped.
+
+NOTICE file of synthetic-sciences/openscience (the part that names the product and its holder):
+
+OpenScience
+Copyright 2026 Synthetic Sciences
+
+This product includes software developed at Synthetic Sciences.
+Licensed under the Apache License, Version 2.0.
+
+------------------------------------------------------------------------------
+K-Dense-AI/scientific-agent-skills, skills/paper-lookup
+Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/c21d13b3cc2894680229ba9959a53281acb9200e/skills/paper-lookup
+Commit: c21d13b3cc2894680229ba9959a53281acb9200e
+Licence: MIT
+Copyright (c) 2025 K-Dense Inc.
+Credit as published: K-Dense Inc.; the files' commit author is Timothy Kassis.
+Attribution requested by the upstream authors: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026).
+Used for: references/source-routes.md (the failure list, the identifier table and the notes on CORE, Unpaywall, PubMed Central and Europe PMC).
+Changes: condensed and rewritten; the curl recipes, the bundled scripts and the per-database reference files are not shipped, and each note points at the extensions instead.
+
+------------------------------------------------------------------------------
+K-Dense-AI/k-dense-byok, web/src/data/workflows.json
+Source: https://github.com/K-Dense-AI/k-dense-byok/tree/6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0/web/src/data
+Commit: 6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0
+Licence: MIT
+Copyright (c) 2026 K-Dense
+Credit as published: K-Dense; the file's commit author is Timothy Kassis.
+Attribution requested by the upstream authors: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026).
+Used for: references/landscape.md (the extraction card, the comparison rules and the preprint check), from the summarize-paper, compare-papers, methods-comparison and find-preprints prompts.
+Changes: rewritten as rules; the placeholders, the sandbox and interview-tool steps and the file-saving steps are dropped.
+
+------------------------------------------------------------------------------
+ai4s-research/ai4s-skills, skills/literature-survey
+Source: https://github.com/ai4s-research/ai4s-skills/tree/2519e8d11fd49429fb41d39c2f35b7d453814b11/skills/literature-survey
+Commit: 2519e8d11fd49429fb41d39c2f35b7d453814b11
+Licence: MIT
+Copyright (c) 2026 ai4s-research
+Credit as published: The AI4S Skills Contributors (CITATION.cff); the files' commit author is ai-boost.
+Attribution requested by the upstream authors: The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455.
+Used for: scripts/check_bibliography_recency.py (code) and the recency section of references/search.md (the search-posture table).
+Changes: the current year and month are required arguments instead of the system clock; the output names the profile; the module text and messages are reworded. The survey templates, figures and layout files are not shipped.
+
+------------------------------------------------------------------------------
+MIT licence text, for the MIT entries above (the holder line of each is given in its entry)
+
+MIT License
+
+Copyright (c) <the holder line given in the entry>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Apache-2.0 text, for the Apache-2.0 entry above
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright 2026 Baranzini Lab, University of California, San Francisco
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+------------------------------------------------------------------------------
+Biorouter-original parts of this folder
+
+Copyright 2026 Baranzini Lab, University of California, San Francisco
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+these files except in compliance with the License. You may obtain a copy of the
+License at http://www.apache.org/licenses/LICENSE-2.0 (the text is reproduced
+above and is the same as the LICENSE file of this repository).
