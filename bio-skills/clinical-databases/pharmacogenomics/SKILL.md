@@ -1,7 +1,7 @@
 ---
 name: clinical-databases-pharmacogenomics
 description: Research and evidence review only, never an individual dose or treatment change. Queries PharmGKB / CPIC / DPWG for drug-gene evidence; calls CYP2D6/CYP2C9/CYP2C19/DPYD/TPMT/NUDT15/UGT1A1/SLCO1B1 star alleles and phenotype groups with PharmCAT, Cyrius (CYP2D6 structural variants), Aldy, Stargazer; applies CPIC activity-score translation that fails closed (unknown or untyped alleles are indeterminate). Use when reviewing pharmacogenomic evidence, comparing CPIC vs DPWG guidance, studying star-allele calling in research cohorts, or reviewing HLA risk-allele and compound TPMT+NUDT15 thiopurine literature. A real person's genotype (a diplotype, carried rsIDs, a VCF, BAM or direct-to-consumer file, or caller output for a sample) belongs only in a chat on a private model.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: PharmCAT
 user-invocable: false
