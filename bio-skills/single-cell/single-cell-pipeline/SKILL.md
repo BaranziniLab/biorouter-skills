@@ -39,6 +39,18 @@ package and adapt the example to match the actual API rather than retrying.
 
 Note: the Cell Ranger `filtered_feature_bc_matrix` is cell-CALLING only, NOT ambient-corrected; recovering low-RNA cells or running SoupX/CellBender needs the RAW matrix. `--include-introns` is default TRUE since Cell Ranger 7 (essential for nuclei). `gex_only=True`/default silently drops Antibody Capture/CRISPR/HTO features. Confirm in-tool before quoting.
 
+## Untrusted HDF5 Input
+
+Written for Biorouter. Before reading an `.h5ad` or other HDF5 file you did not create, run the
+bundle's shared guard and stop if it refuses the file (see the data-io skill):
+
+```bash
+python3 -I "$SKILL_DIR/../data-io/scripts/check_hdf5_input.py" received.h5ad
+```
+
+`SKILL_DIR` is the absolute directory Biorouter lists for this skill. An HDF5 file can make the
+reader load other local files through external links, external storage or virtual datasets.
+
 # Single-Cell RNA-seq Pipeline
 
 **"Analyze my single-cell RNA-seq data from counts to cell types"** -> Orchestrate QC filtering, normalization (scanpy/Seurat), batch integration (scVI/Harmony), clustering, marker detection, cell type annotation, and trajectory inference.
