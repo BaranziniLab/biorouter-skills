@@ -79,7 +79,7 @@ background claim and limitation, with its source. Restate each claim in public w
 lookup, record what was read of the source (`full_text`, `sections`, `abstract_only`, `title_only`,
 `unknown`), and let `scripts/claims_ledger.py` enforce the rules: abstract-only never yields
 `supports`, a quote must appear in the source, a retracted or unverified source cannot back a claim.
-Checker subagents see only the public restatement and the source text. Detail:
+Pass `--audit` (or `--no-audit` on purpose); exit 1 means a row was lowered or held, exit 2 means the check itself failed. Checker subagents see only the public restatement and the source text. Detail:
 `references/claims-ledger.md`.
 
 Claim and number checks: numbers in prose match tables and figures exactly; units, denominators,

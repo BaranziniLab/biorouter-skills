@@ -357,5 +357,72 @@ class LedgerCase(unittest.TestCase):
         self.assertEqual(r["allowed_verdict"], "cannot_tell")
 
 
+class LedgerCliCase(unittest.TestCase):
+    """End to end on invented ledgers: exit codes and fail-closed behaviour."""
+    HEAD = "claim_id\tclaim_public\tref_id\tcoverage\tlocator\tquote\tverdict\tchecker\n"
+    GOOD = "c1\tDrug X lowered marker Y\ta\tfull_text\tTable 2\tq\tsupports\tindependent\n"
+
+    def go(self, ledger_text, audit=None, extra=()):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "l.tsv").write_text(ledger_text)
+            argv = ["claims_ledger.py", str(root / "l.tsv"), "--project-root", str(root), *extra]
+            if audit is not None:
+                (root / "a.json").write_text(audit if isinstance(audit, str) else json.dumps(audit))
+                argv += ["--audit", str(root / "a.json")]
+            old = sys.argv
+            sys.argv = argv
+            try:
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    return claims_ledger.main()
+            finally:
+                sys.argv = old
+
+    def rec(self, status="OK", ic="nothing_found"):
+        return {"records": [{"ref_id": "a", "status": status, "integrity_check": ic}]}
+
+    def test_clean_with_audit_exits_0(self):
+        self.assertEqual(self.go(self.HEAD + self.GOOD, self.rec()), 0)
+
+    def test_neither_audit_nor_no_audit_fails_closed(self):
+        self.assertEqual(self.go(self.HEAD + self.GOOD), 2)
+
+    def test_no_audit_on_purpose_holds_support_and_exits_1(self):
+        self.assertEqual(self.go(self.HEAD + self.GOOD, extra=("--no-audit",)), 1)
+
+    def test_retracted_source_exits_1(self):
+        self.assertEqual(self.go(self.HEAD + self.GOOD, self.rec("RETRACTED")), 1)
+
+    def test_held_row_exits_1(self):
+        self.assertEqual(self.go(self.HEAD + self.GOOD, self.rec("OK", "not_run")), 1)
+
+    def test_private_looking_claim_exits_1(self):
+        bad = self.GOOD.replace("Drug X lowered marker Y", "Patient 12345678 improved")
+        self.assertEqual(self.go(self.HEAD + bad, self.rec()), 1)
+
+    def test_missing_required_value_exits_2(self):
+        self.assertEqual(self.go(self.HEAD + self.GOOD.replace("independent", ""), self.rec()), 2)
+
+    def test_missing_required_column_exits_2(self):
+        self.assertEqual(self.go("claim_id\tverdict\nc1\tsupports\n", self.rec()), 2)
+
+    def test_unknown_verdict_or_coverage_exits_2(self):
+        self.assertEqual(self.go(self.HEAD + self.GOOD.replace("supports", "mostly"), self.rec()), 2)
+        self.assertEqual(self.go(self.HEAD + self.GOOD.replace("full_text", "skimmed"), self.rec()), 2)
+
+    def test_unreadable_or_malformed_audit_exits_2(self):
+        self.assertEqual(self.go(self.HEAD + self.GOOD, "{not json"), 2)
+        self.assertEqual(self.go(self.HEAD + self.GOOD, "[1, 2]"), 2)
+        self.assertEqual(self.go(self.HEAD + self.GOOD, {"records": "x"}), 2)
+
+    def test_empty_ledger_exits_2(self):
+        self.assertEqual(self.go(self.HEAD, self.rec()), 2)
+
+    def test_duplicate_ids_exit_1(self):
+        self.assertEqual(self.go(self.HEAD + self.GOOD + self.GOOD, self.rec()), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

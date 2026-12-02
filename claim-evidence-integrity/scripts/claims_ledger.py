@@ -37,8 +37,14 @@ Rules enforced:
   7. A claim_public that contains a long digit run, an email address, a path or a date of birth
      pattern is held for a person to read before any lookup.
 
-Exit 0 when every row stands, 1 when any row is lowered or blocked, 2 when the ledger or the
-audit cannot be read (a "check failed" notice, never a pass).
+The audit is required: pass --audit, or --no-audit to say on purpose that none exists. Without
+either the check fails (exit 2). With --no-audit every row that claims support is held, because
+rules 3 and 4 could not run.
+
+Exit 0 when every row stands with nothing held, 1 when any row is lowered, blocked or held for a
+person, or a claim id repeats, 2 when the check itself failed: an unreadable or malformed ledger
+or audit, a missing required column or value, an unknown verdict or coverage word, or neither
+--audit nor --no-audit given (a "check failed" notice, never a pass).
 """
 
 from __future__ import annotations
@@ -54,6 +60,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _integrity as integ  # noqa: E402
 
 REQUIRED = ("claim_id", "claim_public", "ref_id", "coverage", "verdict", "checker")
+VERDICTS = {"supports", "partly_supports", "does_not_support", "contradicts", "cannot_tell"}
+COVERAGES = {"full_text", "sections", "abstract_only", "title_only", "unknown"}
 BLOCKED_STATUSES = {"RETRACTED", "EXPRESSION_OF_CONCERN", "FABRICATED", "MISMATCH"}
 _PRIVATE_PATTERNS = (
     (re.compile(r"\b\d{6,}\b"), "a run of six or more digits"),
@@ -126,6 +134,8 @@ def check_row(row: dict, audit: dict[str, dict] | None, root: Path) -> dict:
         if verdict == "supports":
             verdict = "cannot_tell"
 
+    if audit is None and verdict in ("supports", "partly_supports"):
+        out["holds"].append("no audit was given; retraction and correction status was not checked")
     if audit is not None:
         rec = audit.get(out["ref_id"])
         if rec is None:
@@ -154,12 +164,36 @@ def check_row(row: dict, audit: dict[str, dict] | None, root: Path) -> dict:
     return out
 
 
+def schema_errors(rows: list[dict]) -> list[str]:
+    """Reasons the ledger cannot be checked at all. Any of them makes the whole check fail."""
+    errs: list[str] = []
+    if not rows:
+        errs.append("the ledger has no rows")
+    for n, row in enumerate(rows, 1):
+        missing = [c for c in REQUIRED if not str(row.get(c) or "").strip()]
+        if missing:
+            errs.append(f"row {n}: missing required value(s): {', '.join(missing)}")
+        v = str(row.get("verdict") or "").strip()
+        if v and v not in VERDICTS:
+            errs.append(f"row {n}: unknown verdict {v!r}")
+        c = str(row.get("coverage") or "").strip()
+        if c and c not in COVERAGES:
+            errs.append(f"row {n}: unknown coverage {c!r}")
+    return errs
+
+
 def run(ledger: Path, audit_path: Path | None, root: Path) -> tuple[dict, int]:
     rows = load_rows(ledger)
+    errs = schema_errors(rows)
+    if errs:
+        raise ValueError("; ".join(errs[:10]) + (f" (and {len(errs) - 10} more)" if len(errs) > 10 else ""))
     audit = None
     if audit_path is not None:
         data = json.loads(audit_path.read_text(encoding="utf-8"))
-        audit = {str(r.get("ref_id", "")).strip(): r for r in data.get("records") or []}
+        if not isinstance(data, dict) or not isinstance(data.get("records"), list) \
+                or not all(isinstance(r, dict) for r in data["records"]):
+            raise ValueError("the audit must be an object with a list of record objects under 'records'")
+        audit = {str(r.get("ref_id", "")).strip(): r for r in data["records"]}
     results = [check_row(r, audit, root) for r in rows]
     ids = [r["claim_id"] for r in results if r["claim_id"]]
     dup = sorted({i for i in ids if ids.count(i) > 1})
@@ -172,20 +206,28 @@ def run(ledger: Path, audit_path: Path | None, root: Path) -> tuple[dict, int]:
         "results": results,
         "proposals_only": "this report proposes verdicts; it never edits the manuscript or the ledger",
     }
-    return report, (1 if (lowered or dup) else 0)
+    report["audit_checked"] = audit is not None
+    held = report["rows_held_for_a_person"]
+    return report, (1 if (lowered or dup or held) else 0)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Check a claims ledger against the integrity rules.")
     ap.add_argument("ledger", help="ledger .tsv, .csv or .json")
     ap.add_argument("--audit", help="qc/reference_audit.json from verify_refs.py")
+    ap.add_argument("--no-audit", action="store_true",
+                    help="run without an audit; every row that claims support is then held (exit 1)")
     ap.add_argument("--project-root", default=".", help="source_file paths are read only under this folder")
     ap.add_argument("--out", help="write the report here (default qc/claims_ledger_check.json under the root)")
     args = ap.parse_args()
     root = Path(args.project_root).resolve()
+    if bool(args.audit) == bool(args.no_audit):
+        print("CHECK FAILED: pass exactly one of --audit FILE or --no-audit; without an audit the "
+              "retraction and status rules cannot run", file=sys.stderr)
+        return 2
     try:
         report, code = run(Path(args.ledger).resolve(), Path(args.audit).resolve() if args.audit else None, root)
-    except (OSError, ValueError, KeyError) as err:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, csv.Error) as err:
         print(f"CHECK FAILED: cannot read the ledger or the audit: {err}", file=sys.stderr)
         return 2
     out = Path(args.out) if args.out else root / "qc" / "claims_ledger_check.json"
@@ -197,7 +239,7 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("rows", "rows_lowered_or_blocked", "rows_held_for_a_person",
-                                              "duplicate_claim_ids")}, indent=2))
+                                              "duplicate_claim_ids", "audit_checked")}, indent=2))
     return code
 
 

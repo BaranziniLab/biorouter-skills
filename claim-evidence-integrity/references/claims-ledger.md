@@ -45,11 +45,15 @@ restatement is also the only claim text a checker subagent sees.
    why the two agree.
 6. A `fabricated` call needs both a failed link and a failed independent search.
 7. A restatement that looks private is held for a person to read.
-8. A missing required value, an unreadable ledger or an unreadable audit is a "check failed"
-   result (exit 2), never a pass.
+8. A missing required column or value, an unknown verdict or coverage word, an unreadable or
+   malformed ledger or audit is a "check failed" result (exit 2), never a pass.
+9. The audit is required. Pass `--audit FILE`, or `--no-audit` to say on purpose that none
+   exists. Giving neither is a "check failed" result (exit 2). With `--no-audit`, rules 3 and 4
+   cannot run, so every row that claims `supports` or `partly_supports` is held, and the report
+   says `audit_checked: false`.
 
-Exit 0 means every row stands. Exit 1 means at least one row was lowered or blocked. Exit 2
-means the check itself failed.
+Exit 0 means every row stands and nothing is held. Exit 1 means at least one row was lowered,
+blocked or held for a person, or a claim id repeats. Exit 2 means the check itself failed.
 
 ## Checker subagents
 
