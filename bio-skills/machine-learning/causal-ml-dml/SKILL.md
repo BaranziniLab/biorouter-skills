@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of Causal Heterogeneity and Policy L
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   status: "superseded_by:causal-heterogeneity-policy-learning"
 ---
 
