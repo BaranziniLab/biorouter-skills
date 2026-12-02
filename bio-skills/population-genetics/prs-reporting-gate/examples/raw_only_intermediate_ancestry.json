@@ -1,0 +1,58 @@
+{
+  "schema": "prs-reporting-gate.input.v1",
+  "score": {
+    "id": "SYNTHETIC_B",
+    "weight_type": "additive",
+    "sex_specific": null
+  },
+  "person": {
+    "sex": "female"
+  },
+  "genotype": {
+    "build": "GRCh38"
+  },
+  "harmonisation": {
+    "n_variants": 1200,
+    "n_matched": 1152,
+    "allele_mismatch_fraction": 0.004,
+    "scoreability_r": 0.97
+  },
+  "ancestry": {
+    "status": "INTERMEDIATE",
+    "group": null,
+    "n_sites": 4800,
+    "stability": 0.71
+  },
+  "evaluation": {
+    "units": [
+      {
+        "group": "EUR",
+        "single_ancestry": true,
+        "n": 8200,
+        "metric": "AUC",
+        "ci_lower": 0.61,
+        "ci_upper": 0.66,
+        "null": 0.5
+      },
+      {
+        "group": "AFR",
+        "single_ancestry": true,
+        "n": 900,
+        "metric": "AUC",
+        "ci_lower": 0.48,
+        "ci_upper": 0.57,
+        "null": 0.5
+      }
+    ]
+  },
+  "overlap": {
+    "evaluation_vs_development": "partial",
+    "person_in_development": "none"
+  },
+  "reference": {
+    "available": false,
+    "group": null,
+    "n": null,
+    "sensitive": null
+  }
+}
