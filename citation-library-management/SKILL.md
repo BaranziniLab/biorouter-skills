@@ -4,7 +4,7 @@ description: Find papers, pull accurate metadata from DOIs, PMIDs and arXiv ids,
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/citation-management, skills/pyzotero)"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 1 more."
@@ -32,15 +32,15 @@ leave it out or mark it unverified; do not reconstruct authors, year or pages.
 | --- | --- | --- |
 | Search for papers by topic, author or title | LiteratureAgent (OpenAlex, Crossref, PubMed, Semantic Scholar) when installed, else the guide's search scripts | `references/citation-management.md` |
 | DOI, PMID or arXiv id to a BibTeX entry | Registry lookup (`doi_to_bibtex.py`, `extract_metadata.py`) | `references/citation-management.md` |
-| Check a `.bib` file for structure, missing fields and unregistered DOIs | `validate_citations.py`, then a manual pass on flagged entries. `--check-dois` only asks whether a DOI is registered; it does not compare the record with the entry | `references/citation-management/references/citation_validation.md` |
-| Check whether a reference is fabricated or attached to the wrong paper | `claim-evidence-integrity`'s `verify_refs.py` (title, first author and year against the record), then a manual pass on flagged entries | that skill's `SKILL.md` |
-| Check retractions and corrections | Crossref update notices and the OpenAlex `is_retracted` flag, looked up by hand or through LiteratureAgent. No script here does it. Report "no notice found in the sources checked", never "not retracted" | `references/citation-management/references/metadata_extraction.md` |
+| Check a `.bib` file for structure and missing fields (local, offline) | `validate_citations.py`, then a manual pass on flagged entries. It does not look anything up; its `--check-dois` option was retired in 1.2.1 and prints the replacement | `references/citation-management/references/citation_validation.md` |
+| Check a whole reference list: fabricated, attached to the wrong paper, retracted or corrected | `claim-evidence-integrity`'s `verify_refs.py`, the one verifier for a whole list (identifiers against the record, authors at every position, retraction and correction notices); then a manual pass on flagged entries | that skill's `SKILL.md` |
+| Check retractions and corrections | `claim-evidence-integrity`'s `verify_refs.py` reads Crossref `updated-by` notices and the OpenAlex `is_retracted` flag. Report "no notice found in the sources checked", never "not retracted" | `references/citation-management/references/metadata_extraction.md` |
 | Format and clean BibTeX: keys, field order, literal text rendering | `format_bibtex.py` | `references/citation-management/references/bibtex_formatting.md` |
 | Find duplicates (same DOI, same key, similar title with the same first author, preprint and published pair) | `bib_repair.py duplicates` (reports only). `format_bibtex.py --deduplicate` removes by DOI or by key only, never by title | `references/zotero-workflows.md` |
 | Repair a `.bib` file in place with an audit trail | `bib_repair.py apply` from a reviewed patch file; the original of each change stays as comments | `references/bib-repair.md` |
 | Restyle a manuscript's citations to another style or a journal's style | Key every citation to a verified record, then render with a CSL file (Pandoc citeproc or Zotero) and check counts before and after; never retype a citation | `references/citation-restyle.md` |
 | Export to RIS or CSL JSON | `bib_export.py` (refuses entries with a cut-short author list) | `references/citation-restyle.md` |
-| Check that every cited key has an entry and every entry is cited | `cite_inventory.py inventory`, or `validate_citations.py --manuscript` | `references/identifiers-and-in-text-use.md` |
+| Check that every cited key has an entry and every entry is cited | `cite_inventory.py inventory`, or `harvest_latex.py` in `claim-evidence-integrity` for a LaTeX project | `references/identifiers-and-in-text-use.md` |
 | Cite from a Zotero library into a draft; find gaps around a seed paper; build a topic collection | ZoteroAgent or pyzotero, with the scripts here | `references/zotero-workflows.md`, `references/identifiers-and-in-text-use.md` |
 | Read, search, tag or organise a Zotero library, export a collection | ZoteroAgent when installed; otherwise pyzotero (web API with a key, or the local API of Zotero 7 or later) | `references/pyzotero.md` |
 | Write to Zotero (create items, add notes, move into collections) | ZoteroAgent or pyzotero write API, after the person confirms the change | `references/pyzotero/references/write-api.md` |
@@ -54,6 +54,10 @@ query, and never send them to a registry as a "reference". Items that are not pu
 are not looked up.
 
 ## Verification workflow for a reference list
+
+For a whole list, run `claim-evidence-integrity`'s `verify_refs.py`: it does steps 2 to 5 below
+with registries, and adds retraction and correction notices. The steps say what it does and
+what a person still checks.
 
 1. Parse the list or `.bib` file into records; keep the original text of each.
 2. Resolve each record to an identifier. Use the DOI when present; otherwise search by exact
@@ -107,8 +111,9 @@ data and may hold private material.
   defers here for method.
 - Run the guide's scripts with the Developer shell (`references/citation-management/scripts/`).
   Searching and extracting use registry APIs. Formatting, validation, duplicate reports,
-  repair, export and the citation inventory work locally, offline. Pass `--check-dois` to
-  validation to also check that DOIs are registered over the network.
+  repair, export and the citation inventory work locally, offline. Checking that DOIs are
+  registered, match their entries and are not retracted is `claim-evidence-integrity`'s
+  `verify_refs.py`, not this skill.
 - After references are clean, `claim-evidence-integrity` checks that each cited source supports
   the sentence that cites it. Systematic searches with screening logs belong to
   `systematic-review-prisma`.

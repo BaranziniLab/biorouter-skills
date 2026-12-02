@@ -204,20 +204,21 @@ Literature reviews follow a structured, multi-phase workflow:
 
 **CRITICAL**: All citations must be verified for accuracy before final submission.
 
-1. **Verify All DOIs**:
+1. **Verify All References**:
    ```bash
-   python scripts/verify_citations.py my_literature_review.md
+   python3 "$CEI_DIR/scripts/verify_refs.py" my_literature_review.md --project-root . --ids-only
    ```
 
-   This script:
-   - Extracts all DOIs from the document
-   - Checks DOI registration via the Handle API
-   - Retrieves available Crossref metadata and preserves unresolved errors
-   - Generates verification report
+   `CEI_DIR` is the `claim-evidence-integrity` skill directory; run it after approval to send the
+   public DOIs. The verifier:
+   - Extracts the identifiers from the reference section
+   - Resolves each one in a registry and compares the record's title and authors with the entry
+   - Reads retraction and correction notices (Crossref and OpenAlex)
+   - Writes `qc/reference_audit.json`
    - Does not verify claim support, publisher accessibility, or final citation style
 
 2. **Review Verification Report**:
-   - Check for any failed DOIs
+   - Check for any FABRICATED, MISMATCH, RETRACTED or EXPRESSION_OF_CONCERN rows and any "check failed" notice
    - Verify author names, titles, and publication details match
    - Correct any errors in the original document
    - Resolve errors against the source; do not delete a reference solely because a service timed out or lacks its metadata

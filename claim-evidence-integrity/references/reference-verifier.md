@@ -4,7 +4,7 @@
 
 Set `SKILL_DIR` to the skill directory Biorouter lists when `claim-evidence-integrity` loads (for example `SKILL_DIR=~/.config/biorouter/skills/claim-evidence-integrity`), then run the commands below from the project root through the Developer shell.
 
-Audit an existing manuscript or bibliography for fabricated or mismatched references. This
+Audit an existing manuscript or bibliography for fabricated, mismatched, retracted or corrected references. This
 verifier **never writes** to `references/` or `refs.bib`: corrections flow through the
 person's reference manager (Zotero, through the ZoteroAgent extension when installed, and its
 Better BibTeX export). It does not discover literature (search with the LiteratureAgent
@@ -15,7 +15,8 @@ replacements go through a real search or the user.
 
 1. Manuscript or bibliography: `.md`, `.qmd`, `.docx`, `.bib`, `.txt`, or `.tsv`.
 2. Optional project root. Default: current working directory.
-3. Optional flags include `--timeout N` for HTTP timeouts and `--no-openalex` to disable OpenAlex.
+3. Optional flags include `--timeout N` for HTTP timeouts and `--no-openalex` to disable OpenAlex (which also removes the OpenAlex half of the retraction check).
+4. `--semantic-scholar` adds an optional Semantic Scholar tier (see below). `--coverage FILE` records what was read of each source. `--frozen-baseline FILE` is the revision mode. Each is described in its own section.
 
 For markdown manuscripts with pandoc `[@bibkey]` citations, run a citation-key check first
 (your reference manager's, or `pandoc --citeproc` warnings). It catches mis-keyed
@@ -67,9 +68,48 @@ support only an existence check and a tolerant first-author membership check —
 positional or author-count MISMATCH, which stays with PubMed efetch / CrossRef. An OpenAlex miss
 is `UNVERIFIED`, never `FABRICATED`. `--no-openalex` restricts verification to PubMed + CrossRef.
 
-## Output Contract (v1.3.0)
+## Retraction and correction status
 
-`qc/reference_audit.json` (`schema_version` 4) is the only output; this skill is its sole writer
+In `--ids-only` and `--online` runs every reference with a DOI or PMID is also checked for
+notices, from two sources: the `updated-by` notices on its Crossref record (which include
+Retraction Watch data) and OpenAlex's `is_retracted` flag. Only the public DOI or PMID is sent.
+The rules and the wording to use are in [retraction and correction](retraction-and-correction.md).
+The result is a status on the row (`RETRACTED`, `EXPRESSION_OF_CONCERN` or `CORRECTED` replace
+`OK` when a notice is found) and an `integrity_check` field that keeps four cases apart:
+`flagged`, `nothing_found` (at least one source answered, and the sources are listed),
+`check_failed` (a source could not be read; this is not "nothing found") and `not_run` or
+`no_coverage`.
+
+## Optional Semantic Scholar tier
+
+`--semantic-scholar` (with `--ids-only` or `--online`) asks Semantic Scholar when no earlier
+source returned an author list. By DOI the lookup is exact; by title (`--online` only) a hit
+counts only when it passes the same token-similarity guard as OpenAlex, so a fabricated title
+cannot earn `OK` from a nearest neighbour. A miss is `UNVERIFIED`, never `FABRICATED`. If
+`SEMANTIC_SCHOLAR_API_KEY` is set it is sent only to api.semanticscholar.org.
+
+## Read coverage
+
+The verifier cannot see what the checker read. Record it with `--coverage coverage.tsv`
+(columns `ref_id`, `coverage`, `locator`; coverage is `full_text`, `sections`, `abstract_only`,
+`title_only` or `unknown`). Each record then carries `read_coverage`, `read_locator` and
+`supports_allowed`, which is true only for a verified reference read in full or by section with a
+locator, whose retraction check found nothing or found only a correction notice (a check that
+failed, did not run or had no coverage never allows it). An abstract-only, title-only or unknown reading never yields a `supports` verdict; the
+claims ledger enforces it (see [claims ledger](claims-ledger.md)).
+
+## Revision mode
+
+`--frozen-baseline qc/reference_audit.json` is for a resubmission whose bibliography should not
+have moved. Entries whose `ref_id` and fingerprint match the baseline and were already judged
+are carried forward without lookups (`carried_from_baseline`); added, changed and removed entries
+are listed under `frozen_baseline_drift` and the added or changed ones are verified normally. A
+carried entry's retraction check is as old as its `integrity_checked_at` date, so rerun without
+the flag before submission.
+
+## Output contract
+
+`qc/reference_audit.json` (`schema_version` 5) is the only output; this skill is its sole writer
 and writes no TSV and no `library.bib`.
 
 - `records[]`: per reference, `status`, `note`, `evidence`, `cited_authors[]` /
@@ -84,9 +124,16 @@ and writes no TSV and no `library.bib`.
     registration agency that no index confirmed, no identifier and no title match, a PubMed
     title-only match whose authors could not be compared or differ (`note = "title_only: …"`), or
     `--offline`).
+  - `RETRACTED`, `EXPRESSION_OF_CONCERN` and `CORRECTED`: the work exists and is cited correctly
+    but carries a notice (`integrity_flags[]` has the source, type, date and notice DOI).
+    A partial retraction is reported as `EXPRESSION_OF_CONCERN` so that it blocks until read.
 - `counts` and `duplicate_findings[]` (Gate 5).
-- `submission_safe`: no `FABRICATED`, no `MISMATCH`, and `duplicate_findings` empty.
-  `fully_verified` additionally requires no `UNVERIFIED`.
+- `submission_safe`: no `FABRICATED`, no `MISMATCH`, no `RETRACTED` or `EXPRESSION_OF_CONCERN`,
+  no `check_failed` retraction check, and `duplicate_findings` empty.
+  `fully_verified` additionally requires no `UNVERIFIED`, no `CORRECTED` and every reference's
+  retraction check to have answered (`nothing_found`).
+- `integrity`: the ids that are retracted or under concern, corrected, `check_failed` and
+  `not_checked`.
 - `submission_safe` tolerates `UNVERIFIED` rows because offline runs produce them; before a
   submission, resolve each one (confirm it by hand and say how, or remove the citation) — do not
   ship an `UNVERIFIED` reference as if it were checked.
@@ -206,5 +253,5 @@ only after inspecting the actual source; equal numbers or matching words do not 
 support. Record whether the assessor used AI assistance, and never describe an AI-generated
 assessment as human approval. Rerun with `--reviewed-report qc/claim_fidelity.json` to retain
 annotations; changed inputs leave old assessments unresolved. The Markdown table is a derived
-view, not a second editable evidence store. Read `references/claim_evidence_workflow.md` before
+view, not a second editable evidence store. Read [claim fidelity workflow](claim-fidelity-workflow.md) before
 entering or carrying forward an assessment.
