@@ -13,10 +13,9 @@ replacements go through a real search or the user.
 
 ## Inputs
 
-1. Manuscript or bibliography: `.md`, `.docx`, `.bib`, `.txt`, or `.tsv`.
+1. Manuscript or bibliography: `.md`, `.qmd`, `.docx`, `.bib`, `.txt`, or `.tsv`.
 2. Optional project root. Default: current working directory.
-3. Optional flags: `--offline` (extract and classify without API calls), `--timeout N` (HTTP
-   timeout seconds), `--strict`, `--no-openalex`.
+3. Optional flags include `--timeout N` for HTTP timeouts and `--no-openalex` to disable OpenAlex.
 
 For markdown manuscripts with pandoc `[@bibkey]` citations, run a citation-key check first
 (your reference manager's, or `pandoc --citeproc` warnings). It catches mis-keyed
@@ -36,14 +35,22 @@ For hooks or quick manual runs, use the wrapper:
 "$SKILL_DIR/scripts/verify_cli.sh" manuscript/manuscript.md --offline
 ```
 
-Manual pre-submission strict run:
+The default and explicit `--offline` mode parse locally and mark rows `UNVERIFIED`. For prose with no recognized heading, the local parser considers the whole input, so body text may be treated as references and included in local audit output. Review audit files before sharing them.
+
+Use an online mode only after the user approves sending the public metadata in the input. Keep private or unpublished citation metadata offline.
+
+- `--ids-only` sends DOIs to CrossRef, the doi.org handle registry or OpenAlex, and PMIDs to PubMed. It compares returned titles and names locally. Records without identifiers remain `UNVERIFIED`.
+- `--online` enables the same identifier checks and may send titles to OpenAlex and PubMed. For prose, a guessed title may contain text from the parsed reference entry. Review the reference section or use a reviewed public-only bibliography.
+- Both modes require a `References`, `Bibliography`, or `Reference List` heading in prose input. They only parse the extracted section. Structured `.bib` and `.tsv` inputs use their respective fields and need no heading.
+- Requests include a generic contact address by default. If configured, `MEDSCI_CONTACT_EMAIL` or `NCBI_EMAIL` supplies the contact address and `NCBI_API_KEY` is included in PubMed requests.
+
+For a strict pre-submission run with approval to send public identifiers:
 
 ```bash
-"$SKILL_DIR/scripts/verify_cli.sh" manuscript/index.qmd --strict
+"$SKILL_DIR/scripts/verify_cli.sh" refs.bib --ids-only --strict
 ```
 
-`--strict` forbids `--offline` and exits non-zero on any UNVERIFIED row. Read
-`references/manual_checkpoint_guide.md` for when to run it and what to do per status.
+`--strict` requires `--ids-only` or `--online` and exits nonzero on any `UNVERIFIED` row. See [manual checkpoints](manual-checkpoints.md).
 
 Lookups run PubMed (PMID) → CrossRef (DOI; doi.org's handle registry when CrossRef answers
 404) → OpenAlex, with a PubMed title search last. Every
@@ -89,7 +96,7 @@ and writes no TSV and no `library.bib`.
 ## Workflow
 
 1. Identify the input file and project root.
-2. Run `scripts/verify_refs.py`.
+2. Run `scripts/verify_refs.py` locally or use the approved public-metadata mode.
 3. Read `qc/reference_audit.json`. Every verdict comes from it; never mark a row `OK` yourself.
 4. Report all `FABRICATED` and `MISMATCH` rows first (from `records[]`).
 5. Report all `duplicate_findings[]` entries (verbatim PMID/DOI duplicates — cite renumbering

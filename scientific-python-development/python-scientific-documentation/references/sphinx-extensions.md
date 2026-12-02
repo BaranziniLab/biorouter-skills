@@ -728,7 +728,6 @@ extensions = [
     "sphinx.ext.intersphinx",
 
     # Scientific
-    "sphinx.ext.napoleon",
     "sphinx.ext.mathjax",
     "numpydoc",
     "sphinx_autodoc_typehints",

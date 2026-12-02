@@ -359,18 +359,17 @@ def parse_tsv(text: str) -> list[RefRecord]:
 
 
 # A bare "References" line, or a Markdown heading ("## References", "**References**",
-# Quarto's "# References {.unnumbered}"). Missing the heading form parsed the whole .md/.qmd,
-# so body paragraphs and bullets became references (all UNVERIFIED; --strict never passed).
+# Quarto's "# References {.unnumbered}").
 REFERENCE_HEADING_RE = re.compile(
     r"(?im)^[ \t]*(#{1,6})?[ \t]*\**[ \t]*(?:references|bibliography|reference list)"
     r"[ \t]*\**[ \t]*:?[ \t]*(?:\{[^}\n]*\})?[ \t]*$"
 )
 
 
-def reference_section(text: str) -> str:
+def reference_section(text: str) -> str | None:
     match = REFERENCE_HEADING_RE.search(text)
     if not match:
-        return text
+        return None
     section = text[match.end() :]
     # The list ends at the next heading of the same or a higher level (Tables, Figure
     # Legends); after a bare "References" line, at any Markdown heading.
@@ -379,8 +378,7 @@ def reference_section(text: str) -> str:
     return section[: end.start()] if end else section
 
 
-def parse_reference_lines(text: str) -> list[RefRecord]:
-    section = reference_section(text)
+def parse_reference_lines(section: str) -> list[RefRecord]:
     lines = [normalize_space(line) for line in section.splitlines()]
     candidates: list[str] = []
     current = ""
@@ -1177,7 +1175,7 @@ def author_cross_check(
 
 
 def verify_record(record: RefRecord, offline: bool, timeout: int,
-                  use_openalex: bool = True) -> RefRecord:
+                  use_openalex: bool = True, *, ids_only: bool = False) -> RefRecord:
     """v1.3.0: full-author cross-check.
 
     Authoritative source priority for the actual author list:
@@ -1220,9 +1218,16 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
     # wrong DOI is caught even when the PMID beside it is right.
     resolved_titles: dict[str, list[str]] = {"PMID": [], "DOI": []}
 
+    lookup_doi = record.doi if WELL_FORMED_DOI_RE.fullmatch(record.doi) else ""
+    lookup_pmid = record.pmid if re.fullmatch(r"[0-9]{1,9}", record.pmid) else ""
+    if (record.doi and not lookup_doi) or (record.pmid and not lookup_pmid):
+        evidence_parts.append("Malformed DOI or PMID skipped")
+    if ids_only and not (lookup_doi or lookup_pmid):
+        evidence_parts.append("No usable DOI or PMID; identifier-only mode skipped lookups")
+
     # Step 1 — PubMed efetch (authoritative) when PMID present.
-    if record.pmid:
-        st, ev, fams, _givens = verify_pubmed_efetch(record.pmid, timeout, titles=resolved_titles["PMID"])
+    if lookup_pmid:
+        st, ev, fams, _givens = verify_pubmed_efetch(lookup_pmid, timeout, titles=resolved_titles["PMID"])
         time.sleep(0.2)
         statuses.append(st)
         evidence_parts.append(ev)
@@ -1231,7 +1236,7 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
             sources_consulted.append("pubmed_efetch")
         # also run esummary for FABRICATED detection (efetch returns valid XML even for
         # unknown PMIDs in some edge cases; esummary's "error" field is decisive).
-        st_es, ev_es, fams_es = verify_pubmed_pmid(record.pmid, timeout, titles=resolved_titles["PMID"])
+        st_es, ev_es, fams_es = verify_pubmed_pmid(lookup_pmid, timeout, titles=resolved_titles["PMID"])
         time.sleep(0.2)
         statuses.append(st_es)
         evidence_parts.append(ev_es)
@@ -1240,8 +1245,8 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
             sources_consulted.append("pubmed_esummary")
 
     # Step 2 — CrossRef DOI (used only when efetch did not provide a list).
-    if record.doi:
-        st_cr, ev_cr, fams_cr = verify_crossref(record.doi, timeout, titles=resolved_titles["DOI"])
+    if lookup_doi:
+        st_cr, ev_cr, fams_cr = verify_crossref(lookup_doi, timeout, titles=resolved_titles["DOI"])
         time.sleep(0.2)
         statuses.append(st_cr)
         evidence_parts.append(ev_cr)
@@ -1254,8 +1259,9 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
     # biomedical reference already resolved by PubMed/CrossRef incurs no extra call.
     # Recovers conference proceedings and non-biomedical works (NeurIPS/ICLR/ACL) and
     # retries DOIs that CrossRef missed.
-    if use_openalex and not actual_authors:
-        st_oa, ev_oa, fams_oa = verify_openalex(record.doi, record.title_guess, timeout,
+    lookup_title = "" if ids_only else record.title_guess
+    if use_openalex and not actual_authors and (lookup_doi or lookup_title):
+        st_oa, ev_oa, fams_oa = verify_openalex(lookup_doi, lookup_title, timeout,
                                                 titles=resolved_titles["DOI"])
         time.sleep(0.2)
         statuses.append(st_oa)
@@ -1268,8 +1274,8 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
 
     # Step 4 — PubMed title-only final fallback when nothing confident resolved.
     title_only = False
-    if "OK" not in statuses and not actual_authors:
-        st_t, ev_t, fams_t = verify_pubmed_title(record.title_guess, timeout)
+    if not ids_only and "OK" not in statuses and not actual_authors:
+        st_t, ev_t, fams_t = verify_pubmed_title(lookup_title, timeout)
         time.sleep(0.2)
         statuses.append(st_t)
         evidence_parts.append(ev_t)
@@ -1533,17 +1539,24 @@ def write_outputs(records: list[RefRecord], project_root: Path, source: Path,
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify manuscript references.")
-    parser.add_argument("input", help="Input .md, .docx, .bib, .txt, or .tsv file")
+    parser.add_argument("input", help="Input .md, .qmd, .docx, .bib, .txt, or .tsv file")
     parser.add_argument("--project-root", default=".", help="Project root for output artifacts")
-    parser.add_argument("--offline", action="store_true", help="Do not call PubMed/CrossRef/doi.org/OpenAlex APIs")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--offline", action="store_true", help="Parse locally without network lookups (default)")
+    mode.add_argument("--ids-only", action="store_true",
+                      help="Look up public DOI and PMID metadata without sending titles")
+    mode.add_argument("--online", action="store_true",
+                      help="Look up public DOI, PMID and citation title metadata")
     parser.add_argument("--no-openalex", action="store_true",
                         help="Disable the OpenAlex tertiary index (restrict to PubMed + CrossRef)")
     parser.add_argument("--timeout", type=int, default=10, help="HTTP timeout seconds")
-    parser.add_argument("--strict", action="store_true", help="Exit non-zero on any UNVERIFIED row, and forbid --offline")
+    parser.add_argument("--strict", action="store_true",
+                        help="Exit non-zero on any UNVERIFIED row; requires --ids-only or --online")
     args = parser.parse_args()
 
-    if args.strict and args.offline:
-        print("--strict is incompatible with --offline", file=sys.stderr)
+    offline = not (args.online or args.ids_only)
+    if args.strict and offline:
+        print("--strict requires --ids-only or --online", file=sys.stderr)
         return 2
 
     input_path = Path(args.input).resolve()
@@ -1559,14 +1572,20 @@ def main() -> int:
     elif suffix == ".tsv":
         records = parse_tsv(text)
     else:
-        records = parse_reference_lines(text)
+        section = reference_section(text)
+        if section is None and not offline:
+            print("Online lookups require a References, Bibliography, or Reference List heading. "
+                  "Use --offline for a local audit.", file=sys.stderr)
+            return 2
+        records = parse_reference_lines(text if section is None else section)
 
     if not records:
         print("No references detected.", file=sys.stderr)
         return 3
 
     verified = [
-        verify_record(rec, args.offline, args.timeout, use_openalex=not args.no_openalex)
+        verify_record(rec, offline, args.timeout,
+                      use_openalex=not args.no_openalex, ids_only=args.ids_only)
         for rec in records
     ]
     for rec in verified:
