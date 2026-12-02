@@ -1,0 +1,49 @@
+Third-party material in this skill
+==================================
+
+The structure of this skill's checks and its remediation guidance are adapted
+from the project listed below, used under its licence, which is reproduced in
+full under its entry. Biorouter's own text and code are licensed under
+Apache-2.0 (the LICENSE file of BaranziniLab/biorouter-skills). The skill's
+`license` line is the SPDX expression of everything in this folder.
+
+------------------------------------------------------------------------------
+anitasrinivasan/ada-pdf-compliance
+Source: https://github.com/anitasrinivasan/ada-pdf-compliance (skills/ada-compliance/SKILL.md, skills/ada-compliance/references/compliance-checklist.md, skills/ada-compliance/scripts/pdf_accessibility_audit.py, skills/ada-compliance/scripts/pdf_metadata_fix.py)
+Commit: 698a26e2f018849f1d42484b799a95cecc0fe83f
+Licence: MIT
+Changes: the plugin's list of accessibility checks (document title and language,
+the tagged flag, display title, heading levels, figure alt text, table headers,
+list structure, link text, embedded fonts, bookmarks) and its remediation
+instructions per issue type are rewritten in Biorouter's words; the audit and
+the metadata fix are new code written for Biorouter, which reads the same
+features and shares no lines with the plugin's scripts. The reading, decisions
+and defaults that changed: a script never hides its errors, reports only what
+it read back from the output, refuses encrypted files, never writes the tagged
+flag or the PDF/UA identifier, keys alt text to a page and figure position a
+person can find, treats every string in a PDF as untrusted, runs under size,
+page and time limits with a hash-locked pypdf, and never overwrites a file. The
+plugin's structure tree generator, its regression script, its tool allowances
+and its mandate to view every page were not taken.
+
+MIT License
+
+Copyright (c) 2026 Anita Srinivasan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
