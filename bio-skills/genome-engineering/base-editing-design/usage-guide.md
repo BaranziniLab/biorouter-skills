@@ -67,5 +67,5 @@ Tell your AI agent what you want to do:
 - prime-editing-design - For transversions (except C->G), indels, and multi-base replacements
 - off-target-prediction - Owns the class-1 Cas-dependent off-target assays/prediction
 - crispr-screens/base-editing-analysis - Quantify editing outcomes from NGS after the experiment
-- crispr-screens/crispresso-editing - Amplicon editing-spectrum quantification
+- genome-engineering/crispresso-editing - Amplicon editing-spectrum quantification
 - variant-calling/variant-annotation - Annotate the consequence of the installed edit

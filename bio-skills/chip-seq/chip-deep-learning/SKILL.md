@@ -1,16 +1,18 @@
 ---
 name: chipseq-chip-deep-learning
-description: Trains and applies base-resolution deep learning models on ChIP-seq / ChIP-nexus / CUT&RUN data. Uses BPNet (Avsec 2021 Nat Genet 53:354; soft motif syntax from ChIP-nexus), chromBPNet (Pampari A et al 2024 bioRxiv; bias-factorized base-resolution profiles), EnFormer (Avsec 2021 Nat Methods 18:1196; 196 kb input, ~100 kb effective receptive field), DeepSEA (Zhou 2015; multi-task CNN), and JASPAR 2026 deep-learning collection (1259 BPNet ChIP models). Performs in silico mutagenesis for variant-effect prediction, DeepLIFT/Grad attribution, and TF-MoDISco motif discovery from attribution scores. Use when predicting variant effects on TF binding, discovering soft motif syntax / cooperativity, integrating ChIP-seq with sequence-only predictions, or applying precomputed JASPAR Deep Learning models to new variants.
+description: "Trains and applies base-resolution sequence-to-function models on chromatin and binding data: ATAC-seq (chromBPNet with a Tn5 bias model, scBasset), ChIP-seq, ChIP-nexus and CUT&RUN (BPNet), long-context Enformer, DeepSEA and the precomputed JASPAR deep-learning collection. Performs in silico mutagenesis for variant effects, DeepLIFT and gradient attribution, and TF-MoDISco motif discovery. This is the single shared component for ATAC-seq and ChIP-seq models: the ATAC workflow is in references/atac-seq-models.md. Use when predicting variant effects on accessibility or TF binding, discovering soft motif syntax, or applying precomputed models. Observed allelic imbalance is chip-seq/allele-specific-binding; RBP binding from RNA sequence is clip-seq/clip-deep-learning."
 license: Apache-2.0 AND MIT
 tool_type: python
 primary_tool: chrombpnet
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
-
 
 ## Version Compatibility
 
@@ -27,6 +29,20 @@ Reference examples tested with: chrombpnet 0.1.7+, BPNet 0.0.23+, TF-MoDISco-lit
 - Precomputed: JASPAR 2026 Deep Learning collection (1259 BPNet ChIP models from ENCODE; 240 TFs)
 
 Deep-learning ChIP-seq models predict signal from sequence; their power is in counterfactual variant prediction (effect on binding from a SNP) and discovery of soft motif syntax that PWMs miss (cooperativity, spacing).
+
+## Scope: ATAC-seq and ChIP-seq in One Component
+
+Sequence-to-function models are the same family for both assays: a bias-aware base-resolution profile model, attribution, motif discovery and in silico variant scoring. They are written once here.
+
+| Assay | Start with |
+|-------|------------|
+| ChIP-seq, ChIP-nexus, CUT&RUN | the sections of this file (BPNet, chromBPNet trained from peaks, Enformer, DeepSEA, JASPAR deep models) |
+| Bulk or pseudobulk ATAC-seq | `references/atac-seq-models.md` (chromBPNet pipeline with the Tn5 bias model, DeepLIFT and TF-MoDISco, variant effects at GWAS and rare-variant sites, GPU planning) and `examples/chrombpnet_pipeline.sh` |
+| Single-cell ATAC | `references/atac-seq-models.md` (scBasset); the per-cell workflow is `atac-seq/single-cell-atac` |
+| Observed allelic imbalance to compare with predicted effects | `chip-seq/allele-specific-binding` |
+| RNA-binding protein binding from RNA sequence | `clip-seq/clip-deep-learning` |
+
+Train the bias model on the assay's own bias source (Tn5 for ATAC, the control or input for ChIP); a model trained with the wrong bias source reports bias as signal.
 
 ## Model Taxonomy
 
@@ -285,7 +301,7 @@ This is the lowest-effort path for variant-effect prediction on canonical TFs (n
 - chip-seq/peak-calling - Source peaks for training DL models
 - chip-seq/motif-analysis - PWM-based analysis (complementary to DL)
 - chip-seq/allele-specific-binding - Validate DL variant predictions against ASB data
-- atac-seq/deep-learning-atac - ATAC-specific chromBPNet workflow
+- atac-seq/footprinting - TOBIAS footprints; the former atac-seq/deep-learning-atac is merged into this component (references/atac-seq-models.md)
 - atac-seq/footprinting - TOBIAS footprints as comparison
 - causal-genomics/fine-mapping - Variant-level functional annotation
 - machine-learning/biomarker-discovery - DL variant scores as features

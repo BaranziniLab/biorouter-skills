@@ -63,6 +63,6 @@ Tell the AI agent what the analysis needs:
 - mixcr-analysis - Produce clonotype tables to annotate
 - scirpy-analysis - Paired single-cell clonotypes for specificity work
 - vdjtools-analysis - Public-clonotype context and overlap
-- immunoinformatics/tcr-epitope-binding - ML epitope-binding prediction details
+- references/tcr-epitope-binding.md - ML epitope-binding prediction details (folded in from the former immunoinformatics/tcr-epitope-binding)
 - immunoinformatics/mhc-binding-prediction - Upstream pMHC restriction
 - immunoinformatics/neoantigen-prediction - Neoantigen-directed specificity

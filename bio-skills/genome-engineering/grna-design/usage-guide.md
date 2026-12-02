@@ -72,7 +72,7 @@ Tell your AI agent what you want to do:
 - prime-editing-design - Scarless small edits without a double-strand break
 - hdr-template-design - Design the donor for a precise knock-in
 - crispr-screens/library-design - Pool guides into a screening library
-- crispr-screens/crispresso-editing - Quantify editing outcomes from amplicon reads
+- genome-engineering/crispresso-editing - Quantify editing outcomes from amplicon reads
 - primer-design/primer-basics - Validation/genotyping primers around the cut
 - primer-design/primer-specificity - Confirm genotyping primers are unique near paralogs/off-targets
 - genome-intervals/gtf-gff-handling - Exon coordinates to restrict guide placement

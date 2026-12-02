@@ -65,7 +65,7 @@ Tell your AI agent what you want to do:
 
 ## Related Skills
 
-- reporting/figure-export - The figure counterpart to table export
+- python-visualization - The figure counterpart to table export
 - reporting/rmarkdown-reports - Embedding tables in R reports
 - clinical-biostatistics/trial-reporting - CONSORT context for Table 1
 - differential-expression/de-results - Result tables these formatters present

@@ -20,8 +20,8 @@ Postdoc-grade ChIP-seq analysis covering peak calling, QC, differential binding,
 | cut-and-run-tag | CUT&RUN (Skene Henikoff 2017) and CUT&Tag (Kaya-Okur 2019) with SEACR vs MACS2 peak calling (btaf375 2025 benchmark); E. coli spike-in carryover |
 | spike-in-normalization | ChIP-Rx (Drosophila); RRPM vs Rx-Input; integration with DiffBind/DESeq2/edgeR/csaw; Patel et al 2024 failure modes; ChIPseqSpikeInFree post-hoc |
 | chromatin-state-segmentation | ChromHMM v1.27, Segway, EpiSegMix, EpiLogos, IDEAS, full-stack ChromHMM (Vu Ernst 2022); state-count selection logic |
-| chip-deep-learning | BPNet, chromBPNet, EnFormer, DeepSEA, JASPAR 2026 Deep Learning collection; in silico mutagenesis; TF-MoDISco motif syntax discovery |
-| allele-specific-binding | WASP filter (mandatory), RASQUAL, BaalChIP, AlleleSeq with imprinted-loci + X-inactivation + copy-number-imbalance pitfalls |
+| chip-deep-learning | The shared ATAC-seq and ChIP-seq sequence-to-function component: BPNet, chromBPNet (ATAC workflow in references/atac-seq-models.md), scBasset, EnFormer, DeepSEA, JASPAR 2026 Deep Learning collection; in silico mutagenesis; TF-MoDISco motif syntax discovery |
+| allele-specific-binding | The shared allele-specific component for ChIP-seq, CUT&RUN, ATAC-seq (references/allele-specific-accessibility.md) and RNA-seq (references/rna-allele-specific-expression.md): WASP filter (mandatory), RASQUAL, BaalChIP, AlleleSeq with imprinted-loci + X-inactivation + copy-number-imbalance pitfalls |
 
 ## Example Prompts
 

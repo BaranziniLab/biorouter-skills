@@ -489,4 +489,4 @@ mcmc_result <- mcmc_sample(result, n_chains = 4, n_iter = 4000)
 - clinical-biostatistics/trial-reporting - Bayesian inference reporting per CONSORT 2025
 - clinical-biostatistics/missing-data-sensitivity - Bayesian rbmi imputation
 - machine-learning/biomarker-discovery - Bayesian HTE for biomarker subgroups
-- experimental-design/sample-size - General methods
+- experimental-design/power-analysis - General methods

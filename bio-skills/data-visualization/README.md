@@ -83,6 +83,6 @@ pip install matplotlib seaborn plotly bokeh kaleido cmcrameri colorcet colorspac
 - **spatial-transcriptomics/spatial-visualization** - Tissue overlay + spatial scatter
 - **single-cell/markers-annotation** - scRNA dotplot / matrix plot / stacked violin
 - **clinical-biostatistics/survival-analysis** - KM curves with risk tables
-- **reporting/figure-export** - DPI / format / journal-spec compliance
+- **python-visualization** - DPI / format / journal-spec compliance
 
 General R and Python plotting technique (ggplot2 and matplotlib fundamentals, publication figure style) moved to the core `ggplot-visualization` and `python-visualization` skills; this bundle keeps the omics-specific plot components.

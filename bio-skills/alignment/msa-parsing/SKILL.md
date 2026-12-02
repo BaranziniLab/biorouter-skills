@@ -1,13 +1,16 @@
 ---
 name: alignment-msa-parsing
-description: Parse and analyze multiple sequence alignments using Biopython. Extract sequences, identify conserved regions, analyze gaps, work with annotations, and manipulate alignment data for downstream analysis. Use when parsing or manipulating multiple sequence alignments.
+description: "Parse and manipulate multiple sequence alignments using Biopython: extract sequences, ids and annotations, slice rows and columns, find and remove gappy columns, filter sequences, build a consensus and map alignment columns to residue positions. Use when extracting or reshaping alignment content. Metrics (identity, conservation, entropy, Neff, coevolution) live in alignment/msa-statistics; reading, writing and converting file formats lives in alignment/alignment-io."
 license: Apache-2.0 AND MIT
 tool_type: python
 primary_tool: Bio.AlignIO
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -338,74 +341,13 @@ For single lookups without numpy, walk the sequence tracking a counter (`seq_pos
 
 A column-to-PDB mapping requires THREE coordinate systems: alignment column -> SEQRES residue (ungapped FASTA) -> ATOM residue (resolved structure). The SEQRES-to-ATOM map is non-trivial because PDB structures have unmodelled loops, N-terminal tags, engineered mutations, and seleno-substitutions. Conservation scores mapped via the bare alignment-to-SEQRES path will be off-by-many residues whenever the structure has missing density. For SEQRES/ATOM extraction and the authoritative `_pdbx_poly_seq_scheme` mapping, see `structural-biology/structure-navigation`.
 
-## Sequence Weighting and Neff
+## Sequence Weighting, Neff and Coevolution
 
-Compute sequence weights before any column-wise statistic on phylogenetically structured datasets (lots of closely-related sequences plus a few outliers); without weighting, every per-column metric is biased toward the over-represented clades.
-
-### Henikoff Sequence Weights
-
-**Goal:** Give each sequence a weight that reflects its non-redundant contribution.
-
-**Approach:** Each column `c` contributes `1 / (k_c * n_{s,c})` to sequence `s`, where `k_c` is the number of distinct residues at column `c` and `n_{s,c}` is the count of `s`'s residue at that column (Henikoff & Henikoff 1994 JMB).
-
-```python
-def henikoff_weights(alignment):
-    seq_array = np.array([list(str(r.seq)) for r in alignment])
-    weights = np.zeros(len(alignment))
-    for col_idx in range(seq_array.shape[1]):
-        residues, inverse, counts = np.unique(seq_array[:, col_idx], return_inverse=True, return_counts=True)
-        if '-' in residues:
-            continue
-        weights += 1.0 / (len(residues) * counts[inverse])
-    return weights / weights.sum()
-```
-
-Full implementation: `examples/henikoff_weights.py`.
-
-**Edge case:** The implementation skips columns containing any gap, so sequences whose non-gap residues fall ONLY in gap-rich columns receive weight zero. This typically affects fragmentary or terminal-truncated sequences. HMMER's `pb` weighting handles this by including gaps as a residue type. For Pfam-style alignments where many columns are gappy, switch to `pyhmmer.easel.MSAFile` + `compute_weights(method='pb')` rather than this implementation, or augment the pure-numpy version with an `ignore_gaps=False` branch.
-
-### Effective Sequence Number (Neff)
-
-**Goal:** Estimate effective non-redundant sequence count after similarity-based clustering.
-
-**Approach:** Cluster sequences at an identity threshold (HMMER and AlphaFold use 0.62 for protein, 0.80 for nucleotide), assign each sequence weight `1 / cluster_size`, and sum. `Neff/L > 0.5` is the rule-of-thumb threshold for direct-coupling-analysis contact prediction. Full implementation: `examples/neff.py`.
-
-The thresholds reflect convention: 0.62 traces back to BLOSUM62 derivation; 0.80 is HHsuite's default for cd-hit-style clustering of the BFD database.
-
-**Neff is estimator-dependent.** Different tools report different "Neff" values for the same MSA, often differing by 2-3x:
-
-| Tool | Method | Typical relationship |
-|------|--------|---------------------|
-| HMMER, pyhmmer (`method='pb'`) | Henikoff position-based | Baseline |
-| HMMER (`method='gsc'`) | Gerstein-Sonnhammer-Chothia | ~0.5-1.5x of `pb` |
-| HMMER (`method='blosum'`) | BLOSUM62-similarity clusters | ~0.7-1.2x of `pb` |
-| AlphaFold2 / ColabFold | MMseqs2 cluster count at id=0.62 | ~1.5-3x of `pb` (counts unique sequences, not weights) |
-| EVcouplings | HHfilter clusters at id=0.80 | ~0.5-1x of `pb` |
-| HHsuite `hhmake` | inverse-purity count | Closer to `pb` |
-
-Always report which estimator was used. Threshold rules ("Neff/L > 0.5 for DCA") are calibrated against a specific estimator -- Hopf et al 2017 use HHfilter-80 cluster count; Marks et al 2011 use 70%-identity cluster reweighting. AlphaFold2's MSA-depth gating uses unweighted cluster count at 62% identity.
-
-## Coevolution: Mutual Information with APC
-
-**Goal:** Identify columns whose residue identities co-vary, indicating direct or indirect physical/functional coupling.
-
-**Approach:** Compute pairwise mutual information across column pairs, then subtract the average-product correction (APC) from Dunn, Wahl & Gloor (2008 Bioinf) to remove per-column-entropy and phylogenetic background. This is the foundation of plmDCA and EVcouplings; full DCA needs Potts-model inference but APC-corrected MI runs in pure numpy and is informative on its own.
-
-Skeleton (full implementation: `examples/mi_apc.py`):
-```python
-def mi_matrix_apc(alignment):
-    # Compute pairwise MI across columns -> column_means -> APC = outer(means) / overall_mean
-    # Return mi - apc
-    ...
-```
-
-For production-grade contact prediction, switch to plmDCA (Ekeberg et al 2013 Phys Rev E) or EVcouplings (Hopf et al 2017 Nat Biotechnol). APC-corrected MI scales to a few hundred columns; deeper analyses need approximate likelihood methods.
-
-**APC over-correction on short alignments:** APC subtracts each column-pair's product of column-average MIs. For alignments with <100 columns, the column-averages are noisy estimates dominated by their constituent column-pairs, and APC removes signal proportional to noise. Empirically on Pfam alignments <100 columns, APC-corrected MI underperforms raw MI for contact prediction (Cocco et al 2018 Rep Prog Phys review). Apply APC only when L > 100 and Neff/L > 1; below this, raw MI plus a phylogenetic-distance threshold is more reliable. plmDCA and EVcouplings auto-skip APC when input depth is insufficient.
+These are alignment-wide metrics, so `alignment/msa-statistics` owns them (Henikoff sequence weights, Neff and its estimator dependence, mutual information with APC, and the example scripts `henikoff_weights.py`, `neff.py` and `mi_apc.py`). This component keeps extraction: ids, columns, gaps, slices, filters, consensus and position mapping. Compute weights before any column-wise statistic on a phylogenetically structured dataset.
 
 ## A2M / A3M Conventions
 
-A2M (HMMER) and A3M (HHsuite, ColabFold) encode insert vs match columns via case (uppercase = match column residue, lowercase = insert). A3M does not pad inserts across sequences and must be reformatted to A2M before loading as a rectangular MSA. See `alignment/alignment-io` A2M / A3M Conventions section for the full character table, BioPython load pattern, and the `reformat.pl` reference-sequence pitfall.
+A2M (HMMER) and A3M (HHsuite, ColabFold) encode insert vs match columns via case (uppercase = match column residue, lowercase = insert). A3M does not pad inserts across sequences and must be reformatted to A2M before loading as a rectangular MSA. See `alignment/alignment-io` A2M / A3M Conventions section for the full character table, BioPython load pattern, and the `reformat.pl` reference-sequence pitfall (example script: `alignment/alignment-io/examples/a2m_a3m_io.py`).
 
 ## Streaming Large Alignments
 
@@ -435,22 +377,15 @@ For Pfam-scale streaming (multi-gigabyte Stockholm or A3M databases that exceed 
 - alignment/multiple-alignment - Run MSA tools (MAFFT, MUSCLE5, ClustalOmega) to generate alignments
 - alignment/alignment-io - Read/write alignment files in various formats
 - alignment/pairwise-alignment - Create pairwise alignments
-- alignment/msa-statistics - Calculate conservation metrics
+- alignment/msa-statistics - Owns the metrics: conservation, identity, entropy, gap statistics, Henikoff weights, Neff and MI-APC coevolution
 - alignment/alignment-trimming - ClipKIT, trimAl, BMGE, Divvier modes and decision trees
 - alignment/structural-alignment - Twilight-zone alternative when sequence MSA is unreliable
 - phylogenetics/modern-tree-inference - Build trees from processed alignments
 
 ## References
 
-- Henikoff S, Henikoff JG. 1994. Position-based sequence weights. JMB 243:574-578.
-- Dunn SD, Wahl LM, Gloor GB. 2008. Mutual information without the influence of phylogeny or entropy dramatically improves residue contact prediction. Bioinf 24:333-340.
-- Ekeberg M, Lovkvist C, Lan Y, Weigt M, Aurell E. 2013. Improved contact prediction in proteins: using pseudolikelihoods to infer Potts models. Phys Rev E 87:012707.
-- Hopf TA, Ingraham JB, Poelwijk FJ, Scharfe CPI, Springer M, Sander C, Marks DS. 2017. Mutation effects predicted from sequence co-variation. Nat Biotechnol 35:128-135.
 - Eddy SR. 2011. Accelerated profile HMM searches. PLOS CB 7:e1002195.
 - Larralde M et al. 2023. PyHMMER: a Python library binding to HMMER for efficient sequence analysis. Bioinf 39:btad214.
-- Cocco S et al. 2018. Inverse statistical physics of protein sequences: a key issues review. Rep Prog Phys 81:032601.
-- Marks DS et al. 2011. Protein 3D structure computed from evolutionary sequence variation. PLOS One 6:e28766.
-- Jumper J et al. 2021. Highly accurate protein structure prediction with AlphaFold. Nature 596:583-589.
 - Simmons MP, Ochoterena H. 2000. Gaps as characters in sequence-based phylogenetic analyses. Syst Biol 49:369-381.
 - Mueller K. 2006. Incorporating information from length-mutational events into phylogenetic analysis. Mol Phylogenet Evol 38:667-676.
 - Dwivedi B, Gadagkar SR. 2009. Phylogenetic inference under varying proportions of indel-induced alignment gaps. BMC Evol Biol 9:211.

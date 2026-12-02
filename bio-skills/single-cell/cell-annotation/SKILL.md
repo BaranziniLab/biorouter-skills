@@ -1,12 +1,12 @@
 ---
 name: single-cell-cell-annotation
-description: Automated reference-based cell type annotation for single-cell RNA-seq using CellTypist, SingleR, Azimuth, scANVI, and scmap to transfer labels from a reference. Use when annotating cell types from a reference atlas or pretrained model, transferring labels onto a query, assessing prediction confidence and rejection, or triaging whether an unexpected cluster is a novel type versus a doublet, low-quality, or batch artifact.
+description: "Automated reference-based cell type annotation for single-cell RNA-seq using CellTypist, SingleR, Azimuth, scANVI, and scmap to transfer labels from a reference. Use when annotating cell types from a reference atlas or pretrained model, transferring labels onto a query, assessing prediction confidence and rejection, or triaging whether an unexpected cluster is a novel type versus a doublet, low-quality, or batch artifact. Embedding-based atlas mapping with out-of-distribution gating is single-cell/reference-mapping."
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: CellTypist
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -194,6 +194,7 @@ DotPlot(seurat_obj, features = canonical, group.by = 'SingleR') + Seurat::Rotate
 - markers-annotation - Manual marker discovery and hand-labeling that complements automated transfer
 - clustering - Cluster cells before annotating
 - preprocessing - Normalize correctly for each annotator's expected input
+- reference-mapping - Embedding-based atlas mapping (scArches, scANVI, Symphony) with out-of-distribution gating; it moved to single-cell from machine-learning
 - batch-integration - Reference mapping vs de-novo integration; closed-world caveats
 - differential-abundance - Test whether annotated cell-type proportions changed between conditions
 - pathway-analysis/go-enrichment - Functionally characterize a de-novo / novel population

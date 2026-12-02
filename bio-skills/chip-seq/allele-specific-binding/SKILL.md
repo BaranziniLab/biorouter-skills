@@ -1,13 +1,16 @@
 ---
 name: chipseq-allele-specific-binding
-description: Detects allele-specific transcription factor or histone modification binding from heterozygous-variant ChIP-seq using WASP (reference-bias filter; mandatory upstream), RASQUAL (joint QTL + bias-corrected testing), BaalChIP (Bayesian beta-binomial with copy-number-aware overdispersion), and AlleleSeq (personalized diploid genome). Handles imprinted-locus awareness, X-inactivation artifacts, cancer copy-number imbalance, and integration with downstream caQTL / bQTL mapping. Use when identifying variants with allelic effects on TF binding, fine-mapping causal regulatory variants, validating deep-learning variant predictions, or characterizing cis-acting regulatory effects.
+description: "Detects allele-specific signal from heterozygous variants in ChIP-seq and CUT&RUN (TF or histone binding), ATAC-seq (accessibility and caQTL) and RNA-seq (allele-specific expression) using WASP (reference-bias filter; mandatory upstream), GATK ASEReadCounter, RASQUAL (joint QTL and bias-corrected testing), BaalChIP (beta-binomial with copy-number-aware overdispersion) and AlleleSeq (personalized diploid genome). Handles imprinted loci, X-inactivation, cancer copy-number imbalance and RNA editing. This is the single shared allele-specific regulatory component: the ATAC workflow is in references/allele-specific-accessibility.md and the RNA workflow in references/rna-allele-specific-expression.md. Use when identifying variants with allelic effects on binding, accessibility or expression, fine-mapping regulatory variants, or validating deep-learning variant predictions."
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: WASP
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "adapted"
+  credit: "Adapted from bioSkills by GPTomics (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -25,6 +28,16 @@ Reference examples tested with: WASP 0.3.4+, RASQUAL 1.1+, BaalChIP 1.30+ (Bioco
 - Statistical test: beta-binomial likelihood ratio or chi-squared on count tables
 
 ASB analysis has three universal pitfalls: reference-allele mapping bias (universal across short-read aligners), imprinted loci (constitutively allele-skewed by biology), and copy-number variation (changes effective allele dose). All three must be addressed or results are unreliable.
+
+## Scope: One Component for Binding, Accessibility and Expression
+
+| Assay | Where |
+|-------|-------|
+| ChIP-seq and CUT&RUN allele-specific binding | the sections of this file |
+| ATAC-seq allele-specific accessibility and caQTL | `references/allele-specific-accessibility.md` and `examples/wasp_ase_pipeline.sh` |
+| RNA-seq allele-specific expression | `references/rna-allele-specific-expression.md` |
+
+The first step is the same everywhere: remove reference-allele mapping bias with WASP before counting alleles. Predicted variant effects to compare with the observed imbalance come from `chip-seq/chip-deep-learning`, which is the shared sequence-to-function component.
 
 ## Method Taxonomy
 
@@ -309,7 +322,7 @@ In cancer cells, copy-number gain of one allele alters effective allele dose; ra
 - chip-seq/chipseq-qc - QC before ASB analysis
 - chip-seq/chip-deep-learning - Validate DL variant predictions against ASB
 - chip-seq/peak-annotation - Annotate ASB variants to genes / cCREs
-- atac-seq/allele-specific-accessibility - Parallel ATAC ASB workflow
+- atac-seq/enhancer-gene-linking - Map allele-specific variants to target genes (the former atac-seq/allele-specific-accessibility is merged into this component)
 - causal-genomics/fine-mapping - ASB as fine-mapping orthogonal evidence
 - variant-calling/variant-annotation - Annotate hetSNPs before ASB
 - phasing-imputation/haplotype-phasing - Required for AlleleSeq

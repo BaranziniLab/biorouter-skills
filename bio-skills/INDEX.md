@@ -1,13 +1,13 @@
 # BioSkills Index
 
-All 570 skills organized by category. Each link points to the SKILL.md within this bundle.
+All 562 skills organized by category. Each link points to the SKILL.md within this bundle.
 
 ## Alignment (7)
 _Multiple sequence alignment and pairwise alignment_
 
 - [alignment-io](alignment/alignment-io/SKILL.md) — Read, write, and convert multiple sequence alignment files using Biopython Bio.AlignIO.
 - [alignment-trimming](alignment/alignment-trimming/SKILL.md) — Trim multiple sequence alignments using ClipKIT, trimAl, BMGE, Divvier, or HMMcleaner with mode selection guidance per downstream goal.
-- [alignment-msa-parsing](alignment/msa-parsing/SKILL.md) — Parse and analyze multiple sequence alignments using Biopython.
+- [alignment-msa-parsing](alignment/msa-parsing/SKILL.md) — Parse and manipulate multiple sequence alignments using Biopython: extract sequences, ids and annotations, slice rows and columns, find and remove gappy columns, filter sequences, build a consensus and map alignment columns to residue positions.
 - [alignment-msa-statistics](alignment/msa-statistics/SKILL.md) — Calculate alignment statistics including sequence identity, conservation scores, substitution matrices, and similarity metrics.
 - [alignment-multiple](alignment/multiple-alignment/SKILL.md) — Perform multiple sequence alignment using MAFFT, MUSCLE5, ClustalOmega, or T-Coffee.
 - [alignment-pairwise](alignment/pairwise-alignment/SKILL.md) — Perform pairwise sequence alignment using Biopython Bio.Align.PairwiseAligner.
@@ -32,7 +32,7 @@ _RNA isoform and splicing pattern detection_
 
 - [differential-splicing](alternative-splicing/differential-splicing/SKILL.md) — Detects differential alternative splicing between conditions using rMATS-turbo (binomial LRT on junction counts), leafcutter (Dirichlet-multinomial GLM on intron clusters), MAJIQ V3 deltapsi/HET (Bayesian posterior on LSVs), SUPPA2 (empirical-null on TPM-derived PSI), or Shiba (junction-imbalance-corrected, 2025 SOTA at low coverage).
 - [isoform-switching](alternative-splicing/isoform-switching/SKILL.md) — Analyzes differential transcript usage (DTU) and isoform switches with functional consequence prediction (NMD via 50nt rule, ORF disruption, protein domain loss/gain, signal peptide changes, IDR alterations, coding-potential shifts).
-- [long-read-splicing](alternative-splicing/long-read-splicing/SKILL.md) — Analyzes alternative splicing from PacBio Iso-Seq (HiFi, Kinnex/MAS-Iso-seq) and Oxford Nanopore (direct cDNA, direct RNA, R10.4.1+) long-read RNA-seq with full-isoform resolution.
+- [long-read-splicing](alternative-splicing/long-read-splicing/SKILL.md) — Analyzes differential alternative splicing and isoform usage from PacBio Iso-Seq (HiFi, Kinnex/MAS-Iso-seq) and Oxford Nanopore (direct cDNA, direct RNA, R10.4.1+) long-read RNA-seq with full-isoform resolution.
 - [outlier-splicing-detection](alternative-splicing/outlier-splicing-detection/SKILL.md) — Detects aberrant splicing in single rare-disease patients vs a control panel using FRASER 2.0 (Bioconductor; Beta-binomial autoencoder on Intron Jaccard Index, default delta cutoff 0.1, q hyperparameter), OUTRIDER (gene-level outlier expression via autoencoder denoising), LeafcutterMD (Dirichlet-multinomial outlier mode of LeafCutter for annotation-free junctions), and DROP (Snakemake pipeline integrating FRASER2 + OUTRIDER + monoallelic expression for clinical diagnostics).
 - [sashimi-plots](alternative-splicing/sashimi-plots/SKILL.md) — Creates sashimi-style plots showing RNA-seq read coverage and splice junction counts using ggsashimi (general-purpose, condition-grouped overlays), rmats2sashimiplot (rMATS-output-aware), MAJIQ-VOILA (LSV posteriors interactive HTML), leafviz (leafcutter clusters Shiny), Jutils (tool-agnostic heatmaps and sashimi for rMATS/leafcutter/MntJULiP/MAJIQ output), or pyGenomeTracks (multi-track publication figures).
 - [single-cell-splicing](alternative-splicing/single-cell-splicing/SKILL.md) — Analyzes alternative splicing at single-cell resolution.
@@ -40,15 +40,13 @@ _RNA isoform and splicing pattern detection_
 - [splicing-qc](alternative-splicing/splicing-qc/SKILL.md) — Assesses RNA-seq data quality specifically for alternative splicing analysis.
 - [splicing-quantification](alternative-splicing/splicing-quantification/SKILL.md) — Quantifies alternative splicing as PSI (percent spliced in) from RNA-seq using rMATS-turbo (BAM-based event), SUPPA2 (TPM-based event), MAJIQ V3 (LSV-based Bayesian), leafcutter (annotation-free intron clusters), VAST-TOOLS (cross-species with microexon support), Shiba (junction-imbalance-corrected, 2025 SOTA at low coverage), or IRFinder-S (intron retention coverage-aware).
 
-## ATAC Seq (12)
+## ATAC Seq (10)
 _Chromatin accessibility peak calling and analysis_
 
-- [atac-seq-allele-specific-accessibility](atac-seq/allele-specific-accessibility/SKILL.md) — Detect allele-specific chromatin accessibility from ATAC-seq using WASP, GATK ASEReadCounter, or RASQUAL.
 - [atac-seq-atac-peak-calling](atac-seq/atac-peak-calling/SKILL.md) — Call accessible chromatin regions from ATAC-seq BAM files using MACS3, MACS2, Genrich, or HMMRATAC.
 - [atac-seq-atac-qc](atac-seq/atac-qc/SKILL.md) — ATAC-seq library quality control -- TSS enrichment, FRiP, fragment-size periodicity, library complexity (NRF/PBC1/PBC2), mitochondrial fraction, and ENCODE 4 thresholds.
 - [atac-seq-co-accessibility](atac-seq/co-accessibility/SKILL.md) — Infer cis-regulatory connections (peak-to-peak co-accessibility) from scATAC-seq using Cicero, ArchR getCoAccessibility, or SCENIC+.
 - [atac-seq-consensus-peakset](atac-seq/consensus-peakset/SKILL.md) — Build a differential-ready consensus peakset from per-replicate ATAC-seq peaks using iterative overlap removal, fixed-width re-centering, and majority-rule overlap.
-- [atac-seq-deep-learning-atac](atac-seq/deep-learning-atac/SKILL.md) — Sequence-based deep learning for ATAC-seq using chromBPNet, BPNet, scBasset, or Enformer.
 - [atac-seq-differential-accessibility](atac-seq/differential-accessibility/SKILL.md) — Identify differentially accessible chromatin regions across conditions using DiffBind, csaw, DESeq2, or edgeR.
 - [atac-seq-enhancer-gene-linking](atac-seq/enhancer-gene-linking/SKILL.md) — Predict enhancer-gene regulatory connections from ATAC-seq using ABC, ENCODE-rE2G, HiChIP, or Cicero.
 - [atac-seq-footprinting](atac-seq/footprinting/SKILL.md) — Detect transcription factor binding footprints in ATAC-seq using TOBIAS, HINT-ATAC, Wellington, or scprinter.
@@ -98,8 +96,8 @@ _Molecular structure and drug discovery tools_
 ## ChIP Seq (12)
 _Transcription factor binding site identification_
 
-- [chipseq-allele-specific-binding](chip-seq/allele-specific-binding/SKILL.md) — Detects allele-specific transcription factor or histone modification binding from heterozygous-variant ChIP-seq using WASP (reference-bias filter; mandatory upstream), RASQUAL (joint QTL + bias-corrected testing), BaalChIP (Bayesian beta-binomial with copy-number-aware overdispersion), and AlleleSeq (personalized diploid genome).
-- [chipseq-chip-deep-learning](chip-seq/chip-deep-learning/SKILL.md) — Trains and applies base-resolution deep learning models on ChIP-seq / ChIP-nexus / CUT&RUN data.
+- [chipseq-allele-specific-binding](chip-seq/allele-specific-binding/SKILL.md) — Detects allele-specific signal from heterozygous variants in ChIP-seq and CUT&RUN (TF or histone binding), ATAC-seq (accessibility and caQTL) and RNA-seq (allele-specific expression) using WASP (reference-bias filter; mandatory upstream), GATK ASEReadCounter, RASQUAL (joint QTL and bias-corrected testing), BaalChIP (beta-binomial with copy-number-aware overdispersion) and AlleleSeq (personalized diploid genome).
+- [chipseq-chip-deep-learning](chip-seq/chip-deep-learning/SKILL.md) — Trains and applies base-resolution sequence-to-function models on chromatin and binding data: ATAC-seq (chromBPNet with a Tn5 bias model, scBasset), ChIP-seq, ChIP-nexus and CUT&RUN (BPNet), long-context Enformer, DeepSEA and the precomputed JASPAR deep-learning collection.
 - [chipseq-qc](chip-seq/chipseq-qc/SKILL.md) — Assesses ChIP-seq quality across antibody specificity, fragmentation, enrichment, replicate concordance, and library complexity.
 - [chipseq-visualization](chip-seq/chipseq-visualization/SKILL.md) — Visualizes ChIP-seq data using deepTools (computeMatrix, plotHeatmap, plotProfile, bamCoverage, bamCompare), pyGenomeTracks (modern INI-driven track plots), Gviz (R browser-style), EnrichedHeatmap (ComplexHeatmap-based), ChIPseeker tag heatmaps, and IGV batch screenshots.
 - [chipseq-chromatin-state-segmentation](chip-seq/chromatin-state-segmentation/SKILL.md) — Segments the genome into chromatin states from combinatorial histone modification and chromatin factor ChIP-seq data.
@@ -117,7 +115,7 @@ _Statistical analysis for clinical trials_
 - [clinical-biostatistics-adaptive-designs](clinical-biostatistics/adaptive-designs/SKILL.md) — Designs adaptive clinical trials including group-sequential (O'Brien-Fleming, Pocock, Lan-DeMets spending), sample-size re-estimation (blinded Friede-Kieser, unblinded Cui-Hung-Wang, Mehta-Pocock promising zone), seamless Phase 2/3 with treatment-arm selection, population enrichment, and response-adaptive randomisation.
 - [clinical-biostatistics-analyze-stats](clinical-biostatistics/analyze-stats/SKILL.md) — Use when data needs statistical analysis.
 - [clinical-biostatistics-bayesian-trials](clinical-biostatistics/bayesian-trials/SKILL.md) — Designs Bayesian clinical trials including Phase I dose-finding (BOIN, CRM, EWOC, mTPI-2), meta-analytic-predictive (MAP) priors with robust mixtures for external data borrowing, EXNEX for basket trials, hierarchical models for safety AE (Berry-Berry), Bayesian platform trials (I-SPY 2, GBM AGILE, REMAP-CAP), and posterior probability stopping rules.
-- [clinical-biostatistics-calc-sample-size](clinical-biostatistics/calc-sample-size/SKILL.md) — Use when planning how many patients or cases a study needs before data collection (power analysis, IRB justification).
+- [clinical-biostatistics-calc-sample-size](clinical-biostatistics/calc-sample-size/SKILL.md) — Use when planning how many patients or cases an observational, diagnostic-accuracy, agreement, prediction-model or reader study needs before data collection (precision, power, IRB justification).
 - [clinical-biostatistics-categorical-tests](clinical-biostatistics/categorical-tests/SKILL.md) — Tests associations between categorical variables in clinical data using chi-square, Fisher's exact, Boschloo, Cochran-Mantel-Haenszel, and modern McNemar variants with calibrated confidence intervals (Wilson, Newcombe, Miettinen-Nurminen).
 - [clinical-biostatistics-cdisc-data](clinical-biostatistics/cdisc-data-handling/SKILL.md) — Reads, validates, and prepares CDISC SDTM and ADaM clinical trial data for analysis.
 - [clinical-biostatistics-effect-measures](clinical-biostatistics/effect-measures/SKILL.md) — Computes and interprets treatment effect measures (OR, RR, RD, HR, NNT) with calibrated confidence intervals (Wilson, Newcombe, Miettinen-Nurminen, MOVER, profile likelihood, Bender NNT) and reports marginal vs conditional estimands per FDA 2023 covariate adjustment guidance.
@@ -146,7 +144,7 @@ _Variant and phenotype database queries_
 - [clinical-databases-tumor-mutational-burden](clinical-databases/tumor-mutational-burden/SKILL.md) — Calculates tumor mutational burden from WES/WGS/panel data with Friends of Cancer Research harmonization equations, per-assay calibration (FDA 10/Mb = 7.8 TSO500 = 8.4 OncomineTML), synonymous/indel/germline filtering, hypermutator tiering, blood TMB, and integration with HLA-LOH and neoantigen quality (Luksza 2017 fitness).
 - [clinical-databases-variant-prioritization](clinical-databases/variant-prioritization/SKILL.md) — Prioritizes rare-disease variants from trio/quad WES/WGS with de novo (DeNovoGear, Triodenovo), compound-heterozygous phasing (WhatsHap), mosaic VAF tiering, phenotype-driven ranking (Exomiser, Phen2Gene, AMELIE), ClinGen gene-disease validity gating, and ACMG SF v3.2 secondary findings reporting.
 
-## CLIP Seq (12)
+## CLIP Seq (11)
 _Protein-RNA interaction mapping_
 
 - [clip-seq-ago-clip-mirna-targets](clip-seq/ago-clip-mirna-targets/SKILL.md) — Identify direct miRNA-target interactions from AGO HITS-CLIP, AGO-CLEAR-CLIP (chimeric reads), HEAP (Halo-Ago2 mouse), chimeric eCLIP / miR-eCLIP (deep miRNA-target profiling), or CLASH using chimeric-read processing pipelines, seed-pairing analysis, and 3' auxiliary pairing rules.
@@ -159,7 +157,6 @@ _Protein-RNA interaction mapping_
 - [clip-seq-clip-qc](clip-seq/clip-qc/SKILL.md) — Comprehensive quality control for CLIP-seq libraries (eCLIP, iCLIP, iCLIP2, PAR-CLIP) covering library complexity (preseq), FRiP, IDR replicate reproducibility, read-distribution metagene, SMInput vs IgG control rationale, rRNA / snoRNA contamination, fragment-length distribution, and ENCODE-compliance thresholds.
 - [clip-seq-crosslink-site-detection](clip-seq/crosslink-site-detection/SKILL.md) — Detect single-nucleotide crosslink (CL) sites in CLIP-seq data using truncation patterns (iCLIP/eCLIP CITS), crosslink-induced mutations (HITS-CLIP CIMS deletions, PAR-CLIP T-to-C), or HMM/kernel-density methods (PureCLIP, PARalyzer, CTK).
 - [clip-seq-differential-clip](clip-seq/differential-clip/SKILL.md) — Identify differentially bound regions across CLIP-seq conditions (knockdown vs control, treatment vs vehicle, disease vs healthy) using DEWSeq (sliding-window DESeq2), Flipper (Skipper-downstream), ASpeak, edgeR, or limma-voom.
-- [clip-seq-m6a-clip](clip-seq/m6a-clip/SKILL.md) — Map N6-methyladenosine (m6A) RNA modifications at single-nucleotide resolution using miCLIP (Linder 2015), miCLIP2 + m6Aboost machine learning (Kortel 2021), GLORI (Liu 2023, antibody-free chemical conversion), DART-seq (Meyer 2019, APOBEC1-YTH fusion), m6Anet (nanopore direct RNA), or MeRIP-seq with calibration.
 - [clip-seq-stamp-antibody-free](clip-seq/stamp-antibody-free/SKILL.md) — Profiles RNA-binding protein targets without antibody or UV crosslinking using STAMP (APOBEC1-RBP fusion, C-to-U editing), scSTAMP (single-cell), TRIBE/HyperTRIBE (ADAR-RBP, A-to-I editing), DART-seq (APOBEC1-YTH for m6A), or Bullseye/SAILOR edit-site detection pipelines.
 
 ## Comparative Genomics (13)
@@ -194,7 +191,7 @@ _Copy number variation detection and visualization_
 - [copy-number-recurrent-cnv](copy-number/recurrent-cnv/SKILL.md) — Identify recurrent and driver copy number alterations across a tumor cohort with GISTIC2 (G-score, Ziggurat deconstruction, focal vs broad/arm-level analysis, q-values from permutation) and quantify copy-number signatures with the Steele 2022 COSMIC framework and the Drews 2022 CINSignatures framework.
 - [copy-number-subclonal-copy-number](copy-number/subclonal-copy-number/SKILL.md) — Resolve subclonal copy number, whole-genome doubling, and copy-number tumor evolution from bulk sequencing with Battenberg, TITAN, and MEDICC2.
 
-## Crispr Screens (15)
+## Crispr Screens (14)
 _Pooled genetic screening analysis_
 
 - [crispr-screens-bagel-essentiality](crispr-screens/bagel-essentiality/SKILL.md) — Identifies essential genes from CRISPR-Cas9 fitness screens using BAGEL2 (Kim & Hart 2021 Genome Med), a Bayesian classifier scoring per-gene Bayes Factors via log-likelihood ratios over per-sgRNA fold changes, calibrated against CEGv2 core-essentials (Hart 2017 G3, ~684 genes) and NEGv1 non-essentials (Hart 2014, ~927 genes).
@@ -202,7 +199,6 @@ _Pooled genetic screening analysis_
 - [crispr-screens-batch-correction](crispr-screens/batch-correction/SKILL.md) — Batch effect correction for CRISPR screens covering ComBat empirical-Bayes, RUV, SVA, control-sgRNA normalization, and the model-based alternative of including batch as a covariate in MAGeCK MLE or Chronos.
 - [crispr-screens-combinatorial-screens](crispr-screens/combinatorial-screens/SKILL.md) — Designs and analyzes combinatorial CRISPR screens covering paired-Cas9 (Big Papi, Najm 2018), enhanced AsCas12a multiplex (enCas12a, DeWeirdt 2021), in4mer 4-guide-array Cas12a (Esmaeili Anvar N et al 2024 Nat Commun 15:3577) and the Inzolia paralog-pair library, paralog-buffering detection (Dede 2020 Genome Biol; Thompson 2021 Nat Commun 12:1302), genetic-interaction (GI) scoring as observed_double_LFC minus expected_additive_double_LFC, synthetic-lethal and synthetic-rescue interaction interpretation, the half-of-essentiality buffered by paralogs phenomenon, multiplex screen statistical analysis with MAGeCK MLE interaction terms, and the relationship to single-cell combinatorial Perturb-seq.
 - [crispr-screens-copy-number-correction](crispr-screens/copy-number-correction/SKILL.md) — Corrects the gene-independent copy-number artifact in CRISPR-Cas9 screens (Aguirre 2016 / Munoz 2016 Cancer Discov) where amplified loci appear essential from DNA-damage burden of simultaneous cuts.
-- [crispr-screens-crispresso-editing](crispr-screens/crispresso-editing/SKILL.md) — Quantifies CRISPR editing outcomes with CRISPResso2 (Clement 2019 Nat Biotechnol) across Cas9-nuclease (indels, HDR), CBE and ABE base editors (target conversion + bystander), and prime editor (pegRNA-templated) modes.
 - [crispr-screens-drugz-chemogenomic](crispr-screens/drugz-chemogenomic/SKILL.md) — Analyzes CRISPR drug-modifier (chemogenomic) screens with drugZ (Colic et al.
 - [crispr-screens-hit-calling](crispr-screens/hit-calling/SKILL.md) — Cross-method decision tree for calling hits in pooled CRISPR screens.
 - [crispr-screens-in-vivo-screens](crispr-screens/in-vivo-screens/SKILL.md) — Designs and analyzes in vivo CRISPR screens in animal tumor models, organoids, and immune-cell adoptive transfers.
@@ -260,11 +256,11 @@ _NCBI, UniProt, and biological database queries_
 _RNA-seq statistical testing_
 
 - [differential-expression-batch-correction](differential-expression/batch-correction/SKILL.md) — Handles batch effects in bulk RNA-seq via design-matrix inclusion (the correct path for DE), ComBat/ComBat-seq for visualization, SVA for unknown latent factors, RUVSeq for negative-control-gene-anchored unwanted variation, and limma::removeBatchEffect for plotting only.
-- [de-results](differential-expression/de-results/SKILL.md) — Extracts, filters, annotates, and exports differential expression results from DESeq2 or edgeR with proper handling of padj=NA (independent filtering, Cook's outliers, all-zero), multiple-testing correction choice (BH vs Storey q-value vs IHW vs lfsr), TREAT vs post-hoc fold-change filtering, p-value histogram diagnostics, gene annotation via org.db/biomaRt/mygene, GSEA preranked input, ORA background construction, replication reality (Schurch 2016 small-n result), and SABV/sex-stratified reporting.
+- [de-results](differential-expression/de-results/SKILL.md) — Extracts, filters, annotates and exports differential expression results from DESeq2 or edgeR, with the three meanings of padj=NA (independent filtering, Cook's outliers, all-zero), TREAT versus post-hoc fold-change filtering, p-value histogram diagnostics, gene annotation via org.db/biomaRt/mygene, GSEA preranked input, ORA background construction, replication reality at small n and SABV/sex-stratified reporting.
 - [de-visualization](differential-expression/de-visualization/SKILL.md) — Creates DE-specific diagnostic and result visualizations using DESeq2/edgeR built-in functions and lightweight ggplot2 wrappers.
 - [de-deseq2-basics](differential-expression/deseq2-basics/SKILL.md) — Performs differential expression on bulk RNA-seq count data with DESeq2's negative-binomial GLM, Wald and LRT testing, apeglm/ashr/normal LFC shrinkage, independent filtering, Cook's outlier handling, VST/rlog transforms, and design formulas including paired, batch, and interaction terms.
 - [de-edger-basics](differential-expression/edger-basics/SKILL.md) — Performs differential expression on bulk RNA-seq count data with edgeR's negative-binomial GLM and quasi-likelihood F-test framework.
-- [differential-expression-pydeseq2](differential-expression/pydeseq2/SKILL.md) — Run DESeq2-style bulk RNA-seq differential expression in Python with PyDESeq2, including count matrix validation, design formula checks, size-factor estimation, dispersion fitting, Wald/LRT contrasts, shrinkage guidance, and exportable result tables.
+- [differential-expression-pydeseq2](differential-expression/pydeseq2/SKILL.md) — Run DESeq2-style bulk RNA-seq differential expression in Python with PyDESeq2 0.5.4: count and metadata checks, a full-rank formula design with stated reference levels, size factors, dispersions, an explicit Wald-test contrast, adjusted p-values with missing values kept, and optional apeGLM-style shrinkage of one coefficient.
 - [differential-expression-timeseries-de](differential-expression/timeseries-de/SKILL.md) — Analyzes time-series and longitudinal RNA-seq for differential expression and trajectory structure.
 
 ## Ecological Genomics (6)
@@ -286,23 +282,23 @@ _Pathogen typing and outbreak investigation_
 - [epidemiological-genomics-transmission-inference](epidemiological-genomics/transmission-inference/SKILL.md) — Infers person-to-person transmission from pathogen genomes using outbreaker2, TransPhylo, phybreak, BadTrIP, SCOTTI, BEASTLIER, and SNP-distance / cluster-picker approaches (HIV-TRACE for HIV; transcluster).
 - [epidemiological-genomics-variant-surveillance](epidemiological-genomics/variant-surveillance/SKILL.md) — Assigns pathogen lineages (SARS-CoV-2 Pangolin UShER mode; Nextclade clade + QC; pango-designation alias resolution) and tracks variant frequencies over time using Nextstrain (Augur + Auspice), wastewater deconvolution (Freyja, COJAC, alcov, lineagespot), lineage-fitness modelling (multinomial logistic), and recombinant detection (3SEQ, RDP4, Bolotie).
 
-## Epitranscriptomics (5)
+## Epitranscriptomics (6)
 _RNA modification detection_
 
+- [epitranscriptomics-m6a-clip](epitranscriptomics/m6a-clip/SKILL.md) — Map N6-methyladenosine (m6A) RNA modifications at single-nucleotide resolution using miCLIP (Linder 2015), miCLIP2 + m6Aboost machine learning (Kortel 2021), GLORI (Liu 2023, antibody-free chemical conversion), DART-seq (Meyer 2019, APOBEC1-YTH fusion), m6Anet (nanopore direct RNA), or MeRIP-seq with calibration.
 - [epitranscriptomics-m6a-differential](epitranscriptomics/m6a-differential/SKILL.md) — Identifies differential m6A methylation between conditions from MeRIP-seq paired IP/input data using exomePeak2 (GC-bias-aware differential via its bam_ip/bam_input control + bam_treated_ip/bam_treated_input treatment arms), QNB beta-binomial, MeTDiff HMM, and RADAR, plus the paired-symmetric edgeR/DESeq2-on-peak-counts route when batch/lot covariates need fixed-effect handling that exomePeak2's API does not accept.
 - [epitranscriptomics-m6a-peak-calling](epitranscriptomics/m6a-peak-calling/SKILL.md) — Calls m6A peaks from MeRIP-seq / m6A-seq paired IP-vs-input data using exomePeak2 (transcript-aware, GC-bias-corrected Poisson GLM), MeTPeak (HMM over sliding windows), MACS3/MACS2 with --nomodel --broad --keep-dup all (genome-wide broad alternative), and DRACH motif enrichment via HOMER or ggseqlogo as a sanity check (NOT a filter).
 - [epitranscriptomics-m6anet-analysis](epitranscriptomics/m6anet-analysis/SKILL.md) — Detects m6A modifications from Oxford Nanopore direct-RNA-seq (DRS) signal using m6Anet (multiple-instance-learning over DRACH 5-mer signal).
 - [epitranscriptomics-merip-preprocessing](epitranscriptomics/merip-preprocessing/SKILL.md) — Aligns and QCs methylated-RNA-immunoprecipitation (MeRIP / m6A-seq) IP and input libraries using STAR or HISAT2 splice-aware mapping, samtools sort/index, IP/input matched-pair tracking, antibody-lot metadata recording, replicate concordance via deepTools multiBamSummary + plotCorrelation, IP enrichment QC via plotFingerprint and per-transcript IP/input ratio distributions, library-complexity saturation curves via PreSeq, and the explicit do-NOT-deduplicate convention for standard non-UMI MeRIP.
 - [epitranscriptomics-modification-visualization](epitranscriptomics/modification-visualization/SKILL.md) — Visualises RNA-modification data with transcript-feature metagene plots (Guitar GuitarPlot; MetaPlotR; deepTools computeMatrix scale-regions), peak-centred heatmaps (ComplexHeatmap; deepTools plotHeatmap), IP-vs-input paired browser tracks (log2 IP/input bigWig via deepTools bamCompare; pyGenomeTracks; Gviz; IGV/UCSC track hubs), DRACH sequence-logo plots (ggseqlogo; MEME), feature-distribution stacked bars, and volcano/MA plots for differential modification.
 
-## Experimental Design (5)
+## Experimental Design (4)
 _Power analysis and sample size calculation_
 
 - [experimental-design-batch-design](experimental-design/batch-design/SKILL.md) — Designs genomics experiments so technical nuisance variation (batch, lane, plate, flow cell, operator, reagent lot, processing day) is balanced against the biological variable of interest and therefore estimable rather than confounded, using constrained sample-to-batch assignment (designit, OSAT), the confounder/mediator/collider distinction, and the principle that no post-hoc correction recovers a fully confounded design.
 - [experimental-design-multiple-testing](experimental-design/multiple-testing/SKILL.md) — Controls error rates across thousands of simultaneous tests in genomics discovery using false-discovery-rate methods (Benjamini-Hochberg 1995; Benjamini-Yekutieli 2001 for arbitrary dependence; Storey q-value with pi0 estimation; local FDR; independent filtering Bourgon 2010; covariate-weighted FDR via IHW Ignatiadis 2016), plus family-wise error control (Bonferroni, Holm) and the GWAS genome-wide threshold.
-- [experimental-design-power-analysis](experimental-design/power-analysis/SKILL.md) — Calculates statistical power for high-dimensional genomics experiments (bulk RNA-seq, scRNA-seq, ATAC-seq, ChIP-seq, methylation, proteomics) under negative-binomial count models using RNASeqPower, PROPER, and simulation via powsimR, distinguishing per-gene from marginal (transcriptome-wide) power, the role of mean expression and dispersion, and the sequencing-depth-versus-replicate tradeoff.
+- [experimental-design-power-analysis](experimental-design/power-analysis/SKILL.md) — Plans power and sample size for high-dimensional omics experiments (bulk RNA-seq, scRNA-seq, ATAC-seq, ChIP-seq, methylation, proteomics) under negative-binomial count models with RNASeqPower, ssizeRNA, PROPER and powsimR, in both directions: power given n and the smallest biological n for a target power at a target FDR.
 - [experimental-design-randomization-blocking](experimental-design/randomization-blocking/SKILL.md) — Structures biological experiments so inference is valid by construction, covering Fisher's principles (randomization, replication, local control), the experimental-vs-observational unit distinction and pseudoreplication (Hurlbert 1984; Lazic 2018), randomization mechanics (complete, restricted, stratified, rerandomization, run-order), blocking layouts (randomized complete block, Latin square, incomplete block), factorial designs and interactions, and the split-plot/nested error strata hidden inside multi-batch genomics.
-- [experimental-design-sample-size](experimental-design/sample-size/SKILL.md) — Estimates the minimum biological replicates (or cells/events) for a target power at a target FDR in genomics experiments using ssizeRNA, PROPER, powsimR for scRNA-seq, and pilot-data dispersion estimation from DESeq2/edgeR.
 
 ## Expression Matrix (5)
 _Count normalization and gene ID mapping_
@@ -359,10 +355,11 @@ _De novo genome assembly and quality assessment_
 - [genome-assembly-scaffolding](genome-assembly/scaffolding/SKILL.md) — Orders and orients assembled contigs into chromosome-scale scaffolds from long-range linking data, inserting N-gap spacers (adds no sequence).
 - [genome-assembly-short-read-assembly](genome-assembly/short-read-assembly/SKILL.md) — Assembles a genome de novo from Illumina short reads with SPAdes (isolate/careful/sc/meta/plasmid/rna modes), MEGAHIT (low-memory, huge datasets), Unicycler (bacterial finishing/hybrid), MaSuRCA (large hybrid), ABySS (Bloom-filter), and Platanus (heterozygous diploids), using multi-k de Bruijn graphs.
 
-## Genome Engineering (5)
+## Genome Engineering (6)
 _CRISPR guide design and off-target prediction_
 
 - [genome-engineering-base-editing-design](genome-engineering/base-editing-design/SKILL.md) — Designs cytosine (CBE, C-to-T) and adenine (ABE, A-to-G) base-editor guides by positioning the target base at the activity-peak of the editing window (protospacer positions ~5-7, PAM-distal numbering), minimizing bystander edits for product purity, reading dinucleotide context (APOBEC1 TC favored / GC disfavored), and selecting the editor variant (BE4max, ABEmax, ABE8e, YE1/SECURE, TadCBE, CGBE, SpG/SpRY-BE).
+- [genome-engineering-crispresso-editing](genome-engineering/crispresso-editing/SKILL.md) — Quantifies CRISPR editing outcomes with CRISPResso2 (Clement 2019 Nat Biotechnol) across Cas9-nuclease (indels, HDR), CBE and ABE base editors (target conversion + bystander), and prime editor (pegRNA-templated) modes.
 - [genome-engineering-grna-design](genome-engineering/grna-design/SKILL.md) — Designs and ranks guide RNAs (sgRNAs) for CRISPR-Cas9/Cas12a gene knockout by scanning a target for PAM sites (NGG SpCas9, NNGRRT SaCas9, TTTV Cas12a, NG SpCas9-NG, near-PAMless SpRY), enumerating candidate spacers, applying hard filters (Pol-III TTTT terminator, 5' G, GC), ranking on-target activity with the context-appropriate model (Rule Set 2/Azimuth for U6/lentiviral, CRISPRscan for T7/embryo, DeepHF for high-fidelity variants, DeepCpf1 for Cas12a), and predicting the indel/frameshift outcome (Bae out-of-frame score, inDelphi, FORECasT, Lindel).
 - [genome-engineering-hdr-template-design](genome-engineering/hdr-template-design/SKILL.md) — Designs donor/repair templates for precise CRISPR knock-ins -- choosing the format (ssODN, long-ssDNA/Easi-CRISPR, dsDNA/plasmid, AAV6), sizing homology arms, placing the cut within ~10 bp of the edit, and adding a mandatory codon-checked blocking (PAM/seed) mutation so the edited allele is not re-cut.
 - [genome-engineering-off-target-prediction](genome-engineering/off-target-prediction/SKILL.md) — Nominates and assesses CRISPR off-target sites genome-wide.
@@ -404,7 +401,7 @@ _Single-cell spatial proteomics_
 - [imaging-mass-cytometry-quality-metrics](imaging-mass-cytometry/quality-metrics/SKILL.md) — Quality control for IMC/MIBI data across pixel, channel, image, slide, and batch levels, covering Poisson-count SNR (cell-level Gaussian-mixture and empty-channel comparison), spillover-matrix QC (the three physical sources), drift and the missing EQ-bead analog, acquisition artifacts, and sample-of-origin batch effects.
 - [imaging-mass-cytometry-spatial-analysis](imaging-mass-cytometry/spatial-analysis/SKILL.md) — Analyze spatial cell-cell interactions, neighborhoods, and niches in IMC/MIBI data with squidpy and imcRtools, covering neighborhood-enrichment permutation nulls, the abundance-vs-density confound, inhomogeneous Ripley's K, cellular-neighborhood discovery, graph-construction (contact vs proximity), and edge effects.
 
-## Immunoinformatics (6)
+## Immunoinformatics (5)
 _MHC binding and neoantigen prediction_
 
 - [immunoinformatics-epitope-prediction](immunoinformatics/epitope-prediction/SKILL.md) — Predict B-cell and T-cell epitopes for vaccine antigen design and epitope mapping with BepiPred-3.0, DiscoTope-3.0, the IEDB tools, and EL-mode MHC presentation.
@@ -412,7 +409,6 @@ _MHC binding and neoantigen prediction_
 - [immunoinformatics-mhc-binding-prediction](immunoinformatics/mhc-binding-prediction/SKILL.md) — Predict peptide-MHC class I binding and natural presentation with MHCflurry, NetMHCpan-4.1, and MixMHCpred to nominate candidate CD8 T-cell epitopes.
 - [immunoinformatics-mhc-class-ii-prediction](immunoinformatics/mhc-class-ii-prediction/SKILL.md) — Predict peptide-MHC class II (HLA-DR/DQ/DP) binding and presentation for CD4 T-cell epitopes with NetMHCIIpan-4.3 and MixMHC2pred-2.0.
 - [immunoinformatics-neoantigen-prediction](immunoinformatics/neoantigen-prediction/SKILL.md) — Identify tumor neoantigens from somatic variants with pVACtools (pVACseq/pVACfuse/pVACbind/pVACvector/pVACview) for personalized cancer vaccines and checkpoint biomarkers.
-- [immunoinformatics-tcr-epitope-binding](immunoinformatics/tcr-epitope-binding/SKILL.md) — Infer or annotate TCR antigen specificity by unsupervised clustering (TCRdist/tcrdist3, GLIPH2, clusTCR, GIANA) and database lookup (VDJdb, IEDB, McPAS-TCR), and rank candidates with supervised predictors (ERGO-II, NetTCR-2.x, pMTnet) under explicit caveats.
 
 ## Liquid Biopsy (7)
 _Cell-free DNA analysis and tumor fraction detection_
@@ -438,10 +434,9 @@ _Nanopore and PacBio read processing_
 - [long-read-sequencing-nanopore-methylation](long-read-sequencing/nanopore-methylation/SKILL.md) — Calls DNA base modifications (5mC, 5hmC, 6mA, 4mC) directly from Oxford Nanopore and PacBio HiFi long reads encoded as MM/ML SAM tags, piles them into per-site bedMethyl with modkit (or pb-CpG-tools for PacBio), and produces phased allele-specific methylation.
 - [longread-structural-variants](long-read-sequencing/structural-variants/SKILL.md) — Detects structural variants (deletions, insertions, inversions, duplications, translocations) from Oxford Nanopore and PacBio long-read alignments with Sniffles2, cuteSV, SVIM, and assembly-based callers, joint-genotypes cohorts via the Sniffles2 .snf workflow, and benchmarks with Truvari against GIAB.
 
-## Machine Learning (7)
+## Machine Learning (6)
 _Biomarker discovery and model validation_
 
-- [machine-learning-atlas-mapping](machine-learning/atlas-mapping/SKILL.md) — Maps query single-cell data onto reference atlases and transfers cell-type labels using scArches surgery (scVI/scANVI), Symphony, Azimuth, CellTypist, scPoli, popV, and foundation models, with explicit out-of-distribution and label-transfer uncertainty.
 - [machine-learning-biomarker-discovery](machine-learning/biomarker-discovery/SKILL.md) — Selects biomarker features from high-dimensional omics data using Boruta all-relevant selection, mRMR, LASSO/elastic-net, and stability selection, while controlling the leakage, irreproducibility, and correlated-feature traps that make most published signatures fail to replicate.
 - [machine-learning-causal-ml-dml](machine-learning/causal-ml-dml/SKILL.md) — Estimate causal effects with double machine learning, orthogonal scores, cross-fitting, CATE/meta-learners, and uplift-style models while guarding against leakage and prediction-only claims.
 - [machine-learning-model-validation](machine-learning/model-validation/SKILL.md) — Validates predictive models on omics and biomedical data with nested cross-validation, group/batch/temporal-aware splits, the full data-leakage taxonomy, probability calibration, decision-curve net benefit, optimism correction, sample-size planning, and TRIPOD+AI reporting.
@@ -588,11 +583,10 @@ _Sequencing quality assessment and trimming_
 - [rnaseq-qc](read-qc/rnaseq-qc/SKILL.md) — Runs RNA-seq-specific post-alignment QC - strandedness inference, gene-body 5'-3' coverage, read distribution (exonic/intronic/intergenic), rRNA/globin/mitochondrial rate, transcript integrity (TIN), and saturation - with RSeQC, Qualimap, RNA-SeQC, and Picard.
 - [read-qc-umi-processing](read-qc/umi-processing/SKILL.md) — Extracts UMIs and collapses reads to original molecules with umi_tools (directional dedup) or builds error-corrected single-strand/duplex consensus reads with fgbio.
 
-## Reporting (10)
+## Reporting (9)
 _Reproducible report generation_
 
 - [reporting-automated-qc-reports](reporting/automated-qc-reports/SKILL.md) — Aggregates per-tool QC metrics (FastQC, fastp, alignment, quantification, variant calling, single-cell) into one interactive MultiQC report, and guides module scoping, sample-name resolution, large-cohort behavior, and turning the report into an actual QC gate.
-- [reporting-figure-export](reporting/figure-export/SKILL.md) — Exports publication-ready figures with the correct vector/raster split, embedded editable fonts, color-space-robust palettes, and journal-correct sizing and resolution in matplotlib and ggplot2.
 - [reporting-jupyter-notebook](reporting/jupyter-notebook/SKILL.md) — Use when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipynb`) for experiments, explorations, or tutorials; prefer the bundled templates and run the helper script `new_notebook.py` to generate a clean starting notebook.
 - [reporting-jupyter-reports](reporting/jupyter-reports/SKILL.md) — Runs parameterized Jupyter notebooks as reproducible batch report generators with papermill, renders them to HTML/PDF with nbconvert, aggregates results across samples, and makes notebook outputs trustworthy.
 - [reporting-jupyter-to-marimo](reporting/jupyter-to-marimo/SKILL.md) — Convert a Jupyter notebook (.ipynb) to a marimo notebook (.py).
@@ -621,13 +615,11 @@ _Ribosome profiling and translation efficiency_
 - [ribo-seq-ribosome-stalling](ribo-seq/ribosome-stalling/SKILL.md) — Detect ribosome pausing and stalling at codon resolution from Ribo-seq, using local-relative occupancy metrics and A-site assignment.
 - [ribo-seq-translation-efficiency](ribo-seq/translation-efficiency/SKILL.md) — Quantify translation efficiency (TE) as ribosome occupancy relative to mRNA abundance and test for differential TE between conditions.
 
-## RNA Quantification (4)
+## RNA Quantification (2)
 _Gene and transcript abundance estimation_
 
 - [rna-quantification-alignment-free-quant](rna-quantification/alignment-free-quant/SKILL.md) — Quantify transcript expression from FASTQ with Salmon (selective alignment) or kallisto (pseudoalignment), bypassing genome mapping.
-- [rna-quantification-count-matrix-qc](rna-quantification/count-matrix-qc/SKILL.md) — Quality control and exploration of RNA-seq count matrices before differential expression.
 - [rna-quantification-featurecounts-counting](rna-quantification/featurecounts-counting/SKILL.md) — Count reads per gene from aligned BAM files using Subread featureCounts.
-- [rna-quantification-tximport-workflow](rna-quantification/tximport-workflow/SKILL.md) — Import transcript-level quantifications from Salmon/kallisto/RSEM into R for gene-level analysis with DESeq2/edgeR using tximport or tximeta.
 
 ## RNA Structure (4)
 _Secondary structure prediction_
@@ -661,7 +653,7 @@ _Transcription, translation, and motif search_
 - [sequence-slicing](sequence-manipulation/sequence-slicing/SKILL.md) — Slice, extract, and concatenate biological sequences and annotated records using Biopython.
 - [transcription-translation](sequence-manipulation/transcription-translation/SKILL.md) — Transcribe DNA to RNA and translate to protein using Biopython, with NCBI codon-table selection, CDS validation, and six-frame ORF finding.
 
-## Single Cell (15)
+## Single Cell (16)
 _scRNA-seq clustering and cell type annotation_
 
 - [single-cell-batch-integration](single-cell/batch-integration/SKILL.md) — Integrate multiple scRNA-seq samples or batches with Harmony, scVI/scANVI, Seurat (CCA/RPCA), fastMNN, Scanorama, or BBKNN.
@@ -678,6 +670,7 @@ _scRNA-seq clustering and cell type annotation_
 - [single-cell-metabolite-communication](single-cell/metabolite-communication/SKILL.md) — Infers metabolite-mediated cell-cell communication from scRNA-seq by scoring enzyme-to-sensor pairs (MEBOCOST), with metabolic flux (scFEA), FBA state (Compass), and neurotransmitter (NeuronChat) alternatives.
 - [single-cell-multimodal-integration](single-cell/multimodal-integration/SKILL.md) — Integrate multimodal single-cell data (CITE-seq RNA+protein, 10x Multiome RNA+ATAC, unpaired/diagonal RNA+ATAC) and choose the right joint method.
 - [single-cell-preprocessing](single-cell/preprocessing/SKILL.md) — Quality control, ambient-RNA handling, normalization, and feature selection for single-cell RNA-seq using Scanpy (Python) and Seurat (R).
+- [single-cell-reference-mapping](single-cell/reference-mapping/SKILL.md) — Maps query single-cell data onto reference atlases and transfers cell-type labels using scArches surgery (scVI/scANVI), Symphony, Azimuth, CellTypist, scPoli, popV, and foundation models, with explicit out-of-distribution and label-transfer uncertainty.
 - [single-cell-trajectory-inference](single-cell/trajectory-inference/SKILL.md) — Infers developmental trajectories, pseudotime, RNA velocity, and directed fate probabilities from single-cell data using PAGA, Slingshot, Monocle3, DPT, Palantir, scVelo, and CellRank 2.
 
 ## Small RNA Seq (6)
@@ -752,10 +745,9 @@ _Time-series and circadian expression analysis_
 - [temporal-genomics-temporal-grn](temporal-genomics/temporal-grn/SKILL.md) — Infers directed, time-delayed gene regulatory edges from BULK time-series expression using Granger causality (statsmodels VAR F-test), dynGENIE3 (tree ensembles regressing ODE-derived derivatives; Random Forests by default, Extra-Trees optional), and dynamic Bayesian networks (bnlearn).
 - [temporal-genomics-trajectory-modeling](temporal-genomics/trajectory-modeling/SKILL.md) — Models continuous temporal trajectories from BULK or time-resolved omics where the x-axis is measured experimental time: penalized GAMs (mgcv) for smooth trends and changepoint detection (segmented, ruptures) for abrupt regime shifts.
 
-## Variant Calling (13)
+## Variant Calling (12)
 _SNP, indel, and structural variant detection_
 
-- [variant-calling-clinical-interpretation](variant-calling/clinical-interpretation/SKILL.md) — Classify variant clinical significance with the ACMG/AMP germline framework and its 2018-2025 ClinGen refinements (graded PVS1 decision tree, PM2 downgraded to Supporting, PP5/BP6 retired, calibrated PP3/BP4, Bayesian points), the AMP/ASCO/CAP somatic tiers and ClinGen oncogenicity system, ClinVar star-rating and gnomAD grpmax filtering-AF interpretation.
 - [consensus-sequences](variant-calling/consensus-sequences/SKILL.md) — Generate consensus FASTA sequences by applying VCF variants onto a reference with bcftools consensus, or build viral/amplicon consensus with iVar.
 - [variant-calling-deepvariant](variant-calling/deepvariant/SKILL.md) — Calls germline SNPs and indels with Google DeepVariant, which reframes variant calling as CNN image classification over multi-channel pileup tensors.
 - [variant-calling-filtering-best-practices](variant-calling/filtering-best-practices/SKILL.md) — Filters germline and somatic variant callsets at the site and genotype level with GATK VQSR (VQSLOD, truth-sensitivity tranches), VETS/ScoreVariantAnnotations, NVScoreVariants, hard filters with per-annotation thresholds, and bcftools/cyvcf2 expressions, plus Ti/Tv-based QC.

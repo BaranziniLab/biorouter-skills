@@ -6,8 +6,11 @@ tool_type: python
 primary_tool: cyvcf2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -437,4 +440,4 @@ def tmb_msi_reconcile(tmb_value, msi_status, tumor_type=None):
 - clinical-databases/msi-detection - MSI-H is the related ICI biomarker
 - clinical-databases/hla-typing - HLA typing for neoantigen prediction and LOH
 - variant-calling/variant-calling - Mutect2 / Strelka2 somatic upstream
-- variant-calling/clinical-interpretation - ACMG / AMP cancer framework
+- clinical-databases/acmg-classification - ACMG / AMP cancer framework

@@ -62,7 +62,7 @@ Tell your AI agent what you want to do:
 ## Related Skills
 
 - batch-design - Assigning samples to sequencing batches/lanes and batch-effect correction
-- sample-size - The experimental unit defines what is replicated and counted
+- power-analysis - Power and sample size (sample size is merged into it); the experimental unit defines what is replicated and counted
 - power-analysis - Blocking and nesting change the effective error variance
 - multiple-testing - The design fixes what counts as a family of tests
 - single-cell/preprocessing - Pseudobulk aggregation to the donor for scRNA-seq

@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: Mfuzz
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -248,6 +251,25 @@ Run GO/GSEA per cluster to name programs, but the enrichment BACKGROUND (univers
 ## Replicate Handling
 
 The examples cluster on replicate-AVERAGED profiles (standard and simple), but averaging DISCARDS uncertainty the DE step had: two genes with identical means but very different within-timepoint variance are treated as equally reliable. `degPatterns` makes the collapse explicit (mean within each time/col group) but still computes similarity on group means. The rigorous-but-rare alternative is a variance-aware/weighted distance; at minimum, state that averaging is a known limitation.
+
+## Two Further Methods Used After DE Selection (from differential-expression/timeseries-de)
+
+For DPGP (Dirichlet Process Gaussian Process; nonparametric in cluster number AND trajectory shape):
+
+CITATION: McDowell IC, Manandhar D, Vockley CM, Schmid AK, Reddy TE, Engelhardt BE (2018) "Clustering gene expression time series data using an infinite Gaussian process mixture model." *PLoS Comput Biol* 14(1):e1005896. CITATION CARE: this is *PLoS Comp Biol*, NOT *Genome Research* (a common miscitation).
+
+Splines + k-means (fast alternative):
+
+```r
+library(splines)
+spline_coefs <- t(apply(norm_counts[sig_genes, ], 1, function(x) {
+    fit <- lm(x ~ ns(metadata$time, df = 4))
+    coef(fit)
+}))
+km <- kmeans(scale(spline_coefs), centers = 6)
+```
+
+Standardise per gene before any of these (`scale()` per gene before k-means, `standardise()` in Mfuzz); otherwise clusters separate high from low expression and not trajectory shape.
 
 ## Method Comparison
 

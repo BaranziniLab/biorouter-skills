@@ -119,7 +119,7 @@ Tell the AI agent what to do:
 
 ## Related Skills
 
-- crispr-screens/crispresso-editing - CRISPResso2 modes and allele tables
+- genome-engineering/crispresso-editing - CRISPResso2 modes and allele tables
 - crispr-screens/library-design - base-editor library design
 - crispr-screens/prime-editing-screens - Orthogonal PE for variant attribution
 - crispr-screens/hit-calling - Variant-level hit aggregation

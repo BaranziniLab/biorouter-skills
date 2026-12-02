@@ -1,13 +1,16 @@
 ---
 name: metagenomics-visualization
-description: Turns a shotgun profiler table (MetaPhlAn relative abundance, Bracken counts, HUMAnN function tables) into honest figures and defensible community statistics with phyloseq, vegan, microViz, and Python. Covers why an ordination/bar/diversity number is a modeling choice that can manufacture a result, the MetaPhlAn-percent-vs-Bracken-counts fork that decides everything, CLR/Aitchison vs Bray-Curtis, Hill numbers and why shotgun richness is a database readout, pairing PERMANOVA with betadisper, and the multi-tool differential-abundance consensus. Use when plotting taxonomic/functional profiles, computing alpha/beta diversity, running ordination/PERMANOVA, or testing differential abundance. For amplicon/QIIME2 stats see the microbiome category; for compositional theory see abundance-estimation.
+description: "Turns a shotgun profiler table (MetaPhlAn relative abundance, Bracken counts, HUMAnN function tables) into honest figures and defensible community statistics with phyloseq, vegan, microViz, and Python. Covers why an ordination/bar/diversity number is a modeling choice that can manufacture a result, the MetaPhlAn-percent-vs-Bracken-counts fork that decides everything, CLR/Aitchison vs Bray-Curtis, Hill numbers and why shotgun richness is a database readout, pairing PERMANOVA with betadisper, and the multi-tool differential-abundance consensus. Use when plotting taxonomic/functional profiles, computing alpha/beta diversity, running ordination/PERMANOVA, or testing differential abundance. For amplicon/QIIME2 stats see the microbiome category; for compositional theory see abundance-estimation. Community tests are owned by microbiome/diversity-analysis (PERMANOVA with betadisper) and microbiome/differential-abundance (the DA tool panel)."
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: phyloseq
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -85,26 +88,16 @@ PCoA decomposes any distance; PCA on CLR is the compositional-coherent ordinatio
 ```r
 library(vegan)
 dist_bc <- vegdist(otu_matrix, method = 'bray')   # samples as rows
-pm <- adonis2(dist_bc ~ group, permutations = 999, by = 'terms')
-# ALWAYS pair PERMANOVA with a dispersion test - a significant adonis2 can be a spread difference,
-# not a location shift (Anderson & Walsh 2013), especially for unbalanced designs.
-bd <- betadisper(dist_bc, group); permutest(bd, permutations = 999)
+ord <- cmdscale(dist_bc, k = 2)                    # PCoA of any chosen distance
 ```
 
-If betadisper is significant, the PERMANOVA is ambiguous - report both.
+Testing a group difference in community structure (PERMANOVA with `adonis2`, the mandatory `betadisper` dispersion companion, and how to report both) is owned by `microbiome/diversity-analysis`; use it for the test and keep this section for choosing the distance that suits shotgun input.
 
 ## Differential Abundance: Consensus, Not a Single Tool
 
-DA methods disagree wildly across datasets (Nearing 2022 *Nat Commun* 13:342); the taxa called significant depend more on the tool than on biology. Run at least two compositionally aware methods, report the intersect as high-confidence and the union as exploratory, and name every tool. ALDEx2 and ANCOM-II were the most conservative/consistent in Nearing; LinDA and ANCOM-BC were well FDR-controlled in Yang & Chen 2022. Prevalence-filter first and BH-correct across taxa.
+The test panel (ALDEx2, ANCOM-BC2, MaAsLin2 and MaAsLin3, LinDA, ZicoSeq), the prevalence filter, the rule that the deliverable is the intersect of at least two compositionally aware tools, and the failure modes (an uncorrected Wilcoxon or t-test on relative abundances, relative change reported as absolute) are owned by `microbiome/differential-abundance`. The statistics are the same for a shotgun table as for an amplicon table once the input is a count-like table with a stated reference frame.
 
-| Tool | Model | Citation |
-|------|-------|----------|
-| ALDEx2 | Dirichlet Monte-Carlo -> CLR | Fernandes 2014 *Microbiome* 2:15 |
-| ANCOM-BC | log-linear + sampling-fraction bias correction | Lin & Peddada 2020 *Nat Commun* 11:3514 |
-| MaAsLin2 | general linear model + covariates | Mallick 2021 *PLoS Comput Biol* 17:e1009442 |
-| LinDA | linear model on CLR + bias correction | Zhou 2022 *Genome Biol* 23:95 |
-
-The anti-pattern to forbid: an uncorrected Wilcoxon or t-test on raw relative abundances - wrong on compositionality and on multiple testing in one line. Most tools want counts (Bracken); for MetaPhlAn percentages use methods that accept proportions (MaAsLin2/LinDA) or convert to pseudo-counts.
+What is specific to shotgun input and stays here: most tools want counts, so use Bracken counts or the HUMAnN unstratified table; for MetaPhlAn percentages choose methods that accept proportions and say so; and test functional tables on the unstratified table with UNMAPPED retained (see `metagenomics/functional-profiling`).
 
 ## Compositional Ordination in Python
 
@@ -130,7 +123,7 @@ coords = pca.transform(clr_mat)
 ### The transform/metric/rarefaction triad manufactures the result
 **Trigger:** defaulting to Bray-Curtis PCoA and presenting it as "the" answer. **Mechanism:** metric, transform, and rarefaction each change the geometry. **Symptom:** separation that vanishes under Aitchison/RPCA, or appears only at one rarefaction depth. **Fix:** state the choice; show the conclusion survives a second reasonable choice; report % variance / stress.
 
-### PERMANOVA dispersion confound
+### PERMANOVA dispersion confound (owned by microbiome/diversity-analysis)
 **Trigger:** "communities differed (adonis2 p<0.001)" with no dispersion check. **Mechanism:** pseudo-F responds to within-group spread, not only centroid location (unbalanced designs especially). **Symptom:** a "difference" that is really higher variability in one group. **Fix:** pair every adonis2 with betadisper + permutest; report both.
 
 ### Single-tool differential abundance
@@ -184,3 +177,5 @@ coords = pca.transform(clr_mat)
 - microbiome/diversity-analysis - Amplicon/QIIME2 diversity and differential abundance for ASV input
 - ggplot-visualization (core skill) - Generic plotting primitives
 - workflows/metagenomics-pipeline - End-to-end shotgun analysis
+- microbiome/diversity-analysis - Owns alpha and beta diversity testing for amplicon and shotgun tables: PERMANOVA with betadisper, sampling depth, metrics
+- microbiome/differential-abundance - Owns the differential-abundance tool panel and consensus

@@ -95,4 +95,4 @@ Tell the agent what to do:
 - clinical-databases/msi-detection - MSI-H related ICI biomarker
 - clinical-databases/hla-typing - HLA typing for neoantigen + LOH
 - variant-calling/variant-calling - Mutect2 / Strelka2 somatic upstream
-- variant-calling/clinical-interpretation - ACMG/AMP cancer framework
+- clinical-databases/acmg-classification - ACMG/AMP cancer framework

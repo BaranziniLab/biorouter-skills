@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: PrimeDesign
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -100,7 +103,7 @@ Route "knock in a 2 kb reporter" to twinPE+integrase/PASTE (or HDR/HITI) -- a si
 | Expressed pegRNA | add a tevopreQ1 3' motif (PE5max+epegRNA default) | fixes invisible 3'-degradation |
 | Large insertion (genes/tags, >~hundreds bp) | -> twinPE+integrase / PASTE / hdr-template-design | beyond single-pegRNA flap capacity |
 | Knockout only (any frameshift) | -> grna-design (plain Cas9) | PE's precision is wasted; nuclease is simpler/more efficient |
-| Validate edits | -> crispr-screens/crispresso-editing | quantify intended-edit and indel rates from amplicons |
+| Validate edits | -> genome-engineering/crispresso-editing | quantify intended-edit and indel rates from amplicons |
 
 ## Generate Designs with PrimeDesign (verified notation)
 
@@ -195,5 +198,5 @@ def prepend_u6_g(spacer):
 - off-target-prediction - pegRNA spacer and PE3 nicking-guide off-target considerations
 - hdr-template-design - Large-insertion alternative (HDR/HITI) when PASTE/twinPE is not used
 - crispr-screens/prime-editing-screens - Pooled prime-editing screen analysis
-- crispr-screens/crispresso-editing - Quantify intended-edit vs indel rates from amplicons
+- genome-engineering/crispresso-editing - Quantify intended-edit vs indel rates from amplicons
 - variant-calling/variant-annotation - Identify the pathogenic variant to correct or install

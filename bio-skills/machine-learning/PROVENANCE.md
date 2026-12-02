@@ -12,7 +12,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 |---|---|---|---|---|---|---|
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `machine-learning` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: machine-learning at d91ed3d, as this item's README.md, atlas-mapping/SKILL.md, atlas-mapping/examples/ood_gating_demo.py and 21 more files | `README.md`, `atlas-mapping/SKILL.md`, `atlas-mapping/examples/ood_gating_demo.py`, `atlas-mapping/examples/scarches_annotation.py`, `atlas-mapping/usage-guide.md`, `biomarker-discovery/SKILL.md`, `biomarker-discovery/examples/boruta_feature_selection.py`, `biomarker-discovery/examples/lasso_biomarker.py`, `biomarker-discovery/usage-guide.md`, `model-validation/SKILL.md`, `model-validation/examples/nested_cv_biomarker.py`, `model-validation/usage-guide.md`, `omics-classifiers/SKILL.md`, `omics-classifiers/examples/logistic_regression.py`, `omics-classifiers/examples/rf_xgboost_classifier.py`, `omics-classifiers/usage-guide.md`, `prediction-explanation/SKILL.md`, `prediction-explanation/examples/lime_explanation.py`, `prediction-explanation/examples/shap_omics_classifier.py`, `prediction-explanation/usage-guide.md`, `survival-analysis/SKILL.md`, `survival-analysis/examples/competing_risks_cif.py`, `survival-analysis/examples/cox_regression.py`, `survival-analysis/usage-guide.md` |  |
 
-Changes for Biorouter: Written for Biorouter: causal-ml-dml/SKILL.md, causal-ml-dml/usage-guide.md and prediction-explanation/references/model-explainability-shap.md; edited: prediction-explanation/SKILL.md. Of 1640 lines taken from its sources, 1640 are kept unchanged and 0 changed; 64 lines are written for Biorouter. Maintenance edits of 2026-12-01, written by the Baranzini Lab: the front matter licence of causal-ml-dml is corrected to Apache-2.0.
+Changes for Biorouter: Written for Biorouter: causal-ml-dml/SKILL.md, causal-ml-dml/usage-guide.md and prediction-explanation/references/model-explainability-shap.md; edited: prediction-explanation/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: atlas-mapping moved to single-cell/reference-mapping (folder removed, row kept as superseded, name never reused); README updated.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -24,7 +24,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:machine-learning/atlas-mapping`.
+Licence: Apache-2.0. Status: merged into `single-cell/single-cell-reference-mapping`. Source path: `GPTomics/bioSkills:machine-learning/atlas-mapping`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

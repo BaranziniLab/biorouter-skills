@@ -1,16 +1,18 @@
 ---
 name: comparative-genomics-comparative-annotation-projection
-description: Project gene annotations across genomes using TOGA (Kirilenko 2023 whole-genome-alignment chain-based projection with intactness classification), CESAR 2.0 (Sharma, Schwede & Hiller 2017 codon-aware exon projection), LiftOff (Shumate & Salzberg 2021 reference-based annotation transfer), Liftover (UCSC), GeMoMa (Keilwagen 2019 evidence-based projection), and Comparative Annotation Toolkit (CAT). Use when transferring annotations from a well-annotated reference to query genome(s), classifying gene-loss vs gene-intact across many genomes at scale, building Zoonomia-style comparative annotations across hundreds of mammals or birds (Kirilenko 2023), detecting pseudogenization, projecting alternative isoforms, or selecting between WGA-anchored (TOGA) vs ortholog-based (LiftOff) annotation transfer strategies.
+description: "Project gene annotations across genomes using TOGA (Kirilenko 2023 whole-genome-alignment chain-based projection with intactness classification), CESAR 2.0 (Sharma, Schwede & Hiller 2017 codon-aware exon projection), LiftOff (Shumate & Salzberg 2021 reference-based annotation transfer), Liftover (UCSC), GeMoMa (Keilwagen 2019 evidence-based projection), and Comparative Annotation Toolkit (CAT). Use when transferring annotations from a well-annotated reference to query genome(s), classifying gene-loss vs gene-intact across many genomes at scale, building Zoonomia-style comparative annotations across hundreds of mammals or birds (Kirilenko 2023), detecting pseudogenization, projecting alternative isoforms, or selecting between WGA-anchored (TOGA) vs ortholog-based (LiftOff) annotation transfer strategies. Scope: many genomes of a clade at once, with intactness and gene-loss classification. Carrying an annotation onto one new assembly or one related species is genome-annotation/annotation-transfer."
 license: Apache-2.0 AND MIT
 tool_type: cli
 primary_tool: TOGA
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
-
 
 ## Version Compatibility
 
@@ -32,6 +34,10 @@ If code throws `TOGA chain file missing`, `CESAR fragment not found`, `LiftOff a
 - CLI: `liftoff -g ref.gff query.fa ref.fa -o query.gff` -- ortholog-based projection
 - CLI: `gemoma` -- evidence-based comparative annotation (Java)
 - CLI: `cat` (Comparative Annotation Toolkit) -- multi-species annotation projection
+
+## Scope: Many Genomes Here, One Assembly in Genome Annotation
+
+This component projects a reference annotation across many genomes of a clade and classifies each gene as intact, lost or pseudogenized. Transferring an annotation to one new assembly or one related species (Liftoff settings, coordinate liftover versus feature projection, miniprot for protein-level transfer, the decision by divergence, validation of a single transfer) is owned by `genome-annotation/annotation-transfer`; use it first when there is only one target.
 
 ## Algorithmic Taxonomy
 
@@ -263,28 +269,7 @@ def filter_high_confidence_intact(df):
 
 ## LiftOff for Pairwise Annotation Transfer
 
-**Goal:** Transfer reference annotation to query genome via ortholog mapping.
-
-**Approach:** Minimap2-based ortholog detection -> per-gene transfer.
-
-```bash
-# Standard LiftOff (verify flags with `liftoff --help`)
-liftoff -g reference.gff \
-    query.fa reference.fa \
-    -o query.gff \
-    -u unmapped.txt \
-    -copies \
-    -overlap 0.5 \
-    -mismatch 2 \
-    -gap 5 \
-    -threads 16
-
-# Output:
-#   query.gff             Lifted annotations
-#   unmapped.txt          Genes failed to lift
-```
-
-For closely related species, default settings suffice. For divergent (75-90% identity), use `-mismatch 5 -gap 10`. For tandem-rich regions, `-copies` allows multiple projections.
+Running Liftoff for one target genome (flags, positional argument order, `-a` and `-s` settings, reading the unmapped file, validation) is written once in `genome-annotation/annotation-transfer`. Inside a many-genome run, Liftoff is the reference-based comparison arm against TOGA: use the same settings as there for every genome, and compare its gene count and intactness calls with the WGA-anchored result in the reconciliation section below.
 
 ## Comparative Annotation Toolkit (CAT)
 
@@ -424,7 +409,7 @@ For TOGA pipeline at vertebrate-scale, use Nextflow with proper HPC config (Slur
 - comparative-genomics/whole-genome-duplication - Subgenome assignment for polyploid query
 - genome-annotation/eukaryotic-gene-prediction - BRAKER3 / Funannotate de novo alternative
 - genome-annotation/functional-annotation - Function assignment downstream
-- genome-annotation/annotation-transfer - Related skill on annotation transfer mechanisms
+- genome-annotation/annotation-transfer - Owns transfer to one assembly or one related species, including the Liftoff settings and validation
 - genome-annotation/prokaryotic-annotation - Bakta for prokaryote annotation
 - read-qc/rnaseq-qc - RNA-Seq evidence to validate projected annotations
 - read-alignment/star-alignment - RNA-Seq alignment for validation

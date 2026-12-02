@@ -1,6 +1,6 @@
 ---
 name: clinical-biostatistics-calc-sample-size
-description: "Use when planning how many patients or cases a study needs before data collection (power analysis, IRB justification). Walks a decision tree to the right test and returns reproducible R/Python code and IRB-ready justification text. Analyzing collected data is /analyze-stats."
+description: "Use when planning how many patients or cases an observational, diagnostic-accuracy, agreement, prediction-model or reader study needs before data collection (precision, power, IRB justification). Walks a decision tree to the right test and returns reproducible R/Python code and IRB-ready justification text. Not for the sample size of a randomized or regulated trial endpoint (use clinical-biostatistics/power-and-sample-size) or of a sequencing or other omics experiment (use experimental-design/power-analysis). Analyzing collected data is /analyze-stats."
 license: MIT
 tool_type: mixed
 primary_tool: Python
@@ -17,6 +17,19 @@ metadata:
 > **Biorouter note.** Adapted from Aperivue/medsci-skills (MIT), where `/name` commands refer to sibling skills of that suite. Read them as: `/analyze-stats`, `/calc-sample-size` and `/make-figures` are components of this bundle; `/write-paper` is `scientific-manuscript-writing` and `/self-review` is `manuscript-peer-review` (both Core skills, when installed); `/search-lit` is `open-literature-discovery` or the LiteratureAgent extension; `/meta-analysis` is `systematic-review-prisma`; `/check-reporting` is the reporting-checklist section of `replication-package-audit`; `/deidentify` is `phi-deidentification` when installed. For `/model-assessment`, `/define-variables`, `/clean-data`, `/write-protocol`, `/design-study` and `/design-ai-benchmarking`, follow the step by hand. For patient data, use your institution's approved de-identification process before any file reaches a model.
 
 # Calc-Sample-Size Skill
+
+## Scope and boundary
+
+Three components answer "how many?", and each owns a different kind of study:
+
+| Study | Use |
+|-------|-----|
+| Observational comparison or cohort, diagnostic accuracy, inter-rater agreement, prediction-model development or validation, reader (MRMC) study, segmentation or model-comparison study | this component |
+| Randomized or regulated trial endpoint: superiority, non-inferiority, equivalence, bioequivalence, time-to-event events and follow-up, protocol and statistical analysis plan justification | clinical-biostatistics/power-and-sample-size |
+| Sequencing or other omics experiment: replicates, depth, pilot dispersions, per-gene or marginal power at a target FDR | experimental-design/power-analysis |
+
+The generic tests in the tree below (two proportions, t-test, ANOVA, log-rank, non-inferiority) are here for observational comparisons and quick checks. When the study is a trial that a protocol or a regulator will read, hand the calculation to `power-and-sample-size`, which carries the margin, estimand and dropout framework that this component does not.
+
 
 ## Decision Tree
 

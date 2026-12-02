@@ -1,13 +1,16 @@
 ---
 name: expression-matrix-counts-ingest
-description: Imports gene expression count matrices from featureCounts, HTSeq, STAR ReadsPerGene, Salmon/kallisto via tximport or tximeta, RSEM, 10X Genomics MTX/H5, AnnData H5AD, and RDS. Handles silent-miscounting traps (featureCounts -p v2.0.2 API break, STAR strandedness column choice, salmon NumReads-sum without tximport, RSEM non-integer expected_count, GENCODE _PAR_Y suffix, zero-length-transcript TPM divide-by-zero), and encodes the tximport countsFromAbundance decision tree with the "lengthScaledTPM is not TPM" warning. Use when assembling a gene-by-sample count matrix from aligner or quantifier output, importing salmon/kallisto for DESeq2 vs limma-voom, choosing strandedness column for STAR, debugging zero-count panics, or building tx2gene mapping.
+description: "Imports gene expression count matrices from featureCounts, HTSeq, STAR ReadsPerGene, Salmon/kallisto via tximport or tximeta, RSEM, 10X Genomics MTX/H5, AnnData H5AD, and RDS. Handles silent-miscounting traps (featureCounts -p v2.0.2 API break, STAR strandedness column choice, salmon NumReads-sum without tximport, RSEM non-integer expected_count, GENCODE _PAR_Y suffix, zero-length-transcript TPM divide-by-zero), and encodes the tximport countsFromAbundance decision tree with the \"lengthScaledTPM is not TPM\" warning. Use when assembling a gene-by-sample count matrix from aligner or quantifier output, importing salmon/kallisto for DESeq2 vs limma-voom, choosing strandedness column for STAR, debugging zero-count panics, or building tx2gene mapping. Also owns the full tximport and tximeta workflow (transcript-ID version mismatch, edgeR offset handoff, DTU import) in references/tximport-workflow.md."
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: tximport
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -203,6 +206,8 @@ dds <- DESeqDataSet(gse, design = ~ condition)
 ```
 
 For new projects, `tximeta` is the modern preference over hand-managed `tx2gene` -- it eliminates a class of "wrong annotation" bugs.
+
+**Full workflow:** the transcript-ID version mismatch, the DESeq2 and edgeR handoffs, transcript-level uncertainty for DTE and DTU, and the `tx2gene` helper scripts (`examples/create_tx2gene.R`, `examples/tximport_deseq2.R`) are in `references/tximport-workflow.md`. This component owns import; `rna-quantification/alignment-free-quant` owns producing the Salmon or kallisto estimates.
 
 ## HTSeq-count
 
@@ -460,6 +465,6 @@ See `differential-expression/edger-basics` for `filterByExpr` semantics. DESeq2 
 - differential-expression/batch-correction - Batch covariate vs subtraction
 - rna-quantification/featurecounts-counting - Detailed featureCounts run patterns
 - rna-quantification/alignment-free-quant - Salmon/kallisto invocation details
-- rna-quantification/tximport-workflow - Detailed tximport workflow
+- rna-quantification/alignment-free-quant - Producing Salmon and kallisto transcript estimates (the former rna-quantification/tximport-workflow is merged into this component)
 - read-alignment/star-alignment - STAR upstream of GeneCounts
 - read-qc/quality-reports - RIN, DV200 inputs to consider

@@ -6,8 +6,11 @@ tool_type: r
 primary_tool: ALDEx2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -28,6 +31,10 @@ ANCOM-BC2 changed argument names between `ancombc()` and `ancombc2()`, and its d
 - R: `ALDEx2::aldex(counts, conds, test='t', effect=TRUE, denom='all')` then a second tool (`ANCOMBC::ancombc2()` or `MicrobiomeStat::linda()`)
 
 Scope: per-taxon DA on an amplicon feature table. Whole-community alpha/beta/PERMANOVA -> diversity-analysis. Shotgun profiler-table DA -> metagenomics/metagenome-visualization. Shared compositional/closure/CLR/zero theory -> metagenomics/abundance-estimation. Collapse ASVs to genus/species first -> taxonomy-assignment. QIIME2 CLI route -> qiime2-workflow.
+
+## Scope and Boundary
+
+This component owns the differential-abundance tool panel, the filtering knobs and the consensus rule for amplicon tables and for shotgun tables once they are count-like. Shotgun-specific figures are in `metagenomics/metagenome-visualization`, which defers its tests here.
 
 ## The Single Most Important Modern Insight -- Which Taxa Are "Significant" Depends More on the Tool Than on the Biology
 
@@ -261,3 +268,4 @@ exploratory <- union(sig_aldex, sig_linda)       # report with the tool that fou
 - metagenomics/abundance-estimation - Shared compositional/closure/CLR/zero/load-anchor theory
 - metagenomics/metagenome-visualization - The same DA mechanics on shotgun profiler tables
 - experimental-design/multiple-testing - FDR control and multiplicity across taxa
+- metagenomics/metagenome-visualization - Shotgun profiler tables: figures and shotgun-specific distance and richness choices; its community tests defer to this component

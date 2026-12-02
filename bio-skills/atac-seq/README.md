@@ -19,9 +19,9 @@ Decision-grade ATAC-seq workflows: peak calling (MACS, Genrich, HMMRATAC), ENCOD
 | nucleosome-positioning | NucleoATAC / DANPOS3 / ATACseqQC; V-plot interpretation; +1 calling; H2A.Z detection; Fiber-seq long-read |
 | single-cell-atac | 10X scATAC + Multiome (cellranger-arc); Signac / ArchR / SnapATAC2; AMULET; cell-cycle + sex-chr QC; scArches |
 | co-accessibility | Cicero / ArchR getCoAccessibility; alpha math; HiChIP integration; Hi-C concordance; (ABC: see enhancer-gene-linking) |
-| deep-learning-atac | chromBPNet, BPNet, scBasset, Enformer; in silico variant effect at GWAS SNPs; DeepLIFT + TF-MoDISco motif discovery |
+| chip-deep-learning (in chip-seq) | The shared sequence-to-function component: chromBPNet, BPNet, scBasset, Enformer for ATAC-seq and ChIP-seq; the ATAC workflow is in its references/atac-seq-models.md |
 | enhancer-gene-linking | ABC (Fulco 2019, Nasser 2021); ENCODE-rE2G; HiChIP H3K27ac; CRISPRi-FlowFISH validation framework |
-| allele-specific-accessibility | WASP reference-bias correction; GATK ASEReadCounter; RASQUAL joint caQTL; per-peak ASE aggregation |
+| allele-specific-binding (in chip-seq) | The shared allele-specific component for ATAC-seq, ChIP-seq and RNA-seq: WASP, ASEReadCounter, RASQUAL caQTL; the ATAC workflow is in its references/allele-specific-accessibility.md |
 
 ## Example Prompts
 
@@ -115,6 +115,6 @@ External resources:
 - **causal-genomics** - Fine-mapping with caQTL and chromBPNet variant effects
 - **variant-calling** - VCF inputs for allele-specific accessibility
 - **phasing-imputation** - Phasing required before WASP allele-specific analysis
-- **machine-learning** - General ML patterns for deep-learning-atac models
+- **machine-learning** - General ML patterns for the sequence-to-function models in chip-seq/chip-deep-learning
 
 This bundle is the single home of single-cell ATAC analysis (`single-cell-atac`); the `single-cell` bundle points here.

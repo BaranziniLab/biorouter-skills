@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: Cas-OFFinder
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -220,7 +223,7 @@ Validating only with a short amplicon at each predicted site systematically miss
 - grna-design - Design and on-target-score guides before the specificity check (a separate axis)
 - base-editing-design - Owns the deaminase (Cas-independent) DNA/RNA off-target classes
 - prime-editing-design - pegRNA off-target considerations and PE3 nicking-guide specificity
-- crispr-screens/crispresso-editing - Quantify and validate editing at candidate sites from amplicon reads
+- genome-engineering/crispresso-editing - Quantify and validate editing at candidate sites from amplicon reads
 - variant-calling/variant-annotation - Annotate whether off-targets hit genes/pathogenic loci
 - genome-intervals/bed-file-basics - Intersect off-target sites with exons/oncogenes for prioritization
 - database-access/ncbi-datasets-cli - Download the reference genome for the search

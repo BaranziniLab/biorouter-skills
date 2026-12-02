@@ -6,8 +6,11 @@ tool_type: cli
 primary_tool: VDJtools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -199,7 +202,7 @@ def load_overlap_matrix(path, metric='MorisitaHorn'):
 - repertoire-visualization - Rarefaction, spectratype and overlap figures
 - immcantation-analysis - BCR-aware diversity and clonal analysis
 - specificity-annotation - Pgen-aware interpretation of public clonotypes
-- experimental-design/sample-size - Sequencing depth and power planning
+- experimental-design/power-analysis - Sequencing depth and power planning
 - workflows/tcr-pipeline - End-to-end orchestration
 
 ## References

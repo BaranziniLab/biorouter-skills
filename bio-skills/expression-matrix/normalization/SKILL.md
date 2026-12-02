@@ -1,13 +1,16 @@
 ---
 name: expression-matrix-normalization
-description: Normalizes and transforms RNA-seq count matrices for DE, visualization, clustering, and ML. Covers between-sample (TMM, TMMwsp, RLE/median-of-ratios, upper quartile), within-sample (TPM, FPKM/RPKM), variance-stabilizing (VST, rlog, log-CPM), GC-content correction (cqn, EDASeq), and single-cell (scran deconvolution, scanpy normalize_total). Encodes the composition-bias rationale, the "most genes not DE" assumption and its catastrophic failure modes (MYC amplification, apoptosis, viral host shutoff, prokaryotic stress), the "lengthScaledTPM is not TPM" naming trap, the "TPM is not for DE" rule, the blind=TRUE vs FALSE decision, ERCC spike-in normalization (SBN), and the single-cell zero-inflation breakdown of TMM/RLE. Use when choosing or applying normalization, debugging shifted-MA-plot diagnostics, handling zero-heavy single-cell data, or correcting GC bias.
+description: "Normalizes and transforms RNA-seq count matrices for DE, visualization, clustering, and ML. Covers between-sample (TMM, TMMwsp, RLE/median-of-ratios, upper quartile), within-sample (TPM, FPKM/RPKM), variance-stabilizing (VST, rlog, log-CPM), GC-content correction (cqn, EDASeq), and single-cell (scran deconvolution, scanpy normalize_total). Encodes the composition-bias rationale, the \"most genes not DE\" assumption and its catastrophic failure modes (MYC amplification, apoptosis, viral host shutoff, prokaryotic stress), the \"lengthScaledTPM is not TPM\" naming trap, the \"TPM is not for DE\" rule, the blind=TRUE vs FALSE decision, ERCC spike-in normalization (SBN), and the single-cell zero-inflation breakdown of TMM/RLE. Use when choosing or applying normalization, debugging shifted-MA-plot diagnostics, handling zero-heavy single-cell data, or correcting GC bias. Also owns pre-testing count-matrix QC (PCA, outliers, batch, swaps): references/count-matrix-qc.md."
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: DESeq2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -311,6 +314,10 @@ dds <- dds[keep, ]
 
 Key distinction: edgeR REQUIRES explicit `filterByExpr` (no automatic independent filtering); DESeq2 does both. Forgetting `filterByExpr` in edgeR inflates the multiple-testing burden -- the single biggest reason an edgeR analysis underperforms a comparable DESeq2 analysis.
 
+## Count Matrix QC
+
+Normalization and matrix QC are one decision chain: the transformation that makes a PCA readable is the one chosen above. The QC steps (library sizes and composition, VST versus rlog for display, PCA and sample correlation, Cook's distance, known and unknown batch, sample swaps, and the red flags that should stop a differential-expression analysis) are in `references/count-matrix-qc.md`, with `examples/qc_analysis.py` and `examples/qc_report.R`. Transformed values are for QC and plots only; testing runs on raw counts with size factors or offsets.
+
 ## Per-Method Failure Modes
 
 ### TMM/RLE fail under MYC amplification
@@ -412,4 +419,4 @@ Key distinction: edgeR REQUIRES explicit `filterByExpr` (no automatic independen
 - differential-expression/batch-correction - Normalization vs batch correction distinction
 - differential-expression/de-visualization - VST/rlog blind choice; log-CPM prior count
 - single-cell/preprocessing - Single-cell normalization workflows
-- rna-quantification/count-matrix-qc - QC before normalization
+- rna-quantification/featurecounts-counting - Producing the counts that are normalized here (the former rna-quantification/count-matrix-qc is merged into this component)

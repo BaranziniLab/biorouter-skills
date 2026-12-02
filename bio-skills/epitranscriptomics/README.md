@@ -12,6 +12,7 @@ Detection, quantification, differential analysis, and visualisation of RNA modif
 |-------|-------------|
 | merip-preprocessing | Trim, splice-aware-align (STAR / HISAT2), and QC paired IP/input MeRIP-seq libraries; saturation curves; explicit do-NOT-dedup convention for non-UMI MeRIP |
 | m6a-peak-calling | Call m6A peaks with exomePeak2 / MeTPeak / MACS3; confirm DRACH motif as a sanity check (NOT a filter); flag 5'UTR m6A-vs-m6Am ambiguity |
+| m6a-clip | Single-nucleotide m6A methods: miCLIP2 + m6Aboost, GLORI antibody-free, DART-seq, m6Anet; antibody-based versus antibody-free comparison (moved from clip-seq) |
 | m6a-differential | Differential m6A between conditions via exomePeak2 / QNB / RADAR / MeTDiff; handle stoichiometry-vs-expression-vs-IP-efficiency confound; effect-size filtering |
 | m6anet-analysis | ONT direct-RNA m6A calling with m6Anet, xPore, Nanocompore, ELIGOS, and Dorado native modification calling; per-site vs per-read interpretation; DRACH-only constraint |
 | modification-visualization | Guitar metagene (stop-codon enrichment QC anchor), peak-centred heatmaps, IP/Input paired browser tracks (pyGenomeTracks / ggcoverage), DRACH sequence logos, 5'UTR / CDS / 3'UTR stacked bars |

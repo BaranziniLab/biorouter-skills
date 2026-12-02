@@ -455,4 +455,4 @@ R packages: `BOIN`, `dfcrm` (Cheung — author of CRM textbook), `trialr` (Brock
 - clinical-biostatistics/bayesian-trials - Bayesian platform trials, BOIN/CRM/EWOC
 - clinical-biostatistics/trial-reporting - Reporting adaptive trial results per CONSORT 2025
 - clinical-biostatistics/survival-analysis - Adaptive designs for TTE endpoints
-- experimental-design/sample-size - General sample-size methods
+- experimental-design/power-analysis - General sample-size methods

@@ -7,8 +7,11 @@ primary_tool: qvalue
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -188,10 +191,9 @@ The genome-wide significance threshold of ~5e-8 is a Bonferroni-style bound for 
 
 ## Related Skills
 
-- power-analysis - The FDR target feeds the power/EDR calculation
-- sample-size - Replicate number depends on the FDR threshold chosen here
+- power-analysis - The FDR target feeds the power and EDR calculation and the smallest-n search (sample size is merged into power-analysis)
 - batch-design - Surrogate variables change the effective number of tests
-- differential-expression/de-results - Where the padj column is applied to a DE table
+- differential-expression/de-results - Where the padj column is applied to a DE table; it keeps the three meanings of padj=NA, TREAT and the ashr svalue, and defers the method choice to this component
 - population-genetics/association-testing - GWAS genome-wide significance machinery
 - pathway-analysis/go-enrichment - Correcting enrichment p-values
 - clinical-biostatistics/multiplicity-graphical - Confirmatory FWER / closed testing for trials with few endpoints

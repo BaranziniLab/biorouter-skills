@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: ABC-Enhancer-Gene-Prediction
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -141,7 +144,7 @@ ENCODE-rE2G generally outperforms ABC at CRISPRi recall, especially at modest di
 | Multiome (ATAC + RNA same cell) | LinkPeaks (Signac) for direct correlation; SCENIC+ for TF networks |
 | ENCODE cell type | Pre-computed ENCODE-rE2G predictions (download) |
 | Tissue with limited public data | ABC + acknowledge proxy; do not rely on EpiMap |
-| Multi-cell-type scATAC | scBasset (atac-seq/deep-learning-atac) for sequence-based per-cell |
+| Multi-cell-type scATAC | scBasset (chip-seq/chip-deep-learning) for sequence-based per-cell |
 | Want experimental validation | CRISPRi-FlowFISH design; use predictions as targeted hypotheses |
 
 ## ABC Standard Pipeline
@@ -293,7 +296,7 @@ high_conf['hichip_support'] = high_conf['enhancer_id'].isin(hichip_anchors)
 - atac-seq/co-accessibility - Cicero (ATAC-only enhancer-promoter inference)
 - atac-seq/atac-peak-calling - Generate enhancer candidates
 - atac-seq/consensus-peakset - Fixed-width enhancer regions
-- atac-seq/deep-learning-atac - chromBPNet variant effect at predicted enhancers
+- chip-seq/chip-deep-learning - chromBPNet variant effect at predicted enhancers
 - atac-seq/single-cell-atac - Per-cell-type scATAC inputs
 - hi-c-analysis/loop-calling - Hi-C / Micro-C contact prediction
 - hi-c-analysis/contact-pairs - Hi-C / Micro-C input

@@ -6,7 +6,7 @@ tool_type: r
 primary_tool: DESeq2
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -339,7 +339,7 @@ PyDESeq2 0.5+ supports Wald, multi-factor designs, and apeglm shrinkage. No LRT 
 - expression-matrix/normalization - RLE/TMM/VST/rlog mechanics and failure modes
 - expression-matrix/metadata-joins - Reference level, paired design, interaction parameterization
 - expression-matrix/gene-id-mapping - Annotating DE results with symbols
-- rna-quantification/tximport-workflow - Detailed tximport mechanics
+- expression-matrix/counts-ingest - Detailed tximport mechanics
 - pathway-analysis/gsea - Ranked-list input from DE
 - pathway-analysis/go-enrichment - ORA with proper background
 - data-visualization/volcano-and-ma-plots - Custom volcano with apeglm-shrunken LFC

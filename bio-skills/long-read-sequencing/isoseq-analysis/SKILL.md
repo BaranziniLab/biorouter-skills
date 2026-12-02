@@ -1,14 +1,17 @@
 ---
 name: long-read-sequencing-isoseq-analysis
-description: Discovers, classifies, filters, and quantifies full-length transcript isoforms from PacBio Iso-Seq/Kinnex (HiFi) and Oxford Nanopore (cDNA/direct-RNA) long reads, using the isoseq+pigeon pipeline, SQANTI3, and ONT tools (IsoQuant, FLAIR, Bambu, StringTie2). Covers why a novel isoform is an artifact until proven otherwise (RT template-switching, intra-priming, and 5' degradation manufacture junctions and truncations), the SQANTI3 structural categories and their trust order, the Kinnex skera-split step, orthogonal CAGE/poly-A/short-read-junction validation, and why long-read isoform quantification needs EM. Use when building a full-length isoform catalog, classifying/filtering long-read transcripts, running Iso-Seq or ONT cDNA/dRNA analysis, or judging novel-isoform reliability.
+description: "Discovers, classifies, filters, and quantifies full-length transcript isoforms from PacBio Iso-Seq/Kinnex (HiFi) and Oxford Nanopore (cDNA/direct-RNA) long reads, using the isoseq+pigeon pipeline, SQANTI3, and ONT tools (IsoQuant, FLAIR, Bambu, StringTie2). Covers why a novel isoform is an artifact until proven otherwise (RT template-switching, intra-priming, and 5' degradation manufacture junctions and truncations), the SQANTI3 structural categories and their trust order, the Kinnex skera-split step, orthogonal CAGE/poly-A/short-read-junction validation, and why long-read isoform quantification needs EM. Use when building a full-length isoform catalog, classifying/filtering long-read transcripts, running Iso-Seq or ONT cDNA/dRNA analysis, or judging novel-isoform reliability. Owns discovery; differential splicing and usage between conditions is alternative-splicing/long-read-splicing."
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: SQANTI3
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -54,6 +57,10 @@ Reference comparison is junction-chain based. NIC > NNC in trust, always; ISM is
 | intergenic / antisense | no gene overlap / antisense | novel-gene candidate or artifact; needs ORF/CAGE/conservation |
 
 Mono-exon transcripts have no junctions to validate and are the false-discovery sink (intra-priming + gDNA run unchecked) - require ORF + CAGE + polyA + conservation before belief.
+
+## Scope: Discovery Here, Differential Splicing in Alternative Splicing
+
+This component owns producing and trusting the isoform catalog: the Iso-Seq or ONT pipeline, IsoQuant, FLAIR correct and collapse, Bambu and StringTie2 discovery and quantification, and SQANTI3 classification and filtering (`references/discovery-tools-isoquant-bambu-sqanti3.md` holds the tool sections). Testing for differential splicing, isoform usage or switching between conditions (FLAIR diffSplice, rMATS-long, DTU, single-cell long-read splicing) is owned by `alternative-splicing/long-read-splicing`.
 
 ## Platform / Tool Decision Tree
 
@@ -168,5 +175,6 @@ sqanti3_filter.py rules collapsed_classification.txt   # or: sqanti3_filter.py m
 - alternative-splicing/long-read-splicing - Long-read splicing analysis (define the boundary)
 - alternative-splicing/isoform-switching - Differential isoform usage (DTU) downstream
 - alternative-splicing/differential-splicing - Differential splicing downstream
-- rna-quantification/tximport-workflow - Transcript-level quantification downstream
+- expression-matrix/counts-ingest - Transcript-level quantification downstream
 - genome-annotation/eukaryotic-gene-prediction - Long-read isoforms as annotation evidence
+- alternative-splicing/long-read-splicing - Differential splicing and usage on the classified isoform table made here

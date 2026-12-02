@@ -65,5 +65,5 @@ Tell your AI agent what you want to do:
 - splice-variant-prediction - SpliceAI / Pangolin for in-silico prediction first
 - differential-splicing - When testing multiple patients vs controls
 - splicing-qc - Library / depth / tissue prerequisites
-- variant-calling/clinical-interpretation - ACMG/AMP framework integration
+- clinical-databases/acmg-classification - ACMG/AMP framework integration
 - workflows/clinical-trial-pipeline - Trial-grade RNA-seq diagnostics

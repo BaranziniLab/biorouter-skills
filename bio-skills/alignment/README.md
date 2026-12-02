@@ -14,8 +14,8 @@ Sequence-to-sequence alignment: pairwise (Bio.Align, parasail, edlib, WFA), mult
 | multiple-alignment | Run MSA tools (MAFFT, MUSCLE5, ClustalOmega, T-Coffee) with algorithm-selection guidance and codon-aware modes |
 | structural-alignment | Backbone-aware alignment with Foldseek 3Di, Foldseek-Multimer (complex search), TM-align, US-align, DALI Z-score, Foldmason; the dark-proteome alternative when sequence MSA fails |
 | alignment-trimming | Post-MSA column trimming with ClipKIT, trimAl, BMGE, Divvier, HMMcleaner, PhyIN; goal-driven mode selection |
-| msa-parsing | Parse and analyze MSA content: gaps, conservation, Henikoff weighting, Neff, MI-APC coevolution |
-| msa-statistics | Calculate identity, Capra-Singh JSD conservation, KL information content, distance corrections |
+| msa-parsing | Extract and reshape MSA content: ids, columns, gaps, slices, filters, consensus, position mapping |
+| msa-statistics | Alignment metrics: identity, Capra-Singh JSD conservation, KL information content, distance corrections, Henikoff weights, Neff, MI-APC coevolution |
 | alignment-io | Read, write, convert MSA files (Clustal, PHYLIP, Stockholm, A2M/A3M, MAF) and stream Pfam-scale databases |
 
 ## Example Prompts

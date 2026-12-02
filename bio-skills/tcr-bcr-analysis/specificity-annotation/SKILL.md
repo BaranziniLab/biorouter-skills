@@ -1,13 +1,16 @@
 ---
 name: tcr-bcr-analysis-specificity-annotation
-description: Maps TCR/BCR receptor sequences toward candidate antigen specificity and clusters repertoires by shared-specificity signal, while enforcing that a database match or a cluster label is a HYPOTHESIS, not a specificity call. Use when deciding among database annotation (VDJdb/McPAS/IEDB+TCRMatch, requiring V-gene and HLA concordance plus a confidence score) versus sequence clustering (tcrdist3 meta-clonotypes, GLIPH2, GIANA, clusTCR, which find enrichment not per-receptor labels) versus generation-probability nulls (OLGA Pgen, IGoR, SONIA Ppost) for testing public/convergent/shared claims; and when guarding against overclaiming specificity, base-rate false positives from bare CDR3 matches, unpaired beta-only annotation, ML predictor failure on unseen epitopes, and ignored MHC restriction. TCR-focused with a BCR/antibody note (SHM, conformational epitopes, IGHV3-53/3-66 public clonotypes). Keywords CDR3, pMHC, HLA restriction, cross-reactivity, meta-clonotype, Pgen, public clonotype, convergent recombination.
+description: "Maps TCR/BCR receptor sequences toward candidate antigen specificity and clusters repertoires by shared-specificity signal, while enforcing that a database match or a cluster label is a HYPOTHESIS, not a specificity call. Use when choosing between database annotation (VDJdb, McPAS-TCR, IEDB with TCRMatch; V-gene and HLA concordance plus a confidence score), sequence clustering (tcrdist3 meta-clonotypes, GLIPH2, GIANA, clusTCR) and generation-probability nulls (OLGA Pgen, IGoR, SONIA) for public or convergent claims; or when guarding against overclaiming from bare CDR3 matches, beta-only annotation, ML predictors on unseen epitopes and ignored MHC restriction. Also holds the supervised-predictor material (ERGO-II, NetTCR, pMTnet) in references/tcr-epitope-binding.md. TCR-focused with a BCR/antibody note. Peptide-MHC binding is immunoinformatics/mhc-binding-prediction."
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: tcrdist3
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -43,6 +46,12 @@ Why the problem resists a clean solution:
 - Massive cross-reactivity: a single TCR can recognize up to ~10^6 peptides (Sewell 2012 *Nat Rev Immunol* 12:669). One-receptor-one-antigen is false by design.
 - Specificity is encoded jointly by the paired alpha and beta chains; bulk sequencing gives beta-only and discards the pairing that carries much of the signal.
 - Training and database records are dominated by a few immunodominant epitopes (influenza GILGFVFTL, CMV NLVPMVATV, EBV GLCTLVAML, SARS-CoV-2), with heavy HLA-A*02:01 and CD8/MHC-I skew; CD4/MHC-II, gamma-delta TCR, and BCR data are sparse to absent. Any accuracy averaged over epitopes is inflated by the few easy ones, and a gamma-delta or CD4 repertoire will return almost nothing from these databases and models (absence of a hit is uninformative, not evidence of non-specificity).
+
+## Scope: TCR Specificity Lives Here, Epitope and MHC Prediction Does Not
+
+This component owns every question that starts from a receptor sequence: annotating or clustering TCRs and BCRs, testing public or convergent claims, and judging supervised TCR-epitope predictors (the detailed tool taxonomy, reference-database table, clustering and lookup recipes and predictor failure modes are in `references/tcr-epitope-binding.md`, which came from the former `immunoinformatics/tcr-epitope-binding`).
+
+Questions that start from a peptide or an HLA allele go to the `immunoinformatics` bundle (`mhc-binding-prediction`, `mhc-class-ii-prediction`, `epitope-prediction`, `neoantigen-prediction`, `immunogenicity-scoring`). The central rule is the same on both sides: a predicted or matched specificity is a hypothesis and needs wet-lab confirmation.
 
 ## Three approaches: pick by the question, then corroborate
 
@@ -125,7 +134,7 @@ The CLI equivalent is `olga-compute_pgen --humanTRB CASSLGQAYEQYF` or `olga-comp
 
 ## ML binding predictors: interpolate within trained epitopes only
 
-DeepTCR, ERGO-II, NetTCR-2.0, pMTnet, and TITAN predict TCR:epitope binding but interpolate WITHIN epitopes seen in training and collapse toward random on unseen epitopes (Moris 2021 *Brief Bioinform* 22:bbaa318; Grazioli 2022 *Front Immunol* 13:1014256). Published AUCs are inflated by data leakage (same epitope in train and test) and by negative-sampling artifacts, where models separate the negative-generation process rather than binding (Dens 2023 *Nat Mach Intell* 5:1060-1062). Gate any predictor to epitopes well-represented in its training set, never present a per-TCR score for a novel neoantigen as validated, and require leave-epitope-out evaluation with reference negatives. Cross-reference immunoinformatics/tcr-epitope-binding for the predictor details rather than duplicating them here.
+DeepTCR, ERGO-II, NetTCR-2.0, pMTnet, and TITAN predict TCR:epitope binding but interpolate WITHIN epitopes seen in training and collapse toward random on unseen epitopes (Moris 2021 *Brief Bioinform* 22:bbaa318; Grazioli 2022 *Front Immunol* 13:1014256). Published AUCs are inflated by data leakage (same epitope in train and test) and by negative-sampling artifacts, where models separate the negative-generation process rather than binding (Dens 2023 *Nat Mach Intell* 5:1060-1062). Gate any predictor to epitopes well-represented in its training set, never present a per-TCR score for a novel neoantigen as validated, and require leave-epitope-out evaluation with reference negatives. Cross-reference tcr-bcr-analysis/specificity-annotation for the predictor details rather than duplicating them here.
 
 ## BCR/antibody note
 
@@ -148,7 +157,7 @@ Antibody specificity is harder than TCR: somatic hypermutation makes the functio
 - mixcr-analysis - Produce clonotype tables to annotate
 - scirpy-analysis - Paired single-cell clonotypes for specificity work
 - vdjtools-analysis - Public-clonotype context and overlap
-- immunoinformatics/tcr-epitope-binding - ML epitope-binding prediction details
+- immunoinformatics/mhc-binding-prediction - Peptide-MHC binding and presentation, the epitope side (the former immunoinformatics/tcr-epitope-binding is merged into this component)
 - immunoinformatics/mhc-binding-prediction - Upstream pMHC restriction
 - immunoinformatics/neoantigen-prediction - Neoantigen-directed specificity
 

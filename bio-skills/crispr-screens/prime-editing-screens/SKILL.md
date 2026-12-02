@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: PRIDICT2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -308,7 +311,7 @@ CRISPResso \
 
 - crispr-screens/library-design - pegRNA library design
 - crispr-screens/base-editing-analysis - Orthogonal BE for variant attribution
-- crispr-screens/crispresso-editing - CRISPResso2 PE mode and quantification
+- genome-engineering/crispresso-editing - CRISPResso2 PE mode and quantification
 - crispr-screens/hit-calling - Per-variant hit calling
 - crispr-screens/screen-qc - Editing-efficiency QC
 - variant-calling/variant-annotation - Annotate edited variants

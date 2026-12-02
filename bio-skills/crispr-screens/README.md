@@ -10,7 +10,7 @@ Decision-grade analysis of pooled and single-cell CRISPR screens. Covers library
 
 | Skill | Description |
 |-------|-------------|
-| library-design | Cas9/CRISPRi/CRISPRa/Cas12a/BE/PE library design with Rule Set 2, CFD, Dolcetto/Calabrese TSS targeting, Inzolia paralog libraries, and oligo synthesis layout |
+| library-design | Cas9/CRISPRi/CRISPRa/Cas12a/BE/PE pooled library design: genome-wide library choice, Dolcetto/Calabrese TSS targeting, Inzolia paralog libraries, controls and oligo synthesis layout; per-guide design is genome-engineering/grna-design |
 | screen-qc | Six-stage QC (plasmid Gini, replicate Pearson, CEGv2 PR-AUC, copy-number artifact diagnostic) with MAGeCK-VISPR, Joung 2017 and DepMap thresholds |
 | mageck-analysis | MAGeCK count + RRA + MLE with decision tree, normalization choice (median/total/control), design-matrix construction, MAGeCKFlute + VISPR |
 | jacks-analysis | JACKS Bayesian decomposition of LFC into gene-effect x guide-efficacy; multi-screen joint analysis; library efficacy calibration |
@@ -19,7 +19,6 @@ Decision-grade analysis of pooled and single-cell CRISPR screens. Covers library
 | hit-calling | Cross-method decision tree across MAGeCK / BAGEL2 / drugZ / JACKS / Chronos; consensus tier-based confidence; second-best-sgRNA rule |
 | copy-number-correction | CRISPRcleanR / CERES / Chronos for cancer-cell-line CN bias (Aguirre 2016 / Munoz 2016); DepMap quarterly standard; CRISPRi bypass alternative |
 | batch-correction | ComBat / RUV / SVA / MAGeCK MLE batch covariate; screen-specific batch sources; when correction harms biology |
-| crispresso-editing | CRISPResso2 single-amplicon / Batch / Pooled / WGS / Compare modes; Cas9 / BE / PE quantification with editing window math |
 | base-editing-analysis | BE variant-function screens (Hanna 2021 ClinVar-scale CBE screen benchmarked on BRCA1/2; Cuella-Martin 2021 DDR genes); CBE vs ABE editing windows; bystander attribution; substitution-vs-indel diagnostic |
 | prime-editing-screens | PE screens with PRIDICT2 pegRNA design; PE2/PE3/PEmax chemistry choice; chromatin context as a major locus-level determinant (ePRIDICT); MOSAIC saturation; BE cross-validation |
 | perturb-seq-analysis | Single-cell pooled CRISPR screens (Perturb-seq, CROP-seq, CITE, Multiome); SCEPTRE calibrated DE; Mixscape escaper filtering; Replogle 2022 genome-scale CRISPRi |

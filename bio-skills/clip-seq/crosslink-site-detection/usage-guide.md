@@ -88,5 +88,5 @@ Tell your AI agent:
 - clip-seq/clip-peak-calling - Peaks vs CL sites complementary
 - clip-seq/clip-motif-analysis - mCross consumes CL sites
 - clip-seq/clip-deep-learning - RBPNet trained on CL distributions
-- clip-seq/m6a-clip - miCLIP2 own detection
+- epitranscriptomics/m6a-clip - miCLIP2 own detection
 - clip-seq/stamp-antibody-free - Editing-based, not CL-based

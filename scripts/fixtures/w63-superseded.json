@@ -1,0 +1,93 @@
+{
+  "note": "The 11 components W63 supersedes. target_bundle null means the target is a whole skill. Each old row keeps its name; its folder holds only the generated redirect stub the app reads (J-P06).",
+  "moves": [
+    {
+      "old_bundle": "variant-calling",
+      "old_folder": "clinical-interpretation",
+      "old_name": "variant-calling-clinical-interpretation",
+      "target_bundle": "clinical-databases",
+      "target_name": "clinical-databases-acmg-classification",
+      "target": "clinical-databases/clinical-databases-acmg-classification"
+    },
+    {
+      "old_bundle": "experimental-design",
+      "old_folder": "sample-size",
+      "old_name": "experimental-design-sample-size",
+      "target_bundle": "experimental-design",
+      "target_name": "experimental-design-power-analysis",
+      "target": "experimental-design/experimental-design-power-analysis"
+    },
+    {
+      "old_bundle": "rna-quantification",
+      "old_folder": "tximport-workflow",
+      "old_name": "rna-quantification-tximport-workflow",
+      "target_bundle": "expression-matrix",
+      "target_name": "expression-matrix-counts-ingest",
+      "target": "expression-matrix/expression-matrix-counts-ingest"
+    },
+    {
+      "old_bundle": "rna-quantification",
+      "old_folder": "count-matrix-qc",
+      "old_name": "rna-quantification-count-matrix-qc",
+      "target_bundle": "expression-matrix",
+      "target_name": "expression-matrix-normalization",
+      "target": "expression-matrix/expression-matrix-normalization"
+    },
+    {
+      "old_bundle": "atac-seq",
+      "old_folder": "deep-learning-atac",
+      "old_name": "atac-seq-deep-learning-atac",
+      "target_bundle": "chip-seq",
+      "target_name": "chipseq-chip-deep-learning",
+      "target": "chip-seq/chipseq-chip-deep-learning"
+    },
+    {
+      "old_bundle": "atac-seq",
+      "old_folder": "allele-specific-accessibility",
+      "old_name": "atac-seq-allele-specific-accessibility",
+      "target_bundle": "chip-seq",
+      "target_name": "chipseq-allele-specific-binding",
+      "target": "chip-seq/chipseq-allele-specific-binding"
+    },
+    {
+      "old_bundle": "clip-seq",
+      "old_folder": "m6a-clip",
+      "old_name": "clip-seq-m6a-clip",
+      "target_bundle": "epitranscriptomics",
+      "target_name": "epitranscriptomics-m6a-clip",
+      "target": "epitranscriptomics/epitranscriptomics-m6a-clip"
+    },
+    {
+      "old_bundle": "crispr-screens",
+      "old_folder": "crispresso-editing",
+      "old_name": "crispr-screens-crispresso-editing",
+      "target_bundle": "genome-engineering",
+      "target_name": "genome-engineering-crispresso-editing",
+      "target": "genome-engineering/genome-engineering-crispresso-editing"
+    },
+    {
+      "old_bundle": "machine-learning",
+      "old_folder": "atlas-mapping",
+      "old_name": "machine-learning-atlas-mapping",
+      "target_bundle": "single-cell",
+      "target_name": "single-cell-reference-mapping",
+      "target": "single-cell/single-cell-reference-mapping"
+    },
+    {
+      "old_bundle": "immunoinformatics",
+      "old_folder": "tcr-epitope-binding",
+      "old_name": "immunoinformatics-tcr-epitope-binding",
+      "target_bundle": "tcr-bcr-analysis",
+      "target_name": "tcr-bcr-analysis-specificity-annotation",
+      "target": "tcr-bcr-analysis/tcr-bcr-analysis-specificity-annotation"
+    },
+    {
+      "old_bundle": "reporting",
+      "old_folder": "figure-export",
+      "old_name": "reporting-figure-export",
+      "target_bundle": null,
+      "target_name": "python-visualization",
+      "target": "python-visualization"
+    }
+  ]
+}

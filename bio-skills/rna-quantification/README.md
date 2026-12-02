@@ -12,8 +12,6 @@ Quantify gene and transcript expression from RNA-seq data. Covers BAM-based coun
 |-------|-------------|
 | featurecounts-counting | Count reads per gene from BAM files; strandedness, fragments, multimappers, summary QC |
 | alignment-free-quant | Salmon/kallisto quantification; decoy index, library type, bias, inferential replicates |
-| tximport-workflow | Import transcript estimates with the length offset; countsFromAbundance, version IDs |
-| count-matrix-qc | Normalization, VST/rlog, PCA, Cook's outliers, batch and sample-swap checks |
 
 ## Example Prompts
 

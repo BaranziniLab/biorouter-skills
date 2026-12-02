@@ -12,8 +12,7 @@ Skills for designing genomics experiments so that statistical inference is valid
 |-------|-------------|
 | randomization-blocking | Experimental unit, pseudoreplication, randomization, blocking, factorial/split-plot/nested designs |
 | batch-design | Balancing technical variation against biology; no-rescue theorem; correction-method choice; SVA detection |
-| power-analysis | Per-gene negative-binomial power for sequencing assays; simulation; depth-vs-replicate; post-hoc-power fallacy |
-| sample-size | Minimum biological replicates at a target power and FDR; pilot dispersions; scRNA-seq donors-vs-cells |
+| power-analysis | Power and sample size for omics: per-gene negative-binomial power, ssizeRNA sample size, pilot dispersions, simulation, depth-vs-replicate, donors-vs-cells, post-hoc-power fallacy (merged with sample-size) |
 | multiple-testing | FDR vs FWER; BH/BY dependence; q-value/pi0; local FDR; IHW; independent filtering; GWAS threshold |
 
 ## Example Prompts

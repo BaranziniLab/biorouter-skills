@@ -85,7 +85,7 @@ Tell your AI agent:
 - clip-seq/binding-site-annotation - 3' UTR annotation
 - clip-seq/clip-motif-analysis - Seed motif scan
 - clip-seq/differential-clip - miRNA perturbation
-- clip-seq/m6a-clip - DART-seq APOBEC1 fusion
+- epitranscriptomics/m6a-clip - DART-seq APOBEC1 fusion
 - small-rna-seq/target-prediction - TargetScan / miRDB
 - small-rna-seq/differential-mirna - miRNA expression
 - small-rna-seq/mirdeep2-analysis - miRNA discovery

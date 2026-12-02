@@ -103,4 +103,4 @@ Tell the agent what to do:
 - clinical-databases/somatic-signatures - SBS6/15/26/44 (MMR-D), SBS10a/10b (POLE-exo)
 - clinical-databases/clinvar-lookup - Lynch genes MLH1 / MSH2 / MSH6 / PMS2 variant pathogenicity
 - clinical-databases/variant-prioritization - Germline MMR variant prioritization
-- variant-calling/clinical-interpretation - Clinical reporting
+- clinical-databases/acmg-classification - Clinical reporting

@@ -7,8 +7,11 @@ primary_tool: salmon
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -96,7 +99,7 @@ kallisto quant -i kallisto_index -o sample_quant --single -l 200 -s 20 sample.fa
 
 `quant.sf` (Salmon) columns: `Name`, `Length`, `EffectiveLength`, `TPM`, `NumReads`. kallisto `abundance.tsv`: `target_id`, `length`, `eff_length`, `est_counts`, `tpm`; `abundance.h5` holds bootstraps. EffectiveLength is the transcript length convolved with the fragment-length distribution; a transcript shorter than the mean fragment length has a tiny, unstable effective length, so its TPM is hypersensitive to small count changes. Treat short-transcript TPMs with suspicion and filter low-count features before testing.
 
-Import the estimated counts (`NumReads`/`est_counts`), not TPM, into DESeq2/edgeR via tximport, which adds the length offset (rna-quantification/tximport-workflow). TPM is a within-sample proportion and is invalid for cross-sample differential expression.
+Import the estimated counts (`NumReads`/`est_counts`), not TPM, into DESeq2/edgeR via tximport, which adds the length offset (expression-matrix/counts-ingest). TPM is a within-sample proportion and is invalid for cross-sample differential expression.
 
 ## Salmon vs kallisto vs RSEM
 
@@ -142,7 +145,7 @@ cat sample_quant/lib_format_counts.json                  # confirm one consisten
 
 ## Related Skills
 
-- rna-quantification/tximport-workflow - Import counts with the length offset for DESeq2/edgeR
+- expression-matrix/counts-ingest - Import counts with the length offset for DESeq2/edgeR
 - rna-quantification/featurecounts-counting - Alignment-based counting alternative
 - read-qc/fastp-workflow - Upstream adapter/quality trimming
 - alternative-splicing/isoform-switching - swish DTE/DTU using Salmon Gibbs samples

@@ -6,8 +6,11 @@ tool_type: cli
 primary_tool: bcftools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -265,7 +268,7 @@ VCF normalization and HGVS nomenclature shift indels in **opposite** directions,
 
 For a **plus-strand** gene, transcript-3' equals genomic-rightward -- the OPPOSITE end from VCF left-alignment. For a **minus-strand** gene, transcript-3' points genomic-leftward and can coincide with left-alignment, but only by accident of strand. The result: the VCF POS and the HGVS `c.` position for one deletion legitimately disagree, and a tool that generates HGVS by naively translating the left-aligned POS without re-shifting 3' on the transcript emits a non-compliant string. This is a leading cause of "two labs reported different c. positions for the same deletion."
 
-Decision: **never hand-derive HGVS from POS.** Left-align + normalize the VCF for matching/merging (idempotent, reproducible), and rely on the annotation engine's HGVS generator to apply the transcript 3'-shift (VEP does this; verify SnpEff/ANNOVAR per version). When matching a patient variant to a ClinVar or literature HGVS string, normalize BOTH to the same representation first -- two strings that look different can be the same variant. See variant-calling/variant-annotation and variant-calling/clinical-interpretation.
+Decision: **never hand-derive HGVS from POS.** Left-align + normalize the VCF for matching/merging (idempotent, reproducible), and rely on the annotation engine's HGVS generator to apply the transcript 3'-shift (VEP does this; verify SnpEff/ANNOVAR per version). When matching a patient variant to a ClinVar or literature HGVS string, normalize BOTH to the same representation first -- two strings that look different can be the same variant. See variant-calling/variant-annotation and clinical-databases/acmg-classification.
 
 ## Fixing Reference Alleles
 
@@ -413,7 +416,7 @@ Note: this check does not detect indels requiring left-alignment, since that req
 - variant-calling/vcf-manipulation - Merge, intersect, and compare VCFs
 - variant-calling/variant-annotation - Annotate normalized variants against databases
 - variant-calling/gatk-variant-calling - GATK HaplotypeCaller workflow (does not emit MNPs)
-- variant-calling/clinical-interpretation - ClinVar lookup requires normalized representation
+- clinical-databases/acmg-classification - ClinVar lookup requires normalized representation
 - alignment-files/sam-bam-basics - BAM format and reference genome handling
 
 ## References

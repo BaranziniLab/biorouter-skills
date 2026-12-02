@@ -1,13 +1,16 @@
 ---
 name: genome-annotation-annotation-transfer
-description: Transfers gene annotations between genome assemblies via coordinate liftover (UCSC liftOver, CrossMap for same-species version updates) or feature/sequence projection (Liftoff for same/close species, miniprot for protein-level cross-species, TOGA/GeMoMa/CAT for distant clades). Covers the coordinate-vs-projection decision by divergence, why a successful lift is not biological confirmation, reference bias, the silent-dropping of unmapped features, build/PAR/MHC/inversion hazards, and transfer-vs-de-novo validation. Use when annotating a new assembly of a species with an existing reference, harmonizing coordinates across builds, or mapping annotations across related species.
+description: "Transfers gene annotations between genome assemblies via coordinate liftover (UCSC liftOver, CrossMap for same-species version updates) or feature/sequence projection (Liftoff for same/close species, miniprot for protein-level cross-species, TOGA/GeMoMa/CAT for distant clades). Covers the coordinate-vs-projection decision by divergence, why a successful lift is not biological confirmation, reference bias, the silent-dropping of unmapped features, build/PAR/MHC/inversion hazards, and transfer-vs-de-novo validation. Use when annotating a new assembly of a species with an existing reference, harmonizing coordinates across builds, or mapping annotations across related species. Scope: one target assembly at a time (a new assembly of a species with a reference, a build update, or one related species). Projection across many genomes of a clade, with gene-loss classification at scale, is comparative-genomics/comparative-annotation-projection."
 license: Apache-2.0 AND MIT
 tool_type: cli
 primary_tool: Liftoff
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -37,6 +40,15 @@ Three load-bearing consequences:
 1. **A successful lift is not biological confirmation.** liftOver can place a gene at perfectly valid target coordinates that land in a pseudogenized, frameshifted, or collapsed-duplication region - the coordinate is right and the gene is dead, and the tool has no vocabulary to flag it. The output GFF inherits the reference's `gene`/`CDS` feature types verbatim. The "it mapped, ship it" culture is how a lifted GFF acquires the social status of a validated annotation while no one ever re-derived a model from sequence. Treat every lifted annotation as a hypothesis until target evidence (intact ORF, identity distribution, BUSCO, RNA-seq) has touched it.
 2. **Transfer is reference-biased: it can only reproduce what the reference annotated.** Lineage-specific genes, target-specific expansions, novel isoforms, and orphan genes are *structurally invisible* - the new assembly's actual novelty (the reason it is interesting) is exactly what transfer cannot see. Always pair transfer with de novo + evidence; TOGA can call gene *loss* but is constitutionally incapable of calling gene *gain*.
 3. **Read and classify the unmapped file - it is the most information-rich output.** liftOver writes failures to a side file, exits 0, and prints a clean shorter GFF with no visual tell; entire gene families can vanish silently. "Deleted in new" vs "Split in new" vs "Duplicated in new" are biologically distinct diagnoses (chain gap / rearrangement breakpoint / segmental duplication or gene family).
+
+## Scope: One Assembly Here, Many Genomes in Comparative Genomics
+
+| Situation | Component |
+|-----------|-----------|
+| A new assembly of a species that has a reference annotation; a build update; one related species | this component |
+| A clade of tens to hundreds of genomes, orthology and gene-loss calls at scale, a whole-genome-alignment chain already built | `comparative-genomics/comparative-annotation-projection` (TOGA, CESAR 2.0, CAT) |
+
+The split is by the number of target genomes, not by tool: Liftoff and TOGA appear in both. For one target, read the decision tree below; once the question is "which genes are lost across these genomes", move to the comparative component, which assumes a whole-genome alignment.
 
 ## Two Paradigms
 
@@ -172,6 +184,7 @@ Also: read and **classify** the unmapped file (not just count it); run BUSCO on 
 
 - eukaryotic-gene-prediction - De novo annotation; the complement that captures target-specific genes
 - annotation-qc - BUSCO on the lifted set and gene-structure integrity checks
+- comparative-genomics/comparative-annotation-projection - Many-genome projection with TOGA, CESAR and CAT and gene-loss classification
 - comparative-genomics/ortholog-inference - Orthology relationships across species
 - comparative-genomics/synteny-analysis - Synteny context that validates or refutes a transfer
 - genome-intervals/gtf-gff-handling - Parse and manipulate transferred annotations
