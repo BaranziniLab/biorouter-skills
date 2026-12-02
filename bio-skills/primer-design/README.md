@@ -14,6 +14,8 @@ Design, validate, and specificity-check PCR and qPCR primers with primer3-py. Th
 | primer-validation | Validate chosen oligos for hairpins, self-/cross-dimers, and 3'-end stability at reaction conditions |
 | primer-specificity | Confirm a primer pair amplifies only the target genome-wide via pair-aware in-silico PCR |
 | qpcr-primers | Co-design qPCR primers and TaqMan/molecular-beacon probes for a valid quantitative assay |
+| multiplex-amplicon-panels | Multiplex pools and tiled amplicon schemes with pool assignment, dimer checks and dropout prediction |
+| overlap-assembly-design | Primers and fragment maps for Gibson, NEBuilder and overlap-extension assembly with overlap checks |
 
 ## Method Selection
 
@@ -33,6 +35,8 @@ Design, validate, and specificity-check PCR and qPCR primers with primer3-py. Th
 - "Check whether these primers amplify anything besides my target in the human genome"
 - "Design a TaqMan qPCR assay with a probe Tm 8-10 C above the primers"
 - "Make exon-spanning primers that will not amplify genomic DNA"
+- "Design a tiled two-pool amplicon scheme for this reference and flag primers likely to dimerise"
+- "Design the primers to join these three fragments and the linearised vector by overlap assembly"
 
 ## Requirements
 

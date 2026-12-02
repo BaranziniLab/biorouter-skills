@@ -12,7 +12,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 |---|---|---|---|---|---|---|
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `genome-annotation` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: genome-annotation at d91ed3d, as this item's README.md, annotation-qc/SKILL.md, annotation-qc/examples/busco_genome_vs_proteome.sh and 28 more files | `README.md`, `annotation-qc/SKILL.md`, `annotation-qc/examples/busco_genome_vs_proteome.sh`, `annotation-qc/examples/gene_set_sanity.py`, `annotation-qc/usage-guide.md`, `annotation-transfer/SKILL.md`, `annotation-transfer/examples/compare_annotations.py`, `annotation-transfer/examples/liftoff_transfer.sh`, `annotation-transfer/examples/miniprot_crossspecies.sh`, `annotation-transfer/usage-guide.md`, `eukaryotic-gene-prediction/SKILL.md`, `eukaryotic-gene-prediction/examples/braker3_pipeline.sh`, `eukaryotic-gene-prediction/examples/galba_protein_only.sh`, `eukaryotic-gene-prediction/usage-guide.md`, `functional-annotation/SKILL.md`, `functional-annotation/examples/functional_annotation.sh`, `functional-annotation/examples/merge_annotations.py`, `functional-annotation/usage-guide.md`, `ncrna-annotation/SKILL.md`, `ncrna-annotation/examples/ncrna_annotation.sh`, `ncrna-annotation/examples/parse_ncrna.py`, `ncrna-annotation/usage-guide.md`, `prokaryotic-annotation/SKILL.md`, `prokaryotic-annotation/examples/bakta_annotation.sh`, `prokaryotic-annotation/examples/parse_annotation.py`, `prokaryotic-annotation/usage-guide.md`, `repeat-annotation/SKILL.md`, `repeat-annotation/examples/repeat_annotation.sh`, `repeat-annotation/examples/repeat_stats.py`, `repeat-annotation/examples/te_expression.py`, `repeat-annotation/usage-guide.md` |  |
 
-Changes for Biorouter: Packaging only: front matter rewritten for Biorouter. Version 1.1.1: scope section and description record the one-assembly versus many-genomes split.
+Changes for Biorouter: Packaging only: front matter rewritten for Biorouter. Version 1.1.1: scope section and description record the one-assembly versus many-genomes split. Version 1.2.0 adds the bgc-and-defence-systems component written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -87,6 +87,18 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:genome-annotation/repeat-annotation`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### bgc-and-defence-systems (`genome-annotation-bgc-and-defence-systems`)
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
+
+Original work of the Baranzini Lab.
+
+Licence: Apache-2.0. Status: active.
+
+Files written for Biorouter in this component:
+
+- `bgc-and-defence-systems/SKILL.md`: written for Biorouter on 2026-12-01: antiSMASH, BiG-SCAPE, DefenseFinder and PADLOC use, with contig-edge and completeness rules. In-house, Apache-2.0.
 
 ## Contributors
 

@@ -17,6 +17,7 @@ Detection, quantification, differential analysis, and visualisation of RNA modif
 | m6anet-analysis | ONT direct-RNA m6A calling with m6Anet, xPore, Nanocompore, ELIGOS, and Dorado native modification calling; per-site vs per-read interpretation; DRACH-only constraint |
 | modification-visualization | Guitar metagene (stop-codon enrichment QC anchor), peak-centred heatmaps, IP/Input paired browser tracks (pyGenomeTracks / ggcoverage), DRACH sequence logos, 5'UTR / CDS / 3'UTR stacked bars |
 | epitranscriptomics-pipeline | MeRIP-seq FASTQ to differential m6A peaks: NO dedup for non-UMI (duplicates are signal), IP-vs-Input enrichment, exomePeak2 four-BAM differential, DRACH set-level sanity, Guitar stop-codon go/no-go |
+| rna-editing-and-nanopore-modifications | A-to-I editing from RNA-seq and non-m6A nanopore modifications, with the controls each needs |
 
 ## Example Prompts
 
@@ -27,6 +28,7 @@ Detection, quantification, differential analysis, and visualisation of RNA modif
 - "Compare m6A between WT and METTL3-KO with xPore Bayesian diffmod on ONT direct-RNA data"
 - "Render the canonical Guitar metagene plot confirming stop-codon enrichment; pair with the 5'UTR / CDS / 3'UTR stacked bar; render a DRACH sequence logo from peak centres"
 - "Build a pyGenomeTracks browser figure of paired IP / Input / log2 IP-over-Input tracks at the METTL3 locus"
+- "Call A-to-I editing sites from my RNA-seq with matched DNA and report the share in Alu repeats"
 
 ## Requirements
 

@@ -18,7 +18,7 @@ qc_checkpoints:
   - after_da: "Consensus of >=2 CoDA tools on unrarefied counts; tools named"
 user-invocable: false
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: miCLIP2
 user-invocable: false
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "adapted"
   credit: "Adapted from bioSkills by GPTomics (MIT)."
