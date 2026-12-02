@@ -14,20 +14,20 @@ Commands:
 
 A record is {"title": ..., "year": ..., "doi": ..., "pmid": ..., "status": "kept|rejected|pending",
 "reason": ..., "source": ...}. Duplicates are found in this order: DOI, PMID, then a
-normalised title with a similarity of 0.85 or more. A title match is reported as such so a
-person can look at it, and two records more than one year apart are never treated as the same paper by title alone. Standard library only. This file is written for Biorouter; its dedup order and the 0.85
-threshold follow the ToolUniverse literature sweep (Apache-2.0, see LICENSE-UPSTREAM).
+normalised title that is exactly equal. Title matches are reported so a person can look at
+them, and two records more than one year apart are never treated as the same paper by title
+alone. The order is DOI, PMID, then exact normalised title; fuzzy title similarity is not a
+deduplication key because related papers can have near-identical titles. Standard library
+only. This file is written for Biorouter.
 """
 from __future__ import annotations
 
 import argparse
-import difflib
 import json
 import re
 import sys
 from pathlib import Path
 
-TITLE_THRESHOLD = 0.85
 STATUSES = {"kept", "rejected", "pending"}
 
 
@@ -72,7 +72,7 @@ def find_duplicate(rec: dict, existing: list[dict]) -> tuple[dict, str] | None:
         other = norm_title(old.get("title", ""))
         if not other:
             continue
-        if difflib.SequenceMatcher(None, title, other).ratio() >= TITLE_THRESHOLD:
+        if title == other:
             y1, y2 = rec.get("year"), old.get("year")
             if y1 and y2 and abs(int(y1) - int(y2)) > 1:
                 continue

@@ -82,7 +82,7 @@ echo '{"title": "...", "year": 2021, "doi": "10.xxxx/...", "status": "kept", "so
 ```
 
 - **Log every query** with its source, date and hit count, including the ones that found nothing.
-- **Deduplicate** by DOI, then PMID, then a normalised title with similarity of 0.85 or more. The ledger reports which rule matched; look at title matches before trusting them.
+- **Deduplicate** in this order: DOI, PMID, then exact normalized title. Punctuation and case are ignored for title comparison, but fuzzy title similarity is not enough to discard a record because distinct studies can have near-identical titles. The ledger reports which rule matched; inspect title matches before trusting them.
 - **Keep the rejects** with a one-line reason, so a rejected paper is not read again and the screen can be explained.
 - Screen with a short rubric written before reading: topical match (0 to 3: explicit, adjacent, tangential, irrelevant), whether it reports the data or method the purpose needs, and the source type (peer-reviewed, preprint, review, guideline, dataset). Write the rubric into the log. Judge from the abstract at least; judge a paper you cannot read by its title alone and say so.
 

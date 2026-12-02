@@ -88,6 +88,8 @@ class Ledger(unittest.TestCase):
         self.assertIn("matched-by=pmid", r.stdout)
         r = self.add({"title": "Invented effects of zebrafish gill remodeling", "year": 2022})
         self.assertIn("matched-by=title", r.stdout)
+        r = self.add({"title": "Invented effects of zebrafish gill remodeling!", "year": 2022})
+        self.assertIn("matched-by=title", r.stdout, "punctuation-only differences normalize to the same title")
         r = self.add({"title": "Invented effects of zebrafish gill remodelling", "year": 2015})
         self.assertEqual(r.stdout.strip(), "added", "a title match more than a year apart is a different paper")
         r = self.add({"title": "A rejected invented paper on lichens", "status": "rejected", "reason": "wrong organism"})
@@ -98,6 +100,11 @@ class Ledger(unittest.TestCase):
         r = run("lit_ledger.py", "summary", self.ledger)
         self.assertIn("total=3", r.stdout)
         self.assertIn("rejected=1", r.stdout)
+
+    def test_near_matching_research_titles_remain_new(self):
+        self.add({"title": "Invented effects of warming on coastal kelp growth under low light", "year": 2024})
+        r = self.add({"title": "Invented effects of warming on coastal kelp growth under high light", "year": 2024})
+        self.assertEqual(r.stdout.strip(), "added", "distinct study conditions make this a new paper despite similar titles")
 
     def test_rejection_needs_a_reason(self):
         r = self.add({"title": "Invented paper without a reason", "status": "rejected"})
