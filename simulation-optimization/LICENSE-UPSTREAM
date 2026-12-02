@@ -44,6 +44,8 @@ unchanged unless a line below says otherwise. Files listed as excluded were not 
   limit on sending data off the machine. scripts/sweep_loop.py is new code written for this
   skill and shares no code with the source.
 
+Changes: Version 1.1.1 rewords the source-change note at the top of 2 reference guides; no upstream text changes.
+
 - references/simpy.md and references/simpy/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/simpy
   Licence: MIT

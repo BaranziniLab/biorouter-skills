@@ -4,7 +4,7 @@ description: Run a systematic, scoping or rapid review and meta-analysis end to 
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/literature-review); Aperivue/medsci-skills@7e9d133dd0216c29b0e030729e3719c3db5e0973 (skills/meta-analysis); choxos/BiostatAgent@a55c0591107181cdac9ce78813dc0abac3281caa (plugins/r-tidy-modeling/skills/meta-analysis, plugins/bayesian-modeling/skills/meta-analysis)"
   credit: "Adapted from medsci-skills by Aperivue (MIT) and 2 more."

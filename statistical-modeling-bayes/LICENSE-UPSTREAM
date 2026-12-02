@@ -16,6 +16,9 @@ additions" at the end of this file. They are adapted from the sources named ther
 rewritten for Biorouter; the reporting guide and the two scripts under scripts/n_of_1/
 stay closest to their sources, and each says what changed in its own header.
 
+Changes: Version 1.2.0 also rewords the source-change note at the top of 4 reference guides;
+no upstream text changes.
+
 - references/statistical-analysis.md and references/statistical-analysis/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/statistical-analysis
   Licence: MIT

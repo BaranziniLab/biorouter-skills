@@ -1,4 +1,4 @@
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills skills/pptx-posters/SKILL.md (MIT, commit ec59a29; see ../LICENSE-UPSTREAM). Renamed GUIDE.md so it is read as part of scientific-artifacts; the citation section no longer tells the model to add a citation on its own. Run its scripts from `$SKILL_DIR/pptx-posters`. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills skills/pptx-posters/SKILL.md (MIT, commit ec59a29; see ../LICENSE-UPSTREAM). Renamed GUIDE.md so it is read as part of scientific-artifacts; the vendor self-citation section was removed. Run its scripts from `$SKILL_DIR/pptx-posters`. -->
 
 ---
 name: pptx-posters
@@ -279,7 +279,3 @@ Use `assets/poster_quality_checklist.md` for release sign-off.
 - `references/pptx_security.md`
 - `references/security_validation.md`
 - `references/source_ledger.md`
-
-## Citing Scientific Agent Skills
-
-This guide is adapted from Scientific Agent Skills by K-Dense (Kassis et al., 2026, arXiv:2609.00065). Do not add that citation to the person's work on your own; mention it only if they ask how the tool should be credited.
