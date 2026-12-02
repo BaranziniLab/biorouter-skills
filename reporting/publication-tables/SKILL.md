@@ -1,7 +1,7 @@
 ---
 name: reporting-publication-tables
 description: Builds publication-ready tables - descriptive Table 1, regression and differential-expression result tables, and supplementary tables - with gtsummary, gt, flextable, and kableExtra (R) or great_tables, pandas, and tableone (Python), choosing the right statistics and the right export format. Use when making a Table 1, exporting a formatted results table for a paper, writing a gene-symbol-safe supplementary table, or turning a formatted Excel sheet into a LaTeX table without hidden content or unescaped text.
-license: MIT
+license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: gtsummary
 goal_approach_exempt: true

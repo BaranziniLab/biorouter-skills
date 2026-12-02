@@ -1,7 +1,7 @@
 ---
 name: chipseq-allele-specific-binding
 description: "Detects allele-specific signal from heterozygous variants in ChIP-seq and CUT&RUN (TF or histone binding), ATAC-seq (accessibility and caQTL) and RNA-seq (allele-specific expression) using WASP (reference-bias filter; mandatory upstream), GATK ASEReadCounter, RASQUAL (joint QTL and bias-corrected testing), BaalChIP (beta-binomial with copy-number-aware overdispersion) and AlleleSeq (personalized diploid genome). Handles imprinted loci, X-inactivation, cancer copy-number imbalance and RNA editing. This is the single shared allele-specific regulatory component: the ATAC workflow is in references/allele-specific-accessibility.md and the RNA workflow in references/rna-allele-specific-expression.md. Use when identifying variants with allelic effects on binding, accessibility or expression, fine-mapping regulatory variants, or validating deep-learning variant predictions."
-license: MIT
+license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: WASP
 user-invocable: false
