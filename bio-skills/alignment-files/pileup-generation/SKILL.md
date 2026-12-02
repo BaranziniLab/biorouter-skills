@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: samtools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -374,6 +374,6 @@ pileup_text('input.bam', 'reference.fa', 'chr1', 1000000, 1000100)
 - alignment-filtering - Filter BAM before pileup
 - reference-operations - Index reference for pileup; M5 cross-check
 - bam-statistics - mosdepth, depth tool selection
-- variant-calling/variant-calling - Full variant calling workflows
-- variant-calling/vcf-basics - VCF/BCF I/O
+- variant-calling/variant-calling-germline-calling - Full variant calling workflows
+- variant-calling/variant-calling-vcf-basics - VCF/BCF I/O
 - variant-calling/joint-calling - Multi-sample joint calling

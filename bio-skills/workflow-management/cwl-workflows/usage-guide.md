@@ -79,4 +79,4 @@ Tell your AI agent what you want to do:
 - workflow-management/wdl-workflows - Alternative portable language for the Terra/GATK ecosystem
 - workflow-management/nextflow-pipelines - Reactive-dataflow alternative with the nf-core community catalog
 - workflow-management/snakemake-workflows - Python/file-pattern alternative for single-lab HPC
-- workflows/fastq-to-variants - An end-to-end variant-calling pipeline that a CWL workflow can orchestrate
+- variant-calling/variant-calling-pipeline - An end-to-end variant-calling pipeline that a CWL workflow can orchestrate

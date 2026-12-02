@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: esm
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   source: "Biorouter original"
 ---
 

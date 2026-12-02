@@ -72,4 +72,4 @@ Entrez.api_key = 'optional_api_key'  # raises rate to 10 req/sec
 - entrez-link - Cross-database navigation via ELink
 - batch-downloads - History-server pipelines for large fetches
 - ncbi-datasets-cli - Modern CLI for genome and gene metadata
-- sequence-io/read-sequences - Parse downloaded FASTA/GenBank locally
+- sequence-io/sequence-io-read-sequences - Parse downloaded FASTA/GenBank locally

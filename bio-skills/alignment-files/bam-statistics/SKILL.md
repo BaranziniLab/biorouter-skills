@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: samtools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -427,4 +427,4 @@ A 99% flagstat mapping rate does NOT mean the data is usable. Common false-posit
 - alignment-validation - Insert size by library, contamination, sample-swap detection
 - duplicate-handling - Library-aware duplicate rate expectations
 - alignment-filtering - Filter before stats
-- sequence-io/sequence-statistics - FASTA/FASTQ statistics
+- sequence-io/sequence-io-sequence-statistics - FASTA/FASTQ statistics

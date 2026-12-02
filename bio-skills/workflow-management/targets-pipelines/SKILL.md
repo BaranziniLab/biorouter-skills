@@ -6,7 +6,7 @@ tool_type: r
 primary_tool: targets
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "jsperger/llm-r-skills@7a10126"
   upstream_path: "skills/targets-pipelines"
   upstream_licence: "MIT"

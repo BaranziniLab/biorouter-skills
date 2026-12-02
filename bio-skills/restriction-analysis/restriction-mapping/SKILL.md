@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: Bio.Restriction
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -158,7 +158,7 @@ assert sum(frags) == len(record.seq)             # the circle must be fully acco
 - fragment-analysis - Fragment sizes and gel interpretation behind classical mapping
 - enzyme-selection - Choose informative enzymes for a map
 - data-visualization/genome-tracks - Richer graphical layouts for annotated maps
-- sequence-io/read-sequences - Load FASTA or GenBank input
+- sequence-io/sequence-io-read-sequences - Load FASTA or GenBank input
 
 ## References
 

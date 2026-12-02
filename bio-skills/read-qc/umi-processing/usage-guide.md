@@ -67,4 +67,4 @@ read-qc/fastp-workflow - UMI extraction folded into preprocessing
 read-qc/rnaseq-qc - Why non-UMI bulk RNA-seq must NOT be deduplicated
 alignment-files/duplicate-handling - Coordinate dedup for non-UMI DNA
 single-cell/preprocessing - scRNA-seq UMI matrices and downstream
-liquid-biopsy/ctdna-mutation-detection - Duplex consensus for rare-variant detection
+liquid-biopsy/liquid-biopsy-ctdna-mutation-detection - Duplex consensus for rare-variant detection

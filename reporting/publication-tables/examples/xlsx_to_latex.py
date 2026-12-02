@@ -20,6 +20,7 @@ import argparse
 import re
 import sys
 import zipfile
+from decimal import Decimal, ROUND_HALF_UP
 import xml.etree.ElementTree as ET
 
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
@@ -146,7 +147,11 @@ def format_number(cell):
         raise Refusal(f"cell {cell['ref']} uses the number format {fmt!r}, which this script does not render; "
                       "change it to General, fixed decimals, thousands separator or percent")
     decimals = len(m.group(3) or "")
-    scaled = value * 100 if m.group(4) else value
+    # Excel works on the 15 significant digits it stores and rounds a tie away from zero, so 2.675 shows as 2.68.
+    # Python's binary float formatting would give 2.67, so round the decimal text instead.
+    exact = Decimal(f"{value:.15g}")
+    scaled = exact * 100 if m.group(4) else exact
+    scaled = scaled.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
     out = f"{scaled:,.{decimals}f}" if m.group(1) else f"{scaled:.{decimals}f}"
     return out + (r"\%" if m.group(4) else "")
 

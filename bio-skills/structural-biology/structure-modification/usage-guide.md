@@ -85,4 +85,4 @@ Tell your AI agent what you want to do:
 - structure-navigation - Walk chains/residues/atoms and the SMCRA id tuple
 - geometric-analysis - Superimpose structures and read back the row-convention rotation
 - interface-analysis - Analyze interfaces after generating the biological assembly
-- sequence-manipulation/seq-objects - Generate sequences from modified structures
+- sequence-manipulation/sequence-manipulation-seq-objects - Generate sequences from modified structures

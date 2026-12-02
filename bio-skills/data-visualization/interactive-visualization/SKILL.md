@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: plotly
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
@@ -264,7 +264,7 @@ htmlwidgets is the R answer to plotly's JavaScript wrapping — many specialized
 
 ## Related Skills
 
-- reporting/quarto-reports - Embed interactive HTML in scientific reports
+- reporting/quarto-authoring - Embed interactive HTML in scientific reports
 - reporting/rmarkdown-reports - htmlwidgets in Rmd
 - ggplot-visualization (core skill) - ggplot input for ggplotly
 - data-visualization/dimensionality-reduction-plots - Interactive UMAP/PCA exploration

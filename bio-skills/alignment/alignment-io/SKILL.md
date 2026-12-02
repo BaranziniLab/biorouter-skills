@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: Bio.AlignIO
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -437,7 +437,7 @@ Align.write(alignment, 'output.fasta', 'fasta')
 - alignment/msa-statistics - Calculate conservation and identity
 - alignment/structural-alignment - Foldseek/TM-align outputs and Foldmason `result_aa.fa` / `result_3di.fa` MSAs (FASTA-loadable; the per-column LDDT report is HTML, not BioPython-parseable)
 - alignment/alignment-trimming - Pre-format trimming with column-mapping retention
-- sequence-io/format-conversion - Convert sequence (non-alignment) formats
+- sequence-io/sequence-io-format-conversion - Convert sequence (non-alignment) formats
 
 ## References
 

@@ -7,7 +7,7 @@ primary_tool: Bio.PDB
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -215,7 +215,7 @@ structure = cif_parser.get_structure('protein', 'protein.cif')
 - geometric-analysis - Distances, angles, RMSD, SASA once heterogeneity is resolved
 - structure-modification - Strip waters/hetero, edit coordinates and B-factors safely
 - interface-analysis - Requires the biological assembly, not the deposited asymmetric unit
-- sequence-manipulation/seq-objects - Work with the extracted Seq objects
+- sequence-manipulation/sequence-manipulation-seq-objects - Work with the extracted Seq objects
 - alignment/msa-parsing - Map SEQRES/ATOM sequences onto alignment columns
 - database-access/uniprot-access - Fetch the canonical sequence for SIFTS-based mapping
 

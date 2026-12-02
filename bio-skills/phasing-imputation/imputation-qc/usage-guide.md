@@ -60,7 +60,7 @@ Tell your AI agent what you want to do:
 - genotype-imputation - Produces the dosages and the quality field this skill filters
 - haplotype-phasing - Switch-error benchmarking of the phasing that precedes imputation
 - reference-panels - Panel ancestry mismatch, which the quality metric cannot detect
-- variant-calling/vcf-statistics - Generic VCF INFO/FORMAT field parsing
+- variant-calling/variant-calling-vcf-statistics - Generic VCF INFO/FORMAT field parsing
 - population-genetics/association-testing - Consumes the filtered dosages
 - long-read-sequencing/haplotype-phasing - Read-backed phasing switch QC
 - workflows/gwas-pipeline - End-to-end QC -> phase -> impute -> associate

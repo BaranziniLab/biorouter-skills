@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: Bio.Align
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -389,7 +389,7 @@ Other failure modes:
 - alignment/msa-statistics - Calculate identity, similarity metrics
 - alignment/structural-alignment - Twilight-zone alternative when sequence signal fails (Foldseek, TM-align, pLM aligners)
 - alignment/alignment-trimming - Remove unreliable columns post-alignment
-- sequence-manipulation/motif-search - Pattern matching in sequences
+- sequence-manipulation/sequence-manipulation-motif-search - Pattern matching in sequences
 
 ## References
 

@@ -69,5 +69,5 @@ No API key required for remote BLAST; one search at a time is the polite cap.
 - local-blast - Local BLAST+ for >50 sequences or custom databases
 - remote-homology - PSI-BLAST, jackhmmer, HHblits, MMseqs2, DIAMOND, Foldseek for distant homology
 - ortholog-inference - RBH, OrthoFinder, OMA for orthology calls
-- sequence-io/read-sequences - Load query FASTA files
+- sequence-io/sequence-io-read-sequences - Load query FASTA files
 - entrez-fetch - Fetch full GenBank records for top hits

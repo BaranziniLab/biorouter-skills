@@ -7,7 +7,7 @@ primary_tool: Bio.PDB
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -351,7 +351,7 @@ io.save('merged.pdb')
 - geometric-analysis - Superimpose structures and read back the row-convention rotation
 - interface-analysis - Analyze interfaces after generating the biological assembly
 - structure-preparation - Add hydrogens, protonation states, and missing atoms (this skill only removes/edits)
-- sequence-manipulation/seq-objects - Generate sequences from modified structures
+- sequence-manipulation/sequence-manipulation-seq-objects - Generate sequences from modified structures
 
 ## References
 

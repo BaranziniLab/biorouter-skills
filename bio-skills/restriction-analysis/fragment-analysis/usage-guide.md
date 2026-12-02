@@ -132,4 +132,4 @@ for pred in predicted:
 - restriction-sites - Find the cut positions
 - restriction-mapping - Order sites and compute distances
 - enzyme-selection - Choose enzymes for a resolvable, diagnostic pattern
-- sequence-manipulation/seq-objects - Work with the fragment Seq objects
+- sequence-manipulation/sequence-manipulation-seq-objects - Work with the fragment Seq objects

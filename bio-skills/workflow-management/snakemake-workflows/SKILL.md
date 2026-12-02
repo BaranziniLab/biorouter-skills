@@ -7,7 +7,7 @@ primary_tool: Snakemake
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
@@ -250,7 +250,7 @@ rule all:
 
 - workflow-management/nextflow-pipelines - The reactive-dataflow alternative; author here when the DAG must emerge from runtime data
 - workflow-management/nf-core-pipelines - Run a curated community Nextflow pipeline instead of authoring from scratch
-- workflows/rnaseq-to-de - End-to-end RNA-seq-to-differential-expression pipeline this engine can orchestrate
+- differential-expression/differential-expression-pipeline - End-to-end RNA-seq-to-differential-expression pipeline this engine can orchestrate
 - read-qc/quality-reports - The QC step a pipeline wraps as an early rule
 - read-alignment/bwa-alignment - The alignment tool invoked inside a Snakemake `shell:` rule
 

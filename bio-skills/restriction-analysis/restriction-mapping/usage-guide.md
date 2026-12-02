@@ -114,4 +114,4 @@ When the sequence is unknown, deduce order from fragment sizes: single digests g
 - fragment-analysis - Fragment sizes and gel interpretation behind classical mapping
 - enzyme-selection - Choose informative enzymes for a map
 - data-visualization/genome-tracks - Publication-quality annotated map figures
-- sequence-io/read-sequences - Load FASTA or GenBank input
+- sequence-io/sequence-io-read-sequences - Load FASTA or GenBank input

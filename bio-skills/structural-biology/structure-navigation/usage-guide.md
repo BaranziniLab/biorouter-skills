@@ -77,6 +77,6 @@ Structure (whole PDB/mmCIF entry)
 - geometric-analysis - Distances, angles, RMSD, SASA once heterogeneity is resolved
 - structure-modification - Strip waters/hetero, edit coordinates and B-factors safely
 - interface-analysis - Requires the biological assembly, not the deposited asymmetric unit
-- sequence-manipulation/seq-objects - Work with the extracted Seq objects
+- sequence-manipulation/sequence-manipulation-seq-objects - Work with the extracted Seq objects
 - alignment/msa-parsing - Map SEQRES/ATOM sequences onto alignment columns
 - database-access/uniprot-access - Fetch the canonical sequence for SIFTS-based mapping

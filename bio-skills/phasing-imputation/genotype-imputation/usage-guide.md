@@ -62,8 +62,8 @@ Tell your AI agent what you want to do:
 - haplotype-phasing - Pre-phasing the target (required by Minimac4 and IMPUTE5)
 - reference-panels - Select and prepare the panel and align build/strand
 - imputation-qc - Filter by DR2/R2/INFO and MAF; the metric is an estimate, not truth
-- variant-calling/vcf-basics - Genotype likelihoods (PL/GL) for low-coverage imputation
-- variant-calling/variant-normalization - Split multiallelics before imputation
+- variant-calling/variant-calling-vcf-basics - Genotype likelihoods (PL/GL) for low-coverage imputation
+- variant-calling/variant-calling-normalization - Split multiallelics before imputation
 - population-genetics/association-testing - GWAS test on the imputed dosages
-- clinical-databases/polygenic-risk - Polygenic scores from imputed dosages
+- population-genetics/polygenic-risk - Polygenic scores from imputed dosages
 - workflows/gwas-pipeline - End-to-end QC -> phase -> impute -> associate

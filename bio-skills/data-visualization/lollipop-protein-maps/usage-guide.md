@@ -75,7 +75,7 @@ Tell your AI agent what you want to do:
 ## Related Skills
 
 - data-visualization/oncoprint-mutation-matrices - Cohort mutation matrix
-- variant-calling/variant-annotation - HGVSp annotation upstream
+- variant-calling/variant-calling-annotation - HGVSp annotation upstream
 - clinical-databases/variant-prioritization - Filter to driver candidates
 - data-visualization/color-palettes - Variant-class palettes
 - structural-biology/structure-navigation - 3D protein structure for hotspot interpretation

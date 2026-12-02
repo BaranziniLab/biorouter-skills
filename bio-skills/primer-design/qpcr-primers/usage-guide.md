@@ -62,5 +62,5 @@ Tell your AI agent what you want to do:
 - primer-basics - Design fundamentals, Tm matching, and the constraint model
 - primer-validation - Dimers/hairpins of primers and probe at reaction conditions
 - primer-specificity - Genome/pseudogene specificity and gDNA exclusion checking
-- sequence-manipulation/transcription-translation - Work with cDNA and reading frames
+- sequence-manipulation/sequence-manipulation-transcription-translation - Work with cDNA and reading frames
 - differential-expression/deseq2-basics - Downstream analysis qPCR validates against

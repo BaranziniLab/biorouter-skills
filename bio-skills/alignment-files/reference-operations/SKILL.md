@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: samtools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -375,7 +375,7 @@ minimap2 -a reference.fa consensus.fa > comparison.sam
 - alignment-indexing - faidx for reference access
 - alignment-validation - BAM-vs-reference M5 cross-validation
 - pileup-generation - Pileup for consensus building
-- variant-calling/vcf-basics - VCF I/O for `bcftools consensus`
-- variant-calling/consensus-sequences - Consensus from VCF (different operation)
+- variant-calling/variant-calling-vcf-basics - VCF I/O for `bcftools consensus`
+- variant-calling/variant-calling-consensus-sequences - Consensus from VCF (different operation)
 - read-alignment/bwa-alignment - BWA index preparation
-- sequence-io/read-sequences - Parse FASTA with Biopython
+- sequence-io/sequence-io-read-sequences - Parse FASTA with Biopython

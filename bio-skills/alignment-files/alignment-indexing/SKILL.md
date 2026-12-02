@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: samtools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -313,4 +313,4 @@ UCSC convention uses `chr1`/`chrM`; Ensembl/NCBI uses `1`/`MT`. The two are not 
 - alignment-sorting - Sort BAM files (required before indexing)
 - alignment-filtering - Filter by regions using index
 - bam-statistics - Use idxstats for quick counts
-- sequence-io/read-sequences - Index FASTA with SeqIO.index_db()
+- sequence-io/sequence-io-read-sequences - Index FASTA with SeqIO.index_db()

@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: Bio.Restriction
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -182,7 +182,7 @@ for record in SeqIO.parse('sequences.fasta', 'fasta'):
 - enzyme-selection - Choose enzymes by cut frequency, overhang, methylation sensitivity, or compatible ends
 - fragment-analysis - Turn cut positions into fragment sizes and gel patterns
 - golden-gate-assembly - Screen a part for internal Type IIS sites before scarless assembly
-- sequence-io/read-sequences - Load the FASTA or GenBank sequence to search
+- sequence-io/sequence-io-read-sequences - Load the FASTA or GenBank sequence to search
 
 ## References
 

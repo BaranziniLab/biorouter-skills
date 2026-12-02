@@ -75,5 +75,5 @@ Tell your AI agent what you want to do:
 - primer-specificity - Confirm the pair amplifies only the target genome-wide
 - qpcr-primers - Design qPCR primers and hydrolysis/molecular-beacon probes
 - database-access/entrez-fetch - Fetch the template sequence to design against
-- sequence-manipulation/seq-objects - Reverse-complement and extract subsequences
-- sequence-io/read-sequences - Read the target FASTA
+- sequence-manipulation/sequence-manipulation-seq-objects - Reverse-complement and extract subsequences
+- sequence-io/sequence-io-read-sequences - Read the target FASTA

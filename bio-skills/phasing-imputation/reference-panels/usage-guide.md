@@ -61,7 +61,7 @@ Tell your AI agent what you want to do:
 - haplotype-phasing - The phasing engine that consumes the panel
 - genotype-imputation - Impute untyped variants once the panel is prepared
 - imputation-qc - INFO/R2 quality metrics, which cannot detect ancestry mismatch
-- variant-calling/variant-normalization - Split multiallelics and left-align before harmonization
+- variant-calling/variant-calling-normalization - Split multiallelics and left-align before harmonization
 - population-genetics/population-structure - PCA to establish target ancestry
-- clinical-databases/hla-typing - Classical HLA-allele imputation with a dedicated panel
+- immunoinformatics/hla-typing - Classical HLA-allele imputation with a dedicated panel
 - workflows/gwas-pipeline - End-to-end QC -> phase -> impute -> associate

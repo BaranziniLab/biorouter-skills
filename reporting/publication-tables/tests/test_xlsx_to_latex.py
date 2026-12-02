@@ -97,6 +97,18 @@ class XlsxTest(unittest.TestCase):
             self.convert()
         self.assertIn("MRN", self.convert(screened=True))
 
+    def test_half_cases_round_as_excel_does(self):
+        def f(v, fmt):
+            return x.format_number({"num": v, "fmt": fmt, "ref": "A1"})
+        self.assertEqual(f(2.675, "0.00"), "2.68")
+        self.assertEqual(f(0.125, "0.00"), "0.13")
+        self.assertEqual(f(2.5, "0"), "3")
+        self.assertEqual(f(0.5, "0"), "1")
+        self.assertEqual(f(-2.5, "0"), "-3")
+        self.assertEqual(f(0.125, "0%"), r"13\%")
+        self.assertEqual(f(1234.565, "#,##0.00"), "1,234.57")
+        self.assertEqual(f(0.3, "0.00"), "0.30")
+
     def test_unsupported_number_format_refused(self):
         build(self.path, [("Results", "visible", sheet_xml([[s("A1", "a")], [n("A2", "1", 3)]]))])
         self.assertIn("1.000", self.convert())  # custom 0.000 is supported

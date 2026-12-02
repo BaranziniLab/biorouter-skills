@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: Bio.Align
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -434,7 +434,7 @@ The `AlignInfo.SummaryInfo` class is **deprecated** in recent Biopython versions
 - alignment/alignment-trimming - Column trimming before downstream statistics
 - alignment/structural-alignment - Twilight-zone alternative when sequence MSA is unreliable
 - phylogenetics/distance-calculations - Distance models and tree building from corrected distances
-- sequence-manipulation/sequence-properties - Sequence-level statistics
+- sequence-manipulation/sequence-manipulation-sequence-properties - Sequence-level statistics
 
 ## References
 

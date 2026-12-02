@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: ComplexHeatmap
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -277,5 +277,5 @@ Show the OncoPrint for visual transparency, but the per-gene-frequency *table* (
 - data-visualization/lollipop-protein-maps - Per-gene mutation maps on protein domains
 - data-visualization/color-palettes - Alteration-class palette selection
 - clinical-databases/variant-prioritization - Filter variants before OncoPrint
-- variant-calling/variant-annotation - Annotate consequences upstream
+- variant-calling/variant-calling-annotation - Annotate consequences upstream
 - copy-number/cnv-annotation - Integrate CNV calls into the oncoprint

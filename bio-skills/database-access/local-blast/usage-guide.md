@@ -75,5 +75,5 @@ For large workflows (>100,000 queries), consider DIAMOND or MMseqs2 instead -- 1
 - blast-searches - Remote BLAST against NCBI servers
 - remote-homology - PSI-BLAST, jackhmmer, HHblits, MMseqs2, DIAMOND, Foldseek
 - ortholog-inference - Principled orthology via RBH/OrthoFinder/OMA
-- sequence-io/read-sequences - Load FASTA inputs/outputs
+- sequence-io/sequence-io-read-sequences - Load FASTA inputs/outputs
 - batch-downloads - Download reference FASTA before makeblastdb

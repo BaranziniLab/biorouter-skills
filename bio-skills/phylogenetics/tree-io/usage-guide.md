@@ -60,4 +60,4 @@ Tell your AI agent what you want to do:
 - tree-visualization - ggtree and ETE consume the annotations preserved here
 - bayesian-inference - produces the BEAST/MrBayes annotated trees whose metadata must survive
 - divergence-dating - produces MCC trees with HPD intervals on node ages
-- sequence-io/read-sequences - taxon-name sanitization shares the whitespace and non-ASCII traps
+- sequence-io/sequence-io-read-sequences - taxon-name sanitization shares the whitespace and non-ASCII traps
