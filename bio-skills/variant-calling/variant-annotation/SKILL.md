@@ -1,12 +1,12 @@
 ---
 name: variant-annotation
-description: Annotates VCF variants with functional consequences, population frequencies, and pathogenicity scores using bcftools annotate/csq, Ensembl VEP, SnpEff, and ANNOVAR. Use when deciding which annotation engine and version to pin, which transcript set to report on (RefSeq vs Ensembl vs MANE Select/Plus Clinical, and why VEP --pick is dangerous clinically), how to reconcile HGVS 3'-shifting with VCF left-alignment, which consequence plus NMD status governs PVS1 eligibility, which single calibrated predictor to use for PP3/BP4 (REVEL, AlphaMissense, CADD, SpliceAI deltas), or how to read gnomAD v2/v3/v4 grpmax filtering allele frequency instead of one global AF cutoff. Not for ACMG combining rules or final classification (see variant-calling/clinical-interpretation).
+description: Annotates VCF variants with functional consequences, population frequencies, and pathogenicity scores using bcftools annotate/csq, Ensembl VEP, SnpEff, and ANNOVAR. Use when deciding which annotation engine and version to pin, which transcript set to report on (RefSeq vs Ensembl vs MANE Select/Plus Clinical, and why VEP --pick is dangerous clinically), how to reconcile HGVS 3'-shifting with VCF left-alignment, which consequence plus NMD status governs PVS1 eligibility, which single calibrated predictor to use for PP3/BP4 (REVEL, AlphaMissense, CADD, SpliceAI deltas), or how to read gnomAD v2/v3/v4 grpmax filtering allele frequency instead of one global AF cutoff. Not for ACMG combining rules or final classification (see clinical-databases/acmg-classification).
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: VEP
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -81,7 +81,7 @@ Anchor the vocabulary to Sequence Ontology (SO) terms (`missense_variant`, `stop
 
 Impact buckets are NOT evidence. SnpEff `HIGH/MODERATE/LOW/MODIFIER` and ANNOVAR `exonic;splicing` groupings are triage conveniences. `HIGH` lumps `stop_gained`, `frameshift`, and canonical splice together, but whether any of these earns PVS1 depends on NMD, exon location, and the gene's LOF mechanism -- none of which the bucket knows. Treating "HIGH impact" as "PVS1 met" is a classic error.
 
-**The NMD 50-nt / last-exon rule** governs PVS1 strength (Abou Tayoun 2018 *Hum Mutat* 39(11):1517-1524). A premature termination codon (PTC) more than ~50-55 nt upstream of the last exon-exon junction triggers nonsense-mediated decay -> no protein -> strong LOF. A PTC in the **last exon**, or within ~50 nt of the final junction (3' end of the penultimate exon), **escapes NMD** -- the truncated protein IS made, so full-strength PVS1 on the "NMD -> no protein" logic is unjustified (downgrade to PVS1_Strong/Moderate/Supporting depending on how much protein / which domains are lost). Single-exon genes have no junctions, so a nonsense variant escapes NMD by construction; PTCs near the start can reinitiate downstream. PVS1 also requires that LOF is the established disease mechanism -- a null allele in a gain-of-function/dominant-negative gene must NOT fire PVS1. The ACMG combining lives in variant-calling/clinical-interpretation; this skill supplies the consequence + NMD inputs it needs.
+**The NMD 50-nt / last-exon rule** governs PVS1 strength (Abou Tayoun 2018 *Hum Mutat* 39(11):1517-1524). A premature termination codon (PTC) more than ~50-55 nt upstream of the last exon-exon junction triggers nonsense-mediated decay -> no protein -> strong LOF. A PTC in the **last exon**, or within ~50 nt of the final junction (3' end of the penultimate exon), **escapes NMD** -- the truncated protein IS made, so full-strength PVS1 on the "NMD -> no protein" logic is unjustified (downgrade to PVS1_Strong/Moderate/Supporting depending on how much protein / which domains are lost). Single-exon genes have no junctions, so a nonsense variant escapes NMD by construction; PTCs near the start can reinitiate downstream. PVS1 also requires that LOF is the established disease mechanism -- a null allele in a gain-of-function/dominant-negative gene must NOT fire PVS1. The ACMG combining lives in clinical-databases/acmg-classification; this skill supplies the consequence + NMD inputs it needs.
 
 ## Annotation engines: run commands
 
@@ -173,7 +173,7 @@ gnomAD version + build is itself a trap. v2.1.1 is 141,456 individuals (125,748 
 
 A single global AF cutoff ("AF > 1% -> benign") is wrong in both directions. The maximum credible population AF for a truly pathogenic allele is per-disease -- it depends on prevalence, allelic and genetic heterogeneity, inheritance, and penetrance (Whiffin 2017 *Genet Med* 19(10):1151-1158). Use the **filtering allele frequency (FAF)**: the lower bound of the 95% CI of the **grpmax** AF (the highest AF among genetic-ancestry groups, formerly "popmax"; v4 fields `grpmax`, `AF_grpmax`, `fafmax_faf95_max`, and the joint exome+genome VCF tag `fafmax_faf95_max_joint`). Global AF dilutes a variant common in one ancestry across the whole cohort; grpmax exposes it. Apply BA1/BS1 when FAF exceeds the disease's maximum credible AF -- too-lenient a global line benignizes nothing for ultra-rare high-penetrance disease, and too-strict a global line wrongly benignizes founder alleles that reach several percent in one ancestry.
 
-**"In gnomAD therefore benign" is a fallacy.** Documented exceptions: recessive disease (healthy carriers -> pathogenic alleles present at carrier frequency, e.g. CFTR p.Phe508del); late-onset/reduced-penetrance disease (gnomAD adults can be pre-symptomatic carriers of adult-onset cancer/cardiomyopathy/neurodegeneration alleles, e.g. BRCA/Lynch); somatic/clonal-hematopoiesis contamination (low-AF calls in DNMT3A/TET2 can be somatic, not germline). Ancestry sampling is uneven, so "absent" is much weaker evidence for an under-represented ancestry than for a well-sampled one. The full BA1/BS1/PM2 combining lives in variant-calling/clinical-interpretation.
+**"In gnomAD therefore benign" is a fallacy.** Documented exceptions: recessive disease (healthy carriers -> pathogenic alleles present at carrier frequency, e.g. CFTR p.Phe508del); late-onset/reduced-penetrance disease (gnomAD adults can be pre-symptomatic carriers of adult-onset cancer/cardiomyopathy/neurodegeneration alleles, e.g. BRCA/Lynch); somatic/clonal-hematopoiesis contamination (low-AF calls in DNMT3A/TET2 can be somatic, not germline). Ancestry sampling is uneven, so "absent" is much weaker evidence for an under-represented ancestry than for a well-sampled one. The full BA1/BS1/PM2 combining lives in clinical-databases/acmg-classification.
 
 ## Python: parse an annotated VCF
 
@@ -243,7 +243,7 @@ bcftools view -i 'INFO/CSQ~"HIGH" || INFO/CSQ~"MODERATE"' \
 ## Related Skills
 
 - variant-calling/variant-normalization - Left-align and split multiallelics; the mandatory step before annotation and HGVS
-- variant-calling/clinical-interpretation - ACMG/AMP combining rules, PVS1/PP3/BP4 strengths, ClinVar star ratings, final classification
+- clinical-databases/acmg-classification - ACMG/AMP combining rules, PVS1/PP3/BP4 strengths, ClinVar star ratings, final classification
 - variant-calling/filtering-best-practices - Filter by annotation and quality fields
 - variant-calling/vcf-basics - Query annotated INFO/CSQ fields
 - variant-calling/vcf-manipulation - Merge and manipulate annotated VCFs

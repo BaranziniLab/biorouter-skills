@@ -1,12 +1,12 @@
 ---
 name: crispr-screens-library-design
-description: Designs pooled sgRNA libraries for CRISPR knockout, interference (CRISPRi), activation (CRISPRa), Cas12a multiplex, base-editor, and prime-editor screens. Covers on-target scoring (Rule Set 2, Azimuth, DeepSpCas9, CRISPRon), off-target scoring (CFD, MIT), TSS-relative positioning for CRISPRi/a (Horlbeck, Dolcetto, Calabrese), PAM-variant chemistries, control-guide composition, oligo cloning architecture, and library QC. Use when choosing a genome-wide library (GeCKOv2 vs Avana vs Brunello vs TKOv3 vs Inzolia), designing a focused or paralog-focused custom library, picking CRISPRi vs CRISPRa TSS windows, deciding control-guide proportions, or diagnosing library skew and dropout in a freshly cloned pool.
+description: "Designs pooled sgRNA libraries for CRISPR knockout, interference (CRISPRi), activation (CRISPRa), Cas12a multiplex, base-editor, and prime-editor screens. Covers on-target scoring (Rule Set 2, Azimuth, DeepSpCas9, CRISPRon), off-target scoring (CFD, MIT), TSS-relative positioning for CRISPRi/a (Horlbeck, Dolcetto, Calabrese), PAM-variant chemistries, control-guide composition, oligo cloning architecture, and library QC. Use when choosing a genome-wide library (GeCKOv2 vs Avana vs Brunello vs TKOv3 vs Inzolia), designing a focused or paralog-focused custom library, picking CRISPRi vs CRISPRa TSS windows, deciding control-guide proportions, or diagnosing library skew and dropout in a freshly cloned pool. Per-guide design for one gene is genome-engineering/grna-design."
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: CRISPOR
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -69,38 +69,7 @@ CFD remains the default for genome-wide library design. **Critical pitfall:** CF
 
 ## Score and Rank sgRNAs for a Target Gene
 
-**Goal:** Generate ranked sgRNA candidates for a single gene, jointly scored on on-target activity (Rule Set 2 / Azimuth) and off-target liability (CFD).
-
-**Approach:** Identify all PAM-adjacent 20-nt protospacers in the target gene's coding sequence, retain only those in the first 5-65% of the protein (constitutive-exon convention from Brunello), filter on GC 30-70% and absence of poly-T (≥4 Ts terminates U6), call Azimuth for on-target and CRISPOR for off-target, and select the top N satisfying both criteria.
-
-```python
-import re
-import pandas as pd
-import numpy as np
-from Bio.Seq import Seq
-
-def find_sgrna_candidates(cds_sequence, pam='NGG', guide_length=20):
-    '''Return all protospacer candidates with PAM coordinates on + strand.
-    Caller must filter by exon position and Azimuth/CFD score.'''
-    pam_pattern = re.compile(f'(?=([ACGT]{{{guide_length}}}{pam.replace("N", "[ACGT]")}))')
-    candidates = []
-    for strand, seq in [('+', cds_sequence), ('-', str(Seq(cds_sequence).reverse_complement()))]:
-        for m in pam_pattern.finditer(seq):
-            spacer = m.group(1)[:guide_length]
-            if 'TTTT' in spacer or spacer.count('G') + spacer.count('C') not in range(6, 15):
-                continue
-            candidates.append({'spacer': spacer, 'strand': strand,
-                               'pos_in_cds': m.start() if strand == '+' else len(seq) - m.start() - 23,
-                               'gc_frac': (spacer.count('G') + spacer.count('C')) / guide_length})
-    return pd.DataFrame(candidates)
-
-def annotate_exon_position(candidates_df, cds_length):
-    '''Filter to protospacers within first 5-65% of CDS (Brunello convention).
-    Reason: N-terminal indels truncate protein; very-N-terminal hits alt initiation;
-    C-terminal hits miss functional domains (Doench 2016 Nat Biotech).'''
-    lo, hi = 0.05 * cds_length, 0.65 * cds_length
-    return candidates_df[(candidates_df['pos_in_cds'] >= lo) & (candidates_df['pos_in_cds'] <= hi)].copy()
-```
+Choosing and ranking guides for one gene (PAM scan, hard filters, Rule Set 2 or Azimuth on-target scores, CFD off-target liability, the 5-65% exon window, outcome prediction) is per-guide design and is owned by `genome-engineering/grna-design`. This component takes that selection as given and owns what only a pool needs: genome-wide library choice, TSS windows for CRISPRi and CRISPRa, control composition, oligo layout and library QC. The same scores feed both; they are not re-derived here.
 
 ## CRISPRi / CRISPRa TSS Targeting
 
@@ -310,6 +279,8 @@ def build_oligo(spacer, vector='lentiGuide-Puro', subpool_idx=None):
 
 ## Related Skills
 
+- genome-engineering/grna-design - Per-guide design and ranking for one gene (this component defers to it)
+- genome-engineering/crispresso-editing - Quantify editing outcomes from amplicon reads
 - crispr-screens/screen-qc - Validate library skew, Gini, replicate correlation
 - crispr-screens/mageck-analysis - Analyze screens run with the designed library
 - crispr-screens/combinatorial-screens - Cas12a multiplex / paralog-pair library design

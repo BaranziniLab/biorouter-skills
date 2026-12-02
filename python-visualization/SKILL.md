@@ -5,12 +5,12 @@ license: Apache-2.0 AND MIT
 compatibility: "Requires Python 3.11+ and uv for pinned examples. Bundled CLIs are network-free and load Matplotlib, Pillow, or pypdf only when needed. Plotly static export with Kaleido v1 requires a compatible Chrome/Chromium installation."
 user-invocable: true
 metadata:
-  version: "1.0.0"
-  origin: "adapted"
+  version: "1.0.2"
+  origin: "third-party"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/scientific-visualization@ec59a29a03d5c40f73ab40878df04860bc00e876"
-  upstream_licence: "MIT"
-  upstream_author: "K-Dense Inc."
   upstream_version: "1.4"
+  credit: "From Scientific Agent Skills by K-Dense Inc. (MIT) and 2 more, packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-visualization, commit ec59a29a03d5), MIT. Changes: renamed from scientific-visualization; frontmatter rewritten for Biorouter; matplotlib fundamentals, a chart-selection guide translated from Chinese and a figure contract added as references. See LICENSE-UPSTREAM. -->
@@ -171,6 +171,8 @@ For editable fonts:
 - PDF/PS Type 42 embeds TrueType fonts.
 - `svg.fonttype="none"` keeps text editable/searchable but does not embed fonts; appearance depends on installed fonts.
 - `svg.fonttype="path"` preserves glyph appearance as paths but loses editable/searchable text.
+
+The checks a script cannot see on an exported file (a dense data layer left as vector marks, EPS transparency, CMYK conversion shifts, JPEG on line art, unstable PDF timestamps) are in `figure-qa/references/export-production-checks.md`. The former `reporting/figure-export` component of the biomedical bundles is merged into this skill and that file.
 
 Use an opaque explicit background unless transparency is required; blending against another background changes apparent contrast.
 

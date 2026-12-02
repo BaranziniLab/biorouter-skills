@@ -7,8 +7,11 @@ primary_tool: rpact
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -452,4 +455,4 @@ R packages: `BOIN`, `dfcrm` (Cheung — author of CRM textbook), `trialr` (Brock
 - clinical-biostatistics/bayesian-trials - Bayesian platform trials, BOIN/CRM/EWOC
 - clinical-biostatistics/trial-reporting - Reporting adaptive trial results per CONSORT 2025
 - clinical-biostatistics/survival-analysis - Adaptive designs for TTE endpoints
-- experimental-design/sample-size - General sample-size methods
+- experimental-design/power-analysis - General sample-size methods

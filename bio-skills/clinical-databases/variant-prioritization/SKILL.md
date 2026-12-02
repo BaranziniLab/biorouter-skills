@@ -6,8 +6,11 @@ tool_type: python
 primary_tool: pandas
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -400,5 +403,5 @@ def phenotype_score_with_exomiser_yml(yml_path, vcf_path, hpo_terms, output_dir)
 - clinical-databases/gnomad-frequencies - Population frequency filtering
 - clinical-databases/myvariant-queries - Aggregated annotation
 - clinical-databases/pharmacogenomics - PGx variant handling
-- variant-calling/clinical-interpretation - Clinical reporting workflow
+- clinical-databases/acmg-classification - Clinical reporting workflow
 - variant-calling/filtering-best-practices - Upstream QC

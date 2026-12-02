@@ -1,13 +1,16 @@
 ---
 name: alignment-io
-description: Read, write, and convert multiple sequence alignment files using Biopython Bio.AlignIO. Supports Clustal, PHYLIP, Stockholm, FASTA, Nexus, and other alignment formats for phylogenetics and conservation analysis. Use when reading, writing, or converting alignment file formats.
+description: "Read, write, and convert multiple sequence alignment files using Biopython Bio.AlignIO. Supports Clustal, PHYLIP, Stockholm, FASTA, Nexus, and other alignment formats for phylogenetics and conservation analysis. Use when reading, writing, or converting alignment file formats. Owns the formats: Clustal, PHYLIP dialects, Stockholm, A2M and A3M, MAF and streaming of Pfam-scale files. Content extraction is alignment/msa-parsing; metrics are alignment/msa-statistics."
 license: Apache-2.0 AND MIT
 tool_type: python
 primary_tool: Bio.AlignIO
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -351,7 +354,7 @@ with pyhmmer.easel.MSAFile('Pfam-A.full', digital=True) as msa_file:
         print(msa.name.decode(), msa.nseq, msa.alen, f'sum_w={sum(weights):.1f}')
 ```
 
-`msa.compute_weights(method='pb')` computes Henikoff PB weights via the same Easel routine HMMER uses; the weights sum to the number of sequences (not Neff). For an Henikoff-style Neff estimate, see `msa-parsing/examples/neff.py`.
+`msa.compute_weights(method='pb')` computes Henikoff PB weights via the same Easel routine HMMER uses; the weights sum to the number of sequences (not Neff). For an Henikoff-style Neff estimate, see `msa-statistics/examples/neff.py`.
 
 ### Clustal Format
 ```python
@@ -433,7 +436,8 @@ Align.write(alignment, 'output.fasta', 'fasta')
 
 - alignment/multiple-alignment - Run MSA tools (MAFFT, MUSCLE5, ClustalOmega) to generate alignments
 - alignment/pairwise-alignment - Create pairwise alignments with PairwiseAligner
-- alignment/msa-parsing - Analyze alignment content and annotations
+- alignment/msa-parsing - Extract and reshape alignment content once it is loaded
+- alignment/msa-statistics - Alignment metrics, sequence weights and Neff
 - alignment/msa-statistics - Calculate conservation and identity
 - alignment/structural-alignment - Foldseek/TM-align outputs and Foldmason `result_aa.fa` / `result_3di.fa` MSAs (FASTA-loadable; the per-column LDDT report is HTML, not BioPython-parseable)
 - alignment/alignment-trimming - Pre-format trimming with column-mapping retention

@@ -4,9 +4,11 @@ description: "Check a rendered scientific figure before it goes into a paper, po
 license: Apache-2.0 AND MIT AND BSD-3-Clause
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.2"
   origin: "adapted"
   upstream: "Haojae/scipilot-figure-skill@43098ddb9e6a6d142218540c114f9ed38922fc42; K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876; neuromechanist/research-skills@1bbc8382711216a39cee05e6e096acbf6b1b6d65; posit-dev/skills@951959403f4ecc9d0274adf35538fc67153b6f31 (see LICENSE-UPSTREAM)"
+  credit: "Adapted from research-skills by Seyed (Yahya) Shirazi (BSD-3-Clause) and 3 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Figure QA
@@ -87,6 +89,9 @@ by scripts only. Do not guess at what the figure looks like.
 `references/publication-checklist.md` is the full pre-submission list, including the semantic
 pitfalls (mean bars on small samples, dual y-axes, pies and 3D, truncated axes, rainbow colour
 maps).
+`references/export-production-checks.md` lists the export problems that only show in the exported
+file (dense layers drawn as vector marks, Type 3 fonts, EPS transparency, CMYK shifts, JPEG on line
+art, unstable PDFs); read it when the figure is going to a journal production desk.
 
 ## 5. Report
 

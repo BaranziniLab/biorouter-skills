@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: exomePeak2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -359,6 +362,7 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 
 - merip-preprocessing - IP/input BAM preparation, library complexity QC, and IP enrichment QC upstream of peak calling
 - m6a-differential - Compare peak sets between conditions; uses peaks called here as input
+- epitranscriptomics/m6a-clip - Single-nucleotide m6A methods (miCLIP2, GLORI, DART-seq) for orthogonal validation; it moved here from clip-seq
 - m6anet-analysis - Orthogonal validation of MeRIP peaks via ONT direct-RNA single-nucleotide resolution
 - modification-visualization - Metagene, browser-track, and peak-centred heatmap rendering of called peaks
 - clip-seq/peak-calling - miCLIP / m6A-CLIP single-nucleotide validation methods (PureCLIP, PEKA, paraclu)

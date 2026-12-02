@@ -186,5 +186,5 @@ print(norm_counts.sum().describe())
 - expression-matrix/sparse-handling - Sparse format considerations post-normalization
 - differential-expression/deseq2-basics - DESeq2 normalization in context of DE
 - differential-expression/edger-basics - edgeR TMM normalization
-- rna-quantification/count-matrix-qc - QC before normalization
+- rna-quantification/featurecounts-counting - Producing the counts that are normalized here
 - single-cell/preprocessing - Single-cell normalization workflows

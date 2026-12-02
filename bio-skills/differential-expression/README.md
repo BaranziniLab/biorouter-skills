@@ -12,11 +12,11 @@ Postdoc-grade differential expression analysis of bulk RNA-seq count data with D
 |-------|-------------|
 | deseq2-basics | DESeq2 negative-binomial GLM, Wald and LRT testing, apeglm/ashr/normal shrinkage, Cook's outliers, independent filtering, vst/rlog, tximport |
 | edger-basics | edgeR QL F-test (modern default), TMM/TMMwsp, TREAT, voomWithQualityWeights, edgeR v4 legacy flip, transcript-DE via catchSalmon |
-| de-results | padj=NA three meanings, BH/Storey/IHW/lfsr, TREAT vs post-hoc, p-value histogram diagnostics, gene annotation, GSEA ranked input, ORA proper background, SABV |
+| de-results | padj=NA three meanings, TREAT vs post-hoc, p-value histogram diagnostics, gene annotation, GSEA ranked input, ORA proper background, SABV; the FDR method choice is experimental-design/multiple-testing |
 | de-visualization | DESeq2/edgeR built-in plots; MA and volcano with shrunken-LFC compression; PCA on VST/rlog never raw; heatmap row-scaling trap; blind=TRUE vs FALSE |
 | batch-correction | Design-inclusion vs Nygaard 2016 cardinal sin; ComBat vs ComBat-seq; SVA-captures-biology; RUVg/s/r; removeBatchEffect visualization-only; single-cell boundary |
 | timeseries-de | DESeq2 LRT, splines, maSigPro (Nueda 2014), ImpulseDE2 impulse-assumption failure modes, DREAM for repeated measures, pseudoreplication, trajectory clustering (DPGP, Mfuzz) |
-| pydeseq2 | PyDESeq2 workflow with design formula checks, contrasts, QC plots, and Python-native DESeq2-style result export |
+| pydeseq2 | PyDESeq2 0.5.4 Wald-test workflow (no LRT) with design checks, explicit contrasts, single-coefficient shrinkage, and a runnable example on invented counts |
 
 ## Example Prompts
 

@@ -450,4 +450,4 @@ bcftools annotate -a database.vcf.gz -c INFO/AF \
 - variant-calling/variant-normalization - Normalize variants before annotating
 - variant-calling/filtering-best-practices - Filter variants by annotation values
 - variant-calling/vcf-basics - View and query annotated VCF files
-- variant-calling/clinical-interpretation - Clinical significance from ClinVar annotations
+- clinical-databases/acmg-classification - Clinical significance from ClinVar annotations

@@ -6,8 +6,11 @@ tool_type: python
 primary_tool: requests
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -311,4 +314,4 @@ A single VCV can carry all three with distinct evaluations; the legacy "Pathogen
 - clinical-databases/myvariant-queries - Aggregated queries including ClinVar overlay
 - clinical-databases/variant-prioritization - Rare-disease filtering pipeline using ClinVar
 - clinical-databases/gnomad-frequencies - Population frequency for BS1/BA1 cross-check
-- variant-calling/clinical-interpretation - Clinical reporting workflow
+- clinical-databases/acmg-classification - Clinical reporting workflow

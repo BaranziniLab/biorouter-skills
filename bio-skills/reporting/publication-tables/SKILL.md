@@ -7,7 +7,7 @@ primary_tool: gtsummary
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -101,7 +101,7 @@ Report to significant figures, not the float default (`fmt_number(decimals=)`, `
 
 ## Related Skills
 
-- reporting/figure-export - The figure counterpart to table export
+- python-visualization - The figure counterpart to table export
 - reporting/rmarkdown-reports - Embedding kable/gt tables in R reports
 - reporting/quarto-reports - Embedding tables in Quarto reports
 - clinical-biostatistics/trial-reporting - CONSORT trial reporting context for Table 1

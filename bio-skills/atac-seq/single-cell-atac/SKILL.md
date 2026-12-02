@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: Signac
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -332,7 +332,7 @@ Reference atlases for ATAC are still emerging; the most-developed are PBMC (Gran
 
 **Trigger:** Cell-type-specific variant effect prediction; per-cluster bias-corrected calling.
 
-**Mechanism:** Train chromBPNet (atac-seq/deep-learning-atac) per pseudobulk cluster; outputs are bias-corrected per-base profiles + variant effect predictions specific to that cell type.
+**Mechanism:** Train chromBPNet (chip-seq/chip-deep-learning) per pseudobulk cluster; outputs are bias-corrected per-base profiles + variant effect predictions specific to that cell type.
 
 **Workflow:** Aggregate fragments per cluster into pseudobulk BAMs; run chromBPNet pipeline per cluster (~24h GPU per cluster); use the resulting model for in silico variant scoring at GWAS / rare-variant SNPs in that cell type.
 
@@ -398,9 +398,9 @@ obj <- RunUMAP(obj, nn.name='weighted.nn', reduction.name='wnn.umap')
 - atac-seq/motif-deviation - chromVAR for per-cell TF activity
 - atac-seq/footprinting - scprinter for sc footprinting
 - atac-seq/co-accessibility - Cicero for cis-regulatory connections
-- atac-seq/deep-learning-atac - chromBPNet / scBasset for per-cluster bias correction and variant effects
+- chip-seq/chip-deep-learning - chromBPNet / scBasset for per-cluster bias correction and variant effects
 - atac-seq/enhancer-gene-linking - Per-cell-type enhancer-gene maps
-- atac-seq/allele-specific-accessibility - sc allelic imbalance for cis-effects
+- chip-seq/allele-specific-binding - sc allelic imbalance for cis-effects
 - single-cell/preprocessing - General sc QC patterns
 - single-cell/clustering - Cluster definition
 - single-cell/cell-annotation - Automated reference-based label transfer

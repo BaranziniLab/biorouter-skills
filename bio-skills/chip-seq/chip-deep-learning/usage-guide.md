@@ -147,7 +147,7 @@ JASPAR / EnFormer models expect specific genome assembly and chromosome conventi
 - chip-seq/peak-calling - Source peaks for training
 - chip-seq/motif-analysis - PWM-based motif analysis (complementary)
 - chip-seq/allele-specific-binding - Validate DL predictions against ASB
-- atac-seq/deep-learning-atac - ATAC-specific chromBPNet workflow
+- references/atac-seq-models.md - ATAC-specific chromBPNet workflow (folded in from the former atac-seq/deep-learning-atac)
 - atac-seq/footprinting - TOBIAS footprints as comparison
 - causal-genomics/fine-mapping - Variant prioritization with functional scoring
 - machine-learning/biomarker-discovery - DL variant scores as biomarker features

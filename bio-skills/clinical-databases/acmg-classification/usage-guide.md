@@ -65,6 +65,29 @@ Tell the agent what to do:
 
 > "ClinVar 2018 says P; my evidence now suggests LP. Apply Tavtigian point system; report current classification with star rating."
 
+## ClinVar leads, rare filter and report (from the former clinical-interpretation component)
+
+```bash
+#!/bin/bash
+set -euo pipefail
+INPUT=$1; CLINVAR=$2; OUT=$3
+
+# 1. ClinVar leads (keep review status)
+bcftools annotate -a "$CLINVAR" -c INFO/CLNSIG,INFO/CLNDN,INFO/CLNREVSTAT,INFO/CLNVC \
+    "$INPUT" -Oz -o "${OUT}_clinvar.vcf.gz"
+
+# 2. Rare by grpmax filtering AF (recessive-model example; keep absent sites)
+bcftools view -i 'INFO/fafmax_faf95_max<0.01 || INFO/fafmax_faf95_max="."' \
+    "${OUT}_clinvar.vcf.gz" -Oz -o "${OUT}_rare.vcf.gz"
+
+# 3. Pathogenic/likely-pathogenic leads
+bcftools view -i 'INFO/CLNSIG~"athogenic"' "${OUT}_rare.vcf.gz" -Oz -o "${OUT}_path.vcf.gz"
+
+# 4. Report (carry CLNREVSTAT and gene/consequence)
+bcftools query -H -f '%CHROM\t%POS\t%REF\t%ALT\t%INFO/SYMBOL\t%INFO/Consequence\t%INFO/CLNSIG\t%INFO/CLNREVSTAT\t%INFO/CLNDN\n' \
+    "${OUT}_path.vcf.gz" > "${OUT}_report.tsv"
+```
+
 ## What the Agent Will Do
 
 1. Pull aggregated annotations via myvariant.info (ClinVar / gnomAD / dbNSFP / VEP).
@@ -102,4 +125,4 @@ Tell the agent what to do:
 - clinical-databases/clinvar-lookup - ClinVar evidence aggregation
 - clinical-databases/gnomad-frequencies - Whiffin FAF95 for BS1/BA1
 - clinical-databases/myvariant-queries - Aggregated annotation pull
-- variant-calling/clinical-interpretation - Clinical reporting workflow
+- variant-calling/variant-annotation - Consequence and transcript columns that feed PVS1 and PP3/BP4

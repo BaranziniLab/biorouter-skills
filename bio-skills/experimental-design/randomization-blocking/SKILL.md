@@ -6,7 +6,7 @@ tool_type: r
 primary_tool: designit
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -200,7 +200,7 @@ A factorial design crosses factors so every observation informs every main effec
 ## Related Skills
 
 - batch-design - Assigning samples to sequencing batches/lanes and batch-effect correction
-- sample-size - The experimental unit defines what is replicated and counted
+- power-analysis - Power and sample size (sample size is merged into it); the experimental unit defines what is replicated and counted
 - power-analysis - Blocking and nesting change the effective error variance
 - multiple-testing - The design fixes what counts as a family of tests
 - single-cell/preprocessing - Pseudobulk aggregation to the donor (experimental unit) for scRNA-seq

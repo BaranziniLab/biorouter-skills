@@ -1,13 +1,16 @@
 ---
 name: de-visualization
-description: Creates DE-specific diagnostic and result visualizations using DESeq2/edgeR built-in functions and lightweight ggplot2 wrappers. Covers MA plot (with the shrunken-LFC compression effect), volcano (with the apeglm caveat that p-values are unchanged), PCA on VST/rlog (never raw counts), sample distance heatmaps, top-DE-gene heatmaps with the row-scaling trap, dispersion / BCV plot interpretation, p-value histogram diagnostics, plotCounts for individual genes, blind=TRUE vs FALSE rationale, and the n=3 visualization stake. Use when generating DE diagnostic plots, choosing VST vs rlog for visualization, troubleshooting suspicious plot patterns (shifted MA cloud, batch-dominated PCA, anti-conservative p-value histogram), or building a standard QC figure panel.
+description: "Creates DE-specific diagnostic and result visualizations using DESeq2/edgeR built-in functions and lightweight ggplot2 wrappers. Covers MA plot (with the shrunken-LFC compression effect), volcano (with the apeglm caveat that p-values are unchanged), PCA on VST/rlog (never raw counts), sample distance heatmaps, top-DE-gene heatmaps with the row-scaling trap, dispersion / BCV plot interpretation, p-value histogram diagnostics, plotCounts for individual genes, blind=TRUE vs FALSE rationale, and the n=3 visualization stake. Use when generating DE diagnostic plots, choosing VST vs rlog for visualization, troubleshooting suspicious plot patterns (shifted MA cloud, batch-dominated PCA, anti-conservative p-value histogram), or building a standard QC figure panel. The volcano figure itself is owned by data-visualization/volcano-and-ma-plots."
 license: Apache-2.0 AND MIT
 tool_type: r
 primary_tool: DESeq2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -27,7 +30,7 @@ package and adapt the example to match the actual API rather than retrying.
 ## Scope
 
 This skill covers DE-specific built-in plots and immediate wrappers. For richer customization:
-- Custom volcano/MA with apeglm-shrunken LFC and ggrepel labelling -> `data-visualization/volcano-and-ma-plots`
+- Volcano plots, and custom MA plots with apeglm-shrunken LFC and ggrepel labelling -> `data-visualization/volcano-and-ma-plots` (owner of the volcano; this component keeps the DESeq2 and edgeR built-in diagnostics)
 - PCA / UMAP / t-SNE customization -> `data-visualization/dimensionality-reduction-plots`
 - Heatmap customization and ComplexHeatmap recipes -> `data-visualization/heatmaps-clustering`
 
@@ -139,23 +142,7 @@ The apeglm-shrunken MA visually flattens the left side; the post-shrinkage cloud
 
 ## Volcano with Shrunken LFC
 
-**Goal:** Show effect size vs significance with honest fold changes.
-
-**Approach:** Use a built-in renderer (EnhancedVolcano for quick publication-quality output) on shrunken LFCs. Always plot shrunken LFC; always set `max.overlaps = Inf` when labeling >10 genes -- the ggrepel default (10) silently drops labels. EnhancedVolcano accepts `max.overlaps` directly in 1.12+; version 1.10-1.11 has the older `maxoverlapsConnectors` argument (default 15); for either, falling back to `options(ggrepel.max.overlaps = Inf)` at the top of the script also works. For full ggplot2 customization (color schemes, faceting, label-set engineering), see `data-visualization/volcano-and-ma-plots`.
-
-```r
-library(EnhancedVolcano)
-
-res_apeglm <- lfcShrink(dds, coef = 'condition_treated_vs_control', type = 'apeglm')
-
-EnhancedVolcano(res_apeglm,
-    lab = rownames(res_apeglm),
-    x = 'log2FoldChange', y = 'pvalue',
-    pCutoff = 0.05, FCcutoff = 1,
-    title = 'Treatment vs Control',
-    subtitle = 'Shrunken LFC (apeglm); unshrunken Wald p',
-    max.overlaps = Inf)
-```
+The volcano plot (shrunken x-axis, unshrunken Wald y-axis, label placement, thresholds, `EnhancedVolcano` gotchas) is owned by `data-visualization/volcano-and-ma-plots`; use it for the figure. What stays true here and is the reason for the insight above: always plot the shrunken LFC from `lfcShrink()`, label the x-axis as shrunken, and say that the y-axis is the unshrunken Wald p-value. For the MA diagnostic below, the same component has the custom version.
 
 ## PCA on VST/rlog (Never on Raw Counts)
 
@@ -354,7 +341,7 @@ upset(fromList(list(drugA = sig_drugA, drugB = sig_drugB, drugC = sig_drugC)))
 - de-results - p-value histogram, padj=NA diagnosis informs what to plot
 - batch-correction - removeBatchEffect for visualization only (never as DE input)
 - expression-matrix/normalization - VST vs rlog vs log-CPM mechanics
-- data-visualization/volcano-and-ma-plots - Full custom volcano/MA with apeglm + ggrepel
+- data-visualization/volcano-and-ma-plots - Owns the volcano and the custom MA plot (apeglm + ggrepel, EnhancedVolcano gotchas)
 - data-visualization/dimensionality-reduction-plots - PCA, UMAP, t-SNE customization
 - data-visualization/heatmaps-clustering - pheatmap and ComplexHeatmap recipes
 - data-visualization/upset-plots - UpSet plot customization

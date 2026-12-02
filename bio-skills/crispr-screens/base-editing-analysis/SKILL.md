@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: CRISPResso2
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
@@ -353,7 +353,7 @@ The notebooks cover allele-frequency tabulation, nucleotide-level editing quanti
 
 ## Related Skills
 
-- crispr-screens/crispresso-editing - CRISPResso2 BE/PE mode and allele tables
+- genome-engineering/crispresso-editing - CRISPResso2 BE/PE mode and allele tables
 - crispr-screens/library-design - base-editor library design
 - crispr-screens/prime-editing-screens - Orthogonal PE for variant attribution
 - crispr-screens/hit-calling - Variant-level hit aggregation

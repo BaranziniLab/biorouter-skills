@@ -95,5 +95,5 @@ Tell your AI agent what you want to do:
 - clinical-biostatistics/adaptive-designs - SSR, promising zone, group-sequential
 - clinical-biostatistics/bayesian-trials - Predictive probability of success
 - clinical-biostatistics/trial-reporting - CONSORT 2025 sample-size justification
-- experimental-design/sample-size - General methods
+- experimental-design/power-analysis - General methods
 - experimental-design/power-analysis - General power methods

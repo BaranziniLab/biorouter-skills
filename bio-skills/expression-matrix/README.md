@@ -10,10 +10,10 @@ Postdoc-grade ingestion, ID mapping, metadata joining, normalization, and sparse
 
 | Skill | Description |
 |-------|-------------|
-| counts-ingest | featureCounts/HTSeq/STAR/salmon/kallisto/RSEM/10X/H5AD import; tximport countsFromAbundance decision tree; featureCounts -p API break; STAR column choice; tximeta provenance |
+| counts-ingest | featureCounts/HTSeq/STAR/salmon/kallisto/RSEM/10X/H5AD import; tximport countsFromAbundance decision tree and the full tximport workflow (references/tximport-workflow.md); featureCounts -p API break; STAR column choice; tximeta provenance |
 | gene-id-mapping | Ensembl/Entrez/HGNC/UniProt/MANE mapping; Ensembl version stripping with _PAR_Y preservation; SEPT/MARCH/MARC HGNC renames; biomaRt version pinning; cross-species orthology |
 | metadata-joins | Sample alignment; alphabetical reference level trap; LRT reduced-model rules; interaction resultsNames trap; repeated measures (dream); sample swap detection (XIST/Y, somalier); SABV |
-| normalization | TMM/TMMwsp/RLE/upper-quartile; VST/rlog visualization-only; log-CPM; spike-in SBN; scran for single-cell; GC correction (cqn, EDASeq); failure modes under MYC/viral/prokaryotic stress |
+| normalization | TMM/TMMwsp/RLE/upper-quartile; VST/rlog visualization-only; log-CPM; spike-in SBN; scran for single-cell; GC correction (cqn, EDASeq); failure modes under MYC/viral/prokaryotic stress; count-matrix QC (references/count-matrix-qc.md) |
 | sparse-handling | dgCMatrix/dgRMatrix/dgTMatrix; R/Python interop transpose; HDF5 vs Zarr; HDF5SE + DelayedArray; scanpy backed mode; 10X formats; dense conversion blow-up; ~10-15% density crossover; Dask + Zarr |
 
 ## Example Prompts

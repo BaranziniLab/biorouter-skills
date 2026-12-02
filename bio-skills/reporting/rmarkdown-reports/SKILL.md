@@ -7,7 +7,7 @@ primary_tool: rmarkdown
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -131,7 +131,7 @@ rmarkdown does not pin package versions or R itself. A report that knits perfect
 
 - reporting/quarto-reports - Successor with native cross-references and multi-language support
 - reporting/publication-tables - Formatted static tables (gt/gtsummary/flextable) for reports
-- reporting/figure-export - Exporting the report's figures for publication
+- python-visualization - Exporting the report's figures for publication
 - differential-expression/de-results - The analysis these reports typically present
 
 ## References

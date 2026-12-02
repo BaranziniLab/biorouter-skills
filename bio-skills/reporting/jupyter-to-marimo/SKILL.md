@@ -6,10 +6,9 @@ tool_type: python
 primary_tool: marimo
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "marimo-team/skills@d5783f1"
   upstream_path: "skills/jupyter-to-marimo"
-  upstream_licence: "Apache-2.0"
 ---
 
 # Converting Jupyter Notebooks to Marimo

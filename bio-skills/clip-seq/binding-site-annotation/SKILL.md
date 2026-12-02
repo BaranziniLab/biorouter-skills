@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: ChIPseeker
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -326,7 +326,7 @@ plotHeatmap -m matrix.gz -o metagene_heatmap.png
 - clip-seq/clip-motif-analysis - Motif discovery within annotated regions
 - clip-seq/differential-clip - Cross-condition annotated peaks for regulatory maps
 - clip-seq/ago-clip-mirna-targets - 3' UTR seed-matched site annotation
-- clip-seq/m6a-clip - Stop-codon-proximal m6A annotation
+- epitranscriptomics/m6a-clip - Stop-codon-proximal m6A annotation
 - genome-intervals/gtf-gff-handling - GTF preparation for annotation
 - genome-intervals/interval-arithmetic - bedtools intersect patterns
 - alternative-splicing/differential-splicing - Cassette exon tables for RBP-Maps

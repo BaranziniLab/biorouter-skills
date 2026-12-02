@@ -6,7 +6,7 @@ tool_type: r
 primary_tool: cicero
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -297,7 +297,7 @@ cat(sprintf('Cicero connections overlapping HiCCUPS loops: %.1f%%\n',
 - atac-seq/consensus-peakset - Peak set used for connection inference
 - atac-seq/motif-deviation - chromVAR for TF activity (complement)
 - atac-seq/enhancer-gene-linking - ABC, ENCODE-rE2G, CRISPRi-FlowFISH validation when Hi-C is available
-- atac-seq/deep-learning-atac - chromBPNet variant effect at predicted enhancers
+- chip-seq/chip-deep-learning - chromBPNet variant effect at predicted enhancers
 - gene-regulatory-networks/scenic-regulons - Standalone SCENIC for TF networks
 - hi-c-analysis/loop-calling - Physical contacts from Hi-C
 - hi-c-analysis/contact-pairs - Hi-C / Micro-C contact pairs

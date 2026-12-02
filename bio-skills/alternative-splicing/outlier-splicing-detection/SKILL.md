@@ -6,8 +6,11 @@ tool_type: r
 primary_tool: FRASER
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -373,7 +376,7 @@ For each, the gene must be expressed in the queried tissue. Verify with GTEx bef
 - splice-variant-prediction - SpliceAI / Pangolin for in-silico prediction; integration target
 - differential-splicing - When testing multiple patients vs controls (>=10 vs cohort)
 - splicing-qc - Library / depth / tissue prerequisites
-- variant-calling/clinical-interpretation - ACMG/AMP framework integration
+- clinical-databases/acmg-classification - ACMG/AMP framework integration
 - workflows/clinical-trial-pipeline - Trial-grade RNA-seq diagnostics
 
 ## References

@@ -7,8 +7,11 @@ primary_tool: RBesT
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -486,4 +489,4 @@ mcmc_result <- mcmc_sample(result, n_chains = 4, n_iter = 4000)
 - clinical-biostatistics/trial-reporting - Bayesian inference reporting per CONSORT 2025
 - clinical-biostatistics/missing-data-sensitivity - Bayesian rbmi imputation
 - machine-learning/biomarker-discovery - Bayesian HTE for biomarker subgroups
-- experimental-design/sample-size - General methods
+- experimental-design/power-analysis - General methods

@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: phyloseq
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -31,6 +34,10 @@ scikit-bio 0.6.0 renamed OTU to taxon across the API and drifted metric kwargs (
 - R: `estimate_richness(ps_rare)` for alpha; `UniFrac(ps_rare, weighted=)` / `vegdist()` then `adonis2()` + `betadisper()` for beta
 
 Scope: whole-community summary (a number or ordination per sample) of an amplicon ASV/OTU table plus a tree. Per-taxon between-group testing -> differential-abundance. Shotgun profiler tables (MetaPhlAn/Bracken) -> metagenomics/metagenome-visualization. The shared CoDA and rarefaction-debate theory lives in metagenomics/abundance-estimation; the Hill-number and PERMANOVA-dispersion theory in metagenomics/metagenome-visualization - cross-referenced here, not re-derived. Tree handling -> phylogenetics/tree-io.
+
+## Scope and Boundary
+
+This component owns testing and describing community structure (alpha and beta diversity, PERMANOVA with betadisper) for amplicon tables and for shotgun profiler tables once they are count-like. Shotgun-specific figures and the shotgun distance and richness choices are in `metagenomics/metagenome-visualization`, which defers its community tests here.
 
 ## The Single Most Important Modern Insight -- A Diversity Number Is the Output of Three Knobs Turned Before the Answer Appears
 
@@ -226,3 +233,4 @@ If betadisper is significant the adonis2 result is ambiguous (location vs spread
 - metagenomics/abundance-estimation - Shared CoDA and rarefaction-debate theory
 - metagenomics/metagenome-visualization - Shared Hill-number and PERMANOVA-dispersion theory; diversity/ordination on shotgun profiler tables
 - ggplot-visualization (core skill) - Custom ordination and diversity plots
+- metagenomics/metagenome-visualization - Shotgun profiler tables: figures and shotgun-specific distance and richness choices; its community tests defer to this component

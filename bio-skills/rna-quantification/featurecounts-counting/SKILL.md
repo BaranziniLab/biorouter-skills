@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: featureCounts
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -148,7 +148,7 @@ mat.to_csv('count_matrix.csv')
 - read-alignment/star-alignment - Producing BAMs and ReadsPerGene.out.tab strand cross-check
 - genome-intervals/gtf-gff-handling - GTF/GFF annotation files
 - rna-quantification/alignment-free-quant - EM-based alternative; better for multimappers/paralogs
-- rna-quantification/count-matrix-qc - QC the resulting matrix before DE
+- expression-matrix/normalization - QC the resulting matrix before DE
 - differential-expression/deseq2-basics - Gene-level DE from these counts
 
 ## References

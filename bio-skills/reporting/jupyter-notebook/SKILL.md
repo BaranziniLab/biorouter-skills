@@ -6,10 +6,9 @@ tool_type: python
 primary_tool: Jupyter
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "openai/skills@49f948f"
   upstream_path: "skills/.curated/jupyter-notebook"
-  upstream_licence: "Apache-2.0"
 ---
 
 

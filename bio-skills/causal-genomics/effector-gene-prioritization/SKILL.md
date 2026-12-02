@@ -6,8 +6,11 @@ tool_type: mixed
 primary_tool: MAGMA
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 > **Tip — prefer `uv` over `pip`.** Where this skill shows `pip install <pkg>`, you can run `uv pip install <pkg>` (in an existing venv) or `uv add <pkg>` (in a uv-managed project) for faster, reproducible installs. Create venvs with `uv venv .venv` and activate with `source .venv/bin/activate`. Falls back to plain `pip` if `uv` is not available.
 
@@ -419,7 +422,7 @@ Concordance scoring is conservative; some real causal genes score 2-of-6 because
 - causal-genomics/proteome-mr-drug-target - pQTL-based effector-gene nomination for drug targets
 - atac-seq/enhancer-gene-linking - ABC and ENCODE-rE2G enhancer-gene predictions feeding distal-regulation evidence
 - atac-seq/atac-peak-calling - Generating enhancer candidates from matched-tissue ATAC
-- atac-seq/deep-learning-atac - chromBPNet variant-effect prediction as 7th evidence stream for non-coding effector inference
+- chip-seq/chip-deep-learning - chromBPNet variant-effect prediction as 7th evidence stream for non-coding effector inference
 - gene-regulatory-networks/coexpression-networks - Gene co-expression features feeding PoPS
 - gene-regulatory-networks/scenic-regulons - TF-target regulons as supporting evidence at regulatory loci
 - pathway-analysis/go-enrichment - Pathway context for effector-gene candidates

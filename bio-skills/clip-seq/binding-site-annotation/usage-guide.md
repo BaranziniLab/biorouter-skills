@@ -89,7 +89,7 @@ Tell your AI agent what you want to do:
 - clip-seq/clip-motif-analysis - Motifs in annotated regions
 - clip-seq/differential-clip - Cross-condition regulatory maps
 - clip-seq/ago-clip-mirna-targets - miRNA seed sites
-- clip-seq/m6a-clip - Stop-codon m6A annotation
+- epitranscriptomics/m6a-clip - Stop-codon m6A annotation
 - genome-intervals/gtf-gff-handling - GTF prep
 - genome-intervals/interval-arithmetic - bedtools patterns
 - alternative-splicing/differential-splicing - Cassette tables

@@ -1,14 +1,17 @@
 ---
 name: clinical-biostatistics-power-sample-size
-description: Computes sample size and power for clinical trials including continuous, binary, and time-to-event endpoints; superiority, non-inferiority, and equivalence designs; FDA 2016 non-inferiority margin selection with M1/M2 framework; Schoenfeld 1981 and Lakatos 1988 for survival; Schuirmann TOST and 80-125% bioequivalence; minimum clinically important difference (MCID) vs δ distinction. Use when justifying trial size in protocol or SAP per CONSORT 2025 item 16a.
+description: "Computes sample size and power for clinical trials including continuous, binary, and time-to-event endpoints; superiority, non-inferiority, and equivalence designs; FDA 2016 non-inferiority margin selection with M1/M2 framework; Schoenfeld 1981 and Lakatos 1988 for survival; Schuirmann TOST and 80-125% bioequivalence; minimum clinically important difference (MCID) vs δ distinction. Use when justifying trial size in protocol or SAP per CONSORT 2025 item 16a. Not for omics experiments (experimental-design/power-analysis) or observational, diagnostic, prediction-model and reader studies (clinical-biostatistics/calc-sample-size)."
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: statsmodels
 goal_approach_exempt: true
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -496,5 +499,5 @@ For co-primary endpoints, power-adjust per FDA Multiple Endpoints Guidance (Octo
 - clinical-biostatistics/adaptive-designs - SSR, promising zone, group-sequential
 - clinical-biostatistics/bayesian-trials - Bayesian SS via predictive probability of success
 - clinical-biostatistics/trial-reporting - CONSORT 2025 item 16a (sample size justification)
-- experimental-design/sample-size - General sample-size methods
-- experimental-design/power-analysis - General power methods
+- experimental-design/power-analysis - Power and sample size for omics experiments (the former experimental-design/sample-size is merged into it)
+- clinical-biostatistics/calc-sample-size - Sample size for observational, diagnostic, prediction-model and reader studies

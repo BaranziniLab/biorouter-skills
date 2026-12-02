@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: chimeric-eCLIP
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -310,7 +310,7 @@ bedtools intersect -wa -wb \
 - clip-seq/binding-site-annotation - 3' UTR annotation
 - clip-seq/clip-motif-analysis - Seed motif scan
 - clip-seq/differential-clip - miRNA perturbation experiments
-- clip-seq/m6a-clip - DART-seq uses similar APOBEC1 fusion
+- epitranscriptomics/m6a-clip - DART-seq uses similar APOBEC1 fusion
 - small-rna-seq/target-prediction - TargetScan / miRDB / DIANA
 - small-rna-seq/differential-mirna - miRNA expression
 - small-rna-seq/mirdeep2-analysis - miRNA discovery

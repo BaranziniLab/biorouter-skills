@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: RBPNet
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 

@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: mhcflurry
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -166,3 +166,4 @@ def scan_protein(protein_seq, genotype, lengths=(8, 9, 10, 11)):
 - immunoinformatics/immunogenicity-scoring - the separate, weaker prediction of T-cell response (binding != immunogenicity)
 - immunoinformatics/epitope-prediction - T-cell epitope mapping reduces to MHC presentation; B-cell epitopes are a different problem
 - clinical-databases/hla-typing - determine the patient genotype that conditions every prediction
+- tcr-bcr-analysis/specificity-annotation - The receptor side: TCR specificity annotation and clustering, and the TCR-epitope predictors (the former immunoinformatics/tcr-epitope-binding is merged there)

@@ -6,8 +6,11 @@ tool_type: r
 primary_tool: edgeR
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -311,5 +314,5 @@ If DESeq2 and edgeR agree on >=70% of the top 500: results are robust. <60%: inv
 - expression-matrix/normalization - TMM/TMMwsp/RLE mechanics
 - expression-matrix/metadata-joins - Reference level, paired design, interaction parameterization
 - expression-matrix/gene-id-mapping - Annotating DE results with symbols
-- rna-quantification/tximport-workflow - Detailed tximport mechanics
+- expression-matrix/counts-ingest - Detailed tximport mechanics
 - pathway-analysis/gsea - Ranked-list input from DE

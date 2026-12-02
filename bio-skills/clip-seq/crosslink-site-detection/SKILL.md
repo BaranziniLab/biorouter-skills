@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: PureCLIP
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -182,7 +182,7 @@ Three orthogonal approaches:
 | Variant effect at CL sites | PureCLIP + DeepRiPe | See clip-seq/clip-deep-learning |
 | Allele-specific binding | WASP-filtered BAM + PureCLIP | See clip-seq/clip-alignment for WASP |
 | Cross-CLIP comparison | PureCLIP (consistent across variants) | Same parameters |
-| m6A miCLIP2 sites | miCLIP2-specific (m6Aboost) | See clip-seq/m6a-clip |
+| m6A miCLIP2 sites | miCLIP2-specific (m6Aboost) | See epitranscriptomics/m6a-clip |
 | STAMP edit sites | Not crosslink-based | See clip-seq/stamp-antibody-free |
 
 ## Reconciliation: When Detection Methods Disagree
@@ -259,6 +259,6 @@ bedtools intersect -wa -wb -s -a sample.crosslinks.bed -b het_snps.vcf > cl_at_h
 - clip-seq/clip-peak-calling - Peak vs CL site is a complementary distinction
 - clip-seq/clip-motif-analysis - mCross consumes CL sites
 - clip-seq/clip-deep-learning - RBPNet trained on CL count distributions
-- clip-seq/m6a-clip - miCLIP2 has its own CL detection
+- epitranscriptomics/m6a-clip - miCLIP2 has its own CL detection
 - clip-seq/stamp-antibody-free - STAMP uses C->U editing, not crosslink
 - alignment-files/sam-bam-basics - CIGAR string semantics for D operations

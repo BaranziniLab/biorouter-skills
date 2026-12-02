@@ -92,4 +92,4 @@ phylogenetics/species-trees - Phylogenomic species tree complements ANI
 metagenomics/kraken-classification - Metagenomic classification
 metagenomics/metaphlan-profiling - Strain-level profiling
 genome-assembly/assembly-qc - QC before ANI
-variant-calling/clinical-interpretation - Pathogen typing context
+clinical-databases/acmg-classification - Pathogen typing context

@@ -14,7 +14,7 @@ Decision-grade clinical and population genetics database skills covering variant
 | clinvar-lookup | VCV / SCV / RCV hierarchy, 2024 XML schema, ClinGen VCEPs, star ratings, ClinGen Allele Registry CA IDs |
 | dbsnp-queries | Build 156 JSON, RsMergeArch multi-hop merge chains, SPDI canonical, ALFA vs gnomAD frequencies |
 | gnomad-frequencies | v4 / v3 / v2.1.1 decision matrix, grpmax FAF95, LOEUF constraint, MID ancestry, Whiffin max-credible-AF |
-| acmg-classification | Tavtigian point system, PVS1 decision tree, Pejaver REVEL/AlphaMissense calibration, Brnich OddsPath, Walker splicing, cancer AMP Tier I-IV |
+| acmg-classification | Tavtigian point system, PVS1 decision tree, Pejaver REVEL/AlphaMissense calibration, Brnich OddsPath, Walker splicing, cancer AMP Tier I-IV, Horak oncogenicity points, framework choice, ClinVar leads and reanalysis (merged from variant-calling/clinical-interpretation) |
 | variant-prioritization | Trio rare-disease pipeline: DeNovoGear, WhatsHap compound het, Exomiser hiPHIVE, ClinGen gene-disease validity, ACMG SF v3.2 (81 genes) |
 | pharmacogenomics | CPIC vs DPWG, PharmVar, Caudle 2020 CYP2D6 activity (*10 = 0.25), Cyrius for CYP2D6 SVs, DPYD 2024 AS, PharmCAT, HLA-drug |
 | polygenic-risk | LDpred2-auto, SBayesRC, MegaPRS, PRS-CSx, PROSPER, MUSSEL, BridgePRS, JointPRS, PRSmix, Ding 2023 continuous ancestry, Hingorani 2023 critique |
@@ -76,7 +76,7 @@ conda install -c bioconda denovogear whatshap exomiser
 ## Related Skills
 
 - **variant-calling** - Upstream variant calling and annotation
-- **variant-calling/clinical-interpretation** - Clinical reporting workflow
+- **variant-calling/variant-annotation** - Consequence and transcript columns that feed classification
 - **database-access** - General Entrez query patterns
 - **causal-genomics** - Mendelian randomization (uses gnomAD + ClinVar)
 - **chemoinformatics/admet-prediction** - Drug metabolism prediction

@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: macs3
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -317,7 +317,7 @@ Convert to bigWig for browsers: `sort -k1,1 -k2,2n sample_treat_pileup.bdg > sam
 - atac-seq/consensus-peakset - Combine per-sample peaks into a fixed-width differential-ready set
 - atac-seq/single-cell-atac - Pseudobulk peak calling per cluster
 - atac-seq/differential-accessibility - Downstream DiffBind/csaw/DESeq2 testing
-- atac-seq/deep-learning-atac - chromBPNet bias-corrected per-base profiles as alternative input
+- chip-seq/chip-deep-learning - chromBPNet bias-corrected per-base profiles as alternative input
 - read-alignment/bowtie2-alignment - Upstream ATAC alignment
 - alignment-files/duplicate-handling - Pre-call dedup with Picard MarkDuplicates
 - chip-seq/peak-calling - ChIP-seq comparison (uses input control)

@@ -6,7 +6,7 @@ tool_type: r
 primary_tool: designit
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -186,7 +186,7 @@ Record for every sample, because these become the batch/blocking variables: proc
 
 - randomization-blocking - The experimental unit, randomization, and blocking concepts behind a good batch layout
 - power-analysis - Account for blocking/batch factors in the power calculation
-- sample-size - Balanced designs assume equal n per group
+- power-analysis - Power and sample size (sample size is merged into it); balanced designs assume equal n per group
 - multiple-testing - Surrogate variables change the effective number of tests
 - differential-expression/batch-correction - Executes ComBat-seq/RUVSeq/SVA on real data
 - single-cell/batch-integration - scRNA-seq integration (Harmony, scVI, Seurat anchors)

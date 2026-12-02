@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: CLIPper
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -359,5 +359,5 @@ def peak_qc(peaks_bed):
 - clip-seq/binding-site-annotation - Annotate called peaks to 5' UTR / CDS / 3' UTR / intron
 - clip-seq/clip-motif-analysis - Motif discovery on called peaks
 - clip-seq/ago-clip-mirna-targets - Chimeric eCLIP peak calling
-- clip-seq/m6a-clip - miCLIP2-specific peak calling
+- epitranscriptomics/m6a-clip - miCLIP2-specific peak calling
 - chip-seq/peak-calling - DNA-protein peak calling for comparison

@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: NetMHCIIpan
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 

@@ -14,7 +14,6 @@ Reproducible report generation for bioinformatics analyses: literate-programming
 | quarto-reports | Multi-language Quarto reports: engine selection, cache vs freeze, native cross-references, parameters |
 | jupyter-reports | Parameterized notebook execution with papermill: clean-kernel reproducibility, batch reports, aggregation |
 | automated-qc-reports | Aggregate QC across samples with MultiQC: scrapes-not-computes, sample-name resolution, report-to-gate |
-| figure-export | Publication figures: hybrid rasterization, editable fonts, RGB/CMYK, perceptual colormaps, journal specs |
 | publication-tables | Table 1 and result tables: descriptive-vs-inferential statistics, the baseline p-value fallacy, Word/Excel export, gene-symbol safety |
 | quarto-authoring | Author Quarto documents: code cells, figures, tables, callouts, cross-references, citations, layout and conversion from R Markdown or Jupyter |
 | jupyter-notebook | Create and structure clean Jupyter notebooks for experiments and tutorials |
@@ -37,7 +36,7 @@ Deliverable:
 | Deliverable | Use |
 |-------------|-----|
 | Cross-tool QC summary across samples | automated-qc-reports (MultiQC) |
-| Publication figure (PDF/TIFF) | figure-export |
+| Publication figure (PDF/TIFF) | python-visualization (export checks in figure-qa) |
 | Table 1 / results / supplementary table | publication-tables |
 
 ## Example Prompts
@@ -71,6 +70,6 @@ pip install jupyter papermill nbconvert multiqc matplotlib great_tables openpyxl
 
 - **differential-expression** - Analysis to report
 - **pathway-analysis** - Enrichment results
-- **data-visualization** - Plots feeding figure-export
+- **data-visualization** - Plots feeding python-visualization and figure-qa export checks
 - **read-qc** - QC outputs MultiQC aggregates
 - **clinical-biostatistics** - CONSORT trial reporting context for Table 1

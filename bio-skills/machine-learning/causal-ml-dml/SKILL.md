@@ -6,8 +6,7 @@ tool_type: python
 primary_tool: econml
 user-invocable: false
 metadata:
-  version: "1.1.0"
-  source: "Biorouter original"
+  version: "1.2.0"
 ---
 
 # Causal ML and Double Machine Learning

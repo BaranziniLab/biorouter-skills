@@ -6,8 +6,11 @@ tool_type: python
 primary_tool: CRISPOR
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -216,7 +219,8 @@ KO success is mostly won here, and pure efficiency ranking fails:
 - prime-editing-design - Scarless small edits without a double-strand break
 - hdr-template-design - Design the donor when the goal is a precise knock-in, not a knockout
 - crispr-screens/library-design - Pool guides into a screening library (domain tiling, Rule Set 2 logic)
-- crispr-screens/crispresso-editing - Quantify indel/editing outcomes from amplicon sequencing
+- genome-engineering/crispresso-editing - Quantify indel/editing outcomes from amplicon sequencing (moved here from crispr-screens)
+- crispr-screens/library-design - Pooled library composition, TSS windows, controls and oligo layout; it defers per-guide design to this component
 - primer-design/primer-basics - Design validation/genotyping primers around the cut
 - primer-design/primer-specificity - Confirm genotyping primers are unique near paralogs/off-targets
 - genome-intervals/gtf-gff-handling - Get exon coordinates to restrict guide placement

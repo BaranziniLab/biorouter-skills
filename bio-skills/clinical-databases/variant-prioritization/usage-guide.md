@@ -111,5 +111,5 @@ Tell the agent what to do:
 - clinical-databases/gnomad-frequencies - Population frequency for BS1/BA1
 - clinical-databases/myvariant-queries - Aggregated annotation
 - clinical-databases/pharmacogenomics - PGx-specific variants
-- variant-calling/clinical-interpretation - Clinical reporting workflow
+- clinical-databases/acmg-classification - Clinical reporting workflow
 - variant-calling/filtering-best-practices - Upstream QC

@@ -139,7 +139,7 @@ ASB needs ≥20 reads per allele to detect a 2:1 ratio at p<0.05. Increase seque
 - chip-seq/chipseq-qc - QC before ASB
 - chip-seq/chip-deep-learning - Cross-validate ASB with DL variant predictions
 - chip-seq/peak-annotation - Annotate ASB variants to genes / cCREs
-- atac-seq/allele-specific-accessibility - Parallel ATAC ASB workflow
+- references/allele-specific-accessibility.md - ATAC allelic-imbalance workflow (folded in from the former atac-seq/allele-specific-accessibility); references/rna-allele-specific-expression.md for RNA-seq
 - causal-genomics/fine-mapping - ASB as fine-mapping orthogonal evidence
 - variant-calling/variant-annotation - Annotate hetSNPs
 - phasing-imputation/haplotype-phasing - Required for AlleleSeq

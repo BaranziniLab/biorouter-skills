@@ -15,7 +15,6 @@ Decision-grade machine learning for omics and biomedical data: feature selection
 | model-validation | Nested CV, the full leakage taxonomy, calibration vs discrimination, decision-curve net benefit, and TRIPOD+AI reporting |
 | prediction-explanation | SHAP, LIME, and permutation importance with the conditional-vs-interventional and attribution-is-not-causation boundaries |
 | survival-analysis | Predictive time-to-event models (penalized Cox, RSF, deep survival) with Uno's C, time-dependent AUC, integrated Brier, and competing risks |
-| atlas-mapping | Single-cell reference mapping and label transfer (scArches, Symphony, CellTypist) with out-of-distribution uncertainty gating |
 | causal-ml-dml | Double machine learning, orthogonal scores, cross-fitting, and CATE estimation |
 
 ## Example Prompts
@@ -36,7 +35,7 @@ pip install scikit-learn scikit-survival xgboost shap lime lifelines Boruta mrmr
 
 ## Related Skills
 
-- **single-cell/preprocessing** - QC and normalization before atlas mapping
+- **single-cell/preprocessing** - QC and normalization before atlas mapping (single-cell/reference-mapping)
 - **differential-expression/de-results** - Pre-filter genes and pseudobulk validation
 - **experimental-design/multiple-testing** - FDR control and sample-size planning for discovery
 - **clinical-biostatistics/survival-analysis** - Confirmatory Kaplan-Meier, log-rank, and classical Cox inference

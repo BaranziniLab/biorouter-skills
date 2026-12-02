@@ -49,7 +49,7 @@ Tell your AI agent what you want to do:
 
 ### Critical: Salmon/kallisto Require tximport
 
-Salmon and kallisto produce transcript-level estimates. Loading NumReads/est_counts directly and summing to gene level introduces length bias (genes switching isoforms appear falsely DE). Always use tximport (R) or equivalent offset handling. See rna-quantification/tximport-workflow.
+Salmon and kallisto produce transcript-level estimates. Loading NumReads/est_counts directly and summing to gene level introduces length bias (genes switching isoforms appear falsely DE). Always use tximport (R) or equivalent offset handling. See expression-matrix/counts-ingest.
 
 ### Critical: STAR Strandedness Column Selection
 
@@ -174,7 +174,7 @@ with open('counts.txt', 'r') as f:
 
 - rna-quantification/featurecounts-counting - Generate featureCounts output
 - rna-quantification/alignment-free-quant - Generate Salmon/kallisto output
-- rna-quantification/tximport-workflow - Import Salmon/kallisto with length-offset correction
+- rna-quantification/alignment-free-quant - Producing the Salmon and kallisto estimates imported here
 - expression-matrix/normalization - Normalize counts for downstream analysis
 - expression-matrix/sparse-handling - Memory-efficient storage
 - expression-matrix/gene-id-mapping - Convert gene identifiers
