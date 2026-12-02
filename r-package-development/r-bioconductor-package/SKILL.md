@@ -4,7 +4,7 @@ description: "Create, check and release an R package for Bioconductor. Use when 
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   origin: "in-house"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

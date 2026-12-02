@@ -4,7 +4,7 @@ description: "Read Julia documentation from the command line with `jldocs`, at t
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "JuliaLang/DocBrowser.jl/skills/julia-docs@0146653c42f926e309c4b1739479ad54fc0f9694"
   upstream_licence: "MIT"

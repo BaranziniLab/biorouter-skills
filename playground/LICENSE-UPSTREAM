@@ -12,12 +12,15 @@ The skill's `license` line is the SPDX expression of everything in this folder.
 
 Files from the upstream, under its Apache License 2.0 below:
   SKILL.md    adapted from plugins/playground/skills/playground/SKILL.md, much
-              of whose text it keeps, with the plugin's six templates condensed
-              into it: templates/design-playground.md, data-explorer.md,
-              concept-map.md, document-critique.md, diff-review.md and
-              code-map.md, each reduced to a paragraph and a layout sketch. The
-              templates themselves are not included. The HTML comment under
-              the front matter is the notice that the file was changed.
+              of whose text it keeps. The HTML comment under the front matter
+              is the notice that the file was changed.
+  templates/  the plugin's six templates (design-playground.md,
+              data-explorer.md, concept-map.md, document-critique.md,
+              diff-review.md and code-map.md), changed in 2026-12: the
+              rendering examples escape text before it reaches innerHTML, an
+              attribute or a script block, and diff-review.md and
+              data-explorer.md say how. Each file keeps its upstream text
+              otherwise.
 
 ------------------------------------------------------------------------------
 anthropics/claude-plugins-official
@@ -27,7 +30,7 @@ Licence: Apache-2.0 (plugins/playground/LICENSE, the same text as the repository
 Copyright: the licence names no copyright holder; credited to Anthropic, the author that the plugin's manifest and the repository's marketplace manifest name.
 NOTICE: the repository has no NOTICE file at this commit.
 People: Thariq Shihipar is the commit author of every commit on skills/playground/SKILL.md and the six templates, from 21256d16 ("Add artifact plugin") to 4e459fbe (the rename of the artifact plugin to playground), all on 2026-01-29.
-Changes: SKILL.md kept close to the upstream skill, with Claude replaced by Biorouter; its step that loads a matching template replaced by a section on the six playground types, which condenses the six templates (for each, a paragraph of layout, control and rendering guidance and an ASCII layout sketch); the state pattern given a DEFAULTS object and presets, the prompt pattern an empty-state line, and a copy button pattern added; the front matter given the license, user-invocable and metadata keys.
+Changes: SKILL.md kept close to the upstream skill, with Claude replaced by Biorouter; the six templates included, with escaping added to the rendering examples; the open step names the command for macOS, Linux and Windows; the state pattern given a DEFAULTS object and presets, the prompt pattern an empty-state line, a copy button pattern with a fallback and a section on escaping untrusted text added; the front matter given the license, user-invocable and metadata keys. The six templates are identical at commit 0fbfda5a91f4adc311daca25acc99132f40f0b6e.
 
 
                                  Apache License

@@ -4,7 +4,7 @@ description: "Audit and improve the docstrings of a Julia package's exported and
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/freshen-docstrings@225ce60094c1ecb823b3cb7abf2fd390185643ef"
   upstream_licence: "MIT"

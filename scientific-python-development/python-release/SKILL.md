@@ -4,7 +4,7 @@ description: "Use when the person wants to cut a release of a Python package or 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   origin: "adapted"
   credit: "Adapted from claude-skills by Gleb Kalinin (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
@@ -25,6 +25,7 @@ If the project already has its own release pipeline (a release script, a release
 - **Show every command before you run it** on a repository that is not the person's own, and never straight after a fresh clone: a gate command or a build can run arbitrary code (`build.rs`, a build backend, a test suite).
 - **Keep private material out of publishable text.** A changelog, a commit message, a tag message and a release note go public. Never copy content from a private data source, a patient record or a private chat into them.
 - **Confirm the licence with the person**, and do not choose one for them. For code written at UCSF the institution may hold rights; point the person to the technology-transfer office for licensing questions.
+- **A repository that has never been public** needs a few answers before any release step: who may see it, which license, and what the authorship record says. Read `references/release-and-cite.md` first.
 
 ## 1. Preconditions
 
@@ -113,6 +114,7 @@ Prefer PyPI Trusted Publishing from the workflow (`assets/github-actions-publish
 ## References
 
 - `references/compatibility-policy.md`: how to fill in and keep up the compatibility document.
+- `references/release-and-cite.md`: an optional note for a repository's first public release (who may see it, the license, citation, the authorship and AI-assistance record).
 - `assets/`: templates for `COMPATIBILITY.md`, `CHANGELOG.md` and `CITATION.cff`.
 - `scripts/check_release_files.py`: version, changelog and citation consistency check.
 - Related: `python-packaging` (build, metadata, TestPyPI and publishing) and `r-package-development` (the R equivalent).
