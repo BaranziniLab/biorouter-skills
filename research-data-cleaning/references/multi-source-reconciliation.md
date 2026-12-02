@@ -31,7 +31,7 @@ failed join is wrong in the direction that hides the problem.
 4. **Normalise keys** up the ladder below, logging every rule that fires, and keep the original value in a
    `_verbatim` column. A person who searches for the identifier a system prints must find it.
 5. **Check cardinality** (`scripts/join_check.py`), then join, then recount.
-6. **Classify every unmatched key** into one class below, with counts and example rows, and propose a fix
+6. **Classify every unmatched key** into one class below, with counts and row numbers (never the rows themselves), and propose a fix
    for each class that has one.
 7. **Ask before applying.** A fix is applied only after the person says yes to what they were shown.
 
@@ -55,11 +55,11 @@ Apply in order. Each rung is more aggressive than the last, so stopping early is
 
 Rungs 1 to 3 are safe to propose as automatic. Rungs 4 and 5 change meaning and carry their own proposal.
 **Compare on the normalised form, store the original verbatim, and log every normalisation applied** with the
-number of records it touched and one before-and-after example.
+number of records it touched and one invented before-and-after example of the pattern (this skill never prints a real row).
 
 ## The eight mismatch classes
 
-Report each class separately, with counts and example rows. A count on its own is not a finding: "298 of
+Report each class separately, with counts, row numbers and the shape of the offending keys (for example "nine digits, leading zero lost"), never the values. A count on its own is not a finding: "298 of
 the 312 unmatched specimens fall on three days the plate-reader export does not cover" tells the person to
 re-run tomorrow.
 
@@ -83,7 +83,7 @@ Check the date-window class first, because it manufactures mismatches across eve
 7. **Date-window mismatch.** Records outside the intersection of the sources' windows. Two options for the
    person, as in the order of work.
 8. **Duplicate key.** A key repeated where it should be unique at the table's grain. **No automatic fix,
-   ever.** Show both rows in full and let the person say which is real. Never pick one, never sum.
+   ever.** Give the row numbers and the columns that differ, never the rows, and let the person open the source and say which is real. Never pick one, never sum.
    Count a duplicate by the rows that collide at the grain, not by the number of rows the key has: one
    participant with a baseline and a follow-up row is not a duplicate in a visit-level table.
 
@@ -94,7 +94,7 @@ evidence that bears on it and do not fold them into a blanket "apply the fixes".
 
 ## Approval
 
-- Show every class with its rule, its count and its example rows before applying anything.
+- Show every class with its rule, its count and its row numbers before applying anything.
 - "Apply them all" applies the classes already shown in this conversation with those details, and no others.
 - Classes with no automatic fix are never applied by any yes.
 - Say which classes you applied, with the count each, and that the verbatim values are kept so any of it can
@@ -169,6 +169,6 @@ and the exclusions are in the log.
 ## Reporting shape
 
 Every class that fired gets its own block: its plain-language name; how many records it affects and how
-many would join if the fix were applied; two or three real example rows, before and after; the proposed
+many would join if the fix were applied; one invented example of the pattern, written in the same shape, and the row numbers it covers, never real rows; the proposed
 correction or an explicit statement that this class has no automatic fix; and one line on what it means for
 the study. Write for the investigator, not the engineer: they have to read it and know what to go and fix.

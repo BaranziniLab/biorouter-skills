@@ -11,7 +11,7 @@ Expectations are named from the left table: one-to-one, many-to-one (many left r
 one right row, the usual lookup join), one-to-many. An expectation fixes the side that must be
 unique and allows the other to be unique too: many-to-one passes when the right keys are unique,
 one-to-many when the left keys are, one-to-one needs both. Exit status: 0 as expected, 1 the
-expectation or a requirement failed, 2 usage or safety refusal.
+expectation failed or a left row has no partner (unless --allow-unmatched), 2 usage or safety refusal.
 """
 
 from __future__ import annotations
@@ -136,7 +136,8 @@ def main(argv=None):
     p.add_argument("--left-key", required=True)
     p.add_argument("--right-key", required=True)
     p.add_argument("--expect", choices=EXPECT, required=True)
-    p.add_argument("--require-all-left-matched", action="store_true", help="fail when any left row has no partner")
+    p.add_argument("--allow-unmatched", action="store_true",
+                   help="accept left rows with no partner after each one has been explained; without it they fail the check")
     p.add_argument("--root", default=".")
     p.add_argument("--max-bytes", type=int, default=DEFAULT_MAX_BYTES)
     p.add_argument("--max-rows", type=int, default=DEFAULT_MAX_ROWS)
@@ -155,8 +156,9 @@ def main(argv=None):
         sys.stderr.write(str(exc) + "\n")
         return 2
     result = analyse(left, right, args.expect)
-    if args.require_all_left_matched and result["left_rows_unmatched"]:
-        result["problems"].append("%d left rows have no partner." % result["left_rows_unmatched"])
+    if result["left_rows_unmatched"] and not args.allow_unmatched:
+        result["problems"].append("%d left rows have no partner. Explain each class of unmatched key, then re-run with --allow-unmatched to record that they were accepted." % result["left_rows_unmatched"])
+    result["unmatched_accepted"] = bool(result["left_rows_unmatched"] and args.allow_unmatched)
     result["result"] = "fail" if result["problems"] else "pass"
     emit_json(result)
     return 1 if result["problems"] else 0

@@ -101,7 +101,7 @@ All take `--root` (default the current folder) and print JSON or Markdown. Run t
 | `table_profile.py data.csv --key id --sentinels 'age=-99\|999'` | Types, missingness, declared and suspected sentinel codes, leading-zero identifiers, ragged rows, repeated and missing keys, duplicate rows |
 | `profile_binary_table.py data.parquet` / `book.xlsx` | The same profile for Parquet and .xlsx under the safe-input contract; hidden sheets, formula and error cells |
 | `validate_table.py data.csv --rules rules.json` | Types, ranges, allowed values, key uniqueness, identifier width, date order, referential integrity, row count; exit 1 on a failure |
-| `join_check.py --left a.csv --right b.csv --left-key k --right-key k --expect many-to-one` | Observed cardinality, row counts after an inner and a left join, unmatched keys, repairs proposed with counts and none applied |
+| `join_check.py --left a.csv --right b.csv --left-key k --right-key k --expect many-to-one` | Observed cardinality, row counts after an inner and a left join, unmatched keys, repairs proposed with counts and none applied; fails (exit 1) while any left row has no partner, until each class is explained and `--allow-unmatched` is passed |
 | `expression_join_check.py --matrix m.csv --meta s.csv --meta-id sample_id` | Sample ID agreement and order, `make.names` and case repairs, date-damaged gene symbols, Ensembl version suffixes |
 | `clean_table.py --raw r.csv --out d.csv --log run.jsonl --sentinel-map m.json --exclusions e.json` | Derived copy with per-column sentinel recoding and ordered exclusions, hash check on the raw file, logged steps |
 | `cleaning_log.py decide / flow / verify` | Append a decision, print the exclusion flow, detect a tampered log |

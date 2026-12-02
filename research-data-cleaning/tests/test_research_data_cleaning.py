@@ -168,6 +168,18 @@ class JoinTests(Base):
         self.assertEqual(r["rows_after_left_join"], 3)
         self.assertEqual(r["right_keys_unmatched"], 1)
 
+    def test_unmatched_left_rows_fail_until_accepted(self):
+        write_csv(self.p("l.csv"), ["k"], [["a"], ["b"], ["z"]])
+        write_csv(self.p("r.csv"), ["k"], [["a"], ["b"]])
+        base = ["--left", "l.csv", "--right", "r.csv", "--left-key", "k", "--right-key", "k",
+                "--expect", "many-to-one", "--root", self.dir]
+        code, out, _ = run("join_check.py", *base, cwd=self.dir)
+        self.assertEqual(code, 1)
+        self.assertIn('"result": "fail"', out)
+        code, out, _ = run("join_check.py", *base, "--allow-unmatched", cwd=self.dir)
+        self.assertEqual(code, 0)
+        self.assertIn('"unmatched_accepted": true', out)
+
     def test_unique_side_satisfies_a_many_side_expectation(self):
         left, right = [("a",), ("b",), ("c",)], [("a",), ("b",), ("c",), ("d",)]
         self.assertEqual(join_check.analyse(left, right, "many-to-one")["problems"], [])
