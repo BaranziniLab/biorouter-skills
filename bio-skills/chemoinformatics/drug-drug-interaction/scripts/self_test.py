@@ -51,7 +51,9 @@ check("listed overall", r["overall"] == "INTERACTIONS_LISTED" and r["complete"] 
 r = R.build_report(doc(two, status=404, body=""))
 check("404 empty is NOT_LISTED", statuses(r)[(A, B)] == "NOT_LISTED")
 check("nothing listed overall is not a safety claim", r["overall"] == "NOTHING_LISTED_NOT_A_SAFETY_CLAIM")
-check("200 empty is NOT_LISTED too", statuses(R.build_report(doc(two, 200, "\n")))[(A, B)] == "NOT_LISTED")
+r200 = R.build_report(doc(two, 200, "\n"))
+check("200 empty is NOT_CHECKED, not NOT_LISTED", statuses(r200)[(A, B)] == "NOT_CHECKED" and r200["pairs"][0]["reason"] == "EMPTY_200")
+check("200 empty overall is NOT_CHECKED", r200["overall"] == "NOT_CHECKED")
 text = json.dumps(r).lower()
 for bad in ("safe to combine", "no action needed", "good news"):
     check("never says " + bad + " as a finding", bad not in json.dumps({k: v for k, v in r.items() if k != "never_say"}).lower())

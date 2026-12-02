@@ -32,7 +32,7 @@ Tab-separated lines: first id (with `dr:` prefix), second id, a code or comma-jo
 | Unresolved drug listed first, its pairs NOT_CHECKED | a drug that was never queried must not read as a drug without interactions |
 | At least two confirmed drugs | with one id the query returns the drug's interactions with drugs nobody named |
 | Exact `requested_ids` match | a response for another set says nothing about this one |
-| Non-200 and unparseable bodies are NOT_CHECKED | a blocked, throttled or error response can look empty |
+| Non-200, a 200 with an empty body, and unparseable bodies are NOT_CHECKED | a blocked, throttled or error response can look empty |
 | Only CI and P are mapped | other codes are shown raw; a "caution" level is not a KEGG code |
 | No score or probability | no published scheme is used here; structure similarity is not an interaction probability |
 | Person confirms each match | the first fuzzy hit can be a salt, a mixture or a different drug |

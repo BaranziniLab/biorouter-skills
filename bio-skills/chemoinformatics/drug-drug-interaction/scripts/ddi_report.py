@@ -178,6 +178,8 @@ def build_report(doc):
             whole_reason = "HTTP_STATUS_%d" % resp["status"]
         elif resp["status"] == 404 and resp["body"].strip():
             whole_reason = "ERROR_STATUS_WITH_BODY"
+        elif resp["status"] == 200 and not resp["body"].strip():
+            whole_reason = "EMPTY_200"
         else:
             hits, anomaly = parse_body(resp["body"], set(ids))
             if anomaly in ("TOO_MANY_LINES", "UNPARSEABLE_LINE"):

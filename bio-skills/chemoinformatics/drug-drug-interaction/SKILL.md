@@ -49,7 +49,7 @@ A combined code such as `CI,P` keeps both codes and the pair reads as CI. The sc
 ## What the script refuses to pass
 
 - Fewer than two confirmed drugs.
-- A response that is not 200, or 404 with a body, or has any line it cannot parse (one bad line fails the whole response, even beside a valid hit).
+- A response that is not 200, a 200 with an empty body (KEGG signals nothing listed with a 404, so a blank 200 is a truncated or intercepted answer), or 404 with a body, or has any line it cannot parse (one bad line fails the whole response, even beside a valid hit).
 - A query whose `requested_ids` are not exactly the confirmed ids, once each.
 - Lines naming an entry the person did not ask about: pairs without a hit become NOT_CHECKED.
 - Input outside its limits (10 drugs, 1 MB, dates and types checked): the output says NOT_CHECKED and the exit code is 2.
