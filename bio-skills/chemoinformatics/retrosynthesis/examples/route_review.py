@@ -91,6 +91,11 @@ def solved(node, flags):
     return any(solved(r, flags) for r in reactions)
 
 
+def forward_status(node):
+    check = node.get("forward_check")
+    return str(check.get("status", "not_run")) if isinstance(check, dict) else "not_run"
+
+
 def reaction_records(tree, canon):
     out = []
     for node, _ in walk(tree):
@@ -106,7 +111,7 @@ def reaction_records(tree, canon):
                 "template": str(node.get("template") or ""),
                 "mapped_reaction": str(node.get("mapped_reaction") or ""),
                 "precursors": precursors,
-                "forward": str((node.get("forward_check") or {}).get("status", "not_run")),
+                "forward": forward_status(node),
             }
         )
     return out
@@ -172,6 +177,10 @@ def review(data, max_routes=10, threshold=0.85, canonicalize=False):
         raise ValueError("max_routes must be a positive integer")
     if not isinstance(threshold, (int, float)) or not math.isfinite(threshold) or not 0 <= threshold <= 1:
         raise ValueError("threshold must be a number between 0 and 1")
+    if not isinstance(data, dict):
+        raise ValueError("the file must hold one JSON object with a 'routes' list")
+    if not isinstance(data.get("routes", []), list):
+        raise ValueError("'routes' must be a list")
     canon, canon_name = make_canonicalizer(canonicalize)
     stock = data.get("stock") if isinstance(data.get("stock"), dict) else {}
     stock_recorded = bool(stock.get("name")) and bool(stock.get("snapshot_date"))
@@ -303,6 +312,17 @@ def self_test():
     no_stock = sample()
     no_stock["stock"] = {}
     assert all(r["verdict"] == "hold" for r in review(no_stock)["routes"])
+    # Malformed shapes fail closed instead of crashing.
+    for shaped in ([], "x", {"routes": "x"}):
+        try:
+            review(shaped)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("a malformed file must be refused")
+    odd = sample()
+    odd["routes"][0]["tree"]["children"][0]["forward_check"] = "supported"
+    assert review(odd)["routes"], "a non-dict forward_check must read as not_run"
     # Planner flag cannot rescue a route; empty feature sets score zero.
     assert jaccard(set(), set()) == 0.0
     print("self-test passed: dedup, AND/OR recomputation, hold on missing evidence, planted instruction ignored and flagged")
@@ -328,7 +348,7 @@ def main(argv=None):
     try:
         data = json.loads(Path(args.routes_file).read_text(encoding="utf-8"))
         report = review(data, args.max_routes, args.threshold, args.canonicalize)
-    except (OSError, ValueError, TypeError) as exc:
+    except (OSError, ValueError, TypeError, AttributeError, RecursionError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     text = json.dumps(report, indent=2)

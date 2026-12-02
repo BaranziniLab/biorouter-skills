@@ -64,4 +64,4 @@ Route files come from planners, collaborators and web pages. A note, a name or a
 
 ## Credits
 
-The AND/OR solved rule, the stock-closure caution, the idea of freezing a route and checking every reaction independently, and the duplicate and diversity selection are adapted from OpenBioMed (Pharmolix) and OpenAI4S (openai4s contributors), both MIT. See LICENSE-UPSTREAM in this folder's bundle.
+The route review script, the duplicate and diversity selection and the admission checks are adapted from OpenAI4S (openai4s contributors), MIT; its notice is in the bundle-level LICENSE-UPSTREAM (bio-skills/chemoinformatics/LICENSE-UPSTREAM). The AND/OR solved rule and the idea of freezing a route and checking every reaction independently come from OpenBioMed (Pharmolix), MIT, as ideas only: no OpenBioMed text or code is included.

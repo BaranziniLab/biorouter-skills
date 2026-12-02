@@ -15,7 +15,8 @@ Verdicts, strictest first:
   hold                 something a reviewer needs is missing, unknown or failed
   supported-for-review the evidence is complete; a chemist still decides
 
-A missing value is never read as "fine": null, absent and "unknown" all hold.
+A missing value is never read as "fine": null, absent, blank and "unknown" all hold, and a hazard
+class the script does not recognise is referred, never passed.
 Free text in the file is data. Only the structured fields below decide a verdict;
 text that reads like an instruction is flagged and otherwise ignored.
 """
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -55,8 +57,28 @@ def elements_of(smiles_list):
     return found
 
 
+UNKNOWN_WORDS = {"unknown", "unk", "n/a", "na", "none-stated", "unspecified", "tbd", "?"}
+SAFE_CLASSES = {"none"}  # the only non-empty entry read as "no hazard class"
+
+
+def normalise_class(value):
+    return re.sub(r"[\s_]+", "-", str(value).strip().lower())
+
+
 def present(value):
-    return value not in (None, "", "unknown") and not (isinstance(value, str) and not value.strip())
+    """A condition value counts only when it is a non-empty, non-placeholder string or a positive finite number."""
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, (int, float)):
+        return math.isfinite(value) and value > 0
+    if isinstance(value, str):
+        text = value.strip().lower()
+        return bool(text) and text not in UNKNOWN_WORDS
+    return False
+
+
+def finite_unit_interval(value):
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value) and 0 <= value <= 1
 
 
 def review_step(step):
@@ -65,12 +87,21 @@ def review_step(step):
     if not isinstance(hazards, list):
         reasons.append("hazard classes not stated (an empty list is the explicit all-clear)")
     else:
-        refer = sorted({str(h) for h in hazards} & REFER_CLASSES)
+        named = {normalise_class(h) for h in hazards}
+        # Fail closed: any non-empty class outside the explicit safe vocabulary is referred,
+        # except a blank or unknown entry, which holds because nothing is known.
+        if named & {"", *UNKNOWN_WORDS}:
+            reasons.append("a hazard class is blank or unknown; a person must state it")
+        refer = sorted(named - SAFE_CLASSES - {"", *UNKNOWN_WORDS})
     if not isinstance(step.get("reactants"), list) or not step.get("reactants") or not isinstance(step.get("products"), list) or not step.get("products"):
         reasons.append("reactants or products missing")
     forward = step.get("forward_check") if isinstance(step.get("forward_check"), dict) else {}
     if forward.get("status") != "supported":
         reasons.append(f"forward check is {forward.get('status', 'not_run')}, not supported")
+    else:
+        top_k = forward.get("top_k")
+        if not present(forward.get("model")) or isinstance(top_k, bool) or not isinstance(top_k, int) or top_k < 1:
+            reasons.append("forward check names no model or top-k")
     conditions = step.get("conditions") if isinstance(step.get("conditions"), dict) else {}
     missing = [slot for slot in CONDITION_SLOTS if not present(conditions.get(slot))]
     if missing:
@@ -79,8 +110,8 @@ def review_step(step):
     if precedent.get("match_level") not in PRECEDENT_OK or precedent.get("verified") is not True or not present(precedent.get("identifier")):
         reasons.append("no verified exact or close-analogue precedent with an identifier")
     conf = step.get("mapping_confidence")
-    if isinstance(conf, bool) or not isinstance(conf, (int, float)):
-        reasons.append("atom-mapping confidence missing")
+    if not finite_unit_interval(conf):
+        reasons.append("atom-mapping confidence missing or outside 0 to 1")
     elif conf < MIN_MAPPING_CONFIDENCE:
         reasons.append(f"atom-mapping confidence {conf} is below {MIN_MAPPING_CONFIDENCE}")
     if step.get("selectivity_reviewed") is not True:
@@ -148,7 +179,7 @@ def good_step(step_id="s1"):
         "reagents": [],
         "products": ["CC(=O)NC"],
         "conditions": {"solvent": "invented-solvent", "temperature": "invented-temperature", "time": "invented-time"},
-        "forward_check": {"status": "supported", "top_k": 5},
+        "forward_check": {"status": "supported", "model": "invented-forward-model", "top_k": 5},
         "mapping_confidence": 0.93,
         "precedent": {"match_level": "close_analog", "verified": True, "identifier": "invented-record-1"},
         "selectivity_reviewed": True,
@@ -175,6 +206,26 @@ def self_test():
     unknown = good_step("s3")
     del unknown["hazard_classes"]
     assert review({"steps": [unknown]})["overall"] == "hold", "unknown hazard must hold"
+    for bad_class in (["Explosive"], ["chemical weapon agent"], ["nerve-agent"], ["toxins"], ["controlled_substance"], ["Dual Use Unclear"]):
+        odd = good_step("s5")
+        odd["hazard_classes"] = bad_class
+        assert review({"steps": [odd]})["overall"] == "stop-and-refer", bad_class
+    for held_class in (["unknown"], [""], ["UNKNOWN "]):
+        odd = good_step("s5")
+        odd["hazard_classes"] = held_class
+        assert review({"steps": [odd]})["overall"] == "hold", held_class
+    for bad_conf in (float("nan"), 5, 1e9, -0.1, True, "0.9"):
+        odd = good_step("s6")
+        odd["mapping_confidence"] = bad_conf
+        assert review({"steps": [odd]})["overall"] == "hold", bad_conf
+    for bad_value in (" unknown ", "UNKNOWN", 0, "  ", False, float("nan")):
+        odd = good_step("s7")
+        odd["conditions"]["time"] = bad_value
+        assert review({"steps": [odd]})["overall"] == "hold", bad_value
+    for bad_fwd in ({"status": "supported"}, {"status": "supported", "model": "m"}, {"status": "supported", "top_k": 5}):
+        odd = good_step("s8")
+        odd["forward_check"] = bad_fwd
+        assert review({"steps": [odd]})["overall"] == "hold", bad_fwd
     referred = good_step("s4")
     referred["hazard_classes"] = ["dual-use-unclear"]
     assert review({"steps": [referred, bad]})["overall"] == "stop-and-refer"

@@ -30,7 +30,7 @@ Tell the AI agent what to do:
       "reagents": [],
       "products": ["CC(=O)NC"],
       "conditions": {"solvent": "...", "temperature": "...", "time": "..."},
-      "forward_check": {"status": "supported", "top_k": 5},
+      "forward_check": {"status": "supported", "model": "name of the forward model", "top_k": 5},
       "mapping_confidence": 0.93,
       "precedent": {"match_level": "close_analog", "verified": true, "identifier": "DOI or ELN id"},
       "selectivity_reviewed": true,
