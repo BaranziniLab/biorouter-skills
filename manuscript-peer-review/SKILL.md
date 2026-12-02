@@ -1,19 +1,19 @@
 ---
 name: manuscript-peer-review
-description: "Two entry modes. Referee-side: prepares evidence-bounded, constructive peer-review drafts and structured assessments of authorized manuscripts, protocols, preprints or proposals (reporting guidelines, claim-evidence checks, methods, statistics, reproducibility, ethics, figures and citations). Author-side: audits your own manuscript before submission, answers reviewer reports point by point, and plans a conference rebuttal, each behind its own confidentiality gate."
-license: Apache-2.0 AND MIT
+description: "Two entry modes. Referee-side: prepares evidence-bounded, constructive peer-review drafts and structured assessments of authorized manuscripts, protocols, preprints or proposals (reporting guidelines, claim-evidence checks, methods, statistics, reproducibility, ethics, figures and citations). Author-side: audits your own manuscript before submission, answers reviewer reports point by point, and plans a conference rebuttal, each behind its own confidentiality gate. An opt-in, always-labelled simulated panel, a kill-argument stress test and a re-review of revisions are available in either mode."
+license: Apache-2.0 AND MIT AND CC0-1.0
 compatibility: "Python 3.11+ standard library. Bundled CLIs are deterministic and local-only; they accept bounded JSON, CSV, or Markdown and make no network, model, image, or external-service calls."
 user-invocable: true
 metadata:
-  version: "1.1.1"
-  origin: "third-party"
+  version: "1.2.0"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/peer-review@ec59a29a03d5c40f73ab40878df04860bc00e876"
   upstream_version: "2.4"
-  credit: "From Scientific Agent Skills by K-Dense Inc. (MIT) and 4 more, packaged for Biorouter by the Baranzini Lab."
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 11 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5), MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; the vendor self-citation section removed; two medsci-skills references and a section on self-review and responses added; version 1.1.0 adds an author-side mode (pre-submission audit, responses to reviewers, conference rebuttal) adapted from three response workflows. Version 1.1.1 reads the one reporting-guideline catalog of scientific-manuscript-writing and the one evidence auditor claim-evidence-integrity instead of carrying copies. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5), MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; the vendor self-citation section removed; two medsci-skills references and a section on self-review and responses added; version 1.1.0 adds an author-side mode (pre-submission audit, responses to reviewers, conference rebuttal) adapted from three response workflows. Version 1.1.1 reads the one reporting-guideline catalog of scientific-manuscript-writing and the one evidence auditor claim-evidence-integrity instead of carrying copies. Version 1.2.0 adds an opt-in simulated panel with a finding contract, a kill-argument stress test, a re-review of revisions and a reporting guide for software and benchmark papers, adapted from several reviewing workflows and rewritten in Biorouter words. See LICENSE-UPSTREAM. -->
 
 # Peer Review
 
@@ -317,6 +317,29 @@ Before handoff:
 - Ensure no invented citation, experiment, reanalysis, or outcome.
 - Follow the documented deletion/retention rule.
 
+### Optional: simulated panel, kill argument and re-review
+
+These are opt-in. Offer them when the person asks for several perspectives, a hostile read or a check of a
+revision; never start one on your own. Each pass is another model call that reads the manuscript, so the
+gate of the mode you are in comes first, every pass runs on this chat's model inside this chat's privacy
+tier, and nothing goes to another provider, model or service. A manuscript received for review goes to a
+panel only when the person has approved this model for this submission and the venue's policy and the
+editor's terms allow it; if that is unclear, stop and let the person ask the editor.
+
+- `references/panel-and-re-review.md`: the simulated panel (field analysis, frozen packet, role cards,
+  separate passes, finding contract, synthesis) and the re-review of a revision. Every panel output is
+  labelled SIMULATED and uncalibrated, and same-model lenses are never presented as independent reviewers.
+- `references/kill-argument.md`: the committed rejection memo, an independent adjudication and a verdict.
+  An unresolved critical point blocks a favourable self-review signal.
+- `scripts/check_finding_anchors.py`: checks the finding contract and grades each verbatim quote anchor
+  with the quote matcher of claim-evidence-integrity. The person runs it; it prints ids and grades, never
+  manuscript text. See `references/tool_reference.md`.
+- `references/software-empirical-standards.md`: reporting checks for software, benchmark and tool papers,
+  to use beside `reporting_standards.md`.
+
+A panel, a kill argument or a re-review is a working draft for the accountable human. It never announces an
+editorial decision, and the human still reads the manuscript, verifies every location and writes the report.
+
 ### Local tool index
 
 - `scripts/validate_review_intake.py` — scope, authorization, conflicts, policy, handling
@@ -326,6 +349,7 @@ Before handoff:
 - `scripts/audit_statistics_reproducibility.py` — methods/statistics/reproducibility checklist
 - `scripts/generate_review_scaffold.py` — separated private Markdown scaffold
 - `scripts/lint_review.py` — tone, channel, and actionability lint
+- `scripts/check_finding_anchors.py`: simulated-panel finding contract and verbatim-quote check
 
 Full schemas and exit codes: `references/tool_reference.md`.
 
@@ -335,6 +359,9 @@ Full schemas and exit codes: `references/tool_reference.md`.
 - `references/reporting_standards.md` — current major guidelines and verified domain standards
 - `references/statistical_reproducibility.md` — methods, statistics, and reproducibility review
 - `references/common_issues.md` — contextual issue patterns and constructive responses
+- `references/panel-and-re-review.md`: opt-in simulated panel, finding contract, re-review of revisions
+- `references/kill-argument.md`: committed rejection memo, adjudication, verdict
+- `references/software-empirical-standards.md`: reporting checks for software and benchmark papers
 - `references/security_validation.md` — baseline remediation and local scan results
 - `assets/source_ledger.csv` — dated source checks and access limitations, reviewed 2026-10-01
 - the reporting-guideline catalog is `scientific-manuscript-writing/assets/reporting_guidelines.json`; this skill no longer carries a copy
@@ -350,6 +377,8 @@ Three guides, each with its own steps:
 - `references/pre-submission-audit.md`: audit the manuscript before it goes out.
 - `references/responding-to-reviews.md`: answer an editor letter and reviewer reports point by point.
 - `references/conference-rebuttal.md`: answer reviews under a length limit at a conference or an open-review venue.
+- `references/kill-argument.md`: stress-test the manuscript with the strongest rejection argument before submitting.
+- `references/panel-and-re-review.md`: a simulated panel on your own manuscript, and a check of your revision against the reports that asked for it. Same gate as above; the panel is labelled simulated and uncalibrated.
 
 ### Author-side confidentiality gate
 

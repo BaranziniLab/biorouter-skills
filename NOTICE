@@ -15,7 +15,7 @@ This file is generated from catalog.json by scripts/render-readme.mjs.
 Upstream material
 =================
 
-scientific-research, claim-evidence-integrity, scientific-artifacts, simulation-optimization, grant-funding-strategy, empirical-paper-submission-rr, autoskill-workflow-discovery, arbor-optimization, manuscript-peer-review, science-superpowers, scientific-problem-selection, independent-review-loop, ml-experiment-campaign, patent-drafting, mathematical-derivation-and-proof, latex-manuscript-workbench include material from wanshuiyin/Auto-claude-code-research-in-sleep (16 folders across the items named here, commit da5ccc2a6bdf560631c0236c4902797a5a30c37a),
+scientific-research, claim-evidence-integrity, scientific-artifacts, simulation-optimization, grant-funding-strategy, empirical-paper-submission-rr, autoskill-workflow-discovery, arbor-optimization, manuscript-peer-review, science-superpowers, scientific-problem-selection, independent-review-loop, ml-experiment-campaign, patent-drafting, mathematical-derivation-and-proof, latex-manuscript-workbench include material from wanshuiyin/Auto-claude-code-research-in-sleep (17 folders across the items named here, commit da5ccc2a6bdf560631c0236c4902797a5a30c37a),
 Copyright (c) 2026 wanshuiyin, licensed under MIT.
 Credited to wanshuiyin and wanshuiyin (ARIS), with Yang Ruofeng, Dennis-Huangm, LukeLin, 3mom3, SyntaxSmith, JingxuanKang, Ruofeng Yang, Dengzhe Hou, Gaoyuan, allenjin123, thejesh23, heroarmor, Jianyang Zhang, Yuchen Fan, kiren, cjy4979, Maoli, Alex, ypd, Jeremy-xuan.
 Cite: wanshuiyin. Auto-claude-code-research-in-sleep (ARIS). https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
@@ -33,7 +33,7 @@ Credited to Orchestra Research and the AI Research Skills contributors, with zec
 Cite: Orchestra Research. AI Research Skills Library, version 1.4.0 (2025).
 Cite: Orchestra Research. AI Research Skills Library, version 1.4.0 (2025). https://github.com/orchestra-research/AI-research-SKILLs
 
-scientific-research, claim-evidence-integrity, scientific-artifacts, statistical-modeling-bayes, autoskill-workflow-discovery, anti-ai-writing, superpowers, r-package-development, scientific-problem-selection, scientific-prose-review, scientific-python-development, ml-experiment-campaign, pdf-pii-redaction, remote-compute-runs, repo-sensitive-data-hygiene, research-meeting-notes include material from glebis/claude-skills (16 folders across the items named here, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
+scientific-research, claim-evidence-integrity, scientific-artifacts, statistical-modeling-bayes, autoskill-workflow-discovery, anti-ai-writing, superpowers, manuscript-peer-review, r-package-development, scientific-problem-selection, scientific-prose-review, scientific-python-development, ml-experiment-campaign, pdf-pii-redaction, remote-compute-runs, repo-sensitive-data-hygiene, research-meeting-notes include material from glebis/claude-skills (17 folders across the items named here, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
 Copyright (c) 2025-2026 Gleb Kalinin, licensed under MIT.
 Credited to Gleb Kalinin.
 
@@ -51,9 +51,9 @@ causal-identification-gates includes material from RobsonTigre/everyday-causal-s
 Copyright (c) 2026 Robson Tigre, licensed under MIT.
 Credited to Robson Tigre.
 
-causal-identification-gates, science-superpowers include material from hsantanna88/clo-author (.claude/agents/strategist-critic.md, .claude/skills/strategize, .claude/skills/review/templates/causal-audit-4-phases.md, .claude/skills/strategize/SKILL.md, commit 142c9f7d5e7199cd099039aa3c91732bafad8945),
+causal-identification-gates, manuscript-peer-review, science-superpowers include material from hsantanna88/clo-author (.claude/agents/strategist-critic.md, .claude/skills/strategize, .claude/skills/review/templates/causal-audit-4-phases.md, .claude/agents/methods-referee.md, .claude/agents/domain-referee.md, .claude/skills/strategize/SKILL.md, commit 142c9f7d5e7199cd099039aa3c91732bafad8945),
 Copyright (c) 2026 Hugo Sant'Anna, licensed under MIT.
-Credited to Hugo Sant'Anna, with Pedro H. C. Sant'Anna.
+Credited to Hugo Sant'Anna and Hugo Sant'Anna and Pedro H. C. Sant'Anna.
 
 causal-identification-gates, statistical-modeling-bayes include material from Learning-Bayesian-Statistics/baygent-skills (causal-inference/, bayesian-workflow, commit 18ab0de9b63b5bb03caa96146235e8f1534d45d4),
 Copyright (c) 2026 Learning Bayesian Statistics, licensed under MIT.
@@ -146,9 +146,10 @@ claim-evidence-integrity, scientific-machine-learning, skill-package-security-au
 Copyright GitHub, Inc. Licensed under MIT.
 Credited to GitHub, Inc., with Dan Velton, Guo Cheng, J Burton Lancaster, Shubham Jiyani, Imran Siddique, ELIAS TOM, eeee2345, Preyas Prakasan, Stephen Benjamin, Adrien Clerbois, anthonychu, rahulbats, Massimo Bonanni, Oleg Alshaev.
 
-claim-evidence-integrity, clinical-decision-support-review, grant-funding-strategy, pharmacometrics-pkpd, bench-assay-analysis, researcher-profile-management include material from mims-harvard/ToolUniverse (6 folders across the items named here, commit 23168a559128900f743be48f4094e4b99596f672), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik).
+claim-evidence-integrity, clinical-decision-support-review, grant-funding-strategy, manuscript-peer-review, pharmacometrics-pkpd, bench-assay-analysis, researcher-profile-management include material from mims-harvard/ToolUniverse (7 folders across the items named here, commit 23168a559128900f743be48f4094e4b99596f672), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik) and Shanghua Gao and the ToolUniverse team.
 Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025)
+Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025).
 
 claim-evidence-integrity, autoskill-workflow-discovery, email-inbox-triage, social-presence-manager include material from NousResearch/hermes-agent (skills/research/grounded-citations/SKILL.md, skills/email/email-inbox-triage/SKILL.md, skills/social-media/xurl/SKILL.md, commit 9d88be04def04247afa3ce4561a0b18a10a669cf),
 Copyright (c) 2025 Nous Research, licensed under MIT.
@@ -243,7 +244,7 @@ econometrics-toolkit includes material from pymc-labs/CausalPy (causalpy/skills,
 Credited to PyMC Labs, with Benjamin T. Vincent, Carlos Trujillo.
 Cite: PyMC Labs. CausalPy: Causal inference for quasi-experiments in Python (2026).
 
-econometrics-toolkit, empirical-paper-submission-rr, manuscript-peer-review include material from brycewang-stanford/AER-Skills (skills/aer-tables-figures, skills/aer-statspai, skills/aer-robustness, skills/aer-submission/SKILL.md, skills/aer-submission/references/final-audit-checklist.md, skills/aer-rebuttal, commit 85eae99fe5935c79c209f597a56c88899082a090),
+econometrics-toolkit, empirical-paper-submission-rr, manuscript-peer-review include material from brycewang-stanford/AER-Skills (4 folders across the items named here, commit 85eae99fe5935c79c209f597a56c88899082a090),
 Copyright (c) 2026 Bryce Wang, licensed under MIT.
 Credited to Bryce Wang.
 Cite: Bryce Wang. AER-Skills: an identification-first agent skill stack for top-5 economics manuscripts (v1.5.0, 2026).
@@ -445,7 +446,7 @@ figure-qa, python-visualization include material from Haojae/scipilot-figure-ski
 Copyright (c) 2026 Haojae, licensed under MIT.
 Credited to Haojae.
 
-figure-qa, manuscript-peer-review, scientific-manuscript-writing, data-management-sharing-plan, paper-reading-and-appraisal include material from yuan1z0825/nature-skills (5 folders across the items named here, commit 96a89bc7ef78e3bece9a50bb9ad08ddea4dc0e1e), licensed under Apache-2.0; its licence names no copyright holder.
+figure-qa, manuscript-peer-review, scientific-manuscript-writing, data-management-sharing-plan, paper-reading-and-appraisal include material from yuan1z0825/nature-skills (6 folders across the items named here, commit 96a89bc7ef78e3bece9a50bb9ad08ddea4dc0e1e), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to Yizhe Yuan and the nature-skills contributors, Yizhe Yuan and the Nature Skills contributors and Yizhe Yuan and Nature Skills contributors, with Xin-Rui Ma, Bin Hu, Xinrui Ma, zhou-1314, chen-junluo, hurry, Aitensa, dalu0415, Alan Zero (Kstheme), Xinrui Ma (Travisma2233), Wang-auspicious.
 Cite: nature-skills, Yizhe Yuan and contributors, Apache-2.0. https://github.com/yuan1z0825/nature-skills (commit 96a89bc7).
 
@@ -481,6 +482,22 @@ Credited to Ian Butterworth, Kristoffer Carlsson and contributors.
 julia-development includes material from timholy/claude_config (skills/review-design, skills/review-integration, agents/pkg-conceptual-mapper.md, commit 1e075abfef6e66fd61ccd60aba755ab5968e36f3),
 Copyright (c) 2026: Tim Holy. Licensed under MIT.
 Credited to Tim Holy.
+
+manuscript-peer-review includes material from dipakkrishnan/deep-review-skill (skills/deep-review/references/orchestrator_protocol.md, commit 3577f62652a0f6ad11cc6c4903b31b1eae24c47b), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to Dipak Krishnan.
+
+manuscript-peer-review includes material from isitcredible/reviewer2 (src/reviewer2/prompts/02c_blue_team.txt, src/reviewer2/prompts/02e_assessment.txt, commit 7046817b252bc0566735ada5ce473786baf187e3),
+Copyright 2026 The Catalogue of Errors Ltd, licensed under Apache-2.0.
+Credited to The Catalogue of Errors Ltd and Joseph Francis.
+Its NOTICE file is reproduced in the notice file of each item named here.
+
+manuscript-peer-review includes material from poldrack/ai-peer-review (src/ai_peer_review/review.py, commit 9c474f7573d537b4cf65345ffebadcc47c7a3519),
+Copyright (c) 2026 Russ Poldrack, licensed under MIT.
+Credited to Russ Poldrack.
+
+manuscript-peer-review includes material from acmsigsoft/EmpiricalStandards (docs/standards/GeneralStandard.md, docs/standards/Benchmarking.md, commit a207141a8c909f3e92056b3d86ddde5ac7828d28), licensed under CC0-1.0; its licence names no copyright holder.
+Credited to Paul Ralph and the authors of the ACM SIGSOFT Empirical Standards.
+Cite: Paul Ralph and 43 co-authors. Empirical Standards for Software Engineering Research. arXiv:2010.03525 (2020).
 
 python-visualization includes material from alphaXiv/OpenResearch (orx_figstyle.py, commit e9b80a661ef260729816b3e2675f2143f64ffa34),
 Copyright (c) 2026 alphaXiv, licensed under MIT.
