@@ -1,0 +1,115 @@
+[
+ {
+  "query": "Derive the sandwich variance for the coefficient estimates of my Poisson model with clustered patients and write out every step.",
+  "should_trigger": true
+ },
+ {
+  "query": "Is the log odds ratio in my random-intercept model identifiable if only 3 of the 40 sites have any events? Give me the argument.",
+  "should_trigger": true
+ },
+ {
+  "query": "Derive R0 for this SEIR-style compartment model with a vaccinated class using the next-generation matrix, and show the steps.",
+  "should_trigger": true
+ },
+ {
+  "query": "I need a methods-appendix proof that my new two-stage estimator is consistent and asymptotically normal. Here are my assumptions.",
+  "should_trigger": true
+ },
+ {
+  "query": "A reviewer says the bound in my Lemma 2 cannot hold for heavy-tailed outcomes. Find a counterexample or prove the bound.",
+  "should_trigger": true
+ },
+ {
+  "query": "Check this proof that the likelihood ratio statistic is chi-square when I test whether the random-effect variance is zero.",
+  "should_trigger": true
+ },
+ {
+  "query": "Here is my derivation of the influence function for a doubly robust estimator of the treatment effect. Check each line.",
+  "should_trigger": true
+ },
+ {
+  "query": "Prove that the estimator of the hazard ratio in my proposed weighting scheme is unbiased under the stated censoring model.",
+  "should_trigger": true
+ },
+ {
+  "query": "Audit the theory section of this manuscript: lemmas 1 to 4 and Theorem 1. Give a severity and a verdict for each.",
+  "should_trigger": true
+ },
+ {
+  "query": "My notes have three versions of the same variance formula and they disagree. Help me work out which object the derivation should start from.",
+  "should_trigger": true
+ },
+ {
+  "query": "Show that the rank condition for my moment conditions holds, or tell me why the parameter is not point identified.",
+  "should_trigger": true
+ },
+ {
+  "query": "I proved the result for the case of two groups. Does the argument extend to K groups, and if not, what breaks?",
+  "should_trigger": true
+ },
+ {
+  "query": "Try to prove this inequality for the expected number of false discoveries under positive dependence, and say plainly what you could not prove.",
+  "should_trigger": true
+ },
+ {
+  "query": "Verify the proof in the supplement that the bootstrap is valid for my estimator of the median survival time.",
+  "should_trigger": true
+ },
+ {
+  "query": "Convert these lab values from mg/dL to mmol/L and propagate the measurement uncertainty.",
+  "should_trigger": false,
+  "owner": "physical-science-computing"
+ },
+ {
+  "query": "Simplify this expression symbolically with SymPy and solve the equation for x.",
+  "should_trigger": false,
+  "owner": "physical-science-computing"
+ },
+ {
+  "query": "Does my difference-in-differences design with staggered adoption support a causal claim?",
+  "should_trigger": false,
+  "owner": "causal-identification-gates"
+ },
+ {
+  "query": "Fit a mixed-effects model to my repeated blood pressure measurements and check the residuals.",
+  "should_trigger": false,
+  "owner": "statistical-modeling-bayes"
+ },
+ {
+  "query": "Plan the sample size for a two-arm trial with a 0.3 standard deviation effect.",
+  "should_trigger": false,
+  "owner": "statistical-modeling-bayes"
+ },
+ {
+  "query": "Write the methods section of my paper from these analysis notes.",
+  "should_trigger": false,
+  "owner": "scientific-manuscript-writing"
+ },
+ {
+  "query": "Write a referee report for this clinical trial manuscript.",
+  "should_trigger": false,
+  "owner": "manuscript-peer-review"
+ },
+ {
+  "query": "Compile my LaTeX manuscript and fix the bibliography errors.",
+  "should_trigger": false,
+  "owner": "scientific-artifacts"
+ },
+ {
+  "query": "Explain the central limit theorem to a first-year medical student.",
+  "should_trigger": false
+ },
+ {
+  "query": "Debug why my Lean tactic block fails to elaborate.",
+  "should_trigger": false
+ },
+ {
+  "query": "What is a good textbook on asymptotic statistics?",
+  "should_trigger": false
+ },
+ {
+  "query": "Run the simulation study I described and make the coverage table.",
+  "should_trigger": false,
+  "owner": "statistical-modeling-bayes"
+ }
+]
