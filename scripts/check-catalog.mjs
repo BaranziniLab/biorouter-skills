@@ -72,6 +72,7 @@ export function folderFileKinds() {
 }
 import { PROVENANCE_FILE, renderProvenanceMd } from './lib/provenance-md.mjs';
 import { REPO_ROOT, bundleComponents, discoverFolders, readSkillFile, skillFilesIn, listTree } from './lib/repo.mjs';
+import { setMetadata } from './lib/frontmatter.mjs';
 import { stubFiles } from './lib/stub.mjs';
 
 // The licence lists and the SPDX reader moved to lib/catalog-rules.mjs, which
@@ -176,9 +177,14 @@ function stubMismatches(abs, expected) {
  * entry.display_name, else its pinned name. Only a superseded_by status gets a
  * stub; a removed component keeps no folder.
  */
-function componentStubProblem(abs, folder, entry, row, catalog) {
+function componentStubProblem(abs, folder, entry, row, catalog, provenance = null) {
   if (!String(entry.status).startsWith('superseded_by:')) return `a ${entry.status} component keeps no folder`;
   const stub = stubFiles({ id: entry.name, display_name: entry.display_name ?? entry.name, status: entry.status, version: row.version }, catalog);
+  // Once the bundle's folder files are due, render-readme.mjs writes the generated credits into the stub's front
+  // matter like into every other SKILL.md of the folder, so the expected stub carries them too.
+  if (provenance && folderProvenanceWanted(row, { catalogFormat: catalog?.format ?? 1, baseline: provenance })) {
+    stub['SKILL.md'] = setMetadata(stub['SKILL.md'], frontmatterCredits(row, `${folder}/SKILL.md`));
+  }
   const dir = path.join(abs, folder);
   const m = stubMismatches(dir, stub);
   return m.length ? `${m.join('; ')}; the text is stubFiles in scripts/lib/stub.mjs` : null;
@@ -329,7 +335,7 @@ export function checkRowFolder(root, row, catalog, provenance = readProvenanceBa
         // A superseded component keeps its folder as the generated redirect
         // stub (the app reads the stub to carry a saved choice to the
         // replacement); any other content in that folder is a failure.
-        const stub = componentStubProblem(abs, c.folder, entry, row, catalog);
+        const stub = componentStubProblem(abs, c.folder, entry, row, catalog, provenance);
         if (stub) f('components', `inactive-${c.folder}`, `component ${c.folder} is ${entry.status} but its folder is not just its redirect stub (${stub})`);
         continue;
       }
