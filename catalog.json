@@ -30592,7 +30592,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of the 15 components the bundle had at 1.1.0; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation.",
+        "changes": "Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of every component, reference-mapping included; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",

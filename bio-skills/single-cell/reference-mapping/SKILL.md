@@ -22,6 +22,18 @@ Before using code patterns, verify installed versions match. If versions differ:
 
 scvi-tools 1.x has had API churn around minified/registered models and the semi-supervised loader. Confirm `scvi.__version__` and `help(scvi.model.SCANVI.load_query_data)` before relying on argument names. If code throws ImportError, AttributeError, or TypeError, introspect the installed package and adapt the example to match the actual API rather than retrying.
 
+## Untrusted HDF5 Input
+
+Written for Biorouter. Before reading an `.h5ad` or other HDF5 file you did not create, run the
+bundle's shared guard and stop if it refuses the file (see the data-io skill):
+
+```bash
+python3 -I "$SKILL_DIR/../data-io/scripts/check_hdf5_input.py" received.h5ad
+```
+
+`SKILL_DIR` is the absolute directory Biorouter lists for this skill. An HDF5 file can make the
+reader load other local files through external links, external storage or virtual datasets.
+
 # Reference Mapping and Label Transfer for Single-Cell Data
 
 **"Annotate my scRNA-seq query against a reference atlas"** -> Project query cells into a fixed reference latent space and transfer labels, then gate every label on an out-of-distribution signal.
