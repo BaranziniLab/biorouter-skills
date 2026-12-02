@@ -83,7 +83,7 @@ with `python3 -I`.
 | `scripts/known_answer_tasks.py` | Generates invented known-answer tasks (trap and clean variants) with the key in a separate folder, scores answers, runs baselines, summarizes the p-hacking scenario, scores judge calibration. |
 | `scripts/eval_stats.py` | Wilson and Clopper-Pearson intervals, exact McNemar, paired bootstrap, noise floor, kappa, Holm. |
 | `scripts/eval_runner.py` | An attended, resumable runner with a hard spend ceiling, tier checks, key isolation, a wall-clock ceiling, retries with jitter and a served-model check. You supply the adapter. |
-| `scripts/eval_report.py` | Markdown tables of rates with n and intervals, errors against rows scored, per-tag cells, paired comparison, raw against adjudicated. |
+| `scripts/eval_report.py` | Markdown tables of case-level rates (the case is the unit; repeats are not independent) with n and intervals, errors against rows scored, per-tag cells, paired comparison, raw against adjudicated. |
 | `tests/test_evaluation.py` | The skill's own checks: `python3 -B -I -m unittest discover -s tests` from this folder. |
 
 ## Boundaries

@@ -8,7 +8,7 @@ Made by the Baranzini Lab (Wanjun Gu, UCSF).
 Reads results.jsonl, errors.jsonl and manifest.json from each run folder (the layout that
 eval_runner.py writes, or any runner that writes the same fields). For every variant it reports the
 cases and repeats, the attempts run against the rows scored, errors by failure class, truncated,
-no-answer and refusal counts, the pass rate with a Wilson interval, the cost and the cost per
+no-answer and refusal counts, the pass rate (the interval is Wilson over cases, not rows, because repeats of one case are not independent cases), the cost and the cost per
 scored row, then each tag cell with its n (a cell under --min-cell is marked "do not rank"). With
 two or more variants it adds a paired comparison on the shared cases. With --adjudicated (a JSON
 map of "case_id|rep" to 0 or 1 set by a human after review) it reports the raw and the adjudicated
@@ -59,6 +59,16 @@ def rate_text(k, n):
     return f"{k}/{n} = {k / n:.3f} (Wilson 95%: {lo:.3f} to {hi:.3f})"
 
 
+def case_rate_text(passes):
+    """Rate over cases (the unit of sampling); repeats are folded into each case's majority."""
+    n = len(passes)
+    if n == 0:
+        return "no scored cases"
+    k = sum(passes.values())
+    lo, hi = wilson(k, n)
+    return f"{k}/{n} cases = {k / n:.3f} (Wilson 95% over cases: {lo:.3f} to {hi:.3f})"
+
+
 def scored_rows(run):
     """Rows that count toward the mean: answered, not truncated, graded."""
     return [r for r in run["results"] if r.get("status") == "ok" and r.get("grade") is not None]
@@ -87,6 +97,7 @@ def summarize(run, adjudicated, min_cell):
         classes[e.get("failure_class", "unknown")] = classes.get(e.get("failure_class", "unknown"), 0) + 1
     cost = sum(r.get("cost_usd") or 0.0 for r in results) + sum(e.get("cost_usd") or 0.0 for e in errors)
     k = sum(r["grade"] for r in scored)
+    case_pass = per_case_pass(scored)
     out.append(f"### Variant {name}")
     out.append("")
     out.append("| Measure | Value |")
@@ -98,24 +109,29 @@ def summarize(run, adjudicated, min_cell):
     out.append(f"| Truncated rows (left out of the rate) | {sum(1 for r in results if r.get('status') == 'truncated')} |")
     out.append(f"| No-answer rows (left out of the rate) | {sum(1 for r in results if r.get('status') == 'no_answer')} |")
     out.append(f"| Refusals (scored as fails, shown on their own) | {sum(1 for r in results if r.get('refused'))} |")
-    out.append(f"| Pass rate, raw | {rate_text(k, len(scored))} |")
+    out.append(f"| Pass rate, raw | {case_rate_text(case_pass)} |")
+    out.append(f"| Rows passed (repeats counted as rows; no interval, they are not independent) | {k}/{len(scored)} |")
+    if reps > 1 and scored:
+        out.append("| Note | The interval treats each case as one unit (a case passes when at least half of its scored repeats pass). Repeats do not add cases. |")
     if adjudicated is not None and scored:
-        ka = sum(adjudicated.get(f"{r['case_id']}|{r['rep']}", r["grade"]) for r in scored)
-        out.append(f"| Pass rate, adjudicated | {rate_text(ka, len(scored))} |")
+        out.append(f"| Pass rate, adjudicated | {case_rate_text(per_case_pass(scored, adjudicated))} |")
     out.append(f"| Cost, all attempts (USD) | {cost:.4f} |")
     out.append(f"| Cost per scored row (USD) | {(cost / len(scored)):.4f} |" if scored else "| Cost per scored row (USD) | n/a |")
     out.append("")
-    cells = {}
+    cells, case_tag, cell_rows = {}, {}, {}
     for r in scored:
         tag = (r.get("tags") or ["untagged"])[0]
-        cells.setdefault(tag, []).append(r["grade"])
+        case_tag.setdefault(r["case_id"], tag)
+        cell_rows[case_tag[r["case_id"]]] = cell_rows.get(case_tag[r["case_id"]], 0) + 1
+    for c, passed in case_pass.items():
+        cells.setdefault(case_tag[c], {})[c] = passed
     if cells:
-        out.append("| Tag cell | n rows | Pass rate | Note |")
-        out.append("|---|---|---|---|")
+        out.append("| Tag cell | n cases | n rows | Pass rate (cases) | Note |")
+        out.append("|---|---|---|---|---|")
         for tag in sorted(cells):
             v = cells[tag]
             note = "do not rank on this cell" if len(v) < min_cell else ""
-            out.append(f"| {clean(tag)} | {len(v)} | {rate_text(sum(v), len(v))} | {note} |")
+            out.append(f"| {clean(tag)} | {len(v)} | {cell_rows[tag]} | {case_rate_text(v)} | {note} |")
         out.append("")
     return out
 

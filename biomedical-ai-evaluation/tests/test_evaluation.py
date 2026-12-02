@@ -535,6 +535,19 @@ class RunnerTests(Scratch):
         self.assertIn("Pass rate, adjudicated", text)
 
 
+class ReportCaseUnitTests(unittest.TestCase):
+    def test_repeats_do_not_tighten_the_headline_interval(self):
+        rows = [{"case_id": f"c{i}", "rep": r, "status": "ok", "grade": 1, "tags": ["t"]}
+                for i in range(3) for r in range(2)]
+        run = {"folder": "x", "manifest": {"variant": "v"}, "results": rows, "errors": []}
+        text = "\n".join(eval_report.summarize(run, None, 10))
+        lo, hi = eval_stats.wilson(3, 3)
+        self.assertIn(f"3/3 cases = 1.000 (Wilson 95% over cases: {lo:.3f} to {hi:.3f})", text)
+        self.assertNotIn("6/6 =", text)
+        self.assertIn("Repeats do not add cases", text)
+        self.assertIn("| t | 3 | 6 |", text)
+
+
 class SourceGuardTests(unittest.TestCase):
     def test_no_script_touches_the_network_or_starts_a_process(self):
         banned = re.compile(r"\b(import (subprocess|socket|urllib|http|requests|ftplib|smtplib)|from (subprocess|socket|urllib|http|requests) import|os\.system|os\.popen|eval\(|exec\()")
