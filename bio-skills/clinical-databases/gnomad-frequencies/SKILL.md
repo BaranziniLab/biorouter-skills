@@ -387,7 +387,7 @@ def filter_rare_variants_hail(input_vcf, max_grpmax_faf95=0.0001, output_path='f
 
 ## Privacy: what leaves the machine
 
-The example functions `annotate_variant_list` send every variant you give them (coordinates, HGVS strings or rsIDs) to myvariant.info, a public web service run by a third party. A rare variant plus a request is identifying, so:
+The example function `query_variant_v4` sends the variant id to the gnomAD browser (gnomad.broadinstitute.org), and `annotate_variant_list` sends every variant you give it (coordinates, HGVS strings or rsIDs) to myvariant.info. Both are public web services run by third parties. A rare variant plus a request is identifying, so:
 
 - Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
 - Never send variants from a real person, trio, family or patient sample. Annotate those from a local copy of the database (a local ClinVar VCF, a local gnomAD table or Hail table) on a private model.

@@ -305,7 +305,7 @@ def alfa_frequency(rsid, ancestry='Total'):
 
 ## Privacy: what leaves the machine
 
-The example functions `batch_normalize_rsids` and `vcf_to_canonical_spdi` send every variant you give them (coordinates, HGVS strings or rsIDs) to myvariant.info and NCBI Variation Services, a public web service run by a third party. A rare variant plus a request is identifying, so:
+Every example function that sends a variant, HGVS string or rsID to a web service (`refsnp`, `resolve_merge_chain`, `vcf_to_canonical_spdi`, `spdi_to_rsid`, `hgvs_to_canonical_spdi`, `alfa_population_frequencies` and `batch_normalize_rsids`) sends it to NCBI Variation Services, and `batch_normalize_rsids` also to myvariant.info. Both are public web services run by third parties. A rare variant plus a request is identifying, so:
 
 - Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
 - Never send variants from a real person, trio, family or patient sample. Annotate those from a local copy of the database (a local ClinVar VCF, a local gnomAD table or Hail table) on a private model.

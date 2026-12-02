@@ -37,8 +37,12 @@ REFSEQ_GRCH38 = {
 }
 
 
-def refsnp(rsid, sleep=0.34):
-    '''Fetch full Build 156 RefSNP JSON. sleep=0.34s -> ~3 req/s without API key.'''
+def refsnp(rsid, sleep=0.34, public_variants_confirmed=False):
+    '''Fetch full Build 156 RefSNP JSON. sleep=0.34s -> ~3 req/s without API key.
+
+    EGRESS: sends the rsID to NCBI Variation Services (see PRIVACY_NOTE).
+    '''
+    require_public_variants(public_variants_confirmed, 'NCBI Variation Services')
     rs_int = str(rsid).lstrip('rs')
     r = requests.get(f'{VARSVC}/refsnp/{rs_int}', timeout=30)
     time.sleep(sleep)
@@ -48,20 +52,21 @@ def refsnp(rsid, sleep=0.34):
     return r.json()
 
 
-def resolve_merge_chain(rsid, max_hops=10):
+def resolve_merge_chain(rsid, max_hops=10, public_variants_confirmed=False):
     '''Follow multi-hop merge chain. Cycle-safe with max_hops cap.
 
     Multi-hop merges (rs3 -> rs2 -> rs1 -> rs0) appear as multiple RsMergeArch rows;
     Variation Services handles this via merged_snapshot_data, but rare edge cases
     require explicit traversal.
     '''
+    require_public_variants(public_variants_confirmed, 'NCBI Variation Services')
     seen = set()
     current = str(rsid).lstrip('rs')
     for _ in range(max_hops):
         if current in seen:
             return {'error': 'merge_cycle', 'chain': list(seen)}
         seen.add(current)
-        payload = refsnp(current)
+        payload = refsnp(current, public_variants_confirmed=public_variants_confirmed)
         if payload is None:
             return {'status': 'not_found', 'final_rsid': current, 'chain': list(seen)}
         if payload.get('is_withdrawn'):
@@ -122,8 +127,12 @@ def vcf_to_canonical_spdi(chrom, pos, ref, alt, public_variants_confirmed=False)
     return r.json().get('data', {}).get('spdi')
 
 
-def spdi_to_rsid(spdi_str):
-    '''SPDI -> rsID if a cluster exists at that position with matching allele.'''
+def spdi_to_rsid(spdi_str, public_variants_confirmed=False):
+    '''SPDI -> rsID if a cluster exists at that position with matching allele.
+
+    EGRESS: sends the variant to NCBI Variation Services (see PRIVACY_NOTE).
+    '''
+    require_public_variants(public_variants_confirmed, 'NCBI Variation Services')
     r = requests.get(f'{VARSVC}/spdi/{spdi_str}/rsids', timeout=30)
     time.sleep(0.34)
     if not r.ok:
@@ -132,8 +141,12 @@ def spdi_to_rsid(spdi_str):
     return rsids[0] if rsids else None
 
 
-def hgvs_to_canonical_spdi(hgvs):
-    '''HGVS-g / HGVS-c -> canonical SPDI via Variation Services contextuals.'''
+def hgvs_to_canonical_spdi(hgvs, public_variants_confirmed=False):
+    '''HGVS-g / HGVS-c -> canonical SPDI via Variation Services contextuals.
+
+    EGRESS: sends the HGVS string to NCBI Variation Services (see PRIVACY_NOTE).
+    '''
+    require_public_variants(public_variants_confirmed, 'NCBI Variation Services')
     r = requests.get(f'{VARSVC}/hgvs/{hgvs}/contextuals', timeout=30)
     time.sleep(0.34)
     if not r.ok:
@@ -155,8 +168,8 @@ def batch_normalize_rsids(rsids, public_variants_confirmed=False):
     rows = []
     for entry in aggregated:
         rsid = entry.get('query')
-        merge_result = resolve_merge_chain(rsid)
-        alleles = alleles_grch38(refsnp(merge_result.get('final_rsid', rsid)))
+        merge_result = resolve_merge_chain(rsid, public_variants_confirmed=True)
+        alleles = alleles_grch38(refsnp(merge_result.get('final_rsid', rsid), public_variants_confirmed=True))
         rows.append({
             'input_rsid': rsid,
             'canonical_rsid': merge_result.get('final_rsid'),
@@ -171,7 +184,7 @@ def batch_normalize_rsids(rsids, public_variants_confirmed=False):
     return pd.DataFrame(rows)
 
 
-def alfa_population_frequencies(rsid):
+def alfa_population_frequencies(rsid, public_variants_confirmed=False):
     '''Extract ALFA per-population AFs from RefSNP JSON.
 
     ALFA aggregates dbGaP studies across 12 ancestry groups. Use when:
@@ -179,7 +192,8 @@ def alfa_population_frequencies(rsid):
     - Consent-respecting frequency lookup needed
     Do NOT use for rare-variant FAF95 -- use gnomAD instead.
     '''
-    payload = refsnp(rsid)
+    require_public_variants(public_variants_confirmed, 'NCBI Variation Services')
+    payload = refsnp(rsid, public_variants_confirmed=True)
     if payload is None:
         return None
     freq_records = (payload.get('primary_snapshot_data', {})
@@ -202,14 +216,14 @@ def alfa_population_frequencies(rsid):
 
 if __name__ == '__main__':
     apoe_e4 = 'rs429358'
-    chain = resolve_merge_chain(apoe_e4)
+    chain = resolve_merge_chain(apoe_e4, public_variants_confirmed=True)
     print(f'rs429358 (APOE e4): status={chain["status"]}, chain_length={len(chain.get("chain", []))}')
-    payload = refsnp(chain['final_rsid'])
+    payload = refsnp(chain['final_rsid'], public_variants_confirmed=True)
     alleles = alleles_grch38(payload)
     print(f'GRCh38 alleles: {alleles}')
 
     # BRCA1 c.5096G>A is a published public variant, not sample data.
     spdi = vcf_to_canonical_spdi('17', 43094464, 'G', 'A', public_variants_confirmed=True)
     print(f'BRCA1 chr17:43094464:G>A canonical SPDI: {spdi}')
-    rsid = spdi_to_rsid(spdi)
+    rsid = spdi_to_rsid(spdi, public_variants_confirmed=True)
     print(f'  -> rsID: {rsid}')

@@ -29,12 +29,15 @@ GNOMAD_API = 'https://gnomad.broadinstitute.org/api'
 BOTTLENECK_GROUPS = {'ami', 'asj', 'fin', 'remaining'}
 
 
-def query_variant_v4(chrom, pos, ref, alt):
+def query_variant_v4(chrom, pos, ref, alt, public_variants_confirmed=False):
     '''Query a single variant in gnomAD v4 via GraphQL. Returns exome + genome data + grpmax FAF95.
+
+    EGRESS: sends the variant id to gnomad.broadinstitute.org (see PRIVACY_NOTE).
 
     grpmax_faf95 is the ACMG-grade frequency: 95% lower-CI of AF, excluding bottleneck groups
     (AMI, ASJ, FIN, REMAINING) by design. Use this -- NOT raw AF -- for BS1/BA1 application.
     '''
+    require_public_variants(public_variants_confirmed, 'gnomad.broadinstitute.org')
     query = '''
     query VariantById($variantId: String!) {
       variant(variantId: $variantId, dataset: gnomad_r4) {
