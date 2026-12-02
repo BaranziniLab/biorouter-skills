@@ -38,6 +38,18 @@ class FeatureTableCheck(unittest.TestCase):
         self.assertIn(("date_column", "session_date"), self.flags(out))
         self.assertIn(("date_value", "x"), self.flags(out))
 
+    def test_day_first_and_month_year_dates_are_flagged(self):
+        for cell in ["14 Mar 2025", "14 March 2025", "14th of March 2025", "Mar 14, 2025",
+                     "March 2025", "Mar. 2025", "14 Mar", "Sept 2025", "3/14/2025"]:
+            rc, out, _ = run(f"participant,x\nP-001,{cell}\n")
+            self.assertEqual(rc, 1, cell)
+            self.assertIn(("date_value", "x"), self.flags(out), cell)
+
+    def test_ordinary_words_and_numbers_are_not_dates(self):
+        for cell in ["market 2025", "may", "120", "Marching 5", "decode 12"]:
+            rc, _, _ = run(f"participant,x\nP-001,{cell}\n")
+            self.assertEqual(rc, 0, cell)
+
     def test_year_only_is_not_a_date(self):
         rc, _, _ = run("participant,year,f0\nP-001,2025,120\n")
         self.assertEqual(rc, 0)

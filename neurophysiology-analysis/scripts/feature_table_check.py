@@ -31,10 +31,16 @@ from pathlib import Path
 DATE_NAME = re.compile(r"(date|time|timestamp|datetime|dob|birth|recorded|session_start|admit|visit)", re.I)
 IDENT_NAME = re.compile(r"(name|mrn|record_?no|patient|phone|email|address|ssn|zip|postal)", re.I)
 PATH_NAME = re.compile(r"(file|path|filename|wav|audio)", re.I)
+MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"
 DATE_VALUE = re.compile(
-    r"\b(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}"
-    r"|\d{4}[-/.]\d{1,2}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:,? \d{4})?"
-    r"|\d{1,2}:\d{2}(?::\d{2})?)\b",
+    r"(?<![A-Za-z0-9])(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}"
+    r"|\d{4}[-/.]\d{1,2}"
+    # month first: Mar 14, Mar 14, 2025, March 2025
+    rf"|{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?(?:,?\s+\d{{4}})?"
+    rf"|{MONTH},?\s+\d{{4}}"
+    # day first: 14 Mar, 14 Mar 2025, 14th of March 2025
+    rf"|\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?{MONTH}(?:,?\s+\d{{4}})?"
+    r"|\d{1,2}:\d{2}(?::\d{2})?)(?![A-Za-z0-9])",
     re.I,
 )
 CODED_ID = re.compile(r"^[A-Za-z]{1,6}[-_]?\d{1,6}$")
