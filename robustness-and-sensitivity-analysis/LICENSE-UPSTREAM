@@ -1,0 +1,141 @@
+Third-party notices for the Biorouter skill "robustness-and-sensitivity-analysis"
+============================================================
+
+SKILL.md, the scripts, the tests, the examples and the other references are
+Biorouter-written text and code, Copyright 2026 Baranzini Lab, University of
+California, San Francisco, licensed under the Apache License, Version 2.0.
+Every formula, function and test was written for Biorouter from the published
+papers named in the references; no upstream code is included.
+
+Three upstream projects supplied structure and wording that was rewritten for
+Biorouter. Each is MIT-licensed; its copyright line and licence text follow.
+
+- references/design-based-checks.md, references/unmeasured-confounding.md and
+  references/specification-curve-and-multiverse.md (the decision table)
+  Source: https://github.com/James-Traina/compound-science/tree/1ddb81fffbd95656322eed3577bee2080135d1af/skills/empirical-playbook/references/sensitivity-analysis.md
+  Licence: MIT
+  Copyright: Copyright (c) 2026 James Traina
+  Changes: the baseline and strategy-to-method tables, the Conley, Hansen and
+  Rossi, Rambachan and Roth, breakdown-frontier and specification-curve
+  sections are rewritten and reorganised; the Oster section corrects the
+  upper bound on the R-squared (1.3 times the controlled R-squared, not 2.2)
+  and drops the interpretation table of delta, which the method does not
+  contain; the rule-of-thumb shares for the instrument breakdown are removed;
+  the E-value section is rewritten with the published conversions.
+  The source's own README credits the compound-engineering plugin by Every
+  as the pattern it follows.
+
+- references/specification-curve-and-multiverse.md (section 4 and the diagnostics)
+  Source: https://github.com/brycewang-stanford/p-hacking-skills/tree/73b6fe6e5559df93ca6ed7a8c1fcf2ccf934bd03/skills/07-phack-immunization/SKILL.md
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Bryce Wang
+  Changes: shortened and rewritten as guidance for auditing one's own
+  analysis; the engine's commands, file names and benchmark figures are left
+  out, and the engine itself and its eval/prompts folder are not included.
+  The source's own statement that the suite is for research and teaching on
+  p-hacking, not for writing real papers, is kept in spirit: this skill never
+  gives a procedure for finding significance.
+
+- references/sensitivity-specification-contract.md, scripts/spec_contract.py
+  and examples/specs-example.json
+  Source: https://github.com/K-Dense-AI/k-dense-byok/tree/6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0 (server/pi-packages/kady-notebook/robustness-schema.ts, docs/notebook-robustness.md)
+  Licence: MIT
+  Copyright: Copyright (c) 2026 K-Dense
+  Changes: the specification and result shapes, the 2 to 16 specification
+  bound, the key pattern, the seed range and the QC-pass reading are kept in
+  Biorouter's own words and code; the remote upload, snapshot and cost
+  approval path is not adopted, the runner is local and standard-library only,
+  a primary specification and a named design risk are required, and the
+  summary lists every specification.
+
+Attribution requested by upstream authors:
+  K-Dense BYOK: Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074. doi:10.48550/arXiv.2610.00074.
+
+Ideas only. No text or code from these was copied; they are credited in
+PROVENANCE.md and carry no licence obligation here:
+  zirui-song/claude-skills (MIT, Copyright (c) 2026 Zirui Song): the habit of
+  proposing the grid and its exclusions before running it, and the rule to
+  report fragility straight.
+  pymc-labs/CausalPy (Apache-2.0, PyMC Labs): the placebo-in-time design.
+  brycewang-stanford/AER-Skills (MIT, Copyright (c) 2026 Bryce Wang): the
+  referee-anticipating battery as a way to choose checks.
+  Data-Wise/claude-plugins (MIT, Copyright (c) 2025 Data-Wise): the list of
+  sensitivity topics.
+
+------------------------------------------------------------
+MIT licence (applies to: compound-science)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 James Traina
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: p-hacking-skills)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Bryce Wang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: k-dense-byok)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 K-Dense
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
