@@ -19,8 +19,7 @@ The pipeline reads a YAML config describing nodes/edges and produces: a true vec
 brew install librsvg
 Rscript -e 'install.packages(c("DiagrammeR","DiagrammeRsvg","rsvg","yaml"))'
 
-# 2. Author a YAML config. Templates for each type live at
-#    references/exemplar_diagrams/{strobe,consort,prisma,stard}/template_input.yaml
+# 2. Author a YAML config using the schema below.
 # 3. Render:
 Rscript ${CLAUDE_SKILL_DIR}/scripts/generate_flow_diagram.R \
     --type   {strobe|consort|prisma|stard} \
@@ -53,7 +52,7 @@ When the flow has derived counts, `stopifnot()` reconciliation, multi-rank `{ran
 - PRISMA / PRISMA-DTA: `<project>/5_Figures/create_figure1.R` or `<project>/analysis/create_figure1.R`
 - CONSORT-edu (naturalistic allocation): `<project>/figures/v2_monochrome/create_figure1.R`
 
-Copy the `STYLE_HEADER` (graph/node/edge attrs) verbatim from any exemplar; then customise nodes, edges, and `{rank=same}` blocks. Use `read.csv()` for cohort counts when possible; if hardcoded, every number must have a source comment referencing manuscript line / CSV cell / screening log row.
+Use the graph, node and edge attributes from `scripts/generate_flow_diagram.R`, then customise nodes, edges, and `{rank=same}` blocks. Use `read.csv()` for cohort counts when possible; if hardcoded, every number must have a source comment referencing manuscript line / CSV cell / screening log row.
 
 **Legacy D2 fallback (only when R unavailable):**
 

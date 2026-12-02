@@ -28,7 +28,7 @@ Usage
 -----
     python3 build_prisma2020_template.py \
         --variant new --include-other-sources \
-        --out templates/official/prisma2020/PRISMA_2020_flow_new_v2.pptx
+        --out templates/adapted/prisma2020/PRISMA_2020_flow_new_v2.pptx
 """
 from __future__ import annotations
 

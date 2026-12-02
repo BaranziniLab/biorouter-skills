@@ -2,8 +2,7 @@
 
 Apply this rubric when the generated figure is a flow diagram: STARD,
 CONSORT, PRISMA, or pipeline/methods. The Claude session should Read the
-rendered PNG plus any available exemplars from
-`references/exemplar_diagrams/{stard|consort|prisma|pipeline}/`, then mark
+rendered PNG and any exemplars supplied by the user, then mark
 each item below as **PASS / PARTIAL / FAIL** with a one-line justification.
 
 After scoring, produce a concrete list of source edits (D2 code changes,

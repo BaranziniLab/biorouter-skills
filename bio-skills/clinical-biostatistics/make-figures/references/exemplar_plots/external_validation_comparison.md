@@ -3,9 +3,8 @@
 A worked **anatomy model** for the figure that carries the **#1 acceptance lever** of a clinical
 DL validation study: performance **across cohorts** — internal vs one or more external sets, or by
 **site / scanner / vendor / sequence** — shown with its **honest drop**. It is the visual proof of
-generalization, and the figure a reviewer scans first. Pairs
-`design-study/references/venue_accept_recipe.md` (external validation = top lever),
-`combine_models_ablation_design.md`, and `analyze-stats` `table-standards/table-types/model_comparison.md`.
+generalization, and the figure a reviewer scans first. Pairs with the
+`analyze-stats` `references/table-standards/table-types/model_comparison.md` reference.
 Synthetic — describes *what each element must show* and the errors to avoid; not an image to copy,
 no real citations.
 

@@ -96,7 +96,7 @@ Tell the AI agent what surveillance question to answer:
 - variant-calling/variant-calling - Variant calling for wastewater (lofreq, ivar)
 - variant-calling/filtering-best-practices - Per-amplicon coverage filtering
 - read-alignment/bwa-alignment - Read mapping upstream
-- read-alignment/minimap2-alignment - Long-read for ARTIC-Midnight 1200
+- long-read-sequencing/long-read-alignment - Long-read for ARTIC-Midnight 1200
 - read-qc/quality-reports - Sequencing QC upstream
 - database-access/sra-data - SRA / INSDC retrieval
 - data-visualization/multipanel-figures - Lineage frequency / wastewater plotting

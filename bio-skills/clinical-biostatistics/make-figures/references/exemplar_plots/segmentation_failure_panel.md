@@ -5,8 +5,7 @@ one cohort, and the **distribution across cases with its tail visible**. It is t
 comparison family — `model_comparison_leaderboard.md` is *many models, one cohort*,
 `external_validation_comparison.md` is *one model, many cohorts*, and this one is **one model, many
 cases**. It exists because a bar of mean Dice is the single most common way a segmentation paper
-shows nothing about whether the model is usable. Pairs
-`design-study/references/segmentation_failure_characterization_design.md` and
+shows nothing about whether the model is usable. Pairs with
 `calc-sample-size/references/segmentation_acceptability_sample_size.md` (Test 17). Synthetic —
 describes *what each element must show* and the errors to avoid; not an image to copy, no real
 citations.

@@ -3,9 +3,8 @@
 For a **reader study** — the design that asks "do radiologists read better *with* the AI than
 without", or "is the AI non-inferior to radiologists" — the single-reader AUC-precision
 calculation (Test 1) **under-sizes the study**, often badly. This reference is the design-time
-sizing for that class of study. It is the sizing counterpart to the flagship "clearing move" in
-`design-study/references/venue_accept_recipe.md` (a reader study measuring clinical impact is
-what lifts a study to the flagship tier) — and an under-sized reader study cannot deliver it.
+sizing for that class of study. A reader study that measures clinical impact is what lifts a
+study to the flagship tier, and an under-sized reader study cannot deliver it.
 
 ## Why a single-reader power calculation is the wrong tool
 
@@ -82,9 +81,9 @@ The number of readers `J`, the case split `N⁺`/`N⁻`, the **design** (fully-c
 washout), the **target effect** (ΔAUC or NI margin) and power/α, the **source of the variance
 components** (pilot vs literature), and the **software**. Analysis of the completed study uses the
 matching OR/DBM procedure (see `analyze-stats` `reader_study` table-type + `diagnostic_accuracy`
-guide); the reader-study *design internals* (rubric, blinding, washout, experience mix) are in
-`design-study/references/reader_elicitation_design.md`, and an AI-vs-human-expert benchmark routes
-to `/design-ai-benchmarking`.
+guide); settle the reader-study *design internals* (rubric, blinding, washout, experience mix)
+by hand (the upstream `design-study` guide is not shipped here), and an AI-vs-human-expert benchmark routes
+to `/design-ai-benchmarking`, which is also not shipped.
 
 ## References (methodology — cite, do not copy)
 

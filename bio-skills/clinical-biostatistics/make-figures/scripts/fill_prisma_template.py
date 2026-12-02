@@ -24,12 +24,12 @@ Two input modes
 Usage
 -----
     python3 fill_prisma_template.py \
-        --template templates/official/prisma2020/PRISMA_2020_flow_new_v1.pptx \
+        --template templates/adapted/prisma2020/PRISMA_2020_flow_new_v1.pptx \
         --counts "315,122,186,7,111,204,102,84,3,15" \
         --out fig1_prisma_filled.pptx
 
     python3 fill_prisma_template.py \
-        --template templates/official/prisma2020/PRISMA_2020_flow_new_v2.pptx \
+        --template templates/adapted/prisma2020/PRISMA_2020_flow_new_v2.pptx \
         --counts-file my_counts.json \
         --out fig1_prisma_filled.pptx
 """

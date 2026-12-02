@@ -3,7 +3,7 @@
 Apply this rubric when the generated figure is a data visualization (not a
 flow diagram): ROC, forest, KM, calibration, Bland-Altman, confusion matrix,
 Manhattan/volcano, box/violin, bar, heatmap. The Claude session should Read the rendered PNG
-plus any available exemplars from `references/exemplar_diagrams/{type}/`,
+alongside the matching anatomy model in `references/exemplar_plots/`, if available,
 then mark each item below as **PASS / PARTIAL / FAIL** with a one-line
 justification.
 

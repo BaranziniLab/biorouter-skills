@@ -4,7 +4,8 @@ build the exemplar reference set used by the make-figures Critic Loop.
 
 Renders a single PDF page at 300 DPI (configurable), optionally crops a
 sub-region, and writes the PNG + a YAML metadata sidecar + a _why.md stub
-into references/exemplar_diagrams/{type}/.
+into exemplar_diagrams/{type}/ under the current folder (the project), never
+into the installed skill folder. Pass --exemplar-dir to choose another place.
 
 Example:
     python extract_exemplar_from_pdf.py \
@@ -25,7 +26,8 @@ from typing import Optional
 
 import fitz  # PyMuPDF
 
-DEFAULT_EXEMPLAR_DIR = Path(__file__).resolve().parent.parent / "references" / "exemplar_diagrams"
+# Biorouter: the default is the project folder, not the installed skill folder.
+DEFAULT_EXEMPLAR_DIR = Path.cwd() / "exemplar_diagrams"
 VALID_TYPES = {"stard", "consort", "prisma", "pipeline", "roc", "forest", "km", "other"}
 
 
@@ -164,7 +166,7 @@ def main() -> int:
                    help="Optional crop as 'x0,y0,x1,y1' fractions 0.0–1.0")
     p.add_argument("--dpi", type=int, default=300, help="Render DPI (default: 300)")
     p.add_argument("--exemplar-dir", type=Path, default=DEFAULT_EXEMPLAR_DIR,
-                   help="Base exemplar directory (default: references/exemplar_diagrams/)")
+                   help="Base exemplar directory (default: ./exemplar_diagrams/ in the current folder)")
     args = p.parse_args()
 
     if not args.pdf.exists():

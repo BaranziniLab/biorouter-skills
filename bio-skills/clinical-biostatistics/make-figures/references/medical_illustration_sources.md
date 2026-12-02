@@ -9,7 +9,6 @@ manuscript figures. Consult this file when a standalone illustration (not a data
    Always preferred. No licensing issues. Most relevant to the paper.
 2. **Free illustration libraries** — Download and insert into the visual abstract template.
 3. **Manual drawing** — Simple shapes in Figma, PowerPoint, or Keynote.
-4. **AI generation** — Only if GEMINI_API_KEY is available. Use `generate_image.py --style medical`.
 
 ---
 
@@ -94,5 +93,3 @@ manuscript figures. Consult this file when a standalone illustration (not a data
 - **Resolution check.** Ensure downloaded PNGs are ≥300 DPI for print. SVGs scale infinitely.
 - **Consistency.** Within one visual abstract, use illustrations from the same source to maintain
   visual coherence (mixing Servier flat style with NIAID 3D renders looks inconsistent).
-- **AI generation warning.** See the Journal AI-Image Policies section in SKILL.md.
-  AI-generated medical illustrations are recognizable to reviewers. Use sparingly and customize.
