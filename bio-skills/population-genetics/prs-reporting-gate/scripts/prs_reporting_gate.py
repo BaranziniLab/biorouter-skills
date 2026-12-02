@@ -69,6 +69,13 @@ def load(path):
         return Invalid("not readable JSON: %s" % err)
 
 
+# The value of each metric under no association. A unit counts as support only when its
+# metric is listed and its stated null is this value, so a shifted null cannot be used
+# to make a weak interval look informative.
+CHANCE = {"AUC": 0.5, "C_INDEX": 0.5, "R2": 0.0, "CORRELATION": 0.0, "BETA": 0.0,
+          "ODDS_RATIO": 1.0, "HAZARD_RATIO": 1.0}
+
+
 def is_num(x):
     if not isinstance(x, (int, float)) or isinstance(x, bool):
         return False
@@ -184,10 +191,11 @@ def rules(doc):
         for u in ev["units"]:
             lo, null = u.get("ci_lower"), u.get("null")
             if (u.get("group") == group and u.get("single_ancestry") is True and lo is not None and null is not None
-                    and u.get("ci_upper") is not None and u.get("n") is not None and lo > null):
+                    and u.get("ci_upper") is not None and u.get("n") is not None and lo > null
+                    and u.get("metric") in CHANCE and null == CHANCE[u.get("metric")]):
                 informative = True
     yield ("R8", "EVALUATION_IN_GROUP", informative, "RAW_ONLY", "NO_RELEVANT_EVALUATION",
-           "a single-ancestry evaluation in %r with a 95%% interval wholly above its null" % group if ok
+           "a single-ancestry evaluation in %r, with a known metric whose null is its no-association value, and a 95%% interval wholly above that null" % group if ok
            else "not assessed: no matched group",
            "an evaluation of this score in the person's own group; pooled multi-ancestry results never count")
 

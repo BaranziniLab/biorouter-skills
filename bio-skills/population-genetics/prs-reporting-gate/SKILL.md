@@ -57,7 +57,7 @@ Scope: one computed score, one person. It does not search the PGS Catalog, choos
 | `genotype` | `build` (`GRCh37` or `GRCh38`; anything else fails) |
 | `harmonisation` | `n_variants`, `n_matched` (counts, carried for the record; `n_matched` may not exceed `n_variants`); `allele_mismatch_fraction` in [0, 1]; `scoreability_r` in [-1, 1] |
 | `ancestry` | `status` (`RESOLVED`, `INTERMEDIATE`, `UNSTABLE`, `UNRESOLVED`); `group` (AFR, AMR, EAS, EUR, SAS); `n_sites`; `stability` in [0, 1] |
-| `evaluation` | `units`: a list of `{group, single_ancestry, n, metric, ci_lower, ci_upper, null}`; `n` is a positive count and `ci_lower` may not exceed `ci_upper`, otherwise the input is invalid; a unit with no `n` never counts as support |
+| `evaluation` | `units`: a list of `{group, single_ancestry, n, metric, ci_lower, ci_upper, null}`; `n` is a positive count and `ci_lower` may not exceed `ci_upper`, otherwise the input is invalid; a unit with no `n` never counts as support; `metric` is one of AUC, C_INDEX, R2, CORRELATION, BETA, ODDS_RATIO, HAZARD_RATIO (each with its no-association null: 0.5 for AUC and C_INDEX, 0 for R2, CORRELATION and BETA, 1 for ODDS_RATIO and HAZARD_RATIO), and a unit with another metric, no metric or any other `null` never counts as support |
 | `overlap` | `evaluation_vs_development` and `person_in_development`: each `none`, `partial`, `full` or null |
 | `reference` | `available`, `group`, `n`, `sensitive` (true when the percentile depends on the reference chosen) |
 
