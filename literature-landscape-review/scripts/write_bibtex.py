@@ -9,10 +9,10 @@ The writer is all or nothing: if any record is refused, nothing is written and e
 is printed. It refuses:
   * an entry type of preamble, string or comment (a preamble is raw TeX run at compile time);
   * a field outside the allowed list;
-  * a value that carries a TeX control sequence that reads or writes files, defines macros or
-    changes category codes (input, include, write, newwrite, scantokens, openout, def, catcode,
-    csname, and the like), a `^^` caret escape (TeX reads it as another character, such as a
-    backslash) or a `\\@` internal name;
+  * a value that carries a TeX control word outside a short allowlist of text macros (accents, letter
+    forms, Greek letters, font styles and symbols), so anything that reads or writes files, defines
+    macros, changes category codes or runs code is refused by default; also a `^^` caret escape (TeX
+    reads it as another character, such as a backslash) or a `\\@` internal name;
   * a value with an unescaped percent sign (it comments out the rest of the line);
   * a value with unbalanced braces, or a line that starts a new @entry;
   * a doi, pmid, pmcid or arXiv id that fails scripts/id_gate.py.
@@ -37,16 +37,39 @@ FIELDS = {
     "pmcid", "url", "eprint", "archiveprefix", "publisher", "note", "month", "editor", "series",
     "institution", "school", "howpublished", "abstract",
 }
-# TeX control sequences that read files, write files, define macros or change how text is read.
-CONTROL = re.compile(
-    r"\\(input|include|includeonly|write|immediate|openin|openout|read|readline|def|edef|gdef|xdef|let|"
-    r"futurelet|catcode|csname|expandafter|newcommand|renewcommand|providecommand|newenvironment|"
-    r"usepackage|RequirePackage|documentclass|directlua|special|pdfshellescape|ShellEscape|"
-    r"verbatiminput|lstinputlisting|InputIfFileExists|ifx|if|else|fi|newwrite|newread|closeout|closein|"
-    r"scantokens|lowercase|uppercase|detokenize|unexpanded|string|number|romannumeral|"
-    r"endlinechar|everyeof|input@path|openin|inputlineno)(?![A-Za-z])"
-    r"|\\@|\^\^"
-)
+# Allowlist: a backslash may start only a plain text macro (an accent, a letter form, a Greek letter, a
+# font style or a symbol). Every other control word is refused, which covers file readers and writers
+# (input, include, verbatiminput, inputminted, includegraphics), macro and catcode changes (def, makeatletter,
+# newlinechar), and code runners (luaexec, py, directlua, write18). A control symbol is allowed unless it is `\@`.
+ALLOWED_WORDS = {
+    "c", "v", "u", "H", "k", "r", "t", "d", "b", "ss", "ae", "AE", "oe", "OE", "aa", "AA", "o", "O", "l", "L",
+    "i", "j", "ldots", "dots", "textendash", "textemdash", "textquoteleft", "textquoteright",
+    "textquotedblleft", "textquotedblright", "textit", "textbf", "emph", "textsc", "texttt", "textrm",
+    "textsf", "textsuperscript", "textsubscript", "textasciitilde", "textbackslash", "textless",
+    "textgreater", "textbar", "textdegree", "textmu", "textpm", "texttimes", "textregistered",
+    "textcopyright", "textTrademark", "mathrm", "mathbf", "mathit", "mathsf", "mathtt", "mathcal", "mathbb",
+    "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta", "theta", "iota", "kappa",
+    "lambda", "mu", "nu", "xi", "pi", "rho", "sigma", "tau", "upsilon", "phi", "varphi", "chi", "psi",
+    "omega", "Gamma", "Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Phi", "Psi", "Omega",
+    "times", "pm", "mp", "le", "ge", "leq", "geq", "neq", "approx", "sim", "to", "rightarrow", "leftarrow",
+    "infty", "cdot", "degree", "circ", "prime", "ell", "hbar", "beta",
+}
+CONTROL = re.compile(r"\\@|\^\^")
+_CS = re.compile(r"\\([A-Za-z]+|.)", re.S)
+
+
+def control_problems(text: str) -> list[str]:
+    """Return every control sequence in text that is not on the allowlist, plus raw `\\@` and `^^`."""
+    found = []
+    for m in _CS.finditer(text):
+        name = m.group(1)
+        if name.isalpha() and name not in ALLOWED_WORDS:
+            found.append("\\" + name)
+        elif not name.isalpha() and name == "@":
+            found.append("\\@")
+    for m in re.finditer(r"\^\^", text):
+        found.append("^^")
+    return found
 # A percent sign is a comment unless an odd number of backslashes precede it.
 UNESCAPED_PERCENT = re.compile(r"(?<!\\)(?:\\\\)*%")
 
@@ -84,8 +107,9 @@ def problems_for(rec: dict) -> list[str]:
         if key == "author" and isinstance(value, list):
             value = " and ".join(str(v) for v in value)
         text = _fold(value)
-        if CONTROL.search(text):
-            out.append(f"field {key!r} carries a TeX control sequence")
+        bad = control_problems(text)
+        if bad:
+            out.append(f"field {key!r} carries a TeX control sequence not on the allowlist: {', '.join(sorted(set(bad)))}")
         if not _balanced(text):
             out.append(f"field {key!r} has unbalanced braces")
         if re.search(r"(^|\s)@\w+\s*\{", text):
@@ -143,11 +167,10 @@ def check_file(path: Path) -> int:
         line = text.count("\n", 0, m.start()) + 1
         print(f"{path}:{line}: @{m.group(1).lower()} entry (refused)")
         bad += 1
-    for m in CONTROL.finditer(text):
-        line = text.count("\n", 0, m.start()) + 1
-        what = f"\\{m.group(1)}" if m.group(1) else m.group(0)
-        print(f"{path}:{line}: TeX control sequence {what}")
-        bad += 1
+    for n, raw in enumerate(text.splitlines(), 1):
+        for what in control_problems(raw):
+            print(f"{path}:{n}: TeX control sequence {what} (not on the allowlist)")
+            bad += 1
     if bad:
         print(f"refused: {bad} problem(s)")
         return 1

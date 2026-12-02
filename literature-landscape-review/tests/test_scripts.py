@@ -173,10 +173,23 @@ class BibTeX(unittest.TestCase):
             r"Kelp \lowercase{x}",
             r"a \% b % c",
             r"a \\% b",
+            r"Kelp \VerbatimInput{/etc/passwd}",
+            r"Kelp \inputminted{c}{/etc/hosts}",
+            r"Kelp \makeatletter",
+            r"Kelp \luaexec{x}",
+            r"Kelp \py{1}",
+            r"Kelp \includegraphics{/etc/x}",
+            r"Kelp \newlinechar",
+            r"Kelp \verbatiminput{x}",
         ):
             r, out = self.write([self.good(title=title)])
             self.assertEqual(r.returncode, 1, title)
             self.assertFalse(out.exists(), title)
+
+    def test_allows_plain_accents_and_text_macros(self):
+        title = r"M\"uller's \'etude of \textit{Macrocystis} \alpha \& \c{c} \emph{x} 50\%"
+        r, out = self.write([self.good(title=title)])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_allows_an_escaped_percent(self):
         r, out = self.write([self.good(title=r"Kelp rose 50\% in a year")])
