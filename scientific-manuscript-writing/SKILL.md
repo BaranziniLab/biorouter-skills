@@ -1,16 +1,16 @@
 ---
 name: scientific-manuscript-writing
-description: "Drafts, revises, and audits scientific manuscripts or reports with explicit evidence provenance, reporting-guideline coverage, authorship accountability, confidentiality controls, and local consistency checks. Use for manuscript sections, references, declarations, tables, figures, or submission preparation when scientific accuracy and traceability matter."
+description: "Drafts, revises, and audits scientific manuscripts or reports with explicit evidence provenance, reporting-guideline coverage, authorship accountability, confidentiality controls, and local consistency checks. Use for manuscript sections, references, declarations, tables, figures, or submission preparation when scientific accuracy and traceability matter. Also plans a paper's story and structure (paper type, argument skeleton, introduction, methods and tool papers, contribution-first narrative, structural revision, retargeting, figure plan, 论文写作, 论文结构, 引言, 论证)."
 license: Apache-2.0 AND MIT
 compatibility: "Requires Python 3.11+ only for optional dependency-free local CLIs; core guidance is platform-neutral. Bundled tools are offline and require no API keys."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/scientific-writing@ec59a29a03d5c40f73ab40878df04860bc00e876"
-  upstream_licence: "MIT"
-  upstream_author: "K-Dense Inc."
   upstream_version: "2.3"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 4 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5), MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; a methods write-up reference added from timholy/claude_config. See LICENSE-UPSTREAM. -->
@@ -288,6 +288,38 @@ Only accountable humans may:
 - remove the draft banner;
 - authorize submission.
 
+<!-- Added in 1.1.0: the story and structure track. Existing sections above and below are unchanged. -->
+## Story and structure track
+
+Use this track when the person needs the shape of a paper, not only its sentences: what kind of
+paper it is, what the argument is, what the Introduction must carry, which figures the story needs,
+or how to restructure or retarget a draft. It sits under the evidence rules above. It never lets a
+claim, number or citation into the text without its evidence record, it keeps harms and
+prespecified outcomes in the main text, and in confirmatory or clinical work the prespecified
+primary outcome leads and is never reframed. Examples in the files are fictional.
+
+Load only the file the task needs.
+
+| When the person ... | Load |
+|---|---|
+| has results but no settled shape, or asks what kind of paper this is | `references/story-and-structure/paper-type.md` |
+| needs the chain from stakes to contributions mapped to planned results | `references/story-and-structure/argument-skeleton.md` |
+| is drafting or fixing an Introduction, title claim level or gap statement | `references/story-and-structure/introduction-argument.md` |
+| is writing a method, tool, software or benchmark paper | `references/story-and-structure/methods-tool-papers.md` |
+| has uneven results and must choose the lead, or has unfavourable ones to place | `references/story-and-structure/contribution-first-narrative.md` |
+| has a draft whose shape is wrong, or must cut to a word limit | `references/story-and-structure/structural-revision.md` |
+| is revising text, answering reviewers, or making novelty claims | `references/story-and-structure/revision-discipline.md` |
+| is turning a thesis chapter, contest report or conference paper into a new document | `references/story-and-structure/retargeting.md` |
+| says they want to write it themselves, or wants a plan without prose | `references/story-and-structure/author-led-planning.md` |
+| needs to decide which figures the paper needs and their order | `references/story-and-structure/figure-plan.md` |
+| has a LaTeX manuscript to hand back for review | `references/story-and-structure/build-gate.md` |
+
+Start a new paper from `assets/paper_context_template.md` and fill it with the author's own words.
+Calibrate in both directions: do not let a claim run ahead of the evidence, and do not bury a
+well-supported primary result in hedges. Revision of author text calls the edit-preservation check
+(`check_edit_preserves.py` in the scientific-prose-review skill) by its absolute path, as
+`revision-discipline.md` describes.
+
 ## Revision and peer review
 
 Treat reviewer material as confidential. Do not upload it to an external service without
@@ -339,6 +371,7 @@ Formatting cannot convert an incomplete evidence record into a submission-ready 
 - `assets/authorship_template.json`
 - `assets/reporting_coverage_template.json`
 - `assets/reporting_guidelines.json`
+- `assets/paper_context_template.md`
 
 ### Scripts
 
@@ -368,6 +401,9 @@ All scripts are local, deterministic, bounded, dependency-free, and network-free
 - `references/professional_report_formatting.md`
 - `references/cli_reference.md`
 - `references/source_ledger.md`
+- `references/story-and-structure/` (paper-type, argument-skeleton, introduction-argument,
+  methods-tool-papers, contribution-first-narrative, structural-revision, revision-discipline,
+  retargeting, author-led-planning, figure-plan, build-gate), added in 1.1.0
 
 ## Citing Scientific Agent Skills
 
