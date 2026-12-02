@@ -12796,7 +12796,7 @@
       "kind": "skill",
       "category": "core",
       "path": "qualitative-thematic-analysis",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "aliases": [],
       "job": "social-science.qualitative-coding-and-thematic-analysis",
@@ -12821,10 +12821,6 @@
         {
           "id": "social-science-text-as-data",
           "boundary": "social-science-text-as-data measures text computationally at scale; this skill codes and interprets interviews, focus groups and open responses by hand, with AI assistance kept auditable"
-        },
-        {
-          "id": "clinical-text-deidentification",
-          "boundary": "qualitative-thematic-analysis codes and themes the transcripts; clinical-text-deidentification removes identifiers from clinical and interview transcripts first and gives the placeholder copy to this skill"
         }
       ],
       "source": {
@@ -12944,7 +12940,7 @@
       "release": {
         "tag": "skill-qualitative-thematic-analysis",
         "asset": "qualitative-thematic-analysis.zip",
-        "sha256": "ed66da7a32fa3b8f0c9605971cb139334dcba8f64fa7f021cb9be88e70bcc300"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -12961,6 +12957,11 @@
           "version": "1.2.0",
           "date": "2026-12-01",
           "note": "Adds a six-phase reflexive thematic analysis guide with the four upfront decisions, two-level theme review, own quality checks and five pitfalls; mixed-methods integration with joint displays and case-study design; and invented pilot transcripts with a watermarking script; transcripts route to de-identification and uv replaces pip."
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-12-02",
+          "note": "Requires the institution’s approved de-identification process for clinical transcripts before coding"
         }
       ],
       "work_package": "WP-16b",
@@ -13564,10 +13565,6 @@
         {
           "id": "network-analysis",
           "boundary": "network-analysis analyses the graph built from co-mentions or replies and does not process text; social-science-text-as-data turns text into measurements"
-        },
-        {
-          "id": "clinical-text-deidentification",
-          "boundary": "social-science-text-as-data measures and models text corpora; clinical-text-deidentification removes identifiers from text that names patients before any corpus work"
         }
       ],
       "source": {
@@ -52338,10 +52335,6 @@
         {
           "id": "lab-protocol-sop-writing",
           "boundary": "lab-protocol-sop-writing keeps identifiers out of the SOP and points here for material that already has them; phi-deidentification cleans such data"
-        },
-        {
-          "id": "clinical-text-deidentification",
-          "boundary": "phi-deidentification removes identifiers from tables (CSV, TSV, Excel); clinical-text-deidentification handles free-text notes and reports"
         }
       ],
       "notice_file": "LICENSE-UPSTREAM",
@@ -57521,7 +57514,7 @@
       "kind": "skill",
       "category": "core",
       "path": "pdf-pii-redaction",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "aliases": [],
       "job": "documents.pdf-redaction",
@@ -57543,10 +57536,6 @@
         {
           "id": "phi-deidentification",
           "boundary": "pdf-pii-redaction removes personal identifiers from the pages of PDF files; phi-deidentification de-identifies tables (CSV, TSV, Excel) under HIPAA Safe Harbor"
-        },
-        {
-          "id": "clinical-text-deidentification",
-          "boundary": "pdf-pii-redaction removes identifiers from the pages of PDF files; clinical-text-deidentification handles free text (notes, reports, transcripts)"
         }
       ],
       "source": {
@@ -57672,7 +57661,7 @@
       "release": {
         "tag": "skill-pdf-pii-redaction",
         "asset": "pdf-pii-redaction.zip",
-        "sha256": "0c7fa079278fce57685c8547901d6b4af82af6544509c97430ff3c2070497346"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -57680,6 +57669,11 @@
           "version": "1.0.0",
           "date": null,
           "note": "initial Biorouter skill: rasterize-and-burn PDF redaction on pypdfium2 with OCR of every page, phi-deidentification's identifier patterns, a leak check, a hash-locked runtime and a network-denied sandbox"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-02",
+          "note": "Directs clinical free text to the institution’s approved process and keeps this skill scoped to PDF redaction"
         }
       ],
       "contributors": [
