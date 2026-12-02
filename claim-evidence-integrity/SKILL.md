@@ -4,7 +4,7 @@ description: "Check that a manuscript, report, grant, slide deck or analysis sum
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   origin: "adapted"
   upstream: "Aperivue/medsci-skills/skills/verify-refs@7e9d133dd0216c29b0e030729e3719c3db5e0973"
   credit: "Adapted from medsci-skills by Aperivue (MIT)."
@@ -66,6 +66,8 @@ Flag:
 - Anachronistic citations: a cited work that postdates the claim it supports, or a later review cited for a historical first.
 - `in press`, `forthcoming`, `TBD` or `e000` pagination that has since been resolved.
 
+To settle a flag on a clinical practice guideline (is it the newest version, was it updated, replaced or withdrawn, and what grade does the issuer state), follow `clinical-decision-support-review`, `references/clinical-practice-guidelines.md`, then record the result in the ledger below.
+
 ## 5. Run the reference verifier
 
 The scripts in `scripts/` are standard-library Python 3 and need no install. Set `SKILL_DIR` to the skill directory Biorouter lists when this skill loads, then run from the project root through the Developer shell (the wrapper writes `qc/` under the nearest folder above the manuscript that contains `submission/`, or else beside the manuscript):
@@ -126,4 +128,5 @@ Return:
 - `scientific-research` calls this skill for its verification stage.
 - `systematic-review-prisma` owns literature search and screening; this skill audits what was cited.
 - `scientific-manuscript-writing` drafts; `scientific-prose-review` line-edits; `anti-ai-writing` removes AI tells. None of them check evidence; this one does.
+- `clinical-decision-support-review` owns finding and date-checking clinical practice guidelines; this skill sends its guideline currency flags there.
 - `replication-package-audit` checks that the code and data reproduce the numbers this skill traces.
