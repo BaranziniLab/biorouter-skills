@@ -949,7 +949,8 @@ class LintTests(unittest.TestCase):
         t = self.GOOD.replace("#SBATCH --time", "#SBATCH --array=0-9\n#SBATCH --time")
         r = self.rules(t)
         self.assertIn("SB3", r)
-        self.assertIn("SB2", r)  # %j alone is not enough in an array
+        self.assertNotIn("SB2", r)  # %j is each task's own job id in an array
+        self.assertIn("SB2", self.rules(t.replace("%x_%j", "run")))
         fixed = t.replace("--array=0-9", "--array=0-9%3").replace("%x_%j", "%x_%A_%a")
         self.assertFalse({"SB2", "SB3"} & self.rules(fixed))
 

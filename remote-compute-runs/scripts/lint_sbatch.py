@@ -6,7 +6,8 @@
 Rules (the lesson of the UCSF CHPC templates, whose log paths used $USER inside an
 #SBATCH line, where nothing is expanded):
   SB1  $ or backticks in an #SBATCH line: Slurm does not expand variables there; use %u, %x, %j, %A, %a
-  SB2  a log path with no %j (or %A_%a for an array): every run writes over the last
+  SB2  a log path with no %j (or %A and %a): every run writes over the last. In an array %j is each task's own
+       job id, so it is safe; %A_%a is only the clearer convention
   SB3  --array with no %N throttle: all tasks may start at once
   SB4  no --time: the job gets the partition default and may be killed or may wait far longer
   SB5  a log folder in the path: Slurm does not create it, so the job fails without a log
@@ -87,10 +88,8 @@ def lint(text: str) -> list[dict]:
         add("SB4", 1, "no #SBATCH lines found")
     for n, path in outputs:
         base_ok = "%j" in path or "%J" in path or ("%A" in path and "%a" in path)
-        if is_array and not ("%A" in path and "%a" in path):
-            add("SB2", n, "in an array the log path needs %A_%a (array job id and task id) or tasks write over each other")
-        elif not base_ok and "/dev/null" not in path:
-            add("SB2", n, "the log path has no %j, so each run writes over the previous one")
+        if not base_ok and "/dev/null" not in path:
+            add("SB2", n, "the log path has no %j (or %A_%a in an array), so each run writes over the previous one")
         if "/" in path.replace("%", "") and not path.startswith("/dev/"):
             add("SB5", n, f"the folder in {os.path.dirname(path) or '.'} must exist before sbatch; Slurm does not create it (mkdir -p it first)")
     if has_requeue and not re.search(r"\btrap\b", text):

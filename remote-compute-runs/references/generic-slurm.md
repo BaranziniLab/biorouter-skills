@@ -44,7 +44,7 @@ there. A path such as `--output=/mnt/home/$USER/logs/%x_%j.out` fails or lands i
 | `%N` | node name (in a filename; in `--array` a trailing `%N` means a concurrency limit, see below) |
 
 The folder must exist before `sbatch`; Slurm does not create it. A relative path is relative to the
-directory `sbatch` was run from. Without `%j` every run writes over the last. In an array use `%x_%A_%a`.
+directory `sbatch` was run from. Without `%j` every run writes over the last. In an array `%j` is each task's own job id, so it does not collide; `%x_%A_%a` is the clearer convention because it groups tasks by array.
 `scripts/lint_sbatch.py` checks all of this.
 
 ## Templates
@@ -150,7 +150,7 @@ with about 30 percent.
 | Pending with `DependencyNeverSatisfied` | the parent failed and `--kill-on-invalid-dep` was not set | person decides: cancel that one id |
 | Killed with `OUT_OF_MEMORY` | memory request too small | read `MaxRSS`; resubmit as a new key with more memory, after approval |
 | `TIMEOUT` | walltime too short | checkpoint and requeue, or a longer `--time`; a new key |
-| Array tasks overwrite each other's logs | `%j` in an array log path | `%A_%a` |
+| Array tasks overwrite each other's logs | the log path has no `%j`, `%A` or `%a` (a fixed name) | add `%A_%a` (or `%j`) |
 | GPU not visible in the job | no `--gres`, or the wrong partition | request it; print `nvidia-smi -L` at the top of the job |
 | `module: command not found` in the job | module setup not sourced in a non-login shell | add the site's module init line or use `#!/bin/bash -l`, per the site's documentation |
 | Everything slow on the login node | compute run there | stop and move it to a job, with the person's yes |
