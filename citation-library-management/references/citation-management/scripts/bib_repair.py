@@ -177,7 +177,23 @@ def _comment_out(raw: str) -> str:
     return '\n'.join('% ' + line for line in raw.split('\n'))
 
 
-_COMMENT_LINE = re.compile(r'(?m)^[ \t]*%.*$')
+def _mask_comment_lines(text: str) -> str:
+    """Blank full-line % comments that sit between entries.
+
+    A line that starts with % inside an open entry is part of a field value
+    (BibTeX only treats % as a comment outside entries), so it is kept. Brace
+    depth is counted over the lines that are kept, ignoring escaped braces.
+    """
+    out = []
+    depth = 0
+    for line in text.split('\n'):
+        if depth == 0 and line.lstrip(' \t').startswith('%'):
+            out.append(re.sub(r'[^\n]', ' ', line))
+            continue
+        out.append(line)
+        clean = re.sub(r'\\[{}]', '', line)
+        depth = max(0, depth + clean.count('{') - clean.count('}'))
+    return '\n'.join(out)
 
 
 def parse_active(text: str) -> List[Dict]:
@@ -188,7 +204,7 @@ def parse_active(text: str) -> List[Dict]:
     hold) leaves only live entries. Each result carries the original text in
     ``raw`` and its character span in ``span``.
     """
-    masked = _COMMENT_LINE.sub(lambda m: re.sub(r'[^\n]', ' ', m.group()), text)
+    masked = _mask_comment_lines(text)
     entries = parse_bibtex(masked)
     position = 0
     for entry in entries:

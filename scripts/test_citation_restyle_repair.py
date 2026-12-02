@@ -75,6 +75,19 @@ class DuplicateTests(unittest.TestCase):
         doi = [g for g in groups if g['kind'] == 'same_doi'][0]
         self.assertEqual(doi['keys'], ['smith2024tumor', 'smith2024tumorcopy'])
 
+    def test_percent_line_inside_a_field_does_not_hide_the_entry(self):
+        text = (
+            "@article{pct1,\n  author = {Lee, A},\n  title = {Rates of growth\n% of cells in motion},\n"
+            "  doi = {10.5555/pct.1},\n  year = {2024}\n}\n"
+            "@article{pct2,\n  author = {Lee, A},\n  title = {Rates of growth of cells in motion},\n"
+            "  doi = {10.5555/pct.1},\n  year = {2024}\n}\n"
+            "% @article{old1, title = {commented out}}\n"
+        )
+        entries = bib_repair.parse_active(text)
+        self.assertEqual([e['key'] for e in entries], ['pct1', 'pct2'])
+        groups = bib_repair.find_duplicates(entries)
+        self.assertTrue(any(g['kind'] == 'same_doi' for g in groups))
+
     def test_different_first_author_is_not_a_duplicate(self):
         text = (BIB + "@article{x1, author = {Zed, Q}, title = {Cells in motion}, year = {2024}}\n")
         groups = bib_repair.find_duplicates(bib_repair.parse_active(text))
