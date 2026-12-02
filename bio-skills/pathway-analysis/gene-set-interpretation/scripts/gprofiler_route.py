@@ -249,11 +249,24 @@ def check_claim(evidence, native, genes):
     result["evidence_id"] = term["id"]
     result["term_name"] = term["name"]
     result["genes_in_term"] = [g for g in genes if g.upper() in members]
-    result["genes_not_in_term"] = [g for g in genes if g.upper() in query and g.upper() not in members]
+    # A gene g:Profiler could not map, or mapped ambiguously, has no membership
+    # in the evidence either way, so it is never reported as outside the term.
+    unmapped = {str(g).upper() for g in evidence.get("genes_not_mapped", [])}
+    ambiguous = {str(g).upper() for g in evidence.get("genes_ambiguous", [])}
+    in_query = [g for g in genes if g.upper() in query]
+    result["genes_not_mapped"] = [g for g in in_query if g.upper() in unmapped]
+    result["genes_ambiguous"] = [g for g in in_query if g.upper() in ambiguous and g.upper() not in unmapped]
+    unchecked = {g.upper() for g in result["genes_not_mapped"] + result["genes_ambiguous"]}
+    result["genes_in_term"] = [g for g in result["genes_in_term"] if g.upper() not in unchecked]
+    result["genes_not_in_term"] = [g for g in in_query if g.upper() not in members and g.upper() not in unchecked]
     if result["genes_outside_the_query"]:
         result["status"] = "genes_outside_the_query"
     elif result["genes_not_in_term"]:
         result["status"] = "some_genes_not_in_term"
+    elif unchecked:
+        result["status"] = "some_genes_not_mapped"
+        result["note"] = ("g:Profiler could not map or placed ambiguously some genes of the claim; "
+                          "the evidence says nothing about them, so this does not show the claim is false")
     else:
         result["status"] = "all_genes_in_term"
     return result

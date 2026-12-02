@@ -153,6 +153,23 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(missing["status"], "term_not_in_evidence")
         self.assertIn("does not show", missing["note"])
 
+    def test_unmapped_and_ambiguous_genes_are_not_reported_as_outside_the_term(self):
+        resp = json.loads(json.dumps(RESPONSE))
+        resp["meta"]["query_metadata"]["queries"]["query_1"] += ["QZ9", "QY8"]
+        resp["meta"]["genes_metadata"]["failed"] = ["QZ9"]
+        resp["meta"]["genes_metadata"]["ambiguous"] = {"QY8": ["ENSGX8", "ENSGX9"]}
+        ev = route.shape_evidence(resp, 25)
+        only_unmapped = route.check_claim(ev, "GO:0000001", ["QA1", "QZ9", "QY8"])
+        self.assertEqual(only_unmapped["status"], "some_genes_not_mapped")
+        self.assertEqual(only_unmapped["genes_not_in_term"], [])
+        self.assertEqual(only_unmapped["genes_not_mapped"], ["QZ9"])
+        self.assertEqual(only_unmapped["genes_ambiguous"], ["QY8"])
+        self.assertEqual(only_unmapped["genes_in_term"], ["QA1"])
+        mixed = route.check_claim(ev, "GO:0000001", ["QE5", "QZ9"])
+        self.assertEqual(mixed["status"], "some_genes_not_in_term")
+        self.assertEqual(mixed["genes_not_in_term"], ["QE5"])
+        self.assertEqual(mixed["genes_not_mapped"], ["QZ9"])
+
     def test_outputs_are_never_overwritten(self):
         path = str(self.tmp / "o.json")
         route.write_new(path, "1")
