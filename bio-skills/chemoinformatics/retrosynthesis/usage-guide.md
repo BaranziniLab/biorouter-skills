@@ -23,6 +23,10 @@ Tell the AI agent what to do:
 - "Validate retrosynthesis with forward prediction via Molecular Transformer"
 - "Estimate synthesis cost using building-block prices"
 
+## Reviewing routes
+
+After a search, review the routes before reading them: `python examples/route_review.py review routes.json` recomputes solved state from the leaves, merges duplicates, selects a diverse subset and holds any route with a missing stock record or an unsupported forward check. Add `--canonicalize` to compare structures through RDKit. `python examples/route_review.py --self-test` runs the built-in checks on invented routes, including a planted instruction that must change nothing. See `references/route-review.md`, then `reaction-step-review` for the evidence behind each step.
+
 ## Example Prompts
 
 ### Single target retrosynthesis

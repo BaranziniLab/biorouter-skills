@@ -18,7 +18,8 @@ Computational chemistry for drug discovery covering molecular representations, s
 | shape-similarity | 3D shape similarity (USRCAT, Open3DAlign, ROCS, ShaEP) |
 | pharmacophore-modeling | RDKit Pharm3D ligand-based + apo2ph4 receptor-based pharmacophore |
 | reaction-enumeration | Reaction SMARTS enumeration; RECAP / BRICS; R-group decomposition |
-| retrosynthesis | AiZynthFinder 4.4+ planning and route scoring; maintained or pinned template-free comparisons (Chemformer is archived) |
+| retrosynthesis | AiZynthFinder 4.4+ planning and route scoring; maintained or pinned template-free comparisons (Chemformer is archived); route review that recomputes solved state, merges duplicates and holds routes without evidence |
+| reaction-step-review | Evidence audit of each step of a chosen route: forward check, complete conditions, verified precedent, mapping confidence, selectivity, protecting groups and an explicit hazard class; holds what is missing and refers hazard classes to the safety office |
 | qsar-modeling | chemprop 2.2.x D-MPNN + RDKit 2D; OECD 5 principles; applicability domain |
 | generative-design | REINVENT 4 generator types (Reinvent, Libinvent, Linkinvent, Mol2Mol); MPO scoring |
 | admet-prediction | ADMETlab 3.0 (119 platform features, including 77 prediction models), ensemble hERG prediction, PAINS filters |
@@ -36,6 +37,8 @@ Computational chemistry for drug discovery covering molecular representations, s
 - "Build a 50-conformer ETKDGv3 + MMFF94 ensemble for descriptor calculation"
 - "Find scaffold hops with high 3D shape similarity but low ECFP4 Tanimoto"
 - "Run AiZynthFinder retrosynthesis on top REINVENT 4 generated molecules"
+- "Review these five retrosynthesis routes: merge duplicates, recompute which are solved and list what each route lacks"
+- "Audit each step of route 2 and tell me which steps have no verified precedent"
 - "Train chemprop hERG classifier with scaffold-balanced split + conformal prediction"
 - "Hybrid VS: DiffDock-L pose + GNINA rescore + PoseBusters validation"
 - "Predict ternary complex for kinase + PROTAC + CRBN using PRosettaC"
