@@ -1,18 +1,19 @@
 ---
 name: scientific-prose-review
-description: "Reviews and edits the writing in scientific and engineering research: journal and conference papers, thesis chapters, and abstracts. Cuts clutter, revives smothered verbs, fixes sentence and paragraph structure, and checks that terms, acronyms and numbers are consistent. Use this skill whenever someone wants their own research writing reviewed, tightened, clarified or made to flow, or checked for wordiness, passive voice or consistency, at any length: a whole manuscript, one section, a paragraph, or a single pasted sentence, even if they never say \"manuscript\" or \"review\". Also use it for abstracts and summary paragraphs: whether the main result is stated clearly, the structure follows the journal's expectations, and the length fits. Do not use for technical peer review of methods or results, statistics, citation formatting, translation, or writing new text."
-license: CC-BY-4.0
+description: "Reviews and edits the writing in scientific and engineering research: journal and conference papers, thesis chapters, and abstracts. Cuts clutter, revives smothered verbs, fixes sentence and paragraph structure, and checks that terms, acronyms and numbers are consistent. Use this skill whenever someone wants their own research writing reviewed, tightened, clarified or made to flow, or checked for wordiness, passive voice or consistency, at any length: a whole manuscript, one section, a paragraph, or a single pasted sentence, even if they never say \"manuscript\" or \"review\". Also use it for abstracts and summary paragraphs: whether the main result is stated clearly, the structure follows the journal's expectations, and the length fits. Also checks an edited text against its original, so that a revision leaves every number, citation, label, formula, hedge and claim strength as the author wrote it. Do not use for technical peer review of methods or results, statistics, citation formatting, translation, or writing new text."
+license: CC-BY-4.0 AND Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "labarba/sciwrite/skills/sciwrite@5b2ef3bb4477d69c61e0480359894ac04136bb32"
-  upstream_licence: "CC-BY-4.0"
-  upstream_author: "Lorena A. Barba"
   upstream_version: "1.0.0"
+  credit: "Adapted from sciwrite by Lorena A. Barba (CC-BY-4.0) and 1 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from labarba/sciwrite (skills/sciwrite, commit 5b2ef3bb4477), CC-BY-4.0. Changes: renamed from sciwrite; frontmatter rewritten for Biorouter; the evals folder left out; text otherwise unchanged. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from labarba/sciwrite (skills/sciwrite, commit 5b2ef3bb4477), CC-BY-4.0. Changes: renamed from sciwrite; frontmatter rewritten for Biorouter; the evals folder left out; text otherwise unchanged. See LICENSE-UPSTREAM.
+     Version 1.1.0 adds the edit-preservation check (scripts/check_edit_preserves.py, references/claim-strength.md), written for Biorouter with the claim-strength ladder and the preservation tiers adapted from Yila-AI/sci-ssci-skills (Apache-2.0); that code and reference are licensed Apache-2.0, the rest of the folder CC-BY-4.0. -->
 
 # Manuscript Writing Review — Scientific Clarity and Precision
 
@@ -80,6 +81,24 @@ Mistakes that are easy to make in a writing review, and how to avoid them.
 - In a long manuscript, review section by section, but run Passes 4 and 5 on
   the whole document: renamed terms and mismatched numbers usually sit far
   apart.
+
+## Checking a revision against the original
+
+A revision must leave what the author claimed where the author left it. Whenever you apply revisions to a file, return an edited version of a pasted passage, or are asked whether an edit is safe, run the preservation check before you hand the text back:
+
+```
+python3 -I <this skill's folder>/scripts/check_edit_preserves.py ORIGINAL EDITED
+```
+
+`ORIGINAL` and `EDITED` are text, Markdown or LaTeX files; save a pasted passage and its revision to two files first, and use `-` for one of them to read standard input. Add `--protect TERM` for a term that must keep its exact count (a gene, a model name), `--skip-references` to leave the reference list out, and `--json` for a machine-readable report. The script uses only the Python standard library and sends nothing anywhere.
+
+It compares numbers and units, comparators (`p < 0.05`, "at least 50"), citation keys (LaTeX, Pandoc, numeric brackets, author-year), reference labels (`\ref`, `Figure 2`), math, negations, hedges and intensifiers, and walks each sentence up the claim-strength ladder (is associated with, predicts, causes) to catch a silent upgrade. Read [references/claim-strength.md](references/claim-strength.md) for the categories, the ladder, what to do with each kind of finding, and what the script cannot see.
+
+Exit status 0 means nothing tracked differs. Status 1 (errors) and 3 (warnings only) mean read each finding and either restore the original or list the change for the author to confirm. Status 2 means the check did not run; say so, and do the audit by hand. A clean run is not proof: it cannot see a swapped subject, a reversed comparison, a moved citation or a cut limitation, so keep reading the edit for those.
+
+Other skills that edit an author's prose (for example anti-ai-writing, scientific-manuscript-writing and independent-review-loop) call this script by its absolute path, in this skill's folder under the skills folder Biorouter lists for it. If it is not installed there, do the same audit by hand and say so.
+
+When you report the revision, include a short change list: what changed by kind of edit, anything the check reported and how you settled it, and a plain statement that no number, citation, label or formula was altered, or which ones were and why.
 
 ## The Six Audit Passes
 
