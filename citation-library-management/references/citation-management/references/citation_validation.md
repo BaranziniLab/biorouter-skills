@@ -55,8 +55,11 @@ Invalid: doi:10.1038/... (should omit "doi:" prefix in BibTeX)
 
 **Automated check** (recommended):
 ```bash
-python scripts/validate_citations.py references.bib --check-dois
+# DOI registration, record matching and retraction status: claim-evidence-integrity's verifier
+python3 "$CEI_DIR/scripts/verify_refs.py" references.bib --project-root . --ids-only
 ```
+
+`validate_citations.py --check-dois` was retired in 1.2.1: it asked only whether a DOI was registered. `verify_refs.py` also compares the record with the entry and reads retraction and correction notices.
 
 **Process**:
 1. Extract all DOIs from BibTeX file
@@ -477,7 +480,7 @@ python scripts/validate_citations.py references.bib
 ```
 
 **Checks**:
-- DOI registration only when `--check-dois` is requested
+- DOI registration and record matching: not here; run `claim-evidence-integrity`'s `verify_refs.py`
 - Required fields
 - Author formatting
 - Data consistency
@@ -640,7 +643,8 @@ python scripts/validate_citations.py refs.bib
 python scripts/validate_citations.py refs.bib
 
 # Before submission
-python scripts/validate_citations.py refs.bib --check-dois
+# then, with approval to send public DOIs, the whole-list check:
+python3 "$CEI_DIR/scripts/verify_refs.py" refs.bib --project-root . --ids-only
 ```
 
 ### 2. Use Automated Tools

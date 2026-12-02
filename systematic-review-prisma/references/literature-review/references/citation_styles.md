@@ -126,7 +126,7 @@ Use superscript numbers in order of appearance: "Recent studies^1,2^ have shown.
 
 ## DOI Best Practices
 
-1. **Always verify DOIs**: Use the verify_citations.py script to check all DOIs
+1. **Always verify DOIs**: Run `claim-evidence-integrity`'s `verify_refs.py` on the reference list (it checks the DOIs against the records and reads retraction notices)
 2. **Format as URLs**: https://doi.org/10.xxxx/yyyy (preferred over doi:10.xxxx/yyyy)
 3. **Separate punctuation from identifiers**: APA omits a final period after a DOI URL; other styles may differ. Do not copy prose punctuation into the identifier
 4. **Resolve redirects**: Check that DOIs resolve to the correct article

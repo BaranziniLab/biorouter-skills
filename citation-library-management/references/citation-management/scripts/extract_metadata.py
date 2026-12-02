@@ -211,12 +211,18 @@ class MetadataExtractor:
                 journal = article_elem.find('.//Journal')
                 
                 # Get DOI if available
+                # Only this article's own identifiers: './/ArticleId' also matches the ids of the works in
+                # its reference list, which would hand back another paper's DOI.
                 doi = None
-                article_ids = article.findall('.//ArticleId')
-                for article_id in article_ids:
+                for article_id in article.findall('./PubmedData/ArticleIdList/ArticleId'):
                     if article_id.get('IdType') == 'doi':
                         doi = article_id.text
                         break
+                if not doi:
+                    for elocation in article_elem.findall('./ELocationID'):
+                        if elocation.get('EIdType') == 'doi' and elocation.get('ValidYN', 'Y') != 'N':
+                            doi = elocation.text
+                            break
                 
                 metadata = {
                     'type': 'pmid',

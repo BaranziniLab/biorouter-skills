@@ -2,6 +2,10 @@
 """Reference verification helper (adapted for Biorouter's claim-evidence-integrity skill from
 Aperivue/medsci-skills skills/verify-refs, MIT; see LICENSE-UPSTREAM).
 
+Version 1.2.0 adds retraction and correction status (Crossref updated-by, OpenAlex
+is_retracted), read coverage, an optional Semantic Scholar tier and a frozen-baseline
+revision mode; see references/reference-verifier.md.
+
 The script is deliberately stdlib-only. It extracts reference-like entries from
 Markdown, DOCX, BibTeX, plain text, or TSV, verifies DOI/PMID when possible, and
 writes a single audit artifact: qc/reference_audit.json. Per v1.1.1 artifact
@@ -25,8 +29,12 @@ import urllib.parse
 import urllib.request
 import zipfile
 from dataclasses import dataclass, asdict, field
+from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _integrity as integ  # noqa: E402  (pure rules: retraction states, read coverage, versions)
 
 
 # `<>` belong to legacy SICI DOIs (10.1002/(SICI)...17:8<857::AID-SIM777>3.0.CO;2-E), whose
@@ -80,6 +88,22 @@ class RefRecord:
     status: str = "UNVERIFIED"
     evidence: str = ""
     note: str = ""
+    # Retraction and correction check. `integrity_check` is never "nothing found" unless a source
+    # answered: not_run, no_coverage and check_failed are three different states.
+    integrity_check: str = "not_run"      # not_run | nothing_found | flagged | check_failed | no_coverage
+    integrity_flags: list = field(default_factory=list)
+    integrity_sources: list = field(default_factory=list)   # sources that answered
+    integrity_failed: list = field(default_factory=list)    # sources that could not be read
+    integrity_note: str = ""
+    integrity_checked_at: str = ""
+    version_status: dict = field(default_factory=dict)
+    # What the checker read of the cited source (set from --coverage). Abstract-only, title-only
+    # and unknown readings never yield a `supports` verdict.
+    read_coverage: str = "unknown"
+    read_locator: str = ""
+    supports_allowed: bool = False
+    fingerprint: str = ""
+    carried_from_baseline: bool = False
 
 
 def normalize_space(text: str) -> str:
@@ -579,7 +603,7 @@ def _contact_email() -> str:
 
 
 def _user_agent() -> str:
-    return f"biorouter-claim-evidence-integrity/1.1.0 (adapted from medsci-skills verify-refs; mailto:{_contact_email()})"
+    return f"biorouter-claim-evidence-integrity/1.2.0 (adapted from medsci-skills verify-refs; mailto:{_contact_email()})"
 
 
 def _ncbi_extras() -> dict:
@@ -602,14 +626,14 @@ def http_json(url: str, timeout: int) -> dict | None:
         return None
 
 
-def http_fetch(url: str, timeout: int) -> tuple[int | None, dict | None]:
+def http_fetch(url: str, timeout: int, headers: dict | None = None) -> tuple[int | None, dict | None]:
     """(HTTP status, parsed JSON body) — unlike http_json, an error status is returned.
 
     A registry's 404 is an answer ("no such DOI"), not a failed lookup, so the DOI path
     needs to tell it apart from a timeout. Status is None when no HTTP response arrived;
     the body is None when it is not JSON.
     """
-    req = urllib.request.Request(url, headers={"User-Agent": _user_agent()})
+    req = urllib.request.Request(url, headers={"User-Agent": _user_agent(), **(headers or {})})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             status, body = resp.status, resp.read()
@@ -653,7 +677,8 @@ def crossref_year(msg: dict) -> str:
     return f"{primary} ({primary_label}; " + "; ".join(f"{l} {v}" for l, v in others) + ")"
 
 
-def verify_crossref(doi: str, timeout: int, titles: list | None = None) -> tuple[str, str, list]:
+def verify_crossref(doi: str, timeout: int, titles: list | None = None,
+                    capture: dict | None = None) -> tuple[str, str, list]:
     """Returns (status, evidence, family_names); on OK, the record's titles go into `titles`.
 
     v1.3.0: returns full author family list instead of first-author only.
@@ -663,11 +688,16 @@ def verify_crossref(doi: str, timeout: int, titles: list | None = None) -> tuple
     """
     url = "https://api.crossref.org/works/" + urllib.parse.quote(doi)
     status, data = http_fetch(url, timeout)
+    if capture is not None:
+        # Recorded so the retraction check can use this answer instead of asking again.
+        capture["crossref_http"] = status
     if status == 404:
         return verify_doi_handle(doi, timeout)
     if not isinstance(data, dict) or data.get("status") != "ok":
         return "UNVERIFIED", "CrossRef DOI lookup failed", []
     msg = data.get("message", {})
+    if capture is not None:
+        capture["crossref_msg"] = msg
     title = " ".join(msg.get("title") or [])
     year = crossref_year(msg)
     authors_raw = msg.get("author") or []
@@ -1109,6 +1139,124 @@ def verify_openalex(doi: str, title: str, timeout: int,
     return "OK", ev, families
 
 
+def verify_semantic_scholar(doi: str, title: str, timeout: int,
+                            titles: list | None = None) -> tuple[str, str, list]:
+    """Optional Semantic Scholar tier, used only when --semantic-scholar is given.
+
+    By DOI the lookup is exact. By title it uses the title-match endpoint and keeps a hit only
+    when the same token-similarity guard as OpenAlex's agrees, so a fabricated title cannot earn
+    an OK because the service returned its nearest neighbour. A miss is a coverage gap, never
+    FABRICATED. The key, if any, is read from SEMANTIC_SCHOLAR_API_KEY and is sent only to
+    api.semanticscholar.org. Returns (status, evidence, family_names); the family list is soft
+    (display names, no structured family field), like OpenAlex's.
+    """
+    headers = {}
+    key = os.environ.get("SEMANTIC_SCHOLAR_API_KEY")
+    if key:
+        headers["x-api-key"] = key
+    fields = "title,year,authors,externalIds"
+    paper, via = None, ""
+    if doi:
+        status, data = http_fetch(
+            "https://api.semanticscholar.org/graph/v1/paper/DOI:" + urllib.parse.quote(doi, safe="/")
+            + "?" + urllib.parse.urlencode({"fields": fields}), timeout, headers)
+        if isinstance(data, dict) and data.get("paperId"):
+            paper, via = data, "doi"
+    if paper is None and title:
+        status, data = http_fetch(
+            "https://api.semanticscholar.org/graph/v1/paper/search/match?"
+            + urllib.parse.urlencode({"query": title, "fields": fields}), timeout, headers)
+        hits = (data or {}).get("data") if isinstance(data, dict) else None
+        best = hits[0] if hits else None
+        if best:
+            sim = _title_similarity(title, best.get("title") or "")
+            if sim >= TITLE_MATCH_MIN:
+                paper, via = best, f"title(sim={sim:.2f})"
+    if paper is None:
+        return "UNVERIFIED", "Semantic Scholar: no confident match", []
+    families = []
+    for au in paper.get("authors") or []:
+        name = (au.get("name") or "").strip()
+        if name:
+            families.append(name.split()[-1])
+    ev = f"Semantic Scholar OK via {via}; title={(paper.get('title') or '')[:120]}"
+    if paper.get("year"):
+        ev += f"; year={paper['year']}"
+    if titles is not None and via == "doi" and paper.get("title"):
+        titles.append(paper["title"])
+    return "OK", ev, families
+
+
+def _today() -> str:
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def integrity_step(record: RefRecord, lookup_doi: str, lookup_pmid: str, timeout: int,
+                   capture: dict, use_openalex: bool) -> None:
+    """Retraction and correction check, written onto `record`. Never raises.
+
+    Sources: the Crossref work record's `updated-by` notices (which carry Retraction Watch
+    data) and OpenAlex's `is_retracted`. Only the public DOI or PMID is sent. A source that
+    could not be read is recorded as failed, and a failed source with nothing found elsewhere
+    is `check_failed`, not "nothing found".
+    """
+    flags: list[dict] = []
+    answered: list[str] = []
+    failed: list[str] = []
+    versions: dict = {}
+    notice_note = ""
+
+    if lookup_doi and "crossref_http" in capture:
+        msg = capture.get("crossref_msg")
+        http_status = capture.get("crossref_http")
+        if msg is not None:
+            answered.append("crossref")
+            flags += integ.crossref_flags(msg)
+            versions = integ.version_status(msg)
+            notice_for = integ.crossref_is_notice(msg)
+            if notice_for:
+                kinds = "/".join(sorted({n["type"] or "update" for n in notice_for}))
+                targets = ", ".join(n["target_doi"] for n in notice_for if n["target_doi"])
+                notice_note = f"the cited DOI is itself a {kinds} notice about {targets}; cite the original work"
+        elif http_status != 404:
+            # No HTTP answer, a 5xx, or a body that was not a Crossref record: not read.
+            failed.append("crossref")
+        # 404: Crossref holds no record (another agency). A coverage gap, not a failure.
+
+    if use_openalex and (lookup_doi or lookup_pmid):
+        ident = ("https://doi.org/" + urllib.parse.quote(lookup_doi)) if lookup_doi else ("pmid:" + lookup_pmid)
+        url = ("https://api.openalex.org/works/" + ident + "?"
+               + urllib.parse.urlencode({"select": "id,is_retracted,doi,type"}))
+        status, data = http_fetch(url, timeout)
+        time.sleep(0.2)
+        if status == 200 and isinstance(data, dict) and data.get("id"):
+            answered.append("openalex")
+            flags += integ.openalex_flags(data)
+        elif status == 404:
+            pass  # not indexed: a coverage gap
+        else:
+            failed.append("openalex")
+
+    flags = integ.dedupe_flags(flags)
+    verdict = integ.integrity_verdict(flags, answered, failed)
+    record.integrity_check = verdict
+    record.integrity_flags = flags
+    record.integrity_sources = answered
+    record.integrity_failed = failed
+    record.integrity_checked_at = _today()
+    record.version_status = versions
+    parts = [integ.integrity_sentence(verdict, flags, answered, failed),
+             integ.version_sentence(versions), notice_note]
+    record.integrity_note = " | ".join(p for p in parts if p)
+
+
+def record_fingerprint(record: RefRecord) -> str:
+    """Hash of what the reference says, used to tell an unchanged entry from an edited one."""
+    basis = "\n".join([normalize_space(record.raw), record.doi.lower(), record.pmid,
+                       normalize_space(record.title_guess).lower()])
+    return hashlib.sha256(basis.encode("utf-8")).hexdigest()
+
+
 def author_cross_check(
     cited_authors: list,
     actual_authors: list,
@@ -1175,7 +1323,8 @@ def author_cross_check(
 
 
 def verify_record(record: RefRecord, offline: bool, timeout: int,
-                  use_openalex: bool = True, *, ids_only: bool = False) -> RefRecord:
+                  use_openalex: bool = True, *, ids_only: bool = False,
+                  use_semantic_scholar: bool = False) -> RefRecord:
     """v1.3.0: full-author cross-check.
 
     Authoritative source priority for the actual author list:
@@ -1203,6 +1352,8 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
         if record.corporate_author:
             record.note = "corporate/collective author — personal-name cross-check skipped"
             record.evidence += " | CORPORATE AUTHOR (collective/organization)"
+        record.integrity_check = "not_run"
+        record.integrity_note = integ.integrity_sentence("not_run", [], [], [])
         return record
 
     statuses: list[str] = []
@@ -1217,6 +1368,7 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
     # The titles each identifier resolved to; the reference must carry a title of each one, so a
     # wrong DOI is caught even when the PMID beside it is right.
     resolved_titles: dict[str, list[str]] = {"PMID": [], "DOI": []}
+    capture: dict = {}   # the Crossref answer, reused by the retraction check
 
     lookup_doi = record.doi if WELL_FORMED_DOI_RE.fullmatch(record.doi) else ""
     lookup_pmid = record.pmid if re.fullmatch(r"[0-9]{1,9}", record.pmid) else ""
@@ -1246,7 +1398,8 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
 
     # Step 2 — CrossRef DOI (used only when efetch did not provide a list).
     if lookup_doi:
-        st_cr, ev_cr, fams_cr = verify_crossref(lookup_doi, timeout, titles=resolved_titles["DOI"])
+        st_cr, ev_cr, fams_cr = verify_crossref(lookup_doi, timeout, titles=resolved_titles["DOI"],
+                                                capture=capture)
         time.sleep(0.2)
         statuses.append(st_cr)
         evidence_parts.append(ev_cr)
@@ -1270,6 +1423,19 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
             sources_consulted.append("openalex")
             if fams_oa:
                 actual_authors = fams_oa
+                actual_authors_soft = True
+
+    # Step 3b — optional Semantic Scholar tier, behind the same title-similarity guard.
+    if use_semantic_scholar and not actual_authors and (lookup_doi or lookup_title):
+        st_ss, ev_ss, fams_ss = verify_semantic_scholar(lookup_doi, lookup_title, timeout,
+                                                        titles=resolved_titles["DOI"])
+        time.sleep(0.2)
+        statuses.append(st_ss)
+        evidence_parts.append(ev_ss)
+        if st_ss == "OK":
+            sources_consulted.append("semantic_scholar")
+            if fams_ss:
+                actual_authors = fams_ss
                 actual_authors_soft = True
 
     # Step 4 — PubMed title-only final fallback when nothing confident resolved.
@@ -1389,6 +1555,20 @@ def verify_record(record: RefRecord, offline: bool, timeout: int,
     record.evidence = " | ".join(p for p in evidence_parts if p)
     if sources_consulted:
         record.evidence += f" | source={'+'.join(sources_consulted)}"
+
+    # Retraction and correction status. A reference that does not exist has nothing to check,
+    # but a real one is checked whatever else is wrong with it.
+    if record.status != "FABRICATED":
+        integrity_step(record, lookup_doi, lookup_pmid, timeout, capture, use_openalex)
+        top = integ.top_flag(record.integrity_flags)
+        if top:
+            if record.status == "OK":
+                record.status = top
+            note = f"{top}: see integrity_flags"
+            record.note = f"{record.note}; {note}" if record.note else note
+    else:
+        record.integrity_check = "not_run"
+        record.integrity_note = "not checked: the cited identifier does not exist"
     return record
 
 
@@ -1479,8 +1659,71 @@ def portable_source(source: Path, project_root: Path) -> str:
     return source.name
 
 
+def load_coverage(path: Path) -> dict[str, tuple[str, str]]:
+    """ref_id -> (read coverage, locator) from a TSV or CSV with ref_id, coverage, locator columns.
+
+    The coverage is what the CHECKER read of the cited source: full_text, sections, abstract_only,
+    title_only or unknown. The verifier cannot see that, so a person or the agent records it.
+    """
+    text = path.read_text(encoding="utf-8")
+    dialect = csv.excel_tab if text.splitlines()[0].count("\t") else csv.excel
+    out: dict[str, tuple[str, str]] = {}
+    for row in csv.DictReader(text.splitlines(), dialect=dialect):
+        ref = (row.get("ref_id") or "").strip()
+        if ref:
+            out[ref] = (integ.normalise_coverage(row.get("coverage") or ""), (row.get("locator") or "").strip())
+    return out
+
+
+def apply_coverage(records: list[RefRecord], coverage: dict[str, tuple[str, str]] | None) -> None:
+    for rec in records:
+        level, loc = (coverage or {}).get(rec.ref_id.strip(), ("unknown", ""))
+        rec.read_coverage = level
+        rec.read_locator = loc
+        # A reference that is not verified, or that carries a notice, cannot back a claim whatever was read.
+        rec.supports_allowed = (integ.supports_allowed(level) and rec.status in ("OK", "CORRECTED")
+                                and bool(loc))
+
+
+FROZEN_CARRY = ("OK", "CORRECTED", "RETRACTED", "EXPRESSION_OF_CONCERN", "FABRICATED", "MISMATCH")
+_CARRIED_FIELDS = ("status", "evidence", "note", "actual_authors", "actual_author_count",
+                   "integrity_check", "integrity_flags", "integrity_sources", "integrity_failed",
+                   "integrity_note", "integrity_checked_at", "version_status")
+
+
+def apply_frozen_baseline(records: list[RefRecord], baseline_path: Path) -> dict:
+    """Revision mode: carry forward every unchanged, already-judged entry and report the drift.
+
+    An entry is unchanged when its ref_id and fingerprint match the baseline's record. Carried
+    entries get no new lookups, so their retraction check is as old as `integrity_checked_at`;
+    rerun without --frozen-baseline before submission. Returns the drift report: entries added,
+    changed (same id, different content) and removed since the baseline. A baseline that cannot
+    be read is an error, never an empty baseline.
+    """
+    data = json.loads(baseline_path.read_text(encoding="utf-8"))
+    old = {str(r.get("ref_id", "")).strip(): r for r in data.get("records") or []}
+    drift = {"baseline": baseline_path.name, "added": [], "changed": [], "removed": [], "carried": []}
+    seen = set()
+    for rec in records:
+        rid = rec.ref_id.strip()
+        seen.add(rid)
+        prev = old.get(rid)
+        if prev is None:
+            drift["added"].append(rid)
+        elif prev.get("fingerprint") != rec.fingerprint:
+            drift["changed"].append(rid)
+        elif prev.get("status") in FROZEN_CARRY:
+            for name in _CARRIED_FIELDS:
+                if name in prev:
+                    setattr(rec, name, prev[name])
+            rec.carried_from_baseline = True
+            drift["carried"].append(rid)
+    drift["removed"] = sorted(r for r in old if r not in seen)
+    return drift
+
+
 def write_outputs(records: list[RefRecord], project_root: Path, source: Path,
-                  duplicate_findings: list[dict]) -> None:
+                  duplicate_findings: list[dict], frozen_drift: dict | None = None) -> None:
     """Audit-only writer (v1.3.0).
 
     Per docs/artifact_contract.md, /verify-refs is sole writer of qc/reference_audit.json
@@ -1512,8 +1755,14 @@ def write_outputs(records: list[RefRecord], project_root: Path, source: Path,
     counts: dict[str, int] = {}
     for rec in records:
         counts[rec.status] = counts.get(rec.status, 0) + 1
+    blocking = [r.ref_id.strip() for r in records
+                if any(f["status"] in integ.BLOCKING_FLAGS for f in r.integrity_flags)]
+    check_failed = [r.ref_id.strip() for r in records if r.integrity_check == "check_failed"]
+    corrected = [r.ref_id.strip() for r in records
+                 if any(f["status"] == integ.STATUS_CORRECTED for f in r.integrity_flags)]
+    unchecked = [r.ref_id.strip() for r in records if r.integrity_check in ("not_run", "no_coverage")]
     audit = {
-        "schema_version": 4,
+        "schema_version": 5,
         "source": portable_source(source, project_root),
         "source_sha256": source_sha256,
         "audited_ref_ids": [rec.ref_id.strip() for rec in records],
@@ -1523,15 +1772,27 @@ def write_outputs(records: list[RefRecord], project_root: Path, source: Path,
         "submission_safe": (
             counts.get("FABRICATED", 0) == 0
             and counts.get("MISMATCH", 0) == 0
+            and not blocking
+            and not check_failed
             and len(duplicate_findings) == 0
         ),
         "fully_verified": (
             counts.get("UNVERIFIED", 0) == 0
             and counts.get("FABRICATED", 0) == 0
             and counts.get("MISMATCH", 0) == 0
+            and not blocking and not check_failed and not corrected and not unchecked
             and len(duplicate_findings) == 0
         ),
-        "requires_manual_reference_check": counts.get("UNVERIFIED", 0) > 0,
+        "requires_manual_reference_check": counts.get("UNVERIFIED", 0) > 0 or bool(corrected),
+        "integrity": {
+            "retracted_or_concern": blocking,
+            "corrected": corrected,
+            "check_failed": check_failed,
+            "not_checked": unchecked,
+            "note": ("a notice-free answer lists the sources that answered; it is not a clearance. "
+                     "check_failed and not_checked references have unknown retraction status"),
+        },
+        "frozen_baseline_drift": frozen_drift,
         "records": [asdict(rec) for rec in records],
     }
     (qc_dir / "reference_audit.json").write_text(json.dumps({"detector": "verify_refs", **audit}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -1549,6 +1810,14 @@ def main() -> int:
                       help="Look up public DOI, PMID and citation title metadata")
     parser.add_argument("--no-openalex", action="store_true",
                         help="Disable the OpenAlex tertiary index (restrict to PubMed + CrossRef)")
+    parser.add_argument("--semantic-scholar", action="store_true",
+                        help="Also consult Semantic Scholar (optional tier; same title-similarity guard; "
+                             "key from SEMANTIC_SCHOLAR_API_KEY)")
+    parser.add_argument("--coverage", help="TSV or CSV with ref_id, coverage, locator: what was read "
+                        "of each cited source (full_text, sections, abstract_only, title_only, unknown)")
+    parser.add_argument("--frozen-baseline", help="Revision mode: an earlier qc/reference_audit.json. Unchanged, "
+                        "already-judged entries are carried forward without lookups; added, changed and "
+                        "removed entries are reported")
     parser.add_argument("--timeout", type=int, default=10, help="HTTP timeout seconds")
     parser.add_argument("--strict", action="store_true",
                         help="Exit non-zero on any UNVERIFIED row; requires --ids-only or --online")
@@ -1583,15 +1852,37 @@ def main() -> int:
         print("No references detected.", file=sys.stderr)
         return 3
 
+    if args.semantic_scholar and offline:
+        print("--semantic-scholar requires --ids-only or --online", file=sys.stderr)
+        return 2
+    for rec in records:
+        rec.fingerprint = record_fingerprint(rec)
+    frozen_drift = None
+    if args.frozen_baseline:
+        try:
+            frozen_drift = apply_frozen_baseline(records, Path(args.frozen_baseline).resolve())
+        except (OSError, ValueError) as err:
+            print(f"CHECK FAILED: cannot read the frozen baseline: {err}", file=sys.stderr)
+            return 2
     verified = [
-        verify_record(rec, offline, args.timeout,
-                      use_openalex=not args.no_openalex, ids_only=args.ids_only)
+        rec if rec.carried_from_baseline else
+        verify_record(rec, offline, args.timeout, use_openalex=not args.no_openalex,
+                      ids_only=args.ids_only, use_semantic_scholar=args.semantic_scholar)
         for rec in records
     ]
     for rec in verified:
-        flag_pagination_placeholder(rec)
+        if not rec.carried_from_baseline:
+            flag_pagination_placeholder(rec)
+    coverage = None
+    if args.coverage:
+        try:
+            coverage = load_coverage(Path(args.coverage).resolve())
+        except (OSError, ValueError, IndexError) as err:
+            print(f"CHECK FAILED: cannot read the coverage file: {err}", file=sys.stderr)
+            return 2
+    apply_coverage(verified, coverage)
     duplicate_findings = detect_duplicates(verified)
-    write_outputs(verified, project_root, input_path, duplicate_findings)
+    write_outputs(verified, project_root, input_path, duplicate_findings, frozen_drift)
 
     counts: dict[str, int] = {}
     for rec in verified:
@@ -1600,10 +1891,21 @@ def main() -> int:
         "total": len(verified),
         "counts": counts,
         "duplicate_findings_count": len(duplicate_findings),
+        "check_failed": [r.ref_id.strip() for r in verified if r.integrity_check == "check_failed"],
+        "frozen_baseline_drift": ({k: len(v) if isinstance(v, list) else v for k, v in frozen_drift.items()}
+                                  if frozen_drift else None),
     }, indent=2))
-    if counts.get("FABRICATED", 0) or counts.get("MISMATCH", 0) or duplicate_findings:
+    stop = False
+    for rec in verified:
+        if rec.integrity_check == "check_failed":
+            print(f"CHECK FAILED for {rec.ref_id.strip()}: {rec.integrity_note}", file=sys.stderr)
+            stop = True
+        if any(f["status"] in integ.BLOCKING_FLAGS for f in rec.integrity_flags):
+            print(f"BLOCKING NOTICE for {rec.ref_id.strip()}: {rec.integrity_note}", file=sys.stderr)
+            stop = True
+    if (counts.get("FABRICATED", 0) or counts.get("MISMATCH", 0) or duplicate_findings or stop):
         return 1
-    if args.strict and counts.get("UNVERIFIED", 0):
+    if args.strict and (counts.get("UNVERIFIED", 0) or counts.get("CORRECTED", 0)):
         return 1
     return 0
 

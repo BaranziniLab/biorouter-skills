@@ -52,14 +52,14 @@ python scripts/search_databases.py combined_results.json \
 # - Critical discussion
 # - Clear conclusions
 
-# 7. Check DOI registration/metadata, then manually verify identity and claim support
-python scripts/verify_citations.py crispr_sickle_cell_review.md
+# 7. Check the references with claim-evidence-integrity's verify_refs.py (after approval to send the public DOIs),
+#    then manually verify identity and claim support. CEI_DIR is that skill's directory.
+python3 "$CEI_DIR/scripts/verify_refs.py" crispr_sickle_cell_review.md --project-root . --ids-only
 
-# Review the citation report
-cat crispr_sickle_cell_review_citation_report.json
+# Review the audit
+cat qc/reference_audit.json
 
-# Investigate missing/inconclusive results; transient failures do not invalidate citations
-python scripts/verify_citations.py crispr_sickle_cell_review.md
+# Investigate UNVERIFIED and check_failed rows; transient failures are not proof of fabrication or of a clean record
 
 # 8. Render after supplying bibliography, local CSL, and [@key] citations
 # For manually typed references, omit those options; text will not be restyled

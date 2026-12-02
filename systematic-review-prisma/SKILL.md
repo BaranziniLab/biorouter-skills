@@ -4,7 +4,7 @@ description: Run a systematic, scoping or rapid review and meta-analysis end to 
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.2"
+  version: "1.1.3"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/literature-review); Aperivue/medsci-skills@7e9d133dd0216c29b0e030729e3719c3db5e0973 (skills/meta-analysis); choxos/BiostatAgent@a55c0591107181cdac9ce78813dc0abac3281caa (plugins/r-tidy-modeling/skills/meta-analysis, plugins/bayesian-modeling/skills/meta-analysis)"
   credit: "Adapted from medsci-skills by Aperivue (MIT) and 2 more."
@@ -72,7 +72,9 @@ PRISMA" before version 1.1.0.
    manuscript traces to the analysis output (`references/meta-analysis-pipeline/scripts/check_pool_consistency.py`).
 3. Ratio estimates and their intervals are symmetric on the log scale
    (`references/meta-analysis-pipeline/scripts/check_ratio_ci_symmetry.py`).
-4. Every reference resolves in a registry (`citation-library-management`), and each claim in the
+4. Every reference is checked with `claim-evidence-integrity`'s `verify_refs.py` (it resolves each
+   identifier in a registry, compares the record with the entry and reads retraction and correction
+   notices), the library is kept clean with `citation-library-management`, and each claim in the
    text is supported (`claim-evidence-integrity`).
 
 AI assistance in screening or extraction is a suggestion for a human reviewer, logged as such;

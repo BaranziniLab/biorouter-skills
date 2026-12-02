@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "paperId": "abc",
+      "title": "Invented cohort study of synthetic markers",
+      "year": 2021,
+      "authors": [
+        {
+          "name": "A Ravenscroft"
+        },
+        {
+          "name": "B Idowu"
+        }
+      ]
+    }
+  ]
+}

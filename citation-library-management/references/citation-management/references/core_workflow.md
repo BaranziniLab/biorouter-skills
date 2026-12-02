@@ -327,9 +327,8 @@ python scripts/validate_citations.py references.bib \
 **Validation Checks** (see `references/citation_validation.md`):
 
 1. **DOI Verification**:
-   - With `--check-dois`, check registration through Crossref, then DataCite and resolver fallback
-   - Failed/rate-limited lookups remain `doi_unverified` warnings
-   - Compare title/authors/year manually; the script does not perform metadata matching
+   - Not done here. Run `claim-evidence-integrity`'s `verify_refs.py` (`--ids-only` with approval): it checks the DOI against Crossref, the doi.org handle registry, OpenAlex and PubMed, compares title and authors, and reads retraction and correction notices
+   - A failed lookup stays `UNVERIFIED` or `check_failed`, never passes
 
 2. **Required Fields**:
    - All required fields present for entry type
