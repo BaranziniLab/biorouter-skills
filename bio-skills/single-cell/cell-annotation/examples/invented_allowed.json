@@ -1,0 +1,7 @@
+{
+  "T cell": ["CD4 T cell", "CD8 T cell"],
+  "B cell": ["naive B cell", "memory B cell"],
+  "unassigned": [],
+  "possible doublet": [],
+  "low quality": []
+}

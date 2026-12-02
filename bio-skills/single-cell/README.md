@@ -19,12 +19,12 @@ Before reading an `.h5ad` or other HDF5 file you did not create, run the shared 
 | batch-integration | Integrate batches with Harmony, scVI/scANVI, Seurat, fastMNN, Scanorama, or BBKNN; method choice by design, over-correction diagnosis, and scIB scoring without metric gaming |
 | clustering | Graph-based clustering and dimensionality reduction; Leiden vs Louvain, sweeping and validating resolution, and why post-clustering marker p-values are not inference |
 | markers-annotation | Cluster marker detection and manual cell-type labeling; marker ranking vs pseudobulk condition DE, with the double-dipping caveat |
-| cell-annotation | Automated reference-based label transfer with CellTypist, SingleR, Azimuth, scANVI, scmap; rejection thresholds and novel-vs-artifact triage |
+| cell-annotation | Automated reference-based label transfer with CellTypist, SingleR, Azimuth, scANVI, scmap; rejection thresholds, novel-vs-artifact triage, and checked LLM-assisted hierarchical labelling |
 | reference-mapping | Embedding-based atlas mapping and label transfer (scArches, scANVI, Symphony, scPoli, popV) with out-of-distribution gating; moved from machine-learning |
 | cnv-inference | Infer large-scale CNVs from tumor scRNA-seq to separate malignant from normal cells and call subclones (inferCNV, copyKAT, Numbat, SCEVAN) |
 | differential-abundance | Test cell-type proportion/composition changes between conditions with Milo, scCODA, sccomp, propeller; compositional-simplex and replicate-unit caveats |
 | trajectory-inference | Pseudotime, fate probabilities, and RNA velocity with PAGA, Slingshot, Monocle3, Palantir, scVelo, CellRank 2; topology-first method choice and velocity validation |
-| cell-communication | Consensus-first ligand-receptor inference (LIANA) with CellPhoneDB, CellChat, NicheNet; every call is a co-expression proxy to validate orthogonally |
+| cell-communication | Consensus-first ligand-receptor inference (LIANA) with CellPhoneDB, CellChat, NicheNet; the three CellPhoneDB modes and microenvironments; every call is a co-expression proxy to validate orthogonally |
 | multimodal-integration | Classify multimodal tasks by anchor structure and pick a joint method (WNN, totalVI, MultiVI, MOFA+, GLUE, Seurat v5 bridge), denoising CITE-seq ADT background first |
 | lineage-tracing | Lineage trees and clonal dynamics from CRISPR scars, barcodes, or mtDNA with Cassiopeia, Startle, CoSpar; solver choice under homoplasy/dropout, state-vs-fate |
 | metabolite-communication | Metabolite-mediated communication by enzyme-to-sensor scoring (MEBOCOST), with scFEA/Compass/NeuronChat; a doubly-inferred, validation-required layer |

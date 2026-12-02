@@ -1,0 +1,5 @@
+hepatocyte
+cholangiocyte
+endothelial
+macrophage
+stellate

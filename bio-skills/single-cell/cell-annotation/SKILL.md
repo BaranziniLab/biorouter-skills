@@ -1,15 +1,15 @@
 ---
 name: single-cell-cell-annotation
 description: "Automated reference-based cell type annotation for single-cell RNA-seq using CellTypist, SingleR, Azimuth, scANVI, and scmap to transfer labels from a reference. Use when annotating cell types from a reference atlas or pretrained model, transferring labels onto a query, assessing prediction confidence and rejection, or triaging whether an unexpected cluster is a novel type versus a doublet, low-quality, or batch artifact. Embedding-based atlas mapping with out-of-distribution gating is single-cell/reference-mapping."
-license: MIT
+license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: CellTypist
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
-  origin: "third-party"
-  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  origin: "adapted"
+  credit: "Adapted from bioSkills by GPTomics (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -146,6 +146,27 @@ seurat_obj$azimuth_low_conf <- seurat_obj$predicted.celltype.l2.score < 0.7
 
 A hard universal probability cutoff is not principled across models - inspect the score distribution and calibrate per dataset.
 
+## LLM-assisted hierarchical labelling
+
+Written for Biorouter, following the two-level, batched design of the SpatialAgent annotation guide (Genentech, Inc., MIT). The model that reads the evidence is a hypothesis generator, not an annotator of record. Do the reasoning in the chat model itself: a script that opens its own model client sends data outside Biorouter's privacy tiers.
+
+1. **One evidence card per cluster**, all in one pass so labels stay consistent: cluster id, cell count, top markers ranked by effect size with the fraction of cells expressing them inside and outside the cluster (not p-values), the composition of the reference transfer with its median confidence, mean QC values and doublet score, batch purity, and for spatial data the region and centroid.
+2. **Level 1 picks a lineage from a closed list** built from Cell Ontology terms for the tissue, always including `unassigned`, `possible doublet` and `low quality`. Never force exactly one lineage, and never drop a lineage the tissue might hold without saying so.
+3. **Level 2 refines only inside the chosen lineage**, and only with subtype markers present in the data. Otherwise keep the lineage label.
+4. **Require a table back**: cluster, lineage, label, Cell Ontology id, markers cited, contradicting markers, confidence. Accept a label only by exact match to the allowed list, never by substring. Flag any label whose cited markers are not in that cluster's card (invented support) and list every disagreement with the reference transfer.
+5. **Choose the clustering resolution by label stability** across a sweep, not by a target number of clusters.
+6. **Ask twice** and report disagreements. Save the prompt, the model name and the raw answer in the run folder.
+7. **Cache by inputs**: key any cached answer by the input files, parameters and code version. A rule of "return the file if it exists" returns stale labels after the inputs change.
+
+`scripts/check_label_table.py` enforces points 2 to 4 on a table and a card file (invented examples in `examples/`):
+
+```bash
+python3 -I "$SKILL_DIR/scripts/check_label_table.py" --cards cards.json --labels labels.csv \
+    --allowed allowed.json --out label_check.json
+```
+
+`SKILL_DIR` is the absolute directory Biorouter lists for this skill. The script uses no network, writes only `--out`, and refuses to overwrite it. A pass means the table is consistent with its cards; it does not mean the labels are right, so confirm with markers (below) and expert review.
+
 ## Triage an unexpected cluster (before claiming novelty)
 
 **Goal:** Decide whether a poorly-mapped cluster is a novel type or an artifact.
@@ -207,3 +228,4 @@ DotPlot(seurat_obj, features = canonical, group.by = 'SingleR') + Seurat::Rotate
 - Xu et al. 2021, Mol Syst Biol 17(1):e9620 - scANVI semi-supervised annotation with calibrated uncertainty.
 - Kiselev, Yiu & Hemberg 2018, Nat Methods 15:359-362 - scmap projection with an explicit unassigned category.
 - Hou & Ji 2024, Nat Methods 21(8):1462-1465 - GPT-4 / GPTCelltype marker-based annotation and its hallucination/reproducibility caveats.
+- Genentech, Inc. SpatialAgent (MIT), commit 521ea0374451: the broad-then-specific batched labelling design behind the hierarchical protocol above, rewritten here.
