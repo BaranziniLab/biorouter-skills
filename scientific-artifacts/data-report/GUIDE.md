@@ -43,14 +43,14 @@ Block types and their `data`:
 
 | Type | Data | Notes |
 |---|---|---|
-| `trend-chart` | `chart_type` (line or bar), `labels`, `datasets` [{label, values, color?}], `y_label`, `title?` | Up to three series; the third line is dashed |
-| `strip-chart` | `rows` [{label, value, note?}], `max_value?`, `value_label?`, `color?` | Ranked or periodic bars |
+| `trend-chart` | `chart_type` (line or bar), `labels`, `datasets` [{label, values, color?, counts?}], `counts?`, `y_label`, `title?` | Up to three series; the third line is dashed |
+| `strip-chart` | `rows` [{label, value, note?}], `counts?`, `max_value?`, `value_label?`, `color?` | Ranked or periodic bars |
 | `heatmap` | `labels`, `series` [{week, values}], `max_value?`, `color?`, `counts?` | A grid with the number in each cell |
 | `correlation-matrix` | `variables`, `matrix` (square, -1 to 1) | Blue positive, vermilion negative |
-| `data-table` | `columns` [{key, header, align?, type?}], `rows` | A column of `type: sparkline` takes a list of numbers; a row may set `highlight` |
+| `data-table` | `columns` [{key, header, align?, type?, counts?, measure?}], `counts?`, `rows` | A column of `type: sparkline` takes a list of numbers; a row may set `highlight` |
 | `narrative` | `content`, `style` (body, aside or flyout) | `**bold**` only; an `aside` after a chart sits beside it |
 
-Put `"counts": true` on a block whose values are counts, so the small-cell rule applies to them. Text is escaped: write plain text, not HTML.
+Put `"counts": true` in the block's `data` (a `trend-chart`, `strip-chart`, `heatmap` or `data-table`) when its values are counts, so the small-cell rule applies to every value in it. A `trend-chart` dataset or a `data-table` column may carry its own `counts` flag instead, and a table column keyed `n` or `count` is always checked. A count must be a number: a count given as text is refused. A whole number with nine or more digits in a table cell or KPI value is refused as a possible identifier; set `"measure": true` on a table column that really holds such a measure. Text is escaped: write plain text, not HTML.
 
 Compose each section as chart, aside, table, aside. Use flyouts rarely, for a method note or an action.
 

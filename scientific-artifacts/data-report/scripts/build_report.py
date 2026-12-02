@@ -35,6 +35,7 @@ DATE_PATTERNS = [
     re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b"),
     re.compile(r"\b\d{1,2}\.\d{1,2}\.\d{4}\b"),
     re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?,? \d{4}\b", re.I),
+    re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?(?: of)? (?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,? \d{4}\b", re.I),
 ]
 IDENTIFIER_PATTERNS = [
     (re.compile(r"\b\d{3}-\d{2}-\d{4}\b"), "a social security number shape"),
@@ -106,8 +107,17 @@ def check_text(ctx, where, s, allow_dates=False):
 
 
 def check_count(ctx, where, v):
+    if ctx.patient_level and v is not None and not is_num(v):
+        ctx.err(where, "a count must be a number, not text; a text count would skip the small-cell check")
+        return
     if ctx.patient_level and is_num(v) and 0 < v < ctx.min_cell:
         ctx.err(where, f"count {num(v)} is below the small-cell minimum {ctx.min_cell}; suppress or merge it")
+
+
+def check_numeric_cell(ctx, where, v):
+    """A bare number shaped like an identifier (nine or more integer digits) is refused."""
+    if ctx.patient_level and is_num(v) and v == int(v) and len(str(abs(int(v)))) >= 9:
+        ctx.err(where, "a number with nine or more digits may be an identifier; remove it or mark the column \"measure\": true")
 
 
 def need(ctx, where, d, key, typ):
@@ -185,7 +195,7 @@ def trend_chart(ctx, where, d):
             ctx.err(w2, "'label' is required")
         if vals and len(vals) != len(labels):
             ctx.err(w2, f"{len(vals)} values for {len(labels)} labels")
-        if isinstance(s, dict) and s.get("counts"):
+        if isinstance(s, dict) and (s.get("counts") or d.get("counts")):
             for j, v in enumerate(vals):
                 check_count(ctx, f"{w2}.values[{j}]", v)
         col = COLOURS.get(s.get("color", ["primary", "secondary", "tertiary"][i]), None) if isinstance(s, dict) else None
@@ -372,9 +382,12 @@ def data_table(ctx, where, d):
                 vals = numlist(ctx, w2, v, 2, 60)
                 tds.append(f"<td>{spark(vals, COLOURS['primary']) if vals else ''}</td>")
                 continue
+            is_count_col = c["key"] in COUNT_KEYS or c.get("counts") or d.get("counts")
+            if is_count_col and v is not None:
+                check_count(ctx, w2, v)
             if is_num(v):
-                if c["key"] in COUNT_KEYS or c.get("counts"):
-                    check_count(ctx, w2, v)
+                if not c.get("measure"):
+                    check_numeric_cell(ctx, w2, v)
                 tds.append(f'<td class="num">{esc(num(v))}</td>')
             else:
                 check_text(ctx, w2, "" if v is None else v)
@@ -467,6 +480,8 @@ def validate_and_render(data, min_cell=11):
         check_text(ctx, w + ".source", source or "")
         if "n" in k:
             check_count(ctx, w + ".n", k["n"])
+        if is_num(k["value"]):
+            check_numeric_cell(ctx, w + ".value", k["value"])
         status = k.get("status")
         if status not in (None, "red", "amber", "green"):
             ctx.err(w, "'status' must be red, amber or green")
@@ -626,6 +641,24 @@ def self_test():
     expect("two charts back to back refused", lambda d: d["sections"][0]["blocks"].insert(1, copy.deepcopy(d["sections"][0]["blocks"][0])), False, "back to back")
     expect("nan refused", lambda d: d["sections"][0]["blocks"][0]["data"]["datasets"][0]["values"].__setitem__(0, float("nan")), False, "finite")
     expect("value count mismatch refused", lambda d: d["sections"][0]["blocks"][0]["data"]["datasets"][0].update(values=[1, 2]), False, "values for")
+    def tbl(d):
+        return d["sections"][0]["blocks"][2]["data"]
+
+    def trend(d):
+        return d["sections"][0]["blocks"][0]["data"]
+    expect("trend block-level counts refused", lambda d: trend(d).update(counts=True, datasets=[{"label": "W", "values": [40, 3, 33, 31]}]), False, "small-cell")
+    expect("trend dataset-level counts refused", lambda d: trend(d).update(datasets=[{"label": "W", "counts": True, "values": [40, 3, 33, 31]}]), False, "small-cell")
+    expect("trend small value without counts flag builds", lambda d: trend(d).update(datasets=[{"label": "W", "values": [40, 3, 33, 31]}]), True)
+    expect("table block-level counts refused", lambda d: (tbl(d).update(counts=True), tbl(d)["rows"][0].update(w=3)), False, "small-cell")
+    expect("table column-level counts refused", lambda d: (tbl(d)["columns"][1].update(counts=True), tbl(d)["rows"][0].update(w=3)), False, "small-cell")
+    expect("day-first date in subtitle refused", lambda d: d["meta"].update(subtitle="Seen on 15 January 2026"), False, "full date")
+    expect("day-first short date in kpi refused", lambda d: d["kpis"][0].update(context="seen 03 Jan 2026"), False, "full date")
+    expect("day-first date with of refused", lambda d: d["meta"].update(subtitle="the 3rd of March 2026"), False, "full date")
+    expect("numeric identifier in table refused", lambda d: tbl(d)["rows"][0].update(w=123456789012), False, "identifier")
+    expect("numeric identifier in kpi refused", lambda d: d["kpis"][0].update(value=123456789012), False, "identifier")
+    expect("measure column may hold a large number", lambda d: (tbl(d)["columns"][1].update(measure=True), tbl(d)["rows"][0].update(w=123456789012)), True)
+    expect("string count in count column refused", lambda d: tbl(d)["rows"][0].update(n="3"), False, "must be a number")
+    expect("string kpi n refused", lambda d: d["kpis"][0].update(n="3"), False, "must be a number")
     print("self-test:", "FAILED" if fails else "all passed")
     return 1 if fails else 0
 
