@@ -350,7 +350,7 @@
         {
           "version": "1.2.0",
           "date": "2026-12-01",
-          "note": "Stage 3 now calls scientific-problem-selection for the idea slate, selection and rival hypotheses; the routing table names it.; One routing table with one owner per stage; goal and done criterion; checkpoints with decision provenance; untrusted-text and transmission rule; delegation tiering; refreshed data-access table; long-run discipline, decision log and closing references. Origin changes from in-house to adapted."
+          "note": "Stage 3 now calls scientific-problem-selection for the idea slate, selection and rival hypotheses; the routing table names it; One routing table with one owner per stage; goal and done criterion; checkpoints with decision provenance; untrusted-text and transmission rule; delegation tiering; refreshed data-access table; long-run discipline, decision log and closing references. Origin changes from in-house to adapted."
         }
       ],
       "contributors": [
@@ -373,16 +373,15 @@
       "job": "research.empirical-analysis-stage-routing",
       "summary": "Stage-gated empirical research workflow with a routing row per passport stage, resume from file evidence, a specification tracker with a triage order, a question-type to design map and an optional intake interview.",
       "keywords": [
-        "empirical-research-router",
-        "empirical",
-        "research",
-        "causal",
-        "inference",
+        "empirical-research",
         "econometrics",
-        "reproducibility",
-        "design",
-        "register",
+        "causal-inference",
+        "identification",
+        "data-audit",
+        "robustness",
         "replication",
+        "reporting",
+        "research-design",
         "routing",
         "passport",
         "stage",
@@ -1763,18 +1762,15 @@
       "job": "evaluation.empirical-agent-benchmarks",
       "summary": "Known-answer benchmark tasks with generators, a scorer and paired statistics for testing and comparing empirical-analysis agents and skills.",
       "keywords": [
-        "empirical-benchmark-harness",
         "benchmark",
-        "eval",
+        "known-answer",
+        "empirical-analysis",
+        "agent-evaluation",
+        "weak-instruments",
+        "bad-controls",
+        "reproducibility",
         "grader",
-        "paired-statistics",
-        "weak",
-        "iv",
-        "rdd",
-        "did",
-        "bad",
-        "controls",
-        "apache"
+        "paired-statistics"
       ],
       "invocation": "user",
       "distinct_from": [
@@ -7345,20 +7341,20 @@
       "job": "econometrics.panels-event-studies-and-regression-inference",
       "summary": "Plans applied econometrics in Python, R, or Stata: panels, IV, staggered DiD and event studies, Bayesian quasi-experiments, tables, review checklist, and EDGAR data.",
       "keywords": [
-        "econometrics-toolkit",
+        "econometrics",
+        "panel-data",
+        "fixed-effects",
+        "instrumental-variables",
+        "difference-in-differences",
+        "regression-discontinuity",
+        "clustering",
         "stata",
         "r",
         "python",
-        "panels",
-        "fixed",
-        "effects",
-        "iv",
-        "did",
+        "replication-tables",
         "event-study",
-        "rdd",
         "pyfixest",
-        "causalpy",
-        "apache"
+        "causalpy"
       ],
       "invocation": "user",
       "distinct_from": [
@@ -7660,7 +7656,7 @@
         {
           "version": "1.2.0",
           "date": "2026-12-01",
-          "note": "LICENSE-UPSTREAM now carries the K-Dense repository MIT notice and states the licence K-Dense gives each adapted skill; guides for pyfixest, event studies in R, CausalPy, exhibits, review, Stata correctness, panels and functional forms, decompositions, EDGAR and the series card; the statsmodels guide is now a pointer to statistical-modeling-bayes; three tested scripts"
+          "note": "guides for pyfixest, event studies in R, CausalPy, exhibits, review, Stata correctness, panels and functional forms, decompositions, EDGAR and the series card; the statsmodels guide is now a pointer to statistical-modeling-bayes; three tested scripts"
         }
       ],
       "work_package": "W47",
@@ -8733,7 +8729,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "SKILL.md is written for Biorouter; edited: references/astropy.md, references/sympy.md and references/uncertainty-and-units.md; 3 files renamed from their source names. Of 9547 lines taken from its sources, 9500 are kept unchanged and 47 changed; 85 lines are written for Biorouter.",
+        "changes": "SKILL.md is written for Biorouter; edited: references/astropy.md, references/sympy.md and references/uncertainty-and-units.md; 3 files renamed from their source names. Of 9547 lines taken from its sources, 9500 are kept unchanged and 47 changed; 85 lines are written for Biorouter. Version 1.1.1 edits references/uncertainty-and-units/scripts/_common.py (exponent validation) and references/uncertainty-and-units.md (the rule, stated, with the sqrt alternative); the counts above are as of 1.1.0.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT AND BSD-3-Clause",
@@ -12010,7 +12006,7 @@
         {
           "version": "1.1.1",
           "date": "2026-12-01",
-          "note": "routes now name the active skills (chemoinformatics and claim-evidence-integrity) instead of merged ids; sends citation checks to claim-evidence-integrity, which replaced citation-temporal-integrity"
+          "note": "routes now name the active skills (chemoinformatics and claim-evidence-integrity) instead of merged ids, so citation checks go to claim-evidence-integrity, which replaced citation-temporal-integrity"
         }
       ],
       "contributors": [
@@ -18699,7 +18695,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Edited: analyze-stats/SKILL.md, calc-sample-size/SKILL.md, make-figures/SKILL.md and subgroup-analysis/SKILL.md. Of 24734 lines taken from its sources, 24734 are kept unchanged and 0 changed; 6 lines are written for Biorouter.",
+        "changes": "Edited: analyze-stats/SKILL.md, calc-sample-size/SKILL.md and make-figures/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.1.1 removes make-figures/scripts/generate_image.py and every step that called it, and edits make-figures/SKILL.md, 13 of its reference files and five of its scripts (template downloads and exemplar extraction go to the project folder, PRISMA official and adapted templates are told apart, pointers to unshipped files are repaired), analyze-stats/SKILL.md and calc-sample-size/SKILL.md (sibling-skill note, de-identification route, pointers to unshipped scripts) and four calc-sample-size references (pointers to an unshipped design guide); the calc-sample-size and power-and-sample-size descriptions and a scope section record the three-way boundary with experimental-design/power-analysis; subgroup-analysis/SKILL.md points data-adaptive heterogeneity to causal-heterogeneity-policy-learning; and analyze-stats/references/analysis_guides/health_economic_evaluation.md is replaced by a pointer, written for Biorouter, to the health-economic-evaluation skill.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -19042,7 +19038,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.2.0: acmg-classification takes in the former variant-calling/clinical-interpretation: the ClinVar review-status, grpmax filtering allele frequency and reanalysis sections (references/clinvar-leads-and-reanalysis.md) and the triage example (examples/clinical_filter.py) are carried over as written, and references/framework-choice-and-oncogenicity.md, a section of SKILL.md and an end-to-end report script in usage-guide.md are written for Biorouter; research and review support only.",
+        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.2.0: gnomad-frequencies/SKILL.md and examples/gnomad_query.py report an absent frequency as None and separate source 'absent' from 'no_faf95'; dbsnp-queries/SKILL.md and examples/dbsnp_lookup.py carry the complete RefSeq chromosome map; acmg-classification takes in the former variant-calling/clinical-interpretation: the ClinVar review-status, grpmax filtering allele frequency and reanalysis sections (references/clinvar-leads-and-reanalysis.md) and the triage example (examples/clinical_filter.py) are carried over as written, and references/framework-choice-and-oncogenicity.md, a section of SKILL.md and an end-to-end report script in usage-guide.md are written for Biorouter; research and review support only.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -21230,7 +21226,7 @@
         ],
         "references": [],
         "refused_sources": [],
-        "changes": "Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: biomart-queries/SKILL.md, geo-data/SKILL.md and sra-data/SKILL.md. Of 9146 lines taken from its sources, 9146 are kept unchanged and 0 changed; 32 lines are written for Biorouter. Maintenance edits of 2026-12-01, written by the Baranzini Lab: the front matter licence of open-literature-discovery is corrected to Apache-2.0.",
+        "changes": "Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: batch-downloads/SKILL.md, batch-downloads/examples/batch_by_ids.py, batch-downloads/examples/batch_fasta.py and 27 more files. Of 9107 lines taken from its sources, 9099 are kept unchanged and 8 changed; 171 lines are written for Biorouter. Version 1.1.1: the Entrez examples of entrez-search, entrez-fetch, entrez-link, batch-downloads, geo-data and sra-data (SKILL.md, usage-guide.md and examples) read the contact email and API key from the environment instead of placeholders; entrez-search/SKILL.md corrects the ESearch row cap; geo-data/SKILL.md and geo-data/examples/search_geo.py fix the series matrix parser and check the accession; interaction-databases/SKILL.md corrects the Reactome licence row; README.md adds an NCBI contact note; ontology-term-resolution/SKILL.md has a shorter description and new Version Compatibility and Related Skills sections; open-literature-discovery/SKILL.md sends citation checks to claim-evidence-integrity, and its front matter licence is corrected to Apache-2.0.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -21462,7 +21458,7 @@
         {
           "version": "1.1.1",
           "date": "2026-12-01",
-          "note": "Biorouter fixes: Entrez examples read NCBI_EMAIL and NCBI_API_KEY from the environment instead of placeholder values; entrez-search no longer claims 100,000 UIDs per page; geo-data series matrix parser keeps every repeated characteristics row, imports urllib.request and validates the accession; interaction-databases Reactome licence row corrected to CC0 1.0; open-literature-discovery points at claim-evidence-integrity; open-literature-discovery routes to claim-evidence-integrity instead of the merged citation-temporal-integrity; ontology-term-resolution has a shorter description and new Version Compatibility and Related Skills sections; open-literature-discovery sends citation checks to claim-evidence-integrity; Licence field of the open-literature-discovery component corrected to Apache-2.0, the licence of a Biorouter original."
+          "note": "Biorouter fixes: Entrez examples read NCBI_EMAIL and NCBI_API_KEY from the environment instead of placeholder values; entrez-search no longer claims 100,000 UIDs per page; geo-data series matrix parser keeps every repeated characteristics row, imports urllib.request and validates the accession; interaction-databases Reactome licence row corrected to CC0 1.0; open-literature-discovery sends citation checks to claim-evidence-integrity, which replaced citation-temporal-integrity, and its licence field is corrected to Apache-2.0, the licence of a Biorouter original; ontology-term-resolution has a shorter description and new Version Compatibility and Related Skills sections"
         }
       ],
       "contributors": [
@@ -21809,7 +21805,7 @@
         {
           "version": "1.2.0",
           "date": "2026-12-01",
-          "note": "Licence field of the pydeseq2 component corrected to Apache-2.0, the licence of a Biorouter original.; pydeseq2 is rewritten from K-Dense pydeseq2 (MIT) and states that PyDESeq2 has no LRT; boundaries to multiple-testing, volcano-and-ma-plots and temporal-clustering"
+          "note": "pydeseq2 is rewritten from K-Dense pydeseq2 (MIT) and states that PyDESeq2 has no LRT; boundaries to multiple-testing, volcano-and-ma-plots and temporal-clustering"
         }
       ],
       "contributors": [
@@ -22373,7 +22369,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Edited: modification-visualization/SKILL.md and modification-visualization/usage-guide.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: m6a-clip moved in from clip-seq (as epitranscriptomics-m6a-clip) with a scope section that records the boundary to m6a-peak-calling, m6a-differential, m6anet-analysis and the clip-seq bundle.",
+        "changes": "Edited: modification-visualization/SKILL.md and modification-visualization/usage-guide.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 edits m6a-peak-calling/SKILL.md and m6a-peak-calling/usage-guide.md to name the shipped clip-seq/clip-peak-calling and epitranscriptomics/m6a-clip components, and m6a-clip moved in from clip-seq (as epitranscriptomics-m6a-clip) with a scope section that records the boundary to m6a-peak-calling, m6a-differential, m6anet-analysis and the clip-seq bundle.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -22480,7 +22476,7 @@
         {
           "version": "1.2.0",
           "date": "2026-12-01",
-          "note": "m6a-peak-calling routes single-nucleotide CLIP work to clip-seq/clip-peak-calling and clip-seq/m6a-clip instead of a missing component; m6a-clip moves in from clip-seq"
+          "note": "m6a-peak-calling routes single-nucleotide CLIP work to clip-seq/clip-peak-calling and epitranscriptomics/m6a-clip instead of a missing component; m6a-clip moves in from clip-seq"
         }
       ],
       "contributors": [
@@ -22913,7 +22909,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Version 1.1.0 is packaging only: front matter rewritten for Biorouter. Version 1.2.0 adds the immune-deconvolution component, written for Biorouter, and a row for it in README.md; the five other components are unchanged apart from their version.",
+        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.2.0: counts-ingest takes in the rna-quantification tximport-workflow (references/tximport-workflow.md, examples/create_tx2gene.R and tximport_deseq2.R) and normalization takes in count-matrix-qc (references/count-matrix-qc.md, examples/qc_analysis.py and qc_report.R); both folded files are kept as written, and a scope paragraph in each SKILL.md is written for Biorouter. It also adds the immune-deconvolution component, written for Biorouter, and a row for it in README.md.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -25753,7 +25749,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Written for Biorouter: prediction-explanation/references/model-explainability-shap.md and the redirect stub in causal-ml-dml/SKILL.md; edited: prediction-explanation/SKILL.md and prediction-explanation/references/model-explainability-shap.md (its related-skills line). Of 1640 lines taken from its sources, 1640 are kept unchanged and 0 changed.",
+        "changes": "Written for Biorouter: prediction-explanation/references/model-explainability-shap.md; edited: prediction-explanation/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 retires causal-ml-dml into causal-heterogeneity-policy-learning, so its folder holds only the redirect stub, written for Biorouter; edits the related-skills line of prediction-explanation/references/model-explainability-shap.md; and moves atlas-mapping to single-cell/reference-mapping (folder removed, row kept as superseded, name never reused); README updated.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -25927,7 +25923,7 @@
         {
           "version": "1.2.0",
           "date": "2026-12-01",
-          "note": "Licence field of the causal-ml-dml component corrected to Apache-2.0, the licence of a Biorouter original.; causal-ml-dml is retired into causal-heterogeneity-policy-learning and its folder holds only the redirect stub; atlas-mapping moves to single-cell/reference-mapping and keeps its row as superseded"
+          "note": "causal-ml-dml is retired into causal-heterogeneity-policy-learning and its folder holds only the redirect stub; atlas-mapping moves to single-cell/reference-mapping and keeps its row as superseded"
         }
       ],
       "contributors": [
@@ -29040,7 +29036,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Edited: figure-export/SKILL.md, figure-export/usage-guide.md, jupyter-reports/SKILL.md and 3 more files. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: figure-export is retired: its row stays as superseded_by python-visualization (folder removed, name never reused) and the export checks that python-visualization lacked are written into figure-qa/references/export-production-checks.md.",
+        "changes": "Edited: figure-export/SKILL.md, figure-export/usage-guide.md, jupyter-reports/SKILL.md and 3 more files. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 edits jupyter-notebook/SKILL.md, jupyter-notebook/references/notebook-structure.md, jupyter-notebook/scripts/new_notebook.py and both jupyter-notebook templates (skill directory path, project output folder, nbformat 4.5 cell ids, pinned installs, research examples); 75 of that component's 480 lines are now written for Biorouter, so it is recorded as adapted. The front matter licence of marimo-notebook, jupyter-to-marimo and jupyter-notebook is corrected to Apache-2.0, the licence of their sources. figure-export is retired: its row stays as superseded_by python-visualization (folder removed, name never reused) and the export checks that python-visualization lacked are written into figure-qa/references/export-production-checks.md.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -29175,7 +29171,7 @@
         {
           "version": "1.2.0",
           "date": "2026-12-01",
-          "note": "jupyter-notebook finds its helper through the skill directory instead of a Codex install path, writes notebooks to the project folder and refuses the skill folder, gives every cell an nbformat 4.5 id, pins its optional Jupyter installs and uses research examples; Licence field of the marimo-notebook, jupyter-to-marimo and jupyter-notebook components corrected to Apache-2.0, the licence of their sources.; figure-export is retired with a redirect to python-visualization; its production-desk checks are in figure-qa"
+          "note": "jupyter-notebook finds its helper through the skill directory instead of a Codex install path, writes notebooks to the project folder and refuses the skill folder, gives every cell an nbformat 4.5 id, pins its optional Jupyter installs and uses research examples; Licence field of the marimo-notebook, jupyter-to-marimo and jupyter-notebook components corrected to Apache-2.0, the licence of their sources; figure-export is retired with a redirect to python-visualization; its production-desk checks are in figure-qa"
         }
       ],
       "contributors": [
@@ -30592,7 +30588,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation.",
+        "changes": "Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of the 15 components the bundle had at 1.1.0; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -30852,7 +30848,7 @@
         {
           "version": "1.2.0",
           "date": "2026-12-01",
-          "note": "Adds a shared HDF5 guard that refuses external links, external storage and virtual datasets before an untrusted .h5ad is read; README no longer advertises the removed single-cell ATAC and Perturb-seq components.; reference-mapping moves in from machine-learning, with its split from cell-annotation"
+          "note": "Adds a shared HDF5 guard that refuses external links, external storage and virtual datasets before an untrusted .h5ad is read; README no longer advertises the removed single-cell ATAC and Perturb-seq components; reference-mapping moves in from machine-learning, with its split from cell-annotation"
         }
       ],
       "contributors": [
@@ -31466,7 +31462,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Written for Biorouter: protein-language-models/SKILL.md and protein-language-models/usage-guide.md. Of 3012 lines taken from its sources, 3012 are kept unchanged and 0 changed; 28 lines are written for Biorouter. Maintenance edits of 2026-12-01, written by the Baranzini Lab: protein-language-models/SKILL.md and protein-language-models/usage-guide.md are rewritten and protein-language-models/examples/plm_scoring_utils.py is added; the written-for-Biorouter count above predates them, and the component front matter licence is corrected to Apache-2.0.",
+        "changes": "Written for Biorouter: protein-language-models/SKILL.md, protein-language-models/examples/plm_scoring_utils.py and protein-language-models/usage-guide.md. Of 3013 lines taken from its sources, 3013 are kept unchanged and 0 changed; 214 lines are written for Biorouter. Version 1.2.0 rewrites protein-language-models/SKILL.md and usage-guide.md (residue offset, pooling, masked-marginal scoring, calibration, memory sizing; Related skills link the shipped modern-structure-prediction and alphafold-predictions components), adds protein-language-models/examples/plm_scoring_utils.py, and corrects the component's front matter licence to Apache-2.0.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -37073,7 +37069,7 @@
             "reason": "CC BY-NC-SA 4.0 does not allow adaptation here, so nothing was taken"
           }
         ],
-        "changes": "K-Dense-AI/scientific-agent-skills: renamed from scientific-writing; frontmatter rewritten for Biorouter; text kept. timholy/claude_config: write-methods copied as a reference; slash commands of skills not shipped here removed. Version 1.1.0 adds the story and structure track: eleven references under references/story-and-structure/ and assets/paper_context_template.md, written for Biorouter in new wording from ideas in nature-skills, the AI Research Skills Library and AI4S Skills, plus a section in SKILL.md saying when to load each. The existing sections, scripts and references are unchanged.",
+        "changes": "K-Dense-AI/scientific-agent-skills: renamed from scientific-writing; frontmatter rewritten for Biorouter; text kept. timholy/claude_config: write-methods copied as a reference; slash commands of skills not shipped here removed. Version 1.1.0 edits SKILL.md, the eight bundled scripts and seven reference and asset files so that the scripts run as python3 -I from the installed skill folder: each script loads its helpers from its own folder, and the docs call the scripts by absolute path. It also adds the story and structure track: eleven references under references/story-and-structure/ and assets/paper_context_template.md, written for Biorouter in new wording from ideas in nature-skills, the AI Research Skills Library and AI4S Skills, plus a section in SKILL.md saying when to load each.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -39784,7 +39780,7 @@
         },
         {
           "id": "pharmacometrics-pkpd",
-          "boundary": "bench-assay-analysis fits concentration-response potency, synergy and enzyme kinetics from assay data (OD-21); pharmacometrics-pkpd analyses exposure from concentrations measured in time"
+          "boundary": "bench-assay-analysis fits concentration-response potency, synergy and enzyme kinetics from assay data (OD-21); pharmacometrics-pkpd analyses exposure from concentrations measured in time, and PK NCA stays there"
         }
       ],
       "source": {
