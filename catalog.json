@@ -63280,10 +63280,6 @@
           "boundary": "audio-transcription turns a recording into a checked transcript with timestamps; research-meeting-notes starts from that text and writes minutes, and never touches audio"
         },
         {
-          "id": "calendar-scheduling",
-          "boundary": "calendar-scheduling reads calendars, proposes times and briefs an upcoming event, and never books; research-meeting-notes records what was decided in a past meeting and never reads a calendar"
-        },
-        {
           "id": "qualitative-thematic-analysis",
           "boundary": "qualitative-thematic-analysis codes research interviews as data and builds themes; research-meeting-notes records what a working meeting decided and who does what"
         },

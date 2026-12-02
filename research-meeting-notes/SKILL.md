@@ -77,7 +77,7 @@ A prep note or a carried-forward list needs the earlier minutes. Use an exact se
 
 Open action items from earlier minutes are "open at that meeting". Their present status is unknown until the person or the new transcript says otherwise, and you never mark one done on your own.
 
-A **prep note for the next meeting** lists the carried-over actions by owner, open questions, unresolved disagreements, and agenda items the person proposes. It takes nothing from a calendar. For the time, place and invitees of the next meeting, hand over to `calendar-scheduling`.
+A **prep note for the next meeting** lists the carried-over actions by owner, open questions, unresolved disagreements, and agenda items the person proposes. It takes nothing from a calendar. Ask the person to supply the time, place and invitees if those details belong in the note.
 
 ## Follow-up emails
 
@@ -88,7 +88,7 @@ When the person wants a follow-up email, write a draft for each recipient they n
 | Need | Use |
 |---|---|
 | A recording and no transcript yet | `audio-transcription` makes the transcript, with timestamps, on this computer. This skill starts from the text and never touches audio. |
-| Finding a time, checking a calendar, a brief for an event | `calendar-scheduling` reads calendars and proposes times and never books. This skill reads what was said and never reads a calendar. |
+| Finding a time, checking a calendar, a brief for an event | Use a connected calendar tool or ask the person for the details. This skill reads what was said and never reads a calendar. |
 | Interviews coded as research data | `qualitative-thematic-analysis` codes interviews and builds themes. This skill records what a working meeting decided. |
 | Counting or measuring text across many documents | `social-science-text-as-data` |
 | Removing identifiers before sharing | `phi-deidentification`, `clinical-text-deidentification` |
