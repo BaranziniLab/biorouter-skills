@@ -1,0 +1,50 @@
+# R CMD check for an R package. Written for Biorouter.
+# Actions pinned to commit SHAs resolved 2026-12-02 (r-lib/actions: the commit the v2 tag pointed to).
+# Re-resolve before use:  gh api repos/r-lib/actions/commits/v2 --jq .sha
+name: R-CMD-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ${{ matrix.config.os }}
+    timeout-minutes: 60
+    name: ${{ matrix.config.os }} (R ${{ matrix.config.r }})
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - {os: ubuntu-latest, r: release}
+          - {os: ubuntu-latest, r: oldrel-1}
+          - {os: macos-latest, r: release}
+          - {os: windows-latest, r: release}
+    env:
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05  # v2
+        with:
+          r-version: ${{ matrix.config.r }}
+          use-public-rspm: true
+      # Installs the dependencies named in DESCRIPTION with pak and caches them.
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05  # v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+      - uses: r-lib/actions/check-r-package@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05  # v2
+        with:
+          upload-snapshots: true
+          error-on: '"warning"'

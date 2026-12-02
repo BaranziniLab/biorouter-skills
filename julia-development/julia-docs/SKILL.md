@@ -1,13 +1,14 @@
 ---
 name: julia-docs
 description: "Read Julia documentation from the command line with `jldocs`, at the exact versions a project uses - the Julia manual, docstrings of Base, the standard libraries and the project's packages, their names, and where their methods are defined. Use before searching the web for anything about a Julia function, type, macro, module or package, when writing or fixing Julia code, or when a Julia name's behaviour, keyword arguments or exports are in doubt."
-license: Apache-2.0 AND MIT
+license: MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: "adapted"
+  version: "1.1.1"
+  origin: "third-party"
   upstream: "JuliaLang/DocBrowser.jl/skills/julia-docs@0146653c42f926e309c4b1739479ad54fc0f9694"
-  upstream_licence: "MIT"
+  credit: "From DocBrowser.jl by Ian Butterworth, Kristoffer Carlsson and contributors (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from JuliaLang/DocBrowser.jl (skills/julia-docs, commit 0146653c42f9), MIT. Changes: frontmatter rewritten for Biorouter; maintenance edit of 2026-12-01 by the Baranzini Lab: a version note for Pkg.Apps. See LICENSE-UPSTREAM. -->

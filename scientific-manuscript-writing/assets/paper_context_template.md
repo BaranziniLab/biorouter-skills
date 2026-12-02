@@ -3,7 +3,7 @@
 
 Fill this in with the author's own words. Leave a field as `UNRESOLVED` rather than guessing.
 Nothing here is evidence: numbers, citations and results come from the evidence record
-(`source_manifest.json`, `claims.csv`, `consistency_manifest.json`).
+(`source_manifest.json`, `claims_ledger.tsv`, `consistency_manifest.json`).
 
 ## Basics
 

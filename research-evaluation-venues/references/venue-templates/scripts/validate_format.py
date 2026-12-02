@@ -9,7 +9,7 @@ Examples:
     python scripts/validate_format.py --file paper.pdf --venue icml-2026 \
         --content-pages 8
     python scripts/validate_format.py --file proposal.pdf --max-pages 15 \
-        --content-pages 15 --source-url https://www.nsf.gov/policies/pappg
+        --content-pages 8 --source-url https://example.org/call
 """
 
 from __future__ import annotations
@@ -43,21 +43,6 @@ PRESETS = {
         "max_content_pages": 8,
         "excluded": "cited references only",
         "source": "https://cvpr.thecvf.com/Conferences/2026/AuthorGuidelines",
-        "checked": "2026-10-01",
-    },
-    "nsf-standard": {
-        "max_content_pages": 15,
-        "excluded": "all separately uploaded proposal components",
-        "source": "https://www.nsf.gov/policies/pappg",
-        "checked": "2026-10-01",
-    },
-    "nih-r01": {
-        "max_content_pages": 12,
-        "excluded": "all attachments outside the Research Strategy",
-        "source": (
-            "https://grants.nih.gov/grants-process/write-application/"
-            "how-to-apply-application-guide/page-limits"
-        ),
         "checked": "2026-10-01",
     },
 }

@@ -43,6 +43,9 @@ search EQUATOR for a current extension [SW-S06].
 
 ## Selector
 
+This is the one reporting-guideline catalog for the manuscript skills (23 guidelines and
+metadata standards, lower-case ids, older ids kept as aliases). `manuscript-peer-review` reads it through this script, so there is no second copy to drift.
+`replication-package-audit` still keeps its own bundled checklists and does not read this catalog yet.
 Use the offline registry:
 
 ```bash
@@ -50,6 +53,7 @@ python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" select --study-de
 python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" select --study-design randomized_trial --protocol
 python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" select --study-design diagnostic_accuracy --ai
 python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" select --study-design prediction_model --ai --llm
+python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" profile study_profile.json --coverage item_coverage.csv
 ```
 
 The result is a candidate set. A human must confirm:

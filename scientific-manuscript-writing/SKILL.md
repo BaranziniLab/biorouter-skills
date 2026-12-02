@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Requires Python 3.11+ only for optional dependency-free local CLIs; core guidance is platform-neutral. Bundled tools are offline and require no API keys."
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/scientific-writing@ec59a29a03d5c40f73ab40878df04860bc00e876"
   upstream_version: "2.3"
@@ -13,7 +13,7 @@ metadata:
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5), MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; a methods write-up reference added from timholy/claude_config; in 1.1.0, the vendor self-citation section is removed and the scripts are run as python3 -I by absolute installed path in this file, the guides and the scripts. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5), MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; a methods write-up reference added from timholy/claude_config; in 1.1.0, the vendor self-citation section is removed and the scripts are run as python3 -I by absolute installed path in this file, the guides and the scripts. In 1.1.1, claim and reference checking moves to claim-evidence-integrity, the reporting-guideline catalog is merged into one file, the Revision and peer review section becomes pointers, and section-craft, AI-use disclosure and funding notes are added. See LICENSE-UPSTREAM. -->
 
 # Scientific Writing
 
@@ -126,6 +126,9 @@ python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" select \
   --study-design randomized_trial
 ```
 
+This is the one reporting-guideline catalog for the manuscript skills.
+`manuscript-peer-review` reads it for referee work; `replication-package-audit` keeps its own
+checklists for now and does not read it yet. Ids are lower case; the older upper-case ids still resolve as aliases.
 Current major routes rechecked on 2026-10-01 include CONSORT 2025, SPIRIT 2025,
 PRISMA 2020, STROBE, STARD and STARD-AI, TRIPOD+AI, CARE, ARRIVE 2.0, SQUIRE 2.0,
 and CHEERS 2022 [SW-S06–SW-S18].
@@ -137,22 +140,24 @@ acceptance. See `references/reporting_guidelines.md`.
 
 Assign:
 
-- `E` IDs to sources in `source_manifest.json`;
-- `C` IDs to claims in `claims.csv`;
+- `E` IDs to sources in `source_manifest.json`, and use the same IDs as the citation keys
+  in `refs.bib`;
+- `C` IDs to claims in `claims_ledger.tsv`, the ledger of the `claim-evidence-integrity`
+  skill, which is the one evidence auditor (one row per claim and source; a second source
+  for `C001` gets the id `C001b`);
 - `N`, `M`, `O`, and `R` IDs to numeric facts, methods, outcomes, and results in
   `consistency_manifest.json`.
 
-Store a hash of claim text in CSV rather than raw claim text. Use one claim per
-physical Markdown line; the hash binds the entire line after removing claim/evidence
-markers and collapsing whitespace. During drafting, append:
+The ledger holds each claim restated in public words, never the manuscript sentence. Use
+one claim per physical Markdown line. During drafting, append:
 
 ```text
 [claim:C001] [evidence:E001,E002]
 ```
 
 Do not mark a source verified until an accountable human has opened it and confirmed
-the exact support. After changing wording, re-verify the claim before updating its
-hash; see the exact normalization in `references/evidence_workflow.md`.
+the exact support. After changing a claim's wording, recheck its evidence and update
+every ledger row and its local text digest. See `references/evidence_workflow.md`.
 
 ### 4. Create an evidence outline
 
@@ -200,14 +205,27 @@ difference, but that difference must be named rather than silently normalized.
 ```bash
 python3 -I "$SKILL_DIR/scripts/validate_manifest.py" source_manifest.json \
   --kind source --require-verified
-python3 -I "$SKILL_DIR/scripts/audit_claims.py" manuscript.md claims.csv source_manifest.json
-python3 -I "$SKILL_DIR/scripts/check_references.py" source_manifest.json
 ```
 
-The reference checker validates syntax and duplicate identifiers without network
-resolution. A human must still compare every identifier and quotation with the opened
-source. Follow NLM *Citing Medicine* or the current official style required by the
-venue [SW-S20, SW-S21].
+Evidence checks belong to `claim-evidence-integrity`, the one evidence auditor. Set
+`CEI_DIR` to that skill's installed folder, as Biorouter lists it. If it is not installed,
+say so and ask the person to install it; do not rebuild its checks here.
+
+```bash
+python3 -I "$CEI_DIR/scripts/verify_refs.py" refs.bib --project-root .
+python3 -I "$CEI_DIR/scripts/claims_ledger.py" claims_ledger.tsv \
+  --audit qc/reference_audit.json --project-root .
+python3 -I "$SKILL_DIR/scripts/lint_manuscript.py" manuscript.md \
+  --ledger claims_ledger.tsv --sources source_manifest.json
+```
+
+`verify_refs.py` parses locally and sends nothing by default; `--ids-only` and `--online`
+send public identifiers or titles and need the person's approval. The lint options check
+that every `[claim:C...]` marker has ledger rows, that their sources appear on its line,
+that every row's digest matches the claim text, and that numeric lines are tagged.
+A human must still compare every identifier
+and quotation with the opened source. Follow NLM *Citing Medicine* or the current official
+style required by the venue [SW-S20, SW-S21].
 
 ### 8. Validate authorship and disclosure
 
@@ -217,6 +235,9 @@ contribution metadata; CRediT does not itself define authorship [SW-S19].
 If AI was used, humans must verify all affected content and disclose the tool and
 purpose according to current journal and publisher policy. ICMJE's January 2026
 Recommendations require transparency and retain human accountability [SW-S01, SW-S02].
+Build the statement from an inventory of what the agent did in this session, which the
+person reviews, using `references/ai-use-disclosure.md`. It says where each venue wants the
+statement, and it never writes a statement that disguises AI drafting.
 
 ```bash
 python3 -I "$SKILL_DIR/scripts/validate_authorship.py" authorship.json
@@ -237,7 +258,10 @@ Verify each statement independently:
 - conflicts and relationships;
 - author contributions and acknowledgments;
 - data, code, materials, and protocol availability;
-- AI use.
+- AI use (`references/ai-use-disclosure.md`).
+
+For NIH-funded work, write the funding acknowledgment and plan the public-access deposit
+(`references/funding-and-public-access.md`).
 
 Be as open as rights and responsibilities permit, but do not expose confidential,
 personal, proprietary, licensed, or protected information. Record actual access
@@ -324,21 +348,19 @@ well-supported primary result in hedges. Revision of author text calls the edit-
 (`check_edit_preserves.py` in the scientific-prose-review skill) by its absolute path, as
 `revision-discipline.md` describes.
 
+## Section craft
+
+Titles, structured abstracts, the discussion, limitations and cover letters are in
+`references/section-craft.md`. Load it when the task is one of those sections; it adds no
+facts and leaves the evidence rules above in force.
+
 ## Revision and peer review
 
-Treat reviewer material as confidential. Do not upload it to an external service without
-the required authorization and policy review [SW-S01, SW-S24].
-
-For each requested change:
-
-1. record the comment without exposing it outside the approved boundary;
-2. classify it as editorial, scientific, statistical, policy, or unresolved;
-3. identify affected claims, evidence, methods, results, and displays;
-4. revise the registries before prose when facts change;
-5. re-run every affected audit;
-6. draft a response that states what changed and where;
-7. obtain human approval.
-
+This skill does not own revision against reviewers. Use `manuscript-peer-review` for the
+author-side work: the issue board, the point-by-point response letter and the commitment
+ledger. For the verification step before acting on a critique, use `receiving-critical-review`
+in `science-superpowers`. Reviewer material stays confidential: do not upload it to an
+external service without the authorization and policy review described above [SW-S01, SW-S24].
 Do not comply with a request that would fabricate, hide, overstate, or breach policy.
 
 ## Current policy caution
@@ -370,7 +392,8 @@ Formatting cannot convert an incomplete evidence record into a submission-ready 
 - `assets/manuscript_scaffold.md`
 - `assets/manuscript_manifest_template.json`
 - `assets/source_manifest_template.json`
-- `assets/claim_evidence_template.csv`
+- `assets/claims_ledger_template.tsv`
+- `assets/refs_template.bib`
 - `assets/consistency_manifest_template.json`
 - `assets/authorship_template.json`
 - `assets/reporting_coverage_template.json`
@@ -382,13 +405,11 @@ Formatting cannot convert an incomplete evidence record into a submission-ready 
 - `scripts/scaffold_manuscript.py`
 - `scripts/validate_manifest.py`
 - `scripts/select_reporting_guidelines.py`
-- `scripts/audit_claims.py`
 - `scripts/check_consistency.py`
-- `scripts/check_references.py`
 - `scripts/validate_authorship.py`
 - `scripts/lint_manuscript.py`
 
-All scripts are local, deterministic, bounded, dependency-free, and network-free. See
+All scripts are local, deterministic, bounded, dependency-free, and network-free. Evidence audits (reference verification, the claims ledger) are not here: they are the `claim-evidence-integrity` skill's scripts. See
 `references/cli_reference.md`.
 
 ### References
@@ -405,6 +426,7 @@ All scripts are local, deterministic, bounded, dependency-free, and network-free
 - `references/professional_report_formatting.md`
 - `references/cli_reference.md`
 - `references/source_ledger.md`
+- `references/section-craft.md`, `references/ai-use-disclosure.md`, `references/funding-and-public-access.md`, added in 1.1.1
 - `references/story-and-structure/` (paper-type, argument-skeleton, introduction-argument,
   methods-tool-papers, contribution-first-narrative, structural-revision, revision-discipline,
   retargeting, author-led-planning, figure-plan, build-gate), added in 1.1.0

@@ -9,12 +9,7 @@ Reference: Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 statement: updat
 
 Source: Hopewell S, Chan AW, Collins GS, Hróbjartsson A, Moher D, Schulz KF, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. *BMJ* 2025;389:e081123 (DOI 10.1136/bmj-2024-081123).
 Licence: CC BY 4.0 — confirmed via Crossref.
-Verification: every item's text is compared word for word against Table 1 of the published statement
-(Europe PMC full text, PMC11995449), extracted without a model by
-`tests/checklist_sources/refresh_from_europepmc.py`; `verify_checklist_fidelity.py` runs the
-comparison in CI. On 2026-09-30 that comparison found six items shortened in transcription (9, 12b,
-14, 18, 24a, 26: examples, the concealment steps, and the binary-outcome requirement) and they were
-restored. Item 13's label and its second sentence had been restored earlier.
+Verification: when the item text was transcribed it was compared word for word with Table 1 of the published statement (Europe PMC full text, PMC11995449). If an item matters to a verdict, read it in the published statement.
 
 ## Checklist Items (30 items)
 
