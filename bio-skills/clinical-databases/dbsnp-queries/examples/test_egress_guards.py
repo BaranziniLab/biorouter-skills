@@ -89,6 +89,8 @@ CASES = [
     ('dbsnp batch_normalize_rsids', lambda **k: dbsnp.batch_normalize_rsids(['rs1'], **k)),
     ('gnomad query_variant_v4', lambda **k: gnomad.query_variant_v4('1', 100, 'A', 'T', **k)),
     ('gnomad annotate_variant_list', lambda **k: gnomad.annotate_variant_list(['chr1:g.100A>T'], **k)),
+    ('variant-prioritization stage5_annotate_with_myvariant',
+     lambda **k: prio.stage5_annotate_with_myvariant(None, hgvs_list=['chr1:g.100A>T'], **k)),
     ('myvariant annotate_variants', lambda **k: myv.annotate_variants(['chr1:g.100A>T'], **k)),
     ('acmg genebe_api', lambda **k: acmg.genebe_api('chr1:g.100A>T', **k)),
     ('clinvar car_id', lambda **k: clinvar.car_id('NC_000001.11:g.100A>T', **k)),

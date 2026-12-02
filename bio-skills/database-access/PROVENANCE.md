@@ -17,7 +17,7 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: biomart-queries/SKILL.md, geo-data/SKILL.md and sra-data/SKILL.md. Of 9146 lines taken from its sources, 9146 are kept unchanged and 0 changed; 32 lines are written for Biorouter. Version 1.1.1 changes sra-data/examples/prefetch_large.sh to validate the run accession, the thread count and the 10x flag before any path is built from them, so its cleanup can never remove a folder the accession did not name. Version 1.1.1 also adds sra-data/examples/test_prefetch_validation.sh (written for Biorouter by the Baranzini Lab, Apache-2.0), which holds those checks to exit 2 before any path is built. Counted on version 1.1.1: of 9149 lines taken from its sources, 9143 are kept unchanged and 6 changed; 78 lines are written for Biorouter.
+Changes for Biorouter: Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: biomart-queries/SKILL.md, geo-data/SKILL.md and sra-data/SKILL.md. Of 9146 lines taken from its sources, 9146 are kept unchanged and 0 changed; 32 lines are written for Biorouter. Version 1.1.1 changes sra-data/examples/prefetch_large.sh to validate the run accession, the thread count and the 10x flag before any path is built from them, and its cleanup removes the prefetch cache folder only when this run created it and the output folder is not that folder or inside it, so it keeps a folder that was there before and never deletes the FASTQ files it just wrote. Version 1.1.1 also adds sra-data/examples/test_prefetch_validation.sh (written for Biorouter by the Baranzini Lab, Apache-2.0), which holds those checks to exit 2 before any path is built and holds the cleanup to those rules with stub tools. Counted on version 1.1.1: of 9151 lines taken from its sources, 9143 are kept unchanged and 8 changed; 133 lines are written for Biorouter.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -193,7 +193,7 @@ Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
 Files written for Biorouter in this component:
 
-- `sra-data/examples/test_prefetch_validation.sh`: shell tests, written for Biorouter on 2026-12-01, that hold the accession, thread and 10x checks of prefetch_large.sh to exit 2 before any path is built, on invented values. In-house, Apache-2.0.
+- `sra-data/examples/test_prefetch_validation.sh`: shell tests, written for Biorouter on 2026-12-01, that hold the accession, thread and 10x checks of prefetch_large.sh to exit 2 before any path is built and hold its cleanup to keeping the output folder and any folder that was there before, with stub tools and invented values. In-house, Apache-2.0.
 
 ### uniprot-access (`uniprot-access`)
 

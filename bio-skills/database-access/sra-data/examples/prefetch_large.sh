@@ -24,6 +24,13 @@ if [ "${TENX}" != "yes" ] && [ "${TENX}" != "no" ]; then
     exit 2
 fi
 
+# Note whether a folder named for the accession was already here before this script ran, so
+# the cleanup below only ever removes a prefetch cache this run created.
+CACHE_PREEXISTED=no
+if [ -e "./${SRR}" ] || [ -L "./${SRR}" ]; then
+    CACHE_PREEXISTED=yes
+fi
+
 mkdir -p "${OUT}"
 
 # Check if STRIDES (AWS Open Data) has the file
@@ -66,8 +73,18 @@ echo
 echo "=== Cleanup ==="
 # The accession was validated above, so these paths are a plain run name and nothing else.
 rm -f -- "./${SRR}.sra"
+# Remove the prefetch cache folder only when this run created it and the output folder is not
+# that folder or inside it; otherwise the compressed FASTQ files would be deleted with it.
+OUT_ABS="$(cd -P -- "${OUT}" && pwd -P)"
+CACHE_ABS="$(pwd -P)/${SRR}"
 if [ -d "./${SRR}" ] && [ ! -L "./${SRR}" ]; then
-    rm -rf -- "./${SRR}"  # SRA cache directory if prefetch used
+    if [ "${CACHE_PREEXISTED}" = "yes" ]; then
+        echo "  Keeping ./${SRR}: it existed before this run"
+    elif [ "${OUT_ABS}" = "${CACHE_ABS}" ] || [[ "${OUT_ABS}" == "${CACHE_ABS}/"* ]]; then
+        echo "  Keeping ./${SRR}: it is the output folder"
+    else
+        rm -rf -- "./${SRR}"  # SRA cache directory created by prefetch in this run
+    fi
 fi
 
 echo
