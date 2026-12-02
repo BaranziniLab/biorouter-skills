@@ -22,12 +22,14 @@ by eye what a script can measure, and never report a measurement a script did no
 This skill checks figures. It does not draw them: Python style lives in python-visualization,
 R and ggplot2 style in ggplot-visualization.
 
-**Boundary with reporting/figure-export.** reporting/figure-export (in the bio-skills reporting
-bundle) teaches how to export: vector and raster layers, editable fonts, colour spaces, the format
-choice. figure-qa checks the file that came out and the words around it. The journal numbers both
-use come from one file, `references/journal-specs.json`, which figure-qa owns; python-visualization,
-ggplot-visualization and reporting/figure-export cite it rather than keep their own tables. If an
-export recipe and that file disagree, re-read the journal's author guide and fix the file.
+**Boundary with exporting.** python-visualization (its export step) and ggplot-visualization (its
+Export section) teach how to export: vector and raster layers, editable fonts, colour spaces, the
+format choice. The former reporting/figure-export component of the biomedical bundles is merged into
+python-visualization and `references/export-production-checks.md`. figure-qa checks the file that came
+out and the words around it. The journal numbers all of them use come from one file,
+`references/journal-specs.json`, which figure-qa owns; python-visualization and ggplot-visualization
+cite it rather than keep their own tables. If an export recipe and that file disagree, re-read the
+journal's author guide and fix the file.
 
 ## 1. Collect the briefing
 

@@ -2,7 +2,7 @@
 
 # Journal figure specifications
 
-**The numbers figure-qa checks live in one data file, `journal-specs.json`, next to this page.** `check_plot_script.py` and `check_raster.py` read it, and python-visualization, ggplot-visualization and reporting/figure-export point here instead of keeping their own copies. This page is the prose around that file: where it and the file differ, the file is wrong or this page is, so re-read the journal's author guide and fix both. The fuller dated per-publisher snapshot (formats, DPI by image class, file size limits) is `python-visualization/assets/publisher_profiles.json`, and a test keeps the widths in the two files equal.
+**The numbers figure-qa checks live in one data file, `journal-specs.json`, next to this page.** `check_plot_script.py` and `check_raster.py` read it, and python-visualization and ggplot-visualization point here instead of keeping their own copies. This page is the prose around that file: where it and the file differ, the file is wrong or this page is, so re-read the journal's author guide and fix both. The fuller dated per-publisher snapshot (formats, DPI by image class, file size limits) is `python-visualization/assets/publisher_profiles.json`, and a test keeps the widths in the two files equal.
 
 A summary of the hard requirements major journals set for submitted figures. **Check the target journal before plotting**: note the column width, font size, DPI, preferred font and preferred vector format, then open matplotlib (or ggplot2).
 

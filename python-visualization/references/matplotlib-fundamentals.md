@@ -291,4 +291,4 @@ fig.savefig('figure.svg', bbox_inches='tight')
 - data-visualization/distribution-plots - seaborn boxplot/violin/raincloud
 - data-visualization/heatmaps-clustering - seaborn.clustermap
 - data-visualization/volcano-and-ma-plots - matplotlib scatter for volcano
-- reporting/figure-export - DPI / format / journal-spec details
+- figure-qa - checks DPI, format and journal-spec details on the exported file

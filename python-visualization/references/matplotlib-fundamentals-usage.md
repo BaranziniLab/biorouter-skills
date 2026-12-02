@@ -84,4 +84,4 @@ Tell your AI agent what you want to do:
 - data-visualization/distribution-plots - seaborn box/violin/raincloud
 - data-visualization/heatmaps-clustering - seaborn.clustermap
 - data-visualization/volcano-and-ma-plots - matplotlib scatter for volcano
-- reporting/figure-export - DPI / format / journal specs
+- figure-qa - checks DPI, format and journal specs on the exported file
