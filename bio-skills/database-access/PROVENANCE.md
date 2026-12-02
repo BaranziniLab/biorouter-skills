@@ -17,7 +17,7 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: batch-downloads/SKILL.md, batch-downloads/examples/batch_by_ids.py, batch-downloads/examples/batch_fasta.py and 27 more files. Of 9107 lines taken from its sources, 9099 are kept unchanged and 8 changed; 171 lines are written for Biorouter. Version 1.1.1: the Entrez examples of entrez-search, entrez-fetch, entrez-link, batch-downloads, geo-data and sra-data (SKILL.md, usage-guide.md and examples) read the contact email and API key from the environment instead of placeholders; entrez-search/SKILL.md corrects the ESearch row cap; geo-data/SKILL.md and geo-data/examples/search_geo.py fix the series matrix parser and check the accession; interaction-databases/SKILL.md corrects the Reactome licence row; README.md adds an NCBI contact note; ontology-term-resolution/SKILL.md has a shorter description and new Version Compatibility and Related Skills sections; open-literature-discovery/SKILL.md sends citation checks to claim-evidence-integrity, and its front matter licence is corrected to Apache-2.0. Version 1.1.1 removes the vendor self-citation block that the source skill ended with.
+Changes for Biorouter: Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: batch-downloads/SKILL.md, batch-downloads/examples/batch_by_ids.py, batch-downloads/examples/batch_fasta.py and 27 more files. Of 9107 lines taken from its sources, 9099 are kept unchanged and 8 changed; 171 lines are written for Biorouter. Version 1.1.1: the Entrez examples of entrez-search, entrez-fetch, entrez-link, batch-downloads, geo-data and sra-data (SKILL.md, usage-guide.md and examples) read the contact email and API key from the environment instead of placeholders; entrez-search/SKILL.md corrects the ESearch row cap; geo-data/SKILL.md and geo-data/examples/search_geo.py fix the series matrix parser and check the accession; interaction-databases/SKILL.md corrects the Reactome licence row; README.md adds an NCBI contact note; ontology-term-resolution/SKILL.md has a shorter description and new Version Compatibility and Related Skills sections; open-literature-discovery/SKILL.md sends citation checks to claim-evidence-integrity, and its front matter licence is corrected to Apache-2.0. Version 1.1.1 removes the vendor self-citation block that the source skill ended with. Version 1.1.1 also changes sra-data/examples/prefetch_large.sh to validate the run accession, the thread count and the 10x flag before any path is built from them, and its cleanup removes the prefetch cache folder only when this run created it and the output folder is not that folder or inside it, so it keeps a folder that was there before and never deletes the FASTQ files it just wrote; it adds sra-data/examples/test_prefetch_validation.sh (written for Biorouter by the Baranzini Lab, Apache-2.0), which holds those checks to exit 2 before any path is built and holds the cleanup to those rules with stub tools. It makes the three Ensembl REST VEP functions of ensembl-rest/examples/vep_annotation.py (vep_region, vep_hgvs and vep_id) refuse to run without public_variants_confirmed=True, because they send variant coordinates, HGVS strings or rsIDs to the public rest.ensembl.org service, gives ensembl-rest/SKILL.md a privacy section, moves the example's demonstration calls into main() so that importing the file sends nothing, and adds ensembl-rest/examples/test_egress_guards.py (written for Biorouter by the Baranzini Lab, Apache-2.0), which holds the three functions to that confirmation with the network replaced by a recorder. The line counts above are as of the earlier version and do not include the version 1.1.1 edits.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -62,6 +62,10 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:database-access/ensembl-rest`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+Files written for Biorouter in this component:
+
+- `ensembl-rest/examples/test_egress_guards.py`: unit tests, written for Biorouter on 2026-12-01, that hold the three Ensembl REST VEP example functions to the public-variants confirmation and check that importing the example sends nothing, on invented variants and with the network replaced by a recorder. In-house, Apache-2.0.
 
 ### entrez-fetch (`entrez-fetch`)
 
@@ -190,6 +194,10 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:database-access/sra-data`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+Files written for Biorouter in this component:
+
+- `sra-data/examples/test_prefetch_validation.sh`: shell tests, written for Biorouter on 2026-12-01, that hold the accession, thread and 10x checks of prefetch_large.sh to exit 2 before any path is built and hold its cleanup to keeping the output folder and any folder that was there before, with stub tools and invented values. In-house, Apache-2.0.
 
 ### uniprot-access (`uniprot-access`)
 

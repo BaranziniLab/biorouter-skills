@@ -14,7 +14,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `clinical-databases/tumor-mutational-burden` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: clinical-databases/tumor-mutational-burden at d91ed3d, as this item's tumor-mutational-burden/SKILL.md, tumor-mutational-burden/examples/tmb_calculation.py and tumor-mutational-burden/usage-guide.md | `tumor-mutational-burden/SKILL.md`, `tumor-mutational-burden/examples/tmb_calculation.py`, `tumor-mutational-burden/usage-guide.md` |  |
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `clinical-databases/msi-detection` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: clinical-databases/msi-detection at d91ed3d, as this item's msi-detection/SKILL.md, msi-detection/examples/msi_detection.sh and msi-detection/usage-guide.md | `msi-detection/SKILL.md`, `msi-detection/examples/msi_detection.sh`, `msi-detection/usage-guide.md` |  |
 
-Changes for Biorouter: Written for Biorouter: gene-fusion-detection, driver-gene-detection and clonal-architecture, each with its example script and tests. somatic-signatures, tumor-mutational-burden and msi-detection came from the former clinical-databases bundle unchanged except for the front matter name and the paths they refer to.
+Changes for Biorouter: Written for Biorouter: gene-fusion-detection, driver-gene-detection and clonal-architecture, each with its example script and tests. somatic-signatures, tumor-mutational-burden and msi-detection came from the former clinical-databases bundle unchanged except for the front matter name and the paths they refer to. msi-detection/examples/msi_detection.sh writes only into its own new output folder and validates its sample id and thread count (examples/test_msi_validation.sh, written for Biorouter by the Baranzini Lab, Apache-2.0, holds those checks), and somatic-signatures/examples/mutsig_fitting.R builds its 96 context names for 96 rows.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -49,6 +49,10 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:clinical-databases/msi-detection`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+Files written for Biorouter in this component:
+
+- `msi-detection/examples/test_msi_validation.sh`: shell tests, written for Biorouter on 2026-12-01, that hold the output folder, sample id and thread checks of msi_detection.sh to exit 2 before any tool runs, on invented values. In-house, Apache-2.0.
 
 ### gene-fusion-detection (`cancer-genomics-gene-fusion-detection`)
 
