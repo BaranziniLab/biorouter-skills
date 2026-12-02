@@ -15,16 +15,19 @@ excluded were not copied.
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/qiskit
   Licence: Apache-2.0
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under Apache-2.0; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 - references/cirq.md and references/cirq/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/cirq
   Licence: Apache-2.0
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under Apache-2.0; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 - references/pennylane.md and references/pennylane/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/pennylane
   Licence: Apache-2.0
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under Apache-2.0; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 - references/qutip.md and references/qutip/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/qutip
@@ -218,7 +221,7 @@ Copyright (c) 2025 K-Dense Inc.
    END OF TERMS AND CONDITIONS
 
 ------------------------------------------------------------
-MIT licence (applies to: qutip)
+MIT licence (K-Dense Scientific Agent Skills repository; covers K-Dense's text in every entry above and applies in full to: qutip)
 ------------------------------------------------------------
 
 Copyright (c) 2025 K-Dense Inc.

@@ -20,17 +20,19 @@ excluded were not copied.
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/sympy
   Licence: BSD-3-Clause (upstream licence field points at the SymPy project licence, https://github.com/sympy/sympy/blob/master/LICENSE, which is BSD-3-Clause)
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under BSD-3-Clause; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 - references/astropy.md and references/astropy/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/astropy
   Licence: BSD-3-Clause
   Copyright: Copyright (c) 2025 K-Dense Inc.
+  K-Dense states this skill is licensed under BSD-3-Clause; the K-Dense repository MIT notice below also covers K-Dense's text.
 
 Attribution requested by upstream authors:
   Scientific Agent Skills: Kassis, T., Agarwal, V., He, Y., Patel, D., and Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065.
 
 ------------------------------------------------------------
-MIT licence (applies to: uncertainty-and-units)
+MIT licence (K-Dense Scientific Agent Skills repository; covers K-Dense's text in every entry above and applies in full to: uncertainty-and-units)
 ------------------------------------------------------------
 
 Copyright (c) 2025 K-Dense Inc.

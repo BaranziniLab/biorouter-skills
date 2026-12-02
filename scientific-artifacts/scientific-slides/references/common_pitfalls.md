@@ -1,4 +1,4 @@
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills skills/scientific-slides (MIT, commit ec59a29; see ../../LICENSE-UPSTREAM). Unchanged except this note. Paths written as `skills/scientific-slides/scripts/` mean `$SKILL_DIR/scientific-slides/scripts/`; the AI image-generation scripts and the `research-lookup` skill it may name are not part of Biorouter (build slides from real figures; search with LiteratureAgent or `scientific-research`). -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills skills/scientific-slides (MIT, commit ec59a29; see ../../LICENSE-UPSTREAM). Changes for Biorouter 2026-12: the text no longer names the `research-lookup` skill, which Biorouter does not ship; it says to search the literature. Paths written as `skills/scientific-slides/scripts/` mean `$SKILL_DIR/scientific-slides/scripts/`; the AI image-generation scripts and the `research-lookup` skill it may name are not part of Biorouter (build slides from real figures; search with LiteratureAgent or `scientific-research`). -->
 
 # Common Pitfalls to Avoid
 
@@ -12,7 +12,7 @@ Content, design, and timing mistakes, with the corrections for each.
 - Problem: Text-heavy slides with no visual interest, missing research context
 - Signs: All bullet points, no images, default templates, no citations
 - Solution: 
-  - Use research-lookup to find 8-15 papers for credible context
+  - Search the literature for 8-15 real papers for credible context
   - Add high-quality visuals to EVERY slide (figures, photos, diagrams, icons)
   - Choose modern color palette reflecting your topic
   - Vary slide layouts (not all bullet lists)
@@ -28,7 +28,7 @@ Content, design, and timing mistakes, with the corrections for each.
 
 **Missing Research Context**:
 - Problem: No citations, claims without support, unclear positioning
-- Solution: Use research-lookup to find papers, cite 3-5 in intro, 3-5 in discussion
+- Solution: Search the literature for real papers, cite 3-5 in intro, 3-5 in discussion
 
 **Poor Narrative**:
 - Problem: Jumping between topics, no clear story, no flow

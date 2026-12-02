@@ -4,7 +4,7 @@ description: Run evaluator-driven hypothesis trees for improving research artifa
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: native
   upstream: "none (native rewrite, no upstream text copied)"
 ---
@@ -41,7 +41,7 @@ Before branching, define:
 - Use `empirical-benchmark-harness` when the branch can be tested against known-answer empirical cases.
 - Use `replication-package-audit` when the winning branch creates a runnable analysis.
 - Use `claim-evidence-integrity` for manuscript or report branches.
-- Use `scientific-visual-communication` for figure/poster/slide alternatives.
+- Use `scientific-artifacts` for figure/poster/slide alternatives.
 - Use domain skills or BRXT extensions before scoring branches that depend on platform data.
 
 ## Quality Gates

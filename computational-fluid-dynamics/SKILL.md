@@ -4,7 +4,7 @@ description: Plan and review computational fluid dynamics workflows with meshes,
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: native
   upstream: "none (native rewrite, no upstream text copied)"
 ---
@@ -55,7 +55,7 @@ Do not trust a CFD result until these are addressed:
 - Use `simulation-optimization` when optimizing design parameters or running sweeps.
 - Use `gpu-compute-optimization` for large GPU-bound solvers.
 - Use `replication-package-audit` before publishing a CFD workflow or figure.
-- Use `scientific-visual-communication` for flow-field figures and annotated schematics.
+- Use `scientific-artifacts` for flow-field figures and annotated schematics.
 
 ## Output Shape
 

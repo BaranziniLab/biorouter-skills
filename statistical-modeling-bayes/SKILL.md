@@ -4,9 +4,11 @@ description: Choose, fit, check and report statistical models, from t-tests and 
 user-invocable: true
 license: Apache-2.0 AND MIT AND BSD-3-Clause
 metadata:
-  version: "1.1.0"
-  origin: adapted
+  version: "1.1.1"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/statistical-analysis, skills/statistical-power, skills/statsmodels, skills/pymc); ab604/claude-code-r-skills@529de4fcfe68fcc7c30cc56388bb625e8ddf37f0 (.claude/skills/r-bayes)"
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT, BSD-3-Clause, Apache-2.0) and 1 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Statistical Modeling and Bayes
