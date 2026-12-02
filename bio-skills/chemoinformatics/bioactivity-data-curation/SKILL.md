@@ -8,7 +8,7 @@ user-invocable: false
 metadata:
   version: "1.2.0"
   origin: "ideas-derived"
-  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from research-superpower (Kurt Thorn) and Scientific Agent Skills (Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner, K-Dense Inc.)."
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from research-superpower (checking-chembl) (Kurt Thorn)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 

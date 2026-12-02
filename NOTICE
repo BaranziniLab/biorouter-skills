@@ -33,7 +33,7 @@ Credited to Orchestra Research and the AI Research Skills contributors, with zec
 Cite: Orchestra Research. AI Research Skills Library, version 1.4.0 (2025).
 Cite: Orchestra Research. AI Research Skills Library, version 1.4.0 (2025). https://github.com/orchestra-research/AI-research-SKILLs
 
-scientific-research, scientific-artifacts, statistical-modeling-bayes, autoskill-workflow-discovery, anti-ai-writing, superpowers, r-package-development, scientific-problem-selection, scientific-prose-review, scientific-python-development, ml-experiment-campaign, pdf-pii-redaction, remote-compute-runs include material from glebis/claude-skills (13 folders across the items named here, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
+scientific-research, scientific-artifacts, statistical-modeling-bayes, autoskill-workflow-discovery, anti-ai-writing, superpowers, r-package-development, scientific-problem-selection, scientific-prose-review, scientific-python-development, ml-experiment-campaign, pdf-pii-redaction, remote-compute-runs, repo-sensitive-data-hygiene include material from glebis/claude-skills (14 folders across the items named here, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
 Copyright (c) 2025-2026 Gleb Kalinin, licensed under MIT.
 Credited to Gleb Kalinin.
 
@@ -108,8 +108,28 @@ replication-package-audit includes material from ARRIVE 2.0 (DOI 10.1371/journal
 Credited to Percie du Sert N et al., with Hurst V, Ahluwalia A, Alam S, Avey MT, Baker M.
 Cite: Percie du Sert N, Hurst V, Ahluwalia A, Alam S, Avey MT, Baker M, et al. The ARRIVE guidelines 2.0: updated guidelines for reporting animal research. PLoS Biol 2020;18(7):e3000410. doi:10.1371/journal.pbio.3000410
 
-empirical-benchmark-harness, code-review, skill-package-security-audit, mathematical-derivation-and-proof, research-data-cleaning include material from anthropics/claude-plugins-official (5 folders across the items named here, commit 0fbfda5a91f4adc311daca25acc99132f40f0b6e), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to Anthropic and Anthropic PBC, with Kenshiro Nakagawa, David Dworken, Mohamed Hegazy, ecprice-ant, Ralph Furman, Tobin South, Alex Becker.
+claim-evidence-integrity includes material from anthropics/life-sciences (clinical-trial-forecast/prompts/verify_claim.md, clinical-trial-forecast/prompts/card_checker.md, clinical-trial-forecast/prompts/apply_ledger.md, commit b39023a486b5b8ae97a5aa4cc2913dd6d5a3951c),
+Copyright Anthropic, PBC, licensed under Apache-2.0.
+Credited to Anthropic, PBC, with Paul Yang.
+
+claim-evidence-integrity, scientific-machine-learning, skill-package-security-audit, cloud-account-hygiene include material from github/awesome-copilot (6 folders across the items named here, commit 93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf),
+Copyright GitHub, Inc. Licensed under MIT.
+Credited to GitHub, Inc., with Dan Velton, Guo Cheng, J Burton Lancaster, Shubham Jiyani, Imran Siddique, ELIAS TOM, eeee2345, Preyas Prakasan, Stephen Benjamin, Adrien Clerbois, anthonychu, rahulbats, Massimo Bonanni.
+
+claim-evidence-integrity, clinical-decision-support-review, pharmacometrics-pkpd, bench-assay-analysis include material from mims-harvard/ToolUniverse (4 folders across the items named here, commit 23168a559128900f743be48f4094e4b99596f672), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik).
+Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025)
+
+claim-evidence-integrity, autoskill-workflow-discovery, email-inbox-triage include material from NousResearch/hermes-agent (skills/research/grounded-citations/SKILL.md, skills/email/email-inbox-triage/SKILL.md, commit 9d88be04def04247afa3ce4561a0b18a10a669cf),
+Copyright (c) 2025 Nous Research, licensed under MIT.
+Credited to Nous Research, with Teknium, Ben Barclay.
+
+claim-evidence-integrity, scientific-artifacts include material from anthropics/financial-services (plugins/partner-built/spglobal, plugins/vertical-plugins/financial-analysis/skills/ib-check-deck/SKILL.md, plugins/vertical-plugins/financial-analysis/skills/ib-check-deck/references/report-format.md, commit 3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f),
+Copyright Anthropic, PBC, licensed under Apache-2.0.
+Credited to Anthropic, PBC; Kensho Technologies, LLC; Stu Harvey and Anthropic, PBC, with Nicholas Lin, Vinitra Rangan.
+
+empirical-benchmark-harness, code-review, skill-package-security-audit, hookify, mathematical-derivation-and-proof, research-data-cleaning include material from anthropics/claude-plugins-official (6 folders across the items named here, commit 0fbfda5a91f4adc311daca25acc99132f40f0b6e), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to Anthropic and Anthropic PBC, with Kenshiro Nakagawa, David Dworken, Mohamed Hegazy, Dickson Tsai, Noah Zweben, ecprice-ant, Ralph Furman, Tobin South, Alex Becker.
 
 scientific-artifacts includes material from cathrynlavery/diagram-design (skills/diagram-design, THIRD_PARTY_LICENSES.md, commit d74d8c2d0c78a9e1efd43137f6a9a51182a8b5f0),
 Copyright (c) 2025 Cathryn Lavery, licensed under MIT.
@@ -150,10 +170,6 @@ Copyright 2026 zouchenzhen, licensed under Apache-2.0.
 Credited to zouchenzhen.
 Its NOTICE file is reproduced in the notice file of each item named here.
 
-scientific-artifacts includes material from anthropics/financial-services (plugins/vertical-plugins/financial-analysis/skills/ib-check-deck/SKILL.md, plugins/vertical-plugins/financial-analysis/skills/ib-check-deck/references/report-format.md, commit 3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f),
-Copyright Anthropic, PBC, licensed under Apache-2.0.
-Credited to Anthropic, PBC, with Nicholas Lin, Vinitra Rangan.
-
 scientific-artifacts includes material from sxy1499894281/drawio-reconstruction-skill (SKILL.md, references/batch-scheduling.md, README.md, scripts/check_drawio.py, scripts/export_drawio.py, scripts/crop_assist.py, scripts/batch_manifest.py, scripts/batch_verify.py, commit 7e72ed6d04a138f8da60779d349e97396964d7ac),
 Copyright (c) 2026 VCG-Bench Authors, licensed under MIT.
 Credited to VCG-Bench Authors (GitHub account sxy1499894281).
@@ -189,10 +205,6 @@ Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense 
 Cite: Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074. doi:10.48550/arXiv.2610.00074
 Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026).
 Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074
-
-scientific-machine-learning, skill-package-security-audit, cloud-account-hygiene include material from github/awesome-copilot (5 folders across the items named here, commit 93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf),
-Copyright GitHub, Inc. Licensed under MIT.
-Credited to GitHub, Inc., with Guo Cheng, J Burton Lancaster, Shubham Jiyani, Imran Siddique, ELIAS TOM, eeee2345, Preyas Prakasan, Stephen Benjamin, Adrien Clerbois, anthonychu, rahulbats, Massimo Bonanni.
 
 neurophysiology-analysis, neuropsychological-assessment, neuroimaging-analysis include material from NeuroAIHub/awesome_cognitive_and_neuroscience_skills (skills/spikeinterface-skill/references/curation, skills/neural-population-analysis-guide, skills/neuropsych-battery-selector, skills, commit 7034c3549c9a9b2efd22839ed60f27986a8842f2),
 Copyright (c) 2026 Awesome Cognitive Science Skills Contributors, licensed under MIT.
@@ -234,10 +246,6 @@ Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darsh
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-clinical-decision-support-review, pharmacometrics-pkpd, bench-assay-analysis include material from mims-harvard/ToolUniverse (skills/tooluniverse-clinical-guidelines/SKILL.md, skills/tooluniverse-pharmacokinetics, skills/tooluniverse-dose-response, skills/tooluniverse-drug-synergy, skills/tooluniverse-enzyme-kinetics, commit 23168a559128900f743be48f4094e4b99596f672), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik).
-Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025)
-
 research-evaluation-venues, qualitative-thematic-analysis, psychometrics-sem-measurement, social-science-text-as-data, bibliometric-science-mapping include material from wentorai/research-plugins (5 folders across the items named here, commit bf44b3cd617fa94c8a1b254c5d1987142ca3d631),
 Copyright (c) 2026 Wentor AI, licensed under MIT.
 Credited to Wentor AI, with SylvanL.
@@ -272,10 +280,6 @@ empirical-paper-submission-rr includes material from Boom5426/Nature-Paper-Skill
 Copyright (c) 2026 Boom5426, licensed under MIT.
 Credited to Boom5426, with Bo li (李波).
 Cite: Boom5426. Nature-Paper-Skills. https://github.com/Boom5426/Nature-Paper-Skills
-
-autoskill-workflow-discovery, email-inbox-triage include material from NousResearch/hermes-agent (skills/email/email-inbox-triage/SKILL.md, commit 9d88be04def04247afa3ce4561a0b18a10a669cf),
-Copyright (c) 2025 Nous Research, licensed under MIT.
-Credited to Nous Research, with Ben Barclay, Teknium.
 
 autoskill-workflow-discovery includes material from glebis/claude-skills (skill-studio/SKILL.md, skill-studio/src/skill_studio/interview/phases.py, skill-studio/src/skill_studio/interview/modes.py, skill-studio/src/skill_studio/interview/frameworks/forces.yaml, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
 Copyright (c) 2026 skill-studio contributors, licensed under MIT.
@@ -345,9 +349,9 @@ Credited to Baranzini Lab (Wanjun Gu, UCSF).
 code-review, commit-commands, code-modernization include material from anthropics/claude-plugins-official (5 folders across the items named here, commit 73c8cf3ea7e296057b467990f2f5d61b4c922260), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to Anthropic, with Noah Zweben, Mohamed Hegazy, Pete Blois, Octavian Guzu, Morgan Lunt.
 
-code-review, reporting, figure-qa, interactive-dashboards, r-package-development include material from posit-dev/skills (5 folders across the items named here, commit 951959403f4ecc9d0274adf35538fc67153b6f31),
+code-review, commit-commands, reporting, figure-qa, interactive-dashboards, r-package-development include material from posit-dev/skills (6 folders across the items named here, commit 951959403f4ecc9d0274adf35538fc67153b6f31),
 Copyright (c) 2025 Posit PBC, licensed under MIT.
-Credited to Posit PBC, with Garrick Aden-Buie, Mickaël Canouil, Emil Hvitfeldt, E Nelson, Simon P. Couch, Charlie Gao, Christophe Dervieux, Aaron Jacobs.
+Credited to Posit PBC, with Garrick Aden-Buie, Barret Schloerke, Mickaël Canouil, Emil Hvitfeldt, E Nelson, Simon P. Couch, Charlie Gao, Christophe Dervieux, Aaron Jacobs.
 
 code-simplifier, playground include material from anthropics/claude-plugins-official (plugins/code-simplifier/agents, plugins/playground/skills, commit de573bd84695c6657b28f05ffe32c37bb54d1f55), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to Anthropic, with Boris Cherny, Noah Zweben, Thariq Shihipar.
@@ -375,9 +379,16 @@ frontend-design includes material from Leonxlnx/taste-skill (skills/taste-skill/
 Copyright (c) 2026 Leonxlnx, licensed under MIT.
 Credited to Leonxlnx, with Leon Lin.
 
-chemoinformatics, structural-biology, protein-design include material from PharMolix/OpenBioMed (skills/drug-drug-interaction-analysis, skills/structure-prediction-boltz-2/SKILL.md, skills/protein-structure-design-boltzgen/SKILL.md, commit 5ddc32de1849b3e8c41dd69c71761afc27899480),
+chemoinformatics, structural-biology, protein-design include material from PharMolix/OpenBioMed (4 folders across the items named here, commit 5ddc32de1849b3e8c41dd69c71761afc27899480),
 Copyright (c) 2023 Pharmolix, licensed under MIT.
 Credited to Pharmolix, and the account icycookies (account name only; no personal name is published) and Pharmolix, with Yizhen Luo, Kai Yang, Siqi Fan, Massimo Hong, Suyuan Zhao, Xinrui Chen, Zikun Nie, Wen Luo, Ailin Xie, Xing Yi Liu, Jiahuan Zhang, Yushuai Wu, Zaiqing Nie.
+Cite: Luo Y, Yang K, Fan S, Hong M, Zhao S, Chen X, Nie Z, Luo W, Xie A, Liu XY, Zhang J, Wu Y, Nie Z. Code of OpenBioMed. 2023. https://github.com/Pharmolix/OpenBioMed
+
+chemoinformatics, structural-biology include material from PKU-YuanGroup/OpenAI4S (skills/retrosynthesis_planning, skills/alphafold2/SKILL.md, scripts/fold_remote.sh, commit c93d46ada6655c11c9e8a5cb1afd5b6b97150228),
+Copyright (c) 2026 openai4s contributors, licensed under MIT.
+Credited to openai4s contributors and openai4s contributors and Gongbo Zhang, with Hao Li, Yu Wang, Mujie Lin, Liuzhenghao Lv, Yicheng Mao, Yimi Wang, Jun Zhu, Minhan Tang, Zhengxiang Jiang, Yusong Wang, Jiayu Yao, Kunpeng Ning, Dawei Pang, Yonghong Tian, Yuyang Liu, Li Yuan.
+Cite: Zhang G, Li H, Wang Y, et al. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096
+Cite: Gongbo Zhang, Hao Li, Yu Wang, Mujie Lin, Liuzhenghao Lv, Yicheng Mao, Yimi Wang, Jun Zhu, Minhan Tang, Zhengxiang Jiang, Yusong Wang, Jiayu Yao, Kunpeng Ning, Dawei Pang, Yonghong Tian, OpenAI4S Community, Yuyang Liu and Li Yuan. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096.
 
 metabolomics includes material from fumiomatsuda/mfapy (example files adapted into assets/tca-model.json (notice as shipped in assets/mfapy-license.txt), commit a10433af16682386548b360297e2476152d46ede),
 Copyright (c) 2018 Fumio Matsuda, licensed under MIT.
@@ -407,11 +418,6 @@ structural-biology, protein-design include material from jvogan/proteus (SKILL.m
 Copyright (c) 2026 Jacob Vogan, licensed under MIT.
 Credited to Jacob Vogan.
 Cite: Vogan J. Proteus: Structural biology automation for AI coding agents, version 0.1.0 (2026). https://github.com/jvogan/proteus
-
-structural-biology includes material from PKU-YuanGroup/OpenAI4S (skills/alphafold2/SKILL.md, scripts/fold_remote.sh, commit c93d46ada6655c11c9e8a5cb1afd5b6b97150228),
-Copyright (c) 2026 openai4s contributors, licensed under MIT.
-Credited to openai4s contributors and Gongbo Zhang.
-Cite: Gongbo Zhang, Hao Li, Yu Wang, Mujie Lin, Liuzhenghao Lv, Yicheng Mao, Yimi Wang, Jun Zhu, Minhan Tang, Zhengxiang Jiang, Yusong Wang, Jiayu Yao, Kunpeng Ning, Dawei Pang, Yonghong Tian, OpenAI4S Community, Yuyang Liu and Li Yuan. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096.
 
 workflow-management includes material from anthropics/knowledge-work-plugins (bio-research/skills/nextflow-development, commit 5e504ae11498f2b8daa30d86b7dab97b2ecd8092),
 Anthropic, PBC, licensed under Apache-2.0.
@@ -610,6 +616,12 @@ Other credited work
 
 hugging-science-resource-discovery uses Hugging Face Hub (anonymous read API) (https://huggingface.co/api), a service by Hugging Face; terms: each resource's own licence and gating terms govern its content, and the Hub's own terms govern use of the service (the terms page was not read when this record was written).
 
+chemoinformatics uses ChEMBL web services (https://www.ebi.ac.uk/chembl/api/data), a service by EMBL-EBI; terms: Not read in full: ChEMBL data are released under CC BY-SA 3.0 (a share-alike licence) and the web services under EMBL-EBI terms of use. Cite: Zdrazil B and colleagues. Nucleic Acids Research 52, D1180-D1192 (2024).
+
+chemoinformatics uses PubChem BioAssay (https://pubchem.ncbi.nlm.nih.gov/), a service by NCBI, National Library of Medicine; terms: Not read in full: PubChem records carry the terms of the depositing source, and NCBI's data use policy applies.
+
+chemoinformatics uses BindingDB (https://www.bindingdb.org/), a service by BindingDB (Michael K. Gilson and colleagues, University of California San Diego); terms: Not read in full: BindingDB states its own data licence and asks for citation; read it before redistributing a derived table.
+
 database-access uses PubMed (NCBI E-utilities) (https://eutils.ncbi.nlm.nih.gov/entrez/eutils), a service by National Center for Biotechnology Information; terms: NLM does not claim the copyright on the abstracts in PubMed, though journal publishers or authors may, and NCBI places no restrictions on the molecular data it holds, though submitters may claim rights in theirs; scripts are to send E-utilities requests to eutils.ncbi.nlm.nih.gov, make no more than 3 requests a second, pass the tool and email parameters, run any series of more than 100 requests at weekends or between 9 pm and 5 am Eastern Time on weekdays, and make NCBI's disclaimer and copyright notice evident to their users (NCBI policies page, https://www.ncbi.nlm.nih.gov/home/about/policies/, read 2026-11-27).
 
 database-access uses Crossref REST API (https://api.crossref.org), a service by Crossref; terms: No sign-up is needed, almost none of the metadata is subject to copyright and it may be used for any purpose, though some abstracts may be under their publishers' or authors' copyright; the polite pool asks for a mailto address (Crossref REST API page, https://www.crossref.org/documentation/retrieve-metadata/rest-api/, read 2026-11-27).
@@ -624,7 +636,31 @@ database-access uses bioRxiv and medRxiv API (https://api.biorxiv.org), a servic
 
 database-access uses Unpaywall API (https://api.unpaywall.org/v2), a service by OurResearch; terms: Unpaywall runs on the OpenAlex database and gives the same data in its own record format; its REST API looks up one DOI a call, with an email address in the request, and its data feed is for subscribers (OpenAlex's help page https://help.openalex.org/access/unpaywall.md, read 2026-11-28); OpenAlex releases every record of that data under CC0 (https://help.openalex.org/access/pricing.md).
 
+database-access uses InterPro API (https://www.ebi.ac.uk/interpro/api), a service by EMBL-EBI; terms: Not read in full: EMBL-EBI's terms of use (https://www.ebi.ac.uk/about/terms-of-use/) apply to InterPro data; the project asks that its paper be cited (Blum et al., Nucleic Acids Research 2025). Cite: Blum M, Andreeva A, Florentino LC and colleagues. InterPro: the protein sequence classification resource in 2025. Nucleic Acids Research 53, D444-D456 (2025).
+
+database-access uses GTEx portal API (https://gtexportal.org/api/v2), a service by The GTEx Consortium; terms: Not read in full: the GTEx portal licence page (https://gtexportal.org/home/license) and API documentation govern use; cite the GTEx Consortium (Science 2020). Cite: GTEx Consortium. Science 369, 1318-1330 (2020).
+
+database-access uses Human Protein Atlas (https://www.proteinatlas.org), a service by The Human Protein Atlas consortium; terms: Data are released under CC BY-SA 4.0, so a work derived from them must carry the same licence and credit the Atlas (the Atlas licence page https://www.proteinatlas.org/about/licence). Cite: Uhlen M and colleagues. Science 347, 1260419 (2015).
+
+database-access uses QuickGO (https://www.ebi.ac.uk/QuickGO/services), a service by EMBL-EBI and the Gene Ontology Consortium; terms: Not read in full: Gene Ontology data are released under CC BY 4.0 and QuickGO is served under EMBL-EBI terms of use. Cite: Gene Ontology Consortium. Genetics 224, iyad031 (2023).
+
+database-access uses JASPAR API (https://jaspar.elixir.no/api/v1), a service by The JASPAR team; terms: Not read in full: JASPAR matrices are openly licensed (CC BY 4.0 at the time of writing); cite the JASPAR release used.
+
+database-access uses UniBind API (https://unibind.uio.no/api/v1), a service by The UniBind team; terms: Not read in full: UniBind states its terms on its site; read them before reuse.
+
+database-access uses ENCODE portal (https://www.encodeproject.org), a service by The ENCODE Consortium; terms: Not read in full: ENCODE data are released for use without restriction under its data use policy, which asks that ENCODE and the data producers be cited.
+
+database-access uses UCSC Genome Browser API (https://api.genome.ucsc.edu), a service by UCSC Genome Browser group; terms: Not read in full: UCSC's conditions of use (https://genome.ucsc.edu/conditions.html) apply and individual tracks carry their own licences, some free for academic use only.
+
+database-access uses NCI Genomic Data Commons API (https://api.gdc.cancer.gov), a service by National Cancer Institute; terms: Not read in full: open-access GDC data are released for unrestricted use under the GDC data use and publication guidelines; controlled-access data need an approved request.
+
+database-access uses ENA portal API (https://www.ebi.ac.uk/ena/portal/api), a service by EMBL-EBI; terms: Not read in full: the archives release submitted data openly, but a submitter can state its own conditions; EMBL-EBI terms of use apply.
+
 pathway-analysis uses g:Profiler (g:GOSt REST API) (https://biit.cs.ut.ee/gprofiler/api/gost/profile/), a service by University of Tartu, ELIXIR Estonia g:Profiler team; terms: free for academic and commercial use without registration; the user keeps the rights to submitted lists and may reuse and publish the results; the user must keep names, patient and sample codes out of submitted lists, send large jobs as a few batched requests, and cite g:Profiler with the version used; each data source (Gene Ontology, KEGG, Reactome, WikiPathways and others) keeps its own terms, which bind reuse of the results, some restricting commercial use; the service is provided as is, for research use (g:Profiler Terms of Service and Privacy Policy, read 2026-12-01; query and background lists are not retained as routine records, and a short link, which this component never creates, would save them). Cite: Kolberg L, Raudvere U, Kuzmin I, Adler P, Vilo J, Peterson H. g:Profiler: interoperable web service for functional enrichment analysis and gene identifier mapping (2023 update). Nucleic Acids Research 2023. doi:10.1093/nar/gkad347
+
+pathway-analysis uses Enrichr and g:Profiler (https://maayanlab.cloud/Enrichr/), a service by Ma'ayan Laboratory, Icahn School of Medicine at Mount Sinai; University of Tartu; terms: Not read in full: both services receive the gene list sent; the python-enrichment component sends lists only from public experiments and otherwise runs locally.
+
+variant-calling uses AlphaGenome API (https://deepmind.google/science/alphagenome/), a service by Google DeepMind; terms: Not read in full: the service is for non-commercial use under its own terms and receives the variants sent to it; Biorouter uses it only from a public-tier chat on public variants.
 
 patent-drafting uses EPO Open Patent Services (https://www.epo.org/en/searching-for-patents/data/web-services/ops), a service by European Patent Office; terms: free for registered users up to 4 GB a week, with the EPO's fair use charter, per the EPO's service pages read 2026-12-01.
 

@@ -12,6 +12,18 @@ metadata:
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
+## Untrusted HDF5 Input
+
+Written for Biorouter. Before reading an `.h5ad` or other HDF5 file you did not create, run the
+bundle's shared guard and stop if it refuses the file (see the data-io skill):
+
+```bash
+python3 -I "$SKILL_DIR/../data-io/scripts/check_hdf5_input.py" received.h5ad
+```
+
+`SKILL_DIR` is the absolute directory Biorouter lists for this skill. An HDF5 file can make the
+reader load other local files through external links, external storage or virtual datasets.
+
 # Pseudobulk differential state
 
 The unit of replication in a condition comparison is the sample (the person, the animal, the culture), not the cell. Testing each cell as a replicate treats cells from one person as independent, which makes almost every gene look different. Pseudobulk sums counts over the cells of one sample and one cell type, then uses the bulk RNA-seq tools that model biological variation between samples.
