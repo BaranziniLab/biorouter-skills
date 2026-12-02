@@ -22,6 +22,7 @@ Computational chemistry for drug discovery covering molecular representations, s
 | qsar-modeling | chemprop 2.2.x D-MPNN + RDKit 2D; OECD 5 principles; applicability domain |
 | generative-design | REINVENT 4 generator types (Reinvent, Libinvent, Linkinvent, Mol2Mol); MPO scoring |
 | admet-prediction | ADMETlab 3.0 (119 platform features, including 77 prediction models), ensemble hERG prediction, PAINS filters |
+| drug-drug-interaction | KEGG-listed contraindication and precaution pairs among named drugs; fail-closed report where an unknown pair is never "no interaction"; research use only |
 | virtual-screening | AutoDock Vina, SMINA, GNINA with CNN scoring; ZINC22 / Enamine REAL ultralarge |
 | pose-validation | PoseBusters physical-validity, strain energy, geometric checks |
 | ml-docking-rescoring | DiffDock-L + GNINA hybrid; Boltz-1/Boltz-2; Chai-1; AlphaFold3 ligand |
