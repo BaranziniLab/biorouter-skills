@@ -38,7 +38,11 @@ Secret and content reads:
 - `aws ssm get-parameter`, `get-parameters` and `get-parameters-by-path` with decryption
 - `aws s3 cp`, `sync` and `aws s3api get-object` of any object
 - `aws logs filter-log-events`, `get-log-events`, `start-query` and `aws cloudtrail lookup-events` (log and event payloads)
-- reads that carry secrets inside configuration, unless a projection removes the field: `lambda get-function`, `get-function-configuration` and `list-functions` (environment variables), `ecs describe-task-definition` and `codebuild batch-get-projects` (environment), `glue get-connection` without hiding the password, `apigateway get-api-keys` with values, `cognito-idp describe-user-pool-client` (client secret), `ec2 describe-instance-attribute` for user data, `ec2 describe-launch-template-versions`, `cloudformation get-template` and `describe-stacks`
+- reads that carry secrets inside configuration, unless a projection removes the field: `lambda get-function`, `get-function-configuration` and `list-functions` (environment variables), `ecs describe-task-definition` and `codebuild batch-get-projects` (environment), `glue get-connection` without hiding the password, `apigateway get-api-keys` with values, `cognito-idp describe-user-pool-client` (client secret), `ec2 describe-instance-attribute` for user data, `ec2 describe-launch-template-versions`, `cloudformation get-template` and `describe-stacks`, `ecr batch-get-image`
+- `aws ec2 get-password-data`, `ec2 get-console-output`, `aws lightsail get-instance-access-details` and `download-default-key-pair`
+- `aws ssm send-command` and `start-session`, `aws lambda invoke` (they run code or open a shell)
+- `aws dynamodb scan`, `query` and `get-item` (stored data)
+- `aws s3 ls` and `aws s3api list-objects` and `list-objects-v2` (object keys can carry names and record numbers; use bucket-level settings and counts from the cloud file instead)
 
 Every write, however it is spelled: `create-`, `put-`, `delete-`, `update-`, `modify-`, `attach-`, `detach-`, `enable-`, `disable-`, `tag-`, `untag-`, `set-`, `add-`, `remove-`, `register-`, `authorize-`, `revoke-`, `associate-`, `import-`, `restore-`, `copy-`, `terminate-`, `run-instances`, and the high level `aws s3 mv`, `rm`, `mb` and `rb`.
 
@@ -53,6 +57,8 @@ Every write, however it is spelled: `create-`, `put-`, `delete-`, `update-`, `mo
 - `az acr credential show`, `az acr login --expose-token`
 - `az cosmosdb keys list`, `az servicebus namespace authorization-rule keys list`, `az eventhubs namespace authorization-rule keys list`, `az redis list-keys`, `az sql` and `az postgres` commands that print passwords or connection strings
 - `az aks get-credentials`
+- `az functionapp keys list`, `az webapp deployment list-publishing-credentials` and `list-publishing-profiles`, `az cognitiveservices account keys list`, `az search admin-key show`, `az appconfig credential list`, `az containerapp secret list`
+- `az vm run-command invoke` (runs code on the machine), `az container show` and `az containerapp show` (environment values)
 - `az monitor log-analytics query`, `az monitor activity-log list` payloads, and any data plane query against a database, search index or analytics store
 - `az group delete`, `az resource delete`, and every command with `--yes`, `--no-wait` or `--force`
 - `az extension add`, and anything that installs a tool or a preview extension
@@ -66,6 +72,8 @@ Every write, however it is spelled: `create-`, `put-`, `delete-`, `update-`, `mo
 - `gcloud iam service-accounts keys create` and `upload`
 - `gcloud container clusters get-credentials`, `gcloud compute ssh` (adds a key to project metadata), `gcloud sql generate-login-token`
 - `gcloud kms decrypt` and every `gcloud kms` command
+- `gcloud compute instances describe`, `gcloud compute project-info describe` and `gcloud compute instances get-serial-port-output` (metadata, startup scripts and console output often hold secrets)
+- `gcloud run services describe`, `gcloud run jobs describe` and `gcloud functions describe` (environment variables)
 - `gcloud storage cat` and `cp` of objects, `gsutil cat` and `cp`
 - `gcloud logging read`, `gcloud logging tail`, and any `bq query` against audit logs or application data
 - `bq query` of any kind that the person did not read first: the person runs billing export queries themselves

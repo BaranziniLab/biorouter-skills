@@ -49,7 +49,7 @@ These rules hold in every chat, in every permission mode, and for every cloud.
 
 Cloud accounts name colleagues, projects and sometimes patients: an object key can carry a record number, a tag can carry a name, a policy lists email addresses. Ask the person to keep this review in a private chat. Mask account, subscription and project ids and resource names in the answer unless the person asks to see them, and tell the person that masking in the answer does not remove what they pasted. Counts and configuration keep most of this out; never ask for the rest.
 
-Every read the person makes is recorded in the provider's audit trail (CloudTrail, the Azure Activity Log, Cloud Audit Logs) under their identity. Say so once.
+Reads may be recorded under the person's identity, depending on the account's logging settings: AWS CloudTrail records management reads by default, the Azure Activity Log mostly records changes and actions rather than reads, and Google Cloud's read records (Data Access audit logs) are off by default for most services. Say once that the review may leave a trace and that the person's own settings decide how much.
 
 ## Workflow
 

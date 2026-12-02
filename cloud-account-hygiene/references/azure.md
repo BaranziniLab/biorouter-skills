@@ -73,12 +73,12 @@ Resources
 | summarize count()
 ```
 
-Storage accounts that allow public blob access:
+Storage accounts that allow public blob access. An older account may never have set the property, and an unset value is treated as allowed, so the query counts unset as well as true (confirm the default against Microsoft Learn before relying on it):
 
 ```
 Resources
 | where type =~ 'microsoft.storage/storageaccounts'
-| where properties.allowBlobPublicAccess == true
+| where isnull(properties.allowBlobPublicAccess) or properties.allowBlobPublicAccess != false
 | summarize count()
 ```
 
@@ -104,7 +104,7 @@ Also useful, as counts: resources whose provisioning did not succeed, resources 
 
 Cleanup advice for the person, when they plan to remove an environment: confirm the exact environment first, say that removing it deletes data-bearing resources, keep shared resources, and check afterwards that the deletion happened. Whatever the tool offers to skip confirmation, the person does not use.
 
-Every call you cause is recorded in the Activity Log under the person's identity. Show the person the tenant and subscription before the first check.
+Calls you cause may leave a trace under the person's identity: the Activity Log mostly records changes and actions, and reads appear only where diagnostic logging is on. Show the person the tenant and subscription before the first check.
 
 ## Related documentation
 
