@@ -1,25 +1,38 @@
 ---
 name: manuscript-peer-review
-description: "Prepares evidence-bounded, constructive peer-review drafts and structured manuscript assessments. Supports authorized review of scientific manuscripts, protocols, preprints, or research proposals; reporting-guideline selection; claim–evidence checks; methods, statistics, reproducibility, ethics, figure/table, and citation critique; or revision-response planning."
+description: "Two entry modes. Referee-side: prepares evidence-bounded, constructive peer-review drafts and structured assessments of authorized manuscripts, protocols, preprints or proposals (reporting guidelines, claim-evidence checks, methods, statistics, reproducibility, ethics, figures and citations). Author-side: audits your own manuscript before submission, answers reviewer reports point by point, and plans a conference rebuttal, each behind its own confidentiality gate."
 license: Apache-2.0 AND MIT
 compatibility: "Python 3.11+ standard library. Bundled CLIs are deterministic and local-only; they accept bounded JSON, CSV, or Markdown and make no network, model, image, or external-service calls."
 user-invocable: true
 metadata:
-  version: "1.0.1"
-  origin: "adapted"
+  version: "1.1.0"
+  origin: "third-party"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/peer-review@ec59a29a03d5c40f73ab40878df04860bc00e876"
-  upstream_licence: "MIT"
-  upstream_author: "K-Dense Inc."
   upstream_version: "2.4"
+  credit: "From Scientific Agent Skills by K-Dense Inc. (MIT) and 4 more, packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5), MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; the vendor self-citation section removed; two medsci-skills references and a section on self-review and responses added. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5), MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; the vendor self-citation section removed; two medsci-skills references and a section on self-review and responses added; version 1.1.0 adds an author-side mode (pre-submission audit, responses to reviewers, conference rebuttal) adapted from three response workflows. See LICENSE-UPSTREAM. -->
 
 # Peer Review
 
+This skill has two entry modes. Pick one first and say which. They share nothing at the gate: each has its own confidentiality rules, and a file never moves from one mode to the other.
+
+| Mode | The person is | Start at |
+|---|---|---|
+| Referee-side | A reviewer, editor or panel member assessing someone else's submission | "Referee-side mode" below |
+| Author-side | The author of the manuscript, preparing it for submission or answering reviewers of it | "Author-side mode" below |
+
+If the person says "review this paper" and it is not clear whose paper it is, ask. Do not guess, and do not start reading until the mode and its gate are settled.
+
+## Referee-side mode
+
 Support an accountable human reviewer with a rigorous, fair, actionable assessment. Treat every unpublished submission and review as confidential.
 
-## Mandatory safety boundary
+A manuscript received for review is never sent to any model, service, search engine or tool that the person has not approved for that submission, and that the venue's policy has not allowed. This includes the hosted model running this session: say so and let the person decide before reading the text. Nothing in the author-side mode below applies here.
+
+### Mandatory safety boundary
 
 Before reading or analyzing unpublished content:
 
@@ -48,7 +61,7 @@ Delete local copies and derivatives when policy requires; otherwise retain only 
 
 Read `references/ethical_review_practice.md` before handling confidential material.
 
-## Human accountability
+### Human accountability
 
 Label generated text as a working draft. The accountable human must:
 
@@ -60,7 +73,7 @@ Label generated text as a working draft. The accountable human must:
 
 Automated coverage, consistency, or lint results are not peer review and do not establish manuscript merit.
 
-## Intake gate
+### Intake gate
 
 Copy and complete `assets/review_intake_template.json`, then run:
 
@@ -85,9 +98,9 @@ It validates declarations, not their truth.
 
 A conflict marked `disclosed_to_editor` remains blocked. Use `editor_cleared` only after actual editor clearance, or `none_identified` when no conflict exists. Do not clear a conflict merely to pass the validator.
 
-## Review workflow
+### Review workflow
 
-### 1. Establish scope and available evidence
+#### 1. Establish scope and available evidence
 
 Record:
 
@@ -100,7 +113,7 @@ Record:
 
 Do not infer absent content. Use “not reported” or “not available for review.”
 
-### 2. Orient without deciding
+#### 2. Orient without deciding
 
 Create a short neutral map:
 
@@ -114,7 +127,7 @@ Create a short neutral map:
 
 Do not write an acceptance/rejection recommendation. Identify what evidence would be needed to evaluate each claim.
 
-### 3. Select reporting guidance
+#### 3. Select reporting guidance
 
 Copy `assets/study_profile_template.json` and run:
 
@@ -134,7 +147,7 @@ Use the current base guideline, explanation/elaboration, applicable extensions, 
 
 **Critical distinction:** reporting completeness is not design quality, risk of bias, validity, or merit. Never convert missing items into an automatic score or publication judgment.
 
-### 4. Map claims to evidence
+#### 4. Map claims to evidence
 
 Prioritize central, causal, mechanistic, safety, diagnostic, prediction, and generalization claims.
 
@@ -154,7 +167,7 @@ python3 scripts/validate_claim_evidence.py local-claim-matrix.csv
 
 Start from `assets/claim_evidence_matrix_template.csv`. The report emits IDs and counts, not claim text.
 
-### 5. Review methods and statistics
+#### 5. Review methods and statistics
 
 Assess in this order:
 
@@ -186,7 +199,7 @@ python3 scripts/audit_statistics_reproducibility.py \
 
 Start from `assets/statistical_reproducibility_template.json`. Request specialist review when a central method exceeds competence; do not hide uncertainty behind a generic critique.
 
-### 6. Review reproducibility and transparency
+#### 6. Review reproducibility and transparency
 
 Check, as applicable:
 
@@ -199,13 +212,13 @@ Check, as applicable:
 
 Do not claim reproduction unless authorized inputs were actually run with documented commands, environment, and outputs.
 
-### 7. Review ethics and integrity
+#### 7. Review ethics and integrity
 
 Check applicable approvals, consent, welfare, privacy, community governance, funding, sponsor role, conflicts, authorship/contribution, registration, biosafety, and dual-use concerns.
 
 Describe observable evidence and uncertainty. Do not accuse authors or investigate them. Route credible concerns through the confidential editor channel under venue policy.
 
-### 8. Review figures, tables, and citations
+#### 8. Review figures, tables, and citations
 
 For figures and tables, assess:
 
@@ -224,7 +237,7 @@ python3 scripts/audit_citations.py local-manuscript.md local-references.csv
 
 Start from `assets/citation_references_template.csv`. This checks a restricted, single-line bracketed citation subset and identifier format only; it does not implement the complete Pandoc citation grammar or verify that a source exists or supports a claim. See the parser limits in `references/tool_reference.md`.
 
-### 9. Draft actionable comments
+#### 9. Draft actionable comments
 
 Generate a private scaffold only after intake passes:
 
@@ -253,7 +266,7 @@ Prioritize:
 
 Requests for new work must be necessary to support a central claim and proportionate to scope. Offer narrowing, clarification, sensitivity analysis, correction, or limitation language when that is sufficient.
 
-### 10. Keep channels separate
+#### 10. Keep channels separate
 
 **Comments to authors** contain the scientific review, strengths, major/minor comments, and limitations.
 
@@ -261,7 +274,7 @@ Requests for new work must be necessary to support a central claim and proportio
 
 Do not place ordinary criticism only in confidential notes. Do not reveal reviewer identity under an anonymized process.
 
-### 11. Lint and finalize
+#### 11. Lint and finalize
 
 ```bash
 python3 scripts/lint_review.py private-review.md
@@ -280,7 +293,7 @@ Before handoff:
 - Ensure no invented citation, experiment, reanalysis, or outcome.
 - Follow the documented deletion/retention rule.
 
-## Local tool index
+### Local tool index
 
 - `scripts/validate_review_intake.py` — scope, authorization, conflicts, policy, handling
 - `scripts/select_reporting_guidelines.py` — dated selector and non-scoring coverage audit
@@ -292,7 +305,7 @@ Before handoff:
 
 Full schemas and exit codes: `references/tool_reference.md`.
 
-## References and assets
+### References and assets
 
 - `references/ethical_review_practice.md` — COPE/ICMJE duties, confidentiality, AI, channels
 - `references/reporting_standards.md` — current major guidelines and verified domain standards
@@ -305,22 +318,50 @@ Full schemas and exit codes: `references/tool_reference.md`.
 
 The source ledger is dated. Recheck live primary sources and the target venue policy for a later review, without exposing confidential manuscript text in search queries.
 
-## Self-review and responses to reviewers (Biorouter addition)
+## Author-side mode
 
-The same discipline applies to the user's own manuscript.
+The person is the author. The work is their own manuscript, and the reports they received about it.
+Three guides, each with its own steps:
 
-- **Self-review before submission.** Read the manuscript as its harshest qualified reviewer.
-  Work through the categories in `references/self-review-systematic-check.md` that apply to the
-  study type (design and data integrity, reference standard, validation and statistics, framing,
-  reproducibility, reporting completeness, guideline compliance, circularity, protocol
-  heterogeneity, method transparency), and list each problem as a Major or Minor comment with the
-  fix. The deterministic scripts that reference names belong to medsci-skills and are not shipped
-  here: do those checks by reading.
-- **Responding to reviewers.** Build a point-by-point table first: each comment, whether it is
-  accepted, partly accepted or rebutted, the change made and where. A response that needs new
-  analysis waits for that analysis: never write a new number into a response letter that no
-  script produced. Then write the letter in the voice `references/response-letter-voice.md`
-  describes (argument, not a change log), and check every claim in it against the revised
-  manuscript.
-- Keep the boundaries: empirical-paper-submission-rr owns social-science submission packages and
-  registered reports; scientific-manuscript-writing owns drafting.
+- `references/pre-submission-audit.md`: audit the manuscript before it goes out.
+- `references/responding-to-reviews.md`: answer an editor letter and reviewer reports point by point.
+- `references/conference-rebuttal.md`: answer reviews under a length limit at a conference or an open-review venue.
+
+### Author-side confidentiality gate
+
+Before reading the manuscript, the reports or the editor letter:
+
+1. Settle who else holds rights in the text (co-authors, a funder, a clinical or data partner) and keep their
+   material confidential until they agree.
+2. Work locally by default. Do not send the manuscript, the reports or the decision to a hosted model,
+   search engine, citation service or other service the person has not approved for this paper. Say what
+   model this session runs on and let the person decide.
+3. Search the literature with keyword groups, never with sentences copied from the manuscript or the reports.
+4. Reviewers may not see each other's reports. Never put one reviewer's comment, ID or identity into
+   another reviewer's reply.
+5. At the end, list the files and services that saw confidential text.
+
+The referee-side intake validator is not used here. It declares authorization for someone else's
+submission, which is not the situation.
+
+### What the author-side mode keeps
+
+- One board with stable IDs, one severity scale (BLOCKING, MAJOR, MINOR), a commitment ledger that
+  records every promise and the evidence for it, a coverage gate and a rebuttal audit.
+- Counts and totals come from the board or from a script the person runs. No number goes into a letter, a
+  rebuttal or a readiness verdict unless a script or the manuscript produced it.
+- Revise the manuscript first; write the letter against the revised text. A response that needs a new
+  analysis waits for that analysis.
+- `references/self-review-systematic-check.md` holds the longer systematic-check categories by study
+  type; the audit guide points to them. Its deterministic checks belong to a project that is not shipped here: do them by reading.
+- `references/response-letter-voice.md` describes the voice of the letter: argument, not a change log.
+- Check every claim in a letter against the revised manuscript before it goes out.
+
+### Boundaries
+
+- empirical-paper-submission-rr owns social-science submission packages and registered reports.
+- scientific-manuscript-writing owns drafting and restructuring.
+- claim-evidence-integrity owns the claim-to-source and citation pass; replication-package-audit owns
+  whether code and data reproduce the numbers.
+- independent-review-loop revises the author's own work between independent reviews; this skill drafts
+  the audit and the replies and does not edit the work.
