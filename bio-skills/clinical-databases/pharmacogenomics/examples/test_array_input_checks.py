@@ -132,6 +132,12 @@ class Status(unittest.TestCase):
         self.assertEqual(g['tested'], '1 of 2')
         self.assertIn('rsQ2', g['reasons'])
 
+    def test_empty_snp_list_is_indeterminate_never_fully_read(self):
+        g = aic.gene_status([], {}, PANEL)
+        self.assertEqual(g['gene_status'], 'Indeterminate')
+        self.assertEqual(g['tested'], '0 of 0')
+        self.assertIn('snps', g['reasons'])
+
     def test_gene_fully_read(self):
         r = self.recs(('rsQ1', 1, 5, 'GA'), ('rsQ2', 1, 6, 'CC'))
         g = aic.gene_status(['rsQ1', 'rsQ2'], r, PANEL)

@@ -541,9 +541,9 @@ def cpic_guideline(gene_symbol):
 
 **7. CYP3A5 *3 / non-expresser confusion**
 - Trigger: Apply "CYP3A5 normal metabolizer" to *3/*3 in tacrolimus dosing.
-- Mechanism: *3/*3 are NON-EXPRESSERS (most common state in non-AFR); expressers (any *1) need 1.5-2x higher dose.
-- Symptom: Tacrolimus over-dosing in expressers; under-dosing in non-expressers.
-- Fix: Apply CPIC 2015 (Birdwell) tacrolimus dosing; flag expresser status.
+- Mechanism: *3/*3 are NON-EXPRESSERS (most common state in non-AFR); expressers (any *1) have lower tacrolimus exposure at the same dose in published cohorts.
+- Symptom: Expresser status read backwards, so the exposure difference is described the wrong way round.
+- Fix: Report the expresser or non-expresser status and cite the current CPIC tacrolimus guideline; this skill gives no dose.
 
 **9. Defaulting an unknown allele to normal**
 - Trigger: `table.get(allele, 1.0)` or any default that treats a missing allele, a missing call or an empty list as normal function.
@@ -612,7 +612,7 @@ def cpic_guideline(gene_symbol):
 |---------|-------|----------|
 | CYP2D6 reported as UM in samples with *4xN | Tool not SV-aware OR Caudle 2020 not applied | Use Cyrius; check *4xN handling |
 | East-Asian patient labeled CYP2D6 NM | *10 still at activity 0.5 | Update activity table to Caudle 2020 (*10 = 0.25) |
-| African patient suffers warfarin bleeding despite "wildtype" CYP2C9 | Panel omits *5/*6/*8/*11 (AFR-common) | Use ancestry-aware panel; supplement with INR-guided dosing |
+| African patient suffers warfarin bleeding despite "wildtype" CYP2C9 | Panel omits *5/*6/*8/*11 (AFR-common) | Use ancestry-aware panel; supplement with an ancestry-aware panel; any dosing question goes to the clinician and the current guideline |
 | Severe thiopurine toxicity in TPMT-wildtype EAS patient | NUDT15 not tested | Always pair TPMT + NUDT15 |
 | Patient with CYP2C19 *2/*2 and clopidogrel failure | Expected for a poor-metabolizer genotype in a cohort review | Cite what CPIC says about alternative P2Y12 agents; the choice is a clinician's |
 | DPYD AS reported as 0 for one heterozygous no-function variant | One allele scored; the reference allele dropped | Score both alleles (AS 1.0 for a het \*2A) and keep phase |

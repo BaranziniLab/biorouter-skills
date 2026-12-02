@@ -148,6 +148,9 @@ def snp_status(record, ref, alt, strand_confirmed=False):
 
 def gene_status(gene_snps, records, panel, strand_confirmed=False):
     """Rule R11. panel maps rsid -> (ref, alt) for the gene's SNPs. Never returns normal for a gap."""
+    if not gene_snps:
+        return {'gene_status': INDETERMINATE, 'tested': '0 of 0',
+                'reasons': {'snps': 'empty SNP list: nothing was read, so nothing can be called'}}
     results = {rsid: snp_status(records.get(rsid), *panel[rsid], strand_confirmed=strand_confirmed) for rsid in gene_snps}
     called = [r for r, v in results.items() if v['status'] == 'called']
     bad = {r: v['reason'] for r, v in results.items() if v['status'] != 'called'}
