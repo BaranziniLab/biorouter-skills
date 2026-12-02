@@ -34,10 +34,11 @@ This skill encodes (a) when to use each retrieval strategy, (b) the precise rate
 ## Required Setup
 
 ```python
+import os
 from Bio import Entrez
 import time
-Entrez.email = 'researcher@institution.edu'
-Entrez.api_key = 'YOUR_KEY'  # 3 -> 10 req/sec; mandatory for bulk
+Entrez.email = os.environ['NCBI_EMAIL']  # your own address; NCBI requires one
+Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit from 3 to 10 requests a second
 Entrez.tool = 'project-name'
 ```
 

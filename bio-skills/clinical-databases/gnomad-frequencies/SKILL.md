@@ -183,22 +183,26 @@ def query_variant(chrom, pos, ref, alt, dataset='gnomad_r4'):
 
 
 def grpmax_faf95(payload):
-    '''Extract the grpmax FAF95; the ACMG-grade frequency. Excludes bottleneck groups.'''
-    exome = payload.get('exome') if payload else None
-    if exome and exome.get('faf95'):
-        return {
-            'faf95': exome['faf95'].get('popmax'),
-            'grpmax_ancestry': exome['faf95'].get('popmax_population'),
-            'source': 'exome'
-        }
-    genome = payload.get('genome') if payload else None
-    if genome and genome.get('faf95'):
-        return {
-            'faf95': genome['faf95'].get('popmax'),
-            'grpmax_ancestry': genome['faf95'].get('popmax_population'),
-            'source': 'genome'
-        }
-    return {'faf95': 0.0, 'grpmax_ancestry': None, 'source': 'absent'}
+    '''Extract the grpmax FAF95; the ACMG-grade frequency. Excludes bottleneck groups.
+
+    Returns faf95=None whenever gnomAD gives no usable value, and says why in `source`:
+      'exome' / 'genome' : a FAF95 was found
+      'absent'           : the variant is not in gnomAD at all (payload is None)
+      'no_faf95'         : gnomAD holds the variant but reports no FAF95 for it
+    None is never 0.0, and 'no_faf95' is never 'absent': only true absence supports PM2.
+    '''
+    if payload is None:
+        return {'faf95': None, 'grpmax_ancestry': None, 'source': 'absent'}
+    for source in ('exome', 'genome'):
+        block = payload.get(source)
+        faf = block.get('faf95') if block else None
+        if faf and faf.get('popmax') is not None:
+            return {
+                'faf95': faf['popmax'],
+                'grpmax_ancestry': faf.get('popmax_population'),
+                'source': source
+            }
+    return {'faf95': None, 'grpmax_ancestry': None, 'source': 'no_faf95'}
 ```
 
 ## ACMG BS1/BA1 Application
@@ -223,14 +227,17 @@ def max_credible_af(prevalence, max_allelic_contribution=1.0, max_genetic_contri
     return (prevalence * max_genetic_contribution * max_allelic_contribution) / (penetrance * 2)
 
 
-def apply_bs1_ba1(grpmax_faf95_val, max_credible, ba1_threshold=0.05):
+def apply_bs1_ba1(grpmax_faf95_val, max_credible, ba1_threshold=0.05, source='absent'):
     '''Apply ClinGen SVI BS1/BA1 criteria.
 
     BA1 default 5% per ClinGen SVI; VCEP-specific overrides exist (Hearing Loss = 0.5%).
     BS1 = max-credible-AF specific to gene+disease.
+    Pass grpmax_faf95()['source'] as `source`. PM2_Supporting needs true absence
+    ('absent'); a variant gnomAD holds without a FAF95 ('no_faf95') gets no code here,
+    so check its AC and AN directly.
     '''
     if grpmax_faf95_val is None:
-        return 'PM2_Supporting'  # Absent or ultra-rare
+        return 'PM2_Supporting' if source == 'absent' else None
     if grpmax_faf95_val > ba1_threshold:
         return 'BA1'
     if grpmax_faf95_val > max_credible:

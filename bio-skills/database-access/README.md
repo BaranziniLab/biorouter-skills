@@ -6,6 +6,8 @@ Programmatic access to NCBI, EMBL-EBI (Ensembl, ENA, UniProt, BioStudies), and i
 
 **Tool type:** mixed | **Primary tools:** Bio.Entrez, NCBI Datasets CLI, BLAST+, sra-tools, Foldseek, MMseqs2, DIAMOND, HMMER, pybiomart, requests (UniProt REST, Ensembl REST, STRING, BioGRID, OmniPath, SIGNOR)
 
+**NCBI contact details.** The Entrez examples read your own contact address from the `NCBI_EMAIL` environment variable and an optional NCBI API key from `NCBI_API_KEY`. They hold no placeholder address or key; a script that needs the address stops with a message when it is not set.
+
 ## Skills
 
 | Skill | Description |

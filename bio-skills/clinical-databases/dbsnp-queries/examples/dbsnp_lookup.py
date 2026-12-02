@@ -16,7 +16,8 @@ REFSEQ_GRCH38 = {
     '9': 'NC_000009.12', '10': 'NC_000010.11', '11': 'NC_000011.10', '12': 'NC_000012.12',
     '13': 'NC_000013.11', '14': 'NC_000014.9', '15': 'NC_000015.10', '16': 'NC_000016.10',
     '17': 'NC_000017.11', '18': 'NC_000018.10', '19': 'NC_000019.10', '20': 'NC_000020.11',
-    '21': 'NC_000021.9', '22': 'NC_000022.11', 'X': 'NC_000023.11', 'Y': 'NC_000024.10'
+    '21': 'NC_000021.9', '22': 'NC_000022.11', 'X': 'NC_000023.11', 'Y': 'NC_000024.10',
+    'MT': 'NC_012920.1'
 }
 
 
@@ -93,7 +94,8 @@ def vcf_to_canonical_spdi(chrom, pos, ref, alt):
     The Variant Overprecision Correction Algorithm normalizes left/right-aligned
     representations to a single canonical form -- required for cross-database joins.
     '''
-    refseq = REFSEQ_GRCH38.get(str(chrom).lstrip('chr'))
+    name = str(chrom).removeprefix('chr').upper()
+    refseq = REFSEQ_GRCH38.get('MT' if name == 'M' else name)
     if refseq is None:
         return None
     raw_spdi = f'{refseq}:{pos - 1}:{ref}:{alt}'

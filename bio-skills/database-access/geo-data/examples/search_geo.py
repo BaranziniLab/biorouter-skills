@@ -2,10 +2,15 @@
 # Reference: biopython 1.83+, entrez direct 21.0+ | Verify API if version differs
 from Bio import Entrez
 import gzip
+import re
 import urllib.request
 import time
 
-Entrez.email = 'your.email@example.com'
+import os
+import sys
+
+Entrez.email = os.environ.get('NCBI_EMAIL') or sys.exit(
+    'Set NCBI_EMAIL to your own contact address first; NCBI requires one.')
 DELAY = 0.34
 
 
@@ -26,7 +31,9 @@ def search_geo(term, study_type='gse', organism=None, gds_type=None, max_results
 
 def detect_super_series(gse):
     '''Check the SOFT family file for !Series_relation. Returns (super_of, sub_of).'''
-    prefix = gse[:-3] + 'nnn'
+    if not re.fullmatch(r'GSE[0-9]+', gse):
+        raise ValueError(f'not a GEO series accession: {gse!r}')
+    prefix = re.sub(r'[0-9]{1,3}$', 'nnn', gse)
     url = f'https://ftp.ncbi.nlm.nih.gov/geo/series/{prefix}/{gse}/soft/{gse}_family.soft.gz'
     try:
         with urllib.request.urlopen(url, timeout=30) as resp:
