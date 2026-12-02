@@ -5,3 +5,7 @@
 
 # Archives built by scripts/build-zip.mjs
 /dist/
+
+# Python bytecode
+__pycache__/
+*.pyc
