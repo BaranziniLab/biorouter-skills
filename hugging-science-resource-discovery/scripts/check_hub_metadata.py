@@ -116,7 +116,7 @@ def check(rec, kind):
             if pickles:
                 add("info", "weights", "pickle-format files also present; download only the safetensors files with an explicit file pattern")
         elif pickles:
-            add("blocked", "weights", "only pickle-based weight files (" + ", ".join(pickles[:3]) + "); loading them can run code. Look for a safetensors conversion, or load only after review in an isolated environment with weights_only loading")
+            add("blocked", "weights", "only pickle-based weight files (" + ", ".join(pickles[:3]) + "); loading them can run code. Do not load them. Look for a safetensors conversion, or stop and ask the person whether to proceed")
         elif other:
             add("warn", "weights", "weights are in " + ", ".join(sorted({n.rsplit('.', 1)[-1] for n in other})) + "; confirm the runtime that reads them")
         else:
