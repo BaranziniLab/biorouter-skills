@@ -11,7 +11,7 @@ Take the target from the person's words. When it has two readings, ask; do not g
 | The person gave | Target | What to run |
 |---|---|---|
 | nothing, or "my changes" | the working tree | the diff of tracked changes against `HEAD`, plus every untracked file the next section lists |
-| a branch name, or "against main" | what would merge | the base-branch rule below |
+| a branch name, or "against main" | what would merge, whether or not that branch is checked out | the base-branch rule below |
 | a commit hash | that one commit | `git show` of it, with its title |
 | a pull request number or link | that pull request | `gh pr view` and, after the path list in "List first, read second", per-file diffs, with `--repo` |
 | instructions in words ("only the auth changes") | their scope, on top of one of the above | follow them as scope; if the instructions are empty, ask what to review |
@@ -31,11 +31,13 @@ Read each untracked file directly. Never run `git add`, not even `--intent-to-ad
 
 ### Base branch
 
-Compare what would actually merge, not the tip of the branch.
+Compare what would actually merge, not the tip of the branch. Two cases differ, and the first step decides which one applies.
 
-1. Take the comparison ref: the branch's upstream (`<branch>@{upstream}`) when it exists and is ahead of the local branch, otherwise the local branch. If the local branch does not resolve, try its configured upstream before reporting that the target is unavailable.
-2. Run `git merge-base HEAD <ref>`, then diff against that commit: `git diff <merge-base-sha>`. This covers the committed and the uncommitted work, and leaves out commits that are already in the base.
-3. A remote-tracking ref can be stale. Say so in the report. Do not fetch on your own; fetching is a network call, so offer it and wait for a yes.
+1. Find the branch to review (`<branch>`): the one the person named, or the current branch for "against main". Take its comparison ref: the branch's upstream (`<branch>@{upstream}`) when it exists and is ahead of the local branch, otherwise the local branch. If the local branch does not resolve, try its configured upstream before reporting that the target is unavailable.
+2. Find the base the person means (`<base>`): the branch they named after "against", otherwise the default branch (`origin/HEAD`, then `origin/main`, then `main`). Check it with `git rev-parse --verify --quiet --end-of-options '<base>^{commit}'`.
+3. **The named branch is the one checked out** (it is the current branch, or the person said "my changes against main"). Run `git merge-base '<base>' HEAD`, then `git diff --no-ext-diff --no-textconv <merge-base-sha>`. This covers the committed and the uncommitted work and leaves out commits already in the base.
+4. **The named branch is not checked out** (for example the person is on `main` and says "review feature-x"). Never diff `HEAD` or the working tree against it: that reports the person's own local state, not the branch. Run `git merge-base '<base>' '<ref>'`, then diff the two commits with no working tree involved: `git diff --no-ext-diff --no-textconv <merge-base-sha> '<ref>'` (the same form with `--numstat` and `--name-only` for the path list). Read whole files with `git show '<ref>:<path>'`. Uncommitted work and untracked files in the person's checkout are not part of this target, and the report says so.
+5. A remote-tracking ref can be stale. Say so in the report. Do not fetch on your own; fetching is a network call, so offer it and wait for a yes.
 
 ### One commit and pull requests
 
