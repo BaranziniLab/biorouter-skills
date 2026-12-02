@@ -1681,8 +1681,11 @@ def apply_coverage(records: list[RefRecord], coverage: dict[str, tuple[str, str]
         rec.read_coverage = level
         rec.read_locator = loc
         # A reference that is not verified, or that carries a notice, cannot back a claim whatever was read.
+        # An unknown retraction status (not run, failed, or no coverage) is not a clearance either.
+        integrity_clear = (rec.integrity_check == "nothing_found"
+                           or (rec.integrity_check == "flagged" and rec.status == "CORRECTED"))
         rec.supports_allowed = (integ.supports_allowed(level) and rec.status in ("OK", "CORRECTED")
-                                and bool(loc))
+                                and integrity_clear and bool(loc))
 
 
 FROZEN_CARRY = ("OK", "CORRECTED", "RETRACTED", "EXPRESSION_OF_CONCERN", "FABRICATED", "MISMATCH")

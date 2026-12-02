@@ -101,7 +101,7 @@ Source: https://github.com/anthropics/financial-services/tree/3e32c2287dcb637c18
 Commit: 3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f
 Licence: Apache-2.0 (the licence file keeps the unfilled appendix line and names no holder; the repository has no NOTICE file)
 Copyright Anthropic, PBC (the holder is taken to be the repository owner, as Biorouter's NOTICE does for its other Anthropic repositories)
-Credit as published: Anthropic FSI as the plugin author; Kensho Technologies, LLC as the author of the S&P Global partner plugin.
+Credit as published: Anthropic FSI as the plugin author; Kensho Technologies, LLC as the author of the S&P Global partner plugin, and Stu Harvey, who wrote its initial commit (1c7f044eb480) in kensho-technologies/spglobal-agent-skills.
 Used for: the derived-number rule in references/claims-ledger.md (method, rewritten): a percentage, difference or ratio is recomputed from the source's own counts and the arithmetic is shown.
 Changes: no text or code ships; the finance-specific steps were not used.
 

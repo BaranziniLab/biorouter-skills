@@ -94,7 +94,8 @@ The verifier cannot see what the checker read. Record it with `--coverage covera
 (columns `ref_id`, `coverage`, `locator`; coverage is `full_text`, `sections`, `abstract_only`,
 `title_only` or `unknown`). Each record then carries `read_coverage`, `read_locator` and
 `supports_allowed`, which is true only for a verified reference read in full or by section with a
-locator. An abstract-only, title-only or unknown reading never yields a `supports` verdict; the
+locator, whose retraction check found nothing or found only a correction notice (a check that
+failed, did not run or had no coverage never allows it). An abstract-only, title-only or unknown reading never yields a `supports` verdict; the
 claims ledger enforces it (see [claims ledger](claims-ledger.md)).
 
 ## Revision mode

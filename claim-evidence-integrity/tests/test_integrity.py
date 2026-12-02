@@ -178,6 +178,17 @@ class VerifierCase(unittest.TestCase):
         self.assertEqual(r.read_coverage, "unknown")
         self.assertFalse(r.supports_allowed)
 
+    def test_coverage_never_allows_supports_when_retraction_status_is_unknown(self):
+        r = self.run_one("10.9999/known.clean", self.routes(fx("crossref_clean"), (200, fx("openalex_clean"))))
+        key = r.ref_id.strip()
+        for state in ("check_failed", "not_run", "no_coverage"):
+            r.integrity_check = state
+            vr.apply_coverage([r], {key: ("full_text", "Results, Table 2")})
+            self.assertFalse(r.supports_allowed, state)
+        r.integrity_check = "nothing_found"
+        vr.apply_coverage([r], {key: ("full_text", "Results, Table 2")})
+        self.assertTrue(r.supports_allowed)
+
     def test_frozen_baseline_reports_drift_and_carries_unchanged(self):
         old = self.run_one("10.9999/known.clean", self.routes(fx("crossref_clean"), (200, fx("openalex_clean"))))
         old.fingerprint = vr.record_fingerprint(old)
