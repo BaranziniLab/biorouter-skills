@@ -358,6 +358,7 @@ def cmd_init(args):
         "check_in_every": check_in, "min_gain": min_gain,
         "cycles_used": 0, "spend": 0.0, "gate_queries": 0,
         "approval": None, "noise_floor": None, "noise": None, "change_checks": {},
+        "gated_commits": [],
         "baseline": None, "best_node": None, "best_commit": None, "best_gate_score": None,
         "final_assessment": None, "pending_checkpoint": None, "stopped": False, "checkpoints": [],
         "concluded": False, "created_at": now,
@@ -491,6 +492,8 @@ def cmd_baseline(args):
     run["baseline"] = {"gate_score": score, "dev_score": _need_number(data, "dev_score", allow_none=True), "commit": commit,
                        "evidence": data.get("evidence", "")}
     run["best_node"], run["best_commit"], run["best_gate_score"] = "n0", commit, score
+    if commit not in run.setdefault("gated_commits", []):
+        run["gated_commits"].append(commit)
     root = tree["nodes"]["n0"]
     root["metadata"].update(gate_score=score, commit=commit)
     _save(_paths(args.run_dir)[1], run)
@@ -588,6 +591,11 @@ def cmd_set_status(args):
     print(f"{node['id']} -> {args.status}")
 
 
+GATED_COMMIT_REFUSAL = ("this commit was already scored by the held-out gate (as the baseline or as another node's candidate); "
+                        "recording it again, or gating it again, would give a second look at the same candidate with a new score and select on noise. "
+                        "Gate a new candidate with a new commit instead.")
+
+
 def cmd_set_evidence(args):
     run, tree = _state(args.run_dir)
     _live(run)
@@ -596,9 +604,14 @@ def cmd_set_evidence(args):
         raise Refused("the root holds the baseline", 1)
     data = _read_json_input(args.from_file)
     meta = node["metadata"]
+    if meta.get("gate_score") is not None:
+        raise Refused("this node was already gated; its evidence cannot be rewritten. Gate a new candidate (a new node and a new commit) instead.", 2)
+    new_commit = _need_commit(data, "commit", allow_none=True)
+    if new_commit is not None and new_commit in run.get("gated_commits", []):
+        raise Refused(GATED_COMMIT_REFUSAL, 2)
     meta["dev_score"] = _need_number(data, "dev_score", allow_none=True)
     meta["result"] = str(data.get("result", ""))
-    meta["commit"] = _need_commit(data, "commit", allow_none=True)
+    meta["commit"] = new_commit
     meta["branch"] = data.get("branch") if isinstance(data.get("branch"), str) else None
     if isinstance(data.get("insight"), str):
         node["insight"] = data["insight"]
@@ -791,6 +804,8 @@ def cmd_merge(args):
     data = _read_json_input(args.from_file)
     score = _need_number(data, "test_score")
     commit = _need_commit(data)
+    if commit in run.get("gated_commits", []):
+        raise Refused(GATED_COMMIT_REFUSAL, 2)
     if node["metadata"]["commit"] != commit:
         raise Refused("the gate must score the exact commit recorded on the node; the commits differ", 2)
     check = run.get("change_checks", {}).get(commit)
@@ -801,6 +816,7 @@ def cmd_merge(args):
     ref = run["best_gate_score"]
     delta, passed = _improves(run, score, ref)
     run["gate_queries"] += 1
+    run.setdefault("gated_commits", []).append(commit)
     node["metadata"]["gate_score"] = score
     node["metadata"]["gate_passed"] = passed
     if passed:

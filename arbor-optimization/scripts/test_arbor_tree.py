@@ -400,6 +400,36 @@ class ArborTreeTests(unittest.TestCase):
         out = r.call("merge", "--node", "n1", data={"test_score": 99.0, "commit": C2}, expect=2)
         self.assertIn("already gated", out)
 
+    def test_a_gated_commit_cannot_be_regated_through_another_node(self):
+        r = Run(self)
+        r.ready()
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "h"})
+        r.call("set-evidence", "--node", "n1", data={"dev_score": 12, "commit": C2})
+        r.call("check-changes", data={"commit": C2, "changed_paths": ["src/a.py"]})
+        self.assertIn("REJECTED", r.call("merge", "--node", "n1", data={"test_score": 10.0, "commit": C2}))
+        # a fresh node cannot take the same commit and be scored again
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "same code again"})
+        out = r.call("set-evidence", "--node", "n2", data={"dev_score": 12, "commit": C2}, expect=2)
+        self.assertIn("already scored", out)
+        # the gated node's own evidence cannot be rewritten to a new commit
+        out = r.call("set-evidence", "--node", "n1", data={"dev_score": 12, "commit": C3}, expect=2)
+        self.assertIn("already gated", out)
+        # the baseline commit counts as gated too
+        out = r.call("set-evidence", "--node", "n2", data={"dev_score": 12, "commit": C1}, expect=2)
+        self.assertIn("already scored", out)
+
+    def test_merge_refuses_a_commit_gated_earlier_even_if_evidence_was_recorded_before(self):
+        r = Run(self)
+        r.ready()
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "a"})
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "b"})
+        r.call("set-evidence", "--node", "n1", data={"dev_score": 12, "commit": C2})
+        r.call("set-evidence", "--node", "n2", data={"dev_score": 12, "commit": C2})
+        r.call("check-changes", data={"commit": C2, "changed_paths": ["src/a.py"]})
+        self.assertIn("REJECTED", r.call("merge", "--node", "n1", data={"test_score": 10.0, "commit": C2}))
+        out = r.call("merge", "--node", "n2", data={"test_score": 99.0, "commit": C2}, expect=2)
+        self.assertIn("already scored", out)
+
     def test_state_files_are_private(self):
         r = Run(self)
         r.ready()

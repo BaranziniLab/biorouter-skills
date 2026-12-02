@@ -69,7 +69,7 @@ Give `test_eval: null` when no held-out evaluator exists; the run is then develo
 
 ## Gates, review and ending
 
-- `merge --node n3 --from-file g.json` with `{"test_score": 73.4, "commit": "<hash>"}`. The commit must equal the one on the node and must have a passing `check-changes` record. The evaluator is re-checked first. Once a final assessment is recorded, `merge` refuses, so the assessment always scores the best commit that ships. The candidate passes only if it beats the best gate score by more than the margin, the larger of the noise floor and `min_gain`. Each call counts as a gate query.
+- `merge --node n3 --from-file g.json` with `{"test_score": 73.4, "commit": "<hash>"}`. The commit must equal the one on the node, must have a passing `check-changes` record and must not have been scored by the gate before (the baseline counts); `set-evidence` refuses such a commit too. The evaluator is re-checked first. Once a final assessment is recorded, `merge` refuses, so the assessment always scores the best commit that ships. The candidate passes only if it beats the best gate score by more than the margin, the larger of the noise floor and `min_gain`. Each call counts as a gate query.
 - `verify-promotion --from-file c.json` with `{"commit": "<hash>"}` confirms the commit equals the best before the person promotes it.
 - `review --node n3 --from-file v.json` records a review of the node's commit:
 
