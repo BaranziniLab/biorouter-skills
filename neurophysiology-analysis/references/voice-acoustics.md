@@ -30,7 +30,9 @@ GPL dependency is not acceptable for the project, stop here and use a different 
   Before a table leaves a private chat: coded participant ids only, dates as year or as days from a
   study anchor, no transcripts or utterance text, no file names that carry names or record numbers,
   and a pass of `phi-deidentification`. `scripts/feature_table_check.py` flags the obvious problems in a
-  CSV; it does not prove a table is clean.
+  CSV (named identifier, date, path and free-text columns, compact dates and epoch times, file names in
+  any column, and ids that do not look like study codes); it does not prove a table is clean. It cannot
+  see a short name used as a code, a date written in words it does not list, or short free text.
 - Tables of features can still re-identify small groups. Report group-level summaries with the group
   size, and say so when a group is small.
 

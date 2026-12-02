@@ -65,6 +65,35 @@ class FeatureTableCheck(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn(("id_not_coded", "participant"), self.flags(out))
 
+    def test_name_bearing_and_record_ids_are_not_codes(self):
+        for cell in ["Smith12", "MRN123456", "MRN-123456", "Johnson_7", "SSN123"]:
+            rc, out, _ = run(f"participant,f0\n{cell},120\n", "--id-column", "participant")
+            self.assertEqual(rc, 1, cell)
+            self.assertIn(("id_not_coded", "participant"), self.flags(out), cell)
+
+    def test_study_codes_pass(self):
+        for cell in ["P-012", "P012", "S07", "SUB_0031", "PT-4", "ctrl-12"]:
+            rc, _, _ = run(f"participant,f0\n{cell},120\n", "--id-column", "participant")
+            self.assertEqual(rc, 0, cell)
+
+    def test_compact_dates_and_epochs_are_flagged(self):
+        for cell in ["20250314", "03142025", "14032025", "202503141030", "Jan-5-2025", "5-Jan-2025",
+                     "1741910400", "1741910400123", "1741910400.5"]:
+            rc, out, _ = run(f"participant,x\nP-001,{cell}\n")
+            self.assertEqual(rc, 1, cell)
+            self.assertIn(("date_value", "x"), self.flags(out), cell)
+
+    def test_plain_numbers_are_not_compact_dates(self):
+        for cell in ["12345678", "99999999", "121.55", "0.5", "1234567"]:
+            rc, _, _ = run(f"participant,x\nP-001,{cell}\n")
+            self.assertEqual(rc, 0, cell)
+
+    def test_file_names_in_unnamed_columns_are_flagged(self):
+        for cell in ["jo_0314.wav", "clips/jo_0314", "C:\\data\\jo", "take1.mp3"]:
+            rc, out, _ = run(f"participant,recording\nP-001,{cell}\n")
+            self.assertEqual(rc, 1, cell)
+            self.assertIn(("path_with_name", "recording"), self.flags(out), cell)
+
     def test_usage_errors_exit_2(self):
         self.assertEqual(run("a,b\n1,2\n", "--id-column", "missing")[0], 2)
         with contextlib.redirect_stderr(io.StringIO()):
