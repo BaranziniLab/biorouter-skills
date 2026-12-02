@@ -12,7 +12,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 |---|---|---|---|---|---|---|
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `genome-assembly` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: genome-assembly at d91ed3d, as this item's README.md, assembly-polishing/SKILL.md, assembly-polishing/examples/polish_assembly.sh and 27 more files | `README.md`, `assembly-polishing/SKILL.md`, `assembly-polishing/examples/polish_assembly.sh`, `assembly-polishing/usage-guide.md`, `assembly-qc/SKILL.md`, `assembly-qc/examples/run_qc.sh`, `assembly-qc/examples/summarize_three_axes.py`, `assembly-qc/usage-guide.md`, `contamination-detection/SKILL.md`, `contamination-detection/examples/fcs_screen.sh`, `contamination-detection/examples/mag_qc_pipeline.sh`, `contamination-detection/usage-guide.md`, `genome-profiling/SKILL.md`, `genome-profiling/examples/profile_genome.sh`, `genome-profiling/usage-guide.md`, `hifi-assembly/SKILL.md`, `hifi-assembly/examples/hifi_assembly_workflow.sh`, `hifi-assembly/usage-guide.md`, `long-read-assembly/SKILL.md`, `long-read-assembly/examples/flye_assembly.sh`, `long-read-assembly/usage-guide.md`, `metagenome-assembly/SKILL.md`, `metagenome-assembly/examples/metagenome_workflow.sh`, `metagenome-assembly/usage-guide.md`, `scaffolding/SKILL.md`, `scaffolding/examples/yahs_scaffolding.sh`, `scaffolding/usage-guide.md`, `short-read-assembly/SKILL.md`, `short-read-assembly/examples/bacterial_assembly.sh`, `short-read-assembly/usage-guide.md` |  |
 
-Changes for Biorouter: Packaging only: front matter rewritten for Biorouter. Version 1.1.2: assembly-polishing/SKILL.md, assembly-polishing/usage-guide.md and assembly-polishing/examples/polish_assembly.sh say that medaka runs directly on the Flye (or other assembler) draft in one pass with the basecaller-matched model, that Racon is only the fallback for data with no matched medaka model (polish_assembly.sh takes the model name "none" for that path), and where the boundary with long-read-sequencing/medaka-polishing lies (this skill owns the strategy, that one owns the medaka mechanics).
+Changes for Biorouter: Packaging only: front matter rewritten for Biorouter. Version 1.1.2: assembly-polishing/SKILL.md, assembly-polishing/usage-guide.md and assembly-polishing/examples/polish_assembly.sh say that medaka runs directly on the Flye (or other assembler) draft in one pass with the basecaller-matched model, that Racon is only the fallback for data with no matched medaka model (polish_assembly.sh takes the model name "none" for that path), and where the boundary with long-read-sequencing/medaka-polishing lies (this skill owns the strategy, that one owns the medaka mechanics). Version 1.2.0 adds the organelle-assembly component written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -107,6 +107,18 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:genome-assembly/short-read-assembly`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### organelle-assembly (`genome-assembly-organelle-assembly`)
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
+
+Original work of the Baranzini Lab.
+
+Licence: Apache-2.0. Status: active.
+
+Files written for Biorouter in this component:
+
+- `organelle-assembly/SKILL.md`: written for Biorouter on 2026-12-01: GetOrganelle, NOVOPlasty, MitoHiFi and Oatk use, structure, nuclear-copy and mapping checks. In-house, Apache-2.0.
 
 ## Contributors
 

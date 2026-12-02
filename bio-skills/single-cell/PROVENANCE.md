@@ -2,7 +2,7 @@
 
 <!-- Generated from catalog.json by scripts/render-readme.mjs. Do not edit by hand. -->
 
-Adapted from bioSkills by GPTomics (MIT) and 1 more.
+Adapted from bioSkills by GPTomics (MIT) and 3 more.
 
 Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
@@ -14,12 +14,14 @@ Includes text or code from the sources below, changed for Biorouter. Their licen
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `machine-learning/atlas-mapping` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: machine-learning/atlas-mapping at d91ed3d, as this item's reference-mapping/SKILL.md, reference-mapping/usage-guide.md, reference-mapping/examples/scarches_annotation.py and 1 more files | `reference-mapping/SKILL.md`, `reference-mapping/usage-guide.md`, `reference-mapping/examples/scarches_annotation.py`, `reference-mapping/examples/ood_gating_demo.py` |  |
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `workflows/scrnaseq-pipeline` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: workflows/scrnaseq-pipeline at d91ed3d, as this item's single-cell-pipeline/SKILL.md, single-cell-pipeline/examples/scanpy_workflow.py, single-cell-pipeline/examples/seurat_workflow.R and 1 more file | `single-cell-pipeline/SKILL.md`, `single-cell-pipeline/examples/scanpy_workflow.py`, `single-cell-pipeline/examples/seurat_workflow.R`, `single-cell-pipeline/usage-guide.md` |  |
 | [CASSIA](https://github.com/ElliotXie/CASSIA): `ElliotXie/CASSIA`, `CASSIA_python/CASSIA/agents/reference_agent/references_brain, CASSIA_python/CASSIA/core/subcluster_marker_sets.py` | commit `88e5ce7cb9ac`, taken 2026-12-01 | MIT; Copyright (c) 2025 ElliotXie (The R package folder of the repository names the holder as Elliot Yixuan Xie; the root licence, which covers the files used here, names ElliotXie.) | Elliot Xie and the authors of the CASSIA paper; people: Elliot Xie, Lingxin Cheng, Jack Shireman, Yujia Cai, Jihua Liu, Chitrasen Mohanty, Mahua Dey, Christina Kendziorski | text: the macrophage, T-cell and myeloid reference documents of references_brain (marker programs, identity gates, pitfalls and the literature each cites) and the three-view subcluster marker idea of subcluster_marker_sets.py at 88e5ce7c, rewritten in new wording and a new layout as this item's markers-annotation/references/macrophage-programs.md, t-cell-programs.md, active-evidence-annotation.md and subcluster-marker-views.md; no code is copied | `markers-annotation/references/active-evidence-annotation.md`, `markers-annotation/references/macrophage-programs.md`, `markers-annotation/references/t-cell-programs.md`, `markers-annotation/references/subcluster-marker-views.md` |  |
+| [SpatialAgent](https://github.com/Genentech/SpatialAgent): `Genentech/SpatialAgent`, `spatialagent/skill/annotation.md, spatialagent/skill/cellphonedb_analysis.md` | commit `521ea0374451`, taken 2026-12-01 | MIT; Copyright (c) 2025 Genentech, Inc. | Genentech, Inc.; people: Hanchen Wang, Yichun He, Coelho Paula, Matthew Bucci, Abbas Nazir | text: the two-level batched labelling design of the SpatialAgent annotation guide and the three CellPhoneDB modes and microenvironment option of its CellPhoneDB guide, rewritten in new wording with the corrections their reviews required, as sections of this item's cell-annotation/SKILL.md and cell-communication/SKILL.md; no code is copied | `cell-annotation/SKILL.md`, `cell-communication/SKILL.md` |  |
+| [ClawBio](https://github.com/ClawBio/ClawBio): `ClawBio/ClawBio`, `skills/scrna-embedding-audit` | commit `aff1e26a51ef`, taken 2026-12-01 | MIT; Copyright (c) 2026 Manuel Corpas | Manuel Corpas; Zhihao Wan; people: Manuel Corpas, Zhihao Wan | text: the metric list, baseline recipe, half-sample verdict rule, abstention reasons and gotchas of skills/scrna-embedding-audit (0.1.0) at aff1e26, restated in new wording as this item's batch-integration/references/embedding-audit.md and the Auditing an Integrated Embedding section of batch-integration/SKILL.md; no code is copied | `batch-integration/references/embedding-audit.md`, `batch-integration/SKILL.md` |  |
 
 How each source asks to be cited:
 
 - [CASSIA](https://github.com/ElliotXie/CASSIA): Xie E, Cheng L, Shireman J, Cai Y, Liu J, Mohanty C, Dey M, Kendziorski C. CASSIA: a multi-agent large language model for automated and interpretable cell annotation. Nature Communications 2025, doi 10.1038/s41467-025-67084-x.
 
-Changes for Biorouter: Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of every component, reference-mapping and the moved-in single-cell-pipeline included; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation. Also in 1.2.0: moved in: scrnaseq-pipeline (from workflows, now single-cell-pipeline). Version 1.3.0 adds to markers-annotation: references/active-evidence-annotation.md, references/subcluster-marker-views.md, references/macrophage-programs.md and references/t-cell-programs.md, rewritten for Biorouter from the CASSIA reference library and subcluster marker sets (new wording and layout, no code taken), and scripts/subcluster_marker_views.py (written for Biorouter, runs the shared HDF5 guard first); the CASSIA free-key fetcher and proxy relay are not used. Every component's SKILL.md carries the new version.
+Changes for Biorouter: Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of every component, reference-mapping and the moved-in single-cell-pipeline included; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation. Also in 1.2.0: moved in: scrnaseq-pipeline (from workflows, now single-cell-pipeline). Version 1.3.0 adds to markers-annotation: references/active-evidence-annotation.md, references/subcluster-marker-views.md, references/macrophage-programs.md and references/t-cell-programs.md, rewritten for Biorouter from the CASSIA reference library and subcluster marker sets (new wording and layout, no code taken), and scripts/subcluster_marker_views.py (written for Biorouter, runs the shared HDF5 guard first and refuses raw counts, whose nonzero values are all whole numbers or whose maximum is above 20), with tests in markers-annotation/tests/test_subcluster_marker_views.py; the CASSIA free-key fetcher and proxy relay are not used. Every component's SKILL.md carries the new version. Version 1.3.0 adds a section on LLM-assisted hierarchical labelling to cell-annotation/SKILL.md, with scripts/check_label_table.py, scripts/self_test.py and three invented examples written for Biorouter, and a section on the three CellPhoneDB modes, microenvironments and the safe handling of inputs, installs and outputs to cell-communication/SKILL.md. Version 1.3.0 adds an embedding audit to batch-integration: batch-integration/references/embedding-audit.md and a section in batch-integration/SKILL.md restate, in new wording, the checks of the ClawBio scrna-embedding-audit skill (a same-run PCA baseline and random control, ten scIB-style metrics, a half-sample verdict rule, abstention reasons) with Biorouter handling added: the HDF5 guard first, file strings treated as data, file name only and pseudonymised batch values in shared output, and no use of the ClawBio runner. No upstream code is copied. Version 1.3.0 adds the genotype-demultiplexing component written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -27,33 +29,41 @@ Maintained in this repository: the copy is not resynced from its source.
 
 ### batch-integration (`single-cell-batch-integration`)
 
-From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+Adapted from bioSkills by GPTomics (MIT) and 1 more.
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:single-cell/batch-integration`.
 
-Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills), [CASSIA](https://github.com/ElliotXie/CASSIA).
 
 ### cell-annotation (`single-cell-cell-annotation`)
 
-From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+Adapted from bioSkills by GPTomics (MIT) and 1 more.
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:single-cell/cell-annotation`.
+Licence: Apache-2.0 AND MIT. Status: active. Source path: `GPTomics/bioSkills:single-cell/cell-annotation`.
 
-Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills), [CASSIA](https://github.com/ElliotXie/CASSIA).
+
+Files written for Biorouter in this component:
+
+- `cell-annotation/scripts/check_label_table.py`: a checker, written for Biorouter on 2026-12-01, that tests an LLM-assisted cluster label table against its evidence cards and closed vocabulary. In-house, Apache-2.0.
+- `cell-annotation/scripts/self_test.py`: a self-test of the checker on invented data, written for Biorouter on 2026-12-01. In-house, Apache-2.0.
+- `cell-annotation/examples/invented_cards.json`: invented evidence cards for three clusters. In-house, Apache-2.0.
+- `cell-annotation/examples/invented_allowed.json`: an invented closed label vocabulary. In-house, Apache-2.0.
+- `cell-annotation/examples/invented_labels.csv`: an invented label table. In-house, Apache-2.0.
 
 ### cell-communication (`single-cell-cell-communication`)
 
-From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+Adapted from bioSkills by GPTomics (MIT) and 1 more.
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:single-cell/cell-communication`.
 
-Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills), [CASSIA](https://github.com/ElliotXie/CASSIA).
 
 ### clustering (`single-cell-clustering`)
 
@@ -222,6 +232,18 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:workflows/scrnaseq-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### genotype-demultiplexing (`single-cell-genotype-demultiplexing`)
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
+
+Original work of the Baranzini Lab.
+
+Licence: Apache-2.0. Status: active.
+
+Files written for Biorouter in this component:
+
+- `genotype-demultiplexing/SKILL.md`: written for Biorouter on 2026-12-01: a cellSNP-lite and Vireo worked path with alternatives, donor-count and mapping checks. In-house, Apache-2.0.
 
 ## Contributors
 
