@@ -164,10 +164,23 @@ class BibTeX(unittest.TestCase):
             "Kelp\n@preamble{ \\write18{ls} }",
             "Kelp @article{x,",
             "Kelp % hides the rest",
+            "A ^^5cinput{/etc/passwd} b",
+            r"Kelp \@@input{x}",
+            r"Kelp \newwrite\f",
+            r"Kelp \newread\f",
+            r"Kelp \closeout1",
+            r"Kelp \scantokens{x}",
+            r"Kelp \lowercase{x}",
+            r"a \% b % c",
+            r"a \\% b",
         ):
             r, out = self.write([self.good(title=title)])
             self.assertEqual(r.returncode, 1, title)
             self.assertFalse(out.exists(), title)
+
+    def test_allows_an_escaped_percent(self):
+        r, out = self.write([self.good(title=r"Kelp rose 50\% in a year")])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_refuses_unknown_fields_and_bad_ids(self):
         r, _ = self.write([self.good(extra="x")])
@@ -184,6 +197,11 @@ class BibTeX(unittest.TestCase):
             r = run("write_bibtex.py", "--check", str(bad))
             self.assertEqual(r.returncode, 1)
             self.assertIn("@preamble", r.stdout)
+            caret = Path(d) / "caret.bib"
+            caret.write_text("@article{a, title={A ^^5cinput{/etc/passwd}}}\n@article{b, title={\\@@input{x}}}\n")
+            r = run("write_bibtex.py", "--check", str(caret))
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("^^", r.stdout)
             clean = Path(d) / "clean.bib"
             clean.write_text("@article{a, title={t}, year={2020}}\n")
             self.assertEqual(run("write_bibtex.py", "--check", str(clean)).returncode, 0)

@@ -10,7 +10,10 @@ is printed. It refuses:
   * an entry type of preamble, string or comment (a preamble is raw TeX run at compile time);
   * a field outside the allowed list;
   * a value that carries a TeX control sequence that reads or writes files, defines macros or
-    changes category codes (input, include, write, openout, def, catcode, csname, and the like);
+    changes category codes (input, include, write, newwrite, scantokens, openout, def, catcode,
+    csname, and the like), a `^^` caret escape (TeX reads it as another character, such as a
+    backslash) or a `\\@` internal name;
+  * a value with an unescaped percent sign (it comments out the rest of the line);
   * a value with unbalanced braces, or a line that starts a new @entry;
   * a doi, pmid, pmcid or arXiv id that fails scripts/id_gate.py.
 Values are written in braces, with line breaks folded to spaces. Standard library only.
@@ -39,8 +42,13 @@ CONTROL = re.compile(
     r"\\(input|include|includeonly|write|immediate|openin|openout|read|readline|def|edef|gdef|xdef|let|"
     r"futurelet|catcode|csname|expandafter|newcommand|renewcommand|providecommand|newenvironment|"
     r"usepackage|RequirePackage|documentclass|directlua|special|pdfshellescape|ShellEscape|"
-    r"verbatiminput|lstinputlisting|InputIfFileExists|ifx|if|else|fi)(?![A-Za-z])"
+    r"verbatiminput|lstinputlisting|InputIfFileExists|ifx|if|else|fi|newwrite|newread|closeout|closein|"
+    r"scantokens|lowercase|uppercase|detokenize|unexpanded|string|number|romannumeral|"
+    r"endlinechar|everyeof|input@path|openin|inputlineno)(?![A-Za-z])"
+    r"|\\@|\^\^"
 )
+# A percent sign is a comment unless an odd number of backslashes precede it.
+UNESCAPED_PERCENT = re.compile(r"(?<!\\)(?:\\\\)*%")
 
 
 def _balanced(value: str) -> bool:
@@ -82,7 +90,7 @@ def problems_for(rec: dict) -> list[str]:
             out.append(f"field {key!r} has unbalanced braces")
         if re.search(r"(^|\s)@\w+\s*\{", text):
             out.append(f"field {key!r} contains what looks like a new entry")
-        if "%" in text and "\\%" not in text:
+        if UNESCAPED_PERCENT.search(text):
             out.append(f"field {key!r} has an unescaped percent sign (it comments out the rest of the line)")
         gate = {"doi": "doi", "pmid": "pmid", "pmcid": "pmcid", "eprint": "arxiv", "url": "url"}.get(key)
         if gate and text:
@@ -137,7 +145,8 @@ def check_file(path: Path) -> int:
         bad += 1
     for m in CONTROL.finditer(text):
         line = text.count("\n", 0, m.start()) + 1
-        print(f"{path}:{line}: TeX control sequence \\{m.group(1)}")
+        what = f"\\{m.group(1)}" if m.group(1) else m.group(0)
+        print(f"{path}:{line}: TeX control sequence {what}")
         bad += 1
     if bad:
         print(f"refused: {bad} problem(s)")
