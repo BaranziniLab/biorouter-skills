@@ -14,7 +14,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `machine-learning/atlas-mapping` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: machine-learning/atlas-mapping at d91ed3d, as this item's reference-mapping/SKILL.md, reference-mapping/usage-guide.md, reference-mapping/examples/scarches_annotation.py and 1 more files | `reference-mapping/SKILL.md`, `reference-mapping/usage-guide.md`, `reference-mapping/examples/scarches_annotation.py`, `reference-mapping/examples/ood_gating_demo.py` |  |
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `workflows/scrnaseq-pipeline` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: workflows/scrnaseq-pipeline at d91ed3d, as this item's single-cell-pipeline/SKILL.md, single-cell-pipeline/examples/scanpy_workflow.py, single-cell-pipeline/examples/seurat_workflow.R and 1 more file | `single-cell-pipeline/SKILL.md`, `single-cell-pipeline/examples/scanpy_workflow.py`, `single-cell-pipeline/examples/seurat_workflow.R`, `single-cell-pipeline/usage-guide.md` |  |
 
-Changes for Biorouter: Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of every component, reference-mapping and the moved-in single-cell-pipeline included; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation. Also in 1.2.0: moved in: scrnaseq-pipeline (from workflows, now single-cell-pipeline).
+Changes for Biorouter: Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of every component, reference-mapping and the moved-in single-cell-pipeline included; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation. Also in 1.2.0: moved in: scrnaseq-pipeline (from workflows, now single-cell-pipeline). Version 1.3.0 adds the components single-cell-raw-to-counts and single-cell-pseudobulk-differential-state.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -174,25 +174,25 @@ Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:single-cell/prepr
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
-### scatac-analysis (`single-cell-scatac-analysis`)
+### pseudobulk-differential-state (`single-cell-pseudobulk-differential-state`)
 
-From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Original work of the Baranzini Lab.
 
-Licence: MIT. Status: merged into `atac-seq/atac-seq-single-cell-atac`. Source path: `GPTomics/bioSkills:single-cell/scatac-analysis`.
+Licence: Apache-2.0. Status: active.
 
-Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+References: [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2), by Jordan Squair, Gregoire Courtine and colleagues. Cite: Squair JW, Gautier M, Kathe C and colleagues. Nature Communications 12, 5692 (2021); [muscat](https://github.com/HelenaLC/muscat), by Helena Crowell, Mark Robinson and colleagues. Cite: Crowell HL, Soneson C, Germain PL and colleagues. muscat detects subpopulation-specific state transitions from multi-sample multi-condition single-cell transcriptomics data. Nature Communications 11, 6077 (2020).
 
-### trajectory-inference (`single-cell-trajectory-inference`)
+### raw-to-counts (`single-cell-raw-to-counts`)
 
-From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Original work of the Baranzini Lab.
 
-Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:single-cell/trajectory-inference`.
+Licence: Apache-2.0. Status: active.
 
-Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+References: [STARsolo](https://github.com/alexdobin/STAR), by Alex Dobin and colleagues. Cite: Kaminow B, Yunusov D, Dobin A. STARsolo: accurate, fast and versatile mapping/quantification of single-cell and single-nucleus RNA-seq data. bioRxiv (2021). doi:10.1101/2021.05.05.442755; [alevin-fry](https://github.com/COMBINE-lab/alevin-fry), by Rob Patro and the COMBINE lab. Cite: He D, Zakeri M, Sarkar H, Soneson C, Srivastava A, Patro R. Alevin-fry unlocks rapid, accurate and memory-frugal quantification of single-cell RNA-seq data. Nature Methods 19, 316-322 (2022); [kb-python](https://github.com/pachterlab/kb_python), by Lior Pachter lab. Cite: Melsted P, Booeshaghi AS, Liu L and colleagues. Modular, efficient and constant-memory single-cell RNA-seq preprocessing. Nature Biotechnology 39, 813-818 (2021); [Cell Ranger](https://www.10xgenomics.com/support/software/cell-ranger), by 10x Genomics.
 
 ### reference-mapping (`single-cell-reference-mapping`)
 
@@ -204,6 +204,16 @@ Licence: Apache-2.0 AND MIT. Status: active. Source path: `GPTomics/bioSkills:ma
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
+### scatac-analysis (`single-cell-scatac-analysis`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: merged into `atac-seq/atac-seq-single-cell-atac`. Source path: `GPTomics/bioSkills:single-cell/scatac-analysis`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
 ### single-cell-pipeline (`single-cell-pipeline`)
 
 From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
@@ -211,6 +221,16 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:workflows/scrnaseq-pipeline`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### trajectory-inference (`single-cell-trajectory-inference`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:single-cell/trajectory-inference`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

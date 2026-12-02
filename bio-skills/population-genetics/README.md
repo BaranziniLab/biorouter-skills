@@ -19,6 +19,8 @@ Decision-grade population and statistical genetics from genotypes (research use 
 | scikit-allel-analysis | Python array-based population genetics (GenotypeArray/AlleleCountsArray), accessibility-masked diversity, ratio-of-sums FST and f-statistics, dask/zarr scaling, sgkit successor |
 | polygenic-risk | LDpred2-auto, SBayesRC, MegaPRS, PRS-CSx, PROSPER, MUSSEL, BridgePRS, JointPRS, PRSmix, Ding 2023 continuous ancestry, Hingorani 2023 critique |
 | prs-reporting-gate | Written for Biorouter: a deterministic gate on ONE computed polygenic score and ONE person (ancestry match, sample overlap, reporting limits, no clinical use) that returns SUPPORTED, RAW_ONLY or ABSTAIN before any percentile is shown; research use only |
+| local-ancestry-and-ibd | Local ancestry (FLARE, RFMix) and IBD segments (hap-ibd, ibd-ne) from phased data; panels, cut-offs and kinship privacy |
+| demographic-inference | Population size history, splits and migration with PSMC, MSMC2, SMC++, dadi and moments; mutation rate, masks and uncertainty |
 
 ## Method Selection
 

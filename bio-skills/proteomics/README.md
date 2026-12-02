@@ -20,6 +20,7 @@ Mass spectrometry-based bottom-up proteomics, from raw MS files and search-engin
 | dia-analysis | DIA-NN peak-group scoring, library-free vs predicted-library, q-value contexts (run vs global) |
 | spectral-libraries | DDA/chromatogram/predicted libraries (Koina/Prosit/AlphaPeptDeep), RT/CCS calibration |
 | proteomics-pipeline | MaxQuant/FragPipe/DIA-NN to differential protein abundance: search-DB + DDA/DIA commitment, FDR at PSM+peptide+protein-group (not just PSM), contaminant-removal-before-normalize, TMT IRS bridge, MNAR modeled not downshift-imputed, limma/DEqMS/MSstats |
+| affinity-proteomics | Olink NPX and SomaScan RFU: units, LOD, bridging, plate and ANML normalisation, epitope-altering variants and platform disagreement |
 
 ## Method Selection
 

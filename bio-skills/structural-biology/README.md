@@ -21,6 +21,7 @@ Protein structure analysis using Biopython's Bio.PDB module and modern predictio
 | alphafold-predictions | Retrieve AlphaFold DB models and read pLDDT as per-residue confidence (low = disorder), PAE for inter-domain placement, downstream-use limits |
 | modern-structure-prediction | Predict structures/complexes with ESMFold, AlphaFold3, Chai-1, Boltz; choose a predictor by input and reconcile via pLDDT/PAE/pTM/ipTM |
 | protein-language-models | Generate ESM-style protein embeddings and variant-effect features with compute/resource checks |
+| structure-rendering | Render a structure to PNG with open-source PyMOL from coordinate files only; refuses scripts and sessions; colour by chain, secondary structure or confidence |
 
 ## Example Prompts
 

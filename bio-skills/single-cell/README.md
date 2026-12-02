@@ -29,6 +29,8 @@ Before reading an `.h5ad` or other HDF5 file you did not create, run the shared 
 | lineage-tracing | Lineage trees and clonal dynamics from CRISPR scars, barcodes, or mtDNA with Cassiopeia, Startle, CoSpar; solver choice under homoplasy/dropout, state-vs-fate |
 | metabolite-communication | Metabolite-mediated communication by enzyme-to-sensor scoring (MEBOCOST), with scFEA/Compass/NeuronChat; a doubly-inferred, validation-required layer |
 | single-cell-pipeline | 10x data to annotated cells: made-once counting commitments, ambient-before-doublet-before-normalize, per-sample QC before merge, integrate-then-cluster (never test on integrated values), pseudobulk DE + differential abundance |
+| raw-to-counts | FASTQ to counts with Cell Ranger, STARsolo, alevin-fry or kb-python; chemistry, reference, introns for nuclei, ambient RNA and cell calling |
+| pseudobulk-differential-state | Condition differences within a cell type by pseudobulk with edgeR, DESeq2 or limma-voom; aggregation, replicate limits and reporting |
 
 ## Example Prompts
 
