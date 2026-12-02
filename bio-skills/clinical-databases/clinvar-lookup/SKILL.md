@@ -6,8 +6,11 @@ tool_type: python
 primary_tool: requests
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -264,6 +267,14 @@ The 2024 schema separates three orthogonal classifications, each with its own `R
 - **OncogenicityClassification:** Oncogenic / Likely Oncogenic / VUS / Likely Benign / Benign per ClinGen/CGC/VICC 2022 oncogenicity framework.
 
 A single VCV can carry all three with distinct evaluations; the legacy "Pathogenic" label is now ambiguous if not qualified by classification type.
+
+## Privacy: what leaves the machine
+
+The example functions `car_id` and `batch_resolve_to_car_then_clinvar` send every variant you give them (coordinates, HGVS strings or rsIDs) to the ClinGen Allele Registry (reg.clinicalgenome.org), a public web service run by a third party. A rare variant plus a request is identifying, so:
+
+- Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
+- Never send variants from a real person, trio, family or patient sample. Annotate those from a local copy of the database (a local ClinVar VCF, a local gnomAD table or Hail table) on a private model.
+- The shipped functions refuse to run unless the call says `public_variants_confirmed=True`. That flag is a statement you make about the variants, not a switch to set to get past the error.
 
 ## Common Errors
 

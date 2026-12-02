@@ -19,14 +19,18 @@ n_contexts <- 96
 message('Simulating mutation matrix for demonstration...')
 message('For real data, load VCF files with read_vcfs_as_granges()')
 
-# Get context names from MutationalPatterns
-ref_genome <- 'BSgenome.Hsapiens.UCSC.hg38'
-contexts <- c(
-    'A[C>A]A', 'A[C>A]C', 'A[C>A]G', 'A[C>A]T', 'C[C>A]A', 'C[C>A]C',
-    # ... full 96 contexts would be here
-    # Using placeholder for demonstration
-    paste0('context', 1:96)
-)
+# Build the 96 trinucleotide context names in MutationalPatterns order:
+# six substitution classes x 4 five-prime bases x 4 three-prime bases = 96.
+# (An earlier version of this script listed six real names and then 96 placeholders,
+# which made 102 names for a 96-row matrix and failed at rownames<-.)
+sub_types <- c('C>A', 'C>G', 'C>T', 'T>A', 'T>C', 'T>G')
+bases <- c('A', 'C', 'G', 'T')
+contexts <- unlist(lapply(sub_types, function(st) {
+    unlist(lapply(bases, function(five) {
+        sprintf('%s[%s]%s', five, st, bases)
+    }))
+}))
+stopifnot(length(contexts) == n_contexts, !anyDuplicated(contexts))
 
 # Simulate counts - mixture of signatures
 # Sample 1-2: APOBEC-like (SBS2/13)
@@ -45,6 +49,7 @@ sim_mat <- matrix(
     ncol = 5
 )
 colnames(sim_mat) <- paste0('Sample', 1:5)
+stopifnot(nrow(sim_mat) == length(contexts))
 rownames(sim_mat) <- contexts
 
 # --- Real workflow starts here ---
@@ -53,6 +58,9 @@ rownames(sim_mat) <- contexts
 # Contains 79 single base substitution signatures
 cosmic_sigs <- get_known_signatures(muttype = 'snv')
 message(sprintf('Loaded %d COSMIC signatures', ncol(cosmic_sigs)))
+if (!identical(rownames(cosmic_sigs), rownames(sim_mat))) {
+    stop('Context names or order differ from the COSMIC signature matrix; fix before fitting.')
+}
 
 # Fit samples to COSMIC signatures
 # Uses non-negative least squares (NNLS)

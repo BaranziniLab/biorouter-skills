@@ -1,13 +1,16 @@
 ---
 name: clinical-databases-pharmacogenomics
-description: Queries PharmGKB / CPIC / DPWG for drug-gene interactions; calls CYP2D6/CYP2C9/CYP2C19/DPYD/TPMT/NUDT15/UGT1A1/SLCO1B1 star alleles and phenotype with PharmCAT, Cyrius (CYP2D6 structural variants), Aldy, Stargazer; applies Caudle 2020 activity-score translation. Use when implementing pharmacogenomic-guided prescribing, applying CPIC vs DPWG guidance, screening HLA risk alleles for ICI / antiepileptics / abacavir, or interpreting compound TPMT+NUDT15 thiopurine risk.
+description: Research and evidence review only, never an individual dose or treatment change. Queries PharmGKB / CPIC / DPWG for drug-gene evidence; calls CYP2D6/CYP2C9/CYP2C19/DPYD/TPMT/NUDT15/UGT1A1/SLCO1B1 star alleles and phenotype groups with PharmCAT, Cyrius (CYP2D6 structural variants), Aldy, Stargazer; applies CPIC activity-score translation that fails closed (unknown or untyped alleles are indeterminate). Use when reviewing pharmacogenomic evidence, comparing CPIC vs DPWG guidance, studying star-allele calling in research cohorts, or reviewing HLA risk-allele and compound TPMT+NUDT15 thiopurine literature. A real person's genotype (a diplotype, carried rsIDs, a VCF, BAM or direct-to-consumer file, or caller output for a sample) belongs only in a chat on a private model.
 license: Apache-2.0 AND MIT
 tool_type: mixed
 primary_tool: PharmCAT
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -22,7 +25,14 @@ If code throws ImportError, AttributeError, or TypeError, introspect the install
 
 # Pharmacogenomics; Star Alleles, Activity Scores, and CPIC/DPWG Guidance
 
-**'What is my patient's CYP2D6 metabolizer status and should I adjust their tamoxifen dose?'** -> Call star alleles (haplotype-level), translate diplotype -> activity score -> phenotype, apply CPIC + DPWG dosing.
+**'Which CYP2D6 phenotype group does this diplotype fall in, and what do CPIC and DPWG say about it?'** -> Call star alleles (haplotype-level), translate diplotype -> activity score -> phenotype group, and cite the guideline text. This skill is for research and evidence review.
+
+## Research use only: never an individual dose or treatment change
+
+- Nothing in this skill, its code or its examples is dosing advice. Do not use its output to start, stop, switch or change the dose of any drug for a real person. Prescribing decisions belong to a clinician working from the current CPIC or DPWG guideline text and a validated clinical test report.
+- The code **fails closed**. An allele that is not in a table, a malformed diplotype, an uncounted copy number, an unphased pair that changes the score, or a gene whose variants were not all called gives `Indeterminate`, never a "normal" guess. An empty result is not a finding: "no variant listed" is not "normal", and "no match" is not "safe".
+- A real person's genotype (a diplotype, carried rsIDs, a VCF, BAM or direct-to-consumer file, or caller output for a sample) belongs only in a chat on a private model. The PharmGKB and CPIC lookups here send only public gene symbols.
+- The tables are a selection of the guideline, copied for illustration. Check every value against the current CPIC and PharmVar release before relying on it in a paper.
 
 - CLI (recommended): `pharmcat -vcf input.vcf.gz -o pharmcat_out`; CPIC-recommended, single-tool reporting
 - CLI (CYP2D6 SV-aware): `cyrius -m sample.bam -o cyrius_out`; mandatory addition for CYP2D6
@@ -153,7 +163,7 @@ The CPIC DPYD guideline (Amstutz 2018 *Clin Pharmacol Ther* 103:210) uses a **ge
 | c.2846A>T | rs67376798 | (p.D949V) | 0.5 |
 | c.1129-5923C>G / c.1236G>A (HapB3) | rs56038477 / rs75017182 | HapB3 | 0.5 |
 
-Gene AS = sum of two lowest activities. Recommended dose: AS 2 = full dose; AS 1.5 = 50% start + TDM; AS 1.0 = 50% start + TDM; AS 0 = avoid.
+Gene AS = the sum of the two alleles' activities, where each allele takes the lowest activity of the variants it carries (phase matters: two variants on one allele score differently from the same two on separate alleles). One heterozygous no-function allele (for example DPYD\*2A) with one reference allele is AS 1.0, not 0. CPIC groups scores as AS 2 normal, AS 1 to 1.5 intermediate and AS 0 to 0.5 poor metabolizer; the action for each group depends on the drug and is in the current CPIC DPYD guideline, which a clinician applies. This skill gives the group, never a dose.
 
 c.85T>C (DPYD\*9A) is NOT in the CPIC actionable set despite frequent commercial reporting; evidence does not support clinical decrement.
 
@@ -255,93 +265,209 @@ java -jar pharmcat.jar \
     -o pharmcat_output_with_cyrius/
 ```
 
-## CYP2D6 Activity Score Calculation
+## Fail-Closed Phenotype Grouping (CYP2D6, CYP2C19, CYP2C9, DPYD)
 
-**Goal:** Convert CYP2D6 diplotype to activity score and phenotype with Caudle 2020 conventions.
+**Goal:** Convert a diplotype or a DPYD allele pair to an activity score and a CPIC phenotype group for research, with no default to "normal".
 
-**Approach:** Look up per-allele activity values; handle copy-number duplications; apply Caudle 2020 phenotype bins.
+**Approach:** Look up per-allele values; handle copy-number duplications only when the copy number is counted; take CYP2C19 from the pair of allele functions (a sum misgroups \*2/\*17); take DPYD from the two alleles with phase stated. Anything not covered returns `Indeterminate` with a reason. The same code, with unit tests that need no network, is in `examples/pharmgkb_query.py` and `examples/test_pgx_fail_closed.py` (run `python3 -I <skill folder>/examples/test_pgx_fail_closed.py`).
 
 ```python
-# Caudle 2020 activity values; *10 reset from 0.5 to 0.25 in 2020
+import re
+
+# RESEARCH USE ONLY. These functions group genotypes into CPIC phenotype categories for
+# a cohort or an evidence review. They never produce a dose, a drug choice or a treatment
+# change, and they never fill a gap with a "normal" guess: anything not in a table below,
+# not fully called, or not in the exact form expected comes back as Indeterminate.
+
+INDETERMINATE = 'Indeterminate'
+
+
+def _indeterminate(reason, **extra):
+    return {'status': 'indeterminate', 'phenotype': INDETERMINATE, 'reason': reason, **extra}
+
+
+# Caudle 2020 activity values; *10 reset from 0.5 (pre-2020) to 0.25 (2020+).
+# East-Asian populations carrying *10 were reclassified from NM to IM.
 CYP2D6_ACTIVITY = {
     '*1': 1.0, '*2': 1.0, '*35': 1.0,
     '*3': 0.0, '*4': 0.0, '*5': 0.0, '*6': 0.0, '*7': 0.0, '*8': 0.0,
-    '*11': 0.0, '*12': 0.0, '*15': 0.0, '*19': 0.0, '*20': 0.0,
+    '*11': 0.0, '*12': 0.0, '*13': 0.0, '*15': 0.0, '*19': 0.0, '*20': 0.0,
     '*36': 0.0, '*40': 0.0, '*42': 0.0, '*68': 0.0,
     '*9': 0.5, '*41': 0.5, '*17': 0.5, '*29': 0.5,
     '*10': 0.25,
-    '*13': 0.0,
+}
+
+# CYP2C19 allele function (CPIC): phenotype comes from the pair of functions, not from a sum.
+CYP2C19_FUNCTION = {
+    '*1': 'normal', '*17': 'increased',
+    '*2': 'none', '*3': 'none', '*4': 'none', '*5': 'none',
+    '*6': 'none', '*7': 'none', '*8': 'none',
+}
+
+# CYP2C9 activity values (CPIC). *5/*6/*8/*11 are the African-ancestry alleles that the
+# COAG warfarin algorithm omitted (Daneshjou 2014).
+CYP2C9_ACTIVITY = {
+    '*1': 1.0, '*2': 0.5, '*3': 0.0,
+    '*5': 0.0, '*6': 0.0, '*8': 0.5, '*11': 0.5,
+}
+
+# DPYD CPIC activity values (Amstutz 2018 Clin Pharmacol Ther 103:210; CPIC update 2024).
+# The table is a SELECTION of the CPIC variants, not the whole gene.
+DPYD_ACTIVITY = {
+    'c.1905+1G>A': 0.0,  # DPYD*2A; splice donor
+    'c.1679T>G': 0.0,    # DPYD*13; p.I560S
+    'c.2846A>T': 0.5,    # p.D949V
+    'HapB3': 0.5,        # c.1129-5923C>G + c.1236G>A linked
+    'c.85T>C': 1.0,      # DPYD*9A: NOT in the CPIC actionable set; no decrement
 }
 
 
-def cyp2d6_activity(diplotype):
-    '''Convert CYP2D6 diplotype to activity score.
+def _split_diplotype(diplotype):
+    parts = str(diplotype).split('/')
+    if len(parts) != 2 or not all(p.strip() for p in parts):
+        return None
+    return parts[0].strip(), parts[1].strip()
 
-    Accepts e.g. '*1/*4' or '*2xN/*10' or '*4xN/*10'. Copy-number-aware:
-    - *4xN is clinically silent (no-function * N = 0)
-    - *1xN, *2xN multiply functional activity
+
+def _cyp2d6_allele(allele):
+    '''Activity of one CYP2D6 allele (copy-number aware) or None when it cannot be scored.
+
+    *4xN is clinically silent: a no-function allele times N is still 0. A functional allele
+    needs a counted copy number (*1x3); a bare xN on a functional allele is unquantified,
+    so it is not scored.
     '''
-    left, right = diplotype.split('/')
-    return _allele_activity(left) + _allele_activity(right)
+    m = re.fullmatch(r'(\*\d+)(?:x(\d+|N))?', allele)
+    if not m:
+        return None
+    base, copies = m.group(1), m.group(2)
+    if base not in CYP2D6_ACTIVITY:
+        return None
+    activity = CYP2D6_ACTIVITY[base]
+    if copies is None:
+        return activity
+    if activity == 0.0:
+        return 0.0
+    if copies == 'N' or int(copies) < 2:
+        return None
+    return activity * int(copies)
 
 
-def _allele_activity(allele_str):
-    '''Handle copy-number suffix xN. *4xN remains 0 (the most common mis-classification).'''
-    if 'x' in allele_str:
-        base, n = allele_str.split('x')
-        copies = int(n) if n != 'N' else 2  # 'N' usually >=2; clinical assumes 2 unless quantified
-        return CYP2D6_ACTIVITY.get(base, 1.0) * copies
-    return CYP2D6_ACTIVITY.get(allele_str, 1.0)
+def cyp2d6_phenotype(diplotype):
+    '''CYP2D6 diplotype -> activity score + Caudle 2020 phenotype bin, or Indeterminate.
+
+    Diplotype string format: '*1/*4' or '*4xN/*10' or '*2x3/*17'.
+    '''
+    pair = _split_diplotype(diplotype)
+    if pair is None:
+        return _indeterminate('expected two alleles written like *1/*4', diplotype=diplotype)
+    scores = [_cyp2d6_allele(a) for a in pair]
+    unscored = [a for a, s in zip(pair, scores) if s is None]
+    if unscored:
+        return _indeterminate('allele not in the table or copy number not counted: '
+                              + ', '.join(unscored), diplotype=diplotype)
+    total = sum(scores)
+    if total == 0:
+        phenotype = 'Poor Metabolizer'
+    elif total < 1.25:
+        phenotype = 'Intermediate Metabolizer'
+    elif total <= 2.25:
+        phenotype = 'Normal Metabolizer'
+    else:
+        phenotype = 'Ultrarapid Metabolizer'
+    return {'status': 'ok', 'diplotype': diplotype, 'activity_score': total, 'phenotype': phenotype}
 
 
-def cyp2d6_phenotype(activity_score):
-    '''Caudle 2020 phenotype bins.'''
-    if activity_score == 0:
-        return 'Poor Metabolizer'
-    if activity_score < 1.25:
-        return 'Intermediate Metabolizer'
-    if activity_score <= 2.25:
-        return 'Normal Metabolizer'
-    return 'Ultrarapid Metabolizer'
+def cyp2c19_phenotype(diplotype):
+    '''CYP2C19 diplotype -> CPIC phenotype from allele function, or Indeterminate.
+
+    *1/*17 Rapid, *17/*17 Ultrarapid, *2/*17 and *1/*2 Intermediate, *2/*2 Poor.
+    '''
+    pair = _split_diplotype(diplotype)
+    if pair is None:
+        return _indeterminate('expected two alleles written like *1/*2', diplotype=diplotype)
+    functions = [CYP2C19_FUNCTION.get(a) for a in pair]
+    unknown = [a for a, f in zip(pair, functions) if f is None]
+    if unknown:
+        return _indeterminate('allele not in the table: ' + ', '.join(unknown), diplotype=diplotype)
+    n_none = functions.count('none')
+    n_increased = functions.count('increased')
+    if n_none == 2:
+        phenotype = 'Poor Metabolizer'
+    elif n_none == 1:
+        phenotype = 'Intermediate Metabolizer'
+    elif n_increased == 1:
+        phenotype = 'Rapid Metabolizer'
+    elif n_increased == 2:
+        phenotype = 'Ultrarapid Metabolizer'
+    else:
+        phenotype = 'Normal Metabolizer'
+    return {'status': 'ok', 'diplotype': diplotype, 'phenotype': phenotype}
 
 
-# Example: *4xN/*10; the classic clinical-silence footgun
-diplotype = '*4xN/*10'
-score = cyp2d6_activity(diplotype)  # 0 (from *4xN) + 0.25 (from *10) = 0.25
-print(f'{diplotype}: AS={score}, phenotype={cyp2d6_phenotype(score)}')  # IM, NOT UM
+def cyp2c9_phenotype(diplotype):
+    '''CYP2C9 diplotype -> activity score and CPIC phenotype, or Indeterminate.'''
+    pair = _split_diplotype(diplotype)
+    if pair is None:
+        return _indeterminate('expected two alleles written like *1/*3', diplotype=diplotype)
+    scores = [CYP2C9_ACTIVITY.get(a) for a in pair]
+    unknown = [a for a, s in zip(pair, scores) if s is None]
+    if unknown:
+        return _indeterminate('allele not in the table: ' + ', '.join(unknown), diplotype=diplotype)
+    total = sum(scores)
+    if total >= 2.0:
+        phenotype = 'Normal Metabolizer'
+    elif total >= 1.0:
+        phenotype = 'Intermediate Metabolizer'
+    else:
+        phenotype = 'Poor Metabolizer'
+    return {'status': 'ok', 'diplotype': diplotype, 'activity_score': total, 'phenotype': phenotype}
+
+
+def dpyd_activity(allele_a, allele_b, all_table_variants_called=False):
+    '''CPIC DPYD gene activity score from the two alleles, or Indeterminate.
+
+    allele_a and allele_b are the variants each allele carries, one list per allele
+    ([] is a reference allele; ['c.1905+1G>A'] is a het *2A on one allele). Each allele
+    takes the lowest activity of the variants it carries, and the gene score is the sum
+    of the two alleles. Phase matters, so a caller who cannot say which variants share an
+    allele gets no score.
+
+    all_table_variants_called must be True: the caller states that every variant in
+    DPYD_ACTIVITY was genotyped and called (no missing or no-call). Without it an empty
+    list would be indistinguishable from "not tested", so it is refused.
+
+    Returns an activity score and a CPIC phenotype group only. It gives no dose and no
+    drug advice: the action for a score is in the current CPIC guideline for each drug,
+    and a person must apply it.
+    '''
+    if all_table_variants_called is not True:
+        return _indeterminate('every variant in the table must be called before a score is given')
+    alleles = []
+    for allele in (allele_a, allele_b):
+        if not isinstance(allele, (list, tuple)):
+            return _indeterminate('each allele is a list of variant names; use [] for a reference allele')
+        unknown = [v for v in allele if v not in DPYD_ACTIVITY]
+        if unknown:
+            return _indeterminate('variant not in the table: ' + ', '.join(map(str, unknown)))
+        alleles.append(min([DPYD_ACTIVITY[v] for v in allele], default=1.0))
+    score = sum(alleles)
+    if score >= 2.0:
+        phenotype = 'Normal Metabolizer (for the variants in this table only)'
+    elif score >= 1.0:
+        phenotype = 'Intermediate Metabolizer'
+    else:
+        phenotype = 'Poor Metabolizer'
+    return {'status': 'ok', 'allele_activity': alleles, 'gene_activity_score': score,
+            'phenotype': phenotype,
+            'note': 'Research category only. The action for this score is in the current CPIC '
+                    'DPYD guideline for the specific drug; apply it with a clinician.'}
 ```
 
-## DPYD Activity Score (CPIC)
+Worked checks (all return the stated group; invented genotypes):
 
-```python
-DPYD_2024_ACTIVITY = {
-    'c.1905+1G>A': 0.0,    # *2A; splice donor
-    'c.1679T>G': 0.0,      # *13; p.I560S
-    'c.2846A>T': 0.5,      # p.D949V
-    'HapB3': 0.5,          # c.1129-5923C>G linked with c.1236G>A
-}
-
-
-def dpyd_activity(variants):
-    '''Compute DPYD gene activity score from observed variants.
-
-    Sum the two lowest activities across the two alleles. CPIC dosing:
-    - AS 2.0: full dose
-    - AS 1.5: 50% start + TDM
-    - AS 1.0: 50% start + TDM
-    - AS 0.0: avoid
-    '''
-    activities = sorted([DPYD_2024_ACTIVITY.get(v, 1.0) for v in variants])
-    return sum(activities[:2])
-
-
-def dpyd_dosing(activity_score):
-    if activity_score >= 1.99:
-        return 'Full dose'
-    if activity_score >= 1.0:
-        return '50% starting dose + therapeutic drug monitoring'
-    return 'Avoid fluoropyrimidines'
-```
+- `cyp2d6_phenotype('*4xN/*10')` is AS 0.25, Intermediate (not Ultrarapid); `cyp2d6_phenotype('*1xN/*4')` is Indeterminate because the copy number of a functional allele is not counted.
+- `cyp2c19_phenotype('*2/*17')` is Intermediate, not Normal; `cyp2c19_phenotype('*1/*99')` is Indeterminate.
+- `dpyd_activity(['c.1905+1G>A'], [], all_table_variants_called=True)` is AS 1.0, Intermediate (a heterozygous \*2A is not 0); `dpyd_activity([], [])` is Indeterminate, not "Avoid" and not "Normal".
 
 ## PharmGKB API for Drug-Gene Pair Lookup
 
@@ -411,6 +537,17 @@ def cpic_guideline(gene_symbol):
 - Symptom: Tacrolimus over-dosing in expressers; under-dosing in non-expressers.
 - Fix: Apply CPIC 2015 (Birdwell) tacrolimus dosing; flag expresser status.
 
+**9. Defaulting an unknown allele to normal**
+- Trigger: `table.get(allele, 1.0)` or any default that treats a missing allele, a missing call or an empty list as normal function.
+- Mechanism: a star allele that is not in the table (or not called) looks identical to a reference allele, so a PM carrier of a rare no-function allele is reported as NM.
+- Symptom: a phenotype group that is wrong in the direction that hides risk.
+- Fix: a lookup that cannot find an allele returns `Indeterminate`; an empty variant list scores only when the caller states that every table variant was called.
+
+**10. Treating an empty result as "Avoid" or as "safe"**
+- Trigger: `dpyd_activity([])` summing nothing to AS 0, or an HLA screen with no match read as "no risk".
+- Mechanism: an empty list is "no data", not a genotype. Summing the lowest two entries of a list with one variant also drops the second, reference allele, so a heterozygous \*2A scores 0 instead of 1.0.
+- Fix: pass the two alleles explicitly; unlisted alleles are "not screened".
+
 **8. Activity-based vs allele-based confusion**
 - Trigger: Sum activities across substrate-non-specific assumption for *17.
 - Mechanism: CYP2D6 *17 shows substrate-dependent activity (reduced for some substrates, near-normal for others).
@@ -453,8 +590,9 @@ def cpic_guideline(gene_symbol):
 | East-Asian patient labeled CYP2D6 NM | *10 still at activity 0.5 | Update activity table to Caudle 2020 (*10 = 0.25) |
 | African patient suffers warfarin bleeding despite "wildtype" CYP2C9 | Panel omits *5/*6/*8/*11 (AFR-common) | Use ancestry-aware panel; supplement with INR-guided dosing |
 | Severe thiopurine toxicity in TPMT-wildtype EAS patient | NUDT15 not tested | Always pair TPMT + NUDT15 |
-| Patient with CYP2C19 *2/*2 and clopidogrel failure | Expected; no genotype-guided alternative chosen | Switch to prasugrel/ticagrelor per CPIC |
-| DPYD AS = 0 but no dose adjustment | Single-variant rule used instead of activity score | Update to the CPIC activity-score framework |
+| Patient with CYP2C19 *2/*2 and clopidogrel failure | Expected for a poor-metabolizer genotype in a cohort review | Cite what CPIC says about alternative P2Y12 agents; the choice is a clinician's |
+| DPYD AS reported as 0 for one heterozygous no-function variant | One allele scored; the reference allele dropped | Score both alleles (AS 1.0 for a het \*2A) and keep phase |
+| Phenotype "Normal" for an allele nobody scored | Missing allele defaulted to normal function | Fail closed: unknown allele is Indeterminate |
 | HLA-B*57:01 false positive | 2-field B*57 result misinterpreted | Re-type at 4-field |
 
 ## Anticipated Reviewer Pushback

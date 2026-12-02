@@ -6,8 +6,11 @@ tool_type: python
 primary_tool: ESMFold
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -60,6 +63,18 @@ Licenses drift; verify before deploying. AF2 code Apache-2.0, weights CC-BY-4.0 
 
 The load-bearing reads: high per-residue pLDDT with a high inter-domain PAE block means each domain is confident internally but their relative arrangement is unknown - do not trust the linker or domain-domain interface. For a complex, judge the interface on ipTM plus the inter-chain PAE block; a complex can have high pLDDT on both chains and still be a garbage interface. AF-Multimer ranks models by 0.8*ipTM + 0.2*pTM, deliberately weighting the interface. All these metrics are self-reported and can be confidently wrong together on out-of-distribution inputs.
 
+## Privacy: sequences leave the machine on every hosted path
+
+Local ESMFold is the only path in this skill that keeps a sequence on the machine. These send the full sequence to a public service run by a third party, and the sequence is not secret from that service:
+
+| Path | Where the sequence goes |
+|------|-------------------------|
+| `api.esmatlas.com` (the hosted ESMFold fallback) | the public ESM Atlas fold API |
+| `chai-lab fold --use-msa-server`, `boltz predict --use_msa_server`, ColabFold's default search | the public ColabFold MMseqs2 MSA server |
+| AlphaFold Server (the AF3 job below) | Google's AlphaFold Server |
+
+Send only a public sequence (a published protein, a UniProt entry, a textbook example). Never send an unpublished, patient-derived, proprietary or embargoed sequence, a designed binder you have not disclosed, or the sequence of a pathogen under a biosafety control. A patient's own variant sequence is genotype-derived data: it belongs only in a chat on a private model, run locally, with no MSA server flag. Where a sequence is not public, run the model locally and build the MSA from local databases.
+
 ## Predict a monomer with ESMFold (fast, no MSA)
 
 **Goal:** Get a single-chain model in seconds without building an MSA, and read pLDDT off the B-factor column.
@@ -79,7 +94,7 @@ with open('esmfold.pdb', 'w') as f:
     f.write(pdb_text)
 ```
 
-Hosted-API fallback (only when no GPU and the endpoint is up):
+Hosted-API fallback (only when no GPU, the endpoint is up and the sequence is public; this sends the sequence to the public ESM Atlas fold API, see the privacy section above):
 
 ```python
 import requests
@@ -119,7 +134,8 @@ print(f'mean pLDDT {sum(plddt.values())/len(plddt):.1f}; {len(very_low)} very-lo
 ```python
 import subprocess
 
-# Chai-1: one FASTA with a header per chain; '--use-msa-server' fetches an MSA (improves accuracy).
+# Chai-1: one FASTA with a header per chain; '--use-msa-server' fetches an MSA (improves accuracy)
+# by sending every chain sequence to the public ColabFold MSA server: public sequences only.
 # Reference invocation - confirm with `chai-lab fold --help`.
 subprocess.run(['chai-lab', 'fold', '--use-msa-server', 'complex.fasta', 'chai_out/'], check=True)
 
@@ -151,6 +167,8 @@ else:
 ## Prepare an AlphaFold3 server job
 
 **Goal:** Submit a monomer or complex to the AlphaFold Server without local weights.
+
+**Privacy:** the job JSON, with every sequence in it, goes to a Google-run public server. Public sequences only (see the privacy section above).
 
 **Approach:** The server takes a JSON job listing entities and seeds; multiple seeds sample the diffusion head, so request several and inspect the spread rather than trusting one sample.
 
@@ -197,7 +215,7 @@ print(f'ESMFold vs AF3 CA-RMSD: {ca_rmsd("esmfold.pdb", "af3.pdb"):.2f} Angstrom
 | ESMFold much worse than AlphaFold on an orphan | ESMFold is single-sequence and degrades where evolutionary signal is thin | Use MSA-based ColabFold/AF for orphan/de-novo proteins; keep ESMFold for scale |
 | Ligand pose has wrong chirality or clashes | AF3-class diffusion can violate stereochemistry (~4.4% chirality) | Run PoseBusters/validity checks on every pose; do not assume physical plausibility |
 | Reported Kd from a co-fold pose | Co-folders give geometry, not affinity; CASP16 found affinity ranking unreliable | Use Boltz-2 affinity only as a screening prior; confirm with FEP or experiment |
-| esmatlas API returns SSL / internal-server error | The hosted ESMFold endpoint is intermittently down | Run ESMFold locally via `esm.pretrained.esmfold_v1()` |
+| esmatlas API returns SSL / internal-server error | The hosted ESMFold endpoint is intermittently down | Run ESMFold locally via `esm.pretrained.esmfold_v1()`; do not retry a non-public sequence against a hosted API |
 | Two predictions "disagree" but were run differently | Different MSA depth/source, recycles, seeds, or templates change the answer | Report the MSA pipeline and settings; two predictions are not comparable if these differ |
 | RMSD between predictions looks huge for the same fold | Global all-atom RMSD is dominated by flexible loops and needs a stated selection | Superimpose on CA/core and report the selection; use TM-score for fold agreement |
 

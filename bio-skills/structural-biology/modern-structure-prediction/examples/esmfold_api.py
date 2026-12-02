@@ -12,8 +12,18 @@ def predict_esmfold_local(sequence, output_file=None, device='cuda'):
         Path(output_file).write_text(pdb_text)
     return pdb_text
 
-def predict_esmfold_api(sequence, output_file=None):
-    '''Fallback to the hosted endpoint; it is intermittently down (SSL/500). Prefer local.'''
+def predict_esmfold_api(sequence, output_file=None, public_sequence_confirmed=False):
+    '''Fallback to the hosted endpoint; it is intermittently down (SSL/500). Prefer local.
+
+    PRIVACY: this sends the whole sequence to the public ESM Atlas fold API, run by a
+    third party. Pass public_sequence_confirmed=True only for a public sequence (a
+    published protein or UniProt entry). Never send an unpublished, patient-derived or
+    proprietary sequence; run predict_esmfold_local instead.
+    '''
+    if public_sequence_confirmed is not True:
+        raise PermissionError('predict_esmfold_api sends the sequence to the public ESM Atlas API; '
+                              'pass public_sequence_confirmed=True only for a public sequence, '
+                              'or use predict_esmfold_local.')
     url = 'https://api.esmatlas.com/foldSequence/v1/pdb/'
     resp = requests.post(url, data=sequence, timeout=300)  # 300 s: long sequences take minutes
     resp.raise_for_status()

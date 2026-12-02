@@ -6,8 +6,10 @@ tool_type: python
 primary_tool: esm
 user-invocable: false
 metadata:
-  version: "1.1.0"
-  source: "Biorouter original"
+  version: "1.1.1"
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Protein Language Models

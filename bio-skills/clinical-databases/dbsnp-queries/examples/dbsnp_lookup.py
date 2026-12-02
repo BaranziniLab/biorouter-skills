@@ -10,6 +10,23 @@ import pandas as pd
 
 VARSVC = 'https://api.ncbi.nlm.nih.gov/variation/v0'
 
+
+PRIVACY_NOTE = (
+    'Privacy: this call sends variant coordinates, HGVS strings or rsIDs to {svc}, '
+    'a public web service run by a third party. Send only synthetic or public '
+    'variants (a published ClinVar or gnomAD entry, a textbook example). Never send '
+    'variants from a real person, trio, family or patient sample: a rare variant '
+    'plus a request is identifying. For private data use a local copy of the '
+    'database (a local ClinVar VCF, a local gnomAD table).'
+)
+
+
+def require_public_variants(public_variants_confirmed, service):
+    '''Refuse to contact a public lookup service unless the caller states, in code,
+    that every variant sent is synthetic or already public.'''
+    if public_variants_confirmed is not True:
+        raise PermissionError(PRIVACY_NOTE.format(svc=service))
+
 REFSEQ_GRCH38 = {
     '1': 'NC_000001.11', '2': 'NC_000002.12', '3': 'NC_000003.12', '4': 'NC_000004.12',
     '5': 'NC_000005.10', '6': 'NC_000006.12', '7': 'NC_000007.14', '8': 'NC_000008.11',
@@ -87,12 +104,13 @@ def alleles_grch38(payload):
     return out
 
 
-def vcf_to_canonical_spdi(chrom, pos, ref, alt):
+def vcf_to_canonical_spdi(chrom, pos, ref, alt, public_variants_confirmed=False):
     '''VCF (1-based) -> canonical right-aligned SPDI (0-based).
 
     The Variant Overprecision Correction Algorithm normalizes left/right-aligned
     representations to a single canonical form -- required for cross-database joins.
     '''
+    require_public_variants(public_variants_confirmed, 'NCBI Variation Services')
     refseq = REFSEQ_GRCH38.get(str(chrom).lstrip('chr'))
     if refseq is None:
         return None
@@ -124,8 +142,13 @@ def hgvs_to_canonical_spdi(hgvs):
     return contextuals[0] if contextuals else None
 
 
-def batch_normalize_rsids(rsids):
-    '''Normalize a list of rsIDs: resolve merges, flag multi-allelic, return DataFrame.'''
+def batch_normalize_rsids(rsids, public_variants_confirmed=False):
+    '''Normalize a list of rsIDs: resolve merges, flag multi-allelic, return DataFrame.
+
+    EGRESS: sends every rsID to myvariant.info and NCBI. Public rsIDs only (see PRIVACY_NOTE);
+    a list of the rsIDs a real person carries is genotype data.
+    '''
+    require_public_variants(public_variants_confirmed, 'myvariant.info and NCBI Variation Services')
     mv = myvariant.MyVariantInfo()
     fields = ['dbsnp', 'gnomad_exome.af.af', 'gnomad_genome.af.af', 'clinvar.clinical_significance']
     aggregated = mv.getvariants(rsids, fields=fields)
@@ -185,7 +208,8 @@ if __name__ == '__main__':
     alleles = alleles_grch38(payload)
     print(f'GRCh38 alleles: {alleles}')
 
-    spdi = vcf_to_canonical_spdi('17', 43094464, 'G', 'A')
+    # BRCA1 c.5096G>A is a published public variant, not sample data.
+    spdi = vcf_to_canonical_spdi('17', 43094464, 'G', 'A', public_variants_confirmed=True)
     print(f'BRCA1 chr17:43094464:G>A canonical SPDI: {spdi}')
     rsid = spdi_to_rsid(spdi)
     print(f'  -> rsID: {rsid}')

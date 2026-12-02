@@ -6,8 +6,11 @@ tool_type: cli
 primary_tool: MSIsensor-pro
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -101,6 +104,10 @@ The original **NCI/Bethesda reference panel** (Boland 1998) used BAT-25 and BAT-
 - **MONO-27** (chr2)
 
 NGS-based MSI panels use 50-1000+ microsatellite loci. MSI-H requires unstable status at >=40% of tested loci typically (varies by panel calibration).
+
+## Where the example script writes
+
+`examples/msi_detection.sh` never writes to the current folder. It puts the scanned microsatellite list and the result in `OUTPUT_DIR`, a new private folder it creates (and prints) unless you pass an absolute `OUTPUT_DIR`. It reads a pre-built tumor-only baseline from `BASELINE_LIST` (default `$OUTPUT_DIR/baseline.list`), and `SAMPLE_ID` may hold only letters, digits, dot, underscore and hyphen. A relative `OUTPUT_DIR` is refused.
 
 ## Standard Workflow: MSIsensor-pro Tumor-Only
 

@@ -7,6 +7,23 @@ import requests
 import myvariant
 import pandas as pd
 
+
+PRIVACY_NOTE = (
+    'Privacy: this call sends variant coordinates, HGVS strings or rsIDs to {svc}, '
+    'a public web service run by a third party. Send only synthetic or public '
+    'variants (a published ClinVar or gnomAD entry, a textbook example). Never send '
+    'variants from a real person, trio, family or patient sample: a rare variant '
+    'plus a request is identifying. For private data use a local copy of the '
+    'database (a local ClinVar VCF, a local gnomAD table).'
+)
+
+
+def require_public_variants(public_variants_confirmed, service):
+    '''Refuse to contact a public lookup service unless the caller states, in code,
+    that every variant sent is synthetic or already public.'''
+    if public_variants_confirmed is not True:
+        raise PermissionError(PRIVACY_NOTE.format(svc=service))
+
 GNOMAD_API = 'https://gnomad.broadinstitute.org/api'
 
 BOTTLENECK_GROUPS = {'ami', 'asj', 'fin', 'remaining'}
@@ -141,8 +158,13 @@ def query_gene_constraint_v4(gene_symbol):
     return gene
 
 
-def annotate_variant_list(variants):
-    '''Batch-annotate variants with gnomAD v4 grpmax FAF95 via myvariant.info aggregator.'''
+def annotate_variant_list(variants, public_variants_confirmed=False):
+    '''Batch-annotate variants with gnomAD v4 grpmax FAF95 via myvariant.info aggregator.
+
+    EGRESS: sends every variant to myvariant.info. Synthetic or already-public variants
+    only (see PRIVACY_NOTE). For a real cohort use the local Hail filter below.
+    '''
+    require_public_variants(public_variants_confirmed, 'myvariant.info')
     mv = myvariant.MyVariantInfo()
     fields = ['gnomad_exome.faf95', 'gnomad_exome.af.af', 'gnomad_genome.faf95',
               'gnomad_exome.an.an']
