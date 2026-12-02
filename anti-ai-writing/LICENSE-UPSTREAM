@@ -1,0 +1,74 @@
+anti-ai-writing 1.2.0: upstream notices
+
+This folder is distributed under Apache-2.0 AND MIT.
+
+MIT covers the text adapted from the two sources below (in SKILL.md, references/editing-mode.md, references/academic-register.md,
+references/rewrite-workflow.md and references/other-languages.md); those parts stay under the MIT licence, whose text follows each
+source. Apache-2.0 covers the material written for Biorouter in this folder: the detect-only and rewrite modes, the severity tiers by
+density, the legacy markers, the technical-term exemption, the dash rule, the boundary with grant-funding-strategy, the biomedical
+before and after pairs, the placeholder rule and the other additions. Those additions are copyright Baranzini Lab, University of
+California, San Francisco. The Apache License 2.0 is also the LICENSE file of BaranziniLab/biorouter-skills (the LICENSE file in the
+archive).
+
+========================================================================
+anti-ai-writing includes material adapted from AIScientists-Dev/academic-humanizer (SKILL.md, commit
+94b88b23703bed7df507acae7d6d5876209a0cdf, version 0.3.3), Copyright (c) 2026 AIScientists-Dev, licensed under the MIT licence below.
+Changes: the audit-then-rewrite process, the change log, the academic exceptions, the academic AI-tell categories and voice matching
+are rewritten in Biorouter's own words; every before and after example is written fresh for biomedical text; the em dash advice is
+replaced by the dash rule shared with scientific-prose-review; its Layer 4 (claim-evidence discipline) and Layer 6 (funding proposals)
+are not taken; the editing process calls the edit-preservation check of scientific-prose-review.
+
+The source's LICENSE notes that its general AI-writing pattern catalog builds on blader/humanizer by Siqi Chen (MIT, Copyright (c)
+2025 Siqi Chen) and that it adopts standards from koaeraser/ARMS. This folder takes no file from either.
+
+MIT License
+
+Copyright (c) 2026 AIScientists-Dev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+anti-ai-writing includes material adapted from de-ai/system.md and de-ai/README.md in glebis/claude-skills (commit
+6ad40256007c8085389440616fb3bfdc63cdbe61), Copyright (c) 2025-2026 Gleb Kalinin, licensed under the MIT licence below.
+Changes: the six-level diagnosis, the context questions, the register table and the stop rules are rewritten for Biorouter and
+changed so that scientific rows keep every number, unit, dose, statistic, citation, gene, drug and assay name, hedge and limitation
+and change wording only; its predictability, imperfection and unpredictability steps and its English tell list are left out; the
+Russian and German stock-phrase lists are shortened and reframed as editing signals.
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
