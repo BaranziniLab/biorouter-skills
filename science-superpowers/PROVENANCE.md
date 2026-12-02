@@ -168,7 +168,7 @@ Sources: [Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto
 
 Files written for Biorouter in this component:
 
-- `declaring-implementation-assumptions/check_stub_containment.py`: written for Biorouter: a standard-library check that no stub value reaches a results folder. In-house, Apache-2.0.
+- `declaring-implementation-assumptions/check_stub_containment.py`: written for Biorouter: a standard-library check that no stub value reaches a results folder; it reads bytes in any encoding and size and fails on a file it cannot read. In-house, Apache-2.0.
 
 ## Ideas
 
