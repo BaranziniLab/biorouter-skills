@@ -131,10 +131,20 @@ def slide_info(deck, i, part):
 
 
 def all_text_parts(deck):
-    """Parts a stale-text scan must cover: slides, notes, layouts, masters, properties."""
-    parts = [n for n in sorted(deck.names) if re.match(r"ppt/(slides|notesSlides|slideLayouts|slideMasters|notesMasters|handoutMasters|comments)/[^/]+\.xml$", n)]
-    parts += [n for n in ("docProps/core.xml", "docProps/app.xml") if n in deck.names]
-    return parts
+    """Every XML and relationship part of the package that can carry text.
+
+    That is slides, notes, layouts, masters, comments, charts, SmartArt data,
+    presentation.xml (section names), custom properties, hyperlink targets in
+    every .rels file, and the document properties. Picture alt text and shape
+    names live in attributes, which the scan reads too.
+    """
+    return [n for n in sorted(deck.names) if n.endswith((".xml", ".rels")) and n != "[Content_Types].xml"]
+
+
+def unscanned_parts(deck):
+    """Parts the scan cannot read as text (pictures, embedded workbooks, fonts): listed, never silently skipped."""
+    scanned = set(all_text_parts(deck))
+    return [n for n in sorted(deck.names) if not n.endswith("/") and n not in scanned and n != "[Content_Types].xml"]
 
 
 def cmd_dump(deck, a):
@@ -178,14 +188,20 @@ def cmd_scan(deck, a):
         # A phrase is often split across runs ("Old " + "Project Name"), so join the
         # runs of each paragraph with no separator before matching.
         chunks = ["".join(t.text or "" for t in p.iter(f"{{{A}}}t")) for p in root.iter(f"{{{A}}}p")]
-        # Parts with no DrawingML paragraphs (properties, comments) are read element by element.
+        # Everything else: any text node, and every attribute value (alt text, names,
+        # titles, hyperlink targets, section names).
         chunks.append(" ".join(t.text for t in root.iter() if t.text and t.text.strip()))
+        for el in root.iter():
+            chunks.extend(v for v in el.attrib.values() if v.strip())
         text = "\n".join(norm(c) for c in chunks)
         for term, nterm in wanted:
             if nterm and nterm in text:
                 hits.append(f"{part}: {term!r}")
-    print(f"scanned {len(all_text_parts(deck))} parts (slides, notes, layouts, masters, properties) for {len(terms)} term(s)")
-    print("\n".join(hits) if hits else "no stale terms found")
+    skipped = unscanned_parts(deck)
+    print(f"scanned {len(all_text_parts(deck))} XML and relationship parts (slides, notes, layouts, masters, charts, diagrams, alt text, hyperlinks, sections, properties) for {len(terms)} term(s)")
+    print("\n".join(hits) if hits else "no stale terms found in the scanned parts")
+    if skipped:
+        print(f"NOT scanned ({len(skipped)} binary parts: pictures, embedded workbooks, fonts). Text inside them (a chart's workbook, text baked into an image) needs a look by eye: " + ", ".join(skipped[:12]) + (" ..." if len(skipped) > 12 else ""))
     return 1 if hits else 0
 
 
@@ -333,7 +349,16 @@ def self_test():
         "ppt/notesSlides/notesSlide1.xml": notes("Say the 12 percent figure comes from the invented cohort."),
         "ppt/slideMasters/slideMaster1.xml": part(0, sp("Footer", None, [["Old Project Name"]])),
         "ppt/slideLayouts/slideLayout1.xml": part(0, sp("Footer", None, [["Legacy ", "Lab  Name"]])),
+        "ppt/charts/chart1.xml": '<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:v>Series Chartterm</c:v></c:chartSpace>',
+        "ppt/diagrams/data1.xml": f'<dgm:dataModel xmlns:dgm="d" xmlns:a="{A}"><a:p><a:r><a:t>Smartterm node</a:t></a:r></a:p></dgm:dataModel>',
+        "ppt/slides/slide3.xml": part(3, '<p:pic><p:nvPicPr><p:cNvPr id="9" name="Picture 9" descr="Alttextterm photo"/></p:nvPicPr></p:pic>'),
+        "ppt/slides/_rels/slide3.xml.rels": rel(['<Relationship Id="rId5" Type="x/hyperlink" Target="https://old.example/linkterm" TargetMode="External"/>']),
+        "ppt/presentation.xml.sections": "",
+        "docProps/custom.xml": '<Properties><property name="Project"><vt:lpwstr xmlns:vt="v">Customterm</vt:lpwstr></property></Properties>',
+        "ppt/media/image1.png": "binary",
     }
+    files["ppt/presentation.xml"] = files["ppt/presentation.xml"].replace("</p:presentation>", '<p:extLst><p14:section xmlns:p14="p" name="Sectionterm"/></p:extLst></p:presentation>')
+    files.pop("ppt/presentation.xml.sections")
     ok = True
     def expect(label, got, want):
         nonlocal ok
@@ -357,6 +382,9 @@ def self_test():
         expect("scan finds TODO and master text", CMDS["scan"](deck, argparse.Namespace(bad="old project name,TODO", bad_file=None)), 1)
         expect("scan finds a term split across runs", CMDS["scan"](deck, argparse.Namespace(bad="legacy lab name", bad_file=None)), 1)
         expect("scan with a clean term is 0", CMDS["scan"](deck, argparse.Namespace(bad="zzz-not-there", bad_file=None)), 0)
+        for t in ("chartterm", "smartterm", "alttextterm", "linkterm", "sectionterm", "customterm"):
+            expect(f"scan reaches {t}", CMDS["scan"](deck, argparse.Namespace(bad=t, bad_file=None)), 1)
+        expect("binary parts are listed as unscanned", unscanned_parts(deck), ["ppt/media/image1.png"])
         expect("scan with no terms is refused", run("scan"), 2)
         expect("numbers finds 12% vs 14%", run("numbers"), 1)
         mp = Path(d) / "map.json"

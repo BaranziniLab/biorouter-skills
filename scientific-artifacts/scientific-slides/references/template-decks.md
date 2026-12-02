@@ -37,7 +37,7 @@ For checks that apply to any deck, see `talk-assurance.md`. Run `deck_tools.py` 
 8. **Pictures, tables and shapes** are replaced through the office skill or BiorOffice, keeping the position and size of the old one, and each inserted picture is checked against the allow-list. Dense tables carry headline metrics only; the rest goes in the notes or is left out.
 9. **Dump again** and compare with your intent. A missed replacement is cheaper to find here than after an export.
 10. **Quality gate.**
-    - `deck_tools.py scan talk_v2.pptx --bad "<old project name>,<old date>,TODO,placeholder,<template example names>"`. It searches slides, notes, layouts, masters and document properties, because a stale name often sits in a master or the notes.
+    - `deck_tools.py scan talk_v2.pptx --bad "<old project name>,<old date>,TODO,placeholder,<template example names>"`. It searches every XML part (slides, notes, layouts, masters, charts, SmartArt, alt text, hyperlinks, section names, properties) and lists the binary parts it cannot read, because a stale name often sits in a master or the notes.
     - `deck_tools.py titles talk_v2.pptx` and `numbers` as in `talk-assurance.md`.
     - Contents, navigation labels and any static footer or page-number text agree with the final slide order; the active item in the navigation uses the template's active style.
     - Render to images. Look at the contact sheet for rhythm, then open each dense, figure and results slide at full size. Check text crossing a card border, text clipped at an edge, text that shrank because the slide was overfilled, a picture with the wrong aspect ratio, a stale template picture, and overlapping navigation labels.
