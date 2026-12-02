@@ -255,7 +255,15 @@ def check_strings(tokens, allow_dirs, cwd, skip_index=None):
 def check_readers(tokens):
     """Refuse a file-reading function whose path is not a plain quoted literal."""
     for idx, (kind, value, line) in enumerate(tokens):
-        if kind != "word" or not is_reader(value):
+        if kind == "quoted":
+            # DuckDB accepts a double-quoted function name, in any case, so
+            # a quoted name followed by "(" is judged as the word would be.
+            value = value.upper()
+            if idx + 1 < len(tokens) and tokens[idx + 1][:2] == ("punct", "(") and value in BANNED:
+                raise Refused(f"the function {value} is not allowed in a read-only query", line)
+        elif kind != "word":
+            continue
+        if not is_reader(value):
             continue
         if idx + 1 >= len(tokens) or tokens[idx + 1][:2] != ("punct", "("):
             continue

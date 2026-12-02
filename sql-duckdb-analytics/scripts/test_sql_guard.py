@@ -64,6 +64,16 @@ class GuardTests(unittest.TestCase):
         self.refused("SELECT * FROM read_csv([concat('a', 'b')])", fragment="built while")
         self.refused("SELECT * FROM read_csv('a.csv' || 'b')", fragment="built while")
 
+    def test_quoted_function_name_is_judged_like_a_word(self):
+        p = self.inp / "a.csv"
+        self.refused('SELECT * FROM "read_csv"(concat(chr(47), chr(101)))', fragment="built while")
+        self.refused('SELECT * FROM "READ_CSV_AUTO"(path_col)', fragment="built while")
+        self.refused('SELECT * FROM "Glob"(concat(chr(47), \'*\'))', fragment="built while")
+        self.refused('SELECT * FROM "parquet_scan"(concat(\'a\', \'b\'))', fragment="built while")
+        self.refused('SELECT * FROM "query"(\'select 1\')', fragment="not allowed")
+        self.assertEqual(self.judge(f'SELECT * FROM "read_csv"(\'{p}\')'), "SELECT")
+        self.assertEqual(self.judge('SELECT "read_csv" FROM t'), "SELECT")
+
     def test_backslash_outside_string_refused(self):
         self.refused("SELECT 1 \\x2f")
 
