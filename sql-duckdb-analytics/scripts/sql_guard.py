@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""Check that one SQL file holds a single read-only DuckDB statement.
+
+This is a quick tripwire that runs before DuckDB does. It is NOT the lock: the
+lock is the sandbox prelude (allowed folders, external access off, locked
+configuration). The guard fails closed: anything it cannot read with certainty
+is refused. It opens only the SQL file you name, runs no SQL and prints no text
+from inside a string literal.
+
+Modes:
+  read    one SELECT, WITH, FROM-first, VALUES, DESCRIBE, SUMMARIZE, SHOW or
+          EXPLAIN statement.
+  export  exactly one COPY (<read statement>) TO '<file in --out-dir>' with a
+          short list of format options.
+
+Usage:
+  sql_guard.py QUERY.sql [--mode read|export] [--allow-dir DIR ...]
+                         [--out-dir DIR] [--cwd DIR]
+
+Exit status: 0 accepted, 3 refused, 2 usage error. A JSON line is printed.
+"""
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+MAX_BYTES = 256 * 1024
+EXIT_REFUSED = 3
+
+READ_FIRST = {"SELECT", "WITH", "FROM", "VALUES", "DESCRIBE", "SUMMARIZE", "SHOW", "EXPLAIN"}
+
+# Words that change state, load code, run other statements or reach outside.
+# QUERY and QUERY_TABLE run a string as SQL, which would hide a statement
+# from this check.
+BANNED = {
+    "ATTACH", "DETACH", "COPY", "EXPORT", "IMPORT", "INSTALL", "LOAD", "FORCE",
+    "SET", "RESET", "PRAGMA", "CALL", "CREATE", "DROP", "ALTER", "INSERT",
+    "UPDATE", "DELETE", "MERGE", "TRUNCATE", "USE", "VACUUM", "CHECKPOINT",
+    "EXECUTE", "PREPARE", "DEALLOCATE", "BEGIN", "COMMIT", "ROLLBACK", "ABORT",
+    "GRANT", "REVOKE", "COMMENT", "UPSERT", "REPLACE_INTO", "QUERY",
+    "QUERY_TABLE", "GETENV", "SYSTEM", "SHELL", "HTTPFS",
+}
+
+EXPORT_OPTION_WORDS = {
+    "FORMAT", "CSV", "PARQUET", "JSON", "XLSX", "HEADER", "DELIMITER", "DELIM",
+    "SEP", "QUOTE", "ESCAPE", "NULL", "NULLSTR", "COMPRESSION", "CODEC", "ZSTD",
+    "SNAPPY", "GZIP", "UNCOMPRESSED", "LZ4", "BROTLI", "ARRAY", "TRUE", "FALSE",
+    "ROW_GROUP_SIZE", "DATEFORMAT", "TIMESTAMPFORMAT", "SHEET",
+}
+EXPORT_EXTENSIONS = {".csv", ".tsv", ".parquet", ".pq", ".json", ".jsonl", ".ndjson", ".xlsx"}
+DATA_EXTENSIONS = EXPORT_EXTENSIONS | {".txt", ".xls", ".db", ".duckdb", ".sqlite", ".sqlite3", ".avro", ".gz", ".zst"}
+URL_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*://")
+WORD_START = re.compile(r"[A-Za-z_]")
+WORD_REST = re.compile(r"[A-Za-z0-9_$]")
+
+
+class Refused(Exception):
+    def __init__(self, reason, line=None):
+        super().__init__(reason)
+        self.reason = reason
+        self.line = line
+
+
+def tokenize(text):
+    """Split SQL into (kind, value, line) tokens; refuse what cannot be read for certain."""
+    tokens = []
+    i, n, line = 0, len(text), 1
+    line_start = True
+    while i < n:
+        c = text[i]
+        if c == "\x00" or (ord(c) < 32 and c not in "\n\r\t\f"):
+            raise Refused("a control character is not allowed", line)
+        if c == "\n":
+            line += 1
+            i += 1
+            line_start = True
+            continue
+        if c in " \t\r\f":
+            i += 1
+            continue
+        if line_start and c == "." and not (i + 1 < n and text[i + 1].isdigit()):
+            raise Refused("a line starting with a dot is a command-line tool command, not SQL", line)
+        was_start, line_start = line_start, False
+        if c == "-" and text.startswith("--", i):
+            line_start = was_start
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c == "/" and text.startswith("/*", i):
+            line_start = was_start
+            depth, j = 1, i + 2
+            while j < n and depth:
+                if text.startswith("/*", j):
+                    depth += 1
+                    j += 2
+                elif text.startswith("*/", j):
+                    depth -= 1
+                    j += 2
+                else:
+                    if text[j] == "\n":
+                        line += 1
+                    j += 1
+            if depth:
+                raise Refused("a comment is not closed", line)
+            i = j
+            continue
+        if c == "'":
+            j = i + 1
+            start_line = line
+            while True:
+                if j >= n:
+                    raise Refused("a string is not closed", start_line)
+                if text[j] == "\n":
+                    line += 1
+                if text[j] == "'":
+                    if j + 1 < n and text[j + 1] == "'":
+                        j += 2
+                        continue
+                    break
+                j += 1
+            tokens.append(("string", text[i + 1:j].replace("''", "'"), start_line))
+            i = j + 1
+            continue
+        if c == '"':
+            j = i + 1
+            start_line = line
+            while True:
+                if j >= n:
+                    raise Refused("a quoted name is not closed", start_line)
+                if text[j] == '"':
+                    if j + 1 < n and text[j + 1] == '"':
+                        j += 2
+                        continue
+                    break
+                if text[j] == "\n":
+                    line += 1
+                j += 1
+            tokens.append(("quoted", text[i + 1:j].replace('""', '"'), start_line))
+            i = j + 1
+            continue
+        if c == "$":
+            m = re.match(r"\$([A-Za-z_][A-Za-z0-9_]*)?\$", text[i:])
+            if m:
+                tag = m.group(0)
+                j = text.find(tag, i + len(tag))
+                if j < 0:
+                    raise Refused("a dollar-quoted string is not closed", line)
+                body = text[i + len(tag):j]
+                tokens.append(("string", body, line))
+                line += body.count("\n")
+                i = j + len(tag)
+                continue
+        if WORD_START.match(c):
+            j = i + 1
+            while j < n and WORD_REST.match(text[j]):
+                j += 1
+            tokens.append(("word", text[i:j].upper(), line))
+            i = j
+            continue
+        if c.isdigit():
+            j = i + 1
+            while j < n and (text[j].isalnum() or text[j] in "._"):
+                j += 1
+            tokens.append(("number", text[i:j], line))
+            i = j
+            continue
+        if ord(c) > 127:
+            raise Refused("a non-ASCII character outside a string or quoted name is not allowed", line)
+        if c == "\\":
+            raise Refused("a backslash outside a string is not allowed", line)
+        tokens.append(("punct", c, line))
+        i += 1
+    return tokens
+
+
+def strip_end(tokens):
+    """Drop one trailing semicolon; refuse any other semicolon (a second statement)."""
+    if tokens and tokens[-1][:2] == ("punct", ";"):
+        tokens = tokens[:-1]
+    for kind, value, line in tokens:
+        if (kind, value) == ("punct", ";"):
+            raise Refused("more than one statement; run one statement per file", line)
+    if not tokens:
+        raise Refused("the file holds no statement")
+    return tokens
+
+
+def path_like(value):
+    return bool(
+        URL_PATTERN.match(value)
+        or value.startswith(("/", "./", "../", "~", "\\\\"))
+        or re.match(r"^[A-Za-z]:[\\/]", value)
+        or ".." in re.split(r"[\\/]", value)
+        or Path(value.lower()).suffix in DATA_EXTENSIONS
+        or any(ch in value for ch in "*?") and ("/" in value or "." in value)
+    )
+
+
+def resolve(value, cwd):
+    p = Path(value)
+    if not p.is_absolute():
+        p = Path(cwd) / p
+    return Path(os.path.realpath(p))
+
+
+def inside(child, parent):
+    return child == parent or parent in child.parents
+
+
+def check_strings(tokens, allow_dirs, cwd, skip_index=None):
+    for idx, (kind, value, line) in enumerate(tokens):
+        if kind != "string" or idx == skip_index:
+            continue
+        if not path_like(value):
+            continue
+        if URL_PATTERN.match(value):
+            raise Refused("a URL or remote path is not allowed; use local files", line)
+        if value.startswith("~"):
+            raise Refused("a path starting with ~ is not allowed; use an absolute path", line)
+        base = value
+        # A glob keeps its folder part; the wildcard part must stay inside it.
+        if any(ch in base for ch in "*?["):
+            base = re.split(r"[*?\[]", base)[0]
+            base = base.rstrip("/\\") or "."
+        target = resolve(base, cwd)
+        if not any(inside(target, d) for d in allow_dirs):
+            raise Refused(f"the path {value[:80]!r} is outside the allowed folders", line)
+
+
+def check_words(tokens):
+    for kind, value, line in tokens:
+        if kind == "word" and value in BANNED:
+            raise Refused(f"the word {value} is not allowed in a read-only query (quote it if it is a column name)", line)
+
+
+def check_read(tokens, allow_dirs, cwd):
+    first = tokens[0]
+    if first[0] != "word" or first[1] not in READ_FIRST:
+        raise Refused("a read-only statement starts with SELECT, WITH, FROM, VALUES, DESCRIBE, SUMMARIZE, SHOW or EXPLAIN", first[2])
+    check_words(tokens)
+    check_strings(tokens, allow_dirs, cwd)
+    return first[1]
+
+
+def check_export(tokens, allow_dirs, out_dir, cwd):
+    if out_dir is None:
+        raise Refused("export mode needs --out-dir")
+    if tokens[0][:2] != ("word", "COPY") or len(tokens) < 2 or tokens[1][:2] != ("punct", "("):
+        raise Refused("export mode accepts only COPY ( <query> ) TO 'file'", tokens[0][2])
+    depth, close = 0, None
+    for idx in range(1, len(tokens)):
+        if tokens[idx][:2] == ("punct", "("):
+            depth += 1
+        elif tokens[idx][:2] == ("punct", ")"):
+            depth -= 1
+            if depth == 0:
+                close = idx
+                break
+    if close is None:
+        raise Refused("the parentheses after COPY are not balanced", tokens[1][2])
+    inner = tokens[2:close]
+    if not inner:
+        raise Refused("COPY has an empty query", tokens[1][2])
+    check_read(inner, allow_dirs, cwd)
+    rest = tokens[close + 1:]
+    if len(rest) < 2 or rest[0][:2] != ("word", "TO") or rest[1][0] != "string":
+        raise Refused("expected TO followed by one quoted file path", tokens[close][2])
+    dest_value, dest_line = rest[1][1], rest[1][2]
+    if URL_PATTERN.match(dest_value):
+        raise Refused("a remote destination is not allowed", dest_line)
+    if dest_value.startswith("~"):
+        raise Refused("a destination starting with ~ is not allowed; use an absolute path", dest_line)
+    dest = resolve(dest_value, cwd)
+    if not inside(dest, out_dir) or dest == out_dir:
+        raise Refused("the destination is outside the output folder", dest_line)
+    if dest.suffix.lower() not in EXPORT_EXTENSIONS:
+        raise Refused("the destination must end in .csv, .tsv, .parquet, .json, .jsonl, .ndjson or .xlsx", dest_line)
+    if any(inside(dest, d) for d in allow_dirs):
+        raise Refused("the destination is inside an input folder; never overwrite an input", dest_line)
+    options = rest[2:]
+    if options:
+        if options[0][:2] != ("punct", "(") or options[-1][:2] != ("punct", ")"):
+            raise Refused("COPY options must be one parenthesised list", options[0][2])
+        for kind, value, line in options[1:-1]:
+            if kind == "word" and value not in EXPORT_OPTION_WORDS:
+                raise Refused(f"the COPY option {value} is not on the allowed list", line)
+            if kind == "quoted":
+                raise Refused("a quoted name is not allowed in COPY options", line)
+            if kind == "punct" and value not in ",":
+                raise Refused("unexpected punctuation in COPY options", line)
+            if kind == "string" and path_like(value):
+                raise Refused("a path is not allowed in COPY options", line)
+    return "COPY"
+
+
+def judge(sql_text, mode, allow_dirs, out_dir, cwd):
+    tokens = strip_end(tokenize(sql_text))
+    if mode == "export":
+        return check_export(tokens, allow_dirs, out_dir, cwd)
+    return check_read(tokens, allow_dirs, cwd)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("sql_file")
+    parser.add_argument("--mode", choices=("read", "export"), default="read")
+    parser.add_argument("--allow-dir", action="append", default=[], help="a folder the query may read (repeat)")
+    parser.add_argument("--out-dir", help="the one folder an export may write to")
+    parser.add_argument("--cwd", default=os.getcwd(), help="folder relative paths are read against")
+    args = parser.parse_args(argv)
+
+    allow_dirs = [Path(os.path.realpath(d)) for d in args.allow_dir]
+    out_dir = Path(os.path.realpath(args.out_dir)) if args.out_dir else None
+    if out_dir is not None and any(inside(out_dir, d) or inside(d, out_dir) for d in allow_dirs):
+        print(json.dumps({"ok": False, "reason": "the output folder and an input folder overlap"}))
+        return EXIT_REFUSED
+    path = Path(args.sql_file)
+    try:
+        if path.is_symlink() or not path.is_file():
+            raise Refused("the SQL file must be a regular file, not a link or folder")
+        if path.stat().st_size > MAX_BYTES:
+            raise Refused("the SQL file is larger than 256 KiB")
+        try:
+            text = path.read_bytes().decode("utf-8")
+        except UnicodeDecodeError:
+            raise Refused("the SQL file is not valid UTF-8")
+        statement = judge(text, args.mode, allow_dirs, out_dir, args.cwd)
+    except Refused as err:
+        out = {"ok": False, "reason": err.reason}
+        if err.line is not None:
+            out["line"] = err.line
+        print(json.dumps(out))
+        return EXIT_REFUSED
+    print(json.dumps({"ok": True, "mode": args.mode, "statement": statement}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
