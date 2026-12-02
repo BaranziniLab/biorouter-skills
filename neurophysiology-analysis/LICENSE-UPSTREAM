@@ -33,6 +33,32 @@ Changes: Version 1.1.1 rewords the source-change note at the top of 2 reference 
   Licence: MIT
   Copyright: Copyright (c) 2025 K-Dense Inc.
 
+Version 1.2.0 adds four guides, one script and its test:
+
+- references/spike-curation-records.md and references/population-analysis.md
+  Rewritten in Biorouter's own words from the SpikeInterface curation guides and the neural
+  population analysis guide of a collection of neuroscience skills, then corrected against the
+  primary methods and software. No text was copied unchanged; the structure and the choice of topics follow the sources.
+  Source: https://github.com/NeuroAIHub/awesome_cognitive_and_neuroscience_skills/tree/7034c3549c9a9b2efd22839ed60f27986a8842f2
+  (skills/spikeinterface-skill/references/curation and skills/neural-population-analysis-guide)
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Awesome Cognitive Science Skills Contributors
+
+- references/voice-acoustics.md
+  The idea of summarising speech recordings as pitch, perturbation and clarity features follows the prosody
+  extraction method of the wispr-analytics skill. Method only: no text or code was taken, and the
+  database, dictionary, live-capture and mood-analysis parts of that skill are not used.
+  Source: https://github.com/glebis/claude-skills/tree/6ad40256007c8085389440616fb3bfdc63cdbe61/wispr-analytics
+  Licence: MIT
+  Copyright: Copyright (c) 2025-2026 Gleb Kalinin
+
+- references/animal-pose-optogenetics.md and scripts/feature_table_check.py and
+  tests/test_feature_table_check.py
+  Written for Biorouter by the Baranzini Lab (Apache-2.0).
+
+praat-parselmouth, which the voice route uses, is GPL-3.0-or-later. It is not part of this skill and is
+not bundled: the person installs it.
+
 Attribution requested by upstream authors:
   Scientific Agent Skills: Kassis, T., Agarwal, V., He, Y., Patel, D., and Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065.
 
@@ -41,6 +67,54 @@ MIT licence (applies to: neurokit2, neuropixels-analysis, nwb-conversion)
 ------------------------------------------------------------
 
 Copyright (c) 2025 K-Dense Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: the NeuroAIHub collection, used for the curation and population guides)
+------------------------------------------------------------
+
+Copyright (c) 2026 Awesome Cognitive Science Skills Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: glebis claude-skills, method of the voice-acoustics guide)
+------------------------------------------------------------
+
+Copyright (c) 2025-2026 Gleb Kalinin
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
