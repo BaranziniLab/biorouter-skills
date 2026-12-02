@@ -2022,7 +2022,7 @@
       "release": {
         "tag": "skill-replication-package-audit",
         "asset": "replication-package-audit.zip",
-        "sha256": null
+        "sha256": "9fc5be51dd5b1343b0f06551a84661863257d8308efb50e850677bf4678f42b6"
       },
       "components": null,
       "history": [
@@ -2744,7 +2744,7 @@
       "release": {
         "tag": "skill-claim-evidence-integrity",
         "asset": "claim-evidence-integrity.zip",
-        "sha256": null
+        "sha256": "f8aa6182c8a3f455693e5ab5f523dbbdda4e7ebe00b0a753ea1c46bb425833b1"
       },
       "components": null,
       "history": [
@@ -11883,7 +11883,7 @@
       "release": {
         "tag": "skill-grant-funding-strategy",
         "asset": "grant-funding-strategy.zip",
-        "sha256": null
+        "sha256": "744c4ec4e236d1802d4aaf55865a36034f5108729efee7a99b26c313c7ca447a"
       },
       "components": null,
       "history": [
@@ -12752,7 +12752,7 @@
       "release": {
         "tag": "skill-research-evaluation-venues",
         "asset": "research-evaluation-venues.zip",
-        "sha256": null
+        "sha256": "0f417cc333fcb17b2f7fa6306ac273f3efacf6148d6c6dbe23fb948e213d3598"
       },
       "components": null,
       "history": [
@@ -47207,7 +47207,7 @@
       "release": {
         "tag": "skill-julia-development",
         "asset": "julia-development.zip",
-        "sha256": null
+        "sha256": "0f5c5d3f69958589581b6b9a76c3b5d0eb025774c84079228e1f92462f03718a"
       },
       "id": "julia-development",
       "display_name": "Julia Development",
@@ -47466,7 +47466,7 @@
       "release": {
         "tag": "skill-manuscript-peer-review",
         "asset": "manuscript-peer-review.zip",
-        "sha256": null
+        "sha256": "3a644d2eb4cb57071f396e3265dca9f2546634ced84aa6c586eaaafa58ea8056"
       },
       "id": "manuscript-peer-review",
       "display_name": "Manuscript Peer Review",
@@ -50495,7 +50495,7 @@
       "release": {
         "tag": "skill-scientific-manuscript-writing",
         "asset": "scientific-manuscript-writing.zip",
-        "sha256": null
+        "sha256": "65d487030ddc1a201b15ba8a35da348c21bb9b8a2c94053255bbe620d3687866"
       },
       "id": "scientific-manuscript-writing",
       "display_name": "Scientific Manuscript Writing",
@@ -61402,7 +61402,7 @@
       "release": {
         "tag": "skill-researcher-profile-management",
         "asset": "researcher-profile-management.zip",
-        "sha256": null
+        "sha256": "a7117991eea6e96e7a9be4e5b9ce80a061e6a239eb0257c659ea186da418bdd9"
       },
       "components": null,
       "history": [
@@ -61584,7 +61584,7 @@
       "release": {
         "tag": "skill-target-trial-emulation",
         "asset": "target-trial-emulation.zip",
-        "sha256": null
+        "sha256": "763d029536b619f00c3aaa72433a541264d42f2d7c169f349757799a2b9d8679"
       },
       "history": [
         {
@@ -61871,7 +61871,7 @@
       "release": {
         "tag": "skill-data-management-sharing-plan",
         "asset": "data-management-sharing-plan.zip",
-        "sha256": null
+        "sha256": "07d63139d51925164e4c186acec2a8cc2352984b0af045f267c59336ca1d658a"
       },
       "components": null,
       "history": [
@@ -62101,7 +62101,7 @@
       "release": {
         "tag": "skill-research-environments-and-ci",
         "asset": "research-environments-and-ci.zip",
-        "sha256": null
+        "sha256": "719f270a61da58769b220069a12298d57f71d8739f85c9bd46f8d847cb1e329b"
       },
       "id": "research-environments-and-ci",
       "display_name": "Research Environments and CI",
@@ -62604,7 +62604,7 @@
       "release": {
         "tag": "skill-evidence-argument-map",
         "asset": "evidence-argument-map.zip",
-        "sha256": null
+        "sha256": "a8ae24f3caa40114e69824f5cabdec4e8deabcb17ca61627618e7b82307086a6"
       },
       "components": null,
       "history": [
@@ -62676,7 +62676,7 @@
       "release": {
         "tag": "skill-paper-reading-and-appraisal",
         "asset": "paper-reading-and-appraisal.zip",
-        "sha256": null
+        "sha256": "48bdb4922aee0cde6288678716531a2901c9bb6331781ec977aef8d39bb69af2"
       },
       "components": null,
       "source": {
@@ -63121,7 +63121,7 @@
       "release": {
         "tag": "skill-social-presence-manager",
         "asset": "social-presence-manager.zip",
-        "sha256": null
+        "sha256": "ca4b458bcb215fe275338ebdafeaef60c91f95c00905b101b0dde4e2698a3154"
       },
       "components": null,
       "history": [
@@ -63348,7 +63348,7 @@
       "release": {
         "tag": "skill-research-meeting-notes",
         "asset": "research-meeting-notes.zip",
-        "sha256": null
+        "sha256": "e3bdf5fe8b0506d3bf47352cd6493c0f7268bc4c7383749a8b7430c143017130"
       },
       "components": null,
       "history": [
@@ -63630,7 +63630,7 @@
       "release": {
         "tag": "skill-research-integrity-forensics",
         "asset": "research-integrity-forensics.zip",
-        "sha256": null
+        "sha256": "64763188221cb59538c4e2496386c5ddd15cf2db837fddd054b2821c5ec1b38f"
       },
       "components": null,
       "history": [
