@@ -3,8 +3,8 @@ r-package-development 1.1.0: upstream notices
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
 
 ========================================================================
-r-package-development includes material from posit-dev/skills (r-lib/r-package-development, r-lib/r-testthat, r-lib/r-cli, r-lib/r-lifecycle, r-lib/r-cran-extrachecks, r-lib/r-mirai, commit 951959403f4ecc9d0274adf35538fc67153b6f31),
-Copyright (c) 2025 Posit PBC, licensed under MIT. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air.
+r-package-development includes material from posit-dev/skills (r-lib/r-package-development, r-lib/r-testthat, r-lib/r-cli, r-lib/r-lifecycle, r-lib/r-cran-extrachecks, r-lib/r-mirai, r-lib/r-cran-status, open-source/create-release-checklist, commit 951959403f4ecc9d0274adf35538fc67153b6f31),
+Copyright (c) 2025 Posit PBC, licensed under MIT. Changes: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air; r-cran-status checks the package name and version before they reach a command and passes them as quoted shell variables; r-release-checklist asks before it creates a GitHub issue, validates the version and repository address, and its script validates its arguments and reports missing usethis internals. The skills' authors, as their front matter publishes them, are Garrick Aden-Buie (r-cran-status) and Aaron Jacobs (create-release-checklist).
 
 MIT License
 
