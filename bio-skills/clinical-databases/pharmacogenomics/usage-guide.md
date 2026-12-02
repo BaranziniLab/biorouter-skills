@@ -74,6 +74,16 @@ Tell the agent what to do:
 
 > "Impute HLA from SNP-array genotypes using HIBAG with the ancestry-matched reference panel."
 
+### Research-review mode and array files
+
+> "Review the CPIC and DPWG evidence for CYP2C19 and clopidogrel as a research summary for a paper. Give the evidence and where the two guidelines differ; no recommendation for any person."
+
+> "I have a 23andMe raw data file from a research volunteer (private model confirmed). Run the array input checks first: format, build, no-calls, partial calls, strand and coverage. Show the data-quality block and every withheld gene before any phenotype group."
+
+> "The build check says unknown_build. What happens to the gene calls?" (Every gene is withheld as Indeterminate; the file's rsIDs cannot be trusted either.)
+
+> "What dose of this drug should I take with my result?" The answer is the refusal pattern in `references/research-review-mode.md`: a research review cannot advise on a person's treatment; a prescriber and a validated clinical test can.
+
 ### Clopidogrel and CYP2C19
 
 > "For a research summary on CYP2C19 *2/*17 (an Intermediate Metabolizer, not Normal), cite what CPIC says about P2Y12 agents, with the TAILOR-PCI sensitivity analyses and the Pereira 2021 meta-analysis. Do not choose a drug for a person."

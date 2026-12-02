@@ -6,10 +6,10 @@ tool_type: mixed
 primary_tool: PharmCAT
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "adapted"
-  credit: "Adapted from bioSkills by GPTomics (MIT)."
+  credit: "Adapted from bioSkills by GPTomics (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -40,6 +40,14 @@ If code throws ImportError, AttributeError, or TypeError, introspect the install
 - CLI (long-read 8-field): PacBio HiFi `starphase`; transplant-grade including HLA
 - R (SNP-array): HIBAG for HLA-B*57:01/B*15:02/B*58:01/A*31:01 imputation
 - API: `requests.get('https://api.pharmgkb.org/v1/data/clinicalAnnotation', ...)`
+
+## Research-review mode
+
+Use this mode for every question that touches a named person, a patient, a prescription, "what should I take" or a genotype file. It is a fixed way to answer as an evidence review: restate the question as a research question, classify the input (public, cohort summary or an individual's genotype, which stays on a private model), check array input first, group with the fail-closed helpers, cite each guideline with its version and section, show CPIC and DPWG side by side where they differ, list limits, and end with the fixed paragraph that the review gives no dose, drug choice or treatment change. A request for a dose or a drug to take or avoid gets the refusal pattern, not a "for reference" number. Full procedure, output template, refusal pattern and a reviewer checklist: `references/research-review-mode.md`. A person reads the clinical text before release.
+
+## Array input (23andMe, AncestryDNA, MyHeritage, array VCF)
+
+A chip reads a fixed list of positions and reports a missing read as a quiet gap, so it must be checked before any star allele is derived. Call by rsID; check the build and withhold every gene when it matches neither GRCh37 nor GRCh38; treat `--`, `00`, partial calls and `D`/`I` codes as missing; never read the strand of a homozygous A/T or C/G call from its letters; treat conflicting repeated rsIDs as Indeterminate; treat CYP2D6 copy number, UGT1A1\*28 and CYP3A5\*7 as not assessable; call a gene only when every panel SNP was read, and print the data-quality block before any gene. A missing or withheld gene is never "normal". The fourteen rules and the build table are in `references/array-input-rules.md`; `examples/array_input_checks.py` implements them on in-memory lines and `examples/test_array_input_checks.py` holds them to invented genotypes.
 
 ## Governance: CPIC vs DPWG vs PharmGKB vs FDA
 
@@ -548,6 +556,22 @@ def cpic_guideline(gene_symbol):
 - Mechanism: an empty list is "no data", not a genotype. Summing the lowest two entries of a list with one variant also drops the second, reference allele, so a heterozygous \*2A scores 0 instead of 1.0.
 - Fix: pass the two alleles explicitly; unlisted alleles are "not screened".
 
+**11. Reading a missing array read as the reference allele**
+- Trigger: a genotype file is parsed, a panel SNP is absent or its call is `--`, `00` or a single letter, and the gene is reported as `*1/*1` or Normal.
+- Mechanism: the array never read that position, or read it badly; the parser dropped the gap and the caller filled it with the reference.
+- Symptom: a carrier of an unread no-function allele is grouped as Normal, in the direction that hides risk.
+- Fix: absent is "not tested", a partial call is missing, and a gene with fewer than all panel SNPs read is Indeterminate with "n of m tested" (array-input-rules R4, R5, R11).
+
+**12. Trusting an array file whose build does not check**
+- Trigger: the positions of the build-panel rsIDs match neither GRCh37 nor GRCh38, or tie.
+- Mechanism: the file was remapped, damaged or annotated against another assembly, so its rsIDs cannot be trusted either.
+- Fix: withhold every gene as Indeterminate and say the build is unknown (rule R3).
+
+**13. Answering a personal dosing question inside a review**
+- Trigger: "what dose should I take given my result" or a patient-labelled table row.
+- Mechanism: the evidence tables look like an answer for one person.
+- Fix: research-review mode's refusal pattern; give the guideline's evidence for the phenotype group and send the person to a prescriber and a validated clinical test.
+
 **8. Activity-based vs allele-based confusion**
 - Trigger: Sum activities across substrate-non-specific assumption for *17.
 - Mechanism: CYP2D6 *17 shows substrate-dependent activity (reduced for some substrates, near-normal for others).
@@ -635,6 +659,8 @@ def cpic_guideline(gene_symbol):
 ## Related Skills
 
 - immunoinformatics/hla-typing - HLA-B*57:01, B*15:02, B*58:01, A*31:01 typing
+- clinical-databases/pharmacogenomics/references/research-review-mode.md - the fixed review procedure and refusal pattern
+- clinical-databases/pharmacogenomics/references/array-input-rules.md - rules for reading SNP-array files
 - clinical-databases/clinvar-lookup - Variant pathogenicity for non-PGx context
 - clinical-databases/variant-prioritization - Rare-disease pipeline
 - clinical-databases/myvariant-queries - Aggregated PGx variant annotation
