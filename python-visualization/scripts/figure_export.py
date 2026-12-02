@@ -182,9 +182,16 @@ def export_figure(
     metadata: dict[str, Any] | None = None,
     provenance: dict[str, Any] | None = None,
     write_manifest: bool = False,
+    write_facts: bool = False,
+    facts: dict[str, Any] | None = None,
     savefig_kwargs: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Export a Matplotlib figure atomically with explicit format settings.
+
+    ``write_facts=True`` also writes ``<name>.facts.json`` beside the export: the
+    values the figure displays, read from its artists (see ``figure_facts.py``).
+    ``facts`` carries the author's ``claim``, ``uncertainty``, ``n``,
+    ``unit_of_replication`` and ``notes``.
 
     ``dpi`` is passed to vector backends too because it controls rasterized
     artists and embedded raster images. ``bbox_inches=None`` preserves the
@@ -216,6 +223,19 @@ def export_figure(
             parent / f"{base.name}.export.json",
             force=overwrite,
         )
+    if write_facts:
+        checked_output_file(
+            parent / f"{base.name}.facts.json",
+            force=overwrite,
+        )
+
+    fact_sheet = None
+    if write_facts:
+        # Read the figure before any file is written, so a failure here cannot
+        # leave exports without their fact sheet.
+        from figure_facts import collect_facts
+
+        fact_sheet = collect_facts(fig, **dict(facts or {}))
 
     try:
         import matplotlib as mpl
@@ -343,6 +363,13 @@ def export_figure(
         manifest_path = parent / f"{base.name}.export.json"
         emit_json(report, output=manifest_path, force=overwrite)
         report["manifest"] = str(manifest_path.resolve())
+    if write_facts:
+        facts_path = checked_output_file(
+            parent / f"{base.name}.facts.json",
+            force=overwrite,
+        )
+        emit_json(fact_sheet, output=facts_path, force=overwrite)
+        report["facts"] = str(facts_path)
     return report
 
 

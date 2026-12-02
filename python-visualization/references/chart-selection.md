@@ -1,4 +1,4 @@
-<!-- Translated from Chinese for Biorouter from Haojae/scipilot-figure-skill references/chart_selection.md (MIT, commit 43098ddb9e6a). Changes: translated to English; otherwise unchanged. See LICENSE-UPSTREAM. -->
+<!-- Translated from Chinese for Biorouter from Haojae/scipilot-figure-skill references/chart_selection.md (MIT, commit 43098ddb9e6a). Changes: translated to English; the section "Additions for comparison figures" is original Biorouter text. See LICENSE-UPSTREAM. -->
 
 # Choosing the chart type
 
@@ -20,6 +20,7 @@ Start every figure here: **decide what to show before deciding how to draw it**.
 - [Same data, different claims, different figures](#same-data-different-claims-different-figures)
 - [When to split a figure](#when-to-split-a-figure)
 - [Where chart types stop](#where-chart-types-stop)
+- [Additions for comparison figures](#additions-for-comparison-figures)
 
 ---
 
@@ -288,3 +289,23 @@ Split when **any one** of these holds:
 | drawback | one statistic only | blurs with many dimensions |
 
 Rule of thumb: more than 8 variables, use a heat map; 2 to 8, a pair plot shows more of the distribution.
+
+## Additions for comparison figures
+
+These four rules extend the guide above for figures that compare methods, time points or conditions. The drawing recipes are in `method-comparison-and-ablation-figures.md`.
+
+### Paired before and after
+
+When the same subjects are measured twice (before and after a treatment, with and without a method), draw the pairs, not two unrelated groups. A slope graph (one line per subject between two positions) or a plot of the per-subject differences with their interval shows the pairing; two side-by-side bar charts with separate error bars hide it and mislead about the test. Report the paired difference with its interval. For a paired binary outcome (each subject classified correct or incorrect under two methods), the matching test is McNemar's test on the discordant pairs, not a chi-square test on the two marginal tables; see the test-selection guide in `statistical-modeling-bayes` (`statsmodels.stats.contingency_tables.mcnemar` in Python).
+
+### Comparing heatmaps
+
+Heatmaps that are compared must share one color scale: the same `vmin`, `vmax` and colormap, a single shared colorbar, and the same row and column order. With separate scales, the same color means different values in different panels. For differences between two heatmaps, draw the difference on a diverging map centered at zero (`TwoSlopeNorm` or `CenteredNorm`), not two raw maps side by side. Annotate cells only when the grid is small enough to read them.
+
+### Parts of a whole sum to the whole
+
+Before drawing a stacked bar or any chart of shares, assert that the parts add up to the stated total within rounding, in the script: `assert abs(parts.sum(axis=1) - 100).max() < 0.5`. A stack that sums to 97 or 104 percent is usually a missing category or a double count, and the chart will not show it. Stacked bars are for comparing the bottom segment and the total; for comparing several segments across groups, use grouped points or small multiples.
+
+### Radar and polar charts
+
+Radar charts are hard to read accurately and easy to bend. The area depends on the order of the axes, so reordering the spokes changes the picture; every spoke needs the same units or a stated normalization, and "higher is better" must hold on every spoke or the shape means nothing. A filled polygon exaggerates differences through area. Prefer a dot plot or a small table with one row per metric; use a radar only for a few profiles on spokes of one unit with a fixed, justified order, drawn as lines without fill, with the scale labelled.
