@@ -2,6 +2,8 @@
 
 # Journal figure specifications
 
+**The numbers figure-qa checks live in one data file, `journal-specs.json`, next to this page.** `check_plot_script.py` and `check_raster.py` read it, and python-visualization, ggplot-visualization and reporting/figure-export point here instead of keeping their own copies. This page is the prose around that file: where it and the file differ, the file is wrong or this page is, so re-read the journal's author guide and fix both. The fuller dated per-publisher snapshot (formats, DPI by image class, file size limits) is `python-visualization/assets/publisher_profiles.json`, and a test keeps the widths in the two files equal.
+
 A summary of the hard requirements major journals set for submitted figures. **Check the target journal before plotting**: note the column width, font size, DPI, preferred font and preferred vector format, then open matplotlib (or ggplot2).
 
 ## Contents
@@ -44,16 +46,16 @@ Reference: [Nature formatting guide](https://www.nature.com/nature/for-authors/f
 
 | Item | Requirement |
 |---|---|
-| Single column | **55 mm ≈ 2.2 in** (very narrow) |
-| 1.5 columns | **120 mm ≈ 4.7 in** |
-| Double column | **183 mm ≈ 7.2 in** |
+| Single column | **57 mm ≈ 2.2 in** (very narrow) |
+| Double column | **121 mm ≈ 4.8 in** |
+| Full width | **184 mm ≈ 7.2 in** |
 | Font size | 5 to 7 pt |
 | Preferred font | **Helvetica or Arial** |
 | Preferred vector | PDF, EPS, AI |
 | Raster | TIFF or PNG, **at least 300 DPI**; 600 suggested for line and grid figures |
 | Panel labels | **A, B, C** (upper case, bold, top left) |
 
-**Pitfall**: the single column is very narrow (2.2 in). Squeezing all the data into it flattens the figure; 1.5 columns is usually the better choice.
+**Pitfall**: the single column is very narrow (2.2 in). Squeezing all the data into it flattens the figure; the two-column width is usually the better choice. Science's pages could not be re-read on the last check (see `journal-specs.json`), so confirm these numbers.
 
 ---
 
@@ -80,7 +82,7 @@ Reference: [IEEE Author Center, graphics](https://journals.ieeeauthorcenter.ieee
 
 ## Elsevier journals
 
-Covers *Cell*, *Neuron*, *Cell Reports* and most Elsevier journals.
+Covers Elsevier journals other than Cell Press. *Cell*, *Neuron* and *Cell Reports* follow the Cell Press figure page: 85 mm single column, 114 mm 1.5 columns, 174 mm full width, 300 dpi colour, 500 dpi black and white and 1000 dpi line art.
 
 | Item | Requirement |
 |---|---|
@@ -139,7 +141,7 @@ Applies to the *Science China* series, *Acta Physica Sinica*, the *National Medi
 | Journal | Single column (in) | Double column (in) | Font size (pt) | Preferred font | DPI | Preferred vector |
 |---|---|---|---|---|---|---|
 | Nature | 3.5 | 7.2 | 5–7 | Helvetica/Arial | 300+ | EPS/PDF |
-| Science | 2.2 | 7.2 | 5–7 | Helvetica/Arial | 300+ | PDF/EPS |
+| Science | 2.24 | 7.24 | 5–7 | Helvetica/Arial | 300+ | PDF/EPS |
 | IEEE | 3.5 | 7.16 | 8–10 | Times | 600 | PDF/EPS |
 | Elsevier | 3.54 | 7.48 | 7–9 | Helvetica/Arial | 300+ | EPS/PDF |
 | PNAS | 3.42 | 7.0 | 6–8 | Helvetica/Times | 300+ | PDF/EPS |

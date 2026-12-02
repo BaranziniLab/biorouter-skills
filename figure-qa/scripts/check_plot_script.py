@@ -4,7 +4,7 @@
 Looks at the source of a script (no execution) and reports:
 - Which plotting library is used
 - Whether font sizes set in rcParams meet the journal minimum
-- Whether savefig uses transparent=True and bbox_inches='tight'
+- Statically visible savefig settings for comparison with the intended export
 - A library recommendation when the script uses matplotlib but the chart type
   matches a row in the plot-library decision tree
 
@@ -23,16 +23,25 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
+
+def _load_journal_specs() -> dict[str, dict[str, Any]]:
+    """Read the one journal-spec data file, references/journal-specs.json."""
+    path = Path(__file__).resolve().parent.parent / "references" / "journal-specs.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))["venues"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+_JOURNAL_SPECS = _load_journal_specs()
+
 JOURNAL_MIN_PT: dict[str, float] = {
-    "nature": 5.0,
-    "science": 6.0,
-    "cell": 6.0,
-    "pnas": 6.0,
-    "generic": 5.0,
+    name: float(spec["min_pt"]) for name, spec in _JOURNAL_SPECS.items()
 }
 
 LIBRARY_IMPORTS = {
@@ -69,6 +78,106 @@ def _is_rcparams_target(receiver: ast.AST) -> bool:
     if isinstance(receiver, ast.Name):
         return receiver.id == "rcParams"
     return False
+
+
+_SANS_FAMILY_HINTS = ("sans-serif", "sans serif", "arial", "helvetica", "dejavu sans", "calibri", "verdana")
+# A LaTeX sans face is selected only by a package or a default-family command in a
+# string the script passes to LaTeX. A font name in rcParams or a comment does not count.
+_LATEX_SANS_PATTERN = re.compile(
+    r"\\usepackage(?:\[[^\]]*\])?\{[^}]*\b(?:helvet|sansmath|arev|cmbright|sfmath|biolinum|tgheros|fouriernc)\b[^}]*\}"
+    r"|\\renewcommand\s*\{?\\familydefault\}?\s*\{?\\sfdefault\}?"
+    r"|\\sffamily\b",
+    re.I,
+)
+
+
+def _const_or_none(node: ast.AST | None) -> Any:
+    if isinstance(node, ast.Constant):
+        return node.value
+    if isinstance(node, (ast.List, ast.Tuple)):
+        return [_const_or_none(e) for e in node.elts]
+    return None
+
+
+def _find_rc_settings(tree: ast.AST) -> dict[str, Any]:
+    """Collect literal values of text.usetex and the font family keys.
+
+    Reads rcParams["key"] = v, rcParams.update({...}) and rc("group", key=v).
+    A value that is not a literal is left out, so a dynamic setting is never
+    guessed at.
+    """
+    found: dict[str, Any] = {}
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Assign)
+            and len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Subscript)
+            and isinstance(node.targets[0].slice, ast.Constant)
+            and isinstance(node.targets[0].slice.value, str)
+            and _is_rcparams_target(node.targets[0].value)
+        ):
+            value = _const_or_none(node.value)
+            if value is not None:
+                found[node.targets[0].slice.value] = value
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if (
+                node.func.attr == "update"
+                and node.args
+                and isinstance(node.args[0], ast.Dict)
+                and _is_rcparams_target(node.func.value)
+            ):
+                for k, v in zip(node.args[0].keys, node.args[0].values):
+                    if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                        value = _const_or_none(v)
+                        if value is not None:
+                            found[k.value] = value
+            elif (
+                node.func.attr == "rc"
+                and node.args
+                and isinstance(node.args[0], ast.Constant)
+                and isinstance(node.args[0].value, str)
+            ):
+                group = node.args[0].value
+                for kw in node.keywords:
+                    if kw.arg:
+                        value = _const_or_none(kw.value)
+                        if value is not None:
+                            found[f"{group}.{kw.arg}"] = value
+    return found
+
+
+def _usetex_with_sans(tree: ast.AST, source: str) -> dict[str, Any] | None:
+    """Report text.usetex=True together with a sans family and no LaTeX sans package.
+
+    With usetex on, labels are typeset by LaTeX in its own default font, so the
+    sans family named in rcParams does not apply to them unless the preamble
+    switches LaTeX to a sans face.
+    """
+    settings = _find_rc_settings(tree)
+    if settings.get("text.usetex") is not True:
+        return None
+    families = settings.get("font.family")
+    if isinstance(families, str):
+        families = [families]
+    families = [str(f).lower() for f in (families or [])]
+    if not any(any(h in f for h in _SANS_FAMILY_HINTS) for f in families):
+        return None
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and _LATEX_SANS_PATTERN.search(node.value)
+        ):
+            return None
+    return {
+        "kind": "usetex_with_sans_family",
+        "font_family": families,
+        "note": (
+            "text.usetex is on, so LaTeX typesets the text in its own font and the sans "
+            "family named here does not apply unless the LaTeX preamble selects a sans face. "
+            "Render the figure and check that the lettering matches the journal's font."
+        ),
+    }
 
 
 # Font-size-like rcParam keys whose values matter for journal compliance.
@@ -144,8 +253,8 @@ def _find_rcparam_font_sizes(
 
 def _savefig_kwargs(tree: ast.AST) -> list[dict[str, Any]]:
     """Find every .savefig(...) call and capture the transparent / bbox_inches kwargs.
-    Records `_has_kwargs_spread` when the call uses **kwargs so the issue checker
-    does not produce false positives for kwargs we can't see statically."""
+    Records `_has_kwargs_spread` when keyword arguments may come from a spread.
+    """
     findings = []
     for node in ast.walk(tree):
         if (
@@ -220,30 +329,9 @@ def check_plot_script(script_path: Path, journal: str | None) -> dict[str, Any]:
                         }
                     )
 
-    for sf in savefigs:
-        spread = sf.get("_has_kwargs_spread", False)
-        dynamic = sf.get("_dynamic", [])
-        # Flag both explicit-False and absent transparent kwarg (default in matplotlib is
-        # opaque). Suppress when **kwargs is present since we can't see those statically,
-        # and when transparent appears in _dynamic (variable value, can't evaluate).
-        if (
-            not spread
-            and "transparent" not in dynamic
-            and sf.get("transparent") is not True
-        ):
-            issues.append(
-                {
-                    "kind": "savefig_not_transparent",
-                    "note": "transparent=True is recommended so the figure composites cleanly on any background.",
-                }
-            )
-        if not spread and "bbox_inches" not in dynamic and "bbox_inches" not in sf:
-            issues.append(
-                {
-                    "kind": "savefig_missing_bbox_inches",
-                    "note": "bbox_inches='tight' avoids leftover whitespace around the saved figure.",
-                }
-            )
+    usetex_note = _usetex_with_sans(tree, source)
+    if usetex_note:
+        issues.append(usetex_note)
 
     return {
         "input": str(script_path),
@@ -264,7 +352,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("script", type=Path, help="Python script to inspect")
     parser.add_argument(
         "--journal",
-        choices=["nature", "science", "cell", "pnas", "generic"],
+        choices=sorted(JOURNAL_MIN_PT) or ["generic"],
         help="Target journal (sets font-size minimum).",
     )
     args = parser.parse_args(argv)

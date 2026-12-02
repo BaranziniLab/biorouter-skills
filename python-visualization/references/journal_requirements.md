@@ -2,6 +2,8 @@
 
 Reviewed 2026-10-01 against official pages, except the explicitly historical Science snapshot below. Requirements are date-sensitive and often depend on the journal, article type, figure type, and submission phase. Verify the live target-journal page before submission. Source IDs resolve in `sources.md`.
 
+The numbers figure-qa checks (minimum point size and DPI, column widths) are kept in one data file, `figure-qa/references/journal-specs.json`, which figure-qa owns; its widths must agree with `assets/publisher_profiles.json`, and a test in the skills repository checks that they do. If you find a difference, re-read the journal's author guide and fix both files.
+
 The machine-readable subset in `assets/publisher_profiles.json` is for planning and deterministic screening only. `scripts/export_plan.py` never claims compliance.
 
 ## Nature (flagship journal)
