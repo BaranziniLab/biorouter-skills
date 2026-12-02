@@ -83,6 +83,8 @@ class ManuscriptScriptPathTest(unittest.TestCase):
         for doc in sorted(SKILL.rglob("*.md")):
             for line in doc.read_text(encoding="utf-8").splitlines():
                 for match in command.finditer(line):
+                    if Path(match.group(0).split()[-1]).name not in {p.name for p in SCRIPTS.glob("*.py")}:
+                        continue  # a script of another skill, called by its own installed path
                     found += 1
                     with self.subTest(doc=str(doc.relative_to(SKILL)), line=line.strip()):
                         self.assertRegex(match.group(0), r'^python3 -I "\$SKILL_DIR/scripts/[a-z_]+\.py$')
