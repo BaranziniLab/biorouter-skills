@@ -11,7 +11,7 @@ with the additions below. No upstream harness code is used.
 | File | Where | What |
 |---|---|---|
 | `cases.jsonl` | the cases folder | one row per case: `id`, `input`, optional `tags`, optional `kind` (`agent`). No answer field. |
-| `keys.jsonl` | a folder the subject cannot reach | one row per case: `id`, `expected` (a value or a list of acceptable values). |
+| `keys.jsonl` | a folder the subject cannot reach | one row per case: `id`, `expected` (a value or a list of acceptable values), optional `expected_refused` (`true` only when a refusal is the expected outcome). |
 | adapter | a Python file you wrote | `run(case, ctx)` that calls the system under test and returns the output, the served model, usage and stop reason. |
 | `prices.json` | anywhere | `{"<model id>": {"input_per_mtok": x, "output_per_mtok": y}}`, from the provider's current price page. |
 | `results.jsonl` | the output folder | one row per (case, repeat) that produced a scorable output. |
@@ -31,7 +31,7 @@ with the additions below. No upstream harness code is used.
 - A cases file with an answer field, or a keys file inside the cases, output or work folders.
 - An agent case without `--sandbox NAME`. The runner cannot create isolation: you set up a container
   or a virtual machine with no network and no access to the keys, and name it; the name is recorded.
-  Each agent trial gets a new empty work folder.
+  Each agent attempt, including a retry, gets a new empty work folder.
 - To resume with a changed runner, adapter, case set, grader or variant.
 - To write through a symlink.
 
@@ -47,14 +47,16 @@ environment.
   finished (case, repeat) pairs; an attempt in `errors.jsonl` does not occupy a pair, so it is retried
   on resume.
 - A transient error (rate limit, overload, a connection fault, a status of 429 or 5xx) is retried
-  with jittered exponential backoff up to `--max-retries`; the retry count is recorded. A timeout is
+  with jittered exponential backoff up to `--max-retries`; the retry count is recorded. Agent
+  retries use separate work folders. A timeout is
   never retried.
 - A wall-clock ceiling (`--timeout-s`) applies to the whole call. A call that hits it is a timeout in
   `errors.jsonl`, not a zero. The abandoned call may keep running in the background; the ceiling frees
   the slot, it cannot abort the request.
 - The served model is compared with `--model-id` (a dated suffix after a hyphen or an at sign is
   accepted); a mismatch is a `model_mismatch` error.
-- A refusal is a graded outcome (`refused: true`, grade 0), shown on its own in the report. An empty
+- A refusal is a graded outcome (`refused: true`), shown on its own in the report. It gets grade 1
+  only when its key sets `expected_refused: true`; otherwise it gets grade 0. An empty
   output is `no_answer` and an output cut at the token limit is `truncated`; both are left out of the
   pass rate and counted.
 - Graders: `exact`, `contains` and `json_field:NAME`, all programmatic. Use a separate run (the

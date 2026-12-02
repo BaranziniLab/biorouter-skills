@@ -455,6 +455,37 @@ class RunnerTests(Scratch):
         self.assertTrue(all(0 <= s <= 60 for s in sleeps))
         self.assertEqual(self.rows("errors.jsonl"), [])
 
+    def test_agent_retry_gets_a_fresh_work_folder(self):
+        adapter = self.path("agent_retry.py")
+        write(adapter, 'import os\n'
+                       'class RateLimitError(Exception):\n    status_code = 429\n'
+                       'def run(case, ctx):\n'
+                       '    marker = os.path.join(ctx["workdir"], "partial")\n'
+                       '    if not os.path.exists(os.path.join(os.path.dirname(ctx["workdir"]), "first")):\n'
+                       '        open(marker, "w").close()\n'
+                       '        open(os.path.join(os.path.dirname(ctx["workdir"]), "first"), "w").close()\n'
+                       '        raise RateLimitError("retry")\n'
+                       '    assert not os.path.exists(marker)\n'
+                       '    return {"output": "answer 0", "model": ctx["model_id"]}\n')
+        cases = make_case_files(self.path("agent_cases"), n=1, extra={"kind": "agent"})
+        code, _ = self.go(self.args(adapter=adapter, cases=cases, sandbox="synthetic-sandbox"), sleep=lambda _: None)
+        self.assertEqual(code, 0)
+        self.assertTrue(os.path.isdir(self.path("out", "work", "c0_rep0_retry1")))
+
+    def test_explicitly_expected_refusals_can_pass_without_accepting_unexpected_refusals(self):
+        adapter = self.path("refuse.py")
+        write(adapter, 'def run(case, ctx):\n'
+                       '    return {"output": "declined", "refused": True, "model": ctx["model_id"]}\n')
+        cases = make_case_files(self.path("refusal_cases"), n=2)
+        keys = self.path("refusal_keys", "keys.jsonl")
+        os.makedirs(os.path.dirname(keys))
+        write(keys, '{"id":"c0","expected":"declined","expected_refused":true}\n'
+                    '{"id":"c1","expected":"declined"}\n')
+        self.go(self.args(adapter=adapter, cases=cases, keys=keys))
+        rows = {row["case_id"]: row for row in self.rows("results.jsonl")}
+        self.assertEqual(rows["c0"]["grade"], 1)
+        self.assertEqual(rows["c1"]["grade"], 0)
+
     def test_a_hung_call_hits_the_wall_clock_ceiling_and_is_a_timeout_not_a_zero(self):
         adapter = self.path("slow.py")
         write(adapter, 'import time\ndef run(case, ctx):\n    time.sleep(1.0)\n    return {"output": "x", "model": ctx["model_id"]}\n')

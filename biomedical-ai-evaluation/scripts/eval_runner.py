@@ -284,16 +284,22 @@ def run(args, sleep=time.sleep):
                 stopped = "spend ceiling"
                 break
             ctx = {"variant": args.variant, "rep": rep, "model_id": args.model_id, "sandbox": args.sandbox}
+            workdir_root = None
             if case.get("kind", args.kind) == "agent":
-                workdir = os.path.join(args.workroot or os.path.join(args.outdir, "work"), f"{safe}_rep{rep}")
-                os.makedirs(workdir, exist_ok=True)
-                if os.listdir(workdir):
-                    refuse(f"the work folder {workdir} is not empty; every trial starts clean")
-                ctx["workdir"] = workdir
+                workdir_root = args.workroot or os.path.join(args.outdir, "work")
             retries = 0
             result = error = None
             case_cost = 0.0
             while True:
+                if workdir_root is not None:
+                    suffix = "" if retries == 0 else f"_retry{retries}"
+                    workdir = os.path.join(workdir_root, f"{safe}_rep{rep}{suffix}")
+                    _no_symlink(workdir_root)
+                    os.makedirs(workdir, exist_ok=True)
+                    _no_symlink(workdir)
+                    if os.listdir(workdir):
+                        refuse(f"the work folder {workdir} is not empty; every attempt starts clean")
+                    ctx["workdir"] = workdir
                 attempted += 1
                 result, error = call_with_ceiling(adapter, {k: v for k, v in case.items()}, ctx, args.timeout_s)
                 attempt_usage = (result or {}).get("usage") if isinstance(result, dict) else None
@@ -328,11 +334,13 @@ def run(args, sleep=time.sleep):
             if safe != cid:
                 row["original_id"] = cid
             if result.get("refused"):
-                row.update(status="ok", refused=True, answered=True, grade=0)
+                row.update(status="ok", refused=True, answered=True,
+                           grade=int(keys[cid].get("expected_refused") is True))
             elif not output.strip():
                 row.update(status="no_answer", refused=False, answered=False, grade=None)
             else:
-                g = grade(args.grader, output, keys[cid]["expected"])
+                g = int(keys[cid].get("expected_refused") is not True and
+                        grade(args.grader, output, keys[cid]["expected"]))
                 status = "truncated" if result.get("stop_reason") == "max_tokens" else "ok"
                 row.update(status=status, refused=False, answered=True, grade=g)
             trace = result.get("trace") or [{"role": "user", "content": str(case.get("input", ""))}, {"role": "assistant", "content": output}]
