@@ -4,7 +4,7 @@ description: Simplify and refine recently-modified code for clarity, consistency
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   origin: "adapted"
   upstream: "anthropics/claude-plugins-official/plugins/code-simplifier@de573bd84695c6657b28f05ffe32c37bb54d1f55"
   credit: "Adapted from code-simplifier plugin by Anthropic (Apache-2.0)."
@@ -51,6 +51,23 @@ language-specific idioms, defer to the sibling skills rather than baking in rule
 - Do not change public behavior, signatures, or APIs.
 - Choose clarity over brevity. Fewer lines is not the goal; easier to read, debug, and
   extend is.
+
+## Remove AI-written residue
+
+When the change was written by an AI assistant, look for what a careful person would not have left in. Work only inside the diff against the repository's own default branch (`git merge-base HEAD origin/<default branch>`, never a branch name written into the skill).
+
+- Comments a person would not add, or that do not match the comment style of the rest of the file.
+- Defensive checks and `try`/`catch` blocks that are unusual for that area, above all on paths whose input is already validated.
+- Type escapes the file does not otherwise use: an `any` cast in TypeScript, `cast(Any, ...)` or a new `# type: ignore` in Python, a new `suppressWarnings()` or `try(..., silent = TRUE)` in R.
+- Naming, spacing or structure that differs from the surrounding code.
+- Emoji in code, comments and log messages.
+
+Limits that keep this safe:
+
+- A defensive check or `catch` may go only when every caller is shown to pass validated input. Otherwise report it and leave it.
+- Never remove error handling around file, network or database calls, permission checks or privacy checks.
+- Run the project's tests after the edit and say so if the project has none.
+- End with a report of one to three sentences, after the per-change diffs below.
 
 ## Process
 
