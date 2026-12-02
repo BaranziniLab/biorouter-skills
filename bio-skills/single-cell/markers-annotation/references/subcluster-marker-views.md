@@ -22,7 +22,7 @@ Markers are ranked by effect size and fraction expressing, not by p-value (see t
 
 ## Running it
 
-Input is a log-normalised object with a column for the parent label and a column for the subclusters inside it. Scaled data (negative values) is refused, because fold changes on it mean nothing.
+Input is a log-normalised object with a column for the parent label and a column for the subclusters inside it. Scaled data (negative values) is refused, because fold changes on it mean nothing. Raw counts are refused too: a matrix whose nonzero values are all whole numbers, or whose maximum is above 20, cannot be log1p data, and expm1 on counts gives meaningless fold changes. Use `--layer` to point at a log-normalised layer.
 
 ```bash
 python3 -I "$SKILL_DIR/scripts/subcluster_marker_views.py" received.h5ad \

@@ -43,6 +43,7 @@ import pandas as pd
 
 VIEWS = ("local", "global", "background")
 OUTPUT_NAMES = [f"{v}_markers.csv" for v in VIEWS] + ["combined_markers.csv", "marker_view_metadata.json"]
+MAX_LOG1P_VALUE = 20.0
 FORMULA_STARTS = ("=", "+", "-", "@", "\t", "\r")
 
 
@@ -144,6 +145,14 @@ def compute_marker_views(
     minimum = matrix.min() if not hasattr(matrix, "tocsr") else (matrix.data.min() if matrix.nnz else 0)
     if minimum < 0:
         raise MarkerViewError("the matrix has negative values (scaled data?); use log-normalised expression")
+    values = matrix.data if hasattr(matrix, "tocsr") else np.asarray(matrix).ravel()
+    if values.size:
+        nonzero = values[values != 0]
+        if nonzero.size and (np.all(nonzero == np.round(nonzero)) or float(nonzero.max()) > MAX_LOG1P_VALUE):
+            raise MarkerViewError(
+                "the matrix looks like raw counts (whole numbers only, or a maximum above "
+                f"{MAX_LOG1P_VALUE:g}); normalise and log1p-transform it first, or pass --layer naming a log-normalised layer"
+            )
 
     parent = adata.obs[parent_col].astype(str).to_numpy()
     sub = adata.obs[subcluster_col].astype(str).to_numpy()
