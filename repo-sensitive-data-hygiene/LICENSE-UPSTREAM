@@ -1,0 +1,37 @@
+Third-party material in this skill
+==================================
+
+This skill includes material adapted from the projects listed below. Each is used
+under its own licence, reproduced in full under its entry. Biorouter's own text and
+changes are licensed under Apache-2.0 (the LICENSE file of
+BaranziniLab/biorouter-skills). The skill's `license` line is the SPDX expression of
+everything in this folder.
+
+------------------------------------------------------------------------------
+glebis/claude-skills
+Source: https://github.com/glebis/claude-skills (sops-mesh/scripts/sopsmesh.py, sops-mesh/SKILL.md)
+Commit: 6ad40256007c8085389440616fb3bfdc63cdbe61
+Licence: MIT
+Changes: the credentials scan of sopsmesh.py (its value patterns, secret-like name hints, placeholder handling and the rule that no value is printed) was rewritten as scripts/check_secrets.py with a new walker, notebook and history readers, a root and symlink policy, caps with a not-inspected list and tests; the agent guardrails of SKILL.md were rewritten as this skill's ground rules. Nothing else of sops-mesh (its key, mesh and encryption commands) is used.
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
