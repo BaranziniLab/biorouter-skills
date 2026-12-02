@@ -171,6 +171,20 @@ function stubMismatches(abs, expected) {
 }
 
 /**
+ * The way a superseded component's folder differs from its generated redirect
+ * stub, or null. A component has no display name of its own, so the stub uses
+ * entry.display_name, else its pinned name. Only a superseded_by status gets a
+ * stub; a removed component keeps no folder.
+ */
+function componentStubProblem(abs, folder, entry, row, catalog) {
+  if (!String(entry.status).startsWith('superseded_by:')) return `a ${entry.status} component keeps no folder`;
+  const stub = stubFiles({ id: entry.name, display_name: entry.display_name ?? entry.name, status: entry.status, version: row.version }, catalog);
+  const dir = path.join(abs, folder);
+  const m = stubMismatches(dir, stub);
+  return m.length ? `${m.join('; ')}; the text is stubFiles in scripts/lib/stub.mjs` : null;
+}
+
+/**
  * PV7, the notice file, for every active row: the copyright line, the licence
  * text and (format 2) the Apache NOTICE of each source the notice file must
  * carry, and no top-level LICENSE in a format 2 folder (the archive builder
@@ -311,7 +325,14 @@ export function checkRowFolder(root, row, catalog, provenance = readProvenanceBa
         f('components', `unlisted-${c.folder}`, `component folder ${c.folder} has no entry in components`);
         continue;
       }
-      if (entry.status !== 'active') f('components', `inactive-${c.folder}`, `component ${c.folder} is ${entry.status} but its folder is still there`);
+      if (entry.status !== 'active') {
+        // A superseded component keeps its folder as the generated redirect
+        // stub (the app reads the stub to carry a saved choice to the
+        // replacement); any other content in that folder is a failure.
+        const stub = componentStubProblem(abs, c.folder, entry, row, catalog);
+        if (stub) f('components', `inactive-${c.folder}`, `component ${c.folder} is ${entry.status} but its folder is not just its redirect stub (${stub})`);
+        continue;
+      }
       if (!c.ok) f('frontmatter', `frontmatter-${c.folder}`, `${c.folder}/SKILL.md has no frontmatter`);
       else if (c.frontmatter.name !== entry.name)
         f('frontmatter', `component-name-${c.folder}`, `${c.folder}/SKILL.md is named "${c.frontmatter.name}", but the row pins "${entry.name}" (a component name never moves)`);

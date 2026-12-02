@@ -27,6 +27,8 @@ If code throws ImportError, AttributeError, or TypeError, introspect the install
 
 **"Analyze treatment effects across subgroups"** -> Test whether treatment effects differ across pre-specified or data-discovered subgroups using interaction tests, stratified estimators, modern data-adaptive HTE methods, or Bayesian shrinkage -- with explicit declaration of confirmatory vs exploratory intent and credibility assessment.
 
+**Scope.** This skill keeps prespecified trial subgroups and interaction tests. For data-adaptive heterogeneity in observational or trial data (causal forests, meta-learners, calibration and RATE tests, policy trees and double machine learning), use `causal-heterogeneity-policy-learning`.
+
 ## The Senn Foundation -- Why Most Subgroup Claims Are Wrong
 
 **Senn 2018 *Nature* 563:619-621 (and *Statistical Issues in Drug Development* Ch. 9, 14):** observed between-patient response variation is NOT evidence of patient-level HTE. It conflates within-patient noise, period effects, regression-to-the-mean, and measurement error with true individual heterogeneity. Senn-Rolfe-Julious 2011 *SMMR* 20:657 documents that variance-component decomposition of replicate-crossover trials repeatedly fails to find subject-by-treatment interaction even where reviewers were certain one must exist.
@@ -435,3 +437,4 @@ Sun et al 2012 *BMJ* systematic review found that of 207 trials reporting subgro
 - clinical-biostatistics/trial-reporting - CONSORT 2025 + EMA 2019 reporting of subgroup analyses
 - experimental-design/multiple-testing - General multiplicity correction methods
 - machine-learning/biomarker-discovery - HTE for biomarker-defined subgroups
+- causal-heterogeneity-policy-learning - Data-adaptive HTE, causal forests, policy trees and double machine learning

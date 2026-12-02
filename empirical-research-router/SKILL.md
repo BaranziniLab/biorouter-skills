@@ -5,8 +5,8 @@ user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
   version: "1.2.0"
-  origin: "adapted"
-  credit: "Adapted from compound-science by James Traina (MIT) and 1 more."
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from Auto-Empirical Research Skills (Bryce Wang, CoPaper.AI)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 

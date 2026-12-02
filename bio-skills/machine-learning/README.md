@@ -15,7 +15,6 @@ Decision-grade machine learning for omics and biomedical data: feature selection
 | model-validation | Nested CV, the full leakage taxonomy, calibration vs discrimination, decision-curve net benefit, and TRIPOD+AI reporting |
 | prediction-explanation | SHAP, LIME, and permutation importance with the conditional-vs-interventional and attribution-is-not-causation boundaries |
 | survival-analysis | Predictive time-to-event models (penalized Cox, RSF, deep survival) with Uno's C, time-dependent AUC, integrated Brier, and competing risks |
-| causal-ml-dml | Double machine learning, orthogonal scores, cross-fitting, and CATE estimation |
 
 ## Example Prompts
 
@@ -25,7 +24,6 @@ Decision-grade machine learning for omics and biomedical data: feature selection
 - "Explain my classifier with interventional SHAP and detect shortcut learning"
 - "Fit a penalized Cox prognostic signature and evaluate it with Uno's C and integrated Brier"
 - "Map my single-cell query to a reference atlas and flag cells that do not belong"
-- "Estimate treatment effects with double machine learning and cross-fitting"
 
 ## Requirements
 
@@ -43,3 +41,5 @@ pip install scikit-learn scikit-survival xgboost shap lime lifelines Boruta mrmr
 - **workflows/biomarker-pipeline** - End-to-end orchestration of selection, validation, and interpretation
 
 SHAP explanation, with its leakage and causal-overinterpretation checks, now lives in `prediction-explanation`.
+
+Double machine learning, orthogonal scores, cross-fitting and CATE estimation moved to the standalone `causal-heterogeneity-policy-learning` skill, which also covers average-effect DML, causal forests and policy learning. The `causal-ml-dml` folder here holds only a pointer to it.
