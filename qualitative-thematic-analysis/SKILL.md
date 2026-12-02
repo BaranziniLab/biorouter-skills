@@ -4,7 +4,7 @@ description: Plan and carry out qualitative analysis of interviews, focus groups
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "keemanxp/thematic-analysis-skill@b4f30e32 (MIT, Chuah Kee Man) and wentorai/research-plugins@bf44b3cd (MIT, Wentor AI), rewritten for Biorouter; synthetic pilot transcripts are native, after an idea by glebis/claude-skills (MIT, Gleb Kalinin)"
   credit: "Adapted from thematic-analysis-skill by Chuah Kee Man (keemanxp) (MIT) and 1 more."
@@ -47,10 +47,9 @@ thematic analysis as if consensus validated an interpretation.
 2. **De-identify transcripts** before coding: names, places, employers, dates and rare details
    replaced with bracketed tags (`[colleague]`, `[city]`), with a key kept separately and
    securely, not in the coders' shared folder. Keep speaker labels (`P07`, `Interviewer`).
-   Free-text transcripts are not tables: route them to `clinical-text-deidentification` when
-   it is installed, and until then to a person's own approved de-identification step in a private
-   chat. `phi-deidentification` covers tables only. A transcript with identifiers goes only to a
-   model approved for that data.
+   For clinical free-text transcripts, use your institution’s approved de-identification process
+   before bringing the text into this workflow. Keep transcripts with identifiers in the approved
+   environment. `phi-deidentification` covers supported structured clinical tables only.
 3. **One file per transcript**, numbered lines or paragraphs, with a header for participant id,
    date, interviewer, setting and key attributes used in comparisons.
 4. **Familiarise**: read each transcript fully before coding and write a short summary memo.
@@ -136,7 +135,7 @@ its limits are in `references/synthetic-transcripts.md`.
 
 ## Related skills
 
-- `phi-deidentification` for tables; transcripts route to `clinical-text-deidentification` first.
+- `phi-deidentification` for supported structured clinical tables.
 - `social-science-text-as-data` for computational measurement across large corpora.
 - `survey-weights-complex-samples` when open responses come from a weighted survey and counts
   are reported as population estimates.
