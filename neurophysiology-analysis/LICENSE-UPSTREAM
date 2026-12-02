@@ -22,8 +22,9 @@ excluded were not copied.
   Copyright: Copyright (c) 2025 K-Dense Inc.
   Changed for Biorouter (1.1.1): the model-based curation steps in references/neuropixels-analysis.md
   and in its AUTOMATED_CURATION.md, standard_workflow.md and api_reference.md load a model only
-  from a local folder checked against a recorded SHA-256 manifest. scripts/model_folder_check.py
-  is written for Biorouter (Apache-2.0).
+  from a private copy of a local folder checked, in the same step, against a recorded SHA-256
+  manifest whose own SHA-256 is pinned. scripts/model_folder_check.py is written for Biorouter
+  (Apache-2.0).
 
 - references/nwb-conversion.md and references/nwb-conversion/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/nwb-conversion

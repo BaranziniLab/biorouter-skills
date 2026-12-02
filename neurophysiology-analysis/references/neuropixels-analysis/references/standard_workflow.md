@@ -203,30 +203,62 @@ First inspect [model compatibility and required features](AUTOMATED_CURATION.md)
 The public models advertise SI 0.102.0/sklearn 1.4.2; this environment is untested
 for their predictions. Compute model features before calling the illustrative code.
 
-Load each model only from a local folder recorded with `scripts/model_folder_check.py` and
-checked right before the load ([procedure](AUTOMATED_CURATION.md#unitrefine)). Never pass
-`trust_model=True` or `repo_id`.
+Load each model only through `staged_model`, which runs `scripts/model_folder_check.py stage`
+against the folder's recorded manifest and the manifest SHA-256 that `record` printed, in the
+same step as the load, and returns a private copy of the checked bytes with the approved types
+([procedure](AUTOMATED_CURATION.md#unitrefine)). Stop if it refuses. Never pass
+`trust_model=True` or `repo_id`, and never read the approved types from the manifest file.
 
 ```python
 import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
-def approved_types(manifest):
-    return json.loads(Path(manifest).read_text())["trusted_types"]
+import spikeinterface.curation as sc
 
-noise_labels = sc.model_based_label_units(
-    sorting_analyzer=analyzer,
-    model_folder=Path("/absolute/project/models/unitrefine_noise_neural"),
-    trusted=approved_types("/absolute/project/curation/unitrefine_noise_neural.manifest.json"),
-    enforce_metric_params=True,
+SKILL_DIR = Path("/absolute/skill/directory")  # the folder Biorouter lists for this skill
+CHECKER = SKILL_DIR / "references/neuropixels-analysis/scripts/model_folder_check.py"
+
+
+def staged_model(folder, manifest, manifest_sha256):
+    """Check a model folder against its pinned manifest; return a private copy and the approved types."""
+    run = subprocess.run(
+        [sys.executable, "-I", str(CHECKER), "stage", str(folder),
+         "--manifest", str(manifest), "--manifest-sha256", manifest_sha256],
+        capture_output=True, text=True,
+    )
+    report = json.loads(run.stdout) if run.returncode == 0 else {}
+    if report.get("status") != "match":
+        raise RuntimeError("model folder check refused: " + (run.stdout or run.stderr).strip())
+    return Path(report["model_folder"]), report["trusted_types"]
+
+
+folder, trusted = staged_model(
+    "/absolute/project/models/unitrefine_noise_neural",
+    "/absolute/project/curation/unitrefine_noise_neural.manifest.json",
+    "<manifest_sha256 that record printed for this manifest>",
 )
+try:
+    noise_labels = sc.model_based_label_units(
+        sorting_analyzer=analyzer, model_folder=folder, trusted=trusted, enforce_metric_params=True,
+    )
+finally:
+    shutil.rmtree(folder)
 neural = analyzer.remove_units(noise_labels[noise_labels["prediction"] == "noise"].index)
-sua_mua = sc.model_based_label_units(
-    sorting_analyzer=neural,
-    model_folder=Path("/absolute/project/models/unitrefine_sua_mua"),
-    trusted=approved_types("/absolute/project/curation/unitrefine_sua_mua.manifest.json"),
-    enforce_metric_params=True,
+
+folder, trusted = staged_model(
+    "/absolute/project/models/unitrefine_sua_mua",
+    "/absolute/project/curation/unitrefine_sua_mua.manifest.json",
+    "<manifest_sha256 that record printed for this manifest>",
 )
+try:
+    sua_mua = sc.model_based_label_units(
+        sorting_analyzer=neural, model_folder=folder, trusted=trusted, enforce_metric_params=True,
+    )
+finally:
+    shutil.rmtree(folder)
 ```
 
 ### AI-assisted (uncertain units)

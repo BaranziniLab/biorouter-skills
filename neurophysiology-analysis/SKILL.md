@@ -66,10 +66,11 @@ Route elsewhere for:
    second pass for borderline units, not a replacement for metrics.
 5. Report how many units passed each criterion; "good units" without the criteria is not
    reproducible.
-6. Load a curation model only from a local folder recorded and checked with
-   `references/neuropixels-analysis/scripts/model_folder_check.py`, with the object types the
-   person approved. Never pass `trust_model=True` or a Hugging Face `repo_id`: loading a
-   `.skops` file can run code it names.
+6. Load a curation model only from the private copy that
+   `references/neuropixels-analysis/scripts/model_folder_check.py stage` makes in the same step,
+   after checking the folder against its recorded manifest and that manifest's SHA-256, and only
+   with the object types it returns. Never pass `trust_model=True` or a Hugging Face `repo_id`:
+   loading a `.skops` file can run code it names.
 
 ## Physiological signal rules
 
