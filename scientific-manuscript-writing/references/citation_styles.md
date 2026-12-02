@@ -89,6 +89,6 @@ Before submission:
 Run:
 
 ```bash
-python3 -I "$SKILL_DIR/scripts/audit_claims.py" manuscript.md claims.csv source_manifest.json
-python3 -I "$SKILL_DIR/scripts/check_references.py" source_manifest.json
+python3 -I "$CEI_DIR/scripts/verify_refs.py" refs.bib --project-root .
+python3 -I "$CEI_DIR/scripts/claims_ledger.py" claims_ledger.tsv --audit qc/reference_audit.json --project-root .
 ```

@@ -1,0 +1,37 @@
+# Apptainer definition for an NVIDIA GPU analysis. Written for Biorouter.
+# Run with --nv:  apptainer exec --nv analysis.sif python3 -m <package>
+# State the CUDA version once and keep the wheel index and README equal to it.
+
+Bootstrap: docker
+From: nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04@sha256:2fcc4280646484290cc50dce5e65f388dd04352b07cbe89a635703bd1f9aedb6
+
+%files
+    requirements.lock /opt/app/requirements.lock
+    src /opt/app/src
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends python3 python3-venv python3-pip
+    rm -rf /var/lib/apt/lists/*
+    python3 -m venv /opt/venv
+    /opt/venv/bin/pip install --no-cache-dir uv==0.13.9
+    /opt/venv/bin/uv pip install --python /opt/venv/bin/python --require-hashes --no-deps -r /opt/app/requirements.lock
+
+%environment
+    export PATH=/opt/venv/bin:$PATH
+    export PYTHONPATH=/opt/app/src
+    export PYTHONUNBUFFERED=1
+
+%runscript
+    exec python3 "$@"
+
+%test
+    python3 -c "import torch; print(torch.__version__, torch.version.cuda)"
+
+%labels
+    org.opencontainers.image.source https://example.org/replace-with-the-repository-url
+    org.opencontainers.image.licenses replace-with-the-licence
+
+%help
+    GPU analysis image. Always pass --nv. Inside a Slurm allocation leave CUDA_VISIBLE_DEVICES as the scheduler set it.

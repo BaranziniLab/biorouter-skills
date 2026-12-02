@@ -33,7 +33,8 @@ DOCUMENT_ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9._-]{1,63}$")
 GUIDELINE_ID_RE = re.compile(r"^[a-z][a-z0-9.-]{1,63}$")
 TEMPLATE_FILES = {
     "manuscript.md": "manuscript_scaffold.md",
-    "claims.csv": "claim_evidence_template.csv",
+    "claims_ledger.tsv": "claims_ledger_template.tsv",
+    "refs.bib": "refs_template.bib",
     "source_manifest.json": "source_manifest_template.json",
     "consistency_manifest.json": "consistency_manifest_template.json",
     "authorship.json": "authorship_template.json",

@@ -18,9 +18,8 @@ set of links; a link with no evidence is written down as missing, never filled w
 ## Map every link to the evidence record
 
 Keep a sidecar table, in a separate file, so each contribution and each obstacle names a
-planned result ID (`R` IDs in `consistency_manifest.json`) and claim ID (`C` IDs). Do not add
-columns to `claims.csv`: `scripts/audit_claims.py` requires its headers to match the schema
-exactly and rejects any extra column.
+planned result ID (`R` IDs in `consistency_manifest.json`) and claim ID (`C` IDs). Keep the table
+out of `claims_ledger.tsv`, whose columns belong to the claims ledger of `claim-evidence-integrity`.
 
 | Link | Statement (author's words) | Result ID | Claim ID | Status |
 |---|---|---|---|---|

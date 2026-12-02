@@ -1,6 +1,13 @@
-scientific-manuscript-writing 1.1.0: upstream notices
+scientific-manuscript-writing 1.1.1: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
+
+Version 1.1.1 changes Biorouter's own text and scripts only: claim and reference checking moves to
+claim-evidence-integrity, the reporting-guideline catalog is merged into one file, and section-craft,
+AI-use disclosure and funding notes are added in original wording. The AI-use disclosure page was built
+from the live policy pages it names; the idea of which items such a disclosure should cover came from
+Imbad0202/academic-research-skills-codex (nature_policy.md at d300ddcc, CC BY-NC 4.0), read as data, ideas
+only, no text reused.
 
 ========================================================================
 scientific-manuscript-writing includes material from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5c40f73ab40878df04860bc00e876),

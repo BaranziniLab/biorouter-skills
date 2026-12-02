@@ -7,6 +7,8 @@ at the end. Biorouter's own text and changes are licensed under Apache-2.0 (the
 LICENSE file of BaranziniLab/biorouter-skills). The skill's `license` line is the
 SPDX expression of everything in this folder.
 
+Version 1.2.1 corrects the boundary text of SKILL.md only; no code and no upstream material changed.
+
 Version 1.2.0 adds the retraction and correction status, the read-coverage rule,
 the claims ledger, the verify-an-answer mode, the optional Semantic Scholar tier,
 the LaTeX citation harvest and the frozen-bibliography mode. The scripts
@@ -17,6 +19,17 @@ pins as data; their text and code were not copied. What was taken is the method
 who re-derives each figure, a ledger that applies verdicts as proposals, three
 passes of extract, look up and attack, labels for how far a claim is confirmed, a
 source ledger with verbatim quotes), rewritten in Biorouter's words and code.
+
+Version 1.3.0 adds the guides on numbers and raw outputs, evaluation types, claim strength,
+figures and tables, the checker briefs and the document audit judge, the pre-check script
+evidence_precheck.py, and the judge scorer score_judge_eval.py. evidence_precheck.py is adapted
+from code of wanshuiyin's Auto-claude-code-research-in-sleep (MIT, entry below), whose docstring
+names NousResearch/hermes-agent as the origin of the pattern. The judge guide and the checker
+briefs are adapted from text of glebis/claude-skills and K-Dense BYOK (MIT, entries below), and
+the Figures block from the computed-figures rule of Anthropic's claude-plugins-official
+(Apache-2.0, entry below). Three further repositories were taken as ideas only, in original
+wording, and nothing of their text or code ships: HKUSTDial/Supervisor-Skills (CC BY-NC-SA 4.0),
+Imbad0202/academic-research-skills-codex (CC BY-NC 4.0) and jihe520/MathModelAgent (no licence).
 
 ------------------------------------------------------------------------------
 Aperivue/medsci-skills
@@ -90,7 +103,7 @@ Source: https://github.com/NousResearch/hermes-agent/tree/9d88be04def04247afa3ce
 Commit: 9d88be04def04247afa3ce4561a0b18a10a669cf
 Licence: MIT
 Credit as published: Nous Research (licence holder); the skill's frontmatter credits Hermes Agent and Teknium.
-Used for: references/claims-ledger.md (method, rewritten): a source ledger whose identifiers come from retrieval and not from memory, verbatim quotes accepted only when they appear in the fetched text, and a draft that cites a source with no evidence fails.
+Used for: references/claims-ledger.md (method, rewritten): a source ledger whose identifiers come from retrieval and not from memory, verbatim quotes accepted only when they appear in the fetched text, and a draft that cites a source with no evidence fails. Version 1.3.0 also keeps this notice for scripts/evidence_precheck.py, whose reconcile pattern the upstream file of wanshuiyin credits to this repository's curator reconcile classifier; that file was not read here, and no code or text of it ships.
 Changes: the skill's ledger script and citation numbering do not ship. The quote-in-source rule is implemented in scripts/claims_ledger.py with a root-confined file read.
 
 Copyright (c) 2025 Nous Research
@@ -107,11 +120,56 @@ Changes: no text or code ships; the finance-specific steps were not used.
 
 
 ------------------------------------------------------------------------------
+wanshuiyin/Auto-claude-code-research-in-sleep, tools/evidence_check.py and the paper-claim-audit skill
+Source: https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/da5ccc2a6bdf560631c0236c4902797a5a30c37a (tools/evidence_check.py, skills/paper-claim-audit/SKILL.md, skills/shared-references/evidence-precheck.md)
+Commit: da5ccc2a6bdf560631c0236c4902797a5a30c37a
+Licence: MIT
+Copyright (c) 2026 wanshuiyin
+Credit as published: wanshuiyin (the licence line is an account name); the files' commit author is Yang Ruofeng.
+Pattern origin kept with the notice: the docstring of evidence_check.py says its reconcile pattern (a model's own account cross-checked against mechanical ground truth) is adapted from NousResearch/hermes-agent, MIT, Copyright (c) 2025 Nous Research, whose notice is under the hermes-agent entry below.
+Used for: scripts/evidence_precheck.py (code adapted); references/numbers-to-raw-outputs.md (the zero-context reader, the failure modes of paper-to-evidence fidelity and the audit statuses, rewritten).
+Changes: the number matcher with its allow-list of safe boundaries and its exact decimal comparison are kept in substance and rewritten; added key binding to a JSON path or a CSV or TSV column and row, rounding to the claimed precision, root confinement with link and size checks, CSV, TSV and JSON readers, closed status reasons, a NOT_APPLICABLE and BLOCKED audit state, an inventory mode that prints counts only, and a rule that raw values are never printed unless asked. The skill's reviewer calls, trace files, HTML rendering and cross-model machinery do not ship. The ARIS citation-discipline and output-discipline text was not carried.
+
+------------------------------------------------------------------------------
+glebis/claude-skills, whitepaper-audit
+Source: https://github.com/glebis/claude-skills/tree/6ad40256007c8085389440616fb3bfdc63cdbe61/whitepaper-audit (SKILL.md, references/audit-prompt.md, references/checklist.md, evals/README.md)
+Commit: 6ad40256007c8085389440616fb3bfdc63cdbe61
+Licence: MIT
+Copyright (c) 2025-2026 Gleb Kalinin
+Credit as published: Gleb Kalinin (licence holder).
+Used for: references/document-audit-judge.md (the severity rubric, the calibration rules, the fresh-context rule and the planted-defect evaluation, rewritten) and scripts/score_judge_eval.py with assets/judge-eval/ (new code and new test documents; the upstream cases and its Lane 1 script do not ship).
+Changes: the judge is a Biorouter subagent with no extensions and never another model reached through a shell; the criteria list is shortened to the ones used here; the scorer, the planted document, the clean control and their keys are written for Biorouter on invented text.
+
+------------------------------------------------------------------------------
+K-Dense-AI/k-dense-byok, server/src/agent/subagents.ts (citation-checker and fact-checker)
+Source: https://github.com/K-Dense-AI/k-dense-byok/tree/6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0/server/src/agent
+Commit: 6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0
+Licence: MIT
+Copyright (c) 2026 K-Dense
+Credit as published: the repository's CITATION.cff names Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis.
+Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074.
+Used for: references/checker-briefs.md (the two briefs and the graded support scale, rewritten).
+Changes: the briefs are rewritten as procedures for a Biorouter subagent with no extensions, mapped to the claims ledger's verdicts, with the uncited-claims pass added. The TypeScript, the prompt contract variables and the agent wiring do not ship.
+
+------------------------------------------------------------------------------
+anthropics/claude-plugins-official, plugins/claude-for-manufacturing/shared/computed-figures.md
+Source: https://github.com/anthropics/claude-plugins-official/tree/0fbfda5a91f4adc311daca25acc99132f40f0b6e/plugins/claude-for-manufacturing/shared
+Commit: 0fbfda5a91f4adc311daca25acc99132f40f0b6e
+Licence: Apache-2.0 (the licence file keeps the unfilled appendix line and names no copyright holder; the repository has no NOTICE file)
+Copyright Anthropic, PBC (the holder is taken to be the repository owner, as Biorouter's NOTICE does for its other Anthropic repositories)
+Credit as published: Anthropic; the file's commit author is Alex Becker.
+Used for: the Figures block in SKILL.md and references/numbers-to-raw-outputs.md (rewritten): a number is printed from code run over the data and never retyped, a ratio comes from the same computation as its parts, a subtotal reconciles, a negative claim cites its query, and a count made by reading is labelled as one.
+Changes: rewritten for research reports; the manufacturing examples, the plant-profile and secret-configuration rules were not used; each figure also names its file, script or cell and its method.
+
+------------------------------------------------------------------------------
 MIT licence texts for the entries above whose holder line is given in the entry
 
-The MIT licence of github/awesome-copilot (Copyright GitHub, Inc.) and of
-NousResearch/hermes-agent (Copyright (c) 2025 Nous Research) is the same text as the
-licence below with the holder line given in each entry:
+The MIT licence of github/awesome-copilot (Copyright GitHub, Inc.), of
+NousResearch/hermes-agent (Copyright (c) 2025 Nous Research), of
+wanshuiyin/Auto-claude-code-research-in-sleep (Copyright (c) 2026 wanshuiyin), of
+glebis/claude-skills (Copyright (c) 2025-2026 Gleb Kalinin) and of K-Dense-AI/k-dense-byok
+(Copyright (c) 2026 K-Dense) is the same text as the licence below with the holder line given
+in each entry:
 
 MIT License
 

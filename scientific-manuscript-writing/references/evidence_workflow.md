@@ -18,8 +18,10 @@ The scaffold creates five linked records:
 
 1. `source_manifest.json` assigns each source an `E` ID and records identifiers,
    location, confidentiality class, and verification state.
-2. `claims.csv` assigns each claim a `C` ID, stores a hash rather than raw claim text,
-   and maps the claim to one or more verified `E` IDs.
+2. `claims_ledger.tsv`, the claims ledger of `claim-evidence-integrity` (the one evidence
+   auditor), assigns each claim a `C` ID, restates it in public words rather than copying the
+   manuscript sentence, and ties it to one `E` source per row (`C001`, `C001b` for a second
+   source). `refs.bib` holds the same sources with the `E` IDs as citation keys.
 3. `consistency_manifest.json` binds numeric facts, methods, outcomes, analysis intent,
    units, denominators, sample sizes, and result locations.
 4. `authorship.json` records human authorship criteria, CRediT roles, accountability,
@@ -61,16 +63,30 @@ For each source:
 For each claim:
 
 1. Classify it as factual, numeric, method, result, interpretive, or declaration.
-2. Remove `[claim:C...]`, `[evidence:E...]`, and `[@E...]` markers from the
-   entire physical line, collapse whitespace with `" ".join(text.split())`, then
-   SHA-256 the UTF-8 bytes and store the lowercase hexadecimal digest in
-   `claims.csv`. Preserve case, punctuation, and other Markdown syntax. The bundled
-   `audit_claims.claim_text_hash` function implements this exact normalization.
-3. Map it to verified evidence IDs.
+2. Restate it in public words in the ledger's `claim_public` column, with no unpublished
+   data, participant detail or internal names.
+3. Record what was read of the source (`full_text`, `sections`, `abstract_only`,
+   `title_only`, `unknown`), the locator, and the verdict. The ledger checker lowers a
+   `supports` that rests on an abstract, a retracted source or a missing locator.
 4. Record uncertainty and whether the analysis was confirmatory, exploratory,
-   descriptive, or not applicable.
+   descriptive, or not applicable, in the ledger's `note` column or in
+   `consistency_manifest.json`.
 5. Keep unsupported or conflicting claims out of submission-ready prose. If useful,
    retain them in a clearly marked unresolved-issues log.
+
+After a human checks the exact wording against each source, compute the text digest
+locally. For a claim on line 27, run:
+
+```bash
+python3 -I "$SKILL_DIR/scripts/lint_manuscript.py" manuscript.md --claim-text-sha256 27
+```
+
+Copy the digest to the `claim_text_sha256` column on every row for that claim, including
+rows such as `C001b`. Add that column to older ledgers after rechecking the claims.
+The digest excludes the claim and evidence markers and normalizes whitespace. If lint
+reports `CLAIM_TEXT_REVERIFICATION_REQUIRED`, recheck the exact line against each source
+before updating the digest. Keep digests in the local project ledger and omit the column
+from any shared copy. The digest command prints only the digest and does not write files.
 
 ## Drafting gates
 
@@ -91,20 +107,22 @@ Run:
 
 ```bash
 python3 -I "$SKILL_DIR/scripts/validate_manifest.py" source_manifest.json --kind source --require-verified
-python3 -I "$SKILL_DIR/scripts/audit_claims.py" manuscript.md claims.csv source_manifest.json
+python3 -I "$CEI_DIR/scripts/verify_refs.py" refs.bib --project-root .
+python3 -I "$CEI_DIR/scripts/claims_ledger.py" claims_ledger.tsv --audit qc/reference_audit.json --project-root .
+python3 -I "$SKILL_DIR/scripts/lint_manuscript.py" manuscript.md --ledger claims_ledger.tsv --sources source_manifest.json
 python3 -I "$SKILL_DIR/scripts/check_consistency.py" consistency_manifest.json
-python3 -I "$SKILL_DIR/scripts/check_references.py" source_manifest.json
 ```
+
+`CEI_DIR` is the installed folder of `claim-evidence-integrity`.
 
 Tool output contains IDs and line numbers, not manuscript or source text. A passing
 machine audit supports review; it does not replace human scientific judgment.
 
-The claim audit compares that digest with the current manuscript line and rejects
-changed text or multiple claim markers on a line. Re-verify the evidence fit before
-replacing an old digest. A matching hash detects text changes; it proves neither
-scientific truth nor that a human performed the recorded verification. Hashes are
-not encryption and do not anonymize predictable sensitive statements.
+The marker check in `lint_manuscript.py` compares `[claim:C...]` markers with the ledger and
+`[evidence:E...]` markers with the source manifest, rejects several claim markers on one line,
+checks the claim text digest against every ledger row for that claim, and flags numeric text
+that carries no claim marker.
 
-The lightweight audit skips headings, comment-start lines, and fenced code; numeric
+The lightweight check skips headings, comment-start lines, and fenced code; numeric
 text outside these regions must be tagged. It cannot identify every untagged
 non-numeric assertion or inspect the contents of linked files. Review those manually.

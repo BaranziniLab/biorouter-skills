@@ -9,12 +9,7 @@ Reference: Chan AW, Hopewell S, Moher D, et al. SPIRIT 2025 statement: updated g
 
 Source: Chan AW, Boutron I, Hopewell S, Moher D, Schulz KF, Collins GS, et al. SPIRIT 2025 statement: updated guideline for protocols of randomised trials. *BMJ* 2025;389:e081477 (DOI 10.1136/bmj-2024-081477).
 Licence: CC BY 4.0 — confirmed via Crossref.
-Verification: every item's text is compared word for word against Table 1 of the published statement
-(Europe PMC full text, PMC12035670), extracted without a model by
-`tests/checklist_sources/refresh_from_europepmc.py`; `verify_checklist_fidelity.py` runs the
-comparison in CI. On 2026-09-30 that comparison found items 18 and 21b shortened in transcription
-and they were restored. Two labels carried over from SPIRIT 2013 had been corrected to their 2025
-names earlier.
+Verification: when the item text was transcribed it was compared word for word with Table 1 of the published statement (Europe PMC full text, PMC12035670). If an item matters to a verdict, read it in the published statement.
 
 ## Checklist Items (34 items)
 

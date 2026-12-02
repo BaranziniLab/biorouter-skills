@@ -4,10 +4,11 @@ description: "Orchestrate a full Julia package freshening, one step at a time wi
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/freshen-package@225ce60094c1ecb823b3cb7abf2fd390185643ef"
-  upstream_licence: "MIT"
+  credit: "Adapted from claude_config by Tim Holy (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from timholy/claude_config (skills/freshen-package, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->

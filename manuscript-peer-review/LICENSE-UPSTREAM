@@ -1,6 +1,10 @@
-manuscript-peer-review 1.1.0: upstream notices
+manuscript-peer-review 1.1.1: upstream notices
 
 Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
+
+Version 1.1.1 removes three scripts and two templates this skill carried (reporting-guideline selection
+and the claim and citation checks now live in scientific-manuscript-writing and claim-evidence-integrity)
+and makes the remaining scripts run as python3 -I by installed path. No new upstream material.
 
 ========================================================================
 manuscript-peer-review includes material from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5c40f73ab40878df04860bc00e876),

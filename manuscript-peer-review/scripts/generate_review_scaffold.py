@@ -8,7 +8,16 @@ import re
 from pathlib import Path
 from typing import Any
 
-from _common import (
+import sys
+from pathlib import Path as _SkillPath
+
+# Run as `python3 -I`, which leaves this folder off sys.path: import the bundled
+# helpers from the script's own folder, never the working folder, and write no
+# bytecode cache into the installed skill.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(_SkillPath(__file__).resolve().parent))
+
+from _common import (  # noqa: E402
     ValidationError,
     error_exit,
     read_markdown,

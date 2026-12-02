@@ -1,0 +1,71 @@
+Third-party material in this skill
+==================================
+
+This skill includes material adapted from the projects listed below. Each is used under
+its own licence, reproduced in full under its entry. Biorouter's own text and changes are
+licensed under Apache-2.0 (the LICENSE file of BaranziniLab/biorouter-skills). The skill's
+`license` line is the SPDX expression of everything in this folder.
+
+------------------------------------------------------------------------------
+github/awesome-copilot
+Source: https://github.com/github/awesome-copilot (skills/build-evidence-map: SKILL.md, references/evidence-ladder.md, references/map-schema.md, scripts/validate.mjs, scripts/contract.mjs)
+Commit: 93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf
+Licence: MIT
+Contributed to that collection by Oleg Alshaev (GitHub account alsoleg89) in commit 37ade4b521000f4f7d74f0f7eb510a781b5ec6d5.
+Changes: the workflow, the four node types, the four edge relations, the source-region and edge tests, the quality gates and the file format are kept in outline and reworded as SKILL.md, references/evidence-ladder.md and references/map-schema.md. The validator is ported from JavaScript to Python (scripts/validate_map.py) with different safety rules: it caps the file and every list before analysis, walks the graph without recursion, refuses a verification record and any address that carries credentials, accepts only a path inside the working folder, prints a fixed message when the file does not parse and truncates every identifier it echoes, accepts local sources only as relative paths, calls its output a content fingerprint instead of a receipt, and prints a notice for wording addressed to an assistant. The file suffix and the contract string are renamed. The external command-line tool the original skill calls for rendering and for source checking is not used: the map is drawn with Biorouter's Auto Visualiser, and re-checking sources is off by default and goes through Biorouter's own gated tools (references/re-verification.md). references/untrusted-content.md is the shared file of untrusted-content-reading, written for Biorouter, not taken from this source.
+
+The MIT licence text with that collection's copyright line is below.
+
+MIT License
+
+Copyright GitHub, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+alsoleg89/doubt
+Source: https://github.com/alsoleg89/doubt (skills/doubt/scripts/validate.mjs and contract.mjs, v0.8.0; the awesome-copilot files above are identical to them)
+Commit: 647482d536e8c3fdda573699426b7dc5673f9905 (tag v0.8.0)
+Licence: MIT
+Changes: the same as for github/awesome-copilot above; the validator's rules were read from these two files and ported.
+
+The MIT licence text with its author's copyright line is below.
+
+MIT License
+
+Copyright (c) 2026 Oleg Alshaev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
