@@ -31,8 +31,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================
-PharMolix/OpenBioMed (https://github.com/PharMolix/OpenBioMed), commit 5ddc32de1849, skills/drug-drug-interaction-analysis
+PharMolix/OpenBioMed (https://github.com/PharMolix/OpenBioMed), commit 5ddc32de1849, 2026-05-15 (skills/drug-drug-interaction-analysis and the skills named below)
 ================================================================
+
+Material adapted in new wording from the ChEMBL query, drug lead analysis, protein-ligand binding analysis (PLIP), target drug report, binding affinity (PRODIGY) and target-based lead design skills of OpenBioMed. Changes for Biorouter: the ligand-docking-poses, compound-screen-analysis, drug-target-assessment and drug-landscape-report components restate the steps, the ChEMBL query types and reading tables, and the report sections in new wording, with new checks, controls, failure modes and fail-closed rules added; the market and investment sections and the built-in-knowledge fallback of the target drug report are not included; the four scripts under examples/ are written for Biorouter and share no code with OpenBioMed. The drug-drug-interaction component adapts the resolve, query and report workflow and the severity legend of skills/drug-drug-interaction-analysis in new wording, rebuilt to fail closed; no code is copied. The BioMedGPT model weights carry a separate acceptable use policy, which does not apply to this material because no model or weight is included.
 
 MIT License
 
