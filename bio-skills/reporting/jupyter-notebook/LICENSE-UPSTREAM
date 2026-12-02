@@ -2,7 +2,7 @@ Upstream notice for this component. The bundle-level LICENSE-UPSTREAM lists ever
 
 openai/skills (https://github.com/openai/skills), commit 49f948f, path skills/.curated/jupyter-notebook
 
-Changes for Biorouter (version 1.1.1): SKILL.md, references/notebook-structure.md,
+Changes for Biorouter (version 1.2.0): SKILL.md, references/notebook-structure.md,
 scripts/new_notebook.py and both templates in assets/ are modified. The skill now finds its
 helper through the skill directory instead of a Codex install path, writes notebooks to the
 project folder and refuses the skill folder, gives every cell an nbformat 4.5 id, pins the

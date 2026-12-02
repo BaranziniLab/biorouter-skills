@@ -13,7 +13,7 @@ metadata:
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5), MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; a methods write-up reference added from timholy/claude_config; in 1.0.1, the scripts are run as python3 -I by absolute installed path in this file, the guides and the scripts. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/scientific-writing, commit ec59a29a03d5), MIT. Changes: renamed from scientific-writing; frontmatter rewritten for Biorouter; a methods write-up reference added from timholy/claude_config; in 1.1.0, the scripts are run as python3 -I by absolute installed path in this file, the guides and the scripts. See LICENSE-UPSTREAM. -->
 
 # Scientific Writing
 
