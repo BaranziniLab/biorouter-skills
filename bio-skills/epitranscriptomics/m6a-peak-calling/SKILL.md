@@ -337,7 +337,7 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 | "Were failed IPs checked for?" | Replicate IPs inspected via plotFingerprint AND per-transcript IP/input ratio distribution in merip-preprocessing BEFORE peak calling |
 | "What's the cross-replicate peak overlap?" | Reported per pair; expect ~80% within-lab per McIntyre 2020 |
 | "Was the peak set intersected with m6A-Atlas?" | Yes — common-core overlap reported as a confidence anchor; novel peaks flagged for orthogonal validation |
-| "Why weren't m6A-CLIP peaks called here?" | miCLIP / m6A-CLIP single-nucleotide methods live in `clip-seq/m6a-clip`, and their peak callers in `clip-seq/clip-peak-calling`; this skill is for fragment-level MeRIP peak calling |
+| "Why weren't m6A-CLIP peaks called here?" | miCLIP / m6A-CLIP single-nucleotide methods live in `epitranscriptomics/m6a-clip`, and their peak callers in `clip-seq/clip-peak-calling`; this skill is for fragment-level MeRIP peak calling |
 
 ## References
 
@@ -366,7 +366,6 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 - m6anet-analysis - Orthogonal validation of MeRIP peaks via ONT direct-RNA single-nucleotide resolution
 - modification-visualization - Metagene, browser-track, and peak-centred heatmap rendering of called peaks
 - clip-seq/clip-peak-calling - Single-nucleotide CLIP peak callers (PureCLIP, Paraclu) for miCLIP / m6A-CLIP validation
-- clip-seq/m6a-clip - miCLIP / m6A-CLIP and antibody-free single-nucleotide m6A mapping
 - clip-seq/clip-motif-analysis - Antibody-CLIP motif analysis context for cross-validation
 - chip-seq/peak-calling - General sliding-window IP-vs-input peak calling (MACS3 design lineage)
 - chip-seq/peak-annotation - Annotation of peaks against gene features (re-usable for m6A)
