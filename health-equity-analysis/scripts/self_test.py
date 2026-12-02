@@ -175,6 +175,14 @@ def test_scripts(tmp):
     check(rc == 0 and "top and bottom shares: withheld" in out and "ratio 90/10: withheld" in out,
           "a tail made of one heavily weighted row was reported: " + out)
     check("900000" not in out, "a value was printed")
+    # --report-zero with an empty cell must not crash (invented counts)
+    zf = os.path.join(tmp, "zero.csv")
+    with open(zf, "w", newline="") as fh:
+        fh.write("group,n,events\nA,0,0\nB,50,0\nC,60,10\n")
+    for extra in ([], ["--ordered"], ["--reference", "A"]):
+        rc, out, err = run("equity_table.py", zf, "--group", "group", "--threshold", "11", "--report-zero", *extra)
+        check(rc == 0 and "Traceback" not in err, "--report-zero with an empty cell failed: " + err)
+        check("no observations" in out, "an empty cell was not labelled")
     print("ok: script behaviour checks")
 
 

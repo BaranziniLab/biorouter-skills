@@ -181,6 +181,8 @@ def ordered_indices(levels0, table, status, tag):
     rows = [(a, table[(a,) + tag][0], table[(a,) + tag][1]) for a in levels0]
     if any(((a,) + tag) in status for a in levels0):
         return None
+    if any(r[1] == 0 for r in rows):
+        return None
     tot = sum(r[1] for r in rows)
     mu = sum(r[2] for r in rows) / tot
     cum, pts = 0.0, []
@@ -266,6 +268,8 @@ def main():
         row = [label] + (["All" if key[1] == STAR else key[1]] if k == 2 else [])
         if key in status:
             row += ["", "", "", "", "", "", "", "", "", "", "", "", status[key]]
+        elif table[key][0] == 0:
+            row += ["0", "0", "", "", "", "", "", "", "", "", "", "no observations", "shown"]
         else:
             n, e = table[key]
             p, lo, hi = wilson(e, n)
@@ -278,6 +282,8 @@ def main():
                 note = "reference"
             elif refkey in status:
                 note = "reference suppressed"
+            elif table[refkey][0] == 0:
+                note = "reference has no observations"
             else:
                 rn, re_ = table[refkey]
                 d = newcombe_diff(e, n, re_, rn)
