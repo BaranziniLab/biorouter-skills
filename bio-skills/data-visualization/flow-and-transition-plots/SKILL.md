@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: ggalluvial
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -120,7 +120,7 @@ fig.write_image('sankey.pdf')           # requires Kaleido (NOT orca; orca is EO
 
 ## CONSORT Diagrams -- The Formal Trial-Flow Standard
 
-CONSORT 2010 (Schulz 2010 *BMJ* 340:c332) is the canonical clinical-trial flow diagram. The `consort` R package implements the structure:
+CONSORT 2025 (Hopewell 2025 *BMJ* 389:e081123, replacing CONSORT 2010) is the current reporting guideline for randomised trials, and its participant flow items (22a numbers randomised, receiving the intended intervention and analysed per group; 22b losses and exclusions after randomisation with reasons) are what the flow diagram shows. The `consort` R package scaffolds the diagram structure; check it against the 2025 items, because the package's boxes follow the long-standing layout and do not know which items changed:
 
 ```r
 library(consort)
@@ -138,7 +138,7 @@ g <- add_box(g, txt = c('Analysed (n=75)\nExcluded from analysis (n=0)',
 plot(g)
 ```
 
-CONSORT is a *required* element in randomized trial publication (CONSORT 2010 statement, item 13a).
+Report the diagram with the trial paper: participant flow, including a flow diagram, is item 22a-22b of the CONSORT 2025 checklist (item 13a of CONSORT 2010), and journals that endorse CONSORT ask for it. The 2025 checklist has 30 items (seven added, three revised, one deleted relative to 2010); the diagram's content is the participant-flow items, so a diagram built for 2010 needs only a check that every number in 22a and 22b is stated.
 
 ## Per-Method Failure Modes
 
@@ -176,11 +176,11 @@ CONSORT is a *required* element in randomized trial publication (CONSORT 2010 st
 
 **Trigger:** Skipping "Lost to follow-up" or "Excluded from analysis" boxes.
 
-**Mechanism:** CONSORT 2010 requires reporting at each stage.
+**Mechanism:** CONSORT 2025 (like 2010) requires reporting numbers and reasons at each stage of participant flow.
 
-**Symptom:** Submission flagged for non-compliance with CONSORT 2010 item 13a.
+**Symptom:** Submission flagged for non-compliance with CONSORT 2025 items 22a-22b (item 13a in the 2010 numbering).
 
-**Fix:** Use `consort` package which scaffolds the required structure; cross-check against CONSORT 2010 statement.
+**Fix:** Use `consort` package which scaffolds the required structure; cross-check against the CONSORT 2025 checklist (items 22a-22b).
 
 ### plotly Sankey value sum mismatch
 
@@ -216,7 +216,7 @@ CONSORT is a *required* element in randomized trial publication (CONSORT 2010 st
 |-----------|-------|--------|
 | Max categories per column for legibility | 5-7 | Visualization practical |
 | Max axes for alluvial | 4-5 | Above this ribbons too crossed |
-| CONSORT requirement | Required for RCTs | Schulz 2010 CONSORT 2010 |
+| CONSORT participant-flow reporting | Items 22a-22b, diagram included, for reports of randomised trials | Hopewell 2025 CONSORT 2025 |
 
 ## Common Errors
 
@@ -233,7 +233,8 @@ CONSORT is a *required* element in randomized trial publication (CONSORT 2010 st
 
 - Brunson J. 2020. ggalluvial: Layered grammar for alluvial plots. *J Open Source Softw* 5(49):2017.
 - Sankey MH. 1898. The thermal efficiency of steam engines. *Proc Inst Civil Eng* 134:278-312. (origin)
-- Schulz KF, Altman DG, Moher D; CONSORT Group. 2010. CONSORT 2010 Statement: updated guidelines for reporting parallel group randomised trials. *BMJ* 340:c332.
+- Hopewell S, Chan AW, Collins GS, et al. 2025. CONSORT 2025 statement: updated guideline for reporting randomised trials. *BMJ* 389:e081123. doi:10.1136/bmj-2024-081123.
+- Schulz KF, Altman DG, Moher D; CONSORT Group. 2010. CONSORT 2010 Statement: updated guidelines for reporting parallel group randomised trials. *BMJ* 340:c332. (Superseded by CONSORT 2025.)
 - Riehmann P, Hanfler M, Froehlich B. 2005. Interactive Sankey diagrams. *IEEE Symp Information Visualization*.
 
 ## Related Skills

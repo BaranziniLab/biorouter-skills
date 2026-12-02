@@ -43,7 +43,7 @@ Tell your AI agent what you want to do:
 > "Use rMATS-long to identify SE/A5SS/A3SS/MXE/RI events from long-read isoform GTFs between two groups."
 
 ### Single-Cell Long-Read
-> "Demultiplex MAS-Iso-seq Kinnex array with skera, run lima -> isoseq3 refine -> FLAMES for barcode rescue and per-cell isoform counts."
+> "Demultiplex MAS-Iso-seq Kinnex array with skera, run lima -> isoseq refine -> FLAMES for barcode rescue and per-cell isoform counts."
 
 ### DTU on Long-Read Counts
 > "Run DRIMSeq+DEXSeq+stageR DTU on FLAIR transcript counts (no Salmon Gibbs samples needed since long-read counts are read-level identities)."

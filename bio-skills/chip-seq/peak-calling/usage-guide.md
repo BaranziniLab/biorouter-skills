@@ -20,7 +20,7 @@ conda install -c bioconda genrich
 ## Quick Start
 
 Tell the agent what to do:
-- "Call peaks from chip.bam with input.bam control using ENCODE-compliant MACS2 parameters"
+- "Call peaks from chip.bam with input.bam control using ENCODE-compliant parameters in MACS3"
 - "Call broad peaks for H3K27me3 with input control and naive overlap across 3 replicates"
 - "Estimate fragment length via cross-correlation before peak calling"
 - "Run IDR on two MACS narrowPeak replicates and apply ENCODE Nself/Nt consistency rules"
@@ -31,7 +31,7 @@ Tell the agent what to do:
 ## Example Prompts
 
 ### ENCODE-compliant TF ChIP-seq
-> "Run the ENCODE TF peak-calling pipeline: per-replicate MACS2 at `-p 0.01 --nomodel --shift 0 --extsize {fraglen}` with fraglen from cross-correlation, then IDR at 0.05 across true replicates with the Nself/Nt consistency check."
+> "Run the ENCODE TF peak-calling pipeline: per-replicate MACS3 at `-p 0.01 --nomodel --shift 0 --extsize {fraglen}` with fraglen from cross-correlation, then IDR at 0.05 across true replicates with the Nself/Nt consistency check."
 
 ### Histone marks (broad)
 > "Call H3K27me3 broad peaks with `--broad --broad-cutoff 0.1` for three replicates and combine via naive overlap with ≥40% reciprocal overlap."
@@ -75,7 +75,7 @@ FRAGLEN=$(awk -F'\t' '{print $3}' chip_cc.txt | cut -d',' -f1)
 
 # 2. Per-replicate (loose threshold for IDR)
 for i in rep1 rep2; do
-    macs2 callpeak -t ${i}.bam -c input.bam \
+    macs3 callpeak -t ${i}.bam -c input.bam \
         -f BAM -g 2.701e9 -n ${i} \
         --nomodel --shift 0 --extsize $FRAGLEN \
         --keep-dup all -B --SPMR -p 1e-2
@@ -94,7 +94,7 @@ idr --samples rep1.sorted rep2.sorted \
 ```bash
 # Per-replicate broad peaks
 for i in rep1 rep2 rep3; do
-    macs2 callpeak -t ${i}.bam -c input.bam \
+    macs3 callpeak -t ${i}.bam -c input.bam \
         -f BAM -g 2.701e9 -n ${i} \
         --broad --broad-cutoff 0.1 \
         --nomodel --shift 0 --extsize $FRAGLEN \

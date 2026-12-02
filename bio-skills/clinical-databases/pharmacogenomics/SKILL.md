@@ -1,12 +1,12 @@
 ---
 name: clinical-databases-pharmacogenomics
-description: Research and evidence review only, never an individual dose or treatment change. Queries PharmGKB / CPIC / DPWG for drug-gene evidence; calls CYP2D6/CYP2C9/CYP2C19/DPYD/TPMT/NUDT15/UGT1A1/SLCO1B1 star alleles and phenotype groups with PharmCAT, Cyrius (CYP2D6 structural variants), Aldy, Stargazer; applies CPIC activity-score translation that fails closed (unknown or untyped alleles are indeterminate). Use when reviewing pharmacogenomic evidence, comparing CPIC vs DPWG guidance, studying star-allele calling in research cohorts, or reviewing HLA risk-allele and compound TPMT+NUDT15 thiopurine literature. A real person's genotype (a diplotype, carried rsIDs, a VCF, BAM or direct-to-consumer file, or caller output for a sample) belongs only in a chat on a private model.
+description: Research and evidence review only, never an individual dose or treatment change. Queries ClinPGx (formerly PharmGKB) / CPIC / DPWG for drug-gene evidence; calls CYP2D6/CYP2C9/CYP2C19/DPYD/TPMT/NUDT15/UGT1A1/SLCO1B1 star alleles and phenotype groups with PharmCAT, Cyrius (CYP2D6 structural variants), Aldy, Stargazer; applies CPIC activity-score translation that fails closed (unknown or untyped alleles are indeterminate). Use when reviewing pharmacogenomic evidence, comparing CPIC vs DPWG guidance, studying star-allele calling in research cohorts, or reviewing HLA risk-allele and compound TPMT+NUDT15 thiopurine literature. A real person's genotype (a diplotype, carried rsIDs, a VCF, BAM or direct-to-consumer file, or caller output for a sample) belongs only in a chat on a private model.
 license: MIT
 tool_type: mixed
 primary_tool: PharmCAT
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "adapted"
   credit: "Adapted from bioSkills by GPTomics (MIT)."
@@ -31,7 +31,7 @@ If code throws ImportError, AttributeError, or TypeError, introspect the install
 
 - Nothing in this skill, its code or its examples is dosing advice. Do not use its output to start, stop, switch or change the dose of any drug for a real person. Prescribing decisions belong to a clinician working from the current CPIC or DPWG guideline text and a validated clinical test report.
 - The code **fails closed**. An allele that is not in a table, a malformed diplotype, an uncounted copy number, an unphased pair that changes the score, or a gene whose variants were not all called gives `Indeterminate`, never a "normal" guess. An empty result is not a finding: "no variant listed" is not "normal", and "no match" is not "safe".
-- A real person's genotype (a diplotype, carried rsIDs, a VCF, BAM or direct-to-consumer file, or caller output for a sample) belongs only in a chat on a private model. The PharmGKB and CPIC lookups here send only public gene symbols.
+- A real person's genotype (a diplotype, carried rsIDs, a VCF, BAM or direct-to-consumer file, or caller output for a sample) belongs only in a chat on a private model. The ClinPGx and CPIC lookups here send only public gene symbols. For routine live lookups (gene, drug-gene annotations, guideline records) install the Public Bio Databases extension (`unifiedpublicdatabaselookupagent`) from the Biorouter marketplace, which reaches ClinPGx for you; the code below is for scripts and teaching.
 - The tables are a selection of the guideline, copied for illustration. Check every value against the current CPIC and PharmVar release before relying on it in a paper.
 
 - CLI (recommended): `pharmcat -vcf input.vcf.gz -o pharmcat_out`; CPIC-recommended, single-tool reporting
@@ -39,9 +39,9 @@ If code throws ImportError, AttributeError, or TypeError, introspect the install
 - CLI (multi-gene CN-aware): `aldy genotype -p illumina sample.bam`; alternative
 - CLI (long-read 8-field): PacBio HiFi `starphase`; transplant-grade including HLA
 - R (SNP-array): HIBAG for HLA-B*57:01/B*15:02/B*58:01/A*31:01 imputation
-- API: `requests.get('https://api.pharmgkb.org/v1/data/clinicalAnnotation', ...)`
+- API: `requests.get('https://api.clinpgx.org/v1/data/clinicalAnnotation', ...)` (PharmGKB was renamed ClinPGx; `api.pharmgkb.org` is the former host and no longer connects)
 
-## Governance: CPIC vs DPWG vs PharmGKB vs FDA
+## Governance: CPIC vs DPWG vs ClinPGx vs FDA
 
 These four authorities are routinely conflated. They differ in scope, scale, and recommendations:
 
@@ -49,7 +49,7 @@ These four authorities are routinely conflated. They differ in scope, scale, and
 |-----------|-------|--------|---------|
 | **CPIC** (US Clinical Pharmacogenetics Implementation Consortium) | Once a result is available, what to prescribe | Level A/B/C/D gene-drug pair + strength of recommendation per phenotype + evidence quality | ~26 guidelines, ~25 genes, 100+ drugs as of 2026 |
 | **DPWG** (Dutch Pharmacogenetics Working Group) | Whether to test AND what to prescribe | 5-pt (0-4) evidence + 7-pt (AA-F) clinical-relevance scale | G-Standaard (Dutch EHR-integrated); RCT-validated via PREPARE |
-| **PharmGKB clinical annotation levels** | Evidence cataloguing | 1A/1B/2A/2B/3/4 | 1A = guideline OR medical-society OR PGRN/eMERGE implementation; NOT pure evidence |
+| **ClinPGx (formerly PharmGKB) clinical annotation levels** | Evidence cataloguing | 1A/1B/2A/2B/3/4 | 1A = guideline OR medical-society OR PGRN/eMERGE implementation; NOT pure evidence |
 | **FDA Table of Pharmacogenomic Biomarkers** | Drug label info | ~300 drugs (informational) | NOT an actionability list; many entries are dosing-suggestion-only |
 | **FDA Table of Pharmacogenetic Associations** | Actionable subset | Closer to CPIC | Compare head-to-head with CPIC |
 
@@ -60,7 +60,7 @@ These four authorities are routinely conflated. They differ in scope, scale, and
 
 **Common PGx-evidence critiques:** (1) EUR over-representation in discovery cohorts; (2) most PGx RCTs are open-label / prescriber-unblinded; (3) publication bias in antiseizure PGx may overstate effects ~2x; (4) subjective composite endpoints.
 
-## PharmGKB Clinical Annotation Levels: What 1A Actually Means
+## ClinPGx Clinical Annotation Levels: What 1A Actually Means
 
 | Level | Requirement |
 |-------|-------------|
@@ -269,7 +269,7 @@ java -jar pharmcat.jar \
 
 **Goal:** Convert a diplotype or a DPYD allele pair to an activity score and a CPIC phenotype group for research, with no default to "normal".
 
-**Approach:** Look up per-allele values; handle copy-number duplications only when the copy number is counted; take CYP2C19 from the pair of allele functions (a sum misgroups \*2/\*17); take DPYD from the two alleles with phase stated. Anything not covered returns `Indeterminate` with a reason. The same code, with unit tests that need no network, is in `examples/pharmgkb_query.py` and `examples/test_pgx_fail_closed.py` (run `python3 -I <skill folder>/examples/test_pgx_fail_closed.py`).
+**Approach:** Look up per-allele values; handle copy-number duplications only when the copy number is counted; take CYP2C19 from the pair of allele functions (a sum misgroups \*2/\*17); take DPYD from the two alleles with phase stated. Anything not covered returns `Indeterminate` with a reason. The same code, with unit tests that need no network, is in `examples/clinpgx_query.py` and `examples/test_pgx_fail_closed.py` (run `python3 -I <skill folder>/examples/test_pgx_fail_closed.py`).
 
 ```python
 import re
@@ -469,25 +469,27 @@ Worked checks (all return the stated group; invented genotypes):
 - `cyp2c19_phenotype('*2/*17')` is Intermediate, not Normal; `cyp2c19_phenotype('*1/*99')` is Indeterminate.
 - `dpyd_activity(['c.1905+1G>A'], [], all_table_variants_called=True)` is AS 1.0, Intermediate (a heterozygous \*2A is not 0); `dpyd_activity([], [])` is Indeterminate, not "Avoid" and not "Normal".
 
-## PharmGKB API for Drug-Gene Pair Lookup
+## ClinPGx API for Drug-Gene Pair Lookup
+
+PharmGKB was renamed ClinPGx, and its API host moved from `api.pharmgkb.org` to `api.clinpgx.org` (version path `/v1`). Guideline records are served by `data/guidelineAnnotation`, not `data/guideline`. Only a public gene symbol is sent. The Public Bio Databases extension reaches the same service without any code.
 
 ```python
 import requests
 
-PHARMGKB = 'https://api.pharmgkb.org/v1'
+CLINPGX = 'https://api.clinpgx.org/v1'
 
 
 def clinical_annotation(gene_symbol):
-    '''Query PharmGKB clinical annotations by gene.'''
-    r = requests.get(f'{PHARMGKB}/data/clinicalAnnotation',
+    '''Query ClinPGx clinical annotations by gene.'''
+    r = requests.get(f'{CLINPGX}/data/clinicalAnnotation',
                      params={'view': 'base', 'location.genes.symbol': gene_symbol},
                      timeout=30)
     return r.json().get('data', [])
 
 
 def cpic_guideline(gene_symbol):
-    '''Query CPIC guidelines via PharmGKB.'''
-    r = requests.get(f'{PHARMGKB}/data/guideline',
+    '''Query CPIC guideline annotations via ClinPGx.'''
+    r = requests.get(f'{CLINPGX}/data/guidelineAnnotation',
                      params={'view': 'base', 'relatedGenes.symbol': gene_symbol, 'source': 'CPIC'},
                      timeout=30)
     return r.json().get('data', [])

@@ -1,12 +1,12 @@
 ---
 name: temporal-genomics-circadian-rhythms
-description: Tests and estimates rhythmicity at a PRE-SPECIFIED period (canonically 24h) in time-series omics using cosinor regression (CosinorPy), JTK_CYCLE/ARSER/Lomb-Scargle meta-analysis (MetaCycle meta2d), and non-parametric tests for asymmetric waveforms (RAIN, DiscoRhythm); estimates phase (acrophase), amplitude, and MESOR, and controls FDR with an effect-size (rAMP) filter against over-detection. Use when testing for 24-hour or other known-period oscillations in a single condition (circadian, feeding-fasting, or light-dark experiments) and estimating their phase/amplitude. Not for unknown-period discovery (see temporal-genomics/periodicity-detection) or comparing rhythms between conditions (see temporal-genomics/differential-rhythmicity).
+description: Tests and estimates rhythmicity at a PRE-SPECIFIED period (canonically 24h) in time-series omics using cosinor harmonic regression (statsmodels or R; CosinorPy optional), JTK_CYCLE/ARSER/Lomb-Scargle meta-analysis (MetaCycle meta2d), and non-parametric tests for asymmetric waveforms (RAIN, DiscoRhythm); estimates phase (acrophase), amplitude, and MESOR, and controls FDR with an effect-size (rAMP) filter against over-detection. Use when testing for 24-hour or other known-period oscillations in a single condition (circadian, feeding-fasting, or light-dark experiments) and estimating their phase/amplitude. Not for unknown-period discovery (see temporal-genomics/periodicity-detection) or comparing rhythms between conditions (see temporal-genomics/differential-rhythmicity).
 license: Apache-2.0 AND MIT
 tool_type: mixed
-primary_tool: CosinorPy
+primary_tool: statsmodels
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -15,7 +15,7 @@ metadata:
 
 ## Version Compatibility
 
-Reference examples tested with: CosinorPy 3.1 (requires numpy<2.0 - v3.1 calls the removed `np.round_`), pandas 2.2+, statsmodels 0.14+, MetaCycle 1.2+, RAIN 1.x (Bioconductor), DiscoRhythm 1.x (Bioconductor).
+Reference examples tested with: statsmodels 0.14+, pandas 2.2+, numpy 1.26+ (numpy 2 works for the default path), optional CosinorPy 3.1 (separate environment, requires numpy<2.0 - v3.1 calls the removed `np.round_`), MetaCycle 1.2+, RAIN 1.x (Bioconductor), DiscoRhythm 1.x (Bioconductor).
 
 Before using code patterns, verify installed versions match. If versions differ:
 - Python: `pip show <package>` then `help(module.function)` to check signatures
@@ -24,7 +24,7 @@ Before using code patterns, verify installed versions match. If versions differ:
 If code throws ImportError, AttributeError, or TypeError, introspect the installed
 package and adapt the example to match the actual API rather than retrying.
 
-CosinorPy 3.1 imports as `from CosinorPy import cosinor, cosinor1, file_parser` (capitalized package, lowercase submodules); older 0.x/1.x releases used the lowercase `cosinorpy` package name.
+If you use the optional CosinorPy, 3.1 imports as `from CosinorPy import cosinor, cosinor1, file_parser` (capitalized package, lowercase submodules); older 0.x/1.x releases used the lowercase `cosinorpy` package name.
 
 # Known-Period Rhythm Testing
 
@@ -64,79 +64,90 @@ For between-condition comparison, see temporal-genomics/differential-rhythmicity
 - >=2-3 biological replicates/timepoint. Single-replicate designs cripple FDR calibration (no within-timepoint variance; empirical-null/bootstrap corrections cannot work). Replication in TIME and AT a timepoint buy different things - do not trade all of one for the other.
 - Harvest-ORDER confound (the silent killer): collecting/extracting/sequencing timepoints in temporal order aliases any drift (reagent lots, RIN, lane position) PERFECTLY onto ZT and manufactures spurious 24h rhythms. No rhythmicity test detects this. Fix by DESIGN: randomize processing order, balance replicates across batches, model batch as a covariate (trivial in a limma/DESeq2 design). It cannot be repaired analytically because batch and the rhythm are the same axis.
 
-## CosinorPy (Python)
+## Cosinor by harmonic regression (Python, statsmodels; the default)
 
 **Goal:** Test each feature for rhythmicity at a known period and estimate amplitude, relative amplitude, acrophase, and MESOR with FDR control.
 
-**Approach:** Fit cosine curves per feature with `fit_group` (batch), use its built-in BH `q` column (or recompute BH over a chosen correction set), then filter on both q and relative amplitude.
+**Approach:** Fit cosine curves per feature with ordinary least squares on a `cos`/`sin` basis (statsmodels), test all harmonic coefficients jointly with an F-test, adjust the p-values with Benjamini-Hochberg, then filter on both q and relative amplitude. This default needs only numpy, pandas and statsmodels, works with numpy 2, and stays inside one ordinary environment. R users can do the same with `lm()` and `anova()` on the same basis, or use `cosinor2` or MetaCycle (below). CosinorPy is an optional extra (last subsection), not the default.
 
 ### Single- and multi-component fit
 
-Fits `y = M + A*cos(2*pi*t/T + phi)` where M = MESOR (rhythm-adjusted midline, NOT the arithmetic mean unless sampling is balanced), A = amplitude, phi = acrophase stored as `atan2(-gamma, beta)` (usually negative).
-
-```python
-from CosinorPy import cosinor, cosinor1, file_parser
-
-df = file_parser.read_csv('expression_timecourse.csv')  # long format: columns x (time), y (value), test (feature id)
-
-# Single-component (sinusoidal). period=24: standard circadian period in hours.
-# fit_me returns a 5-tuple: (results, statistics, rhythm_params, X_test, Y_fit_test).
-single = cosinor.fit_me(df[df['test'] == 'Arntl']['x'].values,
-                        df[df['test'] == 'Arntl']['y'].values,
-                        period=24, n_components=1)
-
-# Multi-component adds harmonics for non-sinusoidal shape; add ONLY with dense sampling + a biological reason.
-# fit_me takes a SINGLE n_components (an int); n_components=2 adds one 12h harmonic to the 24h fundamental.
-two_comp = cosinor.fit_me(df[df['test'] == 'Dbp']['x'].values,
-                          df[df['test'] == 'Dbp']['y'].values,
-                          period=24, n_components=2)
-
-# To let CosinorPy PICK the harmonic order by information criterion, fit a range with fit_group over a
-# candidate list, then select per feature with get_best_models (do not pass a list to fit_me).
-group_multi = cosinor.fit_group(df, period=24, n_components=[1, 2, 3], plot=False)
-best_models = cosinor.get_best_models(df, group_multi, n_components=[1, 2, 3])
-```
-
-### Batch analysis with built-in q-values
-
-**Goal:** Score every feature genome-wide and keep confident, high-amplitude oscillators.
-
-**Approach:** `fit_group` returns per-feature statistics INCLUDING a BH-adjusted `q` column; add an rAMP effect-size filter on top of q.
+Fits `y = M + A*cos(2*pi*t/T + phi)` where M = MESOR (rhythm-adjusted midline, NOT the arithmetic mean unless sampling is balanced), A = amplitude, phi = acrophase `atan2(-gamma, beta)` for `y = M + beta*cos(2*pi*t/T) + gamma*sin(2*pi*t/T)` (usually negative; the sign convention of CosinorPy and of most cosinor papers).
 
 ```python
 import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+def fit_cosinor(t, y, period=24.0, n_components=1):
+    t = np.asarray(t, dtype=float)
+    cols = {}
+    for k in range(1, n_components + 1):          # n_components=2 adds a 12h harmonic to the 24h fundamental
+        cols[f'cos{k}'] = np.cos(2 * np.pi * k * t / period)
+        cols[f'sin{k}'] = np.sin(2 * np.pi * k * t / period)
+    X = sm.add_constant(pd.DataFrame(cols), has_constant='add')
+    fit = sm.OLS(np.asarray(y, dtype=float), X).fit()
+    p = float(fit.f_test(', '.join(f'{c} = 0' for c in cols)).pvalue)   # joint zero-amplitude test
+    b, g = fit.params['cos1'], fit.params['sin1']
+    return {'mesor': fit.params['const'], 'amplitude': float(np.hypot(b, g)),
+            'acrophase': float(np.arctan2(-g, b)), 'p': p, 'fit': fit}
+
+# df is long format: columns x (time in hours), y (value), test (feature id). period=24: standard circadian period.
+d = df[df['test'] == 'Arntl']
+single = fit_cosinor(d['x'], d['y'], period=24, n_components=1)
+
+# Multi-component adds harmonics for non-sinusoidal shape; add ONLY with dense sampling + a biological reason.
+# Choose the order by AIC/BIC (single['fit'].aic) rather than by eye.
+two_comp = fit_cosinor(d['x'], d['y'], period=24, n_components=2)
+```
+
+`examples/cosinor_analysis.py` is the runnable version of this section, on invented data.
+
+### Batch analysis with q-values
+
+**Goal:** Score every feature genome-wide and keep confident, high-amplitude oscillators.
+
+**Approach:** Loop the fit over features, adjust the p-values with BH across the chosen correction set, and add an rAMP effect-size filter on top of q.
+
+```python
 from statsmodels.stats.multitest import multipletests
 
-# fit_group returns columns: test, period, n_components, p, q, p_reject, q_reject, RSS, R2, R2_adj,
-# log-likelihood, amplitude, acrophase, mesor, peaks, heights, troughs, heights2, ME, resid_SE.
-results = cosinor.fit_group(df, period=24, n_components=1, plot=False)
-
-# 'q' is already BH-adjusted across the fitted group. Recompute BH only if the correction SET should differ
-# (e.g. exclude non-expressed features first). Default multipletests method is Holm-Sidak, so pass fdr_bh explicitly.
+results = pd.DataFrame([{**{k: v for k, v in fit_cosinor(g['x'], g['y']).items() if k != 'fit'}, 'test': name}
+                        for name, g in df.groupby('test', sort=False)])
+# multipletests defaults to Holm-Sidak, so pass fdr_bh explicitly. Filter to expressed features BEFORE this
+# step if the correction set should exclude non-expressed ones.
 valid = results['p'].notna()
-results.loc[valid, 'q_bh'] = multipletests(results.loc[valid, 'p'], method='fdr_bh')[1]
+results.loc[valid, 'q'] = multipletests(results.loc[valid, 'p'], method='fdr_bh')[1]
 
 # rAMP = amplitude / MESOR normalizes out expression level so calls are comparable across features.
 # rAMP > 0.1 (>=10% of baseline) is a conventional biological-relevance floor - sweep it, do not treat as law.
+# Use it on a positive, linear-scale MESOR; on log-scale data use peak-to-trough fold change instead.
 results['rAMP'] = results['amplitude'] / results['mesor']
 rhythmic = results[(results['q'] < 0.05) & (results['rAMP'] > 0.1)]
 ```
 
 ### Population-mean cosinor (replicated / multi-subject)
 
-**Goal:** Get group-level amplitude/phase with CIs that propagate BETWEEN-subject variance, instead of pseudoreplicating.
+**Goal:** Get group-level amplitude/phase that propagates BETWEEN-subject variance, instead of pseudoreplicating.
 
-**Approach:** Fit one cosinor per subject and combine the estimates - pooling all subjects' points into one fit understates uncertainty.
-
-```python
-# cosinor1.population_fit_cosinor returns a DICT with keys: test, names, values, means, confint (nested amp/acr/mesor CIs),
-# p_value, p_amp, p_acr, p_mesor (all underscore; e.g. pop['confint']['amp'], pop['p_amp']).
-pop = cosinor1.population_fit_cosinor(subject_df, period=24, plot_on=False)
-# cosinor1.population_fit_group(df, period=24) batches this across groups; cosinor1.population_test_cosinor_pairs
-# compares two populations' rhythms (a differential-rhythmicity test on replicated data).
-```
+**Approach:** Fit one cosinor per subject, then test the mean `cos`/`sin` coefficients across subjects (a Hotelling T-squared test against zero amplitude) - pooling all subjects' points into one fit understates uncertainty. The worked version is in `examples/cosinor_analysis.py`. Use many more than three subjects in real work: the test has k = 2 coefficients and n - 2 degrees of freedom.
 
 Convert acrophase to peak-hour with `peak_h = (-acrophase) * T / (2*pi) % T`; sanity-check against a known clock gene (mouse liver Arntl/Bmal1 peaks ~CT22-0, Nr1d1 ~CT4-6, Dbp ~CT8-10).
+
+### Optional: CosinorPy, in its own environment
+
+CosinorPy adds automatic harmonic-order selection, built-in plots and population-mean helpers (`cosinor1.population_fit_cosinor`). Version 3.1 calls the removed `np.round_`, so it needs numpy<2.0. Install it in a separate environment (for example `python -m venv cosinorpy-env`), never into the main analysis environment, so it cannot hold back numpy for everything else. Its output uses the same acrophase convention as above.
+
+```python
+# in the separate CosinorPy environment (numpy<2.0)
+from CosinorPy import cosinor, cosinor1, file_parser
+df = file_parser.read_csv('expression_timecourse.csv')   # long format: x (time), y (value), test (feature id)
+single = cosinor.fit_me(df[df['test'] == 'Arntl']['x'].values, df[df['test'] == 'Arntl']['y'].values,
+                        period=24, n_components=1)        # 5-tuple: results, statistics, rhythm_params, X_test, Y_fit_test
+group_multi = cosinor.fit_group(df, period=24, n_components=[1, 2, 3], plot=False)   # includes a BH 'q' column
+best_models = cosinor.get_best_models(df, group_multi, n_components=[1, 2, 3])       # pick harmonic order by information criterion
+pop = cosinor1.population_fit_cosinor(subject_df, period=24, plot_on=False)         # dict: confint, p_amp, p_acr, p_mesor
+```
 
 ## MetaCycle meta2d (R)
 
@@ -198,13 +209,13 @@ Comparing rhythms BETWEEN conditions (differential rhythmicity: gain/loss/phase-
 | Calling reduced BULK amplitude "arrhythmic" | Ensemble amplitude damps from cell DESYNCHRONY too; report "reduced ensemble amplitude" and use single-cell or imaging assays to separate loss-of-rhythm vs loss-of-synchrony |
 | Claiming an "endogenous circadian rhythm" from LD data | LD rhythms can be light/feeding-DRIVEN (masking); endogeneity requires free-running (DD/constant) conditions. Diurnal != circadian. Use ZT for entrained, CT for free-running |
 | Claiming a rhythm is "clock-CONTROLLED" from wild-type data alone | Persistence in DD proves endogeneity, not clock control; genetic dependence needs a clock-gene perturbation (compare WT vs clock-mutant, see temporal-genomics/differential-rhythmicity) |
-| Mixing phase units/conventions (radians vs hours, +phi vs -phi, ZT vs CT) | State the convention; convert CosinorPy acrophase via `peak_h = (-acrophase)*T/(2*pi) % T`; sanity-check against a known clock gene's phase |
+| Mixing phase units/conventions (radians vs hours, +phi vs -phi, ZT vs CT) | State the convention; convert acrophase (CosinorPy and the statsmodels recipe above share the sign convention) via `peak_h = (-acrophase)*T/(2*pi) % T`; sanity-check against a known clock gene's phase |
 | Ranking features by RAW amplitude across the genome | Raw amplitude scales with expression and normalization; use relative amplitude (AMP/MESOR) or peak-to-trough fold-change for cross-feature comparison and the amplitude filter |
 | Reporting significant rhythms with NO effect-size filter | Significance alone over-detects (Laloum 2020); add an rAMP/fold-change cutoff and report the amplitude DISTRIBUTION of the hit list, not just the count |
 | Trusting phase/amplitude POINT estimates for near-threshold features | Estimation is unreliable where detection is marginal; interpret parameters only for confidently rhythmic features |
 | Overfitting with `n_components=3` on 6-8 points/cycle | Harmonics cost 2 df each; use AIC/BIC or automatic model selection; add harmonics only with dense sampling and a biological reason |
 | Harvest-order drift confounded with ZT | Randomize PROCESSING order, balance replicates across batches, model batch as a covariate; no rhythmicity test detects this |
-| Feeding replicates to cosinor as one pooled single-fit | Use population-mean cosinor (subject = replication unit) so between-subject variance enters the CI and the test |
+| Feeding replicates to cosinor as one pooled single-fit | Use population-mean cosinor (subject = replication unit; per-subject fits, then a test across subjects) so between-subject variance enters the CI and the test |
 
 ## The over-detection controversy (state it as live)
 

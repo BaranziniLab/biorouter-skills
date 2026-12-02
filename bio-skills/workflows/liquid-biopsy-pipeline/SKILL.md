@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of liquid-biopsy/liquid-biopsy-cfdna
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   status: "superseded_by:liquid-biopsy/liquid-biopsy-cfdna-pipeline"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

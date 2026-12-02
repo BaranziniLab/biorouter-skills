@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: scanpy
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -24,7 +24,7 @@ Before using code patterns, verify installed versions match. If versions differ:
 If code throws ImportError, AttributeError, or TypeError, introspect the installed
 package and adapt the example to match the actual API rather than retrying.
 
-Notes specific to this skill: arcsinh cofactor for IMC single-cell means is ~1, not the suspension-CyTOF 5 -- do not hard-code 5. Astir assigns a per-cell probability and routes below-threshold cells (default 0.7) to "Unknown" rather than forcing a call. CellSighter consumes raw multi-channel image crops + masks (not a mean matrix). FlowSOM consensus metaclustering can override `set.seed()` via ConsensusClusterPlus.
+Notes specific to this skill: the arcsinh cofactor for IMC single-cell means starts near 1 (integer ion counts), not the suspension-CyTOF 5, and is then tuned per dataset and reported; other platforms have their own defaults (see spatial-proteomics) -- do not hard-code any value. Astir assigns a per-cell probability and routes below-threshold cells (default 0.7) to "Unknown" rather than forcing a call. CellSighter consumes raw multi-channel image crops + masks (not a mean matrix). FlowSOM consensus metaclustering can override `set.seed()` via ConsensusClusterPlus.
 
 # Cell Phenotyping for IMC
 
@@ -61,7 +61,7 @@ In suspension CyTOF each event is one physically isolated cell; in imaging, ever
 
 **Goal:** Build the single-cell matrix on the correct count scale.
 
-**Approach:** Arcsinh with cofactor ~1 for IMC means (not 5), and keep raw counts available. Treat zeros as genuine low ion counts plus Poisson noise, not technical dropout -- scRNA-style imputation hallucinates expression.
+**Approach:** Arcsinh with a starting cofactor of ~1 for IMC means (platform default, not the CyTOF 5), tuned per dataset and reported, and keep raw counts available. Treat zeros as genuine low ion counts plus Poisson noise, not technical dropout -- scRNA-style imputation hallucinates expression.
 
 ```python
 import scanpy as sc
@@ -70,7 +70,7 @@ import numpy as np
 
 adata = ad.read_h5ad('imc_segmented.h5ad')
 adata.layers['counts'] = adata.X.copy()
-adata.X = np.arcsinh(adata.X / 1.0)   # cofactor ~1 for IMC single-cell means, not 5
+adata.X = np.arcsinh(adata.X / 1.0)   # starting cofactor ~1 for IMC single-cell means; tune per dataset and report it
 ```
 
 ## Marker-Based Classification with Astir
@@ -138,7 +138,7 @@ suspect = adata.obs['cell_type'] == 'CD3+CD20+?'
 
 | Threshold | Source | Rationale |
 |-----------|--------|-----------|
-| arcsinh cofactor ~1 (IMC means) | Hunter 2024 *Cytometry A* 105:36 | preserves positive/negative separation; 5 over-compresses |
+| arcsinh cofactor ~1 start (IMC means; tune per dataset) | Hunter 2024 *Cytometry A* 105:36 | preserves positive/negative separation; 5 over-compresses IMC means |
 | Astir assignment threshold 0.7 (package default) | Geuenich 2021 *Cell Syst* 12:1173 | principled abstention; the Unknown rate is a QC metric |
 | ~40 markers, no redundancy | panel design | one channel can decide a fate -- verify the load-bearing channel per type |
 | CellSighter labels NOT from clustering | Amitay 2023 *Nat Commun* 14:4302 | clustering-derived labels re-import the double-positive artifact |

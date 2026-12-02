@@ -24,7 +24,7 @@ pip install aldy
 # R: install.packages('HIBAG')
 # Download ancestry-matched reference panel from https://hibag.s3.amazonaws.com/
 
-# PharmGKB API
+# ClinPGx API (formerly PharmGKB; https://api.clinpgx.org/v1)
 pip install requests pandas
 ```
 

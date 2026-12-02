@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: macs3
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -25,9 +25,9 @@ Before running, verify versions: `<tool> --version` and `<tool> --help` to confi
 
 **"Identify protein-DNA binding sites from ChIP-seq alignments"** -> Detect statistically enriched genomic regions by comparing IP signal to input control (or genomic background), with peak shape (narrow/broad) determined by target biology (TF vs histone mark).
 
-- CLI (ENCODE TF default): `macs2 callpeak -t chip.bam -c input.bam -f BAM -g hs -n sample --keep-dup all -p 1e-2`
-- CLI (ENCODE histone default): same with `--broad --broad-cutoff 0.1` for H3K27me3, H3K9me3, H3K36me3
-- CLI (alternative): `macs3 callpeak ...` (API-identical, active development), HOMER `findPeaks tags/ -style histone -i input_tags/`, SPP via phantompeakqualtools wrapper
+- CLI (TF, ENCODE-style parameters): `macs3 callpeak -t chip.bam -c input.bam -f BAM -g hs -n sample --keep-dup all -p 1e-2`
+- CLI (histone): same with `--broad --broad-cutoff 0.1` for H3K27me3, H3K9me3, H3K36me3
+- CLI (reproducing an ENCODE-processed set exactly): the same commands with `macs2 callpeak` (API-identical to `macs3 callpeak`; MACS2 receives only bug fixes). Other callers: HOMER `findPeaks tags/ -style histone -i input_tags/`, SPP via phantompeakqualtools wrapper
 
 ENCODE TF pipeline still uses **SPP for peak ranking + IDR**, with MACS2 producing the signal tracks. Histone pipeline uses **MACS2 + naive overlap** (IDR is too conservative for histone signal dynamic range). MACS3 is the actively maintained successor; MACS2 receives only bug fixes.
 
@@ -111,7 +111,7 @@ Always interpret peaks at rRNA loci, tRNA clusters, replication-dependent histon
 
 ```bash
 # Per-replicate (loose) — IDR tightens downstream
-macs2 callpeak -t rep1.tagAlign.gz -c input.tagAlign.gz \
+macs3 callpeak -t rep1.tagAlign.gz -c input.tagAlign.gz \
     -f BED -g hs -n rep1 \
     --nomodel --shift 0 --extsize {fraglen_from_xcor} \
     --keep-dup all -B --SPMR -p 1e-2
@@ -124,7 +124,7 @@ macs2 callpeak -t rep1.tagAlign.gz -c input.tagAlign.gz \
 
 ```bash
 # Broad marks: H3K27me3, H3K9me3, H3K36me3
-macs2 callpeak -t rep1.tagAlign.gz -c input.tagAlign.gz \
+macs3 callpeak -t rep1.tagAlign.gz -c input.tagAlign.gz \
     -f BED -g hs -n rep1 \
     --broad --broad-cutoff 0.1 \
     --nomodel --shift 0 --extsize {fraglen} \

@@ -49,7 +49,7 @@ No API key required. Respect `Retry-After` on 429.
 ## What the Agent Will Do
 
 1. Always resolve gene symbol to Ensembl Gene ID at pipeline start; use IDs downstream.
-2. Pin to an archive endpoint (`e110`, `e111`, etc.) for any reproducible analysis.
+2. Pin to an archive endpoint (`e110`, `e115`, etc.) for any reproducible analysis. The `eNNN` host redirects to a month-named host (`e110` to `jul2023.rest.ensembl.org`), so follow redirects.
 3. Respect 15 req/sec rate limit; sleep 0.07s between calls; handle 429 with Retry-After.
 4. For >5,000 queries, recommend BioMart bulk export (separate skill).
 5. For >1,000 variant annotations, recommend local VEP install.

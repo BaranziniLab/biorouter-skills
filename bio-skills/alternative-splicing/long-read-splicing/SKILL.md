@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: FLAIR
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -16,7 +16,7 @@ metadata:
 
 ## Version Compatibility
 
-Reference examples tested with: FLAIR 2.0+, IsoQuant 3.5+, Bambu 3.4+, SQANTI3 5.4+, minimap2 2.26+, samtools 1.19+, rMATS-long 0.2+, IsoSeq3 4.0+
+Reference examples tested with: FLAIR 2.0+, IsoQuant 3.5+, Bambu 3.4+, SQANTI3 5.4+, minimap2 2.26+, samtools 1.19+, rMATS-long 0.2+, Iso-Seq (`isoseq` binary) 4.0+
 
 Before using code patterns, verify installed versions match. If versions differ:
 - Python: `pip show <package>` then `help(module.function)` to check signatures
@@ -261,7 +261,7 @@ skera split \
     mas12_primers.fasta \
     demuxed.bam
 
-# Then proceed with lima -> isoseq3 refine -> isoseq3 cluster pipeline
+# Then proceed with lima -> isoseq refine -> isoseq cluster2 pipeline (the binary was renamed isoseq3 -> isoseq in v4)
 # For barcode rescue from FLAMES:
 match_cell_barcode \
     --bam demuxed.bam \
@@ -353,8 +353,8 @@ Pre-R10 ONT (R9.4.1) had ~85-90% junction concordance and is no longer recommend
 ## Common Pitfalls
 
 - **Ignoring reference annotation completeness** — SQANTI3 NNC categorization differs by GENCODE version; report version with results.
-- **Not running isoseq3 refine** — concatemers and polyA artifacts inflate isoform counts.
-- **Confusing FLAIR's 'collapse' with 'cluster'** — collapse merges similar isoforms post-alignment; cluster (in isoseq3) merges raw reads pre-alignment.
+- **Not running `isoseq refine`** (`isoseq3` before v4) - concatemers and polyA artifacts inflate isoform counts.
+- **Confusing FLAIR's 'collapse' with 'cluster'** - collapse merges similar isoforms post-alignment; cluster (`isoseq cluster2`) merges raw reads pre-alignment.
 - **Treating ONT R9.x splice calls as reliable** — pre-R10.4.1 error patterns generate false novel junctions.
 - **Skipping CAGE / polyA validation in SQANTI3** — TSS / TTS hallucination is common in long-read isoforms.
 - **DTU on too few replicates** — long-read is expensive; n=2 vs n=2 is common but underpowered.

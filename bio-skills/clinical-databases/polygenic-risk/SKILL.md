@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of population-genetics/population-ge
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   status: "superseded_by:population-genetics/population-genetics-polygenic-risk"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

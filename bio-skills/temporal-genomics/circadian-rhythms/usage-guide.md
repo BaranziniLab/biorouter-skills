@@ -2,15 +2,15 @@
 
 ## Overview
 
-Tests and estimates rhythmicity at a PRE-SPECIFIED period (canonically 24h) in a single condition of time-series omics. This is known-period TESTING (the period is fixed, then rhythmicity, phase, amplitude, and MESOR are tested/estimated at it), which is categorically different from unknown-period DISCOVERY (finding the period; see temporal-genomics/periodicity-detection) and from comparing rhythms BETWEEN conditions (differential rhythmicity; see temporal-genomics/differential-rhythmicity). It fits cosinor regression (CosinorPy), runs JTK_CYCLE/ARSER/Lomb-Scargle meta-analysis (MetaCycle meta2d), and non-parametric tests for asymmetric waveforms (RAIN, DiscoRhythm). The governing rule: temporal conclusions are dominated by SAMPLING DESIGN, not the algorithm.
+Tests and estimates rhythmicity at a PRE-SPECIFIED period (canonically 24h) in a single condition of time-series omics. This is known-period TESTING (the period is fixed, then rhythmicity, phase, amplitude, and MESOR are tested/estimated at it), which is categorically different from unknown-period DISCOVERY (finding the period; see temporal-genomics/periodicity-detection) and from comparing rhythms BETWEEN conditions (differential rhythmicity; see temporal-genomics/differential-rhythmicity). It fits cosinor regression (statsmodels harmonic regression by default; CosinorPy optional), runs JTK_CYCLE/ARSER/Lomb-Scargle meta-analysis (MetaCycle meta2d), and non-parametric tests for asymmetric waveforms (RAIN, DiscoRhythm). The governing rule: temporal conclusions are dominated by SAMPLING DESIGN, not the algorithm.
 
 ## Prerequisites
 
 ### Python
 ```bash
-pip install "numpy<2.0" CosinorPy pandas statsmodels matplotlib seaborn
+pip install numpy pandas statsmodels scipy matplotlib seaborn
 ```
-CosinorPy 3.1 calls the removed `np.round_`, so it requires numpy<2.0, and it imports as `from CosinorPy import cosinor, cosinor1, file_parser` (capitalized package name).
+The default cosinor path is statsmodels harmonic regression and works with numpy 2. CosinorPy is optional and belongs in its own environment: `pip install "numpy<2.0" CosinorPy`. Version 3.1 calls the removed `np.round_`, so it requires numpy<2.0, and it imports as `from CosinorPy import cosinor, cosinor1, file_parser` (capitalized package name).
 
 ### R
 ```r
@@ -19,7 +19,7 @@ BiocManager::install(c('rain', 'DiscoRhythm'))
 ```
 
 ### Data Requirements
-- Feature x timepoint matrix (long format for CosinorPy: columns x=time, y=value, test=feature id)
+- Feature x timepoint matrix (long format: columns x=time, y=value, test=feature id)
 - At least 2 complete cycles of the target period (48h for circadian; 3 cycles is better)
 - >=6, ideally 8-12+, samples per cycle (Nyquist's 2/cycle is a floor, not a target)
 - >=2-3 biological replicates per timepoint for calibrated FDR
@@ -65,8 +65,8 @@ Tell the AI agent what to analyze:
 ## Tips
 
 - Fix the period window to the light regime: 24h for entrained (LD) data, ~22-26h for free-running (DD, where tau != 24h). A wide window turns a test into a discovery search and inflates false positives.
-- CosinorPy's fit_group already returns a BH-adjusted q column; recompute BH only to control the correction set, and pass method='fdr_bh' explicitly (the statsmodels default is Holm-Sidak).
-- Convert CosinorPy acrophase to peak hour with (-acrophase)*T/(2*pi) mod T, and sanity-check against a known clock gene (mouse liver Arntl peaks ~CT22-0, Dbp ~CT8-10).
+- Adjust the per-feature cosinor p-values with Benjamini-Hochberg over a deliberately chosen correction set, and pass method='fdr_bh' explicitly (the statsmodels default is Holm-Sidak). CosinorPy's fit_group, if you use it, already returns a BH-adjusted q column.
+- Convert acrophase (same sign convention in the statsmodels recipe and CosinorPy) to peak hour with (-acrophase)*T/(2*pi) mod T, and sanity-check against a known clock gene (mouse liver Arntl peaks ~CT22-0, Dbp ~CT8-10).
 - Relative amplitude (rAMP = amplitude/MESOR) is comparable across genes; raw amplitude scales with expression level and is not.
 - Significance is necessary but not sufficient (Laloum 2020): add an rAMP or fold-change filter and report the amplitude distribution, not just "N% of the transcriptome is rhythmic."
 - On sparse single-replicate designs, JTK p-values are quantized and anti-conservative; prefer eJTK/BooteJTK and inspect the genome-wide p-value histogram before trusting FDR.
