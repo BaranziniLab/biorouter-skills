@@ -12940,7 +12940,7 @@
       "release": {
         "tag": "skill-qualitative-thematic-analysis",
         "asset": "qualitative-thematic-analysis.zip",
-        "sha256": null
+        "sha256": "e8e7e63d2a3b650909e17683fe49239d7aaf5e59135a214ed27c0bfd80bf5fa6"
       },
       "components": null,
       "history": [
@@ -57661,7 +57661,7 @@
       "release": {
         "tag": "skill-pdf-pii-redaction",
         "asset": "pdf-pii-redaction.zip",
-        "sha256": null
+        "sha256": "a4d8a80c59dc0bbadce9ff748ad38e7b93d0dabf8dbae6e998b6495e0f9d9a4c"
       },
       "components": null,
       "history": [
@@ -60937,7 +60937,7 @@
       "release": {
         "tag": "skill-clinical-text-deidentification",
         "asset": "clinical-text-deidentification.zip",
-        "sha256": null
+        "sha256": "a94331434f9f6d6daf3093d6e2768e42aadcf65f1253c750429af6ed27852c47"
       },
       "components": null,
       "history": [
