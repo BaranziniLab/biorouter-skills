@@ -1,0 +1,13 @@
+gene,category,src_reference,src_panglao,src_cellmarker,src_cellguide,src_pubmed,src_canonical,validated_expression,reason
+ALB,hepatocyte,1,1,1,0,0,1,1,"Hepatocyte marker found in the reference ranking, PanglaoDB and CellMarker, and detected in the validation table."
+APOA1,hepatocyte,1,1,0,0,0,0,1,"Hepatocyte marker from the reference ranking and PanglaoDB, detected in the validation table."
+TTR,hepatocyte,1,0,1,0,0,0,0,"Hepatocyte marker from the reference ranking and CellMarker."
+KRT19,cholangiocyte,1,1,1,0,0,1,0,"Cholangiocyte marker from the reference ranking, PanglaoDB and CellMarker, canonical."
+SOX9,cholangiocyte,1,0,1,0,1,0,0,"Cholangiocyte marker from the reference ranking and CellMarker, supported in the literature."
+CLEC4G,endothelial,1,0,0,1,0,0,0,"Sinusoidal endothelial marker from the reference ranking and CellGuide."
+STAB2,endothelial,1,0,1,0,0,0,0,"Sinusoidal endothelial marker from the reference ranking and CellMarker."
+CD68,macrophage,1,1,0,0,0,1,0,"Macrophage marker from the reference ranking and PanglaoDB, canonical."
+MARCO,macrophage,1,0,0,1,0,0,0,"Macrophage marker from the reference ranking and CellGuide."
+PDGFRB,stellate,1,1,0,0,0,0,0,"Stellate cell marker from the reference ranking and PanglaoDB."
+COL1A1,stellate,1,1,1,0,0,1,0,"Stellate cell marker from the reference ranking, PanglaoDB and CellMarker, canonical."
+ACTA2,stellate,1,0,0,0,1,0,0,"Activated stellate cell marker from the reference ranking, supported in the literature."
