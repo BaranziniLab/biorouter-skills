@@ -6,16 +6,16 @@ tool_type: cli
 primary_tool: nf-core
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "adapted"
-  credit: "Adapted from bioSkills by GPTomics (MIT)."
+  credit: "Adapted from bioSkills by GPTomics (MIT) and 2 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
 
-Reference examples tested with: Nextflow 24.04+, nf-core/tools 3.0+, Docker 24+ or Singularity 3.8+
+Reference examples tested with: Nextflow 24.04+, nf-core/tools 3.0+, Docker 24+ or Singularity 3.8+. The runbook and pipeline cards in references/ were checked against the nf-core documentation read on 2026-12-01 (rnaseq 3.28.0, the sarek usage page of 3.12.0, atacseq 2.1.2, fetchngs); no pipeline was run, and release numbers in examples (such as 3.14.0 below) are examples only: read the current release at nf-co.re when you run, and trust the pinned release's own usage page over this file
 
 Before using code patterns, verify installed versions match. If versions differ:
 - CLI: `<tool> --version` then `<tool> --help` to confirm flags
@@ -200,6 +200,18 @@ Every nf-core run aggregates per-tool QC into a single `multiqc_report.html` und
 - Di Tommaso P, Chatzou M, Floden EW, Prieto Barja P, Palumbo E, Notredame C. 2017. Nextflow enables reproducible computational workflows. *Nat Biotechnol* 35(4):316-319.
 - Wratten L, Wilm A, Göke J. 2021. Reproducible, scalable, and shareable analysis pipelines with bioinformatics workflow managers. *Nat Methods* 18:1161-1168.
 - Grüning B, Chilton J, Köster J, et al. 2018. Practical computational reproducibility in the life sciences. *Cell Syst* 6(6):631-635.
+
+## Guided runs, pipeline cards and conduct
+
+For a person new to pipelines who wants a standard analysis, follow the gated runbook in [references/nfcore-runbook.md](references/nfcore-runbook.md): environment check, pipeline and release confirmed with the person, a test profile that must pass, a samplesheet validated against the schema, a confirmed reference, and verified outputs. It is built against these failure modes: a tumor and normal pair that runs as two normals because status was guessed from file names, a resume that drops `-r`, a cluster that fails a Docker-only check, a download-all fallback that fetches 90 GB, single-cell reads sent through bulk rnaseq, and genome keys that are not in the iGenomes catalogue (`GRCm39`, `GRCz11`).
+
+| Need | Read |
+|---|---|
+| Correct samplesheet columns, strandedness, sarek status and step, atacseq read length and output layout, valid iGenomes keys | [references/pipeline-cards.md](references/pipeline-cards.md) |
+| Preflight, local-first and offline rules, config and secret handling, resume contract, what a shared record must not contain | [references/preflight-and-conduct.md](references/preflight-and-conduct.md) |
+| Public data through fetchngs with the subset chosen first, intake questions, reference lock, run record, review-only guard | [references/public-data-and-intake.md](references/public-data-and-intake.md) |
+
+Agent conduct for every run: never pipe a remote install script into a shell, never run `sudo`, `apt`, `systemctl` or `usermod` on the person's behalf (membership of the `docker` group is root-equivalent), never edit dotfiles, confirm any deletion of `work/` or `results/`, give `-r` on every run including a resume, and run reads from people only in a Private chat with no hosted platform or cloud executor unless the person approves one. Research use only: a variant table from sarek is not a clinical report.
 
 ## Running and reviewing nf-core pipelines
 
