@@ -25,6 +25,9 @@ from pathlib import Path
 MAX_BYTES = 1024 * 1024
 SEMVER = r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?"
 DATE = r"\d{4}-\d{2}-\d{2}"
+# What a static pyproject version may look like to be shown and compared: a
+# PEP 440 style string such as 1.2, 1.2.0rc1 or 1.2.0.post1. Nothing else is printed.
+LOOSE_VERSION = r"\d+(?:\.\d+)*(?:[-._]?(?:a|b|rc|alpha|beta|c|pre|preview|post|rev|r|dev)[-._]?\d*)*(?:\+[0-9A-Za-z.]+)?"
 
 
 def read_inside(root: Path, name: str) -> str | None:
@@ -50,16 +53,23 @@ def pyproject_version(text: str) -> tuple[str | None, str]:
         project = tomllib.loads(text).get("project", {})
         if "version" in project:
             value = str(project["version"])
-            return (value, "static") if re.fullmatch(SEMVER, value) else (None, "not a semantic version")
+            if re.fullmatch(SEMVER, value):
+                return value, "static"
+            if re.fullmatch(LOOSE_VERSION, value):
+                return value, "static, not a semantic version"
+            return None, "unreadable version"
         if "version" in project.get("dynamic", []):
             return None, "dynamic (the tag is the version)"
         return None, "no version in [project]"
     except ImportError:  # older Python: a narrow text search of the [project] table
         table = re.search(r"^\[project\]\s*$(.*?)(?=^\[|\Z)", text, re.S | re.M)
         body = table.group(1) if table else ""
-        found = re.search(rf'^version\s*=\s*"({SEMVER})"\s*$', body, re.M)
+        found = re.search(rf'^version\s*=\s*"({LOOSE_VERSION})"\s*$', body, re.M)
         if found:
-            return found.group(1), "static"
+            ok = re.fullmatch(SEMVER, found.group(1))
+            return found.group(1), "static" if ok else "static, not a semantic version"
+        if re.search(r"^version\s*=", body, re.M):
+            return None, "unreadable version"
         if re.search(r"^dynamic\s*=.*\bversion\b", body, re.M):
             return None, "dynamic (the tag is the version)"
         return None, "no version in [project]"
@@ -99,6 +109,10 @@ def main(argv: list[str]) -> int:
             print(f"pyproject.toml: {value or '-'} ({note})")
             if value:
                 versions["pyproject.toml"] = value
+            if "not a semantic" in note:
+                problems.append(f"pyproject.toml: version {value} is not X.Y.Z; write it as Semantic Versioning (for example 1.2.0 or 1.2.0-rc.1) so the files can agree")
+            elif note == "unreadable version":
+                problems.append("pyproject.toml: [project] version is present but unreadable")
     except ValueError as error:
         problems.append(str(error))
 

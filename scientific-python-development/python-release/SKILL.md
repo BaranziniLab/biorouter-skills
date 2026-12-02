@@ -82,7 +82,7 @@ For a DOI, archive each release on Zenodo:
 2. Each published GitHub release is then archived and given a version DOI, and the repository gets a concept DOI that always points to the latest version.
 3. After the first archived release, add the DOI to `CITATION.cff` (`doi:` for the concept DOI, or `identifiers:` for version DOIs) and a badge to the README, in the next commit.
 
-The version and date in `CITATION.cff` must match the release. `scripts/check_release_files.py` compares the version in `pyproject.toml`, the newest dated section of `CHANGELOG.md` and `CITATION.cff` and reports a mismatch. It only reads, it prints version strings and dates that match their patterns and nothing else, and it refuses paths outside the folder you give it.
+The version and date in `CITATION.cff` must match the release. `scripts/check_release_files.py` compares the version in `pyproject.toml`, the newest dated section of `CHANGELOG.md` and `CITATION.cff` and reports a mismatch. A static `pyproject.toml` version that is not written as Semantic Versioning (for example `1.2` or `1.2.0rc1`) is reported as a problem, not skipped. It only reads, it prints version strings and dates that match their patterns and nothing else, and it refuses paths outside the folder you give it.
 
 ```bash
 python3 -I scripts/check_release_files.py path/to/project
