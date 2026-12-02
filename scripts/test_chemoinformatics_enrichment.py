@@ -263,10 +263,21 @@ class LedgerTests(unittest.TestCase):
                                  ["NCT00000002", "b", "COMPLETED", "", "x", "s"]])
         rows, dupes = ledger.read_trials(str(p))
         self.assertEqual((len(rows), dupes), (2, 1))
-        text = ledger.build(rows, dupes, "q", "src", "2026-12-01", 3)
+        text = ledger.build(rows, dupes, "q", "src", "2026-12-01", 2)
         self.assertIn("matches the file", text)
+        self.assertNotIn("INCOMPLETE", text)
         self.assertIn("NO PHASE LISTED", text)
         self.assertIn("INCOMPLETE", ledger.build(rows, dupes, "q", "src", "2026-12-01", 10))
+
+    def test_repeated_rows_do_not_pad_a_truncated_export(self):
+        p = self.dir / "r.csv"
+        write_csv(p, self.HEAD, [["NCT00000001", "a", "RECRUITING", "PHASE2", "x", "s"], ["NCT00000001", "a", "RECRUITING", "PHASE2", "x", "s"]])
+        rows, dupes = ledger.read_trials(str(p))
+        self.assertEqual((len(rows), dupes), (1, 1))
+        padded = ledger.build(rows, dupes, "q", "src", "2026-12-01", 2)
+        self.assertIn("INCOMPLETE", padded)
+        self.assertNotIn("matches the file", padded)
+        self.assertIn("matches the file", ledger.build(rows, dupes, "q", "src", "2026-12-01", 1))
         self.assertIn("completeness is unknown", ledger.build(rows, dupes, "q", "src", "2026-12-01", None))
 
     def test_bad_nct_and_columns_refused(self):

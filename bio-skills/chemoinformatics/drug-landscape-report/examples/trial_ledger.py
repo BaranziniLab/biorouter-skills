@@ -6,7 +6,7 @@ download has the columns used here): NCT Number, Study Title, Study Status,
 Phases, Interventions, Sponsor. The script counts trials by phase and status,
 removes repeated NCT numbers, lists trials with no phase, and writes a Markdown
 ledger that records the query, the source, the date and the count the registry
-said it returned. If the rows in the file do not match that count the ledger says
+said it returned. If the unique trials in the file do not match that count the ledger says
 the list is incomplete.
 
 What it never does: decide that a drug is approved (a trial says nothing about
@@ -78,10 +78,10 @@ def build(rows, dupes, query, source, retrieved, reported):
              "- Trials in the file: %d (%d repeated NCT numbers removed)" % (len(rows), dupes)]
     if reported is None:
         lines.append("- Count the registry reported: not given, so completeness is unknown.")
-    elif reported == len(rows) + dupes:
+    elif reported == len(rows):
         lines.append("- Count the registry reported: %d, matches the file." % reported)
     else:
-        lines.append("- Count the registry reported: %d, the file has %d. THE LIST IS INCOMPLETE: re-export before using any total." % (reported, len(rows) + dupes))
+        lines.append("- Count the registry reported: %d, the file has %d unique trials. THE LIST IS INCOMPLETE (or the registry count differs): re-export before using any total." % (reported, len(rows)))
     lines += ["", "## Trials by phase", "", "| Phase | Trials |", "|---|---|"]
     lines += ["| %s | %d |" % (clean(k, 40), v) for k, v in sorted(phases.items())]
     lines += ["", "## Trials by phase and status", "", "| Phase | Status | Trials |", "|---|---|---|"]

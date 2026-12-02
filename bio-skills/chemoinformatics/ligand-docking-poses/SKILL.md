@@ -97,4 +97,4 @@ This is a research aid. A pose that passes every check here is a hypothesis for 
 
 ## Credits
 
-Adapted in new wording from the PLIP protein-ligand analysis skill of OpenBioMed (Pharmolix, MIT licence), with checks, controls and failure modes added for Biorouter. The script is written for Biorouter.
+Adapted in new wording from the PLIP protein-ligand analysis skill of OpenBioMed (Pharmolix, MIT licence), with checks, controls and failure modes added for Biorouter. The script is written for Biorouter. The bundle notice in LICENSE-UPSTREAM names all six OpenBioMed skills read for the four components (ChEMBL query, drug lead analysis, PLIP, target drug report, PRODIGY and target-based lead design).

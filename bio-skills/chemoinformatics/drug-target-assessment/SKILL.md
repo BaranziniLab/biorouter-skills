@@ -88,4 +88,4 @@ This component produces a research dossier. It does not give a view on whether a
 
 ## Credits
 
-Adapted in new wording from the ChEMBL query, target drug report and drug candidate discovery skills of OpenBioMed (Pharmolix, MIT licence): the target-first search, the identifiers and the pChEMBL reading. The six-dimension frame, the grading, the evidence-against step, the gap rule and the script are written for Biorouter.
+Adapted in new wording from the ChEMBL query and target drug report skills of OpenBioMed (Pharmolix, MIT licence): the target-first search, the identifiers and the pChEMBL reading. The six-dimension frame, the grading, the evidence-against step, the gap rule and the script are written for Biorouter. The bundle notice in LICENSE-UPSTREAM names all six OpenBioMed skills read for the four components (ChEMBL query, drug lead analysis, PLIP, target drug report, PRODIGY and target-based lead design).

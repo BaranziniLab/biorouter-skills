@@ -84,4 +84,4 @@ The report may mention approved uses, trial phases and safety signals as they ap
 
 ## Credits
 
-Adapted in new wording from the target drug report skill of OpenBioMed (Pharmolix, MIT licence): the section list, the search-template idea and the data-source list. The ledger, the fail-closed rules, the regulator-record rule and the script are written for Biorouter.
+Adapted in new wording from the target drug report skill of OpenBioMed (Pharmolix, MIT licence): the section list, the search-template idea and the data-source list. The ledger, the fail-closed rules, the regulator-record rule and the script are written for Biorouter. The bundle notice in LICENSE-UPSTREAM names all six OpenBioMed skills read for the four components (ChEMBL query, drug lead analysis, PLIP, target drug report, PRODIGY and target-based lead design).
