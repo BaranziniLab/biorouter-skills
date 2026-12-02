@@ -22,6 +22,8 @@ Standard library only.
 
   python3 -I target_scorecard.py --demo ./demo_out
   python3 -I target_scorecard.py --evidence ev.json --out scorecard.md --today 2026-12-01
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
 """
 import argparse
 import datetime

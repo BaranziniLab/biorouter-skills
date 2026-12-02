@@ -14,6 +14,8 @@ that start with = + - @ are written back as text. Standard library only.
 
   python3 -I screen_enrichment.py --demo ./demo_out
   python3 -I screen_enrichment.py --scores scores.csv --lower-is-better --out-dir ./enrich_out
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
 """
 import argparse
 import csv

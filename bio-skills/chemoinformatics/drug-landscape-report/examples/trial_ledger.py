@@ -18,6 +18,8 @@ Standard library only. Research use only.
   python3 -I trial_ledger.py --demo ./demo_out
   python3 -I trial_ledger.py --trials trials.csv --query "EGFR inhibitor" \
       --source "ClinicalTrials.gov" --retrieved 2026-12-01 --reported-count 412 --out ledger.md
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
 """
 import argparse
 import csv

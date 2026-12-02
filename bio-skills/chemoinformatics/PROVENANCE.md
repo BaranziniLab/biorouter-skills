@@ -268,7 +268,7 @@ Sources: [OpenBioMed](https://github.com/PharMolix/OpenBioMed).
 
 Files written for Biorouter in this component:
 
-- `ligand-docking-poses/examples/pose_interactions.py`: a standard-library summary of a protein-ligand contact table per pose, with named key residues contacted or missing, written for Biorouter on 2026-12-01; it reads one CSV and writes new files only. In-house, Apache-2.0.
+- `ligand-docking-poses/examples/pose_interactions.py`: a standard-library summary of a protein-ligand contact table per pose, with named key residues contacted or missing, written for Biorouter on 2026-12-01; it reads one CSV and writes new files only. Made by the Baranzini Lab (Wanjun Gu, UCSF). In-house, Apache-2.0.
 
 ### compound-screen-analysis (`compound-screen-analysis`)
 
@@ -282,7 +282,7 @@ Sources: [OpenBioMed](https://github.com/PharMolix/OpenBioMed).
 
 Files written for Biorouter in this component:
 
-- `compound-screen-analysis/examples/screen_enrichment.py`: a standard-library ROC AUC, enrichment factor and BEDROC calculator with a seeded bootstrap interval, written for Biorouter on 2026-12-01; it reads one CSV and writes new files only. In-house, Apache-2.0.
+- `compound-screen-analysis/examples/screen_enrichment.py`: a standard-library ROC AUC, enrichment factor and BEDROC calculator with a seeded bootstrap interval, written for Biorouter on 2026-12-01; it reads one CSV and writes new files only. Made by the Baranzini Lab (Wanjun Gu, UCSF). In-house, Apache-2.0.
 
 ### drug-target-assessment (`drug-target-assessment`)
 
@@ -296,7 +296,7 @@ Sources: [OpenBioMed](https://github.com/PharMolix/OpenBioMed).
 
 Files written for Biorouter in this component:
 
-- `drug-target-assessment/examples/target_scorecard.py`: a standard-library scorecard writer that grades evidence by dimension, marks gaps as not assessed and gives no composite score, written for Biorouter on 2026-12-01; it reads one JSON file and writes a new Markdown file only. In-house, Apache-2.0.
+- `drug-target-assessment/examples/target_scorecard.py`: a standard-library scorecard writer that grades evidence by dimension, marks gaps as not assessed and gives no composite score, written for Biorouter on 2026-12-01; it reads one JSON file and writes a new Markdown file only. Made by the Baranzini Lab (Wanjun Gu, UCSF). In-house, Apache-2.0.
 
 ### drug-landscape-report (`drug-landscape-report`)
 
@@ -310,7 +310,7 @@ Sources: [OpenBioMed](https://github.com/PharMolix/OpenBioMed).
 
 Files written for Biorouter in this component:
 
-- `drug-landscape-report/examples/trial_ledger.py`: a standard-library trial-registry export tabulator that removes repeated trial numbers and flags an incomplete export, written for Biorouter on 2026-12-01; it reads one CSV and writes a new Markdown file only. In-house, Apache-2.0.
+- `drug-landscape-report/examples/trial_ledger.py`: a standard-library trial-registry export tabulator that removes repeated trial numbers and flags an incomplete export, written for Biorouter on 2026-12-01; it reads one CSV and writes a new Markdown file only. Made by the Baranzini Lab (Wanjun Gu, UCSF). In-house, Apache-2.0.
 
 ## Contributors
 

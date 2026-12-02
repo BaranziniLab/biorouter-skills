@@ -18,6 +18,8 @@ must not exist. Standard library only.
   python3 -I pose_interactions.py --demo ./demo_out
   python3 -I pose_interactions.py --interactions contacts.csv \
       --hotspots ASP855,MET793 --out-dir ./pose_out
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
 """
 import argparse
 import csv
