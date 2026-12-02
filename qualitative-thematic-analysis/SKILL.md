@@ -2,18 +2,29 @@
 name: qualitative-thematic-analysis
 description: Plan and carry out qualitative analysis of interviews, focus groups, open-ended survey answers and field notes, with reflexive or codebook thematic analysis, framework analysis and content analysis, including transcript preparation and de-identification, codebook design, analytic memos, coding passes, inter-rater agreement (Cohen's kappa, Krippendorff's alpha), auditable AI-assisted coding, and COREQ or SRQR reporting. Use for coding qualitative data, building a codebook, developing themes, or writing up qualitative methods and findings.
 user-invocable: true
-license: Apache-2.0
+license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.0"
-  origin: native
-  upstream: "none (native rewrite, no upstream text copied)"
+  version: "1.2.0"
+  origin: "adapted"
+  upstream: "keemanxp/thematic-analysis-skill@b4f30e32 (MIT, Chuah Kee Man) and wentorai/research-plugins@bf44b3cd (MIT, Wentor AI), rewritten for Biorouter; synthetic pilot transcripts are native, after an idea by glebis/claude-skills (MIT, Gleb Kalinin)"
+  credit: "Adapted from thematic-analysis-skill by Chuah Kee Man (keemanxp) (MIT) and 1 more."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Qualitative Thematic Analysis
 
 Qualitative findings are credible when a reader can follow how quotes became codes, codes
 became themes, and themes became claims. This skill keeps that chain visible. It is written for
-Biorouter and copies no upstream text.
+Biorouter. Parts adapt MIT-licensed work (see `PROVENANCE.md` and `LICENSE-UPSTREAM`); the method
+itself is Braun and Clarke's and the other approaches are cited where they appear.
+
+## Where to read next
+
+| Need | Read |
+| --- | --- |
+| Reflexive thematic analysis, phase by phase, with checks and pitfalls | `references/braun-clarke-six-phase.md` |
+| Joining interviews to survey or trial results, joint displays, case studies | `references/mixed-methods-and-case-studies.md` |
+| Invented pilot transcripts to test a codebook or a workflow | `references/synthetic-transcripts.md` |
 
 ## Choose the approach with the person
 
@@ -35,7 +46,11 @@ thematic analysis as if consensus validated an interpretation.
    approved location.
 2. **De-identify transcripts** before coding: names, places, employers, dates and rare details
    replaced with bracketed tags (`[colleague]`, `[city]`), with a key kept separately and
-   securely. Keep speaker labels (`P07`, `Interviewer`).
+   securely, not in the coders' shared folder. Keep speaker labels (`P07`, `Interviewer`).
+   Free-text transcripts are not tables: route them to `clinical-text-deidentification` when
+   it is installed, and until then to a person's own approved de-identification step in a private
+   chat. `phi-deidentification` covers tables only. A transcript with identifiers goes only to a
+   model approved for that data.
 3. **One file per transcript**, numbered lines or paragraphs, with a header for participant id,
    date, interviewer, setting and key attributes used in comparisons.
 4. **Familiarise**: read each transcript fully before coding and write a short summary memo.
@@ -79,7 +94,7 @@ Compute agreement per code on segments both coders saw, and report the statistic
 ```python
 from sklearn.metrics import cohen_kappa_score   # two coders, one code, 0/1 per segment
 kappa = cohen_kappa_score(coder_a, coder_b)
-# Krippendorff's alpha (several coders, missing ratings): pip install krippendorff
+# Krippendorff's alpha (several coders, missing ratings): uv add krippendorff
 import krippendorff
 alpha = krippendorff.alpha(reliability_data=matrix, level_of_measurement="nominal")
 ```
@@ -113,8 +128,15 @@ coding at scale; a spreadsheet with one row per coded segment (transcript, lines
 codebook version, memo link) works for smaller projects and is easy to audit. Run agreement
 statistics with the Developer shell.
 
+## Synthetic pilots
+
+Invented transcripts can rehearse a codebook or a workflow before real data arrive. They are
+never data and are never reported as findings. Rules, a script that watermarks and hashes them, and
+its limits are in `references/synthetic-transcripts.md`.
+
 ## Related skills
 
+- `phi-deidentification` for tables; transcripts route to `clinical-text-deidentification` first.
 - `social-science-text-as-data` for computational measurement across large corpora.
 - `survey-weights-complex-samples` when open responses come from a weighted survey and counts
   are reported as population estimates.
