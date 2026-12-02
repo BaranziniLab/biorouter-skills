@@ -25,7 +25,7 @@ Route elsewhere when the question is different:
 - `gpu-compute-optimization`: a GPU-bound solver that is slow.
 - `scientific-machine-learning`: neural surrogates and physics-informed models of a flow.
 - `replication-package-audit`: before a CFD workflow or figure is published.
-- `scientific-visual-communication`: flow-field figures and schematics.
+- `scientific-artifacts`: flow-field figures and schematics.
 - `ucsf-hpc`: submitting and managing cluster jobs.
 - `biomedical-imaging-pathology`: if the geometry comes from clinical images, the image side and the privacy of the images.
 - `clinical-decision-support-review`: if a hemodynamic result would inform care. This skill supports research modelling only.
