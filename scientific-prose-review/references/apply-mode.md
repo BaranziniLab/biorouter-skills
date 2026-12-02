@@ -38,7 +38,10 @@ an editor's merge view or with git. Use it when the author says "apply these",
    once it is resolved.
 6. **Check before you hand over.** Run the marker count against the number of
    edits applied, and confirm that resolving every block as "original"
-   gives back the source exactly (the script's own test does this).
+   gives back the source exactly (the script's own test does this). Line
+   endings are kept: a Windows (CRLF) file comes back with CRLF, markers
+   included. A file that mixes CRLF and LF lines is refused, because one
+   kind cannot be kept without changing the other.
 
 ## Report format it reads
 

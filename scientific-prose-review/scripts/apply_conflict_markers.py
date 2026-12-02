@@ -168,6 +168,11 @@ def apply(source: str, pairs, section: str | None = None, latex: bool = False,
     already took their line (a block always wraps whole lines)."""
     if MARKER_LINE.search(source):
         raise ValueError("the source already contains conflict markers; resolve them first")
+    crlf = source.count("\r\n")
+    if crlf and source.count("\n") > crlf:
+        raise ValueError("the source mixes Windows (CRLF) and Unix (LF) line endings; "
+                         "make them one kind first, so the edit copy keeps the file's formatting")
+    ending = "\r\n" if crlf else "\n"
     source = source.replace("\r\n", "\n")
     spans = protected_spans(source, latex)
     skipped_protected: list[str] = []
@@ -224,6 +229,8 @@ def apply(source: str, pairs, section: str | None = None, latex: bool = False,
     out = source
     for la, lb, old, new in sorted(claimed, reverse=True):
         out = out[:la] + f"{OUR}\n{old}\n{MID}\n{new}\n{THEIR}" + out[lb:]
+    if ending != "\n":
+        out = out.replace("\n", ending)
     return out, applied, unmatched, outside
 
 
@@ -256,7 +263,8 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     try:
         pairs = parse_report(args.report.read_text(encoding="utf-8"))
-        source = args.source.read_text(encoding="utf-8")
+        with open(args.source, encoding="utf-8", newline="") as fh:
+            source = fh.read()
     except OSError as exc:
         print(f"cannot read: {exc}", file=sys.stderr)
         return 2
@@ -283,7 +291,8 @@ def main(argv=None) -> int:
             print("--out must not be the source file; use --in-place", file=sys.stderr)
             return 2
     if not args.dry_run and applied:
-        target.write_text(text, encoding="utf-8")
+        with open(target, "w", encoding="utf-8", newline="") as fh:
+            fh.write(text)
     json.dump({
         "pairs_in_report": len(pairs),
         "conflict_blocks_written": applied,

@@ -295,6 +295,32 @@ class Apply(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn(">>>>>>> proposed", (d / "p.md").read_text())
 
+    def test_crlf_source_keeps_its_line_endings(self):
+        pairs = am.parse_report(REPORT_BOLD)
+        crlf = SRC.replace("\n", "\r\n")
+        out, applied, _, _ = am.apply(crlf, pairs)
+        self.assertEqual(applied, 3)
+        self.assertNotIn("\n", out.replace("\r\n", ""))
+        # resolving every block as "original" gives the source back byte for byte
+        import re
+        back = re.sub(r"<<<<<<< original\r\n(.*?)\r\n=======\r\n.*?\r\n>>>>>>> proposed",
+                      lambda m: m.group(1), out, flags=re.S)
+        self.assertEqual(back, crlf)
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "p.md").write_bytes(crlf.encode())
+            (d / "r.md").write_text(REPORT_BOLD)
+            r = subprocess.run([sys.executable, "-I", str(SCRIPTS / "apply_conflict_markers.py"),
+                                str(d / "r.md"), str(d / "p.md")], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            data = (d / "p.edits.md").read_bytes()
+            self.assertEqual(data.count(b"\n"), data.count(b"\r\n"))
+            self.assertEqual((d / "p.md").read_bytes(), crlf.encode())
+
+    def test_mixed_line_endings_are_refused(self):
+        with self.assertRaises(ValueError):
+            am.apply("One line.\r\nTwo lines.\nThree.", [("Two lines.", "x")])
+
 
 if __name__ == "__main__":
     unittest.main()
