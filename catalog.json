@@ -45658,7 +45658,7 @@
       "release": {
         "tag": "skill-high-performance-python",
         "asset": "high-performance-python.zip",
-        "sha256": "ce5772800ba9988cdf4bcefa0f2987766ad78ef715759734bda2e7a5b5c6b23a"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -47638,7 +47638,7 @@
       "release": {
         "tag": "skill-patent-drafting",
         "asset": "patent-drafting.zip",
-        "sha256": "4971b5807b385fe8f832e94cd897a337e579976c08a9e6c99e5b12a6326778c7"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -48019,7 +48019,7 @@
       "release": {
         "tag": "skill-mathematical-derivation-and-proof",
         "asset": "mathematical-derivation-and-proof.zip",
-        "sha256": "fe7cde41c18a054cb87b54d6889ecf1e0b0a3770f05b01c4a945c327b7d9cc7d"
+        "sha256": null
       },
       "components": null,
       "history": [
