@@ -95,6 +95,7 @@ Formal compliance is not semantic compliance. These eight items are the must-pas
 
 These checks were written for Biorouter in its own words. Where a script helps, it is in `scripts/semantic_checks.py` (standard library only, run with `python3 -I`); the rest need your eyes and the source files. The ideas come from the public figure checklists listed in `PROVENANCE.md`; no wording is copied.
 
+
 - [ ] **Text spelling.** Run `semantic_checks.py spelling --svg FIG.svg` (text read from the SVG) or `--text-file` with OCR output from the rendered image. A word it flags is a prompt to look: gene symbols, units and product names are real words the list does not know, so pass them with `--allow-file`. If no word list exists, the script says the check did not run; report that rather than a pass.
 - [ ] **Red against green as the only state code.** Run `semantic_checks.py colour-state --colour HEX --colour HEX` for the colours that mark states (up and down, treated and control). A red and a green with nothing else telling them apart is flagged; add a marker shape, line style or direct label, then say so with `--redundant-encoding`. The simulated colour differences it prints use the Machado, Oliveira and Fernandes (2009) matrices.
 - [ ] **A trade-off plot says which corner is better.** When two measures pull against each other (accuracy against cost, sensitivity against false positives), one corner is the goal. Mark it on the plot (an arrow or a label such as "better"), and do not leave the reader to guess whether up or down is good.
@@ -102,6 +103,11 @@ These checks were written for Biorouter in its own words. Where a script helps, 
 - [ ] **Panel and schematic labels match the Methods.** When the manuscript is supplied, the step names in a schematic use the same words as the Methods headings.
 - [ ] **No LaTeX font surprise.** `check_plot_script.py` reports `text.usetex` combined with a sans family and no LaTeX sans package, because the text is then typeset in LaTeX's own font. Look at the rendered lettering.
 - [ ] **Every mark is inside the axis limits and clear of the frame.** Run `semantic_checks.py limits --limits LOW HIGH --values-file DATA.csv --column NAME` for each axis. Marks outside the limits are cut off, and marks on the axis line can sit under the spine. State any intentional clipping in the caption.
+- [ ] **Judge each panel on its own crop.** Looking at the whole figure hides faint labels, annotation lines that cross one another, and series colours a reader could swap. Save one crop per panel at final size and look at each (`render_preview()` in `scripts/visual_qa.py` gives the full PNG to cut from). A defect found only in a crop still counts, even when the layout audit was clean.
+- [ ] **Overlaps are judged between visible marks.** Text that runs into other text or into the axis frame is a finding. A tick label beside the axis it belongs to is expected, and hidden or empty text is ignored.
+- [ ] **In a finished manuscript PDF, the figure matches its caption and its mentions.** Pair each figure with its caption and with the paragraphs that cite it by number (taking care that Figure 1 does not match Figure 11), then compare what the text says with what is drawn. Two figures that show the same thing in different clothes are worth a question to the author.
+- [ ] **Plot-type and statistics checks.** Work through `plot-type-checks.md` for each panel's plot type, and fill in `figure-contract.md` in step 1.
+- [ ] **Text is at least the journal minimum at its rendered size, scripts included.** Run `python3 -I scripts/pdf_text_sizes.py FIG.pdf --journal nature`. It reads the font size the PDF really draws, so a mathtext superscript or a figure shrunk on placement shows up even when the source set a larger size.
 - [ ] **Subjective scoring is calibrated, not guessed.** When you score a figure's look (clutter, hierarchy), score two or three figures you already know to be good and bad first, and report your scores relative to them.
 
 ## Extra checks for figures with Chinese text
@@ -122,7 +128,7 @@ These checks were written for Biorouter in its own words. Where a script helps, 
   Only exit code 0 is a PASS.
 
 - [ ] **Print** the PDF (or zoom to the paper's real size) and look at it: is the text big enough, are the lines clear, is the colour contrast enough?
-- [ ] Check it once with a colour-blindness simulator (Color Oracle, Coblis)
+- [ ] Check it once with a colour-blindness simulator (Color Oracle, Coblis), and screen the palette with `python3 -I scripts/cvd_palette_check.py --colour HEX --colour HEX` (or `--palette okabe-ito`): it lists the pairs that fall below a colour-difference line under simulated protanopia, deuteranopia and tritanopia. A pair it flags needs a marker, line style or direct label as well; a clean result does not replace the simulator or a look
 - [ ] Show it to someone outside the field and see whether they get three things: what x is, what y is, and what distinguishes the lines or bars. If they cannot, the figure has failed to communicate.
 
 ---
