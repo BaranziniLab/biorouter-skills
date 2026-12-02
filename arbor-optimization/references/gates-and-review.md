@@ -4,6 +4,8 @@
 
 A candidate becomes the best only when its held-out score beats the current best by more than the margin. The margin is the larger of the measured noise floor and the agreed minimum gain. The gate is a statement about one commit, so it scores the exact hash recorded on the node, in a fresh worktree, with the evaluator from the pinned copy. Run `check-evaluator` and `check-changes` for that commit before it; `merge` refuses a commit with no passing `check-changes` record. The margin is never zero: `min_gain` must be positive. If the evaluator or a protected path changed, stop.
 
+A node is gated once. A rejected candidate is not scored again with a new number, because retrying until a score clears the margin selects on noise; `merge` refuses a second gate on the same node. Record why it failed and gate a new candidate (a new node and commit).
+
 Do not read the gate as a significance test. It is a noise-aware margin on a single set. Repeated queries make the set selection data, so each is counted, a separate final assessment is recorded once on data no query touched, and the report says how many queries were made. When no untouched set exists, the report says the result was selected by repeated gate feedback.
 
 You see the score when you run the gate. Do not use it to steer ideas: write hypotheses from the pass or reject and the development evidence, keep gate numbers out of executor briefs, hypotheses and insights, and show them in the final report.

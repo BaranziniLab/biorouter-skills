@@ -786,6 +786,8 @@ def cmd_merge(args):
         raise Refused("merge a candidate; the root holds the baseline", 1)
     if node["status"] != "executed":
         raise Refused("only an executed node can be gated", 1)
+    if node["metadata"].get("gate_score") is not None:
+        raise Refused("this node was already gated once and rejected; a second look at the same candidate with a new score would select on noise. Record why it failed, and gate a new candidate (a new node and commit) instead.", 2)
     data = _read_json_input(args.from_file)
     score = _need_number(data, "test_score")
     commit = _need_commit(data)

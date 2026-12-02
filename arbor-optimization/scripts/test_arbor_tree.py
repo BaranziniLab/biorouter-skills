@@ -389,6 +389,17 @@ class ArborTreeTests(unittest.TestCase):
         r.call("check-changes", data={"commit": C2, "changed_paths": ["src/a.py"]}, expect=4)
         r.call("merge", "--node", "n1", data={"test_score": 15.0, "commit": C2}, expect=4)
 
+    def test_a_rejected_node_cannot_be_gated_again_with_a_new_score(self):
+        r = Run(self)
+        r.ready()
+        r.call("add-node", "--parent", "n0", data={"hypothesis": "h"})
+        r.call("set-evidence", "--node", "n1", data={"dev_score": 12, "commit": C2})
+        r.call("check-changes", data={"commit": C2, "changed_paths": ["src/a.py"]})
+        out = r.call("merge", "--node", "n1", data={"test_score": 10.0, "commit": C2})
+        self.assertIn("REJECTED", out)
+        out = r.call("merge", "--node", "n1", data={"test_score": 99.0, "commit": C2}, expect=2)
+        self.assertIn("already gated", out)
+
     def test_state_files_are_private(self):
         r = Run(self)
         r.ready()
