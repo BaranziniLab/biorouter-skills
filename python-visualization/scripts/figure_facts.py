@@ -68,34 +68,73 @@ def _color(value: Any) -> str | None:
         return None
 
 
-def _errorbar_sizes(container: Any, limit: int) -> dict[str, Any]:
-    """Lower and upper error sizes (distance from the point) per point."""
+def _errorbar_sizes(container: Any, limit: int, centers: dict[float, float] | None = None) -> dict[str, Any]:
+    """Error sizes per point, matched to points by position, not by list index.
+
+    Matplotlib leaves an empty segment for a point it could not draw (NaN), and
+    an error bar drawn with ``fmt="none"`` has no data line. The centre of each
+    segment is taken from the data line when there is one, else from a bar at
+    the same position (``centers``); with neither, the segment's own ends are
+    reported and no size is claimed.
+    """
     out: dict[str, Any] = {}
     data_line = container.lines[0]
     xs = list(data_line.get_xdata()) if data_line is not None else []
     ys = list(data_line.get_ydata()) if data_line is not None else []
     bars = container.lines[2] if len(container.lines) > 2 else ()
     for collection in bars:
-        segments = collection.get_segments()
-        vertical = bool(len(segments)) and all(
-            len(seg) == 2 and seg[0][0] == seg[1][0] for seg in segments
-        )
-        lower, upper = [], []
-        for i, seg in enumerate(segments):
-            axis = 1 if vertical else 0
-            center = ys[i] if vertical and i < len(ys) else (xs[i] if i < len(xs) else None)
-            lo, hi = min(seg[0][axis], seg[1][axis]), max(seg[0][axis], seg[1][axis])
-            if center is None:
+        segments = list(collection.get_segments())
+        real = [seg for seg in segments if len(seg) == 2]
+        vertical = bool(real) and all(seg[0][0] == seg[1][0] for seg in real)
+        axis = 1 if vertical else 0
+        fixed = 0 if vertical else 1
+        along = ys if vertical else xs
+        across = xs if vertical else ys
+        position: list[Any] = []
+        lower: list[Any] = []
+        upper: list[Any] = []
+        low_end: list[Any] = []
+        high_end: list[Any] = []
+        for seg in segments:
+            if len(seg) != 2:  # a point matplotlib did not draw (missing data)
+                for column in (position, lower, upper, low_end, high_end):
+                    column.append(None)
                 continue
-            lower.append(_number(center - lo))
-            upper.append(_number(hi - center))
+            where = float(seg[0][fixed])
+            lo, hi = sorted((float(seg[0][axis]), float(seg[1][axis])))
+            center = None
+            for k, value in enumerate(across):
+                if k < len(along) and _same(value, where):
+                    center = along[k]
+                    break
+            if center is None and centers is not None and vertical:
+                center = next((c for pos, c in centers.items() if _same(pos, where)), None)
+            position.append(_number(where))
+            low_end.append(_number(lo))
+            high_end.append(_number(hi))
+            lower.append(_number(center - lo) if center is not None else None)
+            upper.append(_number(hi - center) if center is not None else None)
         key = "y_error" if vertical else "x_error"
         out[key] = {
+            "position": position[:limit],
             "lower_size": lower[:limit],
             "upper_size": upper[:limit],
-            "note": "sizes are distances from the plotted point, not endpoints",
+            "low_end": low_end[:limit],
+            "high_end": high_end[:limit],
+            "note": (
+                "sizes are distances from the plotted point, not endpoints; "
+                "null means the point was not drawn or its centre could not be found, "
+                "and low_end and high_end then hold the bar's own ends"
+            ),
         }
     return out
+
+
+def _same(a: Any, b: float) -> bool:
+    try:
+        return math.isclose(float(a), b, rel_tol=1e-9, abs_tol=1e-12)
+    except (TypeError, ValueError):
+        return False
 
 
 def collect_facts(
@@ -163,14 +202,22 @@ def collect_facts(
                 })
             elif isinstance(container, mcont.ErrorbarContainer):
                 line = container.lines[0]
+                centers: dict[float, float] = {}
+                for other in ax.containers:  # bar tops, for error bars drawn with fmt="none"
+                    if isinstance(other, mcont.BarContainer) and other.orientation != "horizontal":
+                        for p in other.patches:
+                            centers[p.get_x() + p.get_width() / 2] = p.get_y() + p.get_height()
+                item = {"kind": "errorbar", "label": label}
                 if line is not None:
                     in_container.add(id(line))
                     xs, t1 = _series(line.get_xdata(), max_points)
                     ys, t2 = _series(line.get_ydata(), max_points)
                     truncated |= t1 or t2
-                    item = {"kind": "errorbar", "label": label, "x": xs, "y": ys}
-                    item.update(_errorbar_sizes(container, max_points))
-                    series.append(item)
+                    item.update(x=xs, y=ys)
+                else:
+                    item["note"] = "drawn without a data line (fmt='none'); only the error bars are read"
+                item.update(_errorbar_sizes(container, max_points, centers))
+                series.append(item)
                 for cap in container.lines[1]:
                     in_container.add(id(cap))
         for line in ax.lines:
@@ -293,11 +340,41 @@ def _demo(directory: str) -> int:
     return 0
 
 
+def _self_check() -> int:
+    """Error-bar cases that once lost or crashed the fact sheet."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    def errors(fig: Any) -> dict[str, Any]:
+        series = collect_facts(fig)["read_from_artists"][0]["series"]
+        return next(item for item in series if item["kind"] == "errorbar")["y_error"]
+
+    fig, ax = plt.subplots()
+    ax.bar([0, 1], [5, 6])
+    ax.errorbar([0, 1], [5, 6], yerr=[0.5, 0.6], fmt="none")
+    sizes = errors(fig)["lower_size"]
+    assert [round(v, 6) for v in sizes] == [0.5, 0.6], sizes
+    plt.close(fig)
+
+    fig, ax = plt.subplots()
+    ax.errorbar([1, 2, 3], [3, float("nan"), 4], yerr=[0.1, 0.2, 0.3], fmt="o")
+    got = errors(fig)
+    assert got["lower_size"][1] is None and round(got["lower_size"][2], 6) == 0.3, got
+    plt.close(fig)
+    print("figure_facts self check passed")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--demo", metavar="DIR", help="write a demo fact sheet into DIR")
+    parser.add_argument("--self-check", action="store_true", help="run the built-in error-bar checks")
     args = parser.parse_args(argv)
     try:
+        if args.self_check:
+            return _self_check()
         if args.demo:
             return _demo(args.demo)
         parser.print_help()

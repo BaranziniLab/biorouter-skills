@@ -229,6 +229,14 @@ def export_figure(
             force=overwrite,
         )
 
+    fact_sheet = None
+    if write_facts:
+        # Read the figure before any file is written, so a failure here cannot
+        # leave exports without their fact sheet.
+        from figure_facts import collect_facts
+
+        fact_sheet = collect_facts(fig, **dict(facts or {}))
+
     try:
         import matplotlib as mpl
     except ImportError as exc:
@@ -356,14 +364,11 @@ def export_figure(
         emit_json(report, output=manifest_path, force=overwrite)
         report["manifest"] = str(manifest_path.resolve())
     if write_facts:
-        from figure_facts import write_fact_sheet
-
-        facts_path = write_fact_sheet(
-            fig,
+        facts_path = checked_output_file(
             parent / f"{base.name}.facts.json",
             force=overwrite,
-            **dict(facts or {}),
         )
+        emit_json(fact_sheet, output=facts_path, force=overwrite)
         report["facts"] = str(facts_path)
     return report
 

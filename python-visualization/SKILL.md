@@ -273,7 +273,7 @@ report = export_figure(
 print(report["facts"])   # outputs/figure2.facts.json
 ```
 
-`scripts/figure_facts.py` reads the drawn artists: per axes, labels, scales, limits, tick labels, legend entries, line and scatter coordinates, bar positions and heights, error-bar sizes (distances from the point), image values and norms, annotations and colorbar labels. Values are what was drawn, not what the script meant. The block `stated_by_author` is typed by whoever wrote the figure and is not checked against the data. Large series are truncated at 5,000 points per series and the sheet says so. The sheet is data, not a certification: keep it with the figure and the source data, and do not put names, record numbers, dates or sample identifiers that map to a person in labels, because the text is stored as searchable text in the file and in the sheet. Use study codes, and de-identify first with `phi-deidentification`.
+`scripts/figure_facts.py` reads the drawn artists: per axes, labels, scales, limits, tick labels, legend entries, line and scatter coordinates, bar positions and heights, error-bar sizes (distances from the point, matched by position; null for a point that was not drawn, and the bar's own ends when the error bar has no data line, as with `fmt="none"` over a bar chart), image values and norms, annotations and colorbar labels. Values are what was drawn, not what the script meant. The block `stated_by_author` is typed by whoever wrote the figure and is not checked against the data. Large series are truncated at 5,000 points per series and the sheet says so. The sheet is data, not a certification: keep it with the figure and the source data, and do not put names, record numbers, dates or sample identifiers that map to a person in labels, because the text is stored as searchable text in the file and in the sheet. Use study codes, and de-identify first with `phi-deidentification`.
 
 ## Pinned snapshot
 
@@ -347,7 +347,7 @@ uv run --isolated --no-project --python 3.13 \
 
 ### Comparison statistics and fact sheets
 
-`scripts/figure_recipes.py` holds interval helpers that count independent units (`mean_ci`, `welch_diff_ci`, `paired_diff_ci` with the Nadeau and Bengio correction for resampled splits), `aggregate_units`, `lightness_ramp` and `pareto_front`. `scripts/figure_facts.py` writes the fact sheet (`python scripts/figure_facts.py --demo outputs/facts-demo`). Neither makes a network call; both refuse to overwrite.
+`scripts/figure_recipes.py` holds interval helpers that count independent units (`mean_ci`, `welch_diff_ci`, `paired_diff_ci` with the Nadeau and Bengio correction for resampled splits), `aggregate_units`, `lightness_ramp` and `pareto_front`. `scripts/figure_facts.py` writes the fact sheet (`python scripts/figure_facts.py --demo outputs/facts-demo`; `--self-check` runs the error-bar cases). Neither makes a network call; both refuse to overwrite.
 
 ### Inspect/write styles and smoke-test export
 
