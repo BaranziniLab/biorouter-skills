@@ -15,7 +15,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 | [opencode](https://github.com/anomalyco/opencode): `anomalyco/opencode`, `.opencode/skills/unit-tests/SKILL.md` | commit `449c128a5b22`, taken 2026-12-01 | MIT; Copyright (c) 2025 opencode (the repository is published under the account anomalyco; its LICENSE names opencode as the copyright holder) | anomalyco (opencode); people: Filip Hejmowski, Kit Langton, Dax, Luke Parker | text: the unit-tests skill (.opencode/skills/unit-tests/SKILL.md at 449c128a): its general rules for fast, reliable tests rewritten for pytest and testthat as python-testing/references/fast-reliable-tests.md and a section of r-testthat/SKILL.md, with the repository-specific paths, incidents and tooling dropped | `r-testthat/SKILL.md` |  |
 | [claude-skills](https://github.com/glebis/claude-skills): `glebis/claude-skills`, `skills/release, name-audition` | commit `6ad40256007c`, taken 2026-12-01 | MIT; Copyright (c) 2025-2026 Gleb Kalinin | Gleb Kalinin; people: Gleb Kalinin | text: the release, agent-cli and name-audition skills at 6ad40256: the release workflow, compatibility tiers and standards table rewritten as python-release; the NDJSON output idea rewritten as python-agent-cli with safety rules added; the naming advice reduced to a read-only checklist, python-packaging/references/choosing-a-name.md, and a section of r-package-workflow/SKILL.md | `r-package-workflow/SKILL.md` |  |
 
-Changes for Biorouter: posit-dev/skills: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air. jsperger/llm-r-skills: frontmatter rewritten for Biorouter; references to skills not in this bundle removed from the description. anomalyco/opencode: r-testthat gains a section of fast, reliable test rules rewritten for testthat. glebis/claude-skills: r-package-workflow gains a section on choosing a free package name with read-only index checks and on releasing and citing, written for R.
+Changes for Biorouter: posit-dev/skills: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air. jsperger/llm-r-skills: frontmatter rewritten for Biorouter; references to skills not in this bundle removed from the description. Written for Biorouter by the Baranzini Lab on 2026-12-01: the r-bioconductor-package member (scaffold, standard containers, BiocCheck, vignette, version scheme, submission and release steps); no upstream text is copied into it. anomalyco/opencode: r-testthat gains a section of fast, reliable test rules rewritten for testthat. glebis/claude-skills: r-package-workflow gains a section on choosing a free package name with read-only index checks and on releasing and citing, written for R.
 
 ## Written for Biorouter
 
@@ -98,6 +98,14 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 Licence: MIT. Status: active. Source path: `jsperger/llm-r-skills:skills/tidy-evaluation`.
 
 Sources: [llm-r-skills](https://github.com/jsperger/llm-r-skills).
+
+### r-bioconductor-package (`r-bioconductor-package`)
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
+
+Original work of the Baranzini Lab.
+
+Licence: Apache-2.0. Status: active.
 
 ## Contributors
 

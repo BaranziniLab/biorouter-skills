@@ -19,7 +19,7 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: SKILL.md is written for Biorouter; edited: references/cirq.md, references/pennylane.md, references/qiskit.md and 1 more file; 4 files renamed from their source names. Of 9790 lines taken from its sources, 9738 are kept unchanged and 52 changed; 88 lines are written for Biorouter.
+Changes for Biorouter: SKILL.md is written for Biorouter; edited: references/cirq.md, references/pennylane.md, references/qiskit.md and 1 more file; 4 files renamed from their source names. Of 9790 lines taken from its sources, 9738 are kept unchanged and 52 changed; 88 lines are written for Biorouter. Version 1.1.1 rewords the source-change note at the top of 4 reference guides; no upstream text changes.
 
 ## Contributors
 

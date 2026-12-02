@@ -17,10 +17,6 @@ Includes text or code from the sources below, changed for Biorouter. Their licen
 
 Changes for Biorouter: SKILL.md is written for Biorouter; edited: agents/architecture-critic.md, agents/business-rules-extractor.md, agents/legacy-analyst.md and 19 more files. Of 10174 lines taken from its sources, 10118 are kept unchanged and 56 changed; 178 lines are written for Biorouter. Written for Biorouter: references/scientific-legacy.md, references/translation-parity.md and scripts/parity_table.py; the Scientific and statistical code section of SKILL.md is written for Biorouter too.
 
-## Not used
-
-- [Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) (`brycewang-stanford/Auto-Empirical-Research-Skills`, pin `e0f6130670da`): a CC BY-SA 4.0 aggregate whose vendored parts are LGPL-3.0-or-later, AGPL-3.0 or carry no licence. It was not read and nothing from it is in this item; the cross-language guides are written from each tool's own documentation.
-
 ## Contributors
 
 - Wanjun Gu, Baranzini Lab, UCSF: adapted it for Biorouter and wrote its scientific-code guides and parity script

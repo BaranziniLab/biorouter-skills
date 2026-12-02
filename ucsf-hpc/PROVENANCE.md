@@ -25,7 +25,7 @@ Written by the Baranzini Lab. The sources below shaped its design; none of their
 - [PyTorch wheel indexes](https://pytorch.org/get-started/previous-versions/), by PyTorch: Lists matching PyTorch and torchvision wheels for CUDA 12.6.
 - [JAX installation guide](https://docs.jax.dev/en/latest/installation.html#nvidia-gpu), by JAX: Documents the CUDA 12 extra, driver requirements and library lookup.
 - [NGC PyTorch 25.06 release notes](https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/rel-25-06.html), by NVIDIA: Lists the container’s CUDA version and driver compatibility guidance.
-- [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed), by UCSF Academic Research Services: Documents the P1–P2 data restriction and February 2027 transition deadline.
+- [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed), by UCSF Academic Research Services: Documents the restriction to P1 and P2 data and the February 2027 transition deadline.
 
 ## Contributors
 

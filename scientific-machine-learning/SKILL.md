@@ -7,7 +7,7 @@ metadata:
   version: "1.2.0"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/scikit-learn, skills/pytorch-lightning, skills/transformers, skills/torch-geometric, skills/shap)"
-  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (BSD-3-Clause, Apache-2.0, MIT)."
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (BSD-3-Clause, Apache-2.0, MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 

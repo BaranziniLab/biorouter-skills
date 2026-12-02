@@ -6,7 +6,7 @@ user-invocable: false
 metadata:
   version: "1.2.0"
   origin: "ideas-derived"
-  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from awesome-copilot (package check) (GitHub, Inc.)."
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from claude-code-r-skills (ab604) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 

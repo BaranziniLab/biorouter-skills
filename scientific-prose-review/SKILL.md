@@ -8,7 +8,7 @@ metadata:
   origin: "adapted"
   upstream: "labarba/sciwrite/skills/sciwrite@5b2ef3bb4477d69c61e0480359894ac04136bb32"
   upstream_version: "1.0.0"
-  credit: "Adapted from sciwrite by Lorena A. Barba (CC-BY-4.0) and 2 more."
+  credit: "Adapted from sciwrite by Lorena A. Barba (CC-BY-4.0) and 3 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 

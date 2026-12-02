@@ -11,9 +11,10 @@ Includes text or code from the sources below, changed for Biorouter. Their licen
 | Source | Commit or version | Licence | Credit and people | Use and what | Files | Via |
 |---|---|---|---|---|---|---|
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `population-genetics` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: population-genetics at d91ed3d, as this item's README.md, association-testing/SKILL.md, association-testing/examples/gwas_pipeline.sh and 19 more files | `README.md`, `association-testing/SKILL.md`, `association-testing/examples/gwas_pipeline.sh`, `association-testing/usage-guide.md`, `linkage-disequilibrium/SKILL.md`, `linkage-disequilibrium/examples/ld_analysis.sh`, `linkage-disequilibrium/usage-guide.md`, `plink-basics/SKILL.md`, `plink-basics/examples/qc_pipeline.sh`, `plink-basics/usage-guide.md`, `population-structure/SKILL.md`, `population-structure/examples/structure_analysis.sh`, `population-structure/usage-guide.md`, `rare-variant-association/SKILL.md`, `rare-variant-association/examples/rare_variant_test.sh`, `rare-variant-association/usage-guide.md`, `scikit-allel-analysis/SKILL.md`, `scikit-allel-analysis/examples/basic_analysis.py`, `scikit-allel-analysis/usage-guide.md`, `selection-statistics/SKILL.md`, `selection-statistics/examples/selection_scan.py`, `selection-statistics/usage-guide.md` |  |
+| [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `clinical-databases/polygenic-risk` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: clinical-databases/polygenic-risk at d91ed3d, as this item's polygenic-risk/SKILL.md, polygenic-risk/examples/ldpred2_analysis.R, polygenic-risk/examples/prsice2_workflow.sh and 1 more file | `polygenic-risk/SKILL.md`, `polygenic-risk/examples/ldpred2_analysis.R`, `polygenic-risk/examples/prsice2_workflow.sh`, `polygenic-risk/usage-guide.md` |  |
 | [ClawBio](https://github.com/ClawBio/ClawBio): `ClawBio/ClawBio`, `skills/prs-applicability-gate, skills/prs-abstain` | commit `aff1e26a51ef`, taken 2026-12-01 | MIT; Copyright (c) 2026 Manuel Corpas | Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026; people: Manuel Corpas, Rinat Rizvanov, ClawBio Hackathon Berlin 2026 | text: the rule order, reason codes and numeric limits of skills/prs-applicability-gate (PRS applicability gate 2.2.0) and the score and genotype audits of skills/prs-abstain (0.4.0) at aff1e26, rewritten in new wording as this item's prs-reporting-gate/SKILL.md, prs-reporting-gate/usage-guide.md and prs-reporting-gate/references/score-audit.md; no code is copied | `prs-reporting-gate/SKILL.md`, `prs-reporting-gate/usage-guide.md`, `prs-reporting-gate/references/score-audit.md` |  |
 
-Changes for Biorouter: Packaging only for the seven bioSkills components: front matter rewritten for Biorouter. Version 1.2.0 adds prs-reporting-gate, a reporting gate for one polygenic score and one person, written for Biorouter: its SKILL.md, usage-guide.md and references/score-audit.md restate the rule order, reason codes and numeric limits of the ClawBio PRS applicability gate and the score audits of prs-abstain in new wording, and its script, self-test and three invented examples are written for Biorouter. The sample-overlap rules and the research-use limits are added here.
+Changes for Biorouter: Packaging only for the eight bioSkills components: front matter rewritten for Biorouter. Version 1.2.0 adds prs-reporting-gate, a reporting gate for one polygenic score and one person, written for Biorouter: its SKILL.md, usage-guide.md and references/score-audit.md restate the rule order, reason codes and numeric limits of the ClawBio PRS applicability gate and the score audits of prs-abstain in new wording, and its script, self-test and three invented examples are written for Biorouter. The sample-overlap rules and the research-use limits are added here. Also in 1.2.0: moved in: polygenic-risk (from clinical-databases, now population-genetics-polygenic-risk).
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -86,6 +87,16 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:population-genetics/selection-statistics`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### polygenic-risk (`population-genetics-polygenic-risk`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:clinical-databases/polygenic-risk`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

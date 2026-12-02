@@ -16,14 +16,14 @@ How each source asks to be cited:
 
 - [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills): Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 
-Changes for Biorouter: SKILL.md is mostly written for Biorouter, including its CoreHPC and Wynton guidance. The adapted guide is edited and one file is renamed. The library references retain their upstream text.
+Changes for Biorouter: SKILL.md is mostly written for Biorouter, including its CoreHPC and Wynton guidance. The adapted guide is edited and one file is renamed. The library references retain their upstream text. Version 1.1.1 rewords the source-change note at the top of 1 reference guide; no upstream text changes.
 
 ## References
 
 - [UCSF CoreHPC Slurm overview](https://calendar.ucsf.edu/event/introduction-to-core-hpc-9326), by University of California, San Francisco: Identifies CoreHPC as a Slurm site.
 - [Wynton scheduler guide](https://wynton.ucsf.edu/hpc/get-started/hello-world-job.html), by UCSF Wynton HPC: Identifies Wynton’s scheduler and its job commands.
 - [NVIDIA H200 memory specifications](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/supported-mig-profiles.html#h200-mig-profiles), by NVIDIA: Lists the H200 rating and memory fractions for GPU instances.
-- [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed), by UCSF Academic Research Services: Documents the P1–P2 data restriction and February 2027 transition deadline.
+- [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed), by UCSF Academic Research Services: Documents the restriction to P1 and P2 data and the February 2027 transition deadline.
 
 ## Contributors
 

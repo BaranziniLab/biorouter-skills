@@ -7,8 +7,8 @@ primary_tool: pydeseq2
 user-invocable: false
 metadata:
   version: "1.2.0"
-  origin: "in-house"
-  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  origin: "adapted"
+  credit: "Adapted from scientific-agent-skills by K-Dense Inc. (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
