@@ -108,6 +108,9 @@ def split_manuscript(lines: list[str]) -> dict:
     hard_stop = False
     for j in range(abs_idx + 1, len(lines)):
         s = lines[j].strip()
+        if REF_HEADING.match(s):
+            end = j
+            break
         if STOP_HEADINGS.match(s) or re.match(r"^\s*(?:key\s*words?|keywords?)\s*[:\u2014-]", s, re.I):
             end, hard_stop = j, True
             break
@@ -120,7 +123,9 @@ def split_manuscript(lines: list[str]) -> dict:
         body.append(lines[j])
     # A lone Background, Methods or Results line inside the abstract is its own subheading.
     # When one appears and nothing marks the abstract's end, the end is a guess.
-    info["abstract_ambiguous"] = bool(seen_sub) and not hard_stop
+    # Without a Keywords or Introduction line (or a repeated subheading) the end is a guess,
+    # whether or not subheadings were seen, so the abstract is never counted on a guess.
+    info["abstract_ambiguous"] = not hard_stop
     info["abstract"] = "\n".join(body)
     info["abstract_how"] = f"text from the Abstract heading (line {abs_idx + 1}) to the next heading or keyword line (line {end + 1})"
     if ref_idx is not None and ref_idx > end:
@@ -182,7 +187,7 @@ def run(path: str, limits: dict) -> list[dict]:
             if info["abstract"] is None:
                 results.append(row(key, "not_checked", "no Abstract heading found", None, limit))
             elif info.get("abstract_ambiguous"):
-                results.append(row(key, "not_checked", "the abstract has its own subheadings (Background, Methods, Results) and no Keywords or Introduction line marks where it ends; add a Keywords line or an Introduction heading", None, limit))
+                results.append(row(key, "not_checked", "no Keywords line or Introduction heading marks where the abstract ends (it may also have its own subheadings); add a Keywords line or an Introduction heading", None, limit))
             elif words(info["abstract"]) == 0:
                 results.append(row(key, "not_checked", "the text under the Abstract heading is empty, so the count would be meaningless", None, limit))
             else:

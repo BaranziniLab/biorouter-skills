@@ -187,6 +187,17 @@ def main():
         open(p("s2.md"), "w").write("Title: T\n\nAbstract\nBackground\n" + "word " * 100 + "\nMethods\n" + "word " * 100 + "\n\nReferences\n1. x\n")
         rc, r = run(LIMITS, p("s2.md"), "--limits", p("sl.json"))
         expect(all(x["status"] == "not_checked" for x in r["results"]), "ambiguous abstract end must be not_checked")
+    with tempfile.TemporaryDirectory() as d:
+        p = lambda n: os.path.join(d, n)
+        # an unreadable header/footnote part must not read as clean for supplied names
+        docx(p("dtdfoot.docx"), creator="", modified="Anonymous", paras=("Title: Gene study", "Abstract", "Genes matter."), dtd=True)
+        rc, r = run(SCAN, p("dtdfoot.docx"), "--names", "Jane Roe")
+        expect(status(r, 0, "author_names_in_headers_footnotes_comments") == "not_checked", "refused footnote part must be not_checked, not clean")
+        # plain abstract, unknown heading, no Keywords: the end is a guess, never a fail
+        open(p("u.md"), "w").write("Title: T\n\nAbstract\n" + "word " * 300 + "\n\nMotivation and scope\n" + "word " * 50 + "\n\nReferences\n1. x\n")
+        json.dump({"abstract_words_max": 250}, open(p("ul.json"), "w"))
+        rc, r = run(LIMITS, p("u.md"), "--limits", p("ul.json"))
+        expect(rc == 3 and r["results"][0]["status"] == "not_checked", f"unknown heading after abstract must be not_checked: {r}")
     if failures:
         print(f"{len(failures)} failures")
         return 1

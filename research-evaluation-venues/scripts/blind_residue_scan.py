@@ -197,17 +197,21 @@ def scan_docx(data: bytes, patterns, supplied_names: bool, allowed) -> list[dict
         # extra hidden places for supplied names
         if supplied_names:
             hidden: list[str] = []
+            hidden_skipped: list[str] = []
             for part in docx.word_parts():
                 if part == "word/document.xml" or not re.search(r"word/(header|footer|footnotes|endnotes|comments)", part):
                     continue
                 try:
                     root = mf.parse_xml(docx.part(part) or b"", part)
-                except mf.NotRead:
+                except mf.NotRead as exc:
+                    hidden_skipped.append(str(exc))
                     continue
                 text = "\n".join(mf.docx_paragraphs(root, include_deleted=True))
                 hidden += [f"{part}: {h}" for h in scan_names(text, patterns)]
             if hidden:
                 rows.append(check("author_names_in_headers_footnotes_comments", "found", "a name you supplied appears in a header, footer, footnote, endnote or comment", hidden))
+            elif hidden_skipped:
+                rows.append(check("author_names_in_headers_footnotes_comments", "not_checked", "no supplied name seen, but a part was not read: " + "; ".join(hidden_skipped)))
             else:
                 rows.append(check("author_names_in_headers_footnotes_comments", "clean", "none of the supplied names appears there"))
     else:
