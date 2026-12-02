@@ -417,4 +417,4 @@ done
 - chip-seq/peak-calling - General IP-vs-input peak-calling concepts
 - clip-seq/clip-preprocessing - Antibody-RNA crosslink protocols (miCLIP / m6A-CLIP) overlap with MeRIP design
 - rna-quantification/featurecounts-counting - Count matrix construction for downstream differential
-- workflows/rnaseq-to-de - End-to-end pipeline orchestration patterns
+- differential-expression/differential-expression-pipeline - End-to-end pipeline orchestration patterns

@@ -16,6 +16,7 @@ Functional enrichment of gene lists and ranked gene vectors against curated gene
 | reactome-pathways | Reactome curated-pathway ORA and GSEA with ReactomePA; reaction-level detail, the nested-hierarchy double-count, ENTREZ IDs, reproducible local DB |
 | wikipathways | WikiPathways enrichment with enrichWP/rWikiPathways; community curation, broad species, the live-snapshot reproducibility pin (dated GMT) |
 | enrichment-visualization | enrichplot dot/bar/cnet/emap/tree/GSEA plots; the figure-is-a-modeling-choice and redundancy-collapse decision, encoding choices, required pre-steps |
+| pathway-analysis-pipeline | DE results to functional enrichment (GO, KEGG, Reactome, GSEA) with prokaryotic support and multi-condition comparison |
 
 ## Choosing a Method
 

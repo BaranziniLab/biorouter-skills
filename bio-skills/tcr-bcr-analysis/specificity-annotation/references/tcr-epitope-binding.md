@@ -156,4 +156,4 @@ def lookup_vdjdb(query_cdr3b, vdjdb, min_confidence=1):
 - immunoinformatics/neoantigen-prediction - de-novo neoantigen TCRs are the unseen-epitope case where prediction fails
 - tcr-bcr-analysis/mixcr-analysis - upstream TCR repertoire extraction from sequencing
 - single-cell/clustering - paired single-cell TCR data and embedding-based grouping
-- workflows/tcr-pipeline - end-to-end repertoire processing
+- tcr-bcr-analysis/tcr-bcr-analysis-pipeline - end-to-end repertoire processing

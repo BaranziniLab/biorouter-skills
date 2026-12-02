@@ -98,4 +98,4 @@ apeglm/ashr-shrunk DESeq2 results drop the `stat` column - pull `stat` from the 
 - wikipathways - WikiPathways community-pathway enrichment
 - enrichment-visualization - gseaplot2, ridgeplot, and dotplot of GSEA results
 - differential-expression/de-results - Source of the ranking statistic and the padj column conventions
-- workflows/expression-to-pathways - End-to-end DE-to-enrichment pipeline
+- pathway-analysis/pathway-analysis-pipeline - End-to-end DE-to-enrichment pipeline

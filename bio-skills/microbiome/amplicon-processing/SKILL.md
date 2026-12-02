@@ -1,12 +1,12 @@
 ---
 name: microbiome-amplicon-processing
 description: Infers exact amplicon sequence variants (ASVs) from demultiplexed 16S rRNA or ITS amplicon FASTQ with DADA2 - removing primers with cutadapt (--discard-untrimmed), learning a per-run error model (filterAndTrim -> learnErrors -> dada -> mergePairs), merging run-level tables with mergeSequenceTables, then one removeBimeraDenovo. Covers why primers come OFF before truncation, why the error model is per-run, truncLen as a merge-overlap detection budget (V4 vs V3-V4), DADA2 vs Deblur and q2-dada2 (denoise-paired/single/pyro/ccs), ASV vs OTU, NovaSeq binned-quality error-fit breakage, ITSxpress for variable-length ITS, and decontam removal of reagent/kit contaminants. Use when turning demultiplexed amplicon reads into an ASV/feature table, choosing truncation lengths, handling multi-run studies, or ITS. For shotgun reads see metagenomics/kraken-classification; for QIIME2 CLI mechanics see qiime2-workflow; for primer trimming theory see read-qc/adapter-trimming.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: DADA2
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -260,4 +260,4 @@ Do not merge a DADA2 ASV table with a Deblur sOTU table - different feature defi
 - metagenomics/abundance-estimation - Shared compositional/normalization theory
 - metagenomics/contamination-controls - Negative/positive controls and decontam for low-biomass (shotgun analogue)
 - phylogenetics/tree-io - Phylogenetic tree for UniFrac / Faith PD
-- workflows/microbiome-pipeline - End-to-end amplicon pipeline
+- microbiome/microbiome-pipeline - End-to-end amplicon pipeline

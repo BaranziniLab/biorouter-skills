@@ -1,7 +1,7 @@
 ---
 name: long-read-splicing
 description: "Analyzes differential alternative splicing and isoform usage from PacBio Iso-Seq (HiFi, Kinnex/MAS-Iso-seq) and Oxford Nanopore (direct cDNA, direct RNA, R10.4.1+) long-read RNA-seq with full-isoform resolution. Tools: FLAIR (correct, collapse, quantify, diffSplice for PacBio and ONT), rMATS-long (event calling on long-read isoforms), DTU on long-read counts, single-cell long-read splicing, and minimap2 presets (-ax splice:hq for HiFi; -ax splice -k14 for ONT cDNA; add -uf only for direct RNA or stranded cDNA preps). Use when short-read splicing analysis is limited by anchor length, complex isoforms, microexons or recursive splicing. Full-length isoform discovery, IsoQuant and Bambu, and SQANTI3 classification and filtering are owned by long-read-sequencing/isoseq-analysis."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: FLAIR
 user-invocable: false

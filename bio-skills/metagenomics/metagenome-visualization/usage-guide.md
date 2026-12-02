@@ -73,7 +73,7 @@ Tell your AI agent what you want to do:
 - functional-profiling - HUMAnN function tables tested with the same DA logic
 - microbiome/diversity-analysis - Amplicon/QIIME2 diversity for ASV input
 - ggplot-visualization (core skill) - Generic plotting primitives
-- workflows/metagenomics-pipeline - End-to-end shotgun analysis
+- metagenomics/metagenomics-pipeline - End-to-end shotgun analysis
 
 ## Resources
 - [phyloseq tutorial](https://joey711.github.io/phyloseq/)

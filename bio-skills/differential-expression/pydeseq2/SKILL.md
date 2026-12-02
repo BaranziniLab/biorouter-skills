@@ -1,14 +1,14 @@
 ---
 name: differential-expression-pydeseq2
 description: "Run DESeq2-style bulk RNA-seq differential expression in Python with PyDESeq2 0.5.4: count and metadata checks, a full-rank formula design with stated reference levels, size factors, dispersions, an explicit Wald-test contrast, adjusted p-values with missing values kept, and optional apeGLM-style shrinkage of one coefficient. PyDESeq2 provides Wald tests only: it has no likelihood-ratio test, so omnibus and reduced-model tests go to R DESeq2 (deseq2-basics). Use when the project is Python-first, counts come from biological replicates, and DESeq2-compatible methods are wanted without switching to R."
-license: Apache-2.0 AND MIT
+license: Apache-2.0
 tool_type: python
 primary_tool: pydeseq2
 user-invocable: false
 metadata:
   version: "1.2.0"
-  origin: "adapted"
-  credit: "Adapted from scientific-agent-skills by K-Dense Inc. (MIT)."
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 

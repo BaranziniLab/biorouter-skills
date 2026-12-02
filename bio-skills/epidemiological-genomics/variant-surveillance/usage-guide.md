@@ -92,8 +92,8 @@ Tell the AI agent what surveillance question to answer:
 - phylogenetics/modern-tree-inference - Non-UShER topology
 - phylogenetics/tree-io - Tree parsing for Augur output
 - comparative-genomics/whole-genome-alignment - Reference-based alignment
-- variant-calling/vcf-basics - VCF for lineage-defining mutations
-- variant-calling/variant-calling - Variant calling for wastewater (lofreq, ivar)
+- variant-calling/variant-calling-vcf-basics - VCF for lineage-defining mutations
+- variant-calling/variant-calling-germline-calling - Variant calling for wastewater (lofreq, ivar)
 - variant-calling/filtering-best-practices - Per-amplicon coverage filtering
 - read-alignment/bwa-alignment - Read mapping upstream
 - long-read-sequencing/long-read-alignment - Long-read for ARTIC-Midnight 1200

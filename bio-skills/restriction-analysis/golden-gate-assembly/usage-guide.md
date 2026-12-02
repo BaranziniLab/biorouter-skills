@@ -92,4 +92,4 @@ def validate(overhangs):
 - restriction-sites - Find any enzyme's sites in a part
 - fragment-analysis - Verify an assembly by predicted digest
 - genome-engineering/grna-design - Design the constructs this assembly builds
-- sequence-manipulation/transcription-translation - Confirm domestication preserved the protein
+- sequence-manipulation/sequence-manipulation-transcription-translation - Confirm domestication preserved the protein

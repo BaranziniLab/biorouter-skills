@@ -1,7 +1,7 @@
 ---
 name: single-cell-doublet-detection
 description: Detect and remove doublets (two or more cells in one droplet) from single-cell RNA-seq using scDblFinder (R), Scrublet (Python), and DoubletFinder (R). Use when flagging artificial intermediate populations before clustering, setting the expected doublet rate from recovered-cell counts, running detection per sample before integration, choosing between simulate-and-score methods, or interpreting a non-bimodal score histogram.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: scDblFinder
 user-invocable: false

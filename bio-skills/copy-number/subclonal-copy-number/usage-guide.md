@@ -69,4 +69,4 @@ Tell the AI agent what to do:
 - copy-number/hrd-scoring - Whole-genome-doubling correction for the LST scar
 - copy-number/recurrent-cnv - Copy-number signatures including WGD and chromothripsis
 - copy-number/cnv-visualization - Visualizing subclonal segments and BAF
-- variant-calling/vcf-basics - SNV calls for cancer cell fraction and WGD timing
+- variant-calling/variant-calling-vcf-basics - SNV calls for cancer cell fraction and WGD timing

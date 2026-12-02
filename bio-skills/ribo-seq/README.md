@@ -16,6 +16,7 @@ Analyze ribosome profiling (Ribo-seq) data to study translation at codon resolut
 | translation-efficiency | Differential TE separating translational control from buffering |
 | ribosome-stalling | Detect pausing with local-relative metrics, judging drug artifacts |
 | initiation-site-mapping | Map start codons, including non-AUG, from harringtonine/LTM/Ribo-RET data |
+| ribo-seq-pipeline | Ribo-seq FASTQ to ORF detection and translation efficiency: harvest-method commitment (CHX invalidates dwell-time), UMI-only dedup, 3-nt periodicity hard gate, per-length P-site offsets, count-GLM TE |
 
 ## Method Selection
 
@@ -57,4 +58,4 @@ pip install plastid
 - **read-alignment** - Spliced and unspliced read alignment
 - **rna-quantification** - Matched RNA-seq quantification for translation efficiency
 - **differential-expression** - Count-based differential testing for ORFs and TE
-- **workflows/riboseq-pipeline** - End-to-end orchestration of these skills
+- **ribo-seq/ribo-seq-pipeline** - End-to-end orchestration of these skills

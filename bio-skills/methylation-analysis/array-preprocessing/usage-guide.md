@@ -81,4 +81,4 @@ Tell your AI agent what you want to do:
 - epigenetic-clocks - Consumes the clean beta matrix
 - ewas-design - Study design, batch, and inference layer
 - long-read-sequencing/nanopore-methylation - Native long-read methylation (different platform)
-- workflows/methylation-pipeline - End-to-end pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end pipeline

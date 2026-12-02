@@ -11,9 +11,9 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 | Source | Commit or version | Licence | Credit and people | Use and what | Files | Via |
 |---|---|---|---|---|---|---|
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `epitranscriptomics` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: epitranscriptomics at d91ed3d, as this item's README.md, m6a-differential/SKILL.md, m6a-differential/examples/differential_m6a.R and 16 more files | `README.md`, `m6a-differential/SKILL.md`, `m6a-differential/examples/differential_m6a.R`, `m6a-differential/usage-guide.md`, `m6a-peak-calling/SKILL.md`, `m6a-peak-calling/examples/exomepeak2_peaks.R`, `m6a-peak-calling/examples/macs3_peaks.sh`, `m6a-peak-calling/usage-guide.md`, `m6anet-analysis/SKILL.md`, `m6anet-analysis/examples/m6anet_workflow.py`, `m6anet-analysis/usage-guide.md`, `merip-preprocessing/SKILL.md`, `merip-preprocessing/examples/align_merip.sh`, `merip-preprocessing/examples/merip_qc.py`, `merip-preprocessing/usage-guide.md`, `modification-visualization/SKILL.md`, `modification-visualization/examples/deeptools_metagene.sh`, `modification-visualization/examples/guitar_metagene.R`, `modification-visualization/usage-guide.md` |  |
-| [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `clip-seq/m6a-clip` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: clip-seq/m6a-clip at d91ed3d, as this item's m6a-clip/SKILL.md, m6a-clip/usage-guide.md, m6a-clip/examples/run_miclip2.sh | `m6a-clip/SKILL.md`, `m6a-clip/usage-guide.md`, `m6a-clip/examples/run_miclip2.sh` |  |
+| [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `workflows/merip-pipeline` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: workflows/merip-pipeline at d91ed3d, as this item's epitranscriptomics-pipeline/SKILL.md, epitranscriptomics-pipeline/examples/merip_full_pipeline.sh and epitranscriptomics-pipeline/usage-guide.md | `epitranscriptomics-pipeline/SKILL.md`, `epitranscriptomics-pipeline/examples/merip_full_pipeline.sh`, `epitranscriptomics-pipeline/usage-guide.md` |  |
 
-Changes for Biorouter: Edited: modification-visualization/SKILL.md and modification-visualization/usage-guide.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 edits m6a-peak-calling/SKILL.md and m6a-peak-calling/usage-guide.md to name the shipped clip-seq/clip-peak-calling and epitranscriptomics/m6a-clip components, and m6a-clip moved in from clip-seq (as epitranscriptomics-m6a-clip) with a scope section that records the boundary to m6a-peak-calling, m6a-differential, m6anet-analysis and the clip-seq bundle.
+Changes for Biorouter: Edited: modification-visualization/SKILL.md and modification-visualization/usage-guide.md. Of 2307 lines taken from its sources, 2307 are kept unchanged and 0 changed; 2 lines are written for Biorouter. Version 1.2.0: moved in: merip-pipeline (from workflows, now epitranscriptomics-pipeline).
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -69,13 +69,13 @@ Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:epitranscriptomic
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
-### m6a-clip (`epitranscriptomics-m6a-clip`)
+### epitranscriptomics-pipeline (`epitranscriptomics-pipeline`)
 
-Adapted from bioSkills by GPTomics (MIT).
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
-Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: Apache-2.0 AND MIT. Status: active. Source path: `GPTomics/bioSkills:clip-seq/m6a-clip`.
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:workflows/merip-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

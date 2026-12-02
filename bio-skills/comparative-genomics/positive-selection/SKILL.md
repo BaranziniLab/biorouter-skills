@@ -501,4 +501,4 @@ For genome-wide scans (> 5000 genes), parallelize per-gene analyses with Snakema
 - phylogenetics/modern-tree-inference - Tree inference required for codeml
 - population-genetics/selection-statistics - SFS-based alpha + DFE methods
 - causal-genomics/heritability-partitioning - LDSC partition includes positive-selection annotations
-- variant-calling/variant-annotation - Functional annotation of selected sites
+- variant-calling/variant-calling-annotation - Functional annotation of selected sites

@@ -110,4 +110,4 @@ Tell your AI agent what you want to do:
 - metagenomics/kraken-classification - Shotgun (raw-read, not ASV) k-mer classification
 - metagenomics/metaphlan-profiling - Shotgun marker-gene profiling; a different input artifact
 - phylogenetics/tree-io - Phylogenetic tree for UniFrac / Faith PD on the classified table
-- workflows/microbiome-pipeline - End-to-end amplicon pipeline
+- microbiome/microbiome-pipeline - End-to-end amplicon pipeline

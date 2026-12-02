@@ -1,7 +1,7 @@
 ---
 name: long-read-sequencing-nanopore-methylation
 description: Calls DNA base modifications (5mC, 5hmC, 6mA, 4mC) directly from Oxford Nanopore and PacBio HiFi long reads encoded as MM/ML SAM tags, piles them into per-site bedMethyl with modkit (or pb-CpG-tools for PacBio), and produces phased allele-specific methylation. Covers why methylation is a basecalling decision that cannot be recovered later, the MM/ML tag-drop failure that silently zeroes methylation through alignment, the MM ? vs . no-call semantics, 5mC/5hmC resolution vs bisulfite, modkit's 10th-percentile auto-threshold, and the haplotagged ASM workflow. Use when calling 5mC/5hmC/6mA from a modBAM, generating bedMethyl, preserving methylation tags through alignment, doing allele-specific or differential methylation, or QC-ing a modification BAM.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: modkit
 user-invocable: false
@@ -164,4 +164,4 @@ Each haplotype gets ~half the coverage, so the per-site 10x floor effectively wa
 - methylation-analysis/dmr-detection - DMR statistics downstream of bedMethyl
 - methylation-analysis/methylkit-analysis - methylKit differential methylation
 - epitranscriptomics/m6anet-analysis - Direct-RNA m6A (out of scope here)
-- workflows/methylation-pipeline - End-to-end methylation pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end methylation pipeline

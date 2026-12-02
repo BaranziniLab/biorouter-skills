@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: samtools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -371,5 +371,5 @@ samtools view -c -F 1024 marked.bam
 - alignment-filtering - Filter duplicates from output
 - alignment-amplicon-clipping - Use ampliconclip instead of markdup for amplicon panels
 - bam-statistics - Check duplicate rates with flagstat / mosdepth
-- variant-calling/variant-calling - Standard variant calling expects deduped BAMs
+- variant-calling/variant-calling-germline-calling - Standard variant calling expects deduped BAMs
 - read-qc/quality-reports - Pre-alignment QC including UMI extraction

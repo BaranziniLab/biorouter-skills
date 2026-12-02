@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: ViennaRNA
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -260,7 +260,7 @@ Dot-bracket is the default text form; CT and BPSEQ are the interchange formats d
 - covariation-analysis - Statistically validate a predicted conserved structure with R-scape
 - genome-annotation/ncrna-annotation - Genome-wide ncRNA annotation
 - small-rna-seq/target-prediction - miRNA-target prediction using accessibility
-- sequence-manipulation/sequence-properties - Sequence composition and GC content
+- sequence-manipulation/sequence-manipulation-sequence-properties - Sequence composition and GC content
 - data-visualization/heatmaps-clustering - Rendering the base-pair probability matrix (dot plot)
 
 ## References

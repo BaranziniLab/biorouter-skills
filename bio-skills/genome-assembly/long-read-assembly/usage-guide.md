@@ -65,6 +65,6 @@ Tell your AI agent what you want to do:
 - assembly-polishing - Polishes the low-QV contigs this skill produces
 - assembly-qc - QUAST/BUSCO/Merqury QV assessment; the QV is the real deliverable
 - long-read-sequencing/long-read-qc - Read QC and conservative filtering before assembly
-- long-read-sequencing/basecalling - Basecaller era and model that set the assembler flag
+- long-read-sequencing/long-read-sequencing-basecalling - Basecaller era and model that set the assembler flag
 - read-qc/contamination-screening - Screen reads for contamination before assembling
 - workflows/genome-assembly-pipeline - End-to-end QC -> assemble -> polish -> scaffold -> QC

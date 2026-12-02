@@ -112,7 +112,7 @@ Respect `Retry-After` header on HTTP 429. For >5,000 queries, switch to BioMart 
 
 ## VEP (Variant Effect Predictor)
 
-VEP via REST is the right call for ad hoc variant annotation. For batch variant annotation (>1000 variants), download VEP and run locally (`variant-calling/variant-annotation` skill).
+VEP via REST is the right call for ad hoc variant annotation. For batch variant annotation (>1000 variants), download VEP and run locally (`variant-calling/variant-calling-annotation` skill).
 
 REST modes:
 - `/vep/{species}/region/{region}/{allele}` — single variant by coordinate
@@ -293,7 +293,7 @@ def ld_pairwise(species, var1, var2, population='1000GENOMES:phase_3:CEU'):
 - **Trigger:** VEP REST for 100K variants.
 - **Mechanism:** REST is per-variant; rate-limit makes this infeasible.
 - **Symptom:** Days-long runtime; many 429s.
-- **Fix:** Download VEP and run locally (`variant-calling/variant-annotation` skill); reserve REST for ad hoc <1K variants.
+- **Fix:** Download VEP and run locally (`variant-calling/variant-calling-annotation` skill); reserve REST for ad hoc <1K variants.
 
 ### Wrong species name
 - **Trigger:** Using `Homo_sapiens` instead of `human`, or arbitrary capitalization.
@@ -336,6 +336,6 @@ def ld_pairwise(species, var1, var2, population='1000GENOMES:phase_3:CEU'):
 - biomart-queries - Ensembl BioMart for bulk (>5K) ID mapping
 - ortholog-inference - Compara orthologs via Ensembl REST and other resources
 - uniprot-access - Cross-reference Ensembl IDs in UniProt entries
-- variant-calling/variant-annotation - Local VEP for bulk variant annotation
+- variant-calling/variant-calling-annotation - Local VEP for bulk variant annotation
 - ncbi-datasets-cli - NCBI alternative for genome / gene data
 - entrez-search - NCBI alternative for non-Ensembl queries

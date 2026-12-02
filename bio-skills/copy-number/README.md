@@ -21,6 +21,7 @@ Detect, interpret, and characterize copy number variants from whole-genome, exom
 | focal-amplification-ecdna | ecDNA vs BFB vs HSR amplicon architecture with AmpliconArchitect |
 | subclonal-copy-number | Subclonal CN, whole-genome doubling, and copy-number evolution |
 | cnv-visualization | Profile, allele-specific, and cohort CNV figures |
+| copy-number-pipeline | BAM to segmented, integer-called CNVs: germline-vs-somatic fork (CNVkit / GATK gCNV), build+BED+assay-matched-PoN commitment, reference-before-segmentation, purity/ploidy-before-integer-calls, center-before-GISTIC2 |
 
 ## Example Prompts
 

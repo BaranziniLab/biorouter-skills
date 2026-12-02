@@ -1,7 +1,7 @@
 ---
 name: workflows-gwas-pipeline
 description: Orchestrates the GWAS pipeline from genotypes to association results, chaining PLINK2 QC (variant-then-sample missingness, controls-only HWE, KING relatedness), panel harmonization + joint phasing/imputation to dosages, long-range-LD-excluded PCA, and an engine chosen by sample structure (PLINK2-GLM / regenie / SAIGE / BOLT-LMM), with LDSC-intercept diagnostics. Use when committing the genome build + ancestry-matched imputation panel once (ancestry match > panel size), running the strand/allele harmonization gate (drop intermediate-frequency palindromes), imputing cases+controls TOGETHER on dosages, excluding long-range-LD regions before PCA, choosing an LMM when relatedness/structure is present (PCs cannot remove a covariance), or separating polygenicity from confounding via the LDSC intercept. Hands mechanism to the population-genetics and phasing-imputation component skills; not a re-teach of any single step.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: PLINK2
 workflow: true
@@ -22,8 +22,11 @@ qc_checkpoints:
   - after_association: "Lambda ~1.0, expected QQ plot"
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -394,4 +397,4 @@ echo "Results: ${OUTDIR}/gwas.*.glm.*"
 - population-genetics/association-testing - Single-variant models (PC-GLM vs LMM, SPA/Firth) on dosages
 - population-genetics/rare-variant-association - Gene-based burden/SKAT/SKAT-O for rare variants
 - population-genetics/linkage-disequilibrium - LD concepts
-- workflows/causal-genomics-pipeline - Downstream: the emitted sumstats (CHR/POS/EA/OA/EAF/BETA/SE/P/N, build documented) are its input contract
+- causal-genomics/causal-genomics-pipeline - Downstream: the emitted sumstats (CHR/POS/EA/OA/EAF/BETA/SE/P/N, build documented) are its input contract

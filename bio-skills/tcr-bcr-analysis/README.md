@@ -16,6 +16,7 @@ Analyze T-cell receptor (TCR) and B-cell receptor (BCR) repertoires from bulk or
 | scirpy-analysis | Single-cell TCR/BCR clonotype definition, chain-pairing QC, and gene-expression integration |
 | repertoire-visualization | Rarefaction, spectratype, clonal tracking, overlap and network figures with correct-comparison guidance |
 | specificity-annotation | Antigen-specificity database annotation, sequence clustering with generation-probability nulls, and supervised TCR-epitope predictors (folded in from immunoinformatics/tcr-epitope-binding) |
+| tcr-bcr-analysis-pipeline | TCR/BCR repertoire from FASTQ to clonotype diversity |
 
 ## Example Prompts
 

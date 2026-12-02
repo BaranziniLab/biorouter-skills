@@ -81,4 +81,4 @@ Tell your AI agent what you want to do:
 - experimental-design/multiple-testing - FDR/FWER theory behind the corrections applied here
 - long-read-sequencing/nanopore-methylation - Long-read MM/ML calling; pipe per-site counts here for count-based statistics
 - differential-expression/deseq2-basics - Analogous dispersion-shrinkage / empirical-Bayes machinery
-- workflows/methylation-pipeline - End-to-end bisulfite pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end bisulfite pipeline

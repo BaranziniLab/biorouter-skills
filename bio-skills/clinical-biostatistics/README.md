@@ -25,6 +25,7 @@ Postdoc/regulatory-grade statistical analysis methods for clinical trial data, s
 | analyze-stats | Run reproducible statistical analyses for medical research: Table 1, diagnostic accuracy, agreement, regression, survival, propensity score |
 | calc-sample-size | Sample size and power for observational, diagnostic-accuracy, agreement, prediction-model and reader studies, with a written justification; trial endpoints are power-and-sample-size, omics experiments are experimental-design/power-analysis |
 | make-figures | Publication-ready medical figures: ROC, forest, calibration, Kaplan-Meier, flow diagrams, visual abstracts |
+| clinical-biostatistics-pipeline | CDISC data to ICH E9(R1) estimand-driven analysis: FDA 2023 marginal-vs-conditional logistic, MMRM/reference-based MI, modern HTE subgroup methods, graphical multiplicity, survival, CONSORT 2025 reporting |
 
 ## Example Prompts
 

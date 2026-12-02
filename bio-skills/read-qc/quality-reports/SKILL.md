@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: fastqc
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -145,4 +145,4 @@ read-qc/quality-filtering - Drop low-quality reads and trim ends
 read-qc/fastp-workflow - All-in-one QC + trim, including 2-color poly-G
 read-qc/contamination-screening - Resolve a bimodal-GC or unexpected overrepresented-sequence signal
 read-qc/rnaseq-qc - Transcriptome QC (strandedness, gene-body coverage) on the aligned BAM
-sequence-io/sequence-statistics - Programmatic per-file sequence summaries
+sequence-io/sequence-io-sequence-statistics - Programmatic per-file sequence summaries

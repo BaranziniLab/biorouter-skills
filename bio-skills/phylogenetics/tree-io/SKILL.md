@@ -32,7 +32,7 @@ Bio.Phylo stores a Newick `[&...]` bracket as opaque `.comment` text and does NO
 - Python: `Phylo.read('tree.nwk', 'newick')`, `Phylo.convert(...)` (Bio.Phylo)
 - Annotation-critical: `dendropy.Tree.get(..., extract_comment_metadata=True)` or treeio `read.beast()`
 
-Scope: reading, writing, converting, and inspecting tree files, and selecting a parser that keeps the annotations the analysis needs. Rooting, pruning, collapsing -> tree-manipulation. Plotting and mapping annotations onto branches -> tree-visualization. Producing BEAST/MrBayes annotated trees -> bayesian-inference, divergence-dating. Taxon-name sanitization shares the whitespace traps in sequence-io/read-sequences.
+Scope: reading, writing, converting, and inspecting tree files, and selecting a parser that keeps the annotations the analysis needs. Rooting, pruning, collapsing -> tree-manipulation. Plotting and mapping annotations onto branches -> tree-visualization. Producing BEAST/MrBayes annotated trees -> bayesian-inference, divergence-dating. Taxon-name sanitization shares the whitespace traps in sequence-io/sequence-io-read-sequences.
 
 ## The Single Most Important Modern Insight
 
@@ -174,4 +174,4 @@ Vos RA, Balhoff JP, Caravas JA, et al. 2012. NeXML: rich, extensible, and verifi
 - tree-visualization - ggtree and ETE consume the annotations preserved here
 - bayesian-inference - produces the BEAST/MrBayes annotated trees whose metadata must survive
 - divergence-dating - produces MCC trees with HPD intervals on node ages
-- sequence-io/read-sequences - taxon-name sanitization shares the whitespace and non-ASCII traps
+- sequence-io/sequence-io-read-sequences - taxon-name sanitization shares the whitespace and non-ASCII traps

@@ -16,6 +16,7 @@ Design CRISPR edits and their safety checks: guide RNAs for knockout, off-target
 | base-editing-design | Design CBE/ABE guides for transitions by window/bystander purity, editor variant, and the three off-target classes |
 | prime-editing-design | Design pegRNA panels and choose the PE2/PE3b/PE5max/PE7 system (PBS/RTT, MMR evasion, epegRNA) |
 | hdr-template-design | Design knock-in donors (ssODN/lssDNA/dsDNA/AAV) with a codon-checked blocking mutation |
+| genome-engineering-pipeline | Target to CRISPR constructs with branching strategies |
 
 ## Example Prompts
 

@@ -80,4 +80,4 @@ Tell your AI agent what you want to do:
 - specificity-annotation - Convergent/public antibody signatures
 - phylogenetics/tree-visualization - General lineage-tree plotting concepts
 - phylogenetics/modern-tree-inference - Phylogenetic inference background
-- workflows/tcr-pipeline - End-to-end orchestration
+- tcr-bcr-analysis/tcr-bcr-analysis-pipeline - End-to-end orchestration

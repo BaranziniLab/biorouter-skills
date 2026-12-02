@@ -1,12 +1,12 @@
 ---
 name: causal-genomics-proteome-mr-drug-target
 description: Runs cis-pQTL Mendelian randomization for drug-target validation using UKB-PPP (Olink), deCODE (SomaScan), Fenland, INTERVAL, ARIC, and FinnGen-PPP proteomes plus colocalization triangulation, phenome-wide on-target adverse-effect scans, cross-platform Olink/SomaScan replication, and PAV (protein-altering variant) sensitivity. Use when nominating or de-risking a drug target from plasma-proteome GWAS, mimicking pharmacological inhibition via cis-pQTL instruments, separating shared-causal from LD-confounded signal under the Schmidt 2020 cis-MR framework, screening on-target adverse phenotypes pheWAS-style, or producing publication-grade STROBE-MR plus PP.H4 evidence for a target gene.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: TwoSampleMR
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -468,5 +468,5 @@ pQTL data acquisition: UKB-PPP via the UK Biobank pre-published portal (ukb-ppp.
 - causal-genomics/effector-gene-prioritization - Open Targets L2G concordance leg of the triangulation panel
 - population-genetics/association-testing - Source GWAS pipelines for pQTL discovery
 - population-genetics/linkage-disequilibrium - LD-matrix construction for cis-IVW correl=TRUE
-- variant-calling/variant-annotation - VEP PAV annotation for sensitivity analysis
+- variant-calling/variant-calling-annotation - VEP PAV annotation for sensitivity analysis
 - clinical-databases/clinvar-lookup - Pathogenic-variant context for nominated targets

@@ -1,15 +1,15 @@
 ---
 name: chipseq-allele-specific-binding
 description: "Detects allele-specific signal from heterozygous variants in ChIP-seq and CUT&RUN (TF or histone binding), ATAC-seq (accessibility and caQTL) and RNA-seq (allele-specific expression) using WASP (reference-bias filter; mandatory upstream), GATK ASEReadCounter, RASQUAL (joint QTL and bias-corrected testing), BaalChIP (beta-binomial with copy-number-aware overdispersion) and AlleleSeq (personalized diploid genome). Handles imprinted loci, X-inactivation, cancer copy-number imbalance and RNA editing. This is the single shared allele-specific regulatory component: the ATAC workflow is in references/allele-specific-accessibility.md and the RNA workflow in references/rna-allele-specific-expression.md. Use when identifying variants with allelic effects on binding, accessibility or expression, fine-mapping regulatory variants, or validating deep-learning variant predictions."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: WASP
 user-invocable: false
 metadata:
   version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
-  origin: "adapted"
-  credit: "Adapted from bioSkills by GPTomics (MIT)."
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -324,5 +324,5 @@ In cancer cells, copy-number gain of one allele alters effective allele dose; ra
 - chip-seq/peak-annotation - Annotate ASB variants to genes / cCREs
 - atac-seq/enhancer-gene-linking - Map allele-specific variants to target genes (the former atac-seq/allele-specific-accessibility is merged into this component)
 - causal-genomics/fine-mapping - ASB as fine-mapping orthogonal evidence
-- variant-calling/variant-annotation - Annotate hetSNPs before ASB
+- variant-calling/variant-calling-annotation - Annotate hetSNPs before ASB
 - phasing-imputation/haplotype-phasing - Required for AlleleSeq

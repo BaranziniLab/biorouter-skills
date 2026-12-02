@@ -392,7 +392,7 @@ Other failure modes:
 - alignment/msa-statistics - Calculate identity, similarity metrics
 - alignment/structural-alignment - Twilight-zone alternative when sequence signal fails (Foldseek, TM-align, pLM aligners)
 - alignment/alignment-trimming - Remove unreliable columns post-alignment
-- sequence-manipulation/motif-search - Pattern matching in sequences
+- sequence-manipulation/sequence-manipulation-motif-search - Pattern matching in sequences
 
 ## References
 

@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: Bio.Restriction
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -180,7 +180,7 @@ Extra bands and a smeary ladder of intermediate sizes often signal a **partial d
 - restriction-sites - Find the cut positions that drive fragment calculation
 - restriction-mapping - Order sites and compute inter-site distances
 - enzyme-selection - Choose enzymes that give a resolvable, diagnostic band pattern
-- sequence-manipulation/seq-objects - Work with the fragment Seq objects
+- sequence-manipulation/sequence-manipulation-seq-objects - Work with the fragment Seq objects
 
 ## References
 

@@ -10,7 +10,7 @@ Analysis of Oxford Nanopore and PacBio long-read data: basecalling, QC, alignmen
 
 | Skill | Description |
 |-------|-------------|
-| basecalling | Basecall raw signal (POD5/FAST5) with Dorado, requesting modifications at basecall time |
+| long-read-sequencing-basecalling | Basecall raw signal (POD5/FAST5) with Dorado, requesting modifications at basecall time |
 | long-read-qc | Assess read length/quality/identity and run health; filter for the downstream goal |
 | long-read-alignment | Map reads with the error-rate-matched minimap2 preset, preserving SV/methylation tags |
 | medaka-polishing | Polish ONT assemblies with the basecaller-matched medaka consensus model |
@@ -19,6 +19,7 @@ Analysis of Oxford Nanopore and PacBio long-read data: basecalling, QC, alignmen
 | structural-variants | Detect SVs with Sniffles2/cuteSV; joint-genotype cohorts; Truvari benchmarking |
 | nanopore-methylation | Pile up 5mC/5hmC/6mA from MM/ML tags into bedMethyl with modkit |
 | isoseq-analysis | Discover, classify, and filter full-length isoforms (PacBio + ONT) with SQANTI3/pigeon |
+| long-read-sequencing-pipeline | Long-read SV workflow: basecalling to platform-matched alignment, Sniffles2/cuteSV/pbsv calling, two-step .snf cohort merge, and Truvari benchmarking (Tier1 + CMRG) |
 
 ## Example Prompts
 

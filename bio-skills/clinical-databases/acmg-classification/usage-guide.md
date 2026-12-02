@@ -125,4 +125,4 @@ bcftools query -H -f '%CHROM\t%POS\t%REF\t%ALT\t%INFO/SYMBOL\t%INFO/Consequence\
 - clinical-databases/clinvar-lookup - ClinVar evidence aggregation
 - clinical-databases/gnomad-frequencies - Whiffin FAF95 for BS1/BA1
 - clinical-databases/myvariant-queries - Aggregated annotation pull
-- variant-calling/variant-annotation - Consequence and transcript columns that feed PVS1 and PP3/BP4
+- variant-calling/variant-calling-annotation - Consequence and transcript columns that feed PVS1 and PP3/BP4

@@ -76,4 +76,4 @@ Tell the AI agent what to do:
 - copy-number/hrd-scoring - LOH/LST/TAI scars from allele-specific output
 - copy-number/cnvkit-analysis - Relative depth-only calling
 - copy-number/gatk-cnv - GATK somatic CNV (relative; no purity/ploidy)
-- variant-calling/vcf-basics - SNV VCFs for BAF and clonal-mutation cross-checks
+- variant-calling/variant-calling-vcf-basics - SNV VCFs for BAF and clonal-mutation cross-checks

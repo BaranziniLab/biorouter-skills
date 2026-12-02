@@ -83,7 +83,7 @@ Tell your AI agent what you want to do:
 
 ## Related Skills
 
-- reporting/quarto-reports - Embed in scientific reports
+- reporting/quarto-authoring - Embed in scientific reports
 - reporting/rmarkdown-reports - htmlwidgets in Rmd
 - ggplot-visualization (core skill) - ggplot for ggplotly conversion
 - data-visualization/dimensionality-reduction-plots - Interactive UMAP/PCA

@@ -73,4 +73,4 @@ Tell your AI agent what you want to do:
 - kraken-classification - Taxonomic context for the community
 - genome-assembly/metagenome-assembly - Assembly/binning and ARG-host linkage
 - contamination-controls - Host depletion before resistome profiling
-- workflows/metagenomics-pipeline - End-to-end shotgun analysis
+- metagenomics/metagenomics-pipeline - End-to-end shotgun analysis

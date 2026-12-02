@@ -1,7 +1,7 @@
 ---
 name: outlier-splicing-detection
 description: Detects aberrant splicing in single rare-disease patients vs a control panel using FRASER 2.0 (Bioconductor; Beta-binomial autoencoder on Intron Jaccard Index, default delta cutoff 0.1, q hyperparameter), OUTRIDER (gene-level outlier expression via autoencoder denoising), LeafcutterMD (Dirichlet-multinomial outlier mode of LeafCutter for annotation-free junctions), and DROP (Snakemake pipeline integrating FRASER2 + OUTRIDER + monoallelic expression for clinical diagnostics). The statistical model is fundamentally different from differential splicing — single-sample-vs-cohort outlier detection rather than two-group comparison. Standard tool in EU rare-disease (Solve-RD) and NIH UDN programs. Use when applying RNA-seq to undiagnosed Mendelian disease, validating predicted splice variants in clinical samples, or detecting cryptic splicing in disease tissue.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: FRASER
 user-invocable: false
@@ -377,7 +377,7 @@ For each, the gene must be expressed in the queried tissue. Verify with GTEx bef
 - differential-splicing - When testing multiple patients vs controls (>=10 vs cohort)
 - splicing-qc - Library / depth / tissue prerequisites
 - clinical-databases/acmg-classification - ACMG/AMP framework integration
-- workflows/clinical-trial-pipeline - Trial-grade RNA-seq diagnostics
+- clinical-biostatistics/clinical-biostatistics-pipeline - Trial-grade RNA-seq diagnostics
 
 ## References
 

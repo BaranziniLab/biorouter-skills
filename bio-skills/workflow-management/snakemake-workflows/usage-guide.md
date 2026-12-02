@@ -86,6 +86,6 @@ Tell your AI agent what you want to do:
 
 - workflow-management/nextflow-pipelines - The reactive-dataflow alternative for runtime-emergent DAGs
 - workflow-management/nf-core-pipelines - Run a curated community pipeline instead of authoring one
-- workflows/rnaseq-to-de - An end-to-end RNA-seq pipeline this engine orchestrates
+- differential-expression/differential-expression-pipeline - An end-to-end RNA-seq pipeline this engine orchestrates
 - read-qc/quality-reports - The QC step a pipeline wraps as an early rule
 - read-alignment/bwa-alignment - The aligner invoked inside a Snakemake shell rule

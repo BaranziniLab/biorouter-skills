@@ -1,7 +1,7 @@
 ---
 name: chipseq-chip-deep-learning
 description: "Trains and applies base-resolution sequence-to-function models on chromatin and binding data: ATAC-seq (chromBPNet with a Tn5 bias model, scBasset), ChIP-seq, ChIP-nexus and CUT&RUN (BPNet), long-context Enformer, DeepSEA and the precomputed JASPAR deep-learning collection. Performs in silico mutagenesis for variant effects, DeepLIFT and gradient attribution, and TF-MoDISco motif discovery. This is the single shared component for ATAC-seq and ChIP-seq models: the ATAC workflow is in references/atac-seq-models.md. Use when predicting variant effects on accessibility or TF binding, discovering soft motif syntax, or applying precomputed models. Observed allelic imbalance is chip-seq/allele-specific-binding; RBP binding from RNA sequence is clip-seq/clip-deep-learning."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: chrombpnet
 user-invocable: false

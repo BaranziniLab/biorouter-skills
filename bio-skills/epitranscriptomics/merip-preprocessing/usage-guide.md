@@ -108,4 +108,4 @@ Reference inputs:
 - alignment-files/sam-bam-basics - General BAM mechanics, samtools fundamentals
 - alignment-files/duplicate-handling - General dedup philosophy (NOT applicable to non-UMI MeRIP)
 - chip-seq/chipseq-qc - ChIP-seq IP QC concepts transfer directly to MeRIP
-- workflows/rnaseq-to-de - End-to-end pipeline orchestration
+- differential-expression/differential-expression-pipeline - End-to-end pipeline orchestration

@@ -1,7 +1,7 @@
 ---
 name: single-cell-cnv-inference
 description: Infer large-scale copy-number alterations from tumor single-cell or single-nucleus RNA-seq to separate malignant from normal cells and call subclones, using inferCNV, copyKAT, Numbat, and SCEVAN. Use when separating malignant from normal cells in a tumor scRNA-seq dataset, inferring chromosome-arm CNVs or aneuploidy from expression, calling tumor subclones from single cells, choosing a CNV-inference method (reference-based vs reference-free, expression-only vs allele-aware), or deciding which cells are tumor before downstream analysis.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: inferCNV
 user-invocable: false

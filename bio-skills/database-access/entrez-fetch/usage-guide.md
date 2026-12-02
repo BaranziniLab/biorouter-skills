@@ -73,4 +73,4 @@ Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit fr
 - entrez-link - Cross-database navigation via ELink
 - batch-downloads - History-server pipelines for large fetches
 - ncbi-datasets-cli - Modern CLI for genome and gene metadata
-- sequence-io/read-sequences - Parse downloaded FASTA/GenBank locally
+- sequence-io/sequence-io-read-sequences - Parse downloaded FASTA/GenBank locally

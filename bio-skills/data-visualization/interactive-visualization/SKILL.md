@@ -267,7 +267,7 @@ htmlwidgets is the R answer to plotly's JavaScript wrapping — many specialized
 
 ## Related Skills
 
-- reporting/quarto-reports - Embed interactive HTML in scientific reports
+- reporting/quarto-authoring - Embed interactive HTML in scientific reports
 - reporting/rmarkdown-reports - htmlwidgets in Rmd
 - ggplot-visualization (core skill) - ggplot input for ggplotly
 - data-visualization/dimensionality-reduction-plots - Interactive UMAP/PCA exploration

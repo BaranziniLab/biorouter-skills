@@ -72,4 +72,4 @@ Tell your AI agent what you want to do:
 - proteomics-qc - assess run-level identification and quant quality
 - dia-analysis - run DIA-NN to produce the report this skill imports
 - expression-matrix/normalization - general intensity-matrix normalization patterns
-- workflows/proteomics-pipeline - end-to-end pipeline that begins with this import step
+- proteomics/proteomics-pipeline - end-to-end pipeline that begins with this import step

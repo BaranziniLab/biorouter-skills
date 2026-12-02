@@ -99,9 +99,9 @@ Reference inputs:
 - m6a-peak-calling - MeRIP peak set for orthogonal comparison
 - m6a-differential - MeRIP differential at the loci where m6Anet has direct stoichiometry
 - modification-visualization - Metagene and browser-track rendering of m6Anet site calls
-- long-read-sequencing/basecalling - Dorado / Guppy basecalling fundamentals
+- long-read-sequencing/long-read-sequencing-basecalling - Dorado / Guppy basecalling fundamentals
 - long-read-sequencing/long-read-alignment - General minimap2 alignment patterns
 - long-read-sequencing/long-read-qc - DRS yield, length distribution, basecall accuracy
 - long-read-sequencing/nanopore-methylation - DNA methylation calling sibling
-- variant-calling/vcf-basics - Per-site variant call framework analogue
+- variant-calling/variant-calling-vcf-basics - Per-site variant call framework analogue
 - rna-quantification/featurecounts-counting - For site-vs-MeRIP-peak comparison

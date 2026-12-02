@@ -280,5 +280,5 @@ Show the OncoPrint for visual transparency, but the per-gene-frequency *table* (
 - data-visualization/lollipop-protein-maps - Per-gene mutation maps on protein domains
 - data-visualization/color-palettes - Alteration-class palette selection
 - clinical-databases/variant-prioritization - Filter variants before OncoPrint
-- variant-calling/variant-annotation - Annotate consequences upstream
+- variant-calling/variant-calling-annotation - Annotate consequences upstream
 - copy-number/cnv-annotation - Integrate CNV calls into the oncoprint

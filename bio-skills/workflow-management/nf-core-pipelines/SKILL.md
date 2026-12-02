@@ -191,7 +191,7 @@ Every nf-core run aggregates per-tool QC into a single `multiqc_report.html` und
 
 - workflow-management/nextflow-pipelines - Author a Nextflow pipeline from scratch when no community pipeline fits
 - workflow-management/snakemake-workflows - Rule-based alternative engine for pipeline authoring
-- workflows/rnaseq-to-de - Take an nf-core/rnaseq count matrix into differential expression
+- differential-expression/differential-expression-pipeline - Take an nf-core/rnaseq count matrix into differential expression
 - read-qc/quality-reports - Interpret the FastQC/MultiQC QC surface a pipeline emits
 
 ## References

@@ -1,13 +1,16 @@
 ---
 name: methylation-array-preprocessing
 description: Turns raw Illumina Infinium methylation BeadChip IDATs (450K, EPIC, EPICv2) into a defensible beta/M matrix with sesame (openSesame/SigDF) or minfi (RGChannelSet -> MethylSet -> GenomicRatioSet). Covers Type I vs Type II probe chemistry and why raw Type II beta is compressed, the signal-to-beta math (beta = M/(M+U+100)) and M-value logit, detection-p / pOOBAH masking including the out-of-band deletion-artifact catch, dye-bias correction, and the normalization decision (noob, funnorm, quantile, SWAN, BMIQ, dasen, sesame QCDPB). Use when reading IDATs, choosing a normalization for a 450K/EPIC/EPICv2 cohort, deciding beta vs M, masking failed probes, or producing the corrected matrix before testing. For probe/sample filtering, EPICv2 replicate collapse, and sample-identity QC see array-qc-filtering; for native long-read 5mC see long-read-sequencing/nanopore-methylation (a different platform).
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: sesame
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -188,4 +191,4 @@ EPICv2 is NOT handled by mainstream minfi (it returns "Unknown" and duplicates p
 - epigenetic-clocks - Consumes the clean beta matrix
 - ewas-design - Study design, batch, and inference layer
 - long-read-sequencing/nanopore-methylation - Native long-read methylation (different platform)
-- workflows/methylation-pipeline - End-to-end pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end pipeline

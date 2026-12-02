@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: Flye
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -62,7 +62,7 @@ PacBio CLR (`--pacbio-raw`) is legacy - superseded by HiFi for all new PacBio wo
 | Quick draft / compute is the bottleneck | wtdbg2 or Raven | fastest; accept lower accuracy then polish |
 | PacBio HiFi (Q30+, CCS) | -> hifi-assembly | hifiasm phased haplotypes; wrong tool here |
 | After assembling (always) | -> assembly-polishing then assembly-qc | raw consensus is low-QV; not finished until polished + QV-measured |
-| Reads not yet QC'd / unknown chemistry | -> long-read-sequencing/long-read-qc, long-read-sequencing/basecalling | garbage-in caps the assembly; basecaller model sets the flag |
+| Reads not yet QC'd / unknown chemistry | -> long-read-sequencing/long-read-qc, long-read-sequencing/long-read-sequencing-basecalling | garbage-in caps the assembly; basecaller model sets the flag |
 | Genome size / coverage unknown | GenomeScope2 on accurate short reads (not raw ONT) | k-mer histograms from noisy reads inflate unique k-mers |
 
 ## Flye (the default)
@@ -173,6 +173,6 @@ ONT occasionally sequences two molecules as one read with an **internal adapter*
 - assembly-polishing - Polishes the contiguous-but-low-QV contigs this skill produces; assembly is not finished without it
 - assembly-qc - QUAST/BUSCO/Merqury; QV is the deliverable, N50 alone is a vanity metric
 - long-read-sequencing/long-read-qc - Read length/quality QC and conservative filtering before assembly
-- long-read-sequencing/basecalling - Basecaller era and model that determine the assembler input flag
+- long-read-sequencing/long-read-sequencing-basecalling - Basecaller era and model that determine the assembler input flag
 - read-qc/contamination-screening - Screen reads for host/vector contamination before assembling
 - workflows/genome-assembly-pipeline - End-to-end QC -> assemble -> polish -> scaffold -> QC

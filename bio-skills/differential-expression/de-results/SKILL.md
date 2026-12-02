@@ -1,7 +1,7 @@
 ---
 name: de-results
 description: "Extracts, filters, annotates and exports differential expression results from DESeq2 or edgeR, with the three meanings of padj=NA (independent filtering, Cook's outliers, all-zero), TREAT versus post-hoc fold-change filtering, p-value histogram diagnostics, gene annotation via org.db/biomaRt/mygene, GSEA preranked input, ORA background construction, replication reality at small n and SABV/sex-stratified reporting. Use when extracting and interpreting DE results, troubleshooting padj=NA, preparing ranked lists for pathway analysis, annotating gene IDs, or comparing DESeq2 and edgeR outputs. The choice and theory of the FDR method (BH, BY, Storey q-value, IHW, Bonferroni, Holm) is owned by experimental-design/multiple-testing."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: DESeq2
 user-invocable: false

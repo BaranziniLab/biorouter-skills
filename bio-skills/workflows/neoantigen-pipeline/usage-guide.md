@@ -92,7 +92,7 @@ Tell your AI agent what you want to do:
 - immunoinformatics/mhc-class-ii-prediction - Class II (CD4) neoantigens for vaccine help
 - immunoinformatics/neoantigen-prediction - pVACtools details
 - immunoinformatics/immunogenicity-scoring - Ranking algorithms
-- clinical-databases/hla-typing - HLA typing + HLA-LOH detection
-- clinical-databases/tumor-mutational-burden - TMB-H ICI biomarker
-- clinical-databases/msi-detection - MSI-H / dMMR ICI biomarker
-- clinical-databases/somatic-signatures - Mutational mechanism context
+- immunoinformatics/hla-typing - HLA typing + HLA-LOH detection
+- cancer-genomics/tumor-mutational-burden - TMB-H ICI biomarker
+- cancer-genomics/msi-detection - MSI-H / dMMR ICI biomarker
+- cancer-genomics/somatic-signatures - Mutational mechanism context

@@ -92,8 +92,8 @@ Tell the AI agent what transmission question to answer:
 - phylogenetics/divergence-dating - General-purpose dating beyond outbreaks
 - phylogenetics/bayesian-inference - BEAST mechanics beyond outbreak phylodynamics
 - comparative-genomics/whole-genome-alignment - Core-genome alignment for SNP-typing
-- variant-calling/vcf-basics - Per-isolate variant calls for SNP-typing
-- variant-calling/variant-calling - SNP calling that feeds snp-dists
+- variant-calling/variant-calling-vcf-basics - Per-isolate variant calls for SNP-typing
+- variant-calling/variant-calling-germline-calling - SNP calling that feeds snp-dists
 - read-alignment/bwa-alignment - Read mapping upstream
 - data-visualization/network-visualization - Transmission tree visualisation
 - workflows/somatic-variant-pipeline - End-to-end orchestration patterns

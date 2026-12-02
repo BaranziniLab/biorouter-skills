@@ -375,4 +375,4 @@ The caption is intentional: MeRIP differential reports CHANGES IN ENRICHMENT RAT
 - data-visualization/volcano-and-ma-plots - Volcano + MA plot recipes
 - data-visualization/multipanel-figures - Figure assembly
 - pathway-analysis/go-enrichment - GO enrichment on differential-peak-bearing gene lists
-- workflows/rnaseq-to-de - End-to-end pipeline orchestration patterns
+- differential-expression/differential-expression-pipeline - End-to-end pipeline orchestration patterns

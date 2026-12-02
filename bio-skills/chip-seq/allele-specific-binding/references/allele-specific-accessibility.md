@@ -293,7 +293,7 @@ RASQUAL output includes joint p-values, total-only and ASE-only sub-tests; the j
 - atac-seq/differential-accessibility - Cohort-level (cis + trans) differential
 - chip-seq/chip-deep-learning - Predicted variant effects vs observed allelic imbalance
 - atac-seq/enhancer-gene-linking - Map ASE-supported variants to target genes
-- variant-calling/vcf-basics - VCF input
+- variant-calling/variant-calling-vcf-basics - VCF input
 - variant-calling/joint-calling - Cohort genotype inputs
 - phasing-imputation/haplotype-phasing - Phasing before WASP
 - causal-genomics/fine-mapping - Use caQTL for fine-mapping

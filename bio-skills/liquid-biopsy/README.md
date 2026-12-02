@@ -8,13 +8,14 @@ Cell-free DNA and circulating tumor DNA analysis for non-invasive cancer detecti
 ## Skills
 | Skill | Description |
 |-------|-------------|
-| cfdna-preprocessing | Preprocess cfDNA reads with UMI/duplex consensus error suppression |
-| analytical-validation | Set and report limits of detection from molecule-counting and error statistics |
-| ctdna-mutation-detection | Detect somatic mutations at low VAF with CHIP subtraction |
-| fragment-analysis | Analyze fragmentomics patterns for cancer detection |
-| tumor-fraction-estimation | Estimate ctDNA fraction from shallow WGS |
-| methylation-based-detection | Analyze cfDNA methylation for detection and tissue-of-origin |
-| longitudinal-monitoring | Track ctDNA dynamics over treatment for MRD and response |
+| liquid-biopsy-cfdna-preprocessing | Preprocess cfDNA reads with UMI/duplex consensus error suppression |
+| liquid-biopsy-analytical-validation | Set and report limits of detection from molecule-counting and error statistics |
+| liquid-biopsy-ctdna-mutation-detection | Detect somatic mutations at low VAF with CHIP subtraction |
+| liquid-biopsy-fragment-analysis | Analyze fragmentomics patterns for cancer detection |
+| liquid-biopsy-tumor-fraction-estimation | Estimate ctDNA fraction from shallow WGS |
+| liquid-biopsy-methylation-based-detection | Analyze cfDNA methylation for detection and tissue-of-origin |
+| liquid-biopsy-longitudinal-monitoring | Track ctDNA dynamics over treatment for MRD and response |
+| liquid-biopsy-cfdna-pipeline | cfDNA plasma-to-monitoring: pre-analytics-is-the-sensitivity-ceiling, UMI/duplex error-suppression before calling, tumor-naive-vs-informed fork, ichorCNA TF (~3% floor) / VarDict low-VAF, CHIP subtraction vs matched WBC, VAF-needs-input-GE |
 
 ## Example Prompts
 - "Preprocess my plasma cfDNA FASTQ files with UMI consensus calling"

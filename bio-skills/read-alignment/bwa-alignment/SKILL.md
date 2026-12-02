@@ -207,5 +207,5 @@ bwa samse reference.fa reads.sai reads.fq.gz | samtools sort -o ancient.bam -
 - alignment-files/duplicate-handling - Mark/remove duplicates; UMI-aware dedup
 - alignment-files/sam-bam-basics - SAM flags, CIGAR, the cross-tool MAPQ scale, SA tags
 - alignment-files/bam-statistics - flagstat/idxstats/stats QC gate; what a high mapping rate hides
-- variant-calling/variant-calling - Call variants from the aligned BAM
+- variant-calling/variant-calling-germline-calling - Call variants from the aligned BAM
 - variant-calling/structural-variant-calling - SV calling from split/discordant reads (needs -Y)

@@ -69,7 +69,7 @@ Tell your AI agent what you want to do:
 - contamination-controls - Host depletion, blanks, and decontam before classification
 - genome-assembly/metagenome-assembly - Assembly/MAG recovery; this category is read-based
 - read-qc/contamination-screening - Host/vector read screening before classification
-- workflows/metagenomics-pipeline - End-to-end shotgun profiling
+- metagenomics/metagenomics-pipeline - End-to-end shotgun profiling
 
 ## Resources
 - [Kraken2 GitHub](https://github.com/DerrickWood/kraken2)

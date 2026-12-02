@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: Python
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "Aperivue/medsci-skills@7e9d133"
   upstream_path: "skills/analyze-stats"
   origin: "third-party"

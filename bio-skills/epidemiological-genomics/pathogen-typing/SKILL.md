@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: chewBBACA
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -327,8 +327,8 @@ CRITICAL: a number from one pathogen does NOT transfer to another. Substitution 
 - variant-surveillance - SARS-CoV-2 Pango / Nextclade lineage assignment overlaps; this skill owns the typing call, variant-surveillance owns longitudinal frequency tracking
 - comparative-genomics/pangenome-analysis - Core / accessory genome partitioning underlies cgMLST schema design
 - comparative-genomics/whole-genome-alignment - Core-genome alignment for SNP-typing
-- variant-calling/vcf-basics - Per-isolate VCF for SNP-typing
-- variant-calling/variant-calling - Per-isolate variant calling that feeds cgMLST and SNP-typing
+- variant-calling/variant-calling-vcf-basics - Per-isolate VCF for SNP-typing
+- variant-calling/variant-calling-germline-calling - Per-isolate variant calling that feeds cgMLST and SNP-typing
 - read-alignment/bwa-alignment - Read mapping upstream of variant calling and snippy
 - alignment/multiple-alignment - Multiple sequence alignment for core SNP extraction
 - database-access/entrez-fetch - Reference genome retrieval for snippy / Snippy-core

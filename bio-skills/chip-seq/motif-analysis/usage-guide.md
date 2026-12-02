@@ -149,5 +149,5 @@ Long sequences (> 1 kb each) at large counts exceed RAM. Resize to ±100-250 bp 
 - chip-seq/peak-annotation - Separate promoter vs enhancer peaks for stratified motif analysis
 - atac-seq/motif-deviation - chromVAR per-cell motif activity (ATAC-specific)
 - atac-seq/footprinting - TOBIAS footprint analysis
-- sequence-manipulation/motif-search - General motif scanning
+- sequence-manipulation/sequence-manipulation-motif-search - General motif scanning
 - genome-intervals/proximity-operations - Extract peak FASTA via bedtools getfasta

@@ -17,6 +17,7 @@ Decision-grade population and statistical genetics from genotypes: allele-aware 
 | rare-variant-association | Gene/region-based aggregation: burden, SKAT, SKAT-O, ACAT, STAAR via SAIGE-GENE+/regenie/SKAT R, with variant masks (functional class x MAF) as the hypothesis |
 | selection-statistics | SFS-based (Tajima's D, Fay-Wu H), haplotype-based (iHS, XP-EHH, nSL, H12), and differentiation-based (FST, PBS) scans, with the demography confound and polarization requirements |
 | scikit-allel-analysis | Python array-based population genetics (GenotypeArray/AlleleCountsArray), accessibility-masked diversity, ratio-of-sums FST and f-statistics, dask/zarr scaling, sgkit successor |
+| polygenic-risk | LDpred2-auto, SBayesRC, MegaPRS, PRS-CSx, PROSPER, MUSSEL, BridgePRS, JointPRS, PRSmix, Ding 2023 continuous ancestry, Hingorani 2023 critique |
 
 ## Method Selection
 

@@ -1,6 +1,6 @@
 ---
 name: biomedical-imaging-pathology
-description: Handle radiology and pathology images for research, from reading, inspecting and de-identifying DICOM with pydicom and finding public cancer imaging in NCI Imaging Data Commons, to whole-slide image tiling, tissue masks, stain normalisation and multiplex quantification with Histolab and PathML. Use for DICOM metadata or pixel data, CT, MR or PET series, IDC cohorts and downloads, H&E or IHC whole-slide images, tile datasets for deep learning, or OMERO image servers.
+description: Handle radiology and pathology images for research, from reading, inspecting and de-identifying DICOM with pydicom and finding public cancer imaging in NCI Imaging Data Commons, to whole-slide image ingest, tiling, tissue masks and stain normalisation with Histolab and PathML (multiplexed antibody-panel analysis belongs to imaging-mass-cytometry). Use for DICOM metadata or pixel data, CT, MR or PET series, IDC cohorts and downloads, H&E or IHC whole-slide images, tile datasets for deep learning, or OMERO image servers.
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
@@ -25,7 +25,8 @@ adapted from K-Dense Scientific Agent Skills (see `LICENSE-UPSTREAM`).
 | Read, inspect, convert or write DICOM; transfer syntaxes and compression; multi-frame pixel data; private tags; de-identification review | pydicom with the pixel plugins the guide pins | `references/pydicom.md` |
 | Find and download public cancer imaging (TCIA collections, CT, MR, PET, slide microscopy), query metadata with SQL, check licences and citations | NCI Imaging Data Commons through IDCAgent or `idc-index` | `references/imaging-data-commons.md` |
 | Inspect whole-slide images, build tissue masks, extract tiles (random, grid, score-based), normalise H&E stains | Histolab with OpenSlide | `references/histolab.md` |
-| Whole-slide pipelines with QC, h5path storage, multiplex immunofluorescence (CODEX, Vectra) quantification, cell graphs, HoVer-Net or HACTNet inference | PathML | `references/pathml.md` |
+| Whole-slide pipelines with QC, h5path storage, cell graphs, HoVer-Net or HACTNet inference; ingest of multiplex immunofluorescence slides | PathML | `references/pathml.md` |
+| Analysing a multiplexed antibody panel (IMC, MIBI, CODEX, CyCIF) as cell phenotypes, neighbourhoods and patient-level tests | the imaging-mass-cytometry bundle | its own skills |
 | Images held on a lab OMERO server | omero-py (the OMERO Python client) or the server's web API, with the person's own sign-in; check the server's access rules first | none |
 
 Route elsewhere for:

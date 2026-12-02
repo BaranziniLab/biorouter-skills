@@ -1,7 +1,7 @@
 ---
 name: chipseq-motif-analysis
 description: Discovers de novo motifs and tests known motif enrichment in ChIP-seq, ATAC-seq, or other peak sequences using HOMER, MEME-ChIP (STREME, CentriMo, TOMTOM, FIMO), monaLisa, and AME. Handles background selection (GC-matched, dinucleotide-shuffled, Markov order-2, peak-flanks), motif databases (JASPAR 2024 CORE PWMs, JASPAR 2026 deep-learning collection, HOCOMOCO v12, HOMER built-in), centrally-enriched motif testing, and differential motif analysis. Use when identifying TF binding motifs in peaks, testing for known TF enrichment, scanning for motif instances, comparing motif content between conditions, or interpreting motifs from deep learning models.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: HOMER
 user-invocable: false
@@ -274,5 +274,5 @@ plotMotifHeatmaps(x = res, which.plots = c('log2enr', 'negLog10P'),
 - chip-seq/peak-annotation - Annotate peaks before motif discovery to filter promoters vs enhancers
 - atac-seq/motif-deviation - chromVAR per-cell motif activity (ATAC-specific)
 - atac-seq/footprinting - TOBIAS footprint analysis (ATAC; complementary to motif enrichment)
-- sequence-manipulation/motif-search - General sequence motif scanning
+- sequence-manipulation/sequence-manipulation-motif-search - General sequence motif scanning
 - genome-intervals/proximity-operations - bedtools getfasta to extract peak sequences

@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: primer3-py
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -161,5 +161,5 @@ Multiplex is the most failure-prone mode; assemble it in order: (1) design each 
 - primer-basics - Design fundamentals, Tm matching, and the constraint model
 - primer-validation - Dimers/hairpins of primers and probe at reaction conditions
 - primer-specificity - Genome/pseudogene specificity and gDNA exclusion checking
-- sequence-manipulation/transcription-translation - Work with cDNA and reading frames
+- sequence-manipulation/sequence-manipulation-transcription-translation - Work with cDNA and reading frames
 - differential-expression/deseq2-basics - Downstream analysis qPCR validates against

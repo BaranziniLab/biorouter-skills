@@ -98,4 +98,4 @@ alignment/alignment-trimming - PREQUAL / HmmCleaner filtering
 phylogenetics/modern-tree-inference - Tree inference for codeml
 population-genetics/selection-statistics - SFS-based alpha + DFE
 causal-genomics/heritability-partitioning - LDSC partition with selection annotations
-variant-calling/variant-annotation - Functional annotation of selected sites
+variant-calling/variant-calling-annotation - Functional annotation of selected sites

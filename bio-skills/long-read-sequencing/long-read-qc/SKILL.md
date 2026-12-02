@@ -1,7 +1,7 @@
 ---
 name: longread-qc
 description: Assesses Oxford Nanopore and PacBio long-read quality with NanoPlot, cramino, NanoComp, pycoQC/toulligQC, and seqkit, and filters reads with chopper/Filtlong for the downstream goal. Covers why read-only Qscore is an uncalibrated posterior (real accuracy needs a reference BAM), why the sequencing_summary.txt is required for run-health metrics, intent-conditioned filtering (preserve long reads and small replicons for assembly, filter almost nothing for variant calling), the chimera/internal-adapter trap that fabricates SVs, and PacBio rq-based HiFi QC. Use when judging a long-read run, computing read N50 or percent identity, filtering reads before assembly or variant calling, comparing barcodes/runs, or reading run-health red flags.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: nanoplot
 user-invocable: false
@@ -145,4 +145,4 @@ filtlong --target_bases 500000000 reads.fq.gz | gzip > subsampled.fq.gz
 - genome-assembly/long-read-assembly - Subsample by quality before assembling
 - genome-assembly/genome-profiling - K-mer ploidy/size estimate alongside read QC
 - read-qc/quality-reports - General (short-read-oriented) read QC
-- sequence-io/sequence-statistics - FASTA/FASTQ summary statistics
+- sequence-io/sequence-io-sequence-statistics - FASTA/FASTQ summary statistics

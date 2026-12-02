@@ -94,4 +94,4 @@ The dominant statistical problem is missingness, and in label-free MS it is left
 - data-visualization/volcano-and-ma-plots - volcano and MA plots of the result table
 - pathway-analysis/go-enrichment - functional enrichment of the significant protein hit list
 - machine-learning/biomarker-discovery - building predictive panels from differential proteins
-- workflows/proteomics-pipeline - end-to-end pipeline that calls this skill as the testing stage
+- proteomics/proteomics-pipeline - end-to-end pipeline that calls this skill as the testing stage

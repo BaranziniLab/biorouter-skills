@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: Pangolin
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -352,8 +352,8 @@ Hodcroft 2021 *Nature* 591:30 documented that Nextstrain subsampling configurati
 - phylogenetics/modern-tree-inference - IQ-TREE / RAxML for non-UShER topology
 - phylogenetics/tree-io - Tree parsing and format conversion for Augur output
 - comparative-genomics/whole-genome-alignment - Reference-based alignment for SNP calling
-- variant-calling/vcf-basics - VCF for lineage-defining mutations
-- variant-calling/variant-calling - Variant calling for wastewater (lofreq, ivar)
+- variant-calling/variant-calling-vcf-basics - VCF for lineage-defining mutations
+- variant-calling/variant-calling-germline-calling - Variant calling for wastewater (lofreq, ivar)
 - variant-calling/filtering-best-practices - Per-amplicon coverage filtering for ARTIC
 - read-alignment/bwa-alignment - Read mapping upstream
 - long-read-sequencing/long-read-alignment - Long-read alignment for ARTIC-Midnight 1200

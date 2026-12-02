@@ -241,4 +241,4 @@ CONSORT is a *required* element in randomized trial publication (CONSORT 2010 st
 - data-visualization/upset-plots - Alternative for set-intersection rather than flow
 - clinical-biostatistics/trial-reporting - CONSORT diagrams in trial publication
 - single-cell/trajectory-inference - Cell-state transition data for alluvial
-- workflows/biomarker-pipeline - Pipeline filtering flows
+- machine-learning/machine-learning-pipeline - Pipeline filtering flows

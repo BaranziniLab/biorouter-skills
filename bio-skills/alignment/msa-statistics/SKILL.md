@@ -491,7 +491,7 @@ The `AlignInfo.SummaryInfo` class is **deprecated** in recent Biopython versions
 - alignment/alignment-trimming - Column trimming before downstream statistics
 - alignment/structural-alignment - Twilight-zone alternative when sequence MSA is unreliable
 - phylogenetics/distance-calculations - Distance models and tree building from corrected distances
-- sequence-manipulation/sequence-properties - Sequence-level statistics
+- sequence-manipulation/sequence-manipulation-sequence-properties - Sequence-level statistics
 
 ## References
 

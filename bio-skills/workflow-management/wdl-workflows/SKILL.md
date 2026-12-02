@@ -191,8 +191,8 @@ Do not hand-roll joint genotyping or CRAM->GVCF: WARP publishes production-vette
 - workflow-management/cwl-workflows - Vendor-neutral portable spec; choose it over WDL when handing a pipeline across institutions
 - workflow-management/nextflow-pipelines - Channel/dataflow engine + nf-core; choose it for dynamic/streaming cloud pipelines
 - workflow-management/snakemake-workflows - Python-native pull engine for HPC and file-pattern logic
-- workflows/fastq-to-variants - The end-to-end variant-calling analysis a GATK WDL orchestrates
-- variant-calling/gatk-variant-calling - The GATK Best Practices steps WDL encodes for Terra/WARP
+- variant-calling/variant-calling-pipeline - The end-to-end variant-calling analysis a GATK WDL orchestrates
+- variant-calling/variant-calling-gatk-workflow - The GATK Best Practices steps WDL encodes for Terra/WARP
 
 ## References
 

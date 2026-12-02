@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: BEAST2
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -308,7 +308,7 @@ loganalyser -burnin 10 mascot.log
 - phylogenetics/modern-tree-inference - IQ-TREE / RAxML topology before time-scaling
 - phylogenetics/tree-io - Tree parsing and format conversion
 - comparative-genomics/whole-genome-alignment - Core-genome alignment input for bacterial phylodynamics
-- variant-calling/vcf-basics - Per-isolate variant calls feeding core-SNP alignment
+- variant-calling/variant-calling-vcf-basics - Per-isolate variant calls feeding core-SNP alignment
 - read-alignment/bwa-alignment - Read mapping upstream of variant calling
 - data-visualization/multipanel-figures - Skyline / R_e trajectory plotting
 - workflows/somatic-variant-pipeline - End-to-end orchestration patterns

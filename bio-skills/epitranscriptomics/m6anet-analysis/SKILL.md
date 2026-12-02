@@ -403,10 +403,10 @@ Nanocompore reports `GMM_logit_pvalue`, `KS_dwell_pvalue`, `KS_intensity_pvalue`
 - m6a-peak-calling - MeRIP fragment-level peaks for orthogonal validation comparison
 - m6a-differential - Per-site direct-RNA modification rate comparable to MeRIP differential at named loci
 - modification-visualization - Metagene and browser-track rendering of m6Anet site calls
-- long-read-sequencing/basecalling - Upstream Dorado / Guppy basecalling fundamentals
+- long-read-sequencing/long-read-sequencing-basecalling - Upstream Dorado / Guppy basecalling fundamentals
 - long-read-sequencing/long-read-alignment - General minimap2 alignment patterns
 - long-read-sequencing/long-read-qc - Direct RNA QC (yield, length distribution, basecall accuracy)
 - long-read-sequencing/nanopore-methylation - DNA methylation calling sibling (different chemistry, related framework)
 - read-alignment/star-alignment - Splice-aware alignment for cross-method comparison context
-- variant-calling/vcf-basics - General per-site variant call framework (analogue)
+- variant-calling/variant-calling-vcf-basics - General per-site variant call framework (analogue)
 - rna-quantification/featurecounts-counting - For cross-method site-vs-MeRIP-peak comparison

@@ -1,7 +1,7 @@
 ---
 name: tcr-bcr-analysis-specificity-annotation
 description: "Maps TCR/BCR receptor sequences toward candidate antigen specificity and clusters repertoires by shared-specificity signal, while enforcing that a database match or a cluster label is a HYPOTHESIS, not a specificity call. Use when choosing between database annotation (VDJdb, McPAS-TCR, IEDB with TCRMatch; V-gene and HLA concordance plus a confidence score), sequence clustering (tcrdist3 meta-clonotypes, GLIPH2, GIANA, clusTCR) and generation-probability nulls (OLGA Pgen, IGoR, SONIA) for public or convergent claims; or when guarding against overclaiming from bare CDR3 matches, beta-only annotation, ML predictors on unseen epitopes and ignored MHC restriction. Also holds the supervised-predictor material (ERGO-II, NetTCR, pMTnet) in references/tcr-epitope-binding.md. TCR-focused with a BCR/antibody note. Peptide-MHC binding is immunoinformatics/mhc-binding-prediction."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: tcrdist3
 user-invocable: false

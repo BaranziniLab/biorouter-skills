@@ -74,6 +74,6 @@ No API key required. Respect `Retry-After` on 429.
 - biomart-queries - Bulk ID export via BioMart (>5K queries)
 - ortholog-inference - Compara orthologs and other ortholog resources
 - uniprot-access - Cross-reference Ensembl IDs in UniProt entries
-- variant-calling/variant-annotation - Local VEP for bulk variant work
+- variant-calling/variant-calling-annotation - Local VEP for bulk variant work
 - ncbi-datasets-cli - NCBI alternative for genome / gene metadata
 - entrez-search - NCBI alternative for non-Ensembl-native queries

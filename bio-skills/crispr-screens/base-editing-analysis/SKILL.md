@@ -1,7 +1,7 @@
 ---
 name: crispr-screens-base-editing-analysis
 description: Analyzes base-editing screens for variant function. Covers library design (Hanna 2021 ClinVar-scale CBE screen benchmarked on BRCA1/2, Cuella-Martin 2021 DDR saturation), CBE vs ABE chemistry choice (BE3/BE4 vs ABE7.10/ABE8.20/ABE8e), editing-window math (positions 4-8 from PAM-distal end; 4-7 for ABE7.10), bystander-edit quantification and the variant-call ambiguity it creates, sgRNA-efficiency filtering before hit calling, indel byproduct interpretation, the substitution-vs-indel diagnostic, variant annotation against ClinVar / COSMIC, and the Broad be-validation-pipeline. Use when designing a BE variant screen, choosing CBE vs ABE for a specific edit, interpreting bystander-confounded hits, distinguishing functional signal from indel artifact, integrating CRISPResso2 output with screen scoring, or deciding BE vs PE for SNV installation.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: CRISPResso2
 user-invocable: false
@@ -363,4 +363,4 @@ The notebooks cover allele-frequency tabulation, nucleotide-level editing quanti
 - crispr-screens/screen-qc - Editing-efficiency QC
 - crispr-screens/drugz-chemogenomic - drugZ for BE drug-modifier screens
 - clinical-databases/clinvar-lookup - Variant pathogenicity annotation
-- variant-calling/variant-annotation - VEP for predicted amino acid changes
+- variant-calling/variant-calling-annotation - VEP for predicted amino acid changes

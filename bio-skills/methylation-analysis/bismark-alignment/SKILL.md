@@ -1,13 +1,16 @@
 ---
 name: methylation-bismark-alignment
 description: Aligns bisulfite-converted (WGBS, RRBS, PBAT) and enzymatic (EM-seq) short reads to an in-silico C->T/G->A-converted reference with Bismark (Bowtie2 or HISAT2), preparing the genome index, choosing the directional vs non-directional vs PBAT strand flag, deduplicating WGBS/EM-seq (never RRBS), and bounding bisulfite conversion efficiency with unmethylated lambda and methylated pUC19 spike-ins. Covers why the library protocol (not the aligner) decides whether calls are meaningful, why incomplete conversion masquerades as methylation, the 3-letter reduced-complexity mapping bias (50-70% efficiency is normal), and M-bias end-clipping. Use when aligning bisulfite or EM-seq reads, preparing a bisulfite genome, choosing the strand flag, or diagnosing low mapping efficiency. For methylation extraction see methylation-calling; for long-read MM/ML modification calling see long-read-sequencing/nanopore-methylation.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: Bismark
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -209,6 +212,6 @@ Spike-ins are naked, fully accessible DNA that denature completely, so their con
 - read-qc/adapter-trimming - Trim Galore before Bismark (RRBS/PBAT handling)
 - read-qc/quality-reports - FastQC (expect per-base C-depletion FAIL on converted libraries)
 - alignment-files/sam-bam-basics - BAM manipulation after alignment
-- sequence-io/read-sequences - FASTQ handling before alignment
+- sequence-io/sequence-io-read-sequences - FASTQ handling before alignment
 - long-read-sequencing/nanopore-methylation - Native long-read MM/ML modification calling (out of scope here)
-- workflows/methylation-pipeline - End-to-end bisulfite pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end bisulfite pipeline

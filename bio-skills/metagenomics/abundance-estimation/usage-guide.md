@@ -68,7 +68,7 @@ Tell your AI agent what you want to do:
 - metaphlan-profiling - Cell-fraction abundance; a different estimand
 - metagenome-visualization - Diversity, ordination, and DA tool mechanics
 - contamination-controls - Host-fraction handling that affects the denominator
-- workflows/metagenomics-pipeline - End-to-end profiling and abundance
+- metagenomics/metagenomics-pipeline - End-to-end profiling and abundance
 
 ## Resources
 - [Bracken GitHub](https://github.com/jenniferlu717/Bracken)

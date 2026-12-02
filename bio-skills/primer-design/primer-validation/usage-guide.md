@@ -60,4 +60,4 @@ Tell your AI agent what you want to do:
 - primer-basics - Design Tm-matched primer pairs (redesign if validation fails)
 - primer-specificity - Genome-wide off-target / in-silico PCR (a different question)
 - qpcr-primers - Co-design qPCR primers and probes, including probe self-structure
-- sequence-manipulation/seq-objects - Reverse-complement and assemble tailed oligos to validate
+- sequence-manipulation/sequence-manipulation-seq-objects - Reverse-complement and assemble tailed oligos to validate

@@ -19,6 +19,7 @@ Analyze Hi-C and chromosome-conformation-capture data: read-pair processing and 
 | hic-visualization | Visualize contact matrices with the correct normalization and color scale |
 | hic-differential | Compare Hi-C between conditions at the matched scale (bin-pair, compartment, boundary, loop) |
 | hichip-plac-loops | Call protein-directed loops from HiChIP/PLAC-seq/Capture Hi-C (FitHiChIP/MAPS/CHiCAGO) |
+| hi-c-analysis-pipeline | Hi-C FASTQ to compartments, TADs, and loops: depth-dictates-feature, independent -SP5M pairing, long-range-cis QC, mask-before-ICE-balancing, GC-phased eigenvector, deep-map-only loop calling, HiChIP/PLAC routing |
 
 ## Example Prompts
 

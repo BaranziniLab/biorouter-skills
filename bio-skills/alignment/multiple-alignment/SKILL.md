@@ -465,7 +465,7 @@ Before proceeding to downstream analysis, verify alignment quality:
 - alignment/structural-alignment - Foldseek, TM-align, Foldmason for the dark proteome
 - alignment/alignment-trimming - ClipKIT, trimAl, BMGE post-MSA column filtering
 - phylogenetics/modern-tree-inference - Build phylogenetic trees from MSAs
-- sequence-io/read-sequences - Read input sequences for alignment
+- sequence-io/sequence-io-read-sequences - Read input sequences for alignment
 
 ## References
 

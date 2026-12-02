@@ -1,7 +1,7 @@
 ---
 name: clinical-databases-myvariant-queries
 description: Queries myvariant.info BioThings aggregator for ClinVar, gnomAD, dbSNP, dbNSFP, COSMIC, CADD, and CIViC annotations in batched, version-tracked requests. Use when annotating variant lists from multiple databases simultaneously without managing per-source APIs, and when reproducibility-grade analyses require recording source data versions via _meta.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: python
 primary_tool: myvariant
 user-invocable: false

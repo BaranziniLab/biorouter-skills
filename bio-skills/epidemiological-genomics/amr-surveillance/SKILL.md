@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: AMRFinderPlus
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -299,7 +299,7 @@ Document MOB-suite version explicitly: v2 and v3 cluster codes are non-interoper
 - transmission-inference - Outbreak transmission inference for resistant clones uses AMR + cgMLST jointly
 - variant-surveillance - Lineage-level AMR-prevalence tracking for SARS-CoV-2-style surveillance (drug-resistance mutations in antiviral context)
 - metagenomics/amr-detection - Community AMR / ARG quantification (NOT isolate-focused)
-- variant-calling/variant-calling - Per-isolate SNP calling that feeds point-mutation panels
+- variant-calling/variant-calling-germline-calling - Per-isolate SNP calling that feeds point-mutation panels
 - variant-calling/filtering-best-practices - MAF threshold discipline for heteroresistance detection
 - long-read-sequencing/long-read-alignment - Plasmid / promoter-context resolution for MGE-aware AMR
 - comparative-genomics/whole-genome-alignment - Reference-based coordinate handling for point mutations

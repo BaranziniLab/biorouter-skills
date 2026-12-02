@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: TransPhylo
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -335,8 +335,8 @@ CRITICAL: a number from one pathogen does NOT transfer to another. Always cite t
 - phylogenetics/divergence-dating - Calibrated trees for non-pathogen contexts
 - phylogenetics/bayesian-inference - BEAST mechanics beyond outbreak phylodynamics
 - comparative-genomics/whole-genome-alignment - Core-genome alignment for SNP-typing
-- variant-calling/vcf-basics - Per-isolate variant calls for SNP-typing
-- variant-calling/variant-calling - SNP calling that feeds snp-dists
+- variant-calling/variant-calling-vcf-basics - Per-isolate variant calls for SNP-typing
+- variant-calling/variant-calling-germline-calling - SNP calling that feeds snp-dists
 - read-alignment/bwa-alignment - Read mapping upstream
 - data-visualization/network-visualization - Transmission tree visualisation
 - workflows/somatic-variant-pipeline - End-to-end orchestration patterns

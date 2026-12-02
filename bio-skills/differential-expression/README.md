@@ -17,6 +17,7 @@ Postdoc-grade differential expression analysis of bulk RNA-seq count data with D
 | batch-correction | Design-inclusion vs Nygaard 2016 cardinal sin; ComBat vs ComBat-seq; SVA-captures-biology; RUVg/s/r; removeBatchEffect visualization-only; single-cell boundary |
 | timeseries-de | DESeq2 LRT, splines, maSigPro (Nueda 2014), ImpulseDE2 impulse-assumption failure modes, DREAM for repeated measures, pseudoreplication, trajectory clustering (DPGP, Mfuzz) |
 | pydeseq2 | PyDESeq2 0.5.4 Wald-test workflow (no LRT) with design checks, explicit contrasts, single-coefficient shrinkage, and a runnable example on invented counts |
+| differential-expression-pipeline | FASTQ to an annotated DE table: release-matched Salmon/STAR quantification, tximport gene-level collapse, raw-counts DESeq2/edgeR/limma-voom with batch-in-design, apeglm shrinkage, and VST visualization |
 
 ## Example Prompts
 

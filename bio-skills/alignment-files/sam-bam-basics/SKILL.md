@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: samtools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -374,4 +374,4 @@ with pysam.AlignmentFile('input.bam', 'rb') as infile:
 - alignment-validation - Sequence dictionary cross-validation (M5 checksums)
 - bam-statistics - Generate statistics from alignment files
 - reference-operations - REF_PATH/REF_CACHE setup for CRAM
-- sequence-io/read-sequences - Parse FASTA/FASTQ input files
+- sequence-io/sequence-io-read-sequences - Parse FASTA/FASTQ input files

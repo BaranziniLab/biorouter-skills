@@ -1,13 +1,16 @@
 ---
 name: proteomics-dia-analysis
 description: Analyzes data-independent acquisition (DIA) proteomics by scoring reconstructed fragment-chromatogram peak groups against a decoy null with DIA-NN (library-free directDIA, library-based, or deep-learning predicted-library routes), Spectronaut, OpenSWATH, and EncyclopeDIA. Frames the deliverable around q-value LEVEL (precursor/peptide/protein-group) and CONTEXT (run vs experiment-wide/global) rather than a bare "1% FDR", and around the duty-cycle-vs-selectivity acquisition tradeoff (window design, staggered demultiplexing, diaPASEF, narrow-window Astral). Use when identifying and quantifying proteins from DIA mass spectrometry runs and filtering DIA-NN report.parquet/matrix output. Building the spectral library itself is spectral-libraries; normalization and protein roll-up is quantification; statistical testing of the matrix is differential-abundance.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: diann
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -238,4 +241,4 @@ easypqp library \
 - proteomics-qc - Per-run ID counts, missing-value rates, and acquisition QC
 - data-import - Convert and load raw vendor/mzML data before the search
 - peptide-identification - DDA spectrum-to-peptide matching (the non-DIA counterpart)
-- workflows/proteomics-pipeline - End-to-end DIA-to-differential-abundance orchestration
+- proteomics/proteomics-pipeline - End-to-end DIA-to-differential-abundance orchestration

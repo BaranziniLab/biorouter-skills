@@ -78,4 +78,4 @@ Tell your AI agent what you want to do:
 - differential-cpg-testing - Uses cell fractions as design-matrix covariates
 - single-cell/preprocessing - scRNA atlases for reference building (EpiSCORE) and ground truth
 - machine-learning/biomarker-discovery - Predictive-model boundary
-- workflows/methylation-pipeline - End-to-end pipeline
+- methylation-analysis/methylation-analysis-pipeline - End-to-end pipeline

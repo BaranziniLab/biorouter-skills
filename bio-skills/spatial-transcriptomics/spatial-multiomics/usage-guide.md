@@ -63,7 +63,7 @@ pip install paste-bio        # serial-section registration (diagonal)
 
 ## Related Skills
 
-- spatial-transcriptomics/spatial-proteomics - protein-intensity (not count) handling, arcsinh, segmentation-dominated panels for the protein side
+- imaging-mass-cytometry/spatial-proteomics - protein-intensity (not count) handling, arcsinh, segmentation-dominated panels for the protein side
 - spatial-transcriptomics/spatial-data-io - load each modality with the correct reader before assembling a MuData
 - single-cell/multimodal-integration - WNN/totalVI/MOFA+ mechanics, ADT denoising, and the anchor-structure fork in non-spatial data
 - multi-omics-integration/mofa-integration - MOFA factor interpretation and likelihood choice across modalities

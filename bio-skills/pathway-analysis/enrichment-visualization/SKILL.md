@@ -1,13 +1,16 @@
 ---
 name: pathway-enrichment-visualization
 description: Turns an enrichResult or gseaResult from clusterProfiler/enrichplot into a figure that collapses or shows gene-set redundancy, using dotplot, barplot, cnetplot, emapplot, treeplot, ridgeplot, gseaplot2, and upsetplot. Covers why a default top-20 GO dotplot is one biological theme drawn twenty times (the DAG/nesting guarantees redundant overlapping terms), so the figure is a modeling choice between SHOWING redundancy (pairwise_termsim -> emapplot/treeplot) and DELETING it (simplify/REVIGO); why cnetplot/emapplot/treeplot need pairwise_termsim first; why enrichplot ships no barplot for gseaResult (a bar cannot carry a signed NES); why GeneRatio is not fold enrichment; and why showCategory silently truncates. Use when plotting ORA or GSEA results, collapsing redundant GO terms visually, encoding a dotplot, or building a publication enrichment figure. Statistics come from go-enrichment and gsea; generic ggplot -> ggplot-visualization (core skill).
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: enrichplot
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -231,4 +234,4 @@ ggsave('fig.pdf', p, width = 10, height = 8)
 - reactome-pathways - Reactome enrichResult/gseaResult to plot
 - wikipathways - WikiPathways enrichResult/gseaResult to plot
 - ggplot-visualization (core skill) - Generic ggplot2 grammar for the returned objects
-- workflows/expression-to-pathways - End-to-end DE-to-enrichment-to-figure pipeline
+- pathway-analysis/pathway-analysis-pipeline - End-to-end DE-to-enrichment-to-figure pipeline

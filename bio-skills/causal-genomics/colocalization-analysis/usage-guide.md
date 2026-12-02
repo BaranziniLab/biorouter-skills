@@ -182,7 +182,7 @@ Report all three PP.H4 values. If they agree within 0.1, the result is stable. I
 - causal-genomics/pleiotropy-detection - Distinguishing horizontal pleiotropy from shared causality
 - population-genetics/association-testing - GWAS summary stat generation
 - population-genetics/linkage-disequilibrium - LD panel construction for coloc.susie / PWCoCo
-- variant-calling/variant-annotation - Functional annotation for variant-specific priors
+- variant-calling/variant-calling-annotation - Functional annotation for variant-specific priors
 - atac-seq/single-cell-atac - Per-cell-type chromatin context for coloc results
 - differential-expression/deseq2-basics - eQTL count generation
 - workflows/gwas-pipeline - Upstream GWAS producing coloc input

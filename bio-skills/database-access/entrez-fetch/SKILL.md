@@ -313,4 +313,4 @@ def lineage(txid):
 - entrez-link - Cross-database navigation via ELink
 - batch-downloads - History-server pipelines for large fetches
 - ncbi-datasets-cli - Modern CLI for genome / gene metadata; often faster than EFetch
-- sequence-io/read-sequences - Parse downloaded FASTA/GenBank with SeqIO
+- sequence-io/sequence-io-read-sequences - Parse downloaded FASTA/GenBank with SeqIO

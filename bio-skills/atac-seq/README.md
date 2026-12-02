@@ -22,6 +22,7 @@ Decision-grade ATAC-seq workflows: peak calling (MACS, Genrich, HMMRATAC), ENCOD
 | chip-deep-learning (in chip-seq) | The shared sequence-to-function component: chromBPNet, BPNet, scBasset, Enformer for ATAC-seq and ChIP-seq; the ATAC workflow is in its references/atac-seq-models.md |
 | enhancer-gene-linking | ABC (Fulco 2019, Nasser 2021); ENCODE-rE2G; HiChIP H3K27ac; CRISPRi-FlowFISH validation framework |
 | allele-specific-binding (in chip-seq) | The shared allele-specific component for ATAC-seq, ChIP-seq and RNA-seq: WASP, ASEReadCounter, RASQUAL caQTL; the ATAC workflow is in its references/allele-specific-accessibility.md |
+| atac-seq-pipeline | ATAC-seq reads to differential accessibility and footprints: no-input shift-extend background, chrM-before-calling, single Tn5 +4/-5 shift, MACS3/Genrich, Corces fixed-width consensus, DiffBind/csaw, TOBIAS |
 
 ## Example Prompts
 

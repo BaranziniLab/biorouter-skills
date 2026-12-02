@@ -1,12 +1,12 @@
 ---
 name: phasing-imputation-reference-panels
-description: Selects and prepares the reference panel that phasing/imputation copies haplotypes from (1000 Genomes, HRC, TOPMed, HGDP+1kGP/gnomAD, CAAPA), matching panel ancestry to the target, reconciling genome build and chromosome naming, and running the strand/allele harmonization gate. Covers why ancestry-match beats panel size (imputation can only copy haplotypes the panel contains), why palindromic A/T and C/G SNPs flip strand without erroring, why liftover is a strand-flip generator in between-build inverted regions, that HRC is SNP-only and TOPMed is never downloadable (governance can override accuracy), and panel formats (msav, bref3, imp5). Use when choosing a panel for a target ancestry, preparing or converting a panel, aligning study data, or deciding between downloadable and server-only panels. Phasing is haplotype-phasing; imputation is genotype-imputation; PCA for ancestry is population-genetics/population-structure; HLA panels are clinical-databases/hla-typing.
+description: Selects and prepares the reference panel that phasing/imputation copies haplotypes from (1000 Genomes, HRC, TOPMed, HGDP+1kGP/gnomAD, CAAPA), matching panel ancestry to the target, reconciling genome build and chromosome naming, and running the strand/allele harmonization gate. Covers why ancestry-match beats panel size (imputation can only copy haplotypes the panel contains), why palindromic A/T and C/G SNPs flip strand without erroring, why liftover is a strand-flip generator in between-build inverted regions, that HRC is SNP-only and TOPMed is never downloadable (governance can override accuracy), and panel formats (msav, bref3, imp5). Use when choosing a panel for a target ancestry, preparing or converting a panel, aligning study data, or deciding between downloadable and server-only panels. Phasing is haplotype-phasing; imputation is genotype-imputation; PCA for ancestry is population-genetics/population-structure; HLA panels are immunoinformatics/hla-typing.
 license: Apache-2.0 AND MIT
 tool_type: cli
 primary_tool: bcftools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -27,7 +27,7 @@ A reference panel is DATA, not a tool: it has a dated release and a fixed genome
 **"Which reference panel should I use, and how do I prepare it?"** -> Match the panel's ancestry to the target population, reconcile build and strand, then convert to the engine's format - because imputation can only copy haplotypes the panel contains, so the panel IS the prior, and a mismatched ancestry or a flipped strand corrupts the result without any error.
 - CLI: `bcftools norm -m -any -f ref.fa` then the strand/allele harmonization check against the panel sites, then `minimac4 --compress-reference` / `bref3.jar` / `imp5Converter` to build the engine format
 
-Scope: panel selection (ancestry-match, build, access), strand/allele harmonization, build/liftover, and format conversion. The phasing engine that consumes the panel -> haplotype-phasing. Imputation -> genotype-imputation. PCA to establish the target ancestry -> population-genetics/population-structure. Classical HLA-allele imputation needs a dedicated HLA panel -> clinical-databases/hla-typing. VCF normalization mechanics -> variant-calling/variant-normalization.
+Scope: panel selection (ancestry-match, build, access), strand/allele harmonization, build/liftover, and format conversion. The phasing engine that consumes the panel -> haplotype-phasing. Imputation -> genotype-imputation. PCA to establish the target ancestry -> population-genetics/population-structure. Classical HLA-allele imputation needs a dedicated HLA panel -> immunoinformatics/hla-typing. VCF normalization mechanics -> variant-calling/variant-calling-normalization.
 
 ## The Single Most Important Modern Insight -- Ancestry Match Beats Panel Size, Because Imputation Copies Haplotypes and a Mismatched Panel Has None Worth Copying
 
@@ -64,7 +64,7 @@ The "1000G" trap: Phase 3 (Auton 2015, GRCh37, low-coverage) and the high-covera
 | Need a downloadable, diverse, local panel | HGDP+1kGP (gnomAD) | global, jointly-called, and not server-gated |
 | Data cannot leave the institution / country | downloadable panels only (1000G, HGDP+1kGP) | governance overrides accuracy (see failure modes) |
 | Need indels imputed | 1000G, TOPMed, or HGDP+1kGP | HRC is SNP-only |
-| Classical HLA alleles | -> clinical-databases/hla-typing (dedicated HLA panel) | standard SNP panels cannot impute HLA alleles |
+| Classical HLA alleles | -> immunoinformatics/hla-typing (dedicated HLA panel) | standard SNP panels cannot impute HLA alleles |
 | Establish the target ancestry first | -> population-genetics/population-structure | PCA, not a panel operation |
 
 The governing principle: ancestry match beats panel size, and governance (can the data be uploaded to a US server?) often narrows the field before accuracy does.
@@ -90,7 +90,7 @@ A panel is half the input; phasing/imputation also needs a genetic (recombinatio
 ## chrX and MHC
 
 - **chrX**: split into PAR1 / nonPAR / PAR2 using build-correct coordinates. PAR and female nonPAR are diploid; male nonPAR is HAPLOID and must be coded haploid (a het call there is an error). Mixed ploidy in one file crashes most tools; the Michigan/TOPMed servers split, impute, and re-merge automatically.
-- **MHC (chr6 ~28-34 Mb)**: extreme LD and polymorphism. Standard panels impute SNPs there but unreliably and cannot impute classical HLA alleles at all - that needs a dedicated HLA panel and tool -> clinical-databases/hla-typing.
+- **MHC (chr6 ~28-34 Mb)**: extreme LD and polymorphism. Standard panels impute SNPs there but unreliably and cannot impute classical HLA alleles at all - that needs a dedicated HLA panel and tool -> immunoinformatics/hla-typing.
 
 ## Per-Method Failure Modes
 
@@ -151,7 +151,7 @@ A panel is half the input; phasing/imputation also needs a genetic (recombinatio
 - haplotype-phasing - The phasing engine that consumes the panel; the genetic-map pairing
 - genotype-imputation - Impute untyped variants once the panel is prepared
 - imputation-qc - INFO/R2 quality, which cannot detect ancestry mismatch
-- variant-calling/variant-normalization - Split multiallelics and left-align before harmonization
+- variant-calling/variant-calling-normalization - Split multiallelics and left-align before harmonization
 - population-genetics/population-structure - PCA to establish target ancestry for panel choice
-- clinical-databases/hla-typing - Classical HLA-allele imputation with a dedicated panel
+- immunoinformatics/hla-typing - Classical HLA-allele imputation with a dedicated panel
 - workflows/gwas-pipeline - End-to-end QC -> phase -> impute -> associate

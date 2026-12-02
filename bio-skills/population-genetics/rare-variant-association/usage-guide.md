@@ -68,6 +68,6 @@ Tell your AI agent what you want to do:
 - association-testing - single-variant GWAS (linear/logistic/LMM/SPA per marker) that this skill aggregates beyond
 - plink-basics - genotype QC and format conversion before masking
 - population-structure - PCs and relatedness for the null model that calibrates the set test
-- variant-calling/variant-annotation - functional annotations (LoF, missense, CADD, regulatory) that define masks
+- variant-calling/variant-calling-annotation - functional annotations (LoF, missense, CADD, regulatory) that define masks
 - clinical-databases/variant-prioritization - clinical interpretation of variants flagged by gene tests
 - causal-genomics/fine-mapping - resolving which variants in a significant gene/region carry the signal

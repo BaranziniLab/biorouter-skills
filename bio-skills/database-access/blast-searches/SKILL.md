@@ -314,5 +314,5 @@ handle = NCBIWWW.qblast('tblastn', 'nr', query, hitlist_size=500, format_type='X
 - local-blast - Faster, unlimited local BLAST+ pipelines and database build
 - remote-homology - PSI-BLAST, jackhmmer, HHblits, MMseqs2, DIAMOND, Foldseek for distant homology
 - ortholog-inference - Reciprocal best hit, OrthoFinder, OMA for orthology
-- sequence-io/read-sequences - Load query sequences from FASTA
+- sequence-io/sequence-io-read-sequences - Load query sequences from FASTA
 - entrez-fetch - Fetch full records for BLAST hits

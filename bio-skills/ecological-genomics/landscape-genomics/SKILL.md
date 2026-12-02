@@ -1,13 +1,16 @@
 ---
 name: ecological-genomics-landscape-genomics
 description: Tests genotype-environment associations and identifies adaptive loci while correcting for the four-confound landscape (structure, demography, background selection, sampling design) using LFMM2 with mandatory K via sNMF cross-entropy elbow (LEA 3), BayPass Core/AUX/C2/IS with Omega covariance matrix, RDA / pRDA for polygenic adaptation (Forester 2018; requires imputed genotypes), OutFLANK with trimmed FST null, pcadapt, gradient forests (Ellis-Smith-Pitcher 2012, NOT mis-cited Ellis-Manel), Capblancq & Forester 2021 RDA Swiss-army-knife, genomic-offset prediction with Lind & Lotterhos 2025 three-regime caveat, Lotterhos-Whitlock sampling optima, Wang & Bradburd 2014 IBD vs IBE, and Circuitscape + ResistanceGA. Use when identifying adaptive loci across gradients, choosing K for LFMM2, deciding among GEA methods, predicting maladaptation with the novel-environment caveat, distinguishing IBD vs IBE, or optimizing sampling design.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: r
 primary_tool: LEA
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -345,4 +348,4 @@ genetic_offset <- sqrt(rowSums((current_transformed - future_transformed)^2))
 - ecological-genomics/community-ecology - Environmental gradient analysis for species composition (analog of GEA for community data)
 - population-genetics/selection-statistics - Selection scans in human population genetics
 - population-genetics/population-structure - STRUCTURE / ADMIXTURE for substructure inference
-- variant-calling/vcf-basics - VCF preparation from RAD-seq or WGS
+- variant-calling/variant-calling-vcf-basics - VCF preparation from RAD-seq or WGS

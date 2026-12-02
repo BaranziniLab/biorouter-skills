@@ -380,5 +380,5 @@ def parse_tabular(path):
 - blast-searches - Remote BLAST against NCBI servers
 - remote-homology - PSI-BLAST, jackhmmer, HHblits, MMseqs2, DIAMOND, Foldseek for distant homology
 - ortholog-inference - Reciprocal best hit, OrthoFinder, OMA for ortholog calls
-- sequence-io/read-sequences - Load query/reference FASTA files
+- sequence-io/sequence-io-read-sequences - Load query/reference FASTA files
 - batch-downloads - Download large reference FASTA sets before makeblastdb

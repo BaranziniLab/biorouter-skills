@@ -382,5 +382,5 @@ def parse_crispresso(output_dir):
 - crispr-screens/prime-editing-screens - PRIDICT2 pegRNA design + PE-tiling
 - crispr-screens/library-design - sgRNA / pegRNA design for editing screens
 - crispr-screens/screen-qc - Editing-efficiency QC for variant interpretation
-- variant-calling/variant-annotation - Annotate detected variants downstream
+- variant-calling/variant-calling-annotation - Annotate detected variants downstream
 - read-alignment/bwa-alignment - For WGS off-target alignment input

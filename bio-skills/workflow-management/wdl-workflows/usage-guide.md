@@ -123,5 +123,5 @@ java -jar cromwell.jar server           # REST server - the mode Terra uses
 - workflow-management/cwl-workflows - Vendor-neutral portable spec; prefer it for cross-institution portability
 - workflow-management/nextflow-pipelines - Channel/dataflow engine + nf-core for dynamic/streaming cloud pipelines
 - workflow-management/snakemake-workflows - Python-native pull engine for HPC and file-pattern logic
-- workflows/fastq-to-variants - The end-to-end variant-calling analysis a GATK WDL orchestrates
-- variant-calling/gatk-variant-calling - The GATK Best Practices steps WDL encodes for Terra/WARP
+- variant-calling/variant-calling-pipeline - The end-to-end variant-calling analysis a GATK WDL orchestrates
+- variant-calling/variant-calling-gatk-workflow - The GATK Best Practices steps WDL encodes for Terra/WARP

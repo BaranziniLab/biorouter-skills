@@ -1,7 +1,7 @@
 ---
 name: clip-seq-clip-peak-calling
 description: Call protein-RNA binding sites from CLIP-seq BAM with CLIPper, PureCLIP, Skipper, Piranha, omniCLIP, CTK, CLAM, or Paraclu. Use when choosing between coverage-based, HMM-based, beta-binomial window-based, and crosslink-site-based peak callers; applying ENCODE eCLIP thresholds (log2 IP/SMInput >= 3, -log10 p >= 3); deciding when SMInput is mandatory; or reconciling peak-set discordance between callers for the same RBP.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: CLIPper
 user-invocable: false

@@ -1,7 +1,7 @@
 ---
 name: variant-calling-filtering-best-practices
-description: Filters germline and somatic variant callsets at the site and genotype level with GATK VQSR (VQSLOD, truth-sensitivity tranches), VETS/ScoreVariantAnnotations, NVScoreVariants, hard filters with per-annotation thresholds, and bcftools/cyvcf2 expressions, plus Ti/Tv-based QC. Use when deciding between VQSR, hard filtering, and ML recalibration by cohort size and platform, setting SNP vs indel thresholds, replicating the missing-annotation-passes rule so hom-alt sites survive, applying genotype-level GQ/DP filters, or validating filter impact. Not for VCF normalization (see variant-calling/variant-normalization) or summary statistics (see variant-calling/vcf-statistics).
-license: Apache-2.0 AND MIT
+description: Filters germline and somatic variant callsets at the site and genotype level with GATK VQSR (VQSLOD, truth-sensitivity tranches), VETS/ScoreVariantAnnotations, NVScoreVariants, hard filters with per-annotation thresholds, and bcftools/cyvcf2 expressions, plus Ti/Tv-based QC. Use when deciding between VQSR, hard filtering, and ML recalibration by cohort size and platform, setting SNP vs indel thresholds, replicating the missing-annotation-passes rule so hom-alt sites survive, applying genotype-level GQ/DP filters, or validating filter impact. Not for VCF normalization (see variant-calling/variant-calling-normalization) or summary statistics (see variant-calling/variant-calling-vcf-statistics).
+license: MIT
 tool_type: mixed
 primary_tool: bcftools
 user-invocable: false
@@ -223,7 +223,7 @@ bcftools stats filtered.vcf | grep '^TSTV'                    # Ti/Tv after filt
 bcftools query -f '%FILTER\n' filtered.vcf | sort | uniq -c   # counts per FILTER label
 ```
 
-If Ti/Tv drops after filtering, the filters are preferentially removing true transitions -- relax them. See variant-calling/vcf-statistics for the full QC panel (het/hom by ancestry, contamination, relatedness).
+If Ti/Tv drops after filtering, the filters are preferentially removing true transitions -- relax them. See variant-calling/variant-calling-vcf-statistics for the full QC panel (het/hom by ancestry, contamination, relatedness).
 
 ## Region-Based Filtering
 
@@ -253,13 +253,13 @@ Stratify by genomic context; artifact-prone regions dominate false positives. Ex
 
 ## Related Skills
 
-- variant-calling/variant-calling - Variant calling with bcftools to generate VCF files
-- variant-calling/gatk-variant-calling - GATK HaplotypeCaller and joint genotyping upstream of VQSR
+- variant-calling/variant-calling-germline-calling - Variant calling with bcftools to generate VCF files
+- variant-calling/variant-calling-gatk-workflow - GATK HaplotypeCaller and joint genotyping upstream of VQSR
 - variant-calling/deepvariant - Deep-learning caller whose output needs no separate site filter
-- variant-calling/variant-annotation - Functional annotation after filtering
-- variant-calling/variant-normalization - Left-align and decompose before filtering for consistent comparisons
-- variant-calling/vcf-statistics - Ti/Tv, het/hom, contamination, and relatedness QC of filter effects
-- variant-calling/vcf-basics - VCF field interpretation, PL/GQ/QUAL, and Number=A/R/G subsetting
+- variant-calling/variant-calling-annotation - Functional annotation after filtering
+- variant-calling/variant-calling-normalization - Left-align and decompose before filtering for consistent comparisons
+- variant-calling/variant-calling-vcf-statistics - Ti/Tv, het/hom, contamination, and relatedness QC of filter effects
+- variant-calling/variant-calling-vcf-basics - VCF field interpretation, PL/GQ/QUAL, and Number=A/R/G subsetting
 
 ## References
 

@@ -65,5 +65,5 @@ Tell the AI agent what to do:
 - copy-number/subclonal-copy-number - Whole-genome-doubling detection for LST correction
 - copy-number/recurrent-cnv - Copy-number signatures including the HRD signature
 - copy-number/cnv-annotation - Annotating HR-pathway gene copy-number status
-- clinical-databases/somatic-signatures - SNV mutational signature 3
+- cancer-genomics/somatic-signatures - SNV mutational signature 3
 - clinical-databases/variant-prioritization - BRCA1/2 and HR-pathway variant interpretation

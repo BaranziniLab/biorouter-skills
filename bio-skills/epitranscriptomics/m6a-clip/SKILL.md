@@ -378,7 +378,7 @@ awk -F'\t' 'NR>1 && $5 >= 0.9' m6anet_out/data.indiv_proba.csv > m6Anet_high.tsv
 - clip-seq/clip-peak-calling - MeRIP-seq exomePeak2 peak calling
 - clip-seq/stamp-antibody-free - STAMP / DART-seq antibody-free approach
 - long-read-sequencing/nanopore-methylation - Native nanopore m6A
-- long-read-sequencing/basecalling - dRNA-seq basecalling
+- long-read-sequencing/long-read-sequencing-basecalling - dRNA-seq basecalling
 - epitranscriptomics/m6a-peak-calling - MeRIP-specific peak calling
 - epitranscriptomics/m6a-differential - Differential m6A
 - epitranscriptomics/m6anet-analysis - Nanopore m6Anet workflow

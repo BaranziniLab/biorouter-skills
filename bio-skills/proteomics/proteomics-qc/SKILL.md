@@ -1,13 +1,16 @@
 ---
 name: proteomics-proteomics-qc
 description: Quality control for bottom-up proteomics across three levels -- instrument/raw-signal (mass accuracy, RT/iRT fit, FWHM, TIC vs injection time, % MS2 identified), identification/run (missed cleavages, charge states, PTM handling artifacts, contaminants), and experiment/quantitative (replicate correlation on log2, CV on the linear scale, completeness, MNAR-vs-MCAR missingness, PCA/batch, TMT channel balance, DIA q-values). Frames QC as a control chart against a per-instrument rolling baseline, not fixed cutoffs, and mandates inspecting raw boxplots, per-sample ID counts, total signal, and contaminant removal BEFORE normalizing -- because median normalization erases loading failures. Use when assessing proteomics data quality, diagnosing outlier samples, or deciding which samples to exclude before differential testing. The statistical test itself is differential-abundance; normalization mechanics are quantification; DIA q-value internals are dia-analysis.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: pandas
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -278,4 +281,4 @@ A sample isolated from its group is a removal/re-run candidate. If batch is PC1,
 - differential-abundance - The moderated statistical test QC gates
 - dia-analysis - DIA q-value/FDR internals behind the protein-count QC
 - data-visualization/dimensionality-reduction-plots - PCA/MDS projection plotting
-- workflows/proteomics-pipeline - End-to-end pipeline placing QC before differential testing
+- proteomics/proteomics-pipeline - End-to-end pipeline placing QC before differential testing

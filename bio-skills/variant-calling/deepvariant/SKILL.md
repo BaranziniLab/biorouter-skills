@@ -1,7 +1,7 @@
 ---
 name: variant-calling-deepvariant
 description: Calls germline SNPs and indels with Google DeepVariant, which reframes variant calling as CNN image classification over multi-channel pileup tensors. Covers platform-specific model selection (WGS, WES, PACBIO, ONT_R104, HYBRID_PACBIO_ILLUMINA), one-shot run_deepvariant vs the three-stage make_examples/call_variants/postprocess_variants pipeline, GPU acceleration of call_variants, DeepTrio for family/trio and de-novo calling, and joint genotyping of gVCFs with GLnexus (not GenotypeGVCFs). Use when deciding DeepVariant vs GATK vs DRAGEN, picking the right --model_type for a sequencing platform, avoiding post-hoc GATK hard filters or BQSR that degrade CNN calls, calling de-novo variants in a trio, merging a DeepVariant cohort, or weighing GIAB-trained benchmark accuracy before clinical deployment.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: DeepVariant
 user-invocable: false
@@ -65,10 +65,10 @@ This image-based design is why DeepVariant beats parametric callers on indels an
 ## When to Use DeepVariant vs GATK vs DRAGEN
 
 - **DeepVariant** -- best indel accuracy and best difficult-region/long-read performance among open tools; generalizes across platforms with a model swap; needs no filter tuning. Default choice for indels, difficult regions, and long reads.
-- **GATK HaplotypeCaller** -- every parameter auditable, mature joint calling with reference-confidence squaring-off, and regulatory precedent. Prefer for very large cohorts needing GenomicsDB scaling or clinical pipelines already validated on GATK. See variant-calling/gatk-variant-calling.
+- **GATK HaplotypeCaller** -- every parameter auditable, mature joint calling with reference-confidence squaring-off, and regulatory precedent. Prefer for very large cohorts needing GenomicsDB scaling or clinical pipelines already validated on GATK. See variant-calling/variant-calling-gatk-workflow.
 - **DRAGEN** -- FPGA-accelerated, ~20-25 min per 30x genome, wins the difficult-to-map benchmarks; prefer for throughput when the hardware or cloud is available (subject to the GIAB-overfitting caveat below).
 
-The full engine-selection decision table lives in variant-calling/variant-calling -- consult it before committing a production pipeline; the choice depends on cohort size, platform, auditability, and throughput, not on accuracy alone.
+The full engine-selection decision table lives in variant-calling/variant-calling-germline-calling -- consult it before committing a production pipeline; the choice depends on cohort size, platform, auditability, and throughput, not on accuracy alone.
 
 ## Installation
 
@@ -281,11 +281,11 @@ Approximate F1 from GIAB HG002/HG003/HG004 on GRCh38; exact values vary by sampl
 
 ## Related Skills
 
-- variant-calling/gatk-variant-calling - GATK HaplotypeCaller alternative with auditable parameters, joint calling, and VQSR/VETS
-- variant-calling/variant-calling - engine-selection decision table (DeepVariant vs GATK vs DRAGEN vs bcftools) and lightweight bcftools calling
+- variant-calling/variant-calling-gatk-workflow - GATK HaplotypeCaller alternative with auditable parameters, joint calling, and VQSR/VETS
+- variant-calling/variant-calling-germline-calling - engine-selection decision table (DeepVariant vs GATK vs DRAGEN vs bcftools) and lightweight bcftools calling
 - variant-calling/joint-calling - GATK reference-confidence joint genotyping, the alternative to GLnexus for cohorts
 - variant-calling/filtering-best-practices - post-calling filtering for callers that DO expose hard-filter annotations (not DeepVariant)
-- variant-calling/vcf-statistics - QC metrics (Ti/Tv, het/hom) for the called VCF
+- variant-calling/variant-calling-vcf-statistics - QC metrics (Ti/Tv, het/hom) for the called VCF
 - long-read-sequencing/clair3-variants - long-read variant-calling alternative, especially for ONT R9.4 and resource-constrained settings
 
 ## References

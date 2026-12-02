@@ -1,12 +1,12 @@
 ---
 name: microbiome-qiime2-workflow
 description: Operates the QIIME2 framework as the glue for an amplicon analysis - the .qza/.qzv artifact model, semantic types (FeatureTable[Frequency], SampleData[PairedEndSequencesWithQuality], Phylogeny[Rooted], FeatureData[Taxonomy]), embedded provenance plus provenance replay, import (Casava/manifest/EMP/BIOM), export, the Metadata object, and the q2cli vs Artifact API interfaces. Covers why a .qza is data-plus-executable-history not a file, why export drops provenance, why a .qzv is terminal, why classifier .qza are version-pinned, and the 2026 distribution/rachis rename. Use when importing reads, choosing a manifest/Casava/EMP/BIOM path, reading or replaying provenance, exporting to BIOM/phyloseq, fixing semantic-type or Phred or sklearn-version errors, or orchestrating the pipeline. Denoising -> amplicon-processing; classifier/DB -> taxonomy-assignment; diversity metric/depth -> diversity-analysis; DA tool -> differential-abundance; PICRUSt2 -> functional-prediction; shotgun moshpit -> metagenomics.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: cli
 primary_tool: QIIME2
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -249,4 +249,4 @@ Most scientific magic numbers live in the five sibling skills, not here - this s
 - metagenomics/kraken-classification - Shotgun (moshpit distribution) read classification, not amplicon
 - phylogenetics/tree-io - Phylogenetic tree I/O for UniFrac / Faith PD
 - read-qc/adapter-trimming - cutadapt primer removal before import/denoising
-- workflows/microbiome-pipeline - End-to-end amplicon pipeline
+- microbiome/microbiome-pipeline - End-to-end amplicon pipeline

@@ -238,7 +238,7 @@ For canonical isoform: maftools uses the canonical UniProt isoform by default. F
 ## Related Skills
 
 - data-visualization/oncoprint-mutation-matrices - Cohort-wide mutation matrix
-- variant-calling/variant-annotation - Annotate HGVSp upstream
+- variant-calling/variant-calling-annotation - Annotate HGVSp upstream
 - clinical-databases/variant-prioritization - Filter variants before lollipop
 - data-visualization/color-palettes - CVD-safe class palettes
 - structural-biology/structure-navigation - 3D protein structure for hotspot interpretation

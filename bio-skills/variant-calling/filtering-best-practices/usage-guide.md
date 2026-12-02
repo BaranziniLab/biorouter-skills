@@ -167,8 +167,8 @@ bcftools isec -p benchmark_dir filtered.vcf.gz truth.vcf.gz    # stratified GIAB
 
 ## Related Skills
 
-- variant-calling/gatk-variant-calling - HaplotypeCaller and joint genotyping upstream of VQSR
+- variant-calling/variant-calling-gatk-workflow - HaplotypeCaller and joint genotyping upstream of VQSR
 - variant-calling/deepvariant - Deep-learning caller whose output needs no separate site filter
-- variant-calling/variant-normalization - Left-align and decompose before filtering
-- variant-calling/vcf-statistics - Ti/Tv, het/hom, contamination, and relatedness QC
-- variant-calling/vcf-basics - VCF field interpretation and PL/GQ/QUAL relationships
+- variant-calling/variant-calling-normalization - Left-align and decompose before filtering
+- variant-calling/variant-calling-vcf-statistics - Ti/Tv, het/hom, contamination, and relatedness QC
+- variant-calling/variant-calling-vcf-basics - VCF field interpretation and PL/GQ/QUAL relationships

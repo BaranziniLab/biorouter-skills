@@ -116,5 +116,5 @@ Tell your AI agent what you want to do:
 - atac-seq/motif-deviation - Complementary chromVAR for accessibility variability (different question)
 - atac-seq/single-cell-atac - scprinter for single-cell footprinting
 - chip-seq/peak-annotation - ChIP-seq cross-validation
-- sequence-manipulation/motif-search - Underlying motif-scanning details
+- sequence-manipulation/sequence-manipulation-motif-search - Underlying motif-scanning details
 - gene-regulatory-networks/scenic-regulons - Downstream TF -> gene regulatory networks

@@ -15,6 +15,7 @@ Computational immunology: MHC class I and class II binding/presentation, tumor n
 | neoantigen-prediction | Tumor neoantigens with pVACtools; clonality/CCF, HLA LOH, phasing, the downstream-attrition reality |
 | immunogenicity-scoring | Rank candidates by likely T-cell response (NeoFox, PRIME2.0, fitness model); rank-don't-threshold |
 | epitope-prediction | B-cell (BepiPred-3.0/DiscoTope-3.0) and T-cell epitopes; the maturity asymmetry, conformational dominance |
+| hla-typing | T1K (class I + II + KIR), HLA-LA, OptiType, arcasHLA (RNA-seq), StarPhase / FuFiHLA long-read, HIBAG SNP-array imputation, CIWD v3.0.0, TCE3 core/non-core |
 
 ## Example Prompts
 

@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: primer3-py
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -151,4 +151,4 @@ These are FLAGGING heuristics for inspection, not hard cutoffs; they are conditi
 - primer-basics - Design Tm-matched primer pairs (redesign if validation fails)
 - primer-specificity - Genome-wide off-target / in-silico PCR (a different question)
 - qpcr-primers - Co-design qPCR primers and probes, including probe self-structure
-- sequence-manipulation/seq-objects - Reverse-complement and assemble tailed oligos to validate
+- sequence-manipulation/sequence-manipulation-seq-objects - Reverse-complement and assemble tailed oligos to validate

@@ -11,8 +11,9 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 | Source | Commit or version | Licence | Credit and people | Use and what | Files | Via |
 |---|---|---|---|---|---|---|
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `immunoinformatics` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: immunoinformatics at d91ed3d, as this item's README.md, epitope-prediction/SKILL.md, epitope-prediction/examples/epitope_prediction.py and 17 more files | `README.md`, `epitope-prediction/SKILL.md`, `epitope-prediction/examples/epitope_prediction.py`, `epitope-prediction/usage-guide.md`, `immunogenicity-scoring/SKILL.md`, `immunogenicity-scoring/examples/immunogenicity_scoring.py`, `immunogenicity-scoring/usage-guide.md`, `mhc-binding-prediction/SKILL.md`, `mhc-binding-prediction/examples/mhc_binding.py`, `mhc-binding-prediction/usage-guide.md`, `mhc-class-ii-prediction/SKILL.md`, `mhc-class-ii-prediction/examples/class_ii_pairing.py`, `mhc-class-ii-prediction/examples/run_class_ii.sh`, `mhc-class-ii-prediction/usage-guide.md`, `neoantigen-prediction/SKILL.md`, `neoantigen-prediction/examples/neoantigen_prediction.py`, `neoantigen-prediction/usage-guide.md`, `tcr-epitope-binding/SKILL.md`, `tcr-epitope-binding/examples/tcr_epitope.py`, `tcr-epitope-binding/usage-guide.md` |  |
+| [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `clinical-databases/hla-typing` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: clinical-databases/hla-typing at d91ed3d, as this item's hla-typing/SKILL.md, hla-typing/examples/optitype_workflow.sh, hla-typing/examples/t1k_workflow.sh and 1 more file | `hla-typing/SKILL.md`, `hla-typing/examples/optitype_workflow.sh`, `hla-typing/examples/t1k_workflow.sh`, `hla-typing/usage-guide.md` |  |
 
-Changes for Biorouter: Packaging only: front matter rewritten for Biorouter. Version 1.2.0: tcr-epitope-binding is folded into tcr-bcr-analysis/specificity-annotation (folder removed, row kept as superseded, name never reused); README and mhc-binding-prediction related skills updated.
+Changes for Biorouter: Packaging only: front matter rewritten for Biorouter. Version 1.2.0: moved in: hla-typing (from clinical-databases, now immunoinformatics-hla-typing).
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -74,7 +75,17 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: Apache-2.0. Status: merged into `tcr-bcr-analysis/tcr-bcr-analysis-specificity-annotation`. Source path: `GPTomics/bioSkills:immunoinformatics/tcr-epitope-binding`.
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:immunoinformatics/tcr-epitope-binding`.
+
+Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
+
+### hla-typing (`immunoinformatics-hla-typing`)
+
+From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
+
+The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+
+Licence: MIT. Status: active. Source path: `GPTomics/bioSkills:clinical-databases/hla-typing`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

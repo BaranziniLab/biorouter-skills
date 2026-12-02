@@ -372,5 +372,5 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 - read-alignment/star-alignment - Splice-aware STAR alignment defaults referenced by merip-preprocessing
 - rna-quantification/featurecounts-counting - Peak count matrix construction (input to m6a-differential)
 - pathway-analysis/go-enrichment - GO enrichment on gene lists derived from peak-bearing transcripts
-- variant-calling/vcf-basics - Cross-reference m6A peaks against A-to-I edit sites (sometimes confounded)
+- variant-calling/variant-calling-vcf-basics - Cross-reference m6A peaks against A-to-I edit sites (sometimes confounded)
 - data-visualization/multipanel-figures - Combining metagene + heatmap + volcano for figures

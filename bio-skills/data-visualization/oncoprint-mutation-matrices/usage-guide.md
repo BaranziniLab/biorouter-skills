@@ -86,5 +86,5 @@ Tell your AI agent what you want to do:
 - data-visualization/lollipop-protein-maps - Per-gene mutation maps on protein
 - data-visualization/color-palettes - Alteration-class palette
 - clinical-databases/variant-prioritization - Pre-OncoPrint variant filtering
-- variant-calling/variant-annotation - Variant consequence annotation
+- variant-calling/variant-calling-annotation - Variant consequence annotation
 - copy-number/cnv-annotation - Integrate CNVs into OncoPrint cells

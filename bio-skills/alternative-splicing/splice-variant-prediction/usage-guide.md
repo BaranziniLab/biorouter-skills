@@ -76,4 +76,4 @@ Tell your AI agent what you want to do:
 - splicing-quantification - Empirical PSI from RNA-seq to validate predictions
 - outlier-splicing-detection - FRASER2/DROP for RNA-seq confirmation in clinical samples
 - clinical-databases/acmg-classification - Broader ACMG/AMP variant interpretation
-- variant-calling/variant-annotation - VEP plugin integration for SpliceAI
+- variant-calling/variant-calling-annotation - VEP plugin integration for SpliceAI

@@ -19,6 +19,7 @@ Decision-grade LC-MS and GC-MS metabolomics, from raw data to biological interpr
 | lipidomics | Lipid nomenclature/structural-resolution honesty, class-internal-standard quantification, in-source-fragment traps |
 | targeted-analysis | MRM/PRM absolute quantification, SIL internal standards, weighted calibration, ICH M10 validation |
 | isotope-tracing | Stable-isotope-resolved metabolomics: 13C/15N tracers, MID, natural-abundance correction, flux vs pool |
+| metabolomics-pipeline | Raw MS to differential metabolites via XCMS and pathway mapping |
 
 ## Example Prompts
 

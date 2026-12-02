@@ -253,7 +253,7 @@ rule all:
 
 - workflow-management/nextflow-pipelines - The reactive-dataflow alternative; author here when the DAG must emerge from runtime data
 - workflow-management/nf-core-pipelines - Run a curated community Nextflow pipeline instead of authoring from scratch
-- workflows/rnaseq-to-de - End-to-end RNA-seq-to-differential-expression pipeline this engine can orchestrate
+- differential-expression/differential-expression-pipeline - End-to-end RNA-seq-to-differential-expression pipeline this engine can orchestrate
 - read-qc/quality-reports - The QC step a pipeline wraps as an early rule
 - read-alignment/bwa-alignment - The alignment tool invoked inside a Snakemake `shell:` rule
 

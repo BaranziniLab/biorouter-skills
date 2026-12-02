@@ -15,6 +15,7 @@ Joint statistical integration of two or more BULK omics blocks on a shared sampl
 | mofa-integration | Unsupervised latent-factor discovery across omics blocks with MOFA2 |
 | mixomics-analysis | Supervised multivariate integration (sPLS, DIABLO, MINT) with mixOmics |
 | similarity-network | Similarity Network Fusion for patient stratification |
+| multi-omics-integration-pipeline | Vertical bulk multi-omics integration (MOFA2/DIABLO/SNF): vertical-not-horizontal sample key, per-block-normalize + per-view-variance-equalize before stacking, correct-batch-once, held-out validation (in-cohort CV at n<<p is biased) |
 
 ## Example Prompts
 

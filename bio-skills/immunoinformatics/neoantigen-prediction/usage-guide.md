@@ -68,6 +68,6 @@ Tell your AI agent what you want to do:
 - immunoinformatics/mhc-binding-prediction - the binding step (the solved, low-leverage part)
 - immunoinformatics/mhc-class-ii-prediction - class II neoantigens for CD4 help
 - immunoinformatics/immunogenicity-scoring - quality ranking of the candidate list
-- clinical-databases/hla-typing - the genotype substrate
-- variant-calling/variant-calling - upstream somatic calls
+- immunoinformatics/hla-typing - the genotype substrate
+- variant-calling/variant-calling-germline-calling - upstream somatic calls
 - workflows/neoantigen-pipeline - end-to-end orchestration

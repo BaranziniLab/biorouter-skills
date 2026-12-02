@@ -1,7 +1,7 @@
 ---
 name: single-cell-differential-abundance
 description: Test whether cell-type proportions or composition changed between conditions in single-cell data using Milo (miloR), scCODA, sccomp, and propeller. Use when comparing cell-type proportions / composition between conditions, asking which populations expanded or contracted with treatment or disease, running neighborhood-level (cluster-free) abundance testing, or guarding against compositional shifts that masquerade as differential expression.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: Milo
 user-invocable: false

@@ -1,7 +1,7 @@
 ---
 name: clinical-databases-pharmacogenomics
 description: Queries PharmGKB / CPIC / DPWG for drug-gene interactions; calls CYP2D6/CYP2C9/CYP2C19/DPYD/TPMT/NUDT15/UGT1A1/SLCO1B1 star alleles and phenotype with PharmCAT, Cyrius (CYP2D6 structural variants), Aldy, Stargazer; applies Caudle 2020 activity-score translation. Use when implementing pharmacogenomic-guided prescribing, applying CPIC vs DPWG guidance, screening HLA risk alleles for ICI / antiepileptics / abacavir, or interpreting compound TPMT+NUDT15 thiopurine risk.
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: PharmCAT
 user-invocable: false
@@ -141,7 +141,7 @@ HLA associations are **idiosyncratic immune reactions**, not dose-response pheno
 | **HLA-DRB1\*15:01-DQB1\*06:02 haplotype** | Amoxicillin-clavulanate | DILI | Europeans | Stephens 2013 |
 | **HLA-B\*15:13** | Phenytoin | SJS | Malaysian | Chang 2017 |
 
-**Critical:** HLA screening requires 4-field resolution. \*57:01 (abacavir risk) vs \*57:03 (no risk); \*35:02 (minocycline DILI) vs \*35:01 (TMP-SMX DILI). See `clinical-databases/hla-typing` for typing.
+**Critical:** HLA screening requires 4-field resolution. \*57:01 (abacavir risk) vs \*57:03 (no risk); \*35:02 (minocycline DILI) vs \*35:01 (TMP-SMX DILI). See `immunoinformatics/hla-typing` for typing.
 
 ## Non-CYP Pharmacogenes: Variant-Level Detail
 
@@ -499,7 +499,7 @@ def cpic_guideline(gene_symbol):
 
 ## Related Skills
 
-- clinical-databases/hla-typing - HLA-B*57:01, B*15:02, B*58:01, A*31:01 typing
+- immunoinformatics/hla-typing - HLA-B*57:01, B*15:02, B*58:01, A*31:01 typing
 - clinical-databases/clinvar-lookup - Variant pathogenicity for non-PGx context
 - clinical-databases/variant-prioritization - Rare-disease pipeline
 - clinical-databases/myvariant-queries - Aggregated PGx variant annotation

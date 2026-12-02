@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: bcftools
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
 ---
 
@@ -28,7 +28,7 @@ The imputation quality field is named differently by each engine: `DR2` (Beagle 
 **"Filter my imputed genotypes by quality and check the accuracy"** -> Filter on the imputer's per-variant quality field with a MAF floor, and validate true accuracy by masking - because the routine quality score is the model grading its own posterior, it is confounded with allele frequency, and a flat cutoff silently deletes the rare variants of greatest interest.
 - CLI: `bcftools view -e 'INFO/DR2<0.3 || INFO/AF<0.01 || INFO/AF>0.99' imputed.vcf.gz` (DR2 for Beagle; R2 for Minimac; INFO for GLIMPSE/IMPUTE; Minimac also emits a MAF tag, Beagle only AF)
 
-Scope: QC of already-produced phasing/imputation output - what the numbers mean, which to trust, how to filter, and how poor QC propagates into false GWAS hits. Running imputation -> genotype-imputation. Phasing -> haplotype-phasing. Panel ancestry (which the metric cannot detect) -> reference-panels. The GWAS test on the filtered dosages -> population-genetics/association-testing. VCF field-parsing mechanics -> variant-calling/vcf-statistics. Read-backed phasing switch QC -> long-read-sequencing/haplotype-phasing.
+Scope: QC of already-produced phasing/imputation output - what the numbers mean, which to trust, how to filter, and how poor QC propagates into false GWAS hits. Running imputation -> genotype-imputation. Phasing -> haplotype-phasing. Panel ancestry (which the metric cannot detect) -> reference-panels. The GWAS test on the filtered dosages -> population-genetics/association-testing. VCF field-parsing mechanics -> variant-calling/variant-calling-vcf-statistics. Read-backed phasing switch QC -> long-read-sequencing/haplotype-phasing.
 
 ## The Single Most Important Modern Insight -- The Quality Score Is the Model Grading Its Own Posterior, Confounded With MAF, So a Flat Cutoff Is a Hidden Rare-Variant Filter
 
@@ -161,7 +161,7 @@ Hardcall thresholding discards imputation uncertainty and sets low-confidence ca
 - genotype-imputation - Produces the dosages and the quality field this skill filters
 - haplotype-phasing - Switch-error benchmarking of the phasing that precedes imputation
 - reference-panels - Panel ancestry mismatch, which the quality metric cannot detect
-- variant-calling/vcf-statistics - Generic VCF INFO/FORMAT field parsing
+- variant-calling/variant-calling-vcf-statistics - Generic VCF INFO/FORMAT field parsing
 - population-genetics/association-testing - Consumes the filtered dosages
 - long-read-sequencing/haplotype-phasing - Read-backed phasing switch QC
 - workflows/gwas-pipeline - End-to-end QC -> phase -> impute -> associate

@@ -1,7 +1,7 @@
 ---
 name: long-read-sequencing-isoseq-analysis
 description: "Discovers, classifies, filters, and quantifies full-length transcript isoforms from PacBio Iso-Seq/Kinnex (HiFi) and Oxford Nanopore (cDNA/direct-RNA) long reads, using the isoseq+pigeon pipeline, SQANTI3, and ONT tools (IsoQuant, FLAIR, Bambu, StringTie2). Covers why a novel isoform is an artifact until proven otherwise (RT template-switching, intra-priming, and 5' degradation manufacture junctions and truncations), the SQANTI3 structural categories and their trust order, the Kinnex skera-split step, orthogonal CAGE/poly-A/short-read-junction validation, and why long-read isoform quantification needs EM. Use when building a full-length isoform catalog, classifying/filtering long-read transcripts, running Iso-Seq or ONT cDNA/dRNA analysis, or judging novel-isoform reliability. Owns discovery; differential splicing and usage between conditions is alternative-splicing/long-read-splicing."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: SQANTI3
 goal_approach_exempt: true

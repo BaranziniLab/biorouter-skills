@@ -128,5 +128,5 @@ Tell the AI agent what to analyze:
 - crispr-screens/prime-editing-screens - PRIDICT2 pegRNA design + PE-tiling
 - crispr-screens/library-design - sgRNA / pegRNA design rules
 - crispr-screens/screen-qc - Editing-efficiency QC threshold for variant interpretation
-- variant-calling/variant-annotation - Annotate edited variants downstream
+- variant-calling/variant-calling-annotation - Annotate edited variants downstream
 - read-alignment/bwa-alignment - For WGS off-target alignment input

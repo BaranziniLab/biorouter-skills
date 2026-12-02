@@ -127,4 +127,4 @@ Tell the AI agent what to do:
 - crispr-screens/drugz-chemogenomic - drugZ for BE drug-modifier screens
 - crispr-screens/mageck-analysis - MAGeCK MLE for BE screen sgRNA-level analysis
 - clinical-databases/clinvar-lookup - Pathogenicity annotation
-- variant-calling/variant-annotation - VEP for predicted protein effects
+- variant-calling/variant-calling-annotation - VEP for predicted protein effects

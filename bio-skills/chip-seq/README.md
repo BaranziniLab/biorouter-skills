@@ -22,6 +22,7 @@ Postdoc-grade ChIP-seq analysis covering peak calling, QC, differential binding,
 | chromatin-state-segmentation | ChromHMM v1.27, Segway, EpiSegMix, EpiLogos, IDEAS, full-stack ChromHMM (Vu Ernst 2022); state-count selection logic |
 | chip-deep-learning | The shared ATAC-seq and ChIP-seq sequence-to-function component: BPNet, chromBPNet (ATAC workflow in references/atac-seq-models.md), scBasset, EnFormer, DeepSEA, JASPAR 2026 Deep Learning collection; in silico mutagenesis; TF-MoDISco motif syntax discovery |
 | allele-specific-binding | The shared allele-specific component for ChIP-seq, CUT&RUN, ATAC-seq (references/allele-specific-accessibility.md) and RNA-seq (references/rna-allele-specific-expression.md): WASP filter (mandatory), RASQUAL, BaalChIP, AlleleSeq with imprinted-loci + X-inactivation + copy-number-imbalance pitfalls |
+| chip-seq-pipeline | ChIP-seq reads to blacklist-filtered, annotated, reproducible peaks: build+blacklist+effective-genome-size commitment, pre-dedup NRF/PBC, control-matched MACS3 (narrow/broad), IDR on per-replicate peaks, spike-in-aware tracks |
 
 ## Example Prompts
 

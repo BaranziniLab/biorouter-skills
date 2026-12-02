@@ -354,7 +354,7 @@ io.save('merged.pdb')
 - geometric-analysis - Superimpose structures and read back the row-convention rotation
 - interface-analysis - Analyze interfaces after generating the biological assembly
 - structure-preparation - Add hydrogens, protonation states, and missing atoms (this skill only removes/edits)
-- sequence-manipulation/seq-objects - Generate sequences from modified structures
+- sequence-manipulation/sequence-manipulation-seq-objects - Generate sequences from modified structures
 
 ## References
 
