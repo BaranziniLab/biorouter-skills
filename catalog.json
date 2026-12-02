@@ -898,7 +898,7 @@
       "release": {
         "tag": "skill-causal-identification-gates",
         "asset": "causal-identification-gates.zip",
-        "sha256": null
+        "sha256": "5c3cfa4035aa65acc6bb14686693a788fb99c2ffa0f0bdb7f4881ed9b6693f3f"
       },
       "components": null,
       "history": [
@@ -2195,7 +2195,7 @@
       "release": {
         "tag": "skill-claim-evidence-integrity",
         "asset": "claim-evidence-integrity.zip",
-        "sha256": null
+        "sha256": "61d133f331baa116dad623c63aa964710a82ac59190b605f10a03c17bc9f6283"
       },
       "components": null,
       "history": [
@@ -4195,7 +4195,7 @@
       "release": {
         "tag": "skill-scientific-artifacts",
         "asset": "scientific-artifacts.zip",
-        "sha256": null
+        "sha256": "c2fed21f45a461aad86c821e8690bd703499fd1402e59fe03e91363e95750093"
       },
       "components": null,
       "history": [
@@ -6845,7 +6845,7 @@
       "release": {
         "tag": "skill-neurophysiology-analysis",
         "asset": "neurophysiology-analysis.zip",
-        "sha256": null
+        "sha256": "b48ad8e871ae4645b1a564a403ffa8972500cdb6fca1b5f6dfd190464379f13c"
       },
       "components": null,
       "history": [
@@ -8284,7 +8284,7 @@
       "release": {
         "tag": "skill-citation-library-management",
         "asset": "citation-library-management.zip",
-        "sha256": null
+        "sha256": "ae98946ab735e548e105f6b0221f143798df52be8cc19c81ecc9c2b1b0ccca37"
       },
       "components": null,
       "history": [
@@ -9212,7 +9212,7 @@
       "release": {
         "tag": "skill-systematic-review-prisma",
         "asset": "systematic-review-prisma.zip",
-        "sha256": null
+        "sha256": "cca3112dc65cf63701466415367cdcf722f30b995c24c5d8b10b277b714a942c"
       },
       "components": null,
       "history": [
@@ -10149,7 +10149,7 @@
       "release": {
         "tag": "skill-physical-science-computing",
         "asset": "physical-science-computing.zip",
-        "sha256": null
+        "sha256": "ff5e5d763491371c50c0088bfe4f930dcf3d16d858d7f485fb016528835fceb8"
       },
       "components": null,
       "history": [
@@ -10749,7 +10749,7 @@
       "release": {
         "tag": "skill-clinical-decision-support-review",
         "asset": "clinical-decision-support-review.zip",
-        "sha256": null
+        "sha256": "9a7e1d5d2a94c84bbd1695c7f403101d6c786125d0084d02a7bd5999ce7865f3"
       },
       "components": null,
       "history": [
@@ -15691,7 +15691,7 @@
       "release": {
         "tag": "skill-anti-ai-writing",
         "asset": "anti-ai-writing.zip",
-        "sha256": null
+        "sha256": "7899b8b0626a629e13787bc4916e76e9af922b5047b092c0e11585ff8756a5e2"
       },
       "components": null,
       "history": [
@@ -18388,7 +18388,7 @@
       "release": {
         "tag": "skill-commit-commands",
         "asset": "commit-commands.zip",
-        "sha256": null
+        "sha256": "2d3398e92f8735d1def0446866dd2d4f122e2361fa64ca7b81cbfc2e7dec0b1f"
       },
       "components": null,
       "history": [
@@ -18754,7 +18754,7 @@
       "release": {
         "tag": "skill-hookify",
         "asset": "hookify.zip",
-        "sha256": null
+        "sha256": "732c52cbefec2341ab3897da63c233ba00368e505593a4c5addb3766f50582c4"
       },
       "components": null,
       "history": [
@@ -19111,7 +19111,7 @@
       "release": {
         "tag": "skill-playground",
         "asset": "playground.zip",
-        "sha256": null
+        "sha256": "03fee3498469800cac1c43b984e6058a989f9314a633b73ec20661d662d9bbe0"
       },
       "components": null,
       "history": [
@@ -20002,7 +20002,7 @@
       "release": {
         "tag": "skill-alternative-splicing",
         "asset": "alternative-splicing.zip",
-        "sha256": null
+        "sha256": "e10d4e57efbedcf728ffad3ece595eed5ffd9faf928c3c2c4f210eddd5851258"
       },
       "components": {
         "differential-splicing": {
@@ -20320,7 +20320,7 @@
       "release": {
         "tag": "skill-atac-seq",
         "asset": "atac-seq.zip",
-        "sha256": null
+        "sha256": "7111f260b8b8d1d5aaa245907ec38741c1c23fdf5e235a2b325d0e8fee20c456"
       },
       "components": {
         "allele-specific-accessibility": {
@@ -20722,7 +20722,7 @@
       "release": {
         "tag": "skill-causal-genomics",
         "asset": "causal-genomics.zip",
-        "sha256": null
+        "sha256": "21e7fd4cb58fc40d6bd85da9b2891039a21c8b63c205002e3fb94b458cc0b9ea"
       },
       "components": {
         "causal-genomics-pipeline": {
@@ -21733,7 +21733,7 @@
       "release": {
         "tag": "skill-chemoinformatics",
         "asset": "chemoinformatics.zip",
-        "sha256": null
+        "sha256": "4e5f5c9ff2cd804bff192ca6f0d690fc47745f50db58e77f6e536a4ca2b01802"
       },
       "components": {
         "admet-prediction": {
@@ -22970,7 +22970,7 @@
       "release": {
         "tag": "skill-chip-seq",
         "asset": "chip-seq.zip",
-        "sha256": null
+        "sha256": "56b65ca94950af4e4fafb18d598b6793d06fba7da7bd13b6500e5760b102198e"
       },
       "components": {
         "allele-specific-binding": {
@@ -24073,7 +24073,7 @@
       "release": {
         "tag": "skill-clinical-databases",
         "asset": "clinical-databases.zip",
-        "sha256": null
+        "sha256": "19eda05f8d4a7237e7096b4c930cd0a6e8d2a406a61a120dd8198db7115fa32a"
       },
       "components": {
         "acmg-classification": {
@@ -25829,7 +25829,7 @@
       "release": {
         "tag": "skill-data-visualization",
         "asset": "data-visualization.zip",
-        "sha256": null
+        "sha256": "5a118d112794a928a36aab15b5bb02dca95a21af5f3c829998f61eac3c66415d"
       },
       "components": {
         "circos-plots": {
@@ -26540,7 +26540,7 @@
       "release": {
         "tag": "skill-database-access",
         "asset": "database-access.zip",
-        "sha256": null
+        "sha256": "766b756581de7796b506a22b67b86c6fc28f4f9177f981457f6f9ca456b49e1b"
       },
       "components": {
         "archive-samplesheets": {
@@ -28719,7 +28719,7 @@
       "release": {
         "tag": "skill-epitranscriptomics",
         "asset": "epitranscriptomics.zip",
-        "sha256": null
+        "sha256": "146923d42d91c1095c060025d2e59fb8f4a7e3e23cd048e23d834f9fbb58de73"
       },
       "components": {
         "m6a-differential": {
@@ -29149,7 +29149,7 @@
       "release": {
         "tag": "skill-experimental-design",
         "asset": "experimental-design.zip",
-        "sha256": null
+        "sha256": "a84e01099e5620ee45cd81dfa1612573ee712b42c00292be9bcaa16d3d036720"
       },
       "components": {
         "batch-design": {
@@ -30329,7 +30329,7 @@
       "release": {
         "tag": "skill-genome-annotation",
         "asset": "genome-annotation.zip",
-        "sha256": null
+        "sha256": "bedebd3944f957e91d6162484da63084fb24396d6b47dd700e9f39fdc06c33a0"
       },
       "components": {
         "annotation-qc": {
@@ -30601,7 +30601,7 @@
       "release": {
         "tag": "skill-genome-assembly",
         "asset": "genome-assembly.zip",
-        "sha256": null
+        "sha256": "cf51e175acc75959107943a4e69b4a9e53f7ac087f4f80b0031baac87a54f8ce"
       },
       "components": {
         "assembly-polishing": {
@@ -31824,7 +31824,7 @@
       "release": {
         "tag": "skill-imaging-mass-cytometry",
         "asset": "imaging-mass-cytometry.zip",
-        "sha256": null
+        "sha256": "a74e4e35dca13fdc24cbf136f2aa88c4a0d821f272981a4c386bb964ac83ddf7"
       },
       "components": {
         "cell-segmentation": {
@@ -32119,7 +32119,7 @@
       "release": {
         "tag": "skill-immunoinformatics",
         "asset": "immunoinformatics.zip",
-        "sha256": null
+        "sha256": "eb0671dc317f8344d8aabedf3d6fe6cd90862bc33e77e384f3204d00eccd17f1"
       },
       "components": {
         "epitope-prediction": {
@@ -33652,7 +33652,7 @@
       "release": {
         "tag": "skill-metabolomics",
         "asset": "metabolomics.zip",
-        "sha256": null
+        "sha256": "ecbd35af756d15663882bb089a78d04127ba1136c7cb69dc1e078553c6a0594a"
       },
       "components": {
         "isotope-tracing": {
@@ -34028,7 +34028,7 @@
       "release": {
         "tag": "skill-metagenomics",
         "asset": "metagenomics.zip",
-        "sha256": null
+        "sha256": "80fd7a15af1da8422a419e415380a9ef2f6a53e713df6d5b20cd80d1a6301004"
       },
       "components": {
         "abundance-estimation": {
@@ -34734,7 +34734,7 @@
       "release": {
         "tag": "skill-microbiome",
         "asset": "microbiome.zip",
-        "sha256": null
+        "sha256": "ec035ac7036cc7a78f0b3f8f053f506612b2c2058b88b086f7f8c1044928e23a"
       },
       "components": {
         "amplicon-processing": {
@@ -35285,7 +35285,7 @@
       "release": {
         "tag": "skill-pathway-analysis",
         "asset": "pathway-analysis.zip",
-        "sha256": null
+        "sha256": "2c1b798b3bc0d7fe33e1f64b51e7c8900b16ce4418a08590df4ab5fa74bb828d"
       },
       "components": {
         "activity-inference": {
@@ -35888,7 +35888,7 @@
       "release": {
         "tag": "skill-phylogenetics",
         "asset": "phylogenetics.zip",
-        "sha256": null
+        "sha256": "0293781fb95ce4d3a6e820446c09398b5eceb491c6b90f5bdc7b7ff73f10abe8"
       },
       "components": {
         "bayesian-inference": {
@@ -36420,7 +36420,7 @@
       "release": {
         "tag": "skill-population-genetics",
         "asset": "population-genetics.zip",
-        "sha256": null
+        "sha256": "9f911b0ecc53a562c78014f798d76197d6a7792cb9dc7db2dc0081dc3b8a21a2"
       },
       "components": {
         "association-testing": {
@@ -36945,7 +36945,7 @@
       "release": {
         "tag": "skill-primer-design",
         "asset": "primer-design.zip",
-        "sha256": null
+        "sha256": "278d907d7cea8438d23f31b1d68b7856fbd2f4a197e7f7a7a1bab11907767205"
       },
       "components": {
         "primer-basics": {
@@ -37225,7 +37225,7 @@
       "release": {
         "tag": "skill-proteomics",
         "asset": "proteomics.zip",
-        "sha256": null
+        "sha256": "905340df4794539472d48d6c5e1e22d40be70e5e191e8b9763ec9bf40553a5cc"
       },
       "components": {
         "affinity-proteomics": {
@@ -40556,7 +40556,7 @@
       "release": {
         "tag": "skill-single-cell",
         "asset": "single-cell.zip",
-        "sha256": null
+        "sha256": "c57e15570913f6cf6c0468672e3b46b049269050bc1f9b39ae2d0bdeef8b05ba"
       },
       "components": {
         "batch-integration": {
@@ -41451,7 +41451,7 @@
       "release": {
         "tag": "skill-spatial-transcriptomics",
         "asset": "spatial-transcriptomics.zip",
-        "sha256": null
+        "sha256": "156cacf6afc0e8c04b84c7ef2837cbb9f248caed6c1da70759db2cc70fb952ec"
       },
       "components": {
         "high-resolution-binning": {
@@ -42027,7 +42027,7 @@
       "release": {
         "tag": "skill-structural-biology",
         "asset": "structural-biology.zip",
-        "sha256": null
+        "sha256": "54ebfa047df31f2ae10860fec0e23940efc94362732393955bf2629fcb436f5f"
       },
       "components": {
         "alphafold-predictions": {
@@ -43040,7 +43040,7 @@
       "release": {
         "tag": "skill-temporal-genomics",
         "asset": "temporal-genomics.zip",
-        "sha256": null
+        "sha256": "2961330c80d36cac4e4a49ac300bd0a5803c7c6afac343d9a34f9f104c2295c4"
       },
       "components": {
         "circadian-rhythms": {
@@ -43343,7 +43343,7 @@
       "release": {
         "tag": "skill-variant-calling",
         "asset": "variant-calling.zip",
-        "sha256": null
+        "sha256": "364999c999be4e8c35bd79b6e26109955f38497a0f4077e90f16500b9a77bae4"
       },
       "components": {
         "clinical-interpretation": {
@@ -44048,7 +44048,7 @@
       "release": {
         "tag": "skill-workflow-management",
         "asset": "workflow-management.zip",
-        "sha256": null
+        "sha256": "a4e4ccb4ef11fb7d41185473f0f2e7a4f88cc20dcb0970113077a8d488a9cb47"
       },
       "components": {
         "cwl-workflows": {
@@ -44307,7 +44307,7 @@
       "release": {
         "tag": "skill-workflows",
         "asset": "workflows.zip",
-        "sha256": null
+        "sha256": "2775a3d8c9bf52f3384247389b8964aa3d4273a50859a8bc0c3aa1f70c38bf13"
       },
       "components": {
         "atacseq-pipeline": {
@@ -44851,7 +44851,7 @@
       "release": {
         "tag": "skill-exploratory-data-analysis",
         "asset": "exploratory-data-analysis.zip",
-        "sha256": null
+        "sha256": "5e769d5acb822b048175bf1c8bafa84dfb610d3715380fcdb33b378e9e0fa1ff"
       },
       "id": "exploratory-data-analysis",
       "display_name": "Exploratory Data Analysis",
@@ -45146,7 +45146,7 @@
       "release": {
         "tag": "skill-figure-qa",
         "asset": "figure-qa.zip",
-        "sha256": null
+        "sha256": "b277e96595f2de8a86ea31f8bc85f4c8a410e557159f0427e66f3c10f71a8a3c"
       },
       "id": "figure-qa",
       "display_name": "Figure QA",
@@ -46357,7 +46357,7 @@
       "release": {
         "tag": "skill-julia-development",
         "asset": "julia-development.zip",
-        "sha256": null
+        "sha256": "122e3eb0b194c085180264473b91602ac4c0c74134f5b3416cfb3002f5d179ee"
       },
       "id": "julia-development",
       "display_name": "Julia Development",
@@ -46599,7 +46599,7 @@
       "release": {
         "tag": "skill-manuscript-peer-review",
         "asset": "manuscript-peer-review.zip",
-        "sha256": null
+        "sha256": "901cb0e73c6fa3b94bbfc0e8c6a251862f6249c0ecb0f9d1233f8a4ba443f519"
       },
       "id": "manuscript-peer-review",
       "display_name": "Manuscript Peer Review",
@@ -47947,7 +47947,7 @@
       "release": {
         "tag": "skill-r-package-development",
         "asset": "r-package-development.zip",
-        "sha256": null
+        "sha256": "2094a2d149e4856992e71d44632d0753e968efc4696aa1e602e529b5afcbf934"
       },
       "id": "r-package-development",
       "display_name": "R Package Development",
@@ -51016,7 +51016,7 @@
       "release": {
         "tag": "skill-scientific-python-development",
         "asset": "scientific-python-development.zip",
-        "sha256": null
+        "sha256": "826a2fae907d6289601d3a4a7861545f7db32d2fe1420e82d743a8a2021c1831"
       },
       "id": "scientific-python-development",
       "display_name": "Scientific Python Development",
@@ -57589,7 +57589,7 @@
       "release": {
         "tag": "skill-email-inbox-triage",
         "asset": "email-inbox-triage.zip",
-        "sha256": null
+        "sha256": "c9a6232c1a0ac7efde3dfc194f1ed76197de993ddd2180e344e3a4869d909f3a"
       },
       "components": null,
       "history": [
@@ -57947,7 +57947,7 @@
       "release": {
         "tag": "skill-cloud-account-hygiene",
         "asset": "cloud-account-hygiene.zip",
-        "sha256": null
+        "sha256": "09bae9639d8722c1ea3f7c41549e00bfef4591dcd1f73a50edab164c4d831646"
       },
       "components": null,
       "history": [
@@ -58107,7 +58107,7 @@
       "release": {
         "tag": "skill-manuscript-docx-typesetting",
         "asset": "manuscript-docx-typesetting.zip",
-        "sha256": null
+        "sha256": "70ea333b11396f1ff7d95f8ef0d9ede5faeedabdbda2cceb2566a265cd1ef98e"
       },
       "components": null,
       "history": [
@@ -58226,7 +58226,7 @@
       "release": {
         "tag": "skill-spreadsheet-audit",
         "asset": "spreadsheet-audit.zip",
-        "sha256": null
+        "sha256": "0d8caf02dfd2d96872cff5300e1a76a1552ff5cbbd8f3ea27ab0b2c761a82145"
       },
       "components": null,
       "history": [
@@ -58516,7 +58516,7 @@
       "release": {
         "tag": "skill-latex-manuscript-workbench",
         "asset": "latex-manuscript-workbench.zip",
-        "sha256": null
+        "sha256": "02b5e029efff5f899a24a674faf4508223d25cb2b15672bb622f9c3460f9c92e"
       },
       "history": [
         {
@@ -58678,7 +58678,7 @@
       "release": {
         "tag": "skill-clinical-trial-protocol-drafting",
         "asset": "clinical-trial-protocol-drafting.zip",
-        "sha256": null
+        "sha256": "30a118ee3a75093b54fa9eff019033567722500fb58fb8fde93b0b123d61ea67"
       },
       "history": [
         {
@@ -58970,7 +58970,7 @@
       "release": {
         "tag": "skill-protein-design",
         "asset": "protein-design.zip",
-        "sha256": null
+        "sha256": "8f1662f4eb314fc4e54df65595836b76c593b1b4a88ee48e062c5d6b7f5e01be"
       },
       "components": null,
       "history": [
@@ -59127,7 +59127,7 @@
       "release": {
         "tag": "skill-cloning-construct-planning",
         "asset": "cloning-construct-planning.zip",
-        "sha256": null
+        "sha256": "3627176b02fc727cdf194e64c7797bba658b26ed5b15f6fba7f79068465d9521"
       },
       "components": null,
       "history": [
@@ -59196,7 +59196,7 @@
       "release": {
         "tag": "skill-drug-safety-pharmacovigilance",
         "asset": "drug-safety-pharmacovigilance.zip",
-        "sha256": null
+        "sha256": "50d210dc80e2b61d01726b327c316d6c502b344823e0c5f32bb9d6314d9d8ddb"
       },
       "components": null,
       "history": [
@@ -59643,7 +59643,7 @@
       "release": {
         "tag": "skill-target-and-indication-dossier",
         "asset": "target-and-indication-dossier.zip",
-        "sha256": null
+        "sha256": "01d8d30b63d38ab2ef4afbb6b1c87882e7fac6626a9c910b143cf3a0aaf01b24"
       },
       "components": null,
       "history": [
@@ -59810,7 +59810,7 @@
       "release": {
         "tag": "skill-lab-protocol-sop-writing",
         "asset": "lab-protocol-sop-writing.zip",
-        "sha256": null
+        "sha256": "34acdf2a50b70a20223b8c17b9d9bea2df63bc689c1ccbc48e7278223f7e641d"
       },
       "components": null,
       "history": [
@@ -59954,7 +59954,7 @@
       "release": {
         "tag": "skill-pdf-accessibility",
         "asset": "pdf-accessibility.zip",
-        "sha256": null
+        "sha256": "ecc1622c54e2f37781d611558fc3b67c0be2b0ada2cc0306c7da09bb5a89cc8b"
       },
       "components": null,
       "history": [
@@ -60118,7 +60118,7 @@
       "release": {
         "tag": "skill-clinical-text-deidentification",
         "asset": "clinical-text-deidentification.zip",
-        "sha256": null
+        "sha256": "18685d6014ff355db70e90f46326648ecc3de62e7503d80ddc438b2aa40ba505"
       },
       "components": null,
       "history": [
@@ -60245,7 +60245,7 @@
       "release": {
         "tag": "skill-repo-sensitive-data-hygiene",
         "asset": "repo-sensitive-data-hygiene.zip",
-        "sha256": null
+        "sha256": "884aef62b3cfe7f78bf94b80c1c3aac25cb063c693a2b534df83dc00b8b74c81"
       },
       "components": null,
       "history": [
