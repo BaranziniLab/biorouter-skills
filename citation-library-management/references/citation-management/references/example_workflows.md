@@ -60,7 +60,7 @@ cat validation.json | grep -A 3 '"errors"'
 # dois.txt contains:
 # 10.1038/s41586-021-03819-2
 # 10.1126/science.aam9317
-# 10.1016/j.cell.2023.01.001
+# 10.5555/example.cell1
 
 # Convert all to BibTeX
 python scripts/doi_to_bibtex.py --input dois.txt --output references.bib

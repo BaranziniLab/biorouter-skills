@@ -320,11 +320,11 @@ python scripts/validate_citations.py fixed_references.bib
 
 ```bash
 # From DOI
-python scripts/doi_to_bibtex.py 10.1038/nature12345
+python scripts/doi_to_bibtex.py 10.5555/example.nature1
 
 # From multiple sources
 python scripts/extract_metadata.py \
-  --doi 10.1038/nature12345 \
+  --doi 10.5555/example.nature1 \
   --pmid 12345678 \
   --arxiv 2103.12345 \
   --output references.bib
