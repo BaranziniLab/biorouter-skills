@@ -205,6 +205,18 @@ class NeverPrintsAValue(Base):
                     self.assertNotIn(piece, blob, f"a value leaked with {extra}")
             self.assertIn(p.returncode, (0, 1))
 
+    def test_a_secret_in_the_name_position_is_withheld(self):
+        self.write("secrets.json", json.dumps({ANTHROPIC: AWS_ID, "DB_PASSWORD": OPENAI}))
+        self.write(".env", f"{GITHUB}={AWS_SECRET}\n")
+        for extra in ([], ["--json"]):
+            p = run([*extra, str(self.root)], home=str(self.home))
+            blob = p.stdout + p.stderr
+            for v in (ANTHROPIC, GITHUB):
+                for piece in (v[:10], v[:20], v[8:22]):
+                    self.assertNotIn(piece, blob, f"a token in a name leaked with {extra}")
+            self.assertIn("(name withheld)", blob)
+            self.assertIn(p.returncode, (0, 1))
+
     def test_control_characters_in_names_are_not_echoed(self):
         self.write(".env.\x07beep", f"OPENAI_API_KEY={OPENAI}\n")
         p = run([str(self.root)], home=str(self.home))
@@ -345,6 +357,21 @@ class History(Base):
         report = self.findings("--staged", "--include-source")
         self.assertEqual([f["where"] for f in report["findings"]], ["app.py"])
         self.assertIn("binary or non-UTF-8 file (not read as text)", report["not_inspected"])
+
+    def test_history_include_source_finds_a_token_in_ordinary_source(self):
+        self.init_repo()
+        self.write("app.py", f'KEY = "{ANTHROPIC}"\n')
+        git(self.root, "add", "app.py")
+        git(self.root, "commit", "-q", "-m", "oops")
+        git(self.root, "rm", "-q", "app.py")
+        git(self.root, "commit", "-q", "-m", "remove it")
+        self.assertEqual(self.findings("--history")["findings"], [])
+        report = self.findings("--history", "--include-source")
+        hits = [f for f in report["findings"] if f["where"] == "app.py"]
+        self.assertTrue(hits)
+        self.assertIn("not in the current tree", hits[0]["source"])
+        p = run(["--history", "--include-source", str(self.root)], home=str(self.home))
+        self.assertNotIn(ANTHROPIC, p.stdout + p.stderr)
 
     def test_staged_works_in_a_linked_worktree(self):
         self.init_repo()

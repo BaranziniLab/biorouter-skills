@@ -156,6 +156,16 @@ def safe_label(text: str, limit: int = 60) -> str:
     return out if len(out) <= limit else out[: limit - 3] + "..."
 
 
+def display_name(name: str) -> str:
+    """A key or variable name for output, or a fixed marker when the name is itself
+    a secret (a map keyed by token, a line that starts with one)."""
+    if (PRIVATE_KEY_RE.search(name) or BEARER_RE.search(name)
+            or any(rx.search(name) for _, rx in VALUE_PATTERNS)
+            or (len(name) >= 24 and " " not in name and entropy(name) >= 3.5)):
+        return "(name withheld)"
+    return safe_label(name, 40)
+
+
 def classify_value(name: str, value: str):
     """Return (severity, label) when a name and value look like a secret, else None.
 
@@ -231,7 +241,7 @@ def add(findings: list, seen: set, line_no, name: str, severity: str, label: str
     if key in seen:
         return
     seen.add(key)
-    findings.append({"line": line_no, "name": safe_label(name, 40), "severity": severity,
+    findings.append({"line": line_no, "name": display_name(name), "severity": severity,
                      "label": label, "length": length})
 
 
@@ -253,7 +263,7 @@ def _password_finding(line_no, name: str, value: str):
         c = ("medium", "password in a credentials file")
     if c is None:
         return None
-    return {"line": line_no, "name": safe_label(name, 40), "severity": c[0], "label": c[1], "length": len(v)}
+    return {"line": line_no, "name": display_name(name), "severity": c[0], "label": c[1], "length": len(v)}
 
 
 def netrc_findings(text: str) -> list:
@@ -657,7 +667,7 @@ def batch_read(git: Git, specs: list, max_each: int, max_total: int) -> list:
     return results
 
 
-def scan_history(git: Git, rep: Report, max_each: int, max_blobs: int, max_total: int) -> None:
+def scan_history(git: Git, rep: Report, max_each: int, max_blobs: int, max_total: int, include_source: bool = False) -> None:
     if not git.has_commits():
         return
     listing = git.run(["rev-list", "--objects", "--all"]).decode("utf-8", "replace").splitlines()
@@ -676,7 +686,9 @@ def scan_history(git: Git, rep: Report, max_each: int, max_blobs: int, max_total
             continue
         kind = classify_path(path)
         if kind is None:
-            continue
+            if not include_source:
+                continue
+            kind = "source"
         seen_oids.add(oid)
         if len(picked) >= max_blobs:
             rep.skip("history blob count cap reached", path)
@@ -763,7 +775,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("root", nargs="?", default=".", help="the project root (default: the current folder)")
     ap.add_argument("--history", action="store_true", help="also read every reachable commit through git plumbing")
     ap.add_argument("--staged", action="store_true", help="read the staged copies of files instead of the working tree")
-    ap.add_argument("--include-source", action="store_true", help="with --staged, also read every other staged text file for high-confidence token shapes (names alone are not judged)")
+    ap.add_argument("--include-source", action="store_true", help="with --staged or --history, also read every other text file for high-confidence token shapes (names alone are not judged)")
     ap.add_argument("--fail-on", choices=["high", "medium", "low"], default="medium", help="lowest severity that gives exit status 1 (default medium)")
     ap.add_argument("--min-severity", choices=["high", "medium", "low"], default="low", help="lowest severity to show (default low)")
     ap.add_argument("--json", action="store_true", help="print a JSON report (still no values)")
@@ -792,7 +804,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 scan_tree(root, rep, args.max_file_bytes, args.max_files, args.max_total_bytes)
                 if args.history:
-                    scan_history(Git(root, tmp), rep, args.max_file_bytes, args.max_history_blobs, args.max_history_bytes)
+                    scan_history(Git(root, tmp), rep, args.max_file_bytes, args.max_history_blobs, args.max_history_bytes, args.include_source)
     except Refused as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2

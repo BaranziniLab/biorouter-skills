@@ -20,7 +20,7 @@ Write down, without values:
 - How far it went: a local commit only, a private remote, a public remote, forks, a release asset, a shared package.
 - Who could have seen it, and for how long.
 
-`python3 -I scripts/check_secrets.py --history <project root>` lists credential findings by file, line and commit. It does not find PHI or person-level data.
+`python3 -I scripts/check_secrets.py --history <project root>` lists credential findings in credential-style files (add `--include-source` to read other files for known token shapes) by file, line and commit. It does not find PHI or person-level data.
 
 ## 2. A credential: rotate before anything else
 
@@ -53,7 +53,7 @@ git filter-repo --replace-text /private/folder/replacements.txt
 
 - A replacements file has one rule per line, `literal==>REMOVED`. It contains the value, so keep it outside any repository, readable only by you, and delete it when done. Do not write the value anywhere else.
 - `filter-repo` removes the `origin` remote on purpose. Add it back only when the person is ready to push.
-- Then check the clone: `python3 -I scripts/check_secrets.py --history .`, and look for the removed paths with `git log --all --oneline -- <path>`, which prints commits, not content. For data folders, also confirm that no file of that name or type remains anywhere in history.
+- Then check the clone: `python3 -I scripts/check_secrets.py --history --include-source .` (without `--include-source`, `--history` reads only credential-style files such as `.env`, key files and notebooks, so a value removed from an ordinary source file is not checked, and even with it only known token shapes are found, not a password under an ordinary name). For a value of another shape, also run `git log --all -S'<value>' --oneline` with the value held outside the repository (the command prints commits, not content, but keep the value out of your shell history), and expect no output. and look for the removed paths with `git log --all --oneline -- <path>`, which prints commits, not content. For data folders, also confirm that no file of that name or type remains anywhere in history.
 - Tags and branches are rewritten too. Check that all of them still make sense.
 
 ## 5. Coordinated force-push
@@ -78,7 +78,7 @@ A force-push removes the commits from branches, not from everywhere:
 
 ## 7. Close the incident
 
-- Re-run `check_secrets.py --history` on the cleaned remote (a fresh clone) and confirm the removed paths are gone.
+- Re-run `check_secrets.py --history --include-source` on the cleaned remote (a fresh clone) and confirm the removed paths are gone.
 - Confirm the rotation is done and the new credential is in use.
 - Write the record, without values: what, when found, which commits and files by name, which remotes and forks, who was told and when, what was rotated or removed, what GitHub Support did, and the date it was closed. Keep it where the privacy office or the lab keeps such records.
 - Close the gap that let it in: ignore rules, the pre-commit screen, host push protection, a notebook output filter, a `.biorouterignore` entry, a hookify rule (see `prevention.md`).
