@@ -3,8 +3,9 @@
 
 Reads a CSV of interactions, one row per contact, exported from a profiler such
 as PLIP or written by hand. Columns: pose_id, interaction_type, residue
-(three-letter name plus number, for example ASP855), chain, distance. Optional
-columns are ignored. Writes two new CSV files and prints a short report:
+(three-letter name plus number, for example ASP855), chain, distance. The chain
+column is optional and is used only for chain-qualified hotspots (A:MET793); a bare
+hotspot (MET793) counts a contact on any chain. Other optional columns are ignored. Writes two new CSV files and prints a short report:
 
   pose_summary.csv      one row per pose: contacts by type, hotspot residues
                         contacted and missing
@@ -52,7 +53,8 @@ def read_interactions(path):
             residue = (row["residue"] or "").strip().upper()
             if not pose or not kind or not residue:
                 raise ValueError("row %d has an empty pose_id, interaction_type or residue" % (i + 2))
-            rows.append({"pose": pose, "kind": kind, "residue": residue})
+            chain = (row.get("chain") or "").strip().upper()
+            rows.append({"pose": pose, "kind": kind, "residue": residue, "chain": chain})
     if not rows:
         raise ValueError("no interaction rows")
     return rows
@@ -68,8 +70,13 @@ def summarise(rows, hotspots):
         items = by_pose[pose]
         counts = Counter(r["kind"] for r in items)
         contacted = {r["residue"] for r in items}
-        hit = sorted(h for h in hotspots if h in contacted)
-        miss = sorted(h for h in hotspots if h not in contacted)
+        with_chain = {r["chain"] + ":" + r["residue"] for r in items if r["chain"]}
+        # A bare hotspot (MET793) matches that residue on any chain. A chain-qualified
+        # hotspot (A:MET793) matches only that chain; a contact with no chain never does.
+        def touched(h):
+            return h in with_chain if ":" in h else h in contacted
+        hit = sorted(h for h in hotspots if touched(h))
+        miss = sorted(h for h in hotspots if not touched(h))
         summary.append({"pose": pose, "total": len(items), "counts": counts,
                         "hit": hit, "miss": miss, "n_residues": len(contacted)})
     freq = Counter()
@@ -83,7 +90,7 @@ def write_new(path, header, body):
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
     with os.fdopen(fd, "w", newline="", encoding="utf-8") as handle:
         w = csv.writer(handle)
-        w.writerow(header)
+        w.writerow([safe_cell(c) for c in header])
         for row in body:
             w.writerow([safe_cell(c) for c in row])
 
@@ -124,7 +131,8 @@ DEMO = (
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--interactions", help="CSV of contacts")
-    p.add_argument("--hotspots", default="", help="comma list of residues the pose is expected to contact")
+    p.add_argument("--hotspots", default="", help="comma list of residues the pose is expected to contact; "
+                   "MET793 matches any chain, A:MET793 only chain A")
     p.add_argument("--out-dir", help="new output folder (must not exist)")
     p.add_argument("--demo", metavar="DIR", help="write invented data into DIR and summarise it")
     a = p.parse_args(argv)

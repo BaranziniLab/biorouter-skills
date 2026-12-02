@@ -81,13 +81,15 @@ Run `pose-validation` first. A pose that fails physical checks should not be int
 
 ## Script
 
-`examples/pose_interactions.py` reads a CSV of contacts (pose_id, interaction_type, residue, chain, distance) and writes, into a new folder, a per-pose summary with counts by type and the named hotspot residues contacted or missing, and the fraction of poses that touch each residue. It never overwrites a file, shows cells that start with = + - @ as text, and refuses an empty pose, type or residue.
+`examples/pose_interactions.py` reads a CSV of contacts (pose_id, interaction_type, residue, chain, distance) and writes, into a new folder, a per-pose summary with counts by type and the named hotspot residues contacted or missing, and the fraction of poses that touch each residue. It never overwrites a file, shows cells that start with = + - @ as text (header cells too, including the per-type column names taken from the input), and refuses an empty pose, type or residue.
 
 ```bash
 python3 -I examples/pose_interactions.py --demo ./demo_out
 python3 -I examples/pose_interactions.py --interactions contacts.csv \
   --hotspots MET793,ASP855 --out-dir ./pose_out
 ```
+
+A bare hotspot such as MET793 counts that residue on any chain. For a dimer or multi-chain receptor, write the chain first (A:MET793), and a contact with no chain value then never matches it. Chain letters are compared in upper case.
 
 ## Limitations
 

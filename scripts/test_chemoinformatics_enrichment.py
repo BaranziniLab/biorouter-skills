@@ -62,6 +62,23 @@ class PoseTests(unittest.TestCase):
         self.assertEqual(s[1]["miss"], ["MET793"])
         self.assertTrue((out / "pose_summary.csv").exists())
 
+    def test_formula_like_type_is_text_in_header(self):
+        p = self.table([["p1", '=HYPERLINK("http://x")', "MET793", "A", 2.9]])
+        out = self.dir / "fo"
+        pose.run(str(p), ["MET793"], str(out))
+        with open(out / "pose_summary.csv", newline="", encoding="utf-8") as h:
+            header = next(csv.reader(h))
+        self.assertTrue(all(not c.startswith(("=", "+", "-", "@")) for c in header))
+        self.assertIn("'=hyperlink(\"http://x\")", header)
+
+    def test_hotspot_respects_chain(self):
+        p = self.table([["p1", "hydrogen_bond", "MET793", "B", 2.9], ["p2", "hydrogen_bond", "MET793", "A", 2.9]])
+        s = pose.run(str(p), ["A:MET793", "B:MET793", "MET793"], str(self.dir / "co"))
+        self.assertEqual(s[0]["hit"], ["B:MET793", "MET793"])
+        self.assertEqual(s[0]["miss"], ["A:MET793"])
+        self.assertEqual(s[1]["hit"], ["A:MET793", "MET793"])
+        self.assertEqual(s[1]["miss"], ["B:MET793"])
+
     def test_refuses_existing_output_folder(self):
         p = self.table([["p1", "hydrophobic", "LEU718", "A", 3.5]])
         out = self.dir / "o"
