@@ -82,6 +82,8 @@ def solved(node, flags):
     if kind(node) == "reaction":
         kids = [c for c in children(node) if kind(c) == "molecule"]
         return bool(kids) and all(solved(c, flags) for c in kids)
+    if node.get("in_stock") is True:
+        return True  # in stock is enough; the reactions below it do not matter
     reactions = [c for c in children(node) if kind(c) == "reaction"]
     if not reactions:
         stock = node.get("in_stock")
@@ -323,6 +325,15 @@ def self_test():
     odd = sample()
     odd["routes"][0]["tree"]["children"][0]["forward_check"] = "supported"
     assert review(odd)["routes"], "a non-dict forward_check must read as not_run"
+    # An in-stock intermediate is solved even when its only reaction ends in an out-of-stock leaf.
+    stocked = sample()
+    mid = {"type": "molecule", "smiles": "CC(=O)O", "in_stock": True, "children": [
+        rxn("invented step", [leaf("CC", in_stock=False)])]}
+    stocked["routes"] = [{"rank": 1, "tree": {"type": "molecule", "smiles": "CC(=O)NC", "children": [
+        rxn("amide coupling", [mid, leaf("CN")])]}}]
+    assert review(stocked)["routes"][0]["solved_recomputed"] is True
+    mid["in_stock"] = False
+    assert review(stocked)["routes"][0]["solved_recomputed"] is False
     # Planner flag cannot rescue a route; empty feature sets score zero.
     assert jaccard(set(), set()) == 0.0
     print("self-test passed: dedup, AND/OR recomputation, hold on missing evidence, planted instruction ignored and flagged")

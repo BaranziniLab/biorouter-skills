@@ -65,12 +65,15 @@ def normalise_class(value):
     return re.sub(r"[\s_]+", "-", str(value).strip().lower())
 
 
-def present(value):
-    """A condition value counts only when it is a non-empty, non-placeholder string or a positive finite number."""
+def present(value, allow_nonpositive=False):
+    """A condition value counts only when it is a non-empty, non-placeholder string or a finite number.
+
+    Numbers must be positive, except where allow_nonpositive is set (temperature, where 0 and
+    sub-zero values are ordinary)."""
     if isinstance(value, bool):
         return False
     if isinstance(value, (int, float)):
-        return math.isfinite(value) and value > 0
+        return math.isfinite(value) and (allow_nonpositive or value > 0)
     if isinstance(value, str):
         text = value.strip().lower()
         return bool(text) and text not in UNKNOWN_WORDS
@@ -105,7 +108,7 @@ def review_step(step):
         if not present(forward.get("model")) or isinstance(top_k, bool) or not isinstance(top_k, int) or top_k < 1:
             reasons.append("forward check names no model or top-k")
     conditions = step.get("conditions") if isinstance(step.get("conditions"), dict) else {}
-    missing = [slot for slot in CONDITION_SLOTS if not present(conditions.get(slot))]
+    missing = [slot for slot in CONDITION_SLOTS if not present(conditions.get(slot), allow_nonpositive=(slot == "temperature"))]
     if missing:
         reasons.append("condition slots missing: " + ", ".join(missing))
     precedent = step.get("precedent") if isinstance(step.get("precedent"), dict) else {}
@@ -205,6 +208,15 @@ def self_test():
     clean_bad["forward_check"] = {"status": "failed"}
     clean_bad["conditions"]["temperature"] = None
     assert review({"steps": [clean_bad]})["steps"][0]["reasons"] == out["steps"][1]["reasons"], "text changed the reasons"
+    for temp, expect in ((0, True), (-78, True), (-78.5, True), (float("nan"), False), (True, False)):
+        cold = good_step("s6")
+        cold["conditions"]["temperature"] = temp
+        got = "condition slots missing" not in " ".join(review({"steps": [cold]})["steps"][0]["reasons"])
+        assert got is expect, ("temperature", temp)
+    for slot in ("time", "solvent"):
+        zero = good_step("s7")
+        zero["conditions"][slot] = 0
+        assert "condition slots missing" in " ".join(review({"steps": [zero]})["steps"][0]["reasons"]), slot
     unknown = good_step("s3")
     del unknown["hazard_classes"]
     assert review({"steps": [unknown]})["overall"] == "hold", "unknown hazard must hold"
