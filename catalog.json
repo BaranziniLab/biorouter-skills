@@ -8154,6 +8154,10 @@
           "boundary": "mechanistic-dynamic-modeling writes, fits and simulates differential-equation and stochastic-kinetic models of biological and chemical systems; simulation-optimization takes any model or program as a black box and sensitivity-tests, tunes or optimises it, and builds queue and process simulations"
         },
         {
+          "id": "mathematical-modelling",
+          "boundary": "mathematical-modelling owns multi-criteria decision analysis and the choice and framing of a mathematical model from a problem statement (planned skill W67, add this row when it lands); simulation-optimization solves and checks the optimisation problem once it is written down"
+        },
+        {
           "id": "laboratory-automation-planning",
           "boundary": "laboratory-automation-planning writes the protocol, plate layout and instrument steps of an experiment; simulation-optimization proposes the settings of the next experiment in a loop where a person approves every physical step"
         },
