@@ -431,6 +431,37 @@ class SqlRoute(Fixture):
             self.assertEqual(sql_route.check_sql(statement), [], statement)
         self.assertEqual(sql_route.check_sql("SELECT * FROM t WHERE a = @p", allow_parameters=True), [])
 
+    def test_side_effect_functions_and_non_aggregate_output_are_refused(self):
+        for statement in [
+            "SELECT pg_terminate_backend(12)", "SELECT setval('s',1)", "SELECT nextval('s')", "SELECT pg_ls_dir('/')",
+            "SELECT set_config('a','b',false)", "SELECT pg_advisory_lock(1)", "SELECT pg_stat_file('x')",
+        ]:
+            self.assertNotEqual(sql_route.check_sql(statement), [], statement)
+        for statement in [
+            "SELECT name FROM person", "SELECT x, COUNT(*) FROM t GROUP BY x", "SELECT MIN(age) FROM t",
+            "SELECT COUNT(*), name FROM t", "SELECT DISTINCT x FROM t", "SELECT 1",
+        ]:
+            self.assertNotEqual(sql_route.check_sql(statement, aggregate_only=True), [], statement)
+        for statement in [
+            "SELECT COUNT(*) AS n FROM person",
+            "SELECT COUNT(DISTINCT a) AS d, SUM(CASE WHEN a < 0 THEN 1 ELSE 0 END) AS neg FROM t",
+            "SELECT MIN(EXTRACT(YEAR FROM d)) AS y FROM t",
+        ]:
+            self.assertEqual(sql_route.check_sql(statement, aggregate_only=True), [], statement)
+
+
+class ControlChartDisclosure(Fixture):
+    def test_a_sensitive_column_gets_no_centre_and_a_baseline_step_hides_one_row(self):
+        rows = "\n".join(f"{i},{20 + (i * 7) % 61},{100 + (i * 13) % 17 + 0.5}" for i in range(80))
+        self.write("a.csv", "run,age,assay\n" + rows + "\n")
+        age = report("control_chart.py", "a.csv", "--column", "age", "--confirm-measurement", root=self.root)["chart"]
+        self.assertNotIn("centre", age)
+        self.assertIn("quasi_identifier", age["limits_withheld_reason"])
+        first = report("control_chart.py", "a.csv", "--column", "assay", "--baseline-points", "21", root=self.root)["chart"]
+        second = report("control_chart.py", "a.csv", "--column", "assay", "--baseline-points", "20", root=self.root)["chart"]
+        self.assertEqual(first["baseline_points"], 20)
+        self.assertEqual(first["centre"], second["centre"])
+
 
 if __name__ == "__main__":
     unittest.main()

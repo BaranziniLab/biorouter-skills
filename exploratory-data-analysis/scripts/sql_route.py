@@ -16,7 +16,8 @@ Two commands.
           no value, no group label, no extremum.
   check   Reads one SQL statement from a file and refuses it unless it is a single
           SELECT or WITH statement with none of the words that write, run code or
-          reach outside the database. It is a second lock beside the read-only
+          reach outside the database, and whose output columns are all counts,
+          sums, averages or spreads (a word-level read, not a proof). It is a second lock beside the read-only
           database role, never a replacement for it.
 
 This tool never connects to a database and never runs SQL. The statements are for
@@ -57,9 +58,20 @@ FORBIDDEN_WORDS = frozenset(
     """INTO EXEC EXECUTE OPENROWSET OPENQUERY OPENDATASOURCE OPENXML INSERT UPDATE DELETE MERGE DROP CREATE
     ALTER TRUNCATE GRANT REVOKE DENY BACKUP RESTORE SHUTDOWN KILL DBCC BULK WAITFOR USE DECLARE SET GO PRINT
     RAISERROR THROW COPY CALL DO LOAD INSTALL ATTACH DETACH PRAGMA VACUUM ANALYZE REINDEX LOCK COMMIT
-    ROLLBACK BEGIN TRANSACTION IMPORT EXPORT READFILE WRITEFILE SQL_LOGINS SYSLOGINS SYSXLOGINS""".split()
+    ROLLBACK BEGIN TRANSACTION IMPORT EXPORT READFILE WRITEFILE SQL_LOGINS SYSLOGINS SYSXLOGINS
+    NEXTVAL SETVAL CURRVAL LASTVAL SET_CONFIG PG_SLEEP LOAD_FILE GET_LOCK RELEASE_LOCK SLEEP BENCHMARK
+    OVER STRING_AGG ARRAY_AGG JSON_AGG JSONB_AGG GROUP_CONCAT LISTAGG ANY_VALUE FIRST_VALUE LAST_VALUE""".split()
 )
-FORBIDDEN_PREFIXES = ("XP_", "SP_", "FN_", "READ_", "PG_READ", "LO_", "DBLINK", "COPY_")
+# Side-effecting or file-reaching function families, mostly PostgreSQL's pg_* set.
+FORBIDDEN_PREFIXES = (
+    "XP_", "SP_", "FN_", "READ_", "PG_READ", "LO_", "DBLINK", "COPY_",
+    "PG_TERMINATE", "PG_CANCEL", "PG_ADVISORY", "PG_LS_", "PG_STAT_FILE", "PG_RELOAD", "PG_ROTATE",
+    "PG_SWITCH", "PG_CREATE", "PG_DROP", "PG_LOGICAL", "PG_REPLICATION", "PG_EXPORT", "PG_IMPORT",
+    "PG_BACKUP", "PG_PROMOTE", "PG_WAL", "PG_FILE", "PG_NOTIFY", "PG_SLEEP", "PG_SET", "PG_START",
+    "PG_STOP", "PG_SYNC", "PG_COPY", "PG_GET_", "PG_CURRENT_LOGFILE", "PG_EXTENSION",
+)
+# The only functions the aggregate-only screen accepts in an output column.
+AGGREGATE_FUNCTIONS = frozenset({"COUNT", "SUM", "AVG", "STDEV", "STDEVP", "STDDEV", "VARIANCE", "VAR", "MIN", "MAX"})
 ESCAPE_STRING = re.compile(r"(?<![A-Za-z0-9_$])[EeUu]&?'")
 DOLLAR_QUOTE = re.compile(r"\$[A-Za-z_0-9]*\$")
 WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_$]*")
@@ -107,8 +119,105 @@ def tokenize(sql: str) -> tuple[str, list[str]]:
     return "".join(out), problems
 
 
-def check_sql(sql: str, *, allow_parameters: bool = False) -> list[str]:
-    """Problems that make a statement unfit for the read-only route; an empty list means none found."""
+def _top_level_select_items(body: str) -> list[str] | None:
+    """The output columns of the outermost SELECT, or None when it cannot be found."""
+
+    depth = 0
+    start = None
+    items: list[str] = []
+    current: list[str] = []
+    i, n = 0, len(body)
+    while i < n:
+        ch = body[i]
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if depth == 0:
+            if start is None:
+                m = re.match(r"SELECT\b", body[i:], re.IGNORECASE)
+                if m and (i == 0 or not re.match(r"[A-Za-z0-9_$]", body[i - 1])):
+                    start = i + 6
+                    i += 6
+                    continue
+            else:
+                m = re.match(r"FROM\b", body[i:], re.IGNORECASE)
+                if m and not re.match(r"[A-Za-z0-9_$]", body[i - 1]):
+                    items.append("".join(current))
+                    return items
+                if ch == ",":
+                    items.append("".join(current))
+                    current = []
+                    i += 1
+                    continue
+        if start is not None:
+            current.append(ch)
+        i += 1
+    if start is None:
+        return None
+    items.append("".join(current))
+    return items
+
+
+def _strip_aggregates(item: str) -> tuple[str, list[str]]:
+    """Remove each COUNT(...)-style call (balanced parentheses). Returns the rest and the calls' arguments."""
+
+    rest: list[str] = []
+    arguments: list[str] = []
+    i, n = 0, len(item)
+    while i < n:
+        m = re.compile(r"([A-Za-z_][A-Za-z0-9_$]*)\s*\(").match(item, i)
+        if m and m.group(1).upper() in AGGREGATE_FUNCTIONS and (i == 0 or not re.match(r"[A-Za-z0-9_$]", item[i - 1])):
+            depth = 1
+            j = m.end()
+            while j < n and depth:
+                depth += (item[j] == "(") - (item[j] == ")")
+                j += 1
+            arguments.append(item[m.end() : j - 1])
+            rest.append(" ")
+            i = j
+            continue
+        rest.append(item[i])
+        i += 1
+    return "".join(rest), arguments
+
+
+def aggregate_problems(body: str) -> list[str]:
+    """Why the output columns are not all counts or sums. A heuristic read of words, not a proof."""
+
+    items = _top_level_select_items(body)
+    if not items:
+        return ["the output columns could not be read, so the statement cannot be called aggregate-only"]
+    problems: list[str] = []
+    if re.search(r"\bGROUP\s+BY\b", body, re.IGNORECASE):
+        problems.append("GROUP BY is not accepted (group labels are values)")
+    if re.search(r"\bDISTINCT\b", re.sub(r"\b(?:COUNT|SUM|AVG)\s*\(\s*DISTINCT\b", "", body, flags=re.IGNORECASE), re.IGNORECASE):
+        problems.append("SELECT DISTINCT is not accepted (it returns values)")
+    for item in items:
+        rest, arguments = _strip_aggregates(item)
+        if not arguments:
+            problems.append("every output column must be an aggregate (COUNT, SUM, AVG, STDEV, VARIANCE, or MIN and MAX of a year)")
+            continue
+        rest = re.sub(r"\bAS\s+[A-Za-z_][A-Za-z0-9_$]*", " ", rest, flags=re.IGNORECASE)
+        rest = re.sub(r"\bAS\s+ID\b", " ", rest, flags=re.IGNORECASE)
+        if re.search(r"[A-Za-z_(]", re.sub(r"\b(?:TOP|ALL)\b", "", rest, flags=re.IGNORECASE)):
+            problems.append("an output column mixes an aggregate with a plain column, name or subquery")
+    for item in items:
+        _, arguments = _strip_aggregates(item)
+        for match in re.finditer(r"\b(MIN|MAX)\s*\(", item, re.IGNORECASE):
+            tail = item[match.end() :]
+            if not re.match(r"\s*(?:YEAR|EXTRACT)\s*\(", tail, re.IGNORECASE):
+                problems.append("MIN and MAX are accepted only on a year (they return an extremum)")
+    return problems
+
+
+def check_sql(sql: str, *, allow_parameters: bool = False, aggregate_only: bool = False) -> list[str]:
+    """Problems that make a statement unfit for the read-only route; an empty list means none found.
+
+    With `aggregate_only` the output columns must also all be aggregates, so a
+    statement that returns rows or group labels is refused. Both screens read
+    words; neither proves a statement safe.
+    """
 
     if not sql.strip():
         return ["the statement is empty"]
@@ -150,6 +259,8 @@ def check_sql(sql: str, *, allow_parameters: bool = False) -> list[str]:
             problems.append(f"the word {upper} is not accepted")
         elif upper.startswith(FORBIDDEN_PREFIXES):
             problems.append(f"names starting with {upper.split('_')[0]}_ are not accepted")
+    if aggregate_only and not problems:
+        problems.extend(aggregate_problems(body))
     return sorted(set(problems))
 
 
@@ -264,10 +375,13 @@ def build_plan(
             }
         )
     for statement in statements:
-        found = check_sql(statement["sql"])
+        found = check_sql(statement["sql"], aggregate_only=statement["id"] != "approximate_row_count")
         if found:
             raise CliError("an internally built statement failed its own check: " + "; ".join(found))
         statement["checked_read_only"] = "yes"
+        statement["checked_aggregate_only"] = (
+            "not applicable: it reads one row of the database's own statistics" if statement["id"] == "approximate_row_count" else "yes"
+        )
     notes = [
         f"Every statement reads at most {row_limit} rows. A row limit with no ordering takes an arbitrary prefix, not a random sample.",
         "SQL Server TABLESAMPLE samples pages and is biased on clustered data; this plan does not use it.",
@@ -309,6 +423,11 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("statement_file", help="file holding one statement, inside --root")
     check.add_argument("--root", default=".")
     check.add_argument("--allow-parameters", action="store_true", help="accept @name placeholders bound by the tool")
+    check.add_argument(
+        "--read-only-only",
+        action="store_true",
+        help="screen only for read-only form and skip the aggregate-only screen (for a statement that is not a profile)",
+    )
     check.add_argument("--output")
     check.add_argument("--force", action="store_true")
     return parser
@@ -335,9 +454,21 @@ def _main() -> None:
         sql = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
         raise CliError("the statement could not be read as UTF-8") from exc
-    problems = check_sql(sql, allow_parameters=args.allow_parameters)
+    problems = check_sql(sql, allow_parameters=args.allow_parameters, aggregate_only=not args.read_only_only)
     emit_json(
-        {"schema_version": "1.1", "check": {"accepted": not problems, "problems": problems, "second_lock_only": True}},
+        {
+            "schema_version": "1.1",
+            "check": {
+                "accepted": not problems,
+                "problems": problems,
+                "screened_aggregate_only": not args.read_only_only,
+                "second_lock_only": True,
+                "meaning_of_accepted": (
+                    "no refused word or form was found by a word-level read; it is not a proof of safety, "
+                    "and the read-only database role is the first lock"
+                ),
+            },
+        },
         output=args.output,
         root=args.root,
         force=args.force,

@@ -55,10 +55,11 @@ An individuals and moving-range chart of one numeric column in collection order:
 
 ```bash
 python scripts/control_chart.py runs.csv --root /approved/project \
-  --column assay_value --order-column run_date --baseline-points 60
+  --column assay_value --order-column run_date --baseline-points 60 \
+  --confirm-measurement
 ```
 
-Pick a baseline of rows you believe were in control; a baseline that already drifts widens the limits. The centre and limits print only when the column passes the profile's floor for means. The report gives the lag-one autocorrelation of the baseline and warns when it is above 0.3, because limits from the moving range are then too narrow. With four rules read together and many points, some false signals are expected.
+Pick a baseline of rows you believe were in control; a baseline that already drifts widens the limits. The centre and limits print only when the column passes the profile's floor for means and its name does not place it as an identifier, quasi-identifier such as age or sex, date or free text. A column no rule places is treated as sensitive too; pass `--confirm-measurement` to say it is an instrument or assay reading and print its limits. Printed values are rounded to three significant figures and the baseline is rounded down to a multiple of ten rows, so two runs cannot be subtracted to recover one row. The report gives the lag-one autocorrelation of the baseline and warns when it is above 0.3, because limits from the moving range are then too narrow. With four rules read together and many points, some false signals are expected.
 
 ## `base_rate_check.py`
 

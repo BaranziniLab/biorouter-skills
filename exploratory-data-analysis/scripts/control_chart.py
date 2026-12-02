@@ -16,6 +16,14 @@ a reason to drop a row.
 No value is printed except the centre and the limits, and those only when the
 column passes the same floor as the profile's means (see _screens.numeric_summary_floor).
 A signal's place is given as a tenth of the rows, never a row number.
+
+The centre and limits are also withheld for a column whose name places it as an
+identifier, quasi-identifier, date or free text, and for one that no rule places
+(unclear) unless the person passes --confirm-measurement to say it is an
+instrument reading (the same roles the quality screens treat as sensitive). Where they are shown they are rounded to
+three significant figures, and the baseline is cut down to a multiple of ten
+rows, so two runs that differ by a few baseline rows cannot be subtracted to
+recover one row's value.
 """
 
 from __future__ import annotations
@@ -38,7 +46,7 @@ from _common import (
     finite_number,
     run_cli,
 )
-from _screens import MIN_CELL, iso_date_parts, numeric_summary_floor
+from _screens import MIN_CELL, column_role, is_sensitive_role, iso_date_parts, numeric_summary_floor
 from _tabular import is_missing, normalize_missing_tokens, resolve_column, scan_table
 
 D2 = 1.128  # the constant for a moving range of two points
@@ -54,7 +62,16 @@ def order_key(text: str) -> tuple[int, Any] | None:
     return (1, number) if number is not None else None
 
 
-def chart(values: list[float], baseline: int) -> dict[str, Any]:
+BASELINE_STEP = 10
+
+
+def _three_figures(number: float) -> float:
+    return float(f"{number:.3g}")
+
+
+def chart(values: list[float], baseline: int, *, sensitive_role: str | None = None) -> dict[str, Any]:
+    if baseline > BASELINE_STEP:
+        baseline -= baseline % BASELINE_STEP
     base = values[:baseline]
     counts = Counter(base)
     floor = numeric_summary_floor(counts)
@@ -69,10 +86,12 @@ def chart(values: list[float], baseline: int) -> dict[str, Any]:
         result["status"] = "no_spread_in_the_baseline"
         return result
     result["status"] = "charted"
-    if floor is None:
-        result["centre"] = centre
-        result["lower_limit"] = centre - 3 * sigma
-        result["upper_limit"] = centre + 3 * sigma
+    if sensitive_role is not None:
+        result["limits_withheld_reason"] = f"column_role_{sensitive_role}_is_treated_as_sensitive"
+    elif floor is None:
+        result["centre"] = _three_figures(centre)
+        result["lower_limit"] = _three_figures(centre - 3 * sigma)
+        result["upper_limit"] = _three_figures(centre + 3 * sigma)
     else:
         result["limits_withheld_reason"] = floor
     pairs = list(zip(base, base[1:]))
@@ -140,7 +159,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--root", default=".")
     parser.add_argument("--column", required=True, help="Numeric column to chart")
     parser.add_argument("--order-column", help="Column that gives the collection order (number or ISO date); default is the row order")
-    parser.add_argument("--baseline-points", type=int, help="Rows, in collection order, that set the centre and limits; default all")
+    parser.add_argument(
+        "--baseline-points", type=int,
+        help="Rows, in collection order, that set the centre and limits; default all. Rounded down to a multiple of ten",
+    )
+    parser.add_argument(
+        "--confirm-measurement",
+        action="store_true",
+        help=(
+            "Say the column is an instrument or assay reading, not a person's attribute. Needed to print the centre "
+            "and limits of a column whose name places it nowhere (role unclear); it never lifts an identifier, "
+            "quasi-identifier, date or free-text role"
+        ),
+    )
     parser.add_argument("--max-bytes", type=int, default=DEFAULT_MAX_FILE_BYTES)
     parser.add_argument("--max-rows", type=int, default=DEFAULT_MAX_ROWS)
     parser.add_argument("--missing-token", action="append")
@@ -194,6 +225,12 @@ def _main() -> None:
     baseline = len(values) if args.baseline_points is None else bounded_integer(
         args.baseline_points, name="baseline points", minimum=2, maximum=max(len(values), 2)
     )
+    role = column_role(
+        args.column,
+        inferred_kind="numeric",
+        distinct_ratio=(len(set(values)) / len(values)) if values else None,
+    )
+    withheld_role = role if is_sensitive_role(role) and not (role == "unclear" and args.confirm_measurement) else None
     report = {
         "profile_type": "individuals_control_chart",
         "column_id": display_identifier(args.column, kind="column", reveal_identifiers=args.reveal_identifiers),
@@ -201,7 +238,8 @@ def _main() -> None:
         "rows_scanned": summary.rows_scanned,
         "row_limit_reached": summary.truncated,
         "rows_skipped": skipped,
-        "chart": chart(values, baseline),
+        "column_role": "sensitive" if is_sensitive_role(role) else role,
+        "chart": chart(values, baseline, sensitive_role=withheld_role),
         "raw_values_emitted": False,
         "limitations": [
             "Limits assume the baseline rows were in control; a baseline that already drifts widens the limits.",

@@ -273,7 +273,8 @@ check for any claim about a screening or classification result:
 
 ```bash
 python scripts/control_chart.py runs.csv --root /approved/project \
-  --column assay_value --order-column run_date --baseline-points 60
+  --column assay_value --order-column run_date --baseline-points 60 \
+  --confirm-measurement
 python scripts/base_rate_check.py predictive \
   --sensitivity 0.95 --specificity 0.95 --prevalence 0.01
 ```
