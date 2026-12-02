@@ -12,7 +12,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 |---|---|---|---|---|---|---|
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `machine-learning` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: machine-learning at d91ed3d, as this item's README.md, atlas-mapping/SKILL.md, atlas-mapping/examples/ood_gating_demo.py and 21 more files | `README.md`, `atlas-mapping/SKILL.md`, `atlas-mapping/examples/ood_gating_demo.py`, `atlas-mapping/examples/scarches_annotation.py`, `atlas-mapping/usage-guide.md`, `biomarker-discovery/SKILL.md`, `biomarker-discovery/examples/boruta_feature_selection.py`, `biomarker-discovery/examples/lasso_biomarker.py`, `biomarker-discovery/usage-guide.md`, `model-validation/SKILL.md`, `model-validation/examples/nested_cv_biomarker.py`, `model-validation/usage-guide.md`, `omics-classifiers/SKILL.md`, `omics-classifiers/examples/logistic_regression.py`, `omics-classifiers/examples/rf_xgboost_classifier.py`, `omics-classifiers/usage-guide.md`, `prediction-explanation/SKILL.md`, `prediction-explanation/examples/lime_explanation.py`, `prediction-explanation/examples/shap_omics_classifier.py`, `prediction-explanation/usage-guide.md`, `survival-analysis/SKILL.md`, `survival-analysis/examples/competing_risks_cif.py`, `survival-analysis/examples/cox_regression.py`, `survival-analysis/usage-guide.md` |  |
 
-Changes for Biorouter: Written for Biorouter: causal-ml-dml/SKILL.md, causal-ml-dml/usage-guide.md and prediction-explanation/references/model-explainability-shap.md; edited: prediction-explanation/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: atlas-mapping moved to single-cell/reference-mapping (folder removed, row kept as superseded, name never reused); README updated.
+Changes for Biorouter: Written for Biorouter: prediction-explanation/references/model-explainability-shap.md; edited: prediction-explanation/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 retires causal-ml-dml into causal-heterogeneity-policy-learning, so its folder holds only the redirect stub, written for Biorouter; edits the related-skills line of prediction-explanation/references/model-explainability-shap.md; and moves atlas-mapping to single-cell/reference-mapping (folder removed, row kept as superseded, name never reused); README updated.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -44,7 +44,7 @@ Made by the Baranzini Lab (Wanjun Gu, UCSF).
 
 Original work of the Baranzini Lab.
 
-Licence: Apache-2.0. Status: active.
+Licence: Apache-2.0. Status: merged into `causal-heterogeneity-policy-learning`. Its content now lives in `causal-heterogeneity-policy-learning`.
 
 References: [EconML](https://github.com/py-why/EconML), by Microsoft Research ALICE, now PyWhy; Double/debiased machine learning, by Victor Chernozhukov and colleagues. Cite: Double/debiased machine learning for treatment and structural parameters. The Econometrics Journal 21, C1-C68 (2018).
 

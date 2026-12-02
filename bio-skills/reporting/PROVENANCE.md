@@ -16,7 +16,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 | [marimo-team/skills](https://github.com/marimo-team/skills): `skills/marimo-notebook` | commit `d5783f16066d`, taken 2026-11-22 | Apache-2.0; no copyright line: the licence file (LICENSE) names no copyright holder; the source has no NOTICE file | marimo; people: vincent d warmerdam, Myles Scolnick, Arpit Garg | text: skills/marimo-notebook at d5783f1, as this item's marimo-notebook/SKILL.md, marimo-notebook/references/ANYWIDGET.md, marimo-notebook/references/COLUMNS.md and 11 more files | `marimo-notebook/SKILL.md`, `marimo-notebook/references/ANYWIDGET.md`, `marimo-notebook/references/COLUMNS.md`, `marimo-notebook/references/CONFIGURATION.md`, `marimo-notebook/references/DEPLOYMENT.md`, `marimo-notebook/references/EXPENSIVE.md`, `marimo-notebook/references/EXPORTS.md`, `marimo-notebook/references/PYTEST.md`, `marimo-notebook/references/REACTIVITY.md`, `marimo-notebook/references/SQL.md`, `marimo-notebook/references/STATE.md`, `marimo-notebook/references/TOP-LEVEL-IMPORTS.md`, `marimo-notebook/references/UI.md`, `marimo-notebook/references/WATCHING.md` |  |
 | [marimo-team/skills](https://github.com/marimo-team/skills): `skills/jupyter-to-marimo` | commit `d5783f16066d`, taken 2026-11-22 | Apache-2.0; no copyright line: the licence file (LICENSE) names no copyright holder; the source has no NOTICE file | marimo; people: vincent d warmerdam, Trevor Manz, Konstantin Taletskiy | text: skills/jupyter-to-marimo at d5783f1, as this item's jupyter-to-marimo/SKILL.md, jupyter-to-marimo/references/latex.md and jupyter-to-marimo/references/widgets.md | `jupyter-to-marimo/SKILL.md`, `jupyter-to-marimo/references/latex.md`, `jupyter-to-marimo/references/widgets.md` |  |
 
-Changes for Biorouter: Edited: figure-export/SKILL.md, figure-export/usage-guide.md, jupyter-reports/SKILL.md and 3 more files. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: figure-export is retired: its row stays as superseded_by python-visualization (folder removed, name never reused) and the export checks that python-visualization lacked are written into figure-qa/references/export-production-checks.md.
+Changes for Biorouter: Edited: figure-export/SKILL.md, figure-export/usage-guide.md, jupyter-reports/SKILL.md and 3 more files. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 edits jupyter-notebook/SKILL.md, jupyter-notebook/references/notebook-structure.md, jupyter-notebook/scripts/new_notebook.py and both jupyter-notebook templates (skill directory path, project output folder, nbformat 4.5 cell ids, pinned installs, research examples); 75 of that component's 480 lines are now written for Biorouter, so it is recorded as adapted. The front matter licence of marimo-notebook, jupyter-to-marimo and jupyter-notebook is corrected to Apache-2.0, the licence of their sources. figure-export is retired: its row stays as superseded_by python-visualization (folder removed, name never reused) and the export checks that python-visualization lacked are written into figure-qa/references/export-production-checks.md.
 
 Maintained in this repository: the copy is not resynced from its source.
 
@@ -44,9 +44,9 @@ Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
 ### jupyter-notebook (`reporting-jupyter-notebook`)
 
-From openai/skills by OpenAI (Apache-2.0), packaged for Biorouter by the Baranzini Lab.
+Adapted from openai/skills by OpenAI (Apache-2.0).
 
-The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
+Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: Apache-2.0. Status: active. Source path: `openai/skills:skills/.curated/jupyter-notebook`.
 

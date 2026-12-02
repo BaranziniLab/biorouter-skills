@@ -6,6 +6,9 @@ user-invocable: true
 metadata:
   version: "1.2.0"
   status: "superseded_by:causal-heterogeneity-policy-learning"
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Causal ML and Double Machine Learning has moved

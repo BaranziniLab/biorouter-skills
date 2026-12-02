@@ -13,7 +13,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 | [posit-dev/skills](https://github.com/posit-dev/skills): `r-lib/r-package-development, r-lib/r-testthat, r-lib/r-cli, r-lib/r-lifecycle, r-lib/r-cran-extrachecks, r-lib/r-mirai` | commit `951959403f4e`, taken 2026-11-22 | MIT; Copyright (c) 2025 Posit PBC | Posit PBC; people: Garrick Aden-Buie, Simon P. Couch, Charlie Gao, Christophe Dervieux | text: r-lib/r-package-development, r-lib/r-testthat, r-lib/r-cli, r-lib/r-lifecycle, r-lib/r-cran-extrachecks, r-lib/r-mirai at 9519594, as this item's r-cli/SKILL.md, r-cli/references/ansi-operations.md, r-cli/references/conditions.md and 14 more files | `r-cli/SKILL.md`, `r-cli/references/ansi-operations.md`, `r-cli/references/conditions.md`, `r-cli/references/inline-markup.md`, `r-cli/references/progress.md`, `r-cli/references/themes.md`, `r-cran-extrachecks/SKILL.md`, `r-lifecycle/SKILL.md`, `r-lifecycle/references/lifecycle-stages.md`, `r-mirai/SKILL.md`, `r-package-workflow/SKILL.md`, `r-testthat/SKILL.md`, `r-testthat/references/advanced.md`, `r-testthat/references/bdd.md`, `r-testthat/references/fixtures.md`, `r-testthat/references/mocking.md`, `r-testthat/references/snapshots.md` |  |
 | [llm-r-skills](https://github.com/jsperger/llm-r-skills): `jsperger/llm-r-skills`, `skills/tidy-evaluation, skills/rlang-conditions` | commit `7a10126fafd6`, taken 2026-11-22 | MIT; Copyright (c) 2026 John Sperger | John Sperger | text: skills/tidy-evaluation, skills/rlang-conditions at 7a10126, as this item's rlang-conditions/SKILL.md, rlang-conditions/references/customisation.md, rlang-conditions/references/error-chaining.md and 1 more file | `rlang-conditions/SKILL.md`, `rlang-conditions/references/customisation.md`, `rlang-conditions/references/error-chaining.md`, `tidy-evaluation/SKILL.md` |  |
 
-Changes for Biorouter: posit-dev/skills: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air. jsperger/llm-r-skills: frontmatter rewritten for Biorouter; references to skills not in this bundle removed from the description.
+Changes for Biorouter: posit-dev/skills: frontmatter rewritten for Biorouter (name, licence, version metadata); r-package-workflow makes Air formatting conditional on the package using Air. jsperger/llm-r-skills: frontmatter rewritten for Biorouter; references to skills not in this bundle removed from the description. Written for Biorouter by the Baranzini Lab on 2026-12-01: the r-bioconductor-package member (scaffold, standard containers, BiocCheck, vignette, version scheme, submission and release steps); no upstream text is copied into it.
 
 ## Written for Biorouter
 
@@ -96,6 +96,14 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 Licence: MIT. Status: active. Source path: `jsperger/llm-r-skills:skills/tidy-evaluation`.
 
 Sources: [llm-r-skills](https://github.com/jsperger/llm-r-skills).
+
+### r-bioconductor-package (`r-bioconductor-package`)
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
+
+Original work of the Baranzini Lab.
+
+Licence: Apache-2.0. Status: active.
 
 ## Contributors
 
