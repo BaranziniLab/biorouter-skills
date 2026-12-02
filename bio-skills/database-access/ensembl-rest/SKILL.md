@@ -121,6 +121,14 @@ REST modes:
 
 VEP returns rich annotation: consequence (missense, synonymous, intron), SIFT/PolyPhen scores, gnomAD frequencies (if available), ClinVar significance.
 
+### Privacy: what leaves the machine
+
+Every VEP call (`vep_region`, `vep_hgvs`, `vep_id` in `examples/vep_annotation.py`) sends the variant coordinates and allele, the HGVS string or the rsID to `rest.ensembl.org`, a public web service run by a third party. A rare variant plus a request is identifying, so:
+
+- Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
+- Never send variants from a real person, trio, family or patient sample. Annotate those with a local VEP install on the VCF, on a private model.
+- The shipped functions refuse to run unless the call says `public_variants_confirmed=True`. That flag is a statement you make about the variants, not a switch to set to get past the error.
+
 ## Compara homology
 
 Compara orthology calls via Ensembl REST are covered in detail in `ortholog-inference` (database-access view). The relevant endpoint:
@@ -206,14 +214,17 @@ for g in genes_in_region('human', '17:43000000-43200000'):
 
 **Reference (Ensembl REST release 110+):**
 ```python
-def vep_region(species, region, allele):
+def vep_region(species, region, allele, public_variants_confirmed=False):
+    # Sends the variant to rest.ensembl.org: public or synthetic variants only (see Privacy above)
+    if public_variants_confirmed is not True:
+        raise PermissionError('vep_region sends the variant to a public service; pass public_variants_confirmed=True only for synthetic or public variants')
     r = get_with_retry(f'{BASE}/vep/{species}/region/{region}/{allele}')
     return r.json()
 
 
 # BRCA1 missense variant in GRCh38 coordinates (rest.ensembl.org defaults to GRCh38);
 # for GRCh37 coords use https://grch37.rest.ensembl.org instead.
-results = vep_region('human', '17:43044295-43044295:1', 'A')
+results = vep_region('human', '17:43044295-43044295:1', 'A', public_variants_confirmed=True)  # a public textbook variant
 if results:
     for tc in results[0].get('transcript_consequences', [])[:5]:
         print(f'  {tc["gene_symbol"]:<8} {tc["consequence_terms"]}')

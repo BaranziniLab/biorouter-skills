@@ -282,6 +282,14 @@ def find_alphamissense_pathogenic(gene, min_score=0.564):
 | AlphaMissense PP3 calibration | NOT yet ClinGen-endorsed (as of May 2026) | ClinGen SVI |
 | REVEL PP3_Strong calibration | >= 0.932 per Pejaver 2022 | Pejaver 2022 *AJHG* |
 
+## Privacy: what leaves the machine
+
+The example functions `annotate_variants` send every variant you give them (coordinates, HGVS strings or rsIDs) to myvariant.info, a public web service run by a third party. A rare variant plus a request is identifying, so:
+
+- Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
+- Never send variants from a real person, trio, family or patient sample. Annotate those from a local copy of the database (a local ClinVar VCF, a local gnomAD table or Hail table) on a private model.
+- The shipped functions refuse to run unless the call says `public_variants_confirmed=True`. That flag is a statement you make about the variants, not a switch to set to get past the error.
+
 ## Common Errors
 
 | Symptom | Cause | Solution |

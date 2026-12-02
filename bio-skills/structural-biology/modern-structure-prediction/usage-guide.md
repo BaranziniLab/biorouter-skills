@@ -69,7 +69,8 @@ Tell your AI agent what you want to do:
 
 ## Tips
 
-- Run ESMFold locally; the hosted esmatlas API is intermittently down with SSL/internal-server errors.
+- Run ESMFold locally; the hosted esmatlas API is intermittently down with SSL/internal-server errors, and it sends the sequence to a public service.
+- The hosted ESM Atlas API, the ColabFold MSA server behind `--use-msa-server` and AlphaFold Server all receive the full sequence. Send public sequences only; run locally for anything unpublished or patient-derived.
 - A long pLDDT-below-50 stretch usually marks an intrinsically disordered region, not a modeling failure.
 - High per-residue pLDDT with a high inter-domain PAE block means each domain is confident but their relative arrangement is not - do not trust the linker.
 - Judge a complex on ipTM (interface) and the inter-chain PAE, never on per-chain pLDDT; ipTM below ~0.6 is unreliable or the chains likely do not interact, 0.6-0.8 is uncertain (let the inter-chain PAE block decide), and above ~0.8 is confident.

@@ -12,16 +12,36 @@ TUMOR_BAM="${TUMOR_BAM:-tumor.bam}"
 NORMAL_BAM="${NORMAL_BAM:-normal.bam}"
 SAMPLE_ID="${SAMPLE_ID:-sample}"
 REF_FA="${REF_FA:-GRCh38.fa}"
-OUTPUT_DIR="${OUTPUT_DIR:-msi_output}"
 THREADS="${THREADS:-16}"
 
+# Nothing is written to the current folder. Every file this script makes (the scanned
+# microsatellite list, the result) goes under OUTPUT_DIR, which is a new private folder
+# unless you name one. A named OUTPUT_DIR must be an absolute path.
+if [ -z "${OUTPUT_DIR:-}" ]; then
+    OUTPUT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/msi_detection.XXXXXX")"
+elif [[ "$OUTPUT_DIR" != /* ]]; then
+    echo "ERROR: OUTPUT_DIR must be an absolute path, not '$OUTPUT_DIR'" >&2
+    exit 2
+fi
+if ! [[ "$SAMPLE_ID" =~ ^[A-Za-z0-9._-]+$ ]] || [[ "$SAMPLE_ID" == .* ]]; then
+    echo "ERROR: SAMPLE_ID may hold only letters, digits, dot, underscore and hyphen, and cannot start with a dot" >&2
+    exit 2
+fi
+if ! [[ "$THREADS" =~ ^[1-9][0-9]{0,2}$ ]]; then
+    echo "ERROR: THREADS must be a positive integer" >&2
+    exit 2
+fi
+umask 077
 mkdir -p "$OUTPUT_DIR"
+MS_LIST="${MS_LIST:-$OUTPUT_DIR/microsatellites.list}"
+BASELINE_LIST="${BASELINE_LIST:-$OUTPUT_DIR/baseline.list}"
+echo "Output folder: $OUTPUT_DIR"
 
 # Step 1: One-time microsatellite list generation
-if [ ! -f microsatellites.list ]; then
+if [ ! -f "$MS_LIST" ]; then
     echo "Generating microsatellite list from reference..."
     # -p min repeats; -m min length; -d output file
-    msisensor-pro scan -d "$REF_FA" -o microsatellites.list -p 1 -m 5
+    msisensor-pro scan -d "$REF_FA" -o "$MS_LIST" -p 1 -m 5
 fi
 
 case "$MODE" in
@@ -30,24 +50,24 @@ case "$MODE" in
         # Requires pre-computed baseline from cohort of N normal samples
         # See msisensor-pro baseline for one-time baseline generation
         echo "=== MSI: Tumor-only (MSIsensor-pro) ==="
-        if [ ! -f baseline.list ]; then
-            echo "ERROR: baseline.list missing. Generate with:"
-            echo "  msisensor-pro baseline -d microsatellites.list -i normal_samples.list -o baseline.list -b $THREADS"
+        if [ ! -f "$BASELINE_LIST" ]; then
+            echo "ERROR: $BASELINE_LIST missing. Generate with:"
+            echo "  msisensor-pro baseline -d $MS_LIST -i normal_samples.list -o $BASELINE_LIST -b $THREADS"
             exit 1
         fi
         msisensor-pro pro \
-            -d microsatellites.list \
+            -d "$MS_LIST" \
             -t "$TUMOR_BAM" \
             -i "$SAMPLE_ID" \
             -o "$OUTPUT_DIR/${SAMPLE_ID}_msi" \
             -b "$THREADS" \
-            --baseline baseline.list
+            --baseline "$BASELINE_LIST"
         ;;
     paired)
         # MSIsensor: paired tumor-normal WES gold standard
         echo "=== MSI: Paired tumor-normal (MSIsensor) ==="
         msisensor msi \
-            -d microsatellites.list \
+            -d "$MS_LIST" \
             -n "$NORMAL_BAM" \
             -t "$TUMOR_BAM" \
             -o "$OUTPUT_DIR/${SAMPLE_ID}_msi" \
@@ -57,7 +77,7 @@ case "$MODE" in
         # MSIsensor-ct: cfDNA / liquid biopsy
         echo "=== MSI: ctDNA / liquid biopsy (MSIsensor-ct) ==="
         msisensor-ct \
-            -d microsatellites.list \
+            -d "$MS_LIST" \
             -t "$TUMOR_BAM" \
             -o "$OUTPUT_DIR/${SAMPLE_ID}_msi" \
             -b "$THREADS"

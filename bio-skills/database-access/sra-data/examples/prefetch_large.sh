@@ -4,10 +4,32 @@
 
 set -euo pipefail
 
-SRR="${1:-SRR12345678}"
+SRR="${1-SRR12345678}"  # an explicitly empty argument is refused below, never defaulted
 OUT="${2:-./fastq}"
 THREADS="${3:-8}"
 TENX="${4:-no}"  # 'yes' to keep technical reads (barcode/UMI/index) for 10x records
+
+# Validate every argument before any path is built from it: the cleanup below runs rm -rf
+# on a path made from the accession, so an empty, dotted or slashed value must never get there.
+if ! [[ "${SRR}" =~ ^[SED]RR[0-9]{4,}$ ]]; then
+    echo "ERROR: '${SRR}' is not a run accession (expected SRR, ERR or DRR followed by digits)" >&2
+    exit 2
+fi
+if ! [[ "${THREADS}" =~ ^[1-9][0-9]{0,2}$ ]]; then
+    echo "ERROR: threads must be a positive integer" >&2
+    exit 2
+fi
+if [ "${TENX}" != "yes" ] && [ "${TENX}" != "no" ]; then
+    echo "ERROR: fourth argument must be 'yes' or 'no'" >&2
+    exit 2
+fi
+
+# Note whether a folder named for the accession was already here before this script ran, so
+# the cleanup below only ever removes a prefetch cache this run created.
+CACHE_PREEXISTED=no
+if [ -e "./${SRR}" ] || [ -L "./${SRR}" ]; then
+    CACHE_PREEXISTED=yes
+fi
 
 mkdir -p "${OUT}"
 
@@ -49,8 +71,21 @@ pigz -p "${THREADS}" "${OUT}/${SRR}"_*.fastq
 
 echo
 echo "=== Cleanup ==="
-rm -f "./${SRR}.sra"
-rm -rf "${SRR}"  # SRA cache directory if prefetch used
+# The accession was validated above, so these paths are a plain run name and nothing else.
+rm -f -- "./${SRR}.sra"
+# Remove the prefetch cache folder only when this run created it and the output folder is not
+# that folder or inside it; otherwise the compressed FASTQ files would be deleted with it.
+OUT_ABS="$(cd -P -- "${OUT}" && pwd -P)"
+CACHE_ABS="$(pwd -P)/${SRR}"
+if [ -d "./${SRR}" ] && [ ! -L "./${SRR}" ]; then
+    if [ "${CACHE_PREEXISTED}" = "yes" ]; then
+        echo "  Keeping ./${SRR}: it existed before this run"
+    elif [ "${OUT_ABS}" = "${CACHE_ABS}" ] || [[ "${OUT_ABS}" == "${CACHE_ABS}/"* ]]; then
+        echo "  Keeping ./${SRR}: it is the output folder"
+    else
+        rm -rf -- "./${SRR}"  # SRA cache directory created by prefetch in this run
+    fi
+fi
 
 echo
 echo "Files:"

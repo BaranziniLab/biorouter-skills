@@ -105,6 +105,10 @@ The original **NCI/Bethesda reference panel** (Boland 1998) used BAT-25 and BAT-
 
 NGS-based MSI panels use 50-1000+ microsatellite loci. MSI-H requires unstable status at >=40% of tested loci typically (varies by panel calibration).
 
+## Where the example script writes
+
+`examples/msi_detection.sh` never writes to the current folder. It puts the scanned microsatellite list and the result in `OUTPUT_DIR`, a new private folder it creates (and prints) unless you pass an absolute `OUTPUT_DIR`. It reads a pre-built tumor-only baseline from `BASELINE_LIST` (default `$OUTPUT_DIR/baseline.list`), and `SAMPLE_ID` may hold only letters, digits, dot, underscore and hyphen. A relative `OUTPUT_DIR` is refused.
+
 ## Standard Workflow: MSIsensor-pro Tumor-Only
 
 **Goal:** Compute MSI status from tumor-only WES/panel.

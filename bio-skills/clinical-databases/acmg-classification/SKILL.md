@@ -426,6 +426,14 @@ def apply_bs1_ba1(grpmax_faf95, max_credible_af, ba1_threshold=0.05):
 | ACMG SF v3.2 | 81 genes | Miller 2023 |
 | Cancer Tier I-A | FDA drug + same tumor + this biomarker | Li 2017 |
 
+## Privacy: what leaves the machine
+
+The example functions `genebe_api` send every variant you give them (coordinates, HGVS strings or rsIDs) to GeneBe (api.genebe.net), a public web service run by a third party. A rare variant plus a request is identifying, so:
+
+- Send only synthetic variants or variants that are already public (a published ClinVar or gnomAD entry, a textbook example).
+- Never send variants from a real person, trio, family or patient sample. Annotate those from a local copy of the database (a local ClinVar VCF, a local gnomAD table or Hail table) on a private model.
+- The shipped functions refuse to run unless the call says `public_variants_confirmed=True`. That flag is a statement you make about the variants, not a switch to set to get past the error.
+
 ## Common Errors
 
 | Symptom | Cause | Solution |

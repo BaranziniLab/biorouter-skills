@@ -6,11 +6,9 @@ Nextflow is a reactive-dataflow workflow engine: processes are wired together by
 
 ## Prerequisites
 
-```bash
-# Install Nextflow (requires a Java 17+ JVM)
-curl -s https://get.nextflow.io | bash
+Use Nextflow from your existing environment with Java 17 or newer. If Nextflow is missing and your environment uses Bioconda, install it from that channel.
 
-# Or via conda
+```bash
 conda install -c bioconda nextflow
 
 # A container runtime for reproducible per-process software:

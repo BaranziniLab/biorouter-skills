@@ -9,6 +9,23 @@ import pandas as pd
 import myvariant
 
 
+PRIVACY_NOTE = (
+    'Privacy: this call sends variant coordinates, HGVS strings or rsIDs to {svc}, '
+    'a public web service run by a third party. Send only synthetic or public '
+    'variants (a published ClinVar or gnomAD entry, a textbook example). Never send '
+    'variants from a real person, trio, family or patient sample: a rare variant '
+    'plus a request is identifying. For private data use a local copy of the '
+    'database (a local ClinVar VCF, a local gnomAD table).'
+)
+
+
+def require_public_variants(public_variants_confirmed, service):
+    '''Refuse to contact a public lookup service unless the caller states, in code,
+    that every variant sent is synthetic or already public.'''
+    if public_variants_confirmed is not True:
+        raise PermissionError(PRIVACY_NOTE.format(svc=service))
+
+
 # Frequency thresholds per ClinGen SVI; gene-specific via Whiffin 2017 max-credible-AF.
 DOMINANT_FREQ_FILTER = 0.0001    # grpmax_faf95 < 0.01% (PM2_Supporting)
 RECESSIVE_FREQ_FILTER = 0.005    # grpmax_faf95 < 0.5%
@@ -158,12 +175,18 @@ def stage4_acmg_sf_check(df):
     return df
 
 
-def stage5_annotate_with_myvariant(df, hgvs_list=None, chunk=500):
+def stage5_annotate_with_myvariant(df, hgvs_list=None, chunk=500, public_variants_confirmed=False):
     '''Stage 5: pull ClinVar, gnomAD, AlphaMissense, REVEL, SpliceAI via myvariant.info.
 
     Defer ACMG classification logic (PVS1, PP3, BS1) to acmg-classification skill.
     This stage only attaches the evidence; classification is downstream.
+
+    EGRESS: this sends every variant in the table to myvariant.info. A trio or
+    patient table must never be sent (see PRIVACY_NOTE); pass
+    public_variants_confirmed=True only for synthetic or already-public variants,
+    and annotate a real cohort from a local ClinVar and gnomAD copy instead.
     '''
+    require_public_variants(public_variants_confirmed, 'myvariant.info')
     if hgvs_list is None:
         hgvs_list = df.apply(lambda r: f"chr{r['chrom']}:g.{r['pos']}{r['ref']}>{r['alt']}", axis=1).tolist()
     mv = myvariant.MyVariantInfo()

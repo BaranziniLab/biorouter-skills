@@ -6,10 +6,9 @@ nf-core is a curated collection of community-built Nextflow pipelines (rnaseq, s
 
 ## Prerequisites
 
-```bash
-# Nextflow (JVM required: Java 17+)
-curl -s https://get.nextflow.io | bash
+Use Nextflow from your existing environment with Java 17 or newer. If Nextflow is missing, obtain it through your platform's approved software channel.
 
+```bash
 # nf-core helper tools (list/download pipelines, scaffold/lint your own)
 pip install nf-core
 
