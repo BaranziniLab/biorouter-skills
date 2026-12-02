@@ -1,9 +1,9 @@
 ---
 name: epitranscriptomics-m6a-peak-calling
-description: Calls m6A peaks from MeRIP-seq / m6A-seq paired IP-vs-input data using exomePeak2 (transcript-aware, GC-bias-corrected Poisson GLM), MeTPeak (HMM over sliding windows), MACS3/MACS2 with --nomodel --broad --keep-dup all (genome-wide broad alternative), and DRACH motif enrichment via HOMER or ggseqlogo as a sanity check (NOT a filter). Covers BED12 vs narrowPeak output, exonic vs intronic peak handling, multi-tool reconciliation (intersection vs union), the m6A-vs-m6Am ambiguity at 5'UTR peaks that antibody methods cannot resolve, and orthogonal validation (miCLIP/GLORI/m6A-SAC-seq/m6Anet). Use when calling peaks from paired IP/input genome BAMs, choosing exomePeak2 (transcript-aware default) vs MACS3 (broad genomic) vs MeTPeak (HMM-smoothed low-coverage), confirming DRACH enrichment as a sanity check on the peak set, reconciling differing peak sets across tools, validating MeRIP peaks against single-base methods, interpreting 5' peaks where m6Am contamination is possible, or recommending a consensus strategy.
+description: Calls m6A peaks from MeRIP-seq / m6A-seq paired IP-vs-input data using MACS3 (--nomodel --broad --keep-dup all, the primary route on a current Bioconductor), MeTPeak (HMM over sliding windows, GitHub-only), and exomePeak2 only as a legacy transcript-aware caller (deprecated in Bioconductor 3.19, removed in 3.20, so installable only from Bioconductor 3.18), and DRACH motif enrichment via HOMER or ggseqlogo as a sanity check (NOT a filter). Covers BED12 vs narrowPeak output, exonic vs intronic peak handling, multi-tool reconciliation (intersection vs union), the m6A-vs-m6Am ambiguity at 5'UTR peaks that antibody methods cannot resolve, and orthogonal validation (miCLIP/GLORI/m6A-SAC-seq/m6Anet). Use when calling peaks from paired IP/input genome BAMs, choosing MACS3 (broad genomic, primary) vs MeTPeak (HMM-smoothed low-coverage) vs legacy exomePeak2 (Bioconductor 3.18 only), confirming DRACH enrichment as a sanity check on the peak set, reconciling differing peak sets across tools, validating MeRIP peaks against single-base methods, interpreting 5' peaks where m6Am contamination is possible, or recommending a consensus strategy.
 license: MIT
 tool_type: mixed
-primary_tool: exomePeak2
+primary_tool: MACS3
 user-invocable: false
 metadata:
   version: "1.2.1"
@@ -15,23 +15,25 @@ metadata:
 
 ## Version Compatibility
 
-Reference examples tested with: exomePeak2 1.14+ (Bioconductor 3.18+), MeTPeak (GitHub commit SHA-pinned; no Bioconductor release), MACS3 3.0+, MACS2 2.2.9+, samtools 1.19+, GenomicFeatures 1.54+, BSgenome.Hsapiens.UCSC.hg38 1.4+, HOMER 4.11+, ggseqlogo 0.2+, rtracklayer 1.62+, GenomicRanges 1.54+, ChIPseeker 1.38+.
+Reference examples tested with: MACS3 3.0+, MeTPeak (GitHub commit SHA-pinned; no Bioconductor release), MACS2 2.2.9+, samtools 1.19+, GenomicFeatures 1.54+, BSgenome.Hsapiens.UCSC.hg38 1.4+, HOMER 4.11+, ggseqlogo 0.2+, rtracklayer 1.62+, GenomicRanges 1.54+, ChIPseeker 1.38+. Legacy only: exomePeak2 1.14 (Bioconductor 3.18).
+
+**exomePeak2 is deprecated.** It was deprecated in Bioconductor 3.19 and removed in 3.20: a current Bioconductor release does not offer it (checked against bioconductor.org on 2026-12-01). MACS3 (`--nomodel --broad --keep-dup all`) with MeTPeak as a second caller is therefore the primary route below. The exomePeak2 sections are kept for an environment pinned to Bioconductor 3.18 and are not a recommendation for new work. MACS3 has no GC-bias correction, so report GC-extreme transcripts with that caveat and validate such peaks orthogonally.
 
 Before using code patterns, verify installed versions match. If versions differ:
-- R: `packageVersion('exomePeak2')` then `?exomePeak2` to verify parameters
+- R: `packageVersion('MeTPeak')` then `?metpeak` to verify parameters (legacy: `packageVersion('exomePeak2')` on Bioconductor 3.18)
 - CLI: `macs3 callpeak --help`, `findMotifsGenome.pl` to confirm flags
 
-If R throws `unused argument` or `argument is missing`, the exomePeak2 / MeTPeak API may have moved between releases; consult `?exomePeak2` and the installed package's NAMESPACE.
+If R throws `unused argument` or `argument is missing`, the MeTPeak (or legacy exomePeak2) API may have moved between releases; consult `?metpeak` (or `?exomePeak2`) and the installed package's NAMESPACE.
 
-exomePeak2 differential is triggered by populating `bam_treated_ip` / `bam_treated_input` alongside the control-arm `bam_ip` / `bam_input` (see m6a-differential); there is NO `mode=` argument. MeTPeak is GitHub-only and unversioned — pin a commit SHA in any reproducible analysis; defaults are `WINDOW_WIDTH=50, SLIDING_STEP=50, FRAGMENT_LENGTH=100`. MACS3 supersedes MACS2 in development activity but both are widely used; default `--keep-dup` is 1 in BOTH and MUST be overridden to `all` for MeRIP. HOMER `findMotifsGenome.pl` is mature; the `-rna` flag is the RNA-mode entry.
+Legacy exomePeak2 differential is triggered by populating `bam_treated_ip` / `bam_treated_input` alongside the control-arm `bam_ip` / `bam_input` (see m6a-differential); there is NO `mode=` argument. MeTPeak is GitHub-only and unversioned; pin a commit SHA in any reproducible analysis; defaults are `WINDOW_WIDTH=50, SLIDING_STEP=50, FRAGMENT_LENGTH=100`. MACS3 supersedes MACS2 in development activity but both are widely used; default `--keep-dup` is 1 in BOTH and MUST be overridden to `all` for MeRIP. HOMER `findMotifsGenome.pl` is mature; the `-rna` flag is the RNA-mode entry.
 
 # m6A Peak Calling
 
 **"Find m6A sites in my MeRIP data"** -> Compare paired IP and input read distributions per transcript window, call windows with statistically significant IP enrichment as peaks, annotate against transcript features (5'UTR / CDS / 3'UTR / stop-codon), and confirm DRACH motif enrichment on the peak set relative to background as a sanity check that the antibody-IP worked. CRITICAL: DRACH is a sanity check on the WHOLE peak set, NOT a filter on individual peaks (filtering by DRACH drops 5-10% of real m6A sites and creates circular validation). Equally critical: peaks within ~50 nt of TSS may be PCIF1 m6Am, not METTL3 m6A — anti-m6A antibodies cross-react.
 
-- R: `exomePeak2::exomePeak2()` -- transcript-aware GC-corrected GLM (field default)
-- R: `MeTPeak::metpeak()` -- HMM-smoothed sliding-window alternative
-- CLI: `macs3 callpeak --nomodel --keep-dup all --broad` -- broad genomic alternative
+- CLI: `macs3 callpeak --nomodel --keep-dup all --broad` -- primary route on a current Bioconductor (broad genomic windows)
+- R: `MeTPeak::metpeak()` -- HMM-smoothed sliding-window second caller
+- R: `exomePeak2::exomePeak2()` -- legacy transcript-aware GC-corrected GLM (Bioconductor 3.18 only; deprecated 3.19, removed 3.20)
 - CLI: `findMotifsGenome.pl peaks.bed -rna` (HOMER) -- DRACH enrichment sanity check
 - R: `ggseqlogo::ggseqlogo()` -- peak-centre 5-mer sequence logo
 
@@ -43,7 +45,7 @@ Anti-m6A antibodies (Synaptic Systems 202-003, Abcam ab151230, NEB EpiMark E1610
 
 | Tool / mode | Mechanism | Inputs | Output | Strength | Fails when |
 |-------------|-----------|--------|--------|----------|------------|
-| exomePeak2 (Liu 2022 *NAR Genom Bioinform* 4:lqac046) | Transcript-windowed Poisson GLM with on-the-fly GC-bias correction; supersedes exomePeak v1 | paired IP/input BAM + TxDb / GTF | BED12 + RDS + per-peak fold-change / FDR | Transcript-aware; GC-aware; integrates motif annotation; modern field default | Slow on very large datasets; argument signatures shift between Bioconductor minor releases — verify against `?exomePeak2` |
+| exomePeak2, legacy (Liu 2022 *NAR Genom Bioinform* 4:lqac046; Bioconductor 3.18 only) | Transcript-windowed Poisson GLM with on-the-fly GC-bias correction; supersedes exomePeak v1 | paired IP/input BAM + TxDb / GTF | BED12 + RDS + per-peak fold-change / FDR | Transcript-aware; GC-aware; integrates motif annotation; modern field default | Slow on very large datasets; argument signatures shift between Bioconductor minor releases; verify against `?exomePeak2` |
 | MeTPeak (Cui 2016 *Bioinformatics* 32:i378) | HMM over sliding windows with Beta-binomial emission per window | paired IP/input BAM + GTF (or TxDb) | BED12 | HMM smooths spatial dependency; better at low coverage | GitHub-only; unversioned; default window/step is 50/50 not the small values some tutorials suggest |
 | MACS3 / MACS2 broad mode (Zhang 2008 *Genome Biol* 9:R137) | Sliding-window negative-binomial test; `--broad` extends; `--nomodel` disables ChIP fragment-shift model | paired IP/input BAM | narrowPeak / broadPeak | Battle-tested ChIP-seq lineage; very fast | Not transcript-aware; misses GC-confounded peaks; default `--keep-dup 1` collapses MeRIP signal at high-coverage transcripts |
 | MeRIPtools (R wrapper) | Bundles exomePeak / MeTPeak / motif / annotation steps | FASTQ -> peaks pipeline | full report | Reproducible end-to-end | Less flexibility than calling tools separately |
@@ -55,20 +57,22 @@ Anti-m6A antibodies (Synaptic Systems 202-003, Abcam ab151230, NEB EpiMark E1610
 
 | Scenario | Recommended | Why wrong choices fail |
 |----------|-------------|------------------------|
-| Standard mammalian MeRIP, 3+ replicates per arm | exomePeak2 + DRACH confirmation; reconcile with MeTPeak as a second opinion | MACS3 misses GC-confounded peaks; MeTPeak alone gives less GC awareness |
-| Viral / kilobase-broad peaks | MACS3 `--broad --broad-cutoff 0.1 --keep-dup all` | exomePeak2 splits broad enrichment into many small per-window peaks |
-| Low-coverage / scarce-sample MeRIP | MeTPeak HMM smooths; exomePeak2 as cross-check | MACS3 default loses sensitivity at low coverage |
+| Standard mammalian MeRIP, 3+ replicates per arm | MACS3 `--nomodel --broad --keep-dup all` + MeTPeak as a second caller, intersect, then DRACH confirmation on the set; legacy exomePeak2 only on Bioconductor 3.18 | exomePeak2 is not installable on Bioconductor 3.20 or later; MACS3 and MeTPeak have no GC correction, so check GC-extreme transcripts and validate orthogonally |
+| Viral / kilobase-broad peaks | MACS3 `--broad --broad-cutoff 0.1 --keep-dup all` | Legacy exomePeak2 splits broad enrichment into many small per-window peaks |
+| Low-coverage / scarce-sample MeRIP | MeTPeak HMM smooths; MACS3 broad as cross-check | MACS3 default loses sensitivity at low coverage |
 | Need single-nucleotide resolution | NOT MeRIP -- switch to miCLIP, m6Anet, GLORI, SAC-seq | MeRIP windows are ~100-200 nt; cannot resolve to base |
 | 5'UTR / cap-proximal peaks | Run normally BUT flag 5' peaks (within ~50 nt of TSS) as m6A-or-m6Am ambiguous; validate with PCIF1-KO if available | Antibody cross-reacts with m6Am; cannot assign without orthogonal data |
-| Cross-tool reconciliation | Call with exomePeak2 + MeTPeak + MACS3 broad; intersect (NOT union) for high-confidence; report each separately | Union inflates false-positive rate; single-tool reports under-call ~30% of consensus peaks |
+| Cross-tool reconciliation | Call with MACS3 broad + MeTPeak (plus legacy exomePeak2 where Bioconductor 3.18 is pinned); intersect (NOT union) for high-confidence; report each separately | Union inflates false-positive rate; single-tool reports under-call ~30% of consensus peaks |
 | Validation of high-stakes peak set | Cross-check against published m6A-Atlas / REPIC databases; orthogonal validation at top hits (miCLIP / GLORI / m6A-SAC-seq) | Single-method-single-study peaks have ~50% inter-study overlap (McIntyre 2020) |
 | Wanting absolute stoichiometry | NOT MeRIP -- use GLORI (Liu 2023 *Nat Biotechnol*), SAC-seq (Hu 2022), eTAM-seq (Xiao 2023) | MeRIP IP fold-change is relative, not absolute |
 | METTL3-KO validation experiment | Call peaks in WT and KO; peaks that DISAPPEAR in KO are m6A-dependent; peaks that REMAIN are antibody artifacts OR m6Am OR non-METTL3 modifications (METTL16, METTL5) | Calling only WT and assuming all peaks are m6A; many are not |
 | Anti-m6A vs anti-m6Am specific analysis | For internal m6A only: exclude TSS-proximal peaks AND use GLORI / SAC-seq orthogonal validation; for m6Am specifically: m6Am-seq (Sun H 2021 *Nat Commun* 12:4778), m6ACE-seq, or PCIF1-KO subtraction | Antibody alone CANNOT distinguish — this is a chemistry problem, not a software problem |
 
-Methodology evolves; before any high-stakes peak-calling analysis, web-search "exomePeak2 Bioconductor release notes" and "MeRIP peak caller benchmark 2024" for current consensus parameters.
+Methodology evolves; before any high-stakes peak-calling analysis, web-search "MACS3 release notes", "MeTPeak GitHub" and "MeRIP peak caller benchmark 2024" for current consensus parameters.
 
-## exomePeak2 Standard Workflow
+## Legacy: exomePeak2 Standard Workflow (Bioconductor 3.18 only)
+
+exomePeak2 is not installable on Bioconductor 3.20 or later; use the MACS3 and MeTPeak sections for new work.
 
 **Goal:** Produce a transcript-aware set of m6A peaks with FDR and IP/input fold-change from paired IP/input genome BAM files, suitable as input to differential analysis, motif scanning, or downstream visualisation.
 
@@ -159,7 +163,7 @@ macs3 callpeak \
 
 ```bash
 findMotifsGenome.pl \
-    exomepeak2_output/m6a_run1/peaks.bed \
+    consensus_macs3_metpeak.bed \
     hg38 \
     motif_output \
     -rna \
@@ -174,7 +178,7 @@ library(BSgenome.Hsapiens.UCSC.hg38)
 library(ggseqlogo)
 library(rtracklayer)
 
-peaks <- import('exomepeak2_output/m6a_run1/peaks.bed')
+peaks <- import('consensus_macs3_metpeak.bed')
 
 peak_centres <- resize(peaks, width=5, fix='center')
 genome <- BSgenome.Hsapiens.UCSC.hg38
@@ -190,22 +194,23 @@ If DRACH enrichment is NOT observed in the peak set, the IP failed OR the wrong 
 
 **Goal:** Build a high-confidence peak set by intersecting multiple peak callers run on the same data; report both per-tool peak counts and the intersection.
 
-**Approach:** Use `bedtools intersect` to combine exomePeak2, MeTPeak, and MACS3 broadPeak outputs; require at least 2-of-3 caller agreement for the high-confidence set.
+**Approach:** Use `bedtools intersect` to combine MeTPeak and MACS3 broadPeak outputs (and legacy exomePeak2 output where it exists); require agreement of every caller used, or at least 2-of-3 where three ran for the high-confidence set.
 
 ```bash
 bedtools intersect \
-    -a exomepeak2_output/m6a_run1/peaks.bed \
-    -b metpeak_output/m6a_run1/peak.bed macs3_output/m6a_run1_peaks.broadPeak \
+    -a macs3_output/m6a_run1_peaks.broadPeak \
+    -b metpeak_output/m6a_run1/peak.bed \
     -wa \
     -u \
-    -f 0.5 > consensus_at_least_2of3.bed
+    -f 0.5 > consensus_macs3_metpeak.bed
 
 wc -l \
-    exomepeak2_output/m6a_run1/peaks.bed \
-    metpeak_output/m6a_run1/peak.bed \
     macs3_output/m6a_run1_peaks.broadPeak \
-    consensus_at_least_2of3.bed
+    metpeak_output/m6a_run1/peak.bed \
+    consensus_macs3_metpeak.bed
 ```
+
+On a Bioconductor 3.18 environment with legacy exomePeak2, add its `peaks.bed` as a third file and keep the peaks that two of the three callers support.
 
 Intersection (consensus) is the conservative choice; union inflates the false-positive rate (every caller's idiosyncratic false positives propagate). For published analyses, report both per-tool count AND consensus count; the ratio is a useful caller-agreement metric.
 
@@ -221,13 +226,13 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 
 **Fix:** Flag peaks within ~50 nt of TSS as m6A-or-m6Am ambiguous. For unambiguous internal-m6A studies, exclude TSS-proximal peaks; for m6Am-specific studies, use PCIF1-KO subtraction or m6Am-seq (Sun H 2021); for orthogonal stoichiometric resolution, use GLORI / SAC-seq.
 
-### Peaks called at GC-extreme transcripts by MACS3 but not exomePeak2
+### Peaks called at GC-extreme transcripts by MACS3 but not by GC-corrected callers
 
-**Trigger:** MACS3 broadPeak output has peaks at high-GC or low-GC transcripts that exomePeak2 does NOT call on the same BAMs.
+**Trigger:** MACS3 broadPeak output has peaks at high-GC or low-GC transcripts that a GC-corrected caller (legacy exomePeak2) does NOT call on the same BAMs.
 
 **Mechanism:** exomePeak2 implements internal GC-bias correction; MACS3 does not. The IP step has GC bias because anti-m6A antibody pull-down efficiency varies with local GC content. MACS3 attributes GC-driven IP enrichment to true methylation; exomePeak2 corrects for it.
 
-**Fix:** Trust exomePeak2 for transcript-aware analyses. Use MACS3 only as a second opinion or for broad / viral analyses. If a MACS3-only peak is biologically interesting, validate orthogonally.
+**Fix:** Where legacy exomePeak2 is available (Bioconductor 3.18), trust it for GC-confounded transcripts. On a current Bioconductor, report GC-extreme transcripts as GC-confounded and validate any such peak orthogonally (GLORI, SAC-seq, miCLIP).
 
 ### DRACH filtering applied post-hoc
 
@@ -259,11 +264,11 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 
 ### Single-tool peak set reported without cross-caller agreement
 
-**Trigger:** Paper reports "18,234 m6A peaks" from exomePeak2 alone; downstream biology built on this single set.
+**Trigger:** Paper reports "18,234 m6A peaks" from a single caller alone; downstream biology built on this single set.
 
-**Mechanism:** Cross-tool concordance on MeRIP is empirically ~70% between exomePeak2 and MeTPeak on the same BAMs; single-tool reports include ~30% tool-specific calls. McIntyre 2020 *Sci Rep* 10:6590 documents this directly.
+**Mechanism:** Cross-tool concordance on MeRIP is empirically ~70% between exomePeak2 and MeTPeak (the pair studied) on the same BAMs; single-tool reports include ~30% tool-specific calls. McIntyre 2020 *Sci Rep* 10:6590 documents this directly.
 
-**Fix:** Run at least 2 callers (typically exomePeak2 + MeTPeak; or exomePeak2 + MACS3 broad); report the intersection as high-confidence; full per-tool counts as supplementary.
+**Fix:** Run at least 2 callers (typically MACS3 broad + MeTPeak; legacy exomePeak2 + MeTPeak where Bioconductor 3.18 is pinned); report the intersection as high-confidence; full per-tool counts as supplementary.
 
 ### Transcriptome alignment passed to peak caller
 
@@ -277,13 +282,13 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 
 | Pattern | Likely cause | Action |
 |---------|--------------|--------|
-| exomePeak2 calls a peak; MACS3 does not | GC-confounded; MACS3 calibration ignores GC | Trust exomePeak2 for transcript-aware analysis |
-| MACS3 calls a broad peak; exomePeak2 calls 3-5 sub-peaks | Broad biology (e.g., long 3'UTR); exomePeak2 splits broad enrichment into per-window peaks | Merge exomePeak2 sub-peaks within 200 nt; report as broad |
+| Legacy exomePeak2 calls a peak; MACS3 does not | GC-confounded; MACS3 calibration ignores GC | Trust exomePeak2 where it is available; otherwise validate orthogonally |
+| MACS3 calls a broad peak; legacy exomePeak2 calls 3-5 sub-peaks | Broad biology (e.g., long 3'UTR); exomePeak2 splits broad enrichment into per-window peaks | Merge exomePeak2 sub-peaks within 200 nt; report as broad |
 | miCLIP single-nt site OUTSIDE MeRIP peak window | MeRIP window slightly shifted; OR low-coverage transcript | Inspect MeRIP coverage; consider miCLIP authoritative for single-nt identity |
 | m6Anet high-confidence site at non-MeRIP-peak location | Non-DRACH site invisible to MeRIP antibody preferences; OR low MeRIP coverage; OR site is real but stoichiometry too low for MeRIP detection | Trust m6Anet for DRACH-context sites at adequate coverage |
 | Two replicates concordant; third diverges | Failed IP in third replicate | Inspect IP enrichment QC in merip-preprocessing for the diverging replicate; consider exclusion |
 | GLORI calls a high-stoichiometry site that MeRIP misses | MeRIP under-calls at low-expression transcripts; OR site outside common-core consensus | Trust GLORI for absolute stoichiometry; MeRIP is qualitative |
-| exomePeak2 gives different peak counts across Bioconductor releases on same BAMs | Default-parameter or signature shifts between minor Bioconductor releases | Verify against `?exomePeak2`; pin Bioconductor + exomePeak2 version in reproducible analyses |
+| Legacy exomePeak2 gives different peak counts across Bioconductor releases on same BAMs | Default-parameter or signature shifts between minor Bioconductor releases | Verify against `?exomePeak2`; pin Bioconductor + exomePeak2 version in reproducible analyses |
 | MACS3 narrowPeak vs broadPeak give very different counts | `--broad` extends peaks; narrow mode requires strong per-window enrichment | For MeRIP, use `--broad`; broadPeak is the appropriate output format |
 | 5' peaks dominate the peak set | High m6Am signal (PCIF1) OR TSS-proximal antibody binding artifact | Flag 5' peaks; restrict downstream to internal peaks for METTL3 biology |
 
@@ -328,12 +333,12 @@ Intersection (consensus) is the conservative choice; union inflates the false-po
 
 | Pushback | Response |
 |----------|----------|
-| "How many peak callers were used?" | Two minimum (exomePeak2 + MeTPeak or + MACS3); intersection reported as high-confidence; per-tool counts as supplementary |
+| "How many peak callers were used?" | Two minimum (MACS3 + MeTPeak; legacy exomePeak2 only on Bioconductor 3.18); intersection reported as high-confidence; per-tool counts as supplementary |
 | "Was filtering by DRACH applied?" | No — DRACH reported as enrichment-on-the-peak-set (HOMER E-value); per-peak DRACH filtering drops 5-10% real m6A sites |
 | "How were 5'UTR peaks handled?" | Flagged peaks within 50 nt of TSS as m6A-or-m6Am ambiguous; restricted internal-m6A analyses to peaks past the 5'UTR; cited Linder 2015 / Mauer 2017 cross-reactivity |
 | "What's the FDR threshold?" | exomePeak2 default FDR 0.05; MACS3 q-value 0.05; peaks reported with both fold-change and FDR |
 | "Was orthogonal validation done?" | High-stakes sites validated against published miCLIP / GLORI / SAC-seq / m6A-Atlas; cross-method overlap reported |
-| "Why exomePeak2 over MeTPeak?" | exomePeak2 implements GC-bias correction; MeTPeak does not. For low-coverage datasets MeTPeak HMM smoothing helps; for typical datasets exomePeak2 is the field default |
+| "Why not exomePeak2?" | It was deprecated in Bioconductor 3.19 and removed in 3.20, so it cannot be installed on a current release. It did implement GC-bias correction, which MACS3 and MeTPeak do not, so the GC caveat is stated and top peaks are validated orthogonally. MeTPeak HMM smoothing helps at low coverage |
 | "Were failed IPs checked for?" | Replicate IPs inspected via plotFingerprint AND per-transcript IP/input ratio distribution in merip-preprocessing BEFORE peak calling |
 | "What's the cross-replicate peak overlap?" | Reported per pair; expect ~80% within-lab per McIntyre 2020 |
 | "Was the peak set intersected with m6A-Atlas?" | Yes — common-core overlap reported as a confidence anchor; novel peaks flagged for orthogonal validation |

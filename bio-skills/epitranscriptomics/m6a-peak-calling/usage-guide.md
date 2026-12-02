@@ -69,7 +69,7 @@ Reference inputs:
 
 1. Build a TxDb from the matched GTF (exomePeak2 / MeTPeak input)
 2. Verify BAM and GTF chromosome naming match (chr1 vs 1 reconciliation)
-3. Run exomePeak2 with paired IP/input vectors + TxDb + BSgenome (GC-correction)
+3. Run MACS3 broad (and MeTPeak) on the paired IP/input BAMs; legacy exomePeak2 with TxDb + BSgenome (GC-correction) only on Bioconductor 3.18
 4. Run MeTPeak with either `GENE_ANNO_GTF=` (file path) or `TXDB=` (uppercase, TxDb object) + IP/Input BAM vectors
 5. Run MACS3 with `--nomodel --extsize 150 --keep-dup all --broad --broad-cutoff 0.1`
 6. Intersect peak sets via bedtools; build 2-of-3 consensus
@@ -82,7 +82,7 @@ Reference inputs:
 
 ## Tips
 
-- exomePeak2 is the field default for transcript-aware GC-corrected calls. MeTPeak HMM smoothing helps at low coverage. MACS3 broad mode is for viral / kb-scale peaks.
+- MACS3 `--nomodel --broad --keep-dup all` with MeTPeak as a second caller is the primary route on a current Bioconductor. exomePeak2 (transcript-aware, GC-corrected) was deprecated in Bioconductor 3.19 and removed in 3.20, so it runs only on Bioconductor 3.18. MeTPeak HMM smoothing helps at low coverage; MACS3 broad mode also suits viral / kb-scale peaks.
 - DRACH is a SANITY CHECK on the peak set, NEVER a per-peak filter. Filtering drops 5-10% of real m6A sites.
 - Peaks within ~50 nt of TSS are m6A-or-m6Am ambiguous because anti-m6A antibodies cross-react with m6Am (cap-adjacent N6,2'-O-dimethyladenosine installed by PCIF1).
 - Always pass `--keep-dup all` to MACS3 / MACS2 for MeRIP. Default `--keep-dup 1` destroys signal.

@@ -62,7 +62,7 @@ A MeRIP library sequenced to 20 million unique reads finds substantially fewer p
 
 | Scenario | Recommended | Why wrong choices fail |
 |----------|-------------|------------------------|
-| Standard mammalian MeRIP, downstream exomePeak2 | STAR splice-aware -> genome BAM; do NOT deduplicate; build saturation curve | Transcriptome alignment breaks exomePeak2 (expects genome BAM + GTF); dedup collapses biology |
+| Standard mammalian MeRIP, downstream MACS3 / MeTPeak (or legacy exomePeak2) | STAR splice-aware -> genome BAM; do NOT deduplicate; build saturation curve | Transcriptome alignment breaks MeTPeak and legacy exomePeak2 (expect genome BAM + GTF); dedup collapses biology |
 | Downstream m6Anet (ONT direct RNA) | Defer to `m6anet-analysis` -- alignment is to TRANSCRIPTOME with minimap2 `-ax map-ont -uf -k14` | Genome-aligned ONT input breaks m6Anet entirely (signal-level dataprep requires per-transcript coordinates) |
 | Limited memory (<16 GB) | HISAT2 instead of STAR | STAR human genome index requires ~30 GB |
 | UMI-MeRIP (rare) | Trim UMI to read header (umi_tools / fastp `--umi_loc`), align, then dedup with `umi_tools dedup` | Standard `picard MarkDuplicates` ignores UMI; effective dedup rate wrong |
@@ -79,7 +79,7 @@ Methodology evolves; before any high-stakes preprocessing pipeline, web-search "
 
 **Goal:** Remove sequencing adapters and low-quality 3' ends WITHOUT removing biological signal (UMI-MeRIP must keep UMI sequences; standard MeRIP does not have UMIs and trimming should be minimal).
 
-**Approach:** Use fastp or Trim Galore with adapter auto-detection; require minimum read length 25-30 nt (shorter reads multi-map and confound exomePeak2); for standard non-UMI MeRIP, do NOT pass `--umi` flags; preserve random-hexamer-priming artifacts ONLY if downstream pipeline expects them (most do not).
+**Approach:** Use fastp or Trim Galore with adapter auto-detection; require minimum read length 25-30 nt (shorter reads multi-map and confound peak calling); for standard non-UMI MeRIP, do NOT pass `--umi` flags; preserve random-hexamer-priming artifacts ONLY if downstream pipeline expects them (most do not).
 
 ```bash
 mkdir -p trimmed
