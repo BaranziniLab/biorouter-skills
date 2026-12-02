@@ -24,6 +24,9 @@ not be missing unless "allow_missing" is true. Missing markers are an empty cell
 nan, NULL and null. Every failing rule is reported in one pass with up to three offending
 rows each, so the person fixing the file sees the whole list.
 
+A leading byte-order mark (Excel's "CSV UTF-8") is ignored. Line numbers count records, so a
+quoted cell that holds a line break moves later lines off by the breaks it holds.
+
 Exit status: 0 when the table meets the contract, 1 when it does not, 2 when the table or the
 contract cannot be read. Written for Biorouter.
 """
@@ -131,7 +134,7 @@ def main(argv: list[str]) -> int:
     try:
         contract = json.loads(cpath.read_text(encoding="utf-8"))
         delim = "\t" if table.suffix.lower() in {".tsv", ".tab"} else ","
-        with table.open(newline="", encoding="utf-8") as fh:
+        with table.open(newline="", encoding="utf-8-sig") as fh:
             reader = csv.DictReader(fh, delimiter=delim)
             header = list(reader.fieldnames or [])
             rows = list(reader)
@@ -141,6 +144,16 @@ def main(argv: list[str]) -> int:
     if not isinstance(contract, dict) or not isinstance(contract.get("columns", {}), dict):
         print("contract_check: the contract must be a JSON object with a 'columns' object", file=sys.stderr)
         return 2
+    for cname, crule in contract.get("columns", {}).items():
+        if not isinstance(crule, dict):
+            print(f"contract_check: the rule for column {cname!r} must be a JSON object", file=sys.stderr)
+            return 2
+        if crule.get("type", "string") not in {"string", "int", "float", "bool"}:
+            print(f"contract_check: column {cname!r} has an unknown type {crule.get('type')!r}", file=sys.stderr)
+            return 2
+        if "allowed" in crule and not isinstance(crule["allowed"], list):
+            print(f"contract_check: 'allowed' for column {cname!r} must be a list", file=sys.stderr)
+            return 2
     problems = check(rows, header, contract)
     if problems:
         print(f"{table}: {len(problems)} problem(s)")

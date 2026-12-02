@@ -135,8 +135,10 @@ def lint_source(source: str) -> list[tuple[int, str, str]]:
     return sorted(set(linter.findings))
 
 
-def files_under(paths: list[str]) -> list[Path]:
+def files_under(paths: list[str]) -> tuple[list[Path], int]:
+    """The Python files to read, and how many named paths do not exist."""
     out: list[Path] = []
+    missing = 0
     for p in map(Path, paths):
         if p.is_dir():
             for f in sorted(p.rglob("*.py")):
@@ -145,8 +147,9 @@ def files_under(paths: list[str]) -> list[Path]:
         elif p.is_file():
             out.append(p)
         else:
+            missing += 1
             print(f"science_lint: no such file or folder: {p}", file=sys.stderr)
-    return out
+    return out, missing
 
 
 def main(argv: list[str]) -> int:
@@ -157,8 +160,11 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     results = []
-    unreadable = 0
-    for f in files_under(paths):
+    files, unreadable = files_under(paths)
+    if not files and not unreadable:
+        print("science_lint: no Python files found under the given paths; nothing was scanned", file=sys.stderr)
+        return 2
+    for f in files:
         try:
             found = lint_source(f.read_text(encoding="utf-8"))
         except (SyntaxError, UnicodeDecodeError, OSError) as e:

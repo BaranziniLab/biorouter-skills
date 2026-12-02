@@ -24,7 +24,7 @@ Agreement between two implementations rules out defects in the code. It does not
 4. **Classify each row**: `EXACT`, `NUMERICAL` (within tolerance), `EQUIVALENT` (a named convention explains it and the numbers agree once it is aligned), or `DISCREPANT` (unexplained: stop and find it).
 5. **Report** the table, the options each side used (the variance estimator, the missing-data rule, the reference levels), and every `EQUIVALENT` row with its convention.
 
-`scripts/parity_table.py` builds the table and the classes from two CSV files of `quantity,value` rows, enforces exact counts, flags a p-value pair that lies either side of a conventional threshold, and refuses a tolerance above 1 percent. Run `python3 scripts/parity_table.py --help` for the options.
+`scripts/parity_table.py` builds the table and the classes from two CSV files of `quantity,value` rows, enforces exact counts, marks a p-value pair that lies either side of a conventional threshold `DISCREPANT`, refuses a relative tolerance above 1 percent (the `--equivalent-rtol` excuse bound included) or an absolute one above 1e-6, treats a count or coefficient missing on both sides as a discrepancy, and exits 2 when the files share no quantity or hold no `n:` row. Run `python3 scripts/parity_table.py --help` for the options.
 
 ## Traps
 

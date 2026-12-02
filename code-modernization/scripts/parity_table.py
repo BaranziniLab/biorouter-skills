@@ -3,7 +3,7 @@
 
     python3 parity_table.py A.csv B.csv [--label-a Stata] [--label-b R]
         [--equivalent notes.csv] [--out parity.md] [--rtol-coef 1e-6] [--rtol-se 1e-4]
-        [--rtol-p 1e-3] [--rtol-fit 1e-6] [--atol 1e-10] [--equivalent-rtol 0.05]
+        [--rtol-p 1e-3] [--rtol-fit 1e-6] [--atol 1e-10] [--equivalent-rtol 0.01]
 
 Each input is a CSV with the columns `quantity,value`. The quantity name starts with
 its kind, then a colon:
@@ -16,8 +16,10 @@ its kind, then a colon:
                                                   0.01, 0.05 or 0.10
     fit:r2             a fit statistic            relative tolerance --rtol-fit
 
-A value of `.`, `NA`, `NaN` or an empty cell is missing. Two missing values agree; one
-missing value against a number is a discrepancy.
+A value of `.`, `NA`, `NaN` or an empty cell is missing. For `se:`, `p:` and `fit:` two
+missing values agree (a quantity neither tool defines); for `n:` and `coef:` a value missing on
+both sides is a DISCREPANT, because a count or coefficient that neither run produced means the
+comparison did not happen. One missing value against a number is always a discrepancy.
 
 Each quantity gets a class:
 
@@ -29,8 +31,12 @@ Each quantity gets a class:
     DISCREPANT   outside the tolerance and not explained
     ONE-SIDED    present in only one file
 
-A relative tolerance above 0.01 is refused: that is a different result, not rounding. The
-table is written to standard output (and to --out). Exit status: 0 when no quantity is
+A relative tolerance above 0.01 (including --equivalent-rtol), or an absolute tolerance
+above 1e-6, is refused: that is a different result, not rounding. A p-value pair that lies on
+either side of 0.01, 0.05 or 0.10 is always DISCREPANT, whatever the tolerance or any named
+convention: it changes the verdict. Two files that share no quantity, or hold no `n:` row,
+are refused with exit status 2, because a comparison that compared nothing is not parity. A
+count or coefficient missing on both sides is a DISCREPANT, not an EXACT. The table is written to standard output (and to --out). Exit status: 0 when no quantity is
 DISCREPANT or ONE-SIDED, 1 otherwise, 2 for unreadable or invalid input. Written for
 Biorouter, with only the Python 3 standard library.
 """
@@ -86,6 +92,8 @@ def classify(q: str, ta: str, tb: str, tol: dict[str, float], atol: float, equiv
     except ValueError:
         return "DISCREPANT", "", "", "value is not a number", ""
     if a is None and b is None:
+        if kind in ("n", "coef"):
+            return "DISCREPANT", "", "", "missing on both sides", "a count or coefficient neither run produced is not a match"
         return "EXACT", "", "", "both missing", ""
     if a is None or b is None:
         return "DISCREPANT", "", "", "missing on one side", ""
@@ -99,9 +107,11 @@ def classify(q: str, ta: str, tb: str, tol: dict[str, float], atol: float, equiv
     desc = f"rel {limit:g}, abs {atol:g}"
     if a == b:
         return "EXACT", diff, r, desc, flag
+    if flag and a != b:
+        return "DISCREPANT", diff, r, desc, flag + "; the two values lead to different conclusions"
     if diff <= atol or r <= limit:
         return "NUMERICAL", diff, r, desc, flag
-    if q in equiv and r <= eq_rtol:
+    if q in equiv and r <= eq_rtol and not flag:
         return "EQUIVALENT", diff, r, f"named convention, rel {eq_rtol:g}", (equiv[q] + ("; " + flag if flag else ""))
     return "DISCREPANT", diff, r, desc, flag
 
@@ -123,11 +133,11 @@ def main() -> int:
     ap.add_argument("--rtol-p", type=float, default=1e-3)
     ap.add_argument("--rtol-fit", type=float, default=1e-6)
     ap.add_argument("--atol", type=float, default=1e-10)
-    ap.add_argument("--equivalent-rtol", type=float, default=0.05)
+    ap.add_argument("--equivalent-rtol", type=float, default=0.01)
     a = ap.parse_args()
     tol = {"coef": a.rtol_coef, "se": a.rtol_se, "p": a.rtol_p, "fit": a.rtol_fit}
-    if any(v > 0.01 for v in tol.values()) or a.atol > 1e-6:
-        print("parity_table: a relative tolerance above 0.01 or an absolute one above 1e-6 is refused; that is a different result, not rounding", file=sys.stderr)
+    if any(v > 0.01 for v in (*tol.values(), a.equivalent_rtol)) or a.atol > 1e-6:
+        print("parity_table: a relative tolerance above 0.01 (--equivalent-rtol included) or an absolute one above 1e-6 is refused; that is a different result, not rounding", file=sys.stderr)
         return 2
     try:
         da, db = read(a.a), read(a.b)
@@ -143,6 +153,12 @@ def main() -> int:
         print(f"parity_table: {e}", file=sys.stderr)
         return 2
 
+    if not (set(da) & set(db)):
+        print("parity_table: the two files share no quantity, so nothing was compared; check the export", file=sys.stderr)
+        return 2
+    if not any(q.startswith("n:") for q in set(da) | set(db)):
+        print("parity_table: neither file has an n: row; a parity run needs at least one sample size or count to show the same data was analysed", file=sys.stderr)
+        return 2
     rows, counts = [], {}
     order = {k: i for i, k in enumerate(KINDS)}
     for q in sorted(set(da) | set(db), key=lambda s: (order[s.split(":", 1)[0]], s)):
