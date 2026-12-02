@@ -42,7 +42,7 @@ The fixed host is www.ebi.ac.uk, the timeout is 30 seconds, a response over 8 MB
 
 ## Pulling activities
 
-Ask for one bounded set at a time: `activities --document CHEMBL...`, `--target CHEMBL...` or `--molecule CHEMBL...`, with `--standard-type` for IC50, Ki, Kd or EC50 and a page `--limit` of at most 1000. An unbounded query is refused. Save the response, then curate offline.
+Ask for one bounded set at a time: `activities --document CHEMBL...`, `--target CHEMBL...` or `--molecule CHEMBL...`, with `--standard-type` for IC50, Ki, Kd or EC50 and a page `--limit` of at most 1000. An unbounded query is refused. Save the response (`--output` writes a wrapper with the replies under `results`; `curate` reads that file, a bare list, or an object with an `activities` list), then curate offline. `curate` stops with an error when it reads no rows rather than reporting an empty result.
 
 ## Curation rules (what the script applies)
 
@@ -53,6 +53,10 @@ Ask for one bounded set at a time: `activities --document CHEMBL...`, `--target 
 5. Group by molecule, target and type, report the median activity in nM and in pActivity (9 minus log10 of nM), the number of measurements and documents, and flag groups whose spread exceeds one log unit. A large spread means different assays or an error, and the assays should be read before the values are merged.
 6. Flag ChEMBL's `potential_duplicate` marker; the same measurement can be in two documents.
 7. pChEMBL is ChEMBL's own `-log10` of the molar value for exact IC50, Ki, Kd and EC50 records; when it is present, check that it agrees with your conversion.
+
+## Data terms
+
+ChEMBL data are released under CC BY-SA 3.0, so a curated table you share must carry the same licence and credit ChEMBL (EMBL-EBI); the web services fall under EMBL-EBI's terms of use. PubChem BioAssay records carry the depositing source's own terms, so read the assay's source page before you redistribute a table. BindingDB publishes its data under its own stated licence (read bindingdb.org before you redistribute) and asks for citation. These terms were not read in full for this build; check each current statement before you share a derived table.
 
 ## Other sources
 

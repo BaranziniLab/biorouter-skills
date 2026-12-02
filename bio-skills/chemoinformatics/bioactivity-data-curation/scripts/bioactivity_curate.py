@@ -257,6 +257,23 @@ def curate(rows):
                      "note": "pActivity = 9 - log10(nM); a type mixing assays is not pooled across types; spread over one log unit needs a look at the assays"}
 
 
+def extract_rows(data):
+    """Find activity rows in a saved export: a bare list, {"activities": [...]}, or the wrapper
+    that `activities --send --output` writes ({"sent": true, "results": [{"url", "data": {"activities": [...]}}]})."""
+    if isinstance(data, list):
+        return data
+    if not isinstance(data, dict):
+        return []
+    rows = list(data.get("activities") or [])
+    for result in data.get("results") or []:
+        inner = result.get("data") if isinstance(result, dict) else None
+        if isinstance(inner, dict):
+            rows.extend(inner.get("activities") or [])
+        elif isinstance(inner, list):
+            rows.extend(inner)
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -284,9 +301,11 @@ def main():
         text = handle.read(50_000_000)
     if text.lstrip().startswith(("{", "[")):
         data = json.loads(text)
-        rows = data.get("activities", []) if isinstance(data, dict) else data
+        rows = extract_rows(data)
     else:
         rows = list(csv.DictReader(text.splitlines()))
+    if not rows:
+        raise Refused("no activity rows were read from %s; expected a CSV, a JSON list, an object with an 'activities' list, or the saved output of 'activities --send'" % args.export)
     curated, report = curate(rows)
     if curated:
         with open(args.out, "x", encoding="utf-8", newline="") as handle:

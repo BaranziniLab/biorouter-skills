@@ -56,6 +56,37 @@ class BioactivityTests(unittest.TestCase):
         curated, _ = m.curate([row(standard_value="1"), row(standard_value="1000")])
         self.assertTrue(curated[0]["flag_spread_over_1_log"])
 
+    def test_the_saved_output_of_activities_send_is_read(self):
+        wrapper = {"sent": True, "results": [{"url": "https://www.ebi.ac.uk/chembl/api/data/activity.json", "data": {"activities": [row(), row(standard_value="300")]}}]}
+        self.assertEqual(len(m.extract_rows(wrapper)), 2)
+        self.assertEqual(len(m.extract_rows({"activities": [row()]})), 1)
+        self.assertEqual(len(m.extract_rows([row(), row()])), 2)
+        self.assertEqual(m.extract_rows({"sent": False, "planned": []}), [])
+
+    def test_curate_command_fails_loudly_on_zero_rows_and_reads_the_wrapper(self):
+        import io, json, os, tempfile, contextlib
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "in.json")
+            with open(src, "w") as h:
+                json.dump({"sent": True, "results": [{"url": "u", "data": {"activities": [row(), row(standard_value="300")]}}]}, h)
+            out = os.path.join(tmp, "out.csv")
+            argv = sys.argv
+            try:
+                sys.argv = ["x", "curate", src, "--out", out]
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    self.assertEqual(m.main(), 0)
+                self.assertEqual(json.loads(buf.getvalue())["input_rows"], 2)
+                self.assertTrue(os.path.exists(out))
+                empty = os.path.join(tmp, "empty.json")
+                with open(empty, "w") as h:
+                    json.dump({"sent": False, "planned": []}, h)
+                sys.argv = ["x", "curate", empty, "--out", os.path.join(tmp, "o2.csv")]
+                with self.assertRaises(m.Refused):
+                    m.main()
+            finally:
+                sys.argv = argv
+
 
 if __name__ == "__main__":
     unittest.main()
