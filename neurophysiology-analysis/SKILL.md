@@ -1,13 +1,13 @@
 ---
 name: neurophysiology-analysis
-description: Analyse extracellular electrophysiology and physiological signals, from Neuropixels spike sorting and unit curation with SpikeInterface and Kilosort4 to ECG, heart-rate variability, EDA, respiration, PPG, EMG and EEG features with NeuroKit2, and conversion to Neurodata Without Borders (NWB). Use for spike sorting, drift correction, quality metrics, peak detection, HRV, event-locked epochs, multimodal signal alignment, or packaging recordings for DANDI.
+description: Analyse extracellular electrophysiology and physiological signals, from Neuropixels spike sorting and unit curation with SpikeInterface and Kilosort4 to ECG, heart-rate variability, EDA, respiration, PPG, EMG and EEG features with NeuroKit2, neural population analysis, voice acoustics (F0, jitter, shimmer, HNR) and conversion to Neurodata Without Borders (NWB). Use for spike sorting, curation records, drift correction, quality metrics, population trajectories, peak detection, HRV, event-locked epochs, multimodal signal alignment, speech-recording features, or packaging recordings for DANDI.
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/neurokit2, skills/neuropixels-analysis, skills/nwb-conversion)"
-  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT)."
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -39,10 +39,16 @@ Collect before processing:
 | Load, preprocess, motion-correct and spike-sort Neuropixels or other probe recordings; quality metrics; curation; export to Phy | SpikeInterface with Kilosort4 (or a CPU sorter), UnitRefine for model-based curation | `references/neuropixels-analysis.md` |
 | ECG peaks and HRV, EDA tonic and phasic decomposition, respiration rate and RSA, PPG, EMG onsets, EOG blinks, complexity indices | NeuroKit2 | `references/neurokit2.md` |
 | Convert sessions to NWB with metadata and timestamps; validate with NWB Inspector before DANDI upload | NeuroConv and PyNWB | `references/nwb-conversion.md` |
+| Clean, merge, label and record the curation of sorted units | SpikeInterface curation, threshold and Bombcell labels, reviewed merges | `references/spike-curation-records.md` |
+| Low-dimensional structure of many simultaneously recorded neurons (PCA, GPFA, dPCA, jPCA) | Population methods with trial-based cross-validation | `references/population-analysis.md` |
+| F0, jitter, shimmer, HNR and speech tempo from speech recordings | `praat-parselmouth`, installed by the person | `references/voice-acoustics.md` |
+| Behaviour video keypoints and light-stimulation experiments next to a recording | Planning notes only; the lab's approved protocol governs | `references/animal-pose-optogenetics.md` |
 
 The NWB guide's tested converter covers planar two-photon TIFF imaging plus behavioural
 position CSV; other streams use the same NeuroConv pattern with the interface for that format,
 and must be validated the same way.
+
+Calcium imaging populations and MRI, fMRI, EEG and MEG analysis belong to `neuroimaging-analysis`.
 
 Route elsewhere for:
 
@@ -72,6 +78,29 @@ Route elsewhere for:
    with the object types it returns. Never pass `trust_model=True` or a Hugging Face `repo_id`:
    loading a `.skops` file can run code it names.
 
+## Curation and population rules
+
+1. Keep a curation record for every sorting: versions, parameters, cleaning order, thresholds, label
+   counts, reviewed merges and the hashes of any curation file or model folder
+   (`references/spike-curation-records.md`).
+2. Merges are proposals a person accepts, never an automatic step. Review manually on the local
+   machine; do not create cloud viewer links for data from a private chat.
+3. Population dimensionality is chosen by shuffled-data comparison or by cross-validation over trials,
+   never by a fixed share of variance, and an embedding for display carries no distance claim
+   (`references/population-analysis.md`).
+4. Recordings from people are health data: work on them only in a chat on a private model, refer to
+   sessions by a study code, and never print NWB subject or free-text session fields.
+
+## Voice acoustics rules
+
+1. `praat-parselmouth` is GPL-3.0-or-later and is not bundled: the person installs it, pinned with
+   hashes, into a project environment.
+2. Raw audio is read in place and only in a private-model chat. Word counts come from a transcript the
+   person supplies, never from a cloud speech service.
+3. A feature table with dates finer than a year, names, free text or identifying file names is health
+   data: run `scripts/feature_table_check.py` and `phi-deidentification` before it leaves a private
+   chat. Features describe a recording, not a person's mood or health.
+
 ## Physiological signal rules
 
 1. Inspect the raw signal and its sampling rate before cleaning
@@ -89,7 +118,8 @@ Route elsewhere for:
 
 ## Sharing
 
-Convert to NWB with complete subject and session metadata, run NWB Inspector and fix every
+Convert to NWB with complete subject and session metadata (keep the subject and session fields out of the
+chat transcript when the recording is from a person), run NWB Inspector and fix every
 critical and best-practice violation before upload to DANDI. Raw data layout and versioning
 (DataLad for DANDI datasets) are covered in `scientific-data-engineering`.
 
@@ -105,3 +135,7 @@ use `ucsf-hpc` for a UCSF CoreHPC (CHPC) GPU job, and `gpu-compute-optimization`
 | `references/neuropixels-analysis.md` | Loading, preprocessing, motion correction, Kilosort4, quality metrics, curation (threshold, UnitRefine, visual), export |
 | `references/neurokit2.md` | ECG and HRV, EDA, RSP, PPG, EMG, EOG, EEG, epochs and events, complexity, signal processing |
 | `references/nwb-conversion.md` | NeuroConv and PyNWB conversion, timebase alignment, schema validation, NWB Inspector, round-trip checks |
+| `references/spike-curation-records.md` | Curation record, cleaning order, reviewed merges, threshold and Bombcell labels, model rules, local review |
+| `references/population-analysis.md` | Method choice, normalisation, dimensionality, GPFA and dPCA procedures, privacy rule for human recordings |
+| `references/voice-acoustics.md` | F0, jitter, shimmer, HNR and tempo with parselmouth, privacy rules, procedure |
+| `references/animal-pose-optogenetics.md` | Pose-tracking and optogenetics analysis planning notes |
