@@ -3,6 +3,9 @@
 
 Reads one JSON file (variant-phewas.input.v1), writes JSON to standard output.
 No network, no other file is read. Exit 0: a result was written. Exit 2: invalid input.
+Pairwise verdicts for every independent pair, plus an all-biobanks class when three or more
+datasets are given and none of them shares participants. Outcomes whose row is
+source_file_not_readable in either dataset are left out of the shared count.
 Written for Biorouter (Apache-2.0). Research use only.
 """
 import argparse
@@ -90,6 +93,38 @@ def verdict(a, b, thr):
     return "null_in_both"
 
 
+def multi_verdict(rows):
+    """One verdict over the rows of every dataset for one outcome key (all-biobanks class)."""
+    for r in rows:
+        if r["status"] == "low_confidence":
+            return "low_confidence_in_one"
+        if r["status"] == "not_tested_in_outcome":
+            return "not_tested_in_one"
+        if r["status"] != "ok" or r.get("orientation") == "allele_mismatch":
+            return "not_read_in_one"
+    return None
+
+
+def all_verdict(rows, thr):
+    v = multi_verdict(rows)
+    if v:
+        return v
+    sig = [r["p"] < thr for r in rows]
+    if all(sig):
+        if any(r["beta"] is None for r in rows):
+            return "significant_in_all_direction_withheld"
+        signs = {sign(r["beta"]) for r in rows}
+        return "replicates_in_all" if signs in ({1}, {-1}) else "discordant"
+    if any(sig):
+        return "significant_in_some_only"
+    return "null_in_all"
+
+
+def readable(data, did, key):
+    """True when the dataset's row for this outcome is not a source_file_not_readable row."""
+    return data[did]["rows"][key]["status"] != "source_file_not_readable"
+
+
 def run(doc):
     need(isinstance(doc, dict) and doc.get("schema") == "variant-phewas.input.v1", "schema must be variant-phewas.input.v1")
     v = doc.get("variant")
@@ -142,7 +177,7 @@ def run(doc):
         if shared_groups:
             out["excluded_pairs"].append({"pair": [x, y], "reason": "not_independent", "shared_groups": shared_groups})
             continue
-        keys = sorted(data[x]["catalog"] & data[y]["catalog"])
+        keys = sorted(k for k in data[x]["catalog"] & data[y]["catalog"] if readable(data, x, k) and readable(data, y, k))
         n = len(keys)
         if n == 0:
             out["pairs"].append({"pair": [x, y], "n_shared": 0, "threshold": None, "verdicts": {}})
@@ -150,6 +185,22 @@ def run(doc):
         thr = 0.05 / n
         vs = {k: verdict(data[x]["rows"].get(k), data[y]["rows"].get(k), thr) for k in keys}
         out["pairs"].append({"pair": [x, y], "n_shared": n, "threshold": thr, "verdicts": vs})
+    # all-biobanks class (rule 4): only when three or more datasets are present and no pair shares participants
+    if len(data) >= 3:
+        if out["excluded_pairs"]:
+            out["all_biobanks"] = {"computed": False, "reason": "not_independent_pairs_present",
+                                   "excluded_pairs": [e["pair"] for e in out["excluded_pairs"]]}
+        else:
+            ids = list(data)
+            keys = sorted(k for k in set.intersection(*(data[i]["catalog"] for i in ids))
+                          if all(readable(data, i, k) for i in ids))
+            n = len(keys)
+            if n == 0:
+                out["all_biobanks"] = {"computed": True, "datasets": ids, "n_shared": 0, "threshold": None, "verdicts": {}}
+            else:
+                thr = 0.05 / n
+                out["all_biobanks"] = {"computed": True, "datasets": ids, "n_shared": n, "threshold": thr,
+                                       "verdicts": {k: all_verdict([data[i]["rows"][k] for i in ids], thr) for k in keys}}
     return out
 
 

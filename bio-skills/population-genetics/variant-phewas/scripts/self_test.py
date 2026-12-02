@@ -100,6 +100,31 @@ def main():
     for i, d in enumerate(bad):
         assert rejects(d), f"invalid input {i} was accepted"
 
+    # source_file_not_readable rows stay outside the denominator (invented keys k1 to k4)
+    nr = doc([rec("k1", 0.2, 1e-9), {"outcome_key": "k2", "status": "source_file_not_readable"},
+              {"outcome_key": "k3", "status": "source_file_not_readable"}, rec("k4", 0.1, 0.5)],
+             [rec("k1", 0.3, 1e-9), rec("k2", 0.1, 0.4), rec("k3", 0.1, 0.4), rec("k4", 0.1, 0.6)],
+             cat=("k1", "k2", "k3", "k4"))
+    pr = oc.run(nr)["pairs"][0]
+    assert pr["n_shared"] == 2 and abs(pr["threshold"] - 0.025) < 1e-15 and sorted(pr["verdicts"]) == ["k1", "k4"]
+
+    # all-biobanks class: three independent datasets, own threshold over outcomes all share
+    def ds(i, recs, cat):
+        return {"id": i, "samples": ["g" + i], "catalog": list(cat), "records": recs}
+    tri = {"schema": "variant-phewas.input.v1", "variant": {"ref": "C", "alt": "T"}, "datasets": [
+        ds("A", [rec("k1", 0.2, 1e-9), rec("k2", 0.2, 0.5)], ("k1", "k2", "k3")),
+        ds("B", [rec("k1", 0.3, 1e-9), rec("k2", 0.1, 0.4)], ("k1", "k2", "k3")),
+        ds("C", [rec("k1", 0.1, 1e-9), rec("k2", 0.1, 0.4)], ("k1", "k2"))]}
+    ab = oc.run(tri)["all_biobanks"]
+    assert ab["computed"] and ab["n_shared"] == 2 and abs(ab["threshold"] - 0.025) < 1e-15
+    assert ab["verdicts"] == {"k1": "replicates_in_all", "k2": "null_in_all"}
+    tri["datasets"][2]["records"][0] = rec("k1", -0.1, 1e-9)
+    assert oc.run(tri)["all_biobanks"]["verdicts"]["k1"] == "discordant"
+    tri["datasets"][2]["samples"] = ["gA"]
+    ab = oc.run(tri)["all_biobanks"]
+    assert ab["computed"] is False and ab["reason"] == "not_independent_pairs_present"
+    assert "all_biobanks" not in oc.run(nr)
+
     # the example file runs through the command line and gives the documented result
     ex = os.path.join(HERE, "..", "examples", "invented_records.json")
     p = subprocess.run([sys.executable, "-I", os.path.join(HERE, "orient_and_compare.py"), "--input", ex], capture_output=True, text=True)

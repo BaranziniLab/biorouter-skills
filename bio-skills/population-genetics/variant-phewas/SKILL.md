@@ -8,7 +8,7 @@ user-invocable: false
 metadata:
   version: "1.3.0"
   origin: "adapted"
-  credit: "Adapted from ClawBio by Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026; Aviv Madar; David De Lorenzo (MIT)."
+  credit: "Adapted from ClawBio by Manuel Corpas; Aviv Madar (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -90,15 +90,15 @@ Different biobanks define the same disease differently, so a join key must be ex
 ### Replication rules
 
 1. **Independence first.** Two datasets that share participants (for example a meta-analysis and one group it pools) are never compared. Declare each dataset's participant groups in advance; a pair whose groups intersect is listed as `not_independent` with the shared groups and gets no verdict. Agreement between overlapping datasets is not replication. "No overlap by design" is an assumption to state, not a measurement.
-2. **Threshold.** For a pair, `n_shared` is the number of joined outcomes that both catalogs carry with a readable file, whatever the lookup could read in this run (an outage must not loosen the threshold). Replicates means both p below 0.05 / n_shared and the same sign.
+2. **Threshold.** For a pair, `n_shared` is the number of joined outcomes that both catalogs carry with a readable file, whatever the lookup could read in this run (an outage must not loosen the threshold). A row with status `source_file_not_readable` is not counted: the helper leaves such a key out of `n_shared` for that pair, so the caller keeps the key in `catalog` and marks it with that status. Replicates means both p below 0.05 / n_shared and the same sign.
 3. **Verdicts.** replicates; same direction, significant in one only; opposite directions, significant in both (discordant); significant in one only, direction not shared; significant in both with a direction withheld; tested in both, significant in neither; and the three no-comparison verdicts (not tested in one, not read in one, low confidence in one). An outcome that one dataset of a pair does not carry has no counterpart and is not counted.
-4. **Three or more biobanks.** Report every pair and an all-biobanks class with its own threshold over the outcomes all of them share. That line is looser than the pairs' (fewer outcomes are shared by all), so say so. Never report the first pair alone as the replication view.
+4. **Three or more biobanks.** Report every pair and an all-biobanks class with its own threshold over the outcomes all of them share. That line is looser than the pairs' (fewer outcomes are shared by all), so say so. Never report the first pair alone as the replication view. The helper writes this class itself as `all_biobanks` when it is given three or more datasets and no pair of them shares participants; if any pair is `not_independent` it writes `computed: false` and names the pairs, and the class is then left to be run again over an independent subset the caller chooses and states.
 5. **Cross-ancestry pairs.** Compare sign and significance only; effect sizes are not comparable across ancestry groups because allele frequency and linkage with the causal variant differ.
 6. 5e-8 may be drawn on a figure for reference. It decides nothing here.
 
 ## The helper script
 
-`scripts/orient_and_compare.py` applies the allele rules, the status rules, the independence rule and the replication rules to records you give it. It reads one JSON file, writes JSON on standard output, makes no network call and reads nothing else. It does not fetch anything from a biobank and does not read genotypes.
+`scripts/orient_and_compare.py` applies the allele rules, the status rules, the independence rule and the replication rules to records you give it. It gives a verdict for every independent pair and, as above, the all-biobanks class (verdicts `replicates_in_all`, `discordant`, `significant_in_some_only`, `significant_in_all_direction_withheld`, `null_in_all` and the three no-comparison verdicts). It reads one JSON file, writes JSON on standard output, makes no network call and reads nothing else. It does not fetch anything from a biobank and does not read genotypes.
 
 ```bash
 python3 -I "$SKILL_DIR/scripts/orient_and_compare.py" --input "$SKILL_DIR/examples/invented_records.json"
