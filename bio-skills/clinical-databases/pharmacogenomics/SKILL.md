@@ -217,8 +217,8 @@ NUDT15 *3 is the **dominant thiopurine determinant in East Asians**; TPMT-alone 
 
 ### Other Actionable
 
-- **CYP2B6 *6** (c.516G>T + c.785A>G): efavirenz dose 600 -> 400 mg in *6/*6 (ENCORE1).
-- **CYP3A5 *3** (rs776746): non-expressers (\*3, \*6, \*7) are the *common* state in non-AFR; expressers need 1.5-2x higher tacrolimus dose.
+- **CYP2B6 *6** (c.516G>T + c.785A>G): slow-metabolizer genotypes (including *6/*6) were linked to higher efavirenz exposure in the ENCORE1 trial, which compared a reduced-dose arm with the standard arm in treatment-naive HIV patients. Report it as a trial finding and cite the current CPIC guideline; do not state a dose.
+- **CYP3A5 *3** (rs776746): non-expressers (\*3, \*6, \*7) are the *common* state in non-AFR; expressers have lower tacrolimus exposure at the same dose in published cohorts; the current CPIC guideline, not this skill, gives any dosing advice.
 - **G6PD** (CPIC 2022 Gammal 2023): X-linked; female heterozygotes have mosaic activity that single-timepoint assay misclassifies.
 
 ## Decision Tree by Scenario
