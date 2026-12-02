@@ -1,6 +1,14 @@
 // The eleven components that W63 merges or moves keep their rows and names, and each old folder holds only the
 // redirect stub the app reads (J-P06): a saved choice under the old name then carries to the replacement. The checks
 // run once catalog.json carries the W63 rows.
+//
+// How a per-chat override naming an old component resolves is the app's job (J-P06, PR #571, merged as a1d4eafcb):
+// crates/biorouter/src/agents/skill_redirects.rs reads each stub's `name` and `metadata.status`, and the tests
+// a_stub_row_reports_its_replacement_and_the_choice_it_carries and
+// a_chats_removal_of_a_superseded_component_switches_its_replacement_off in skill_catalog.rs prove the redirect from a
+// write_stub fixture of exactly the shape stubFiles writes. The test 'every stub resolves as the app resolves it'
+// below restates the app's reading (stub_status_in_frontmatter, valid_target, one hop to an active member found by
+// name or folder) against the real stubs, so a stub that the app would not follow fails here.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,6 +36,33 @@ test('every old component keeps its row, names its replacement and holds only it
     const { raw } = splitFrontmatter(fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8'));
     assert.match(raw, new RegExp(`^name: ${m.old_name}$`, 'm'));
     assert.match(raw, new RegExp(`^ {2}status: "superseded_by:${m.target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"$`, 'm'));
+  }
+});
+
+test('every stub resolves as the app resolves it', opts, () => {
+  // skill_redirects.rs: the status is read from the front matter, the target must match the catalog id grammar
+  // (word characters, '-', '/', ':', '.', at most 200 long), and a <bundle>/<part> target names a member of the
+  // installed bundle by its name or its folder. A stub whose target is another stub would be a chain; the app follows
+  // eight hops, but the catalog keeps one.
+  const grammar = /^[A-Za-z0-9_\-/:.]{1,200}$/;
+  for (const m of map.moves) {
+    const bundle = byId.get(m.old_bundle);
+    const { raw, body } = splitFrontmatter(fs.readFileSync(path.join(root, bundle.path, m.old_folder, 'SKILL.md'), 'utf8'));
+    const status = /^ {2}status: "([^"]+)"$/m.exec(raw)?.[1];
+    assert.ok(status?.startsWith('superseded_by:'), `${m.old_name} has a superseded_by status`);
+    const target = status.slice('superseded_by:'.length).trim();
+    assert.match(target, grammar, `${m.old_name}: the app accepts the target`);
+    if (!target.includes('/')) {
+      assert.equal(byId.get(target)?.status, 'active', `${target} is a live skill, so the redirect is one hop`);
+    } else {
+      const [tb, part] = target.split('/');
+      const home = byId.get(tb);
+      assert.ok(home, `${target}: the bundle is in the catalog`);
+      const member = Object.entries(home.components ?? {}).find(([folder, c]) => c.name === part || folder === part);
+      assert.ok(member, `${target}: the bundle holds a member of that name or folder`);
+      assert.equal(member[1].status, 'active', `${target} is live, so the redirect is one hop`);
+    }
+    assert.ok(body.includes(`\`${target}\``), `${m.old_name}: the stub text names ${target}`);
   }
 });
 

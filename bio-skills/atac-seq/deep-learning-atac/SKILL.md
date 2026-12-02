@@ -6,6 +6,9 @@ user-invocable: true
 metadata:
   version: "1.2.0"
   status: "superseded_by:chip-seq/chipseq-chip-deep-learning"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # atac-seq-deep-learning-atac has moved

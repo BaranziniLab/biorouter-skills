@@ -6,6 +6,9 @@ user-invocable: true
 metadata:
   version: "1.2.0"
   status: "superseded_by:epitranscriptomics/epitranscriptomics-m6a-clip"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # clip-seq-m6a-clip has moved

@@ -9,6 +9,9 @@ metadata:
   version: "1.2.0"
   upstream: "marimo-team/skills@d5783f1"
   upstream_path: "skills/jupyter-to-marimo"
+  origin: "third-party"
+  credit: "From marimo-team/skills by marimo (Apache-2.0), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Converting Jupyter Notebooks to Marimo

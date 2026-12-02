@@ -6,6 +6,9 @@ user-invocable: true
 metadata:
   version: "1.2.0"
   status: "superseded_by:expression-matrix/expression-matrix-normalization"
+  origin: "third-party"
+  credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # rna-quantification-count-matrix-qc has moved

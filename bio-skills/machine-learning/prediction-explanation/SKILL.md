@@ -8,6 +8,9 @@ user-invocable: false
 metadata:
   version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "adapted"
+  credit: "Adapted from bioSkills by GPTomics (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility

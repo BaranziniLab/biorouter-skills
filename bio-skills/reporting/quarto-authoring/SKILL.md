@@ -9,6 +9,9 @@ metadata:
   version: "1.2.0"
   upstream: "posit-dev/skills@9519594"
   upstream_path: "quarto/quarto-authoring"
+  origin: "third-party"
+  credit: "From posit-dev/skills by Posit PBC (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Quarto Authoring
