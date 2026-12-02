@@ -6,10 +6,12 @@ tool_type: python
 primary_tool: Jupyter
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "openai/skills@49f948f"
   upstream_path: "skills/.curated/jupyter-notebook"
-  upstream_licence: "Apache-2.0"
+  origin: "third-party"
+  credit: "From openai/skills by OpenAI (Apache-2.0), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 

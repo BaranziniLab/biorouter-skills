@@ -1,13 +1,15 @@
 ---
 name: database-access-open-literature-discovery
 description: Discover and verify scholarly literature through PubMed, Crossref, OpenAlex, Semantic Scholar, arXiv, bioRxiv/medRxiv, Unpaywall, and DOI/PMID identifiers while avoiding fabricated references and stale claims.
-license: Apache-2.0 AND MIT
+license: Apache-2.0
 tool_type: mixed
 primary_tool: openalex
 user-invocable: false
 metadata:
-  version: "1.1.0"
-  source: "Biorouter original"
+  version: "1.1.1"
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Open Literature Discovery

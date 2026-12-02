@@ -6,8 +6,11 @@ tool_type: cli
 primary_tool: nf-core
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "adapted"
+  credit: "Adapted from bioSkills by GPTomics (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility

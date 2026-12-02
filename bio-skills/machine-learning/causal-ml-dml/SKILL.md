@@ -1,13 +1,15 @@
 ---
 name: machine-learning-causal-ml-dml
 description: Estimate causal effects with double machine learning, orthogonal scores, cross-fitting, CATE/meta-learners, and uplift-style models while guarding against leakage and prediction-only claims. Use when the user wants machine learning for treatment effects rather than ordinary prediction.
-license: Apache-2.0 AND MIT
+license: Apache-2.0
 tool_type: python
 primary_tool: econml
 user-invocable: false
 metadata:
-  version: "1.1.0"
-  source: "Biorouter original"
+  version: "1.1.1"
+  origin: "in-house"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Causal ML and Double Machine Learning

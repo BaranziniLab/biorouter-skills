@@ -6,10 +6,12 @@ tool_type: r
 primary_tool: targets
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   upstream: "jsperger/llm-r-skills@7a10126"
   upstream_path: "skills/targets-pipelines"
-  upstream_licence: "MIT"
+  origin: "third-party"
+  credit: "From llm-r-skills by John Sperger (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Complex targets Pipelines
