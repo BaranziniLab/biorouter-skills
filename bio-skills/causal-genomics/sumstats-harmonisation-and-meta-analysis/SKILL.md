@@ -8,7 +8,7 @@ user-invocable: false
 metadata:
   version: "1.3.0"
   origin: "ideas-derived"
-  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from ClawBio (Manuel Corpas; AlsammanAlsamman)."
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from ClawBio (Manuel Corpas)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 

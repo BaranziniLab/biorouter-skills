@@ -7,6 +7,9 @@ primary_tool: chembl_webresource_client
 user-invocable: false
 metadata:
   version: "1.2.0"
+  origin: "ideas-derived"
+  credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from research-superpower (Kurt Thorn) and Scientific Agent Skills (Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner, K-Dense Inc.)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Bioactivity data curation
@@ -71,4 +74,4 @@ Ask for one bounded set at a time: `activities --document CHEMBL...`, `--target 
 - `qsar-modeling` for the model and its validation; `similarity-searching` and `scaffold-analysis` for series and splits.
 - `database-access-ontology-term-resolution` when target or assay names must be mapped to identifiers.
 
-Method ideas: the paper-to-ChEMBL check follows the kthorn `checking-chembl` skill (MIT), whose DOI-only statement is corrected here; the dataset notes follow the K-Dense `pytdc` skill (MIT). No text or code was taken.
+Method ideas: the paper-to-ChEMBL check follows the `checking-chembl` skill by Kurt Thorn (MIT), whose DOI-only statement is corrected here; the dataset notes follow the K-Dense `pytdc` skill (MIT). No text or code was taken.
