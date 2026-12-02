@@ -1,0 +1,4 @@
+[
+  {"name": "a pre-registered, exact, fixed-family script with caveats", "script": "good_experiment.py", "results": "good_results.json", "expect": []},
+  {"name": "no pre-registration, sampled shifts, m = len(tests), no caveats, impossible p, raw text", "script": "bad_experiment.py", "results": "bad_results.json", "expect": ["L1", "L2", "L3", "L3b", "L4", "L6", "L7"]}
+]

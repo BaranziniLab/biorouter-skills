@@ -11,6 +11,11 @@ removed, and its relative paths were rewritten to start at the skill root. Other
 files were copied unchanged unless a line below says otherwise. Files listed as
 excluded were not copied.
 
+Version 1.2.0 added the guides and scripts named in the entries under "Version 1.2.0
+additions" at the end of this file. They are adapted from the sources named there and
+rewritten for Biorouter; the reporting guide and the two scripts under scripts/n_of_1/
+stay closest to their sources, and each says what changed in its own header.
+
 - references/statistical-analysis.md and references/statistical-analysis/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/statistical-analysis
   Licence: MIT
@@ -305,3 +310,360 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+============================================================
+Version 1.2.0 additions
+============================================================
+------------------------------------------------------------------------------
+synthetic-sciences/openscience
+Source: https://github.com/synthetic-sciences/openscience (backend/cli/skills/core/statistical-conventions)
+Commit: fea7c5e8c5b710069a765cb07fbfea844440fb6b
+Licence: Apache-2.0 (the repository; the skill's own front matter says MIT)
+Copyright: Copyright 2026 InkVell Inc. (Synthetic Sciences)
+Changes: references/reporting-conventions.md is edited and reordered, and many passages stay close to the source. Facts nobody supplied became placeholders, set-level pathway readings were made conditional on the person's agreement and local execution, the rule on overlapping error bars was added, and the guidance on quantities a model constrains was kept in shortened form. No code or file was copied unchanged.
+NOTICE file of synthetic-sciences/openscience, as it reads at commit fea7c5e (only its first lines, the copyright and the product line, concern the material taken; the third-party components it lists after them are not used by the statistical-conventions skill):
+
+OpenScience
+Copyright 2026 Synthetic Sciences
+
+This product includes software developed at Synthetic Sciences.
+Licensed under the Apache License, Version 2.0.
+
+It bundles or accesses the following third-party software and services.
+
+--------------------------------------------------------------------------------
+OpenCode
+https://github.com/anomalyco/opencode · https://opencode.ai
+
+OpenScience is inspired by OpenCode and its work toward excellent open-source
+agents. OpenScience applies that inspiration to making strong, open-source
+scientific agents available to everyone.
+
+MIT License
+
+Copyright (c) 2025 opencode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------------
+oh-my-pi (Claude Code and Codex conversation import)
+https://github.com/can1357/oh-my-pi
+
+The readers in backend/cli/src/session/foreign/ adapt the parsing approach of
+oh-my-pi's claude-session-store.ts and codex-session-store.ts.
+
+MIT License
+
+Copyright (c) 2025 Mario Zechner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------------
+Scientific Agent Skills (bundled scientific skills under backend/cli/skills/)
+https://github.com/K-Dense-AI/scientific-agent-skills
+Copyright (c) 2025 K-Dense Inc.
+Licensed under the MIT License. See https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/LICENSE.md.
+
+166 of the bundled skills (biology, chemistry, databases, coding, data
+engineering, physics, quantum, research, visualization and writing) are
+derived from this collection, including skills taken from its earlier
+scientific-skills/, scientific-databases/ and scientific-packages/ layout.
+backend/cli/skills/ATTRIBUTION.md lists every one with its upstream path, and
+each skill's frontmatter records the same under metadata.upstream. The
+collection is described in Kassis, Agarwal, He, Patel and Brueckner,
+"Scientific Agent Skills: A Library of Procedural Knowledge for Research
+Agents", arXiv:2609.00065 (2026); cite it when these skills contribute to
+published work.
+--------------------------------------------------------------------------------
+Claude Scientific Writer (bundled skills under backend/cli/skills/)
+https://github.com/K-Dense-AI/claude-scientific-writer
+Copyright (c) 2025-2026 K-Dense Inc.
+Licensed under the MIT License.
+
+The posters, slides, infographics and research-grants skills, and the style
+references, review checklists and schematic scripts inside the core
+paper-writing, ml-paper-writing, peer-review, hypotheses, literature-review,
+schematics, citations, sources and brainstorming skills are derived from this
+collection. See backend/cli/skills/ATTRIBUTION.md.
+--------------------------------------------------------------------------------
+AI Research Skills (bundled ML skills under backend/cli/skills/)
+https://github.com/Orchestra-Research/AI-Research-SKILLs
+Copyright (c) 2025 Claude AI Research Skills Contributors (Orchestra Research)
+Licensed under the MIT License.
+
+79 of the bundled skills (ml-training, ml-inference, llm-tools, cloud-compute
+and related coding skills) are derived from this collection. See
+backend/cli/skills/ATTRIBUTION.md.
+--------------------------------------------------------------------------------
+Hugging Face skills (bundled hugging-face-* skills under backend/cli/skills/)
+https://github.com/huggingface/skills
+Copyright Hugging Face.
+Licensed under the Apache License, Version 2.0.
+--------------------------------------------------------------------------------
+Anthropic document skills (backend/cli/skills/document-parsing/{docx,pdf,pptx,xlsx})
+https://github.com/anthropics/skills
+© 2025 Anthropic, PBC. All rights reserved.
+Used under Anthropic's terms; each skill directory keeps Anthropic's LICENSE.txt.
+Vendored through the K-Dense collections, which track the Anthropic originals.
+--------------------------------------------------------------------------------
+NVIDIA BioNeMo Agent Toolkit (backend/cli/skills/biology/protein-binder-design)
+https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit
+Copyright NVIDIA Corporation.
+Skills and documentation licensed under CC-BY-4.0; code under the Apache
+License, Version 2.0; the models the workflow calls carry their own terms.
+Pinned source revision: 0e67a612e4045f007e38fa77adc8f3ebfc5616b6.
+--------------------------------------------------------------------------------
+pacsomatic (backend/cli/skills/biology/pacsomatic)
+Copyright (c) 2026 Beifang Niu
+Licensed under the MIT License. See the skill's LICENSE.
+--------------------------------------------------------------------------------
+markitdown (bundled skill: backend/cli/skills/data-engineering/markitdown)
+https://github.com/microsoft/markitdown
+Copyright (c) Microsoft Corporation.
+Licensed under the MIT License. See the skill's LICENSE.txt.
+--------------------------------------------------------------------------------
+conducting-scientific-research and scientific-problem-selection bundled skills
+https://github.com/Shoko-official/Claude-Science-System-Prompts
+Copyright 2026 Shoko-official contributors.
+Licensed under the Apache License, Version 2.0.
+Pinned source revision: a55a1709d36534d42462b51f61f9859bf4ab23b6.
+--------------------------------------------------------------------------------
+Iconoir icons (bundled in frontend/ui/src/components/iconoir-registry.ts)
+https://github.com/iconoir-icons/iconoir
+
+MIT License
+
+Copyright (c) 2021 Luca Burgio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------------
+
+Third-party scientific data sources
+-----------------------------------
+The scientific database connectors under backend/cli/src/science/connectors/
+access third-party public web APIs (including, among others, UniProt, RCSB PDB,
+PDBe, AlphaFold DB, InterPro, Ensembl, NCBI E-utilities, ClinVar, gnomAD, UCSC,
+ChEMBL, PubChem, ChEBI, Reactome, KEGG, STRING, IntAct, WikiPathways,
+Open Targets, GEO, ArrayExpress, GTEx, the Human Protein Atlas, Europe PMC,
+Crossref, OpenAlex, Semantic Scholar, arXiv, and bioRxiv). OpenScience does not
+redistribute the data served by these APIs. Each source is governed by its own
+terms of use and licensing; users are responsible for complying with the terms
+of any data source they query.
+
+Client-side rendering libraries (Mol*, igv.js, RDKit.js, KaTeX, pdf.js, 3Dmol.js)
+are dependencies declared in package.json and retain their own licenses. The CLI
+binary bundles unpdf (MIT) and the build of pdf.js (Apache-2.0) it ships, for PDF
+text extraction; both retain their own licenses.
+
+Fonts
+-----
+Computer Modern Unicode (CMU Concrete; frontend/landing/public/fonts,
+frontend/workspace/public/fonts/cmc, frontend/docs/public/fonts/cmc) and Inter
+(frontend/landing/public/fonts) are bundled under the SIL Open Font License 1.1;
+the OFL text sits next to each font.
+
+--------------------------------------------------------------------------------
+CookieConsent 3.3.0 by Orest Bida (website only)
+https://github.com/orestbida/cookieconsent
+MIT License. The full license is in frontend/landing/public/growth/vendor/LICENSE-cookieconsent.
+
+The Apache License 2.0, whose full text is printed above under "Apache License 2.0 (applies to: pymc)", applies to this material in the same words.
+
+------------------------------------------------------------------------------
+statsclaw/statsclaw
+Source: https://github.com/statsclaw/statsclaw (skills/simulation-study/SKILL.md)
+Commit: 3de2edfdb763a6549701d04ed7f97c1df0ea8822
+Licence: MIT
+Copyright: Copyright (c) 2026 Tianzhu Qin and Yiqing Xu
+Changes: references/simulation-studies-ademp.md takes the shape of the simulation specification (data-generating process, scenario grid, performance measures, acceptance criteria, seed strategy) and the honest-reporting rules, rewritten around the ADEMP structure. The agent pipeline, the trigger phrases and the three-pipeline orchestration were not taken. The per-scenario seed rule and the fixed acceptance bands were replaced.
+
+MIT License
+
+Copyright (c) 2026 Tianzhu Qin and Yiqing Xu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Data-Wise/claude-plugins
+Source: https://github.com/Data-Wise/claude-plugins (statistical-research/skills/implementation/simulation-architect/SKILL.md)
+Commit: f0c8935b994f0ee2cb7be385a838d17b28a55337
+Licence: MIT
+Copyright: Copyright (c) 2025 Data-Wise
+Changes: references/simulation-studies-ademp.md takes the ADEMP table and reporting checklist, the performance-measure list and the results presentation advice, rewritten. The replication table, the root-mean-squared-error standard error and the seeding templates were wrong and were replaced; the mediation data-generating code and the R templates were not taken.
+
+MIT License
+
+Copyright (c) 2025 Data-Wise
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Learning-Bayesian-Statistics/baygent-skills
+Source: https://github.com/Learning-Bayesian-Statistics/baygent-skills (bayesian-workflow/)
+Commit: 18ab0de9b63b5bb03caa96146235e8f1534d45d4
+Licence: MIT
+Copyright: Copyright (c) 2026 Learning Bayesian Statistics
+Changes: references/bayesian-workflow-guardrails.md rewrites the power-scaling sensitivity, LOO-PIT calibration, R2-D2 and regularised horseshoe priors, the nutpie log-likelihood warning, the identifiability check, the seeding habits and the plain-language report guidance, with an R route beside the Python one. Three prior recipes were corrected after numerical checks. The scripts, the evaluation outputs and the PyMC environment files were not taken.
+
+MIT License
+
+Copyright (c) 2026 Learning Bayesian Statistics
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+K-Dense-AI/k-dense-byok
+Source: https://github.com/K-Dense-AI/k-dense-byok (server/src/agent/subagents.ts, the statistical-reviewer persona and the reviewer contract)
+Commit: 6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0
+Licence: MIT
+Copyright: Copyright (c) 2026 K-Dense
+Changes: references/reviewing-an-analysis.md turns the persona prompt into a review procedure with an explicit critique order, a three-way verdict and a finding format for a person or a Biorouter subagent. The agent files, the verifier routing and the sandbox runtime were not taken.
+Attribution requested by the authors: Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074.
+
+MIT License
+
+Copyright (c) 2026 K-Dense
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+glebis/claude-skills
+Source: https://github.com/glebis/claude-skills (rigorous-experiments/)
+Commit: 6ad40256007c8085389440616fb3bfdc63cdbe61
+Licence: MIT
+Copyright: Copyright (c) 2025-2026 Gleb Kalinin
+Changes: references/n-of-1-time-series.md rewrites the method and its references. scripts/n_of_1/perm_stats.py and scripts/n_of_1/lint_experiment.py are adapted from scripts/perm_stats.py and evals/run_evals.py: guards became parameters, Benjamini-Yekutieli and an AR(1) prewhitened correlation were added, the linter reads the syntax tree instead of matching text, and two checks were added. explorer.py, triage.py, dist.zip and the author's personal data tie-ins were not taken.
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
