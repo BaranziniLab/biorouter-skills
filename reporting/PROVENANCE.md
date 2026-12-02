@@ -64,7 +64,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `reporting/reporting-jupyter-batch-reports`. Source path: `GPTomics/bioSkills:reporting/jupyter-reports`.
+Licence: Apache-2.0. Status: merged into `reporting/reporting-jupyter-batch-reports`. Source path: `GPTomics/bioSkills:reporting/jupyter-reports`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -120,7 +120,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `reporting/reporting-quarto-authoring`. Source path: `GPTomics/bioSkills:reporting/quarto-reports`.
+Licence: Apache-2.0. Status: merged into `reporting/reporting-quarto-authoring`. Source path: `GPTomics/bioSkills:reporting/quarto-reports`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

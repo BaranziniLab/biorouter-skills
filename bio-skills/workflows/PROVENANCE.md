@@ -24,7 +24,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `atac-seq/atac-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/atacseq-pipeline`.
+Licence: Apache-2.0. Status: merged into `atac-seq/atac-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/atacseq-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -34,7 +34,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `machine-learning/machine-learning-pipeline`. Source path: `GPTomics/bioSkills:workflows/biomarker-pipeline`.
+Licence: Apache-2.0. Status: merged into `machine-learning/machine-learning-pipeline`. Source path: `GPTomics/bioSkills:workflows/biomarker-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -44,7 +44,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `causal-genomics/causal-genomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/causal-genomics-pipeline`.
+Licence: Apache-2.0. Status: merged into `causal-genomics/causal-genomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/causal-genomics-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -54,7 +54,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `chip-seq/chip-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/chipseq-pipeline`.
+Licence: Apache-2.0. Status: merged into `chip-seq/chip-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/chipseq-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -64,7 +64,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `clinical-biostatistics/clinical-biostatistics-pipeline`. Source path: `GPTomics/bioSkills:workflows/clinical-trial-pipeline`.
+Licence: Apache-2.0. Status: merged into `clinical-biostatistics/clinical-biostatistics-pipeline`. Source path: `GPTomics/bioSkills:workflows/clinical-trial-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -74,7 +74,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `clip-seq/clip-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/clip-pipeline`.
+Licence: Apache-2.0. Status: merged into `clip-seq/clip-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/clip-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -84,7 +84,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `copy-number/copy-number-pipeline`. Source path: `GPTomics/bioSkills:workflows/cnv-pipeline`.
+Licence: Apache-2.0. Status: merged into `copy-number/copy-number-pipeline`. Source path: `GPTomics/bioSkills:workflows/cnv-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -94,7 +94,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `genome-engineering/genome-engineering-pipeline`. Source path: `GPTomics/bioSkills:workflows/crispr-editing-pipeline`.
+Licence: Apache-2.0. Status: merged into `genome-engineering/genome-engineering-pipeline`. Source path: `GPTomics/bioSkills:workflows/crispr-editing-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -104,7 +104,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `crispr-screens/crispr-screens-pipeline`. Source path: `GPTomics/bioSkills:workflows/crispr-screen-pipeline`.
+Licence: Apache-2.0. Status: merged into `crispr-screens/crispr-screens-pipeline`. Source path: `GPTomics/bioSkills:workflows/crispr-screen-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -114,7 +114,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `flow-cytometry/flow-cytometry-pipeline`. Source path: `GPTomics/bioSkills:workflows/cytometry-pipeline`.
+Licence: Apache-2.0. Status: merged into `flow-cytometry/flow-cytometry-pipeline`. Source path: `GPTomics/bioSkills:workflows/cytometry-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -124,7 +124,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `ecological-genomics/ecological-genomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/edna-pipeline`.
+Licence: Apache-2.0. Status: merged into `ecological-genomics/ecological-genomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/edna-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -134,7 +134,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `pathway-analysis/pathway-analysis-pipeline`. Source path: `GPTomics/bioSkills:workflows/expression-to-pathways`.
+Licence: Apache-2.0. Status: merged into `pathway-analysis/pathway-analysis-pipeline`. Source path: `GPTomics/bioSkills:workflows/expression-to-pathways`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -144,7 +144,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `variant-calling/variant-calling-pipeline`. Source path: `GPTomics/bioSkills:workflows/fastq-to-variants`.
+Licence: Apache-2.0. Status: merged into `variant-calling/variant-calling-pipeline`. Source path: `GPTomics/bioSkills:workflows/fastq-to-variants`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -194,7 +194,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `hi-c-analysis/hi-c-analysis-pipeline`. Source path: `GPTomics/bioSkills:workflows/hic-pipeline`.
+Licence: Apache-2.0. Status: merged into `hi-c-analysis/hi-c-analysis-pipeline`. Source path: `GPTomics/bioSkills:workflows/hic-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -204,7 +204,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `imaging-mass-cytometry/imaging-mass-cytometry-pipeline`. Source path: `GPTomics/bioSkills:workflows/imc-pipeline`.
+Licence: Apache-2.0. Status: merged into `imaging-mass-cytometry/imaging-mass-cytometry-pipeline`. Source path: `GPTomics/bioSkills:workflows/imc-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -214,7 +214,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `liquid-biopsy/liquid-biopsy-cfdna-pipeline`. Source path: `GPTomics/bioSkills:workflows/liquid-biopsy-pipeline`.
+Licence: Apache-2.0. Status: merged into `liquid-biopsy/liquid-biopsy-cfdna-pipeline`. Source path: `GPTomics/bioSkills:workflows/liquid-biopsy-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -224,7 +224,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `long-read-sequencing/long-read-sequencing-pipeline`. Source path: `GPTomics/bioSkills:workflows/longread-sv-pipeline`.
+Licence: Apache-2.0. Status: merged into `long-read-sequencing/long-read-sequencing-pipeline`. Source path: `GPTomics/bioSkills:workflows/longread-sv-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -234,7 +234,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `epitranscriptomics/epitranscriptomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/merip-pipeline`.
+Licence: Apache-2.0. Status: merged into `epitranscriptomics/epitranscriptomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/merip-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -244,7 +244,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `systems-biology/systems-biology-pipeline`. Source path: `GPTomics/bioSkills:workflows/metabolic-modeling-pipeline`.
+Licence: Apache-2.0. Status: merged into `systems-biology/systems-biology-pipeline`. Source path: `GPTomics/bioSkills:workflows/metabolic-modeling-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -254,7 +254,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `metabolomics/metabolomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/metabolomics-pipeline`.
+Licence: Apache-2.0. Status: merged into `metabolomics/metabolomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/metabolomics-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -264,7 +264,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `metagenomics/metagenomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/metagenomics-pipeline`.
+Licence: Apache-2.0. Status: merged into `metagenomics/metagenomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/metagenomics-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -274,7 +274,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `methylation-analysis/methylation-analysis-pipeline`. Source path: `GPTomics/bioSkills:workflows/methylation-pipeline`.
+Licence: Apache-2.0. Status: merged into `methylation-analysis/methylation-analysis-pipeline`. Source path: `GPTomics/bioSkills:workflows/methylation-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -284,7 +284,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `microbiome/microbiome-pipeline`. Source path: `GPTomics/bioSkills:workflows/microbiome-pipeline`.
+Licence: Apache-2.0. Status: merged into `microbiome/microbiome-pipeline`. Source path: `GPTomics/bioSkills:workflows/microbiome-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -294,7 +294,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `multi-omics-integration/multi-omics-integration-pipeline`. Source path: `GPTomics/bioSkills:workflows/multi-omics-pipeline`.
+Licence: Apache-2.0. Status: merged into `multi-omics-integration/multi-omics-integration-pipeline`. Source path: `GPTomics/bioSkills:workflows/multi-omics-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -324,7 +324,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `epidemiological-genomics/epidemiological-genomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/outbreak-pipeline`.
+Licence: Apache-2.0. Status: merged into `epidemiological-genomics/epidemiological-genomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/outbreak-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -334,7 +334,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `proteomics/proteomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/proteomics-pipeline`.
+Licence: Apache-2.0. Status: merged into `proteomics/proteomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/proteomics-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -344,7 +344,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `ribo-seq/ribo-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/riboseq-pipeline`.
+Licence: Apache-2.0. Status: merged into `ribo-seq/ribo-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/riboseq-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -354,7 +354,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `differential-expression/differential-expression-pipeline`. Source path: `GPTomics/bioSkills:workflows/rnaseq-to-de`.
+Licence: Apache-2.0. Status: merged into `differential-expression/differential-expression-pipeline`. Source path: `GPTomics/bioSkills:workflows/rnaseq-to-de`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -364,7 +364,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `single-cell/single-cell-pipeline`. Source path: `GPTomics/bioSkills:workflows/scrnaseq-pipeline`.
+Licence: Apache-2.0. Status: merged into `single-cell/single-cell-pipeline`. Source path: `GPTomics/bioSkills:workflows/scrnaseq-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -374,7 +374,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `small-rna-seq/small-rna-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/smrna-pipeline`.
+Licence: Apache-2.0. Status: merged into `small-rna-seq/small-rna-seq-pipeline`. Source path: `GPTomics/bioSkills:workflows/smrna-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -394,7 +394,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `spatial-transcriptomics/spatial-transcriptomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/spatial-pipeline`.
+Licence: Apache-2.0. Status: merged into `spatial-transcriptomics/spatial-transcriptomics-pipeline`. Source path: `GPTomics/bioSkills:workflows/spatial-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -404,7 +404,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `alternative-splicing/alternative-splicing-pipeline`. Source path: `GPTomics/bioSkills:workflows/splicing-pipeline`.
+Licence: Apache-2.0. Status: merged into `alternative-splicing/alternative-splicing-pipeline`. Source path: `GPTomics/bioSkills:workflows/splicing-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -414,7 +414,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `tcr-bcr-analysis/tcr-bcr-analysis-pipeline`. Source path: `GPTomics/bioSkills:workflows/tcr-pipeline`.
+Licence: Apache-2.0. Status: merged into `tcr-bcr-analysis/tcr-bcr-analysis-pipeline`. Source path: `GPTomics/bioSkills:workflows/tcr-pipeline`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

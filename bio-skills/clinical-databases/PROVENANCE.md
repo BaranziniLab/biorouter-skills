@@ -68,7 +68,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `immunoinformatics/immunoinformatics-hla-typing`. Source path: `GPTomics/bioSkills:clinical-databases/hla-typing`.
+Licence: Apache-2.0. Status: merged into `immunoinformatics/immunoinformatics-hla-typing`. Source path: `GPTomics/bioSkills:clinical-databases/hla-typing`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -78,7 +78,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `cancer-genomics/cancer-genomics-msi-detection`. Source path: `GPTomics/bioSkills:clinical-databases/msi-detection`.
+Licence: Apache-2.0. Status: merged into `cancer-genomics/cancer-genomics-msi-detection`. Source path: `GPTomics/bioSkills:clinical-databases/msi-detection`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -108,7 +108,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `population-genetics/population-genetics-polygenic-risk`. Source path: `GPTomics/bioSkills:clinical-databases/polygenic-risk`.
+Licence: Apache-2.0. Status: merged into `population-genetics/population-genetics-polygenic-risk`. Source path: `GPTomics/bioSkills:clinical-databases/polygenic-risk`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -118,7 +118,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `cancer-genomics/cancer-genomics-somatic-signatures`. Source path: `GPTomics/bioSkills:clinical-databases/somatic-signatures`.
+Licence: Apache-2.0. Status: merged into `cancer-genomics/cancer-genomics-somatic-signatures`. Source path: `GPTomics/bioSkills:clinical-databases/somatic-signatures`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -128,7 +128,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `cancer-genomics/cancer-genomics-tumor-mutational-burden`. Source path: `GPTomics/bioSkills:clinical-databases/tumor-mutational-burden`.
+Licence: Apache-2.0. Status: merged into `cancer-genomics/cancer-genomics-tumor-mutational-burden`. Source path: `GPTomics/bioSkills:clinical-databases/tumor-mutational-burden`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

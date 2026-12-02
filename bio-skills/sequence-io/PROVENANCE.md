@@ -24,7 +24,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-io/sequence-io-batch-processing`. Source path: `GPTomics/bioSkills:sequence-io/batch-processing`.
+Licence: Apache-2.0. Status: merged into `sequence-io/sequence-io-batch-processing`. Source path: `GPTomics/bioSkills:sequence-io/batch-processing`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -34,7 +34,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-io/sequence-io-compressed-files`. Source path: `GPTomics/bioSkills:sequence-io/compressed-files`.
+Licence: Apache-2.0. Status: merged into `sequence-io/sequence-io-compressed-files`. Source path: `GPTomics/bioSkills:sequence-io/compressed-files`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -44,7 +44,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-io/sequence-io-fastq-quality`. Source path: `GPTomics/bioSkills:sequence-io/fastq-quality`.
+Licence: Apache-2.0. Status: merged into `sequence-io/sequence-io-fastq-quality`. Source path: `GPTomics/bioSkills:sequence-io/fastq-quality`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -54,7 +54,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-io/sequence-io-filter-sequences`. Source path: `GPTomics/bioSkills:sequence-io/filter-sequences`.
+Licence: Apache-2.0. Status: merged into `sequence-io/sequence-io-filter-sequences`. Source path: `GPTomics/bioSkills:sequence-io/filter-sequences`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -64,7 +64,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-io/sequence-io-format-conversion`. Source path: `GPTomics/bioSkills:sequence-io/format-conversion`.
+Licence: Apache-2.0. Status: merged into `sequence-io/sequence-io-format-conversion`. Source path: `GPTomics/bioSkills:sequence-io/format-conversion`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -74,7 +74,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-io/sequence-io-paired-end-fastq`. Source path: `GPTomics/bioSkills:sequence-io/paired-end-fastq`.
+Licence: Apache-2.0. Status: merged into `sequence-io/sequence-io-paired-end-fastq`. Source path: `GPTomics/bioSkills:sequence-io/paired-end-fastq`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -84,7 +84,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-io/sequence-io-read-sequences`. Source path: `GPTomics/bioSkills:sequence-io/read-sequences`.
+Licence: Apache-2.0. Status: merged into `sequence-io/sequence-io-read-sequences`. Source path: `GPTomics/bioSkills:sequence-io/read-sequences`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -94,7 +94,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-io/sequence-io-sequence-statistics`. Source path: `GPTomics/bioSkills:sequence-io/sequence-statistics`.
+Licence: Apache-2.0. Status: merged into `sequence-io/sequence-io-sequence-statistics`. Source path: `GPTomics/bioSkills:sequence-io/sequence-statistics`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -104,7 +104,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-io/sequence-io-write-sequences`. Source path: `GPTomics/bioSkills:sequence-io/write-sequences`.
+Licence: Apache-2.0. Status: merged into `sequence-io/sequence-io-write-sequences`. Source path: `GPTomics/bioSkills:sequence-io/write-sequences`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

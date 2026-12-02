@@ -115,7 +115,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `imaging-mass-cytometry/imaging-mass-cytometry-spatial-proteomics`. Source path: `GPTomics/bioSkills:spatial-transcriptomics/spatial-proteomics`.
+Licence: Apache-2.0. Status: merged into `imaging-mass-cytometry/imaging-mass-cytometry-spatial-proteomics`. Source path: `GPTomics/bioSkills:spatial-transcriptomics/spatial-proteomics`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

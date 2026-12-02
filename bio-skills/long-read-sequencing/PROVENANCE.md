@@ -25,7 +25,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `long-read-sequencing/long-read-sequencing-basecalling`. Source path: `GPTomics/bioSkills:long-read-sequencing/basecalling`.
+Licence: Apache-2.0. Status: merged into `long-read-sequencing/long-read-sequencing-basecalling`. Source path: `GPTomics/bioSkills:long-read-sequencing/basecalling`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 

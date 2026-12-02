@@ -24,7 +24,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-manipulation/sequence-manipulation-codon-usage`. Source path: `GPTomics/bioSkills:sequence-manipulation/codon-usage`.
+Licence: Apache-2.0. Status: merged into `sequence-manipulation/sequence-manipulation-codon-usage`. Source path: `GPTomics/bioSkills:sequence-manipulation/codon-usage`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -34,7 +34,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-manipulation/sequence-manipulation-motif-search`. Source path: `GPTomics/bioSkills:sequence-manipulation/motif-search`.
+Licence: Apache-2.0. Status: merged into `sequence-manipulation/sequence-manipulation-motif-search`. Source path: `GPTomics/bioSkills:sequence-manipulation/motif-search`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -44,7 +44,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-manipulation/sequence-manipulation-reverse-complement`. Source path: `GPTomics/bioSkills:sequence-manipulation/reverse-complement`.
+Licence: Apache-2.0. Status: merged into `sequence-manipulation/sequence-manipulation-reverse-complement`. Source path: `GPTomics/bioSkills:sequence-manipulation/reverse-complement`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -54,7 +54,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-manipulation/sequence-manipulation-seq-objects`. Source path: `GPTomics/bioSkills:sequence-manipulation/seq-objects`.
+Licence: Apache-2.0. Status: merged into `sequence-manipulation/sequence-manipulation-seq-objects`. Source path: `GPTomics/bioSkills:sequence-manipulation/seq-objects`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -64,7 +64,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-manipulation/sequence-manipulation-sequence-properties`. Source path: `GPTomics/bioSkills:sequence-manipulation/sequence-properties`.
+Licence: Apache-2.0. Status: merged into `sequence-manipulation/sequence-manipulation-sequence-properties`. Source path: `GPTomics/bioSkills:sequence-manipulation/sequence-properties`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -74,7 +74,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-manipulation/sequence-manipulation-sequence-slicing`. Source path: `GPTomics/bioSkills:sequence-manipulation/sequence-slicing`.
+Licence: Apache-2.0. Status: merged into `sequence-manipulation/sequence-manipulation-sequence-slicing`. Source path: `GPTomics/bioSkills:sequence-manipulation/sequence-slicing`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
@@ -84,7 +84,7 @@ From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab.
 
 The sources below, kept largely as published and packaged for Biorouter. Their licences and copyright lines ship with it.
 
-Licence: MIT. Status: merged into `sequence-manipulation/sequence-manipulation-transcription-translation`. Source path: `GPTomics/bioSkills:sequence-manipulation/transcription-translation`.
+Licence: Apache-2.0. Status: merged into `sequence-manipulation/sequence-manipulation-transcription-translation`. Source path: `GPTomics/bioSkills:sequence-manipulation/transcription-translation`.
 
 Sources: [bioSkills](https://github.com/GPTomics/bioSkills).
 
