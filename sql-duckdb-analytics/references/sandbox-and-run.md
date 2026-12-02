@@ -39,7 +39,7 @@ duckdb :memory: -init prelude.sql -csv -f query.sql > /path/to/output_dir/result
 - `-f query.sql` runs the query file and exits. Do not use `-c` with SQL typed into the command, and do not pipe SQL in through a shell string.
 - `-csv` (or `-json`) sets the output format; the shell redirect writes the file. A plain read-only query therefore needs no `COPY` at all.
 
-Flag names have changed between DuckDB releases. Run `duckdb -help` once in the installed version and `duckdb -version`, and adjust to what it lists. If the installed version has a safe mode flag for the command-line tool, add it as well, since it switches off the tool's own dot commands.
+Flag names have changed between DuckDB releases. Run `duckdb -help` once in the installed version and `duckdb -version`, and adjust to what it lists. The settings and this command were written from DuckDB's published security settings and were not run against a live DuckDB when this skill was written, so run the self-test below before you rely on them. If the installed version has a safe mode flag for the command-line tool, add it as well, since it switches off the tool's own dot commands.
 
 To write Parquet, Excel or a partitioned folder, use the export form of the guard (one `COPY (SELECT ...) TO 'file' (FORMAT ...)`), and check it with `--mode export --out-dir OUTPUT_DIR`:
 
@@ -50,6 +50,20 @@ python3 scripts/sql_guard.py export.sql --mode export --allow-dir INPUT_DIR --ou
 Name a new file. If the target exists, ask the person before replacing it.
 
 If you use the Python `duckdb` package instead of the command-line tool, open `duckdb.connect(':memory:')`, run each statement of the prelude with `execute`, then the query, and fetch only a bounded number of rows. The same settings apply; the same lock applies.
+
+## Check the sandbox once
+
+```
+python3 scripts/sandbox_selftest.py [--duckdb /path/to/duckdb]
+```
+
+It makes a temporary input folder, output folder and outside folder with invented values, builds the prelude, runs the exact command above and prints one line per guarantee: a read inside the input folder works, a read outside is refused, a later `SET enable_external_access = true` does not widen access, an export into the output folder lands there, and an export outside is refused. It exits 1 if any line fails. Run it once per DuckDB version. If a line fails, do not use the sandbox for real files; tell the person which line failed and check the flags against `duckdb -help`.
+
+DuckDB's allowed folders are readable and writable alike, so the sandbox does not by itself keep a query from writing into the input folder. That rule is the export check in `sql_guard.py` (`--mode export` refuses a destination inside an input folder), so run exports through the guard.
+
+## What the guard can and cannot see
+
+`sql_guard.py` reads the text of the query. It checks every quoted path (single or double quotes), refuses URLs, `~` paths, escape strings (`E'...'`, `U&'...'`) and any file-reading function (`read_csv`, `read_parquet`, `glob` and the like) whose path is not a plain quoted string. A path that the query would build while it runs is therefore refused rather than judged. Treat the guard as a first filter; the sandbox settings are what stop a read outside the folders.
 
 ## Excel files
 

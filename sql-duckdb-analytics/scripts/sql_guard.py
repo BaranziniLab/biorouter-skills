@@ -4,7 +4,9 @@
 This is a quick tripwire that runs before DuckDB does. It is NOT the lock: the
 lock is the sandbox prelude (allowed folders, external access off, locked
 configuration). The guard fails closed: anything it cannot read with certainty
-is refused. It opens only the SQL file you name, runs no SQL and prints no text
+is refused. It cannot see a path that SQL builds while it runs (for example
+from concat and chr), so it refuses a file-reading function whose first
+argument is not a plain quoted path. It opens only the SQL file you name, runs no SQL and prints no text
 from inside a string literal.
 
 Modes:
@@ -43,6 +45,16 @@ BANNED = {
     "GRANT", "REVOKE", "COMMENT", "UPSERT", "REPLACE_INTO", "QUERY",
     "QUERY_TABLE", "GETENV", "SYSTEM", "SHELL", "HTTPFS",
 }
+
+# A function that opens a file takes its path from the query text. The guard can
+# only judge a path it can read, so these must be given a quoted path (or a
+# bracketed list of quoted paths) as the first argument.
+READER_WORDS = {"GLOB", "SNIFF_CSV", "PARQUET_SCAN", "JSON_SCAN", "CSV_SCAN"}
+
+
+def is_reader(word):
+    return word in READER_WORDS or word.startswith("READ_") or word.endswith("_SCAN") or word.startswith("PARQUET_")
+
 
 EXPORT_OPTION_WORDS = {
     "FORMAT", "CSV", "PARQUET", "JSON", "XLSX", "HEADER", "DELIMITER", "DELIM",
@@ -108,6 +120,10 @@ def tokenize(text):
             i = j
             continue
         if c == "'":
+            if tokens and tokens[-1][0] == "word" and tokens[-1][1] == "E" and text[i - 1] in "eE":
+                raise Refused("an escape string (E'...') is not allowed; write the text without escapes", line)
+            if len(tokens) >= 2 and tokens[-1][:2] == ("punct", "&") and tokens[-2][:2] == ("word", "U") and text[i - 1] == "&":
+                raise Refused("a Unicode escape string (U&'...') is not allowed", line)
             j = i + 1
             start_line = line
             while True:
@@ -210,24 +226,60 @@ def inside(child, parent):
     return child == parent or parent in child.parents
 
 
+def check_path_value(value, line, allow_dirs, cwd):
+    if URL_PATTERN.match(value):
+        raise Refused("a URL or remote path is not allowed; use local files", line)
+    if value.startswith("~"):
+        raise Refused("a path starting with ~ is not allowed; use an absolute path", line)
+    base = value
+    # A glob keeps its folder part; the wildcard part must stay inside it.
+    if any(ch in base for ch in "*?["):
+        base = re.split(r"[*?\[]", base)[0]
+        base = base.rstrip("/\\") or "."
+    target = resolve(base, cwd)
+    if not any(inside(target, d) for d in allow_dirs):
+        raise Refused(f"the path {value[:80]!r} is outside the allowed folders", line)
+
+
 def check_strings(tokens, allow_dirs, cwd, skip_index=None):
+    # DuckDB reads a quoted name that looks like a file ("/etc/x.csv") as a
+    # file, exactly as it reads a quoted string, so both kinds are checked.
     for idx, (kind, value, line) in enumerate(tokens):
-        if kind != "string" or idx == skip_index:
+        if kind not in ("string", "quoted") or idx == skip_index:
             continue
         if not path_like(value):
             continue
-        if URL_PATTERN.match(value):
-            raise Refused("a URL or remote path is not allowed; use local files", line)
-        if value.startswith("~"):
-            raise Refused("a path starting with ~ is not allowed; use an absolute path", line)
-        base = value
-        # A glob keeps its folder part; the wildcard part must stay inside it.
-        if any(ch in base for ch in "*?["):
-            base = re.split(r"[*?\[]", base)[0]
-            base = base.rstrip("/\\") or "."
-        target = resolve(base, cwd)
-        if not any(inside(target, d) for d in allow_dirs):
-            raise Refused(f"the path {value[:80]!r} is outside the allowed folders", line)
+        check_path_value(value, line, allow_dirs, cwd)
+
+
+def check_readers(tokens):
+    """Refuse a file-reading function whose path is not a plain quoted literal."""
+    for idx, (kind, value, line) in enumerate(tokens):
+        if kind != "word" or not is_reader(value):
+            continue
+        if idx + 1 >= len(tokens) or tokens[idx + 1][:2] != ("punct", "("):
+            continue
+        j = idx + 2
+        if j < len(tokens) and tokens[j][:2] == ("punct", "["):
+            j += 1
+            expect_string = True
+            while j < len(tokens):
+                if expect_string:
+                    if tokens[j][0] != "string":
+                        raise Refused(f"{value}() must be given quoted paths; a path built while the query runs cannot be checked", line)
+                    expect_string = False
+                elif tokens[j][:2] == ("punct", ","):
+                    expect_string = True
+                elif tokens[j][:2] == ("punct", "]"):
+                    break
+                else:
+                    raise Refused(f"{value}() must be given quoted paths; a path built while the query runs cannot be checked", line)
+                j += 1
+            else:
+                raise Refused(f"{value}() has an unclosed list of paths", line)
+            continue
+        if j >= len(tokens) or tokens[j][0] != "string" or j + 1 >= len(tokens) or tokens[j + 1][:2] not in (("punct", ")"), ("punct", ",")):
+            raise Refused(f"{value}() must be given one quoted path as its first argument; a path built while the query runs cannot be checked", line)
 
 
 def check_words(tokens):
@@ -241,6 +293,7 @@ def check_read(tokens, allow_dirs, cwd):
     if first[0] != "word" or first[1] not in READ_FIRST:
         raise Refused("a read-only statement starts with SELECT, WITH, FROM, VALUES, DESCRIBE, SUMMARIZE, SHOW or EXPLAIN", first[2])
     check_words(tokens)
+    check_readers(tokens)
     check_strings(tokens, allow_dirs, cwd)
     return first[1]
 
