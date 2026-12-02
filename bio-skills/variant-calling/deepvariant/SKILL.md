@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: DeepVariant
 user-invocable: false
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

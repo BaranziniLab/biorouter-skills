@@ -29,6 +29,7 @@ Computational chemistry for drug discovery covering molecular representations, s
 | free-energy-calculations | OpenFE RBFE / ABFE; FEP+; MBAR/BAR; MM/GBSA endpoint |
 | covalent-design | Cys-selective warheads; GSH stability; DOCKovalent / HCovDock |
 | protac-degraders | E3 ligase choice; linker design; ternary complex prediction (PRosettaC, DeepTernary) |
+| bioactivity-data-curation | ChEMBL, PubChem and BindingDB activities: DOI or PubMed id check, units, censoring, validity flags, replicates and leakage-aware splits |
 
 ## Example Prompts
 - "Standardize my SMILES library using the ChEMBL pipeline and deduplicate"

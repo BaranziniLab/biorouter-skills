@@ -29,6 +29,13 @@ Programmatic access to NCBI, EMBL-EBI (Ensembl, ENA, UniProt, BioStudies), and i
 | interaction-databases | STRING, BioGRID, IntAct, SIGNOR, Reactome, HuRI, HuMAP, OmniPath; signed vs unsigned, license matrix |
 | open-literature-discovery | Search and verify scholarly literature through PubMed, Crossref, OpenAlex, preprint servers, and stable identifiers |
 | ontology-term-resolution | Resolve free-text labels to ontology term IDs and validate CURIEs through OLS4, Bioregistry, Identifiers.org and ZOOMA |
+| protein-domain-lookup | InterPro domains, families and sites for a protein, or the proteins of an entry; fixed host, bounded pages, dry run by default |
+| tissue-expression-atlases | GTEx medians and eQTLs and the Human Protein Atlas gene record; exact symbol handling, units and licence (Atlas data are CC BY-SA 4.0) |
+| go-annotations | Gene Ontology terms and annotations from QuickGO with evidence codes; negated rows marked, electronic annotations counted when dropped |
+| regulatory-element-databases | JASPAR motifs, UniBind binding sites and released ENCODE records; key allowlists and what a motif, a site and an element each mean |
+| ucsc-genome-browser-api | Conservation and binding-site tracks over a small region from the UCSC API; region cap, one request a second, track licences noted |
+| tcga-gdc-xena | GDC and TCGA project and open-access file metadata, Xena hubs, and a cohort usability ledger; never downloads |
+| archive-samplesheets | Checked sample sheets from ENA file reports and a cohort usability ledger for public series; nothing is downloaded |
 
 ## Example Prompts
 

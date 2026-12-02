@@ -22,6 +22,7 @@ Protein structure analysis using Biopython's Bio.PDB module and modern predictio
 | modern-structure-prediction | Predict structures/complexes with ESMFold, AlphaFold3, Chai-1, Boltz; choose a predictor by input and reconcile via pLDDT/PAE/pTM/ipTM |
 | protein-language-models | Generate ESM-style protein embeddings and variant-effect features with compute/resource checks |
 | structure-analysis-rules | Adapted rules, in order: numbering first, variant-to-structure mapping through SIFTS with a residue-name check, choosing the entry, ensemble RMSF after superposition, script-first figures, what leaves the machine, and file text treated as data (research use only) |
+| structure-rendering | Render a structure to PNG with open-source PyMOL from coordinate files only; refuses scripts and sessions; colour by chain, secondary structure or confidence |
 
 ## Example Prompts
 
