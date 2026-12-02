@@ -11,11 +11,15 @@ The score is 3 x throughput_sensitivity + 2 x wait_before
 + 2 x downstream_starvation + 1 x capacity_gap. Annoyance is recorded and kept
 out of the score. The verdict is one of:
 
-    insufficient_data   fewer than 3 steps, or no step with any evidence
-    ambiguous           the top two steps are within 3 points of each other, or
-                        the top step would not raise the rate if it were faster
-                        (throughput_sensitivity below 2)
-    constraint_found    one step stands clear of the rest
+    insufficient_data   fewer than 3 steps, or no candidate step with any evidence
+    ambiguous           the top two candidates are within 3 points of each other,
+                        or the top candidate would not raise the rate if it were
+                        faster (throughput_sensitivity below 2)
+    constraint_found    one candidate stands clear of the rest
+
+A step marked policy_gate or necessary_condition is scored and shown but is never
+a candidate: a compliance, privacy, security or safety gate is not shortened to
+raise the rate. Such steps are listed under "exempt".
 
 The script reads only the file named, prints JSON and never uses the network.
 """
@@ -77,22 +81,32 @@ def analyse(steps):
     for step in ranked:
         row = dict(step)
         row["score"] = score(step)
+        row["exempt"] = step["policy_gate"] or step["necessary_condition"]
         row["annoying_but_not_binding"] = step["annoyance"] >= 2 and step["throughput_sensitivity"] <= 1
         rows.append(row)
-    if len(steps) < 3 or rows[0]["score"] == 0:
+    # A compliance, privacy, security or safety gate, or a step that must happen
+    # whatever its cost, is never nominated and never to be shortened.
+    candidates = [r for r in rows if not r["exempt"]]
+    exempt = [r["name"] for r in rows if r["exempt"]]
+    if len(steps) < 3 or not candidates or candidates[0]["score"] == 0:
         verdict = "insufficient_data"
-        note = "Fewer than 3 steps, or no evidence yet. Walk the flow again and score more steps."
-    elif rows[0]["throughput_sensitivity"] < 2 or rows[0]["score"] - rows[1]["score"] < MARGIN:
+        note = "Fewer than 3 steps, no evidence yet, or every step is a gate or a necessary condition. Walk the flow again and score more steps."
+    elif candidates[0]["throughput_sensitivity"] < 2 or (
+        len(candidates) > 1 and candidates[0]["score"] - candidates[1]["score"] < MARGIN
+    ):
         verdict = "ambiguous"
         note = "No step stands clear. Narrow the scope or shorten the time window and score again."
     else:
         verdict = "constraint_found"
         note = "The top step limits the rate. Exploit it before building anything."
+    if exempt:
+        note += " Steps marked policy_gate or necessary_condition are never nominated and never shortened: plan around their wait, do not remove it."
     return {
         "verdict": verdict,
-        "constraint": rows[0]["name"] if verdict == "constraint_found" else None,
+        "constraint": candidates[0]["name"] if verdict == "constraint_found" else None,
         "note": note,
         "steps": rows,
+        "exempt": exempt,
         "watch_out": [r["name"] for r in rows if r["annoying_but_not_binding"]],
     }
 

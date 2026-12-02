@@ -5,3 +5,5 @@
 
 # Archives built by scripts/build-zip.mjs
 /dist/
+__pycache__/
+*.pyc

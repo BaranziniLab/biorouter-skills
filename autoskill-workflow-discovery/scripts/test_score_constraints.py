@@ -29,12 +29,34 @@ def run(content):
 
 class Score(unittest.TestCase):
     def test_a_clear_constraint_is_found(self):
-        code, out, _ = run([step("Collect forms", 1, 1, 0, 1, 3), step("Ethics review", 3, 3, 3, 2, 1, policy_gate=True), step("Write summary", 1, 0, 0, 0, 0)])
+        code, out, _ = run([step("Collect forms", 1, 1, 0, 1, 3), step("Ethics review", 3, 3, 3, 2, 1), step("Write summary", 1, 0, 0, 0, 0)])
         report = json.loads(out)
         self.assertEqual(code, 0)
         self.assertEqual(report["verdict"], "constraint_found")
         self.assertEqual(report["constraint"], "Ethics review")
         self.assertEqual(report["steps"][0]["score"], 9 + 6 + 6 + 2)
+
+    def test_a_policy_gate_is_never_the_constraint(self):
+        code, out, _ = run([step("Collect forms", 1, 1, 0, 1, 3), step("Ethics review", 3, 3, 3, 2, 1, policy_gate=True), step("Write summary", 1, 0, 0, 0, 0)])
+        report = json.loads(out)
+        self.assertEqual(code, 0)
+        self.assertNotEqual(report["verdict"], "constraint_found")
+        self.assertIsNone(report["constraint"])
+        self.assertEqual(report["exempt"], ["Ethics review"])
+
+    def test_the_next_step_is_chosen_when_the_top_one_is_a_gate(self):
+        _, out, _ = run([step("Ethics review", 3, 3, 3, 3, policy_gate=True), step("Clean data", 3, 2, 2, 1), step("Write summary", 1, 0, 0, 0)])
+        report = json.loads(out)
+        self.assertEqual(report["verdict"], "constraint_found")
+        self.assertEqual(report["constraint"], "Clean data")
+
+    def test_a_necessary_condition_is_never_the_constraint(self):
+        _, out, _ = run([step("Sign consent", 3, 3, 3, 3, necessary_condition=True), step("A", 1), step("B", 0)])
+        self.assertIsNone(json.loads(out)["constraint"])
+
+    def test_only_gates_is_insufficient(self):
+        _, out, _ = run([step("A", 3, 3, 3, 3, policy_gate=True), step("B", 3, 3, 3, 3, necessary_condition=True), step("C", 2, policy_gate=True)])
+        self.assertEqual(json.loads(out)["verdict"], "insufficient_data")
 
     def test_annoying_but_not_binding_is_flagged(self):
         _, out, _ = run([step("Collect forms", 1, 1, 0, 1, 3), step("Ethics review", 3, 3, 3, 2, 1), step("Write summary", 1, 0, 0, 0, 0)])

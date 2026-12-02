@@ -63,6 +63,8 @@ python3 -I scripts/score_constraints.py --input steps.json
 ]
 ```
 
+A step marked `policy_gate` or `necessary_condition` is scored and shown, but it is never nominated as the constraint and the note says to plan around its wait, not remove it. In the example above the ethics review is a gate, so the script does not name it: it reports `ambiguous` (the remaining steps are close and neither would raise the rate), lists the review under `exempt`, and the next move is to look for the step that limits the rate outside the gate.
+
 The script reads only the file you name, writes JSON to the screen and never touches the network. Do not pipe model-written text into a shell string to feed it.
 
 ## Source
