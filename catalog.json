@@ -18229,6 +18229,7 @@
           "origin": "third-party",
           "licence": "MIT",
           "requires": [
+            "expression-matrix",
             "read-alignment",
             "read-qc",
             "rna-quantification"
@@ -23825,6 +23826,7 @@
           "origin": "third-party",
           "licence": "MIT",
           "requires": [
+            "expression-matrix",
             "read-alignment",
             "read-qc",
             "rna-quantification"
@@ -38042,6 +38044,7 @@
         "atac-seq",
         "cancer-genomics",
         "causal-genomics",
+        "clinical-databases",
         "copy-number",
         "database-access",
         "differential-expression",
