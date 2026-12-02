@@ -1,0 +1,37 @@
+Third-party material in this skill
+==================================
+
+This skill includes material adapted from the project listed below. It is used
+under its own licence, reproduced in full under its entry. Biorouter's own text
+and changes are licensed under Apache-2.0 (the LICENSE file of
+BaranziniLab/biorouter-skills). The skill's `license` line is the SPDX expression of
+everything in this folder.
+
+------------------------------------------------------------------------------
+NeuroAIHub/awesome_cognitive_and_neuroscience_skills
+Source: https://github.com/NeuroAIHub/awesome_cognitive_and_neuroscience_skills (skills/fmri-glm-analysis-guide, skills/fmri-preprocessing-pipeline-guide, skills/fmriprep, skills/eeg-preprocessing-pipeline-guide, skills/mne-python-guide, skills/neural-decoding-analysis, skills/lesion-symptom-mapping-guide, skills/brain-connectivity-modeler, skills/calcium-imaging-analysis-guide)
+Commit: 7034c3549c9a9b2efd22839ed60f27986a8842f2
+Licence: MIT
+Changes: rewritten for Biorouter as SKILL.md and six reference files (references/fmri-preprocessing-glm-connectivity.md, decoding-and-rsa.md, structural-lesion-diffusion.md, eeg-meg.md, calcium-imaging.md, inference-and-reporting.md). The nine skills were merged into one. The topic coverage of fMRI GLMs, preprocessing, fMRIPrep, EEG preprocessing, MNE-Python, decoding and RSA, lesion-symptom mapping, connectivity and calcium imaging was kept as a plan of work; the text was rewritten, numbers, thresholds and citations were rechecked and several were corrected or removed, the research-planning protocol, dependency field, AI-generated verification notice and issue-tracker links were dropped, and sections on structural and multiple sclerosis lesion MRI, diffusion MRI, privacy of images and derivatives, tracking opt-out for fMRIPrep and MRIQC, and use of GPL tools as tools were added. The upstream fmriprep and mne-python-guide skills say they derive from fMRIPrep (Apache-2.0) and MNE-Python (BSD-3-Clause) source; none of that material was carried over.
+
+MIT License
+
+Copyright (c) 2026 Awesome Cognitive Science Skills Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
