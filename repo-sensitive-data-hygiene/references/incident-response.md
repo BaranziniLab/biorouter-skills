@@ -62,9 +62,10 @@ A rewritten history replaces the old one, so everyone has to move together.
 
 1. Tell everyone who has a clone, fork or open branch (collaborators, CI owners, anyone with a pull request open). Agree a time. Tell them to stop pushing, and afterwards to **re-clone**, not to pull or merge, because merging the old history puts the secret straight back.
 2. If branch protection blocks force-pushes, the repository owner lifts it for the push and restores it after.
-3. The person (or you, with their explicit yes naming the remote and every branch and tag) pushes the cleaned history: `git push --force-with-lease --all` and `git push --force --tags`. `--force-with-lease` refuses if the remote moved in the meantime.
-4. Update open pull requests and releases that pointed at old commits, and rebuild any package or release asset that carried the file.
-5. Everyone re-clones and deletes the old clone. Local branches built on the old history must be rebased onto the new one, with the sensitive file removed first.
+3. Run `git fetch origin` in the cleaned clone first. `filter-repo` removed the remote and its tracking refs, so without a fetch `--force-with-lease` has nothing to compare and rejects every ref as stale; do not answer that by switching to plain `--force`. The fetch also shows whether the remote moved since you cloned.
+4. The person (or you, with their explicit yes naming the remote and every branch and tag) pushes the cleaned history: `git push --force-with-lease --all origin` and `git push --force --tags origin`. `--force-with-lease` refuses if the remote moved after that fetch.
+5. Update open pull requests and releases that pointed at old commits, and rebuild any package or release asset that carried the file.
+6. Everyone re-clones and deletes the old clone. Local branches built on the old history must be rebased onto the new one, with the sensitive file removed first.
 
 ## 6. Ask the host to purge what you cannot
 

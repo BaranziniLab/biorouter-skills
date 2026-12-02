@@ -375,7 +375,11 @@ def scan_blob(rel: str, kind: str, raw: bytes) -> list:
         return [{"line": None, "name": "(file)", "severity": "medium",
                  "label": "key store file by name", "length": len(raw)}]
     if b"\x00" in raw[:4096] and kind != "notebook":
-        return []
+        if kind == "key":
+            # A DER-encoded key has no readable text; flag it by its name.
+            return [{"line": None, "name": "(file)", "severity": "medium",
+                     "label": "binary key file by name", "length": len(raw)}]
+        return None  # not read as text; the caller lists it under Not inspected
     if kind == "notebook":
         nb = notebook_findings(raw)
         if nb is not None:
@@ -505,9 +509,13 @@ def scan_tree(root: Path, rep: Report, max_file: int, max_files: int, max_total:
             if raw is None or len(raw) > max_file:
                 rep.skip(why or "over the size cap", rel)
                 continue
+            found = scan_blob(rel, kind, raw)
+            if found is None:
+                rep.skip("binary or non-UTF-8 file (not read as text)", rel)
+                continue
             rep.inspected_files += 1
             rep.inspected_bytes += len(raw)
-            rep.add("working tree", kind, scan_blob(rel, kind, raw), rel)
+            rep.add("working tree", kind, found, rel)
 
 
 # ------------------------------------------------------------ git plumbing
@@ -678,9 +686,12 @@ def scan_history(git: Git, rep: Report, max_each: int, max_blobs: int, max_total
         if body is None:
             rep.skip("history: " + (why or "unreadable"), path)
             continue
+        found = scan_blob(path, kind, body)
+        if found is None:
+            rep.skip("history: binary or non-UTF-8 file (not read as text)", path)
+            continue
         rep.inspected_files += 1
         rep.inspected_bytes += len(body)
-        found = scan_blob(path, kind, body)
         where = f"history {oid[:10]}" + ("" if path in head_paths else ", not in the current tree")
         rep.add(where, kind, found, path)
 
@@ -705,7 +716,7 @@ def scan_staged(git: Git, rep: Report, max_each: int, max_total: int, include_so
             continue
         found = scan_blob(path, kind, body)
         if found is None:
-            rep.skip("binary file (not read as text)", path)
+            rep.skip("binary or non-UTF-8 file (not read as text)", path)
             continue
         rep.inspected_files += 1
         rep.inspected_bytes += len(body)

@@ -167,6 +167,18 @@ class CommentedOutSecrets(Base):
         self.assertEqual([f["line"] for f in report["findings"]], [1])
 
 
+class BinaryFilesAreListed(Base):
+    def test_binary_env_is_listed_not_clean(self):
+        self.write(".env", ("TOKEN=" + OPENAI).encode("utf-16"), mode="wb")
+        report = json.loads(self.scan().stdout)
+        self.assertIn("binary or non-UTF-8 file (not read as text)", report["not_inspected"])
+
+    def test_der_key_is_flagged_by_name(self):
+        self.write("server.key", b"\x30\x82\x04\xa4\x02\x01\x00\x02\x82" + bytes(64), mode="wb")
+        report = json.loads(self.scan().stdout)
+        self.assertEqual([f["label"] for f in report["findings"]], ["binary key file by name"])
+
+
 class NoFalsePositivesOnReferences(Base):
     def test_examples_placeholders_and_references_are_quiet(self):
         self.write(".env.example", f"OPENAI_API_KEY={OPENAI}\n")
@@ -332,7 +344,7 @@ class History(Base):
         self.assertEqual(self.findings("--staged")["findings"], [])
         report = self.findings("--staged", "--include-source")
         self.assertEqual([f["where"] for f in report["findings"]], ["app.py"])
-        self.assertIn("binary file (not read as text)", report["not_inspected"])
+        self.assertIn("binary or non-UTF-8 file (not read as text)", report["not_inspected"])
 
     def test_staged_works_in_a_linked_worktree(self):
         self.init_repo()
