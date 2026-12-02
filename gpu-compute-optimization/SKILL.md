@@ -74,8 +74,8 @@ loading, mixed precision and batch size, covered with the training code in
   NVIDIA L40S (1 or 2 per node, `#SBATCH --gres=gpu:1`) and the `pod` partition for H200
   (`#SBATCH --gres=gpu:nvidia_h200:1`, up to 8 per node). Check the installation guide for the
   chosen RAPIDS or CuPy package to see whether it needs a site CUDA module. Wynton jobs use
-  [Son of Grid Engine](https://wynton.ucsf.edu/hpc/get-started/hello-world-job.html). Wynton accepts only public datasets in
-  UCSF classifications P1–P2. UCSF plans to retire Wynton by February 2027. [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed)
+  [Son of Grid Engine](https://wynton.ucsf.edu/hpc/get-started/hello-world-job.html). Wynton accepts only data classified P1 or P2
+  in UCSF's protection levels (public or internal use only); higher levels such as P3 or P4 do not belong there. UCSF plans to retire Wynton by February 2027. [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed)
 - **Modal.** Run the `modal` CLI through the Developer shell: write the job as a Modal app with a
   GPU type in the function decorator, test with `modal run`, and deploy only when it works. The
   person signs in with `modal token new` themselves; never handle the token. Modal bills by GPU

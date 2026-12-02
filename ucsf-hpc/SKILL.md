@@ -16,7 +16,7 @@ Cluster settings were last checked in May 2026. Confirm live state with `sinfo` 
 
 Use this skill for UCSF CoreHPC (CHPC), which runs Slurm (`sbatch`, `squeue`). Wynton is a separate UCSF cluster that uses Son of Grid Engine (`qsub`, `qstat`). Use Wynton’s scheduler guide for Wynton jobs. [CoreHPC](https://calendar.ucsf.edu/event/introduction-to-core-hpc-9326) · [Wynton](https://wynton.ucsf.edu/hpc/get-started/hello-world-job.html)
 
-Wynton accepts only public datasets in UCSF classifications P1–P2. UCSF plans to retire the remaining Wynton environment by February 2027. [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed)
+Wynton accepts only data classified P1 or P2 in UCSF's protection levels (public or internal use only); data at a higher level such as P3 or P4 does not belong there. UCSF plans to retire the remaining Wynton environment by February 2027. [UCSF Wynton transition timeline](https://ars.ucsf.edu/wynton-transition-keeping-you-informed)
 
 This skill keeps the CoreHPC site facts: hosts, storage, partitions, modules and the job templates. The generic Slurm run lifecycle (detached runs, a run ledger, long-job monitoring) belongs to the `remote-compute-runs` skill when it is installed, and it points back here for CoreHPC specifics.
 
@@ -602,6 +602,9 @@ module load miniforge3/25.11.0
 eval "$(conda shell.bash hook)"   # a batch shell has no conda function until this runs
 conda activate /mnt/scratch/$USER/envs/myenv
 
+# Match library thread pools to the allocation, or they spawn one thread per node core
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1} MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1} OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
+
 echo "Node: $(hostname)"; nvidia-smi --query-gpu=name,memory.total --format=csv
 python - <<'PY'
 import sys
@@ -610,6 +613,16 @@ import torch
 assert torch.cuda.is_available(), "PyTorch cannot see a GPU"
 print("torch", torch.__version__, "cuda", torch.version.cuda, torch.cuda.get_device_name(0))
 PY
+# Seeded witness: the same seed must give the same number on every run of this kernel
+python - <<'PY'
+import torch
+torch.manual_seed(0)
+x = torch.randn(256, 256, device="cuda")
+print("witness", float((x @ x).sum().cpu()))
+PY
+# Weights size check: a truncated download is the commonest silent failure (set WEIGHTS and MIN_BYTES)
+WEIGHTS=/mnt/scratch/$USER/models/model.safetensors; MIN_BYTES=1000000000
+[ "$(stat -c %s "$WEIGHTS")" -ge "$MIN_BYTES" ] || { echo "weights file missing or too small: $WEIGHTS" >&2; exit 1; }
 python -m pip freeze > "$RUN/env_$SLURM_JOB_ID.txt"
 touch "$RUN/.write_test" && rm "$RUN/.write_test"
 python myscript.py --smoke-test        # one tiny step of the real code
@@ -622,6 +635,22 @@ Before the real submission, confirm each of these from this log:
 - The script runs one real step on a tiny input and writes the file you expect.
 - The saved `pip freeze` file is kept with the results, so the run can be repeated.
 - The first line of the log names the node and the module versions you intended.
+- The `witness` line prints the same number in two runs of the preflight. Keep that number in your notes and compare it after any package or module change; a different value means the numerics changed. It is a change detector, not proof the result is right.
+- The weights file passed its size check. Set `MIN_BYTES` a little under the size the model's source page lists; a file smaller than that was cut short.
+- The thread variables equal the CPUs you requested. Code that ignores them and starts one thread per node core is slow and can be killed for using CPUs it was not given.
+
+If a check fails, read the symptom here before changing anything:
+
+| Symptom in the log | Likely cause | One repair to try |
+|---|---|---|
+| `PyTorch cannot see a GPU` | CPU-only wheel, or the job has no `--gres` | Reinstall the CUDA wheel (section 8) or add `--gres=gpu:1` |
+| `ModuleNotFoundError` | Wrong environment active, or the package is missing | Check the `conda activate` path, then install into that environment |
+| `witness` differs between runs | Library or driver changed, or an unseeded op | Compare the two `pip freeze` files |
+| Weights check fails | Interrupted download | Download again to a new file, then compare sizes |
+| Job killed with `oom_kill` | `--mem` too small, or thread count above the allocation | Raise `--mem` by about 50 percent, and confirm the thread variables |
+| `Permission denied` or `No space left` | Quota full or wrong folder | Run `quota -s` and write to scratch |
+
+**Stop rule: two repairs, then stop.** Make one repair, rerun the preflight, and read the new log. If it still fails, make a second repair on the new evidence. If it fails a third time, stop and ask the person or the cluster support team, with both logs. Do not keep resubmitting variations, because each attempt waits in the queue.
 
 Then submit the long job with the `--time` you measured plus a margin, not the partition maximum.
 
