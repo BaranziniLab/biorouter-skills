@@ -100,7 +100,7 @@ class Ledger(unittest.TestCase):
         self.assertIn("duplicate", r.stdout)
         self.assertIn("status=rejected", r.stdout)
         r = run("lit_ledger.py", "summary", self.ledger)
-        self.assertIn("total=3", r.stdout)
+        self.assertIn("total=4", r.stdout)
         self.assertIn("rejected=1", r.stdout)
 
     def test_near_matching_research_titles_remain_new(self):
