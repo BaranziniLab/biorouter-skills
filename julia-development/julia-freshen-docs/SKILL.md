@@ -4,7 +4,7 @@ description: "Review and improve a Julia package's Documenter manual so it descr
 license: MIT
 user-invocable: true
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   origin: "third-party"
   upstream: "timholy/claude_config/skills/freshen-docs@225ce60094c1ecb823b3cb7abf2fd390185643ef"
   credit: "From claude_config by Tim Holy (MIT), packaged for Biorouter by the Baranzini Lab."

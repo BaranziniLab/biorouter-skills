@@ -4,7 +4,7 @@ description: "Review a Julia package's design for conceptual coherence (scope, t
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/review-design@1e075abfef6e66fd61ccd60aba755ab5968e36f3"
   credit: "Adapted from claude_config by Tim Holy (MIT)."
