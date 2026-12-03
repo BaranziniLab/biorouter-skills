@@ -18,7 +18,7 @@ Tumour-wide analyses (mutational signatures, TMB, MSI) live in cancer-genomics, 
 | gnomad-frequencies | v4 / v3 / v2.1.1 decision matrix, grpmax FAF95, LOEUF constraint, MID ancestry, Whiffin max-credible-AF |
 | acmg-classification | Tavtigian point system, PVS1 decision tree, Pejaver REVEL/AlphaMissense calibration, Brnich OddsPath, Walker splicing, cancer AMP Tier I-IV, Horak oncogenicity points, framework choice, ClinVar leads and reanalysis (merged from variant-calling/clinical-interpretation) |
 | variant-prioritization | Trio rare-disease pipeline: DeNovoGear, WhatsHap compound het, Exomiser hiPHIVE, ClinGen gene-disease validity, ACMG SF v3.2 (81 genes) |
-| pharmacogenomics | CPIC vs DPWG, PharmVar, Caudle 2020 CYP2D6 activity (*10 = 0.25), Cyrius for CYP2D6 SVs, DPYD 2024 AS, PharmCAT, HLA-drug |
+| pharmacogenomics | CPIC vs DPWG, PharmVar, Caudle 2020 CYP2D6 activity (*10 = 0.25), Cyrius for CYP2D6 SVs, DPYD 2024 AS, PharmCAT, HLA-drug; research-review mode (no individual dose, fails closed) and array-input rules for 23andMe, AncestryDNA and MyHeritage files |
 
 ## Example Prompts
 
@@ -26,9 +26,10 @@ Tumour-wide analyses (mutational signatures, TMB, MSI) live in cancer-genomics, 
 - "Apply ACMG/AMP classification with Tavtigian point system + Pejaver 2022 REVEL calibration; check VCEP CSpec for this gene"
 - "Calculate CYP2D6 activity score for *4xN/*10 using Caudle 2020 (note *4xN is clinically silent)"
 - "Run PharmCAT on this VCF + Cyrius for CYP2D6 SVs; generate CPIC-compliant report"
+- "Check this research array file before any pharmacogenomic call: format, build, no-calls, strand and coverage; show what is withheld"
 - "Filter trio exome to candidate Mendelian variants: rare grpmax FAF95 < 0.0001 + de novo + Exomiser hiPHIVE ranking"
 - "Cross-check ACMG SF v3.2 (Miller 2023; 81 genes including new CALM1/2/3) for incidental findings"
-- "For African-ancestry warfarin patient, apply IWPC algorithm explicitly INCLUDING CYP2C9 *5/*6/*8/*11 (COAG paradigmatic ancestry-algorithm failure)"
+- "Summarize how the IWPC warfarin algorithm performs in African-ancestry cohorts, including the role of CYP2C9 *5/*6/*8/*11 (COAG as the ancestry-algorithm failure example); research only, no individual dose"
 - "Apply Walker 2023 ClinGen Splicing Subgroup: SpliceAI DS_max + SpliceVault aberrant transcript prediction"
 
 ## Requirements

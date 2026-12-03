@@ -19,7 +19,7 @@ qc_checkpoints:
   - after_clustering: "Clusters are biologically meaningful"
 user-invocable: false
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

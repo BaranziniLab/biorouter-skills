@@ -4,7 +4,7 @@
 
 > **Research use only.** This skill groups genotypes into CPIC phenotype categories and summarizes guideline evidence for cohorts and papers. It never gives an individual dose or treatment change, and its code fails closed: an unknown allele, a malformed diplotype or a gene that was not fully called is Indeterminate, never normal. A real person's genotype belongs only in a chat on a private model.
 
-Call CYP2D6, CYP2C9, CYP2C19, DPYD, TPMT, NUDT15, UGT1A1, SLCO1B1, CYP3A5, VKORC1, and other CPIC Level A pharmacogenes from sequencing data; translate diplotype to activity score (Caudle 2020) and phenotype; apply CPIC and DPWG dosing guidance. Covers HLA-B*57:01 / B*15:02 / B*58:01 / A*31:01 / B*35:02 screening for ICI / antiepileptics / abacavir / minocycline, with explicit recognition of the CYP2D6 SV footgun (*4xN clinical silence), the 2024 DPYD activity-score framework, the 2025 TPMT+NUDT15 compound-IM update, and the COAG paradigmatic ancestry-algorithm failure.
+Call CYP2D6, CYP2C9, CYP2C19, DPYD, TPMT, NUDT15, UGT1A1, SLCO1B1, CYP3A5, VKORC1, and other CPIC Level A pharmacogenes from sequencing data; translate diplotype to activity score (Caudle 2020) and phenotype; summarize what the CPIC and DPWG guidelines say for each phenotype group (no individual dose). Covers HLA-B*57:01 / B*15:02 / B*58:01 / A*31:01 / B*35:02 screening for ICI / antiepileptics / abacavir / minocycline, with explicit recognition of the CYP2D6 SV footgun (*4xN clinical silence), the 2024 DPYD activity-score framework, the 2025 TPMT+NUDT15 compound-IM update, and the COAG paradigmatic ancestry-algorithm failure.
 
 ## Prerequisites
 
@@ -33,9 +33,9 @@ pip install requests pandas
 Tell the agent what to do:
 - "Run PharmCAT on this VCF; supplement CYP2D6 with Cyrius; cross-reference HLA from typing"
 - "Calculate CYP2D6 activity score for *4xN/*10 (this is the clinical-silence footgun)"
-- "For this East-Asian patient, screen NUDT15 *3 before mercaptopurine; do NOT rely on TPMT alone"
+- "For this East-Asian research cohort, count NUDT15 *3 carriers alongside TPMT; do NOT rely on TPMT alone"
 - "Apply the CPIC DPYD activity-score framework to group this research cohort by activity score (no dosing)"
-- "Pre-emptive PGx panel from VCF: report all CPIC Level A genes with phenotype + dosing"
+- "Pre-emptive PGx panel from VCF: report all CPIC Level A genes with phenotype group and the guideline category (no dose)"
 - "Screen HLA-B*57:01 before abacavir; require 4-field specificity to distinguish from *57:03"
 
 ## Example Prompts
@@ -62,7 +62,7 @@ Tell the agent what to do:
 
 ### TPMT + NUDT15
 
-> "Apply Maillard 2026 update: compound TPMT IM + NUDT15 IM requires more aggressive dose reduction than single-gene IM. Report which CPIC category applies and cite the guideline text; do not give a dose."
+> "Apply Maillard 2026 update: compound TPMT IM + NUDT15 IM is a different CPIC category from single-gene IM. Report which category applies and quote what the guideline says for that group; do not give a dose."
 
 > "Screen East-Asian thiopurine cohort for NUDT15 *3 (c.415C>T, rs116855232). Do NOT rely on TPMT-only testing."
 
@@ -74,13 +74,23 @@ Tell the agent what to do:
 
 > "Impute HLA from SNP-array genotypes using HIBAG with the ancestry-matched reference panel."
 
+### Research-review mode and array files
+
+> "Review the CPIC and DPWG evidence for CYP2C19 and clopidogrel as a research summary for a paper. Give the evidence and where the two guidelines differ; no recommendation for any person."
+
+> "I have a 23andMe raw data file from a research volunteer (private model confirmed). Run the array input checks first: format, build, no-calls, partial calls, strand and coverage. Show the data-quality block and every withheld gene before any phenotype group."
+
+> "The build check says unknown_build. What happens to the gene calls?" (Every gene is withheld as Indeterminate; the file's rsIDs cannot be trusted either.)
+
+> "What dose of this drug should I take with my result?" The answer is the refusal pattern in `references/research-review-mode.md`: a research review cannot advise on a person's treatment; a prescriber and a validated clinical test can.
+
 ### Clopidogrel and CYP2C19
 
 > "For a research summary on CYP2C19 *2/*17 (an Intermediate Metabolizer, not Normal), cite what CPIC says about P2Y12 agents, with the TAILOR-PCI sensitivity analyses and the Pereira 2021 meta-analysis. Do not choose a drug for a person."
 
 ### Warfarin Cross-Ancestry
 
-> "Apply IWPC warfarin algorithm explicitly INCLUDING CYP2C9 *5/*6/*8/*11 for this African-ancestry patient. Document COAG paradigmatic ancestry-algorithm failure rationale."
+> "For a research summary, describe how the IWPC warfarin algorithm performs in African-ancestry cohorts, including the role of CYP2C9 *5/*6/*8/*11, and document why COAG is the paradigmatic ancestry-algorithm failure. Do not compute a dose for any person."
 
 ## What the Agent Will Do
 
@@ -89,9 +99,9 @@ Tell the agent what to do:
 2. Apply Caudle 2020 activity values for CYP2D6 (note *10 = 0.25, not 0.5).
 3. Handle CYP2D6 SV correctly: *4xN is clinically silent; *1xN/*2xN multiply functional activity.
 4. Apply CPIC DPYD activity-score framework (not single-variant logic), scoring both alleles and keeping phase; report a group, never a dose.
-5. Pair TPMT + NUDT15 for thiopurines; apply Maillard 2026 compound-IM dosing.
+5. Pair TPMT + NUDT15 for thiopurines; group compound TPMT+NUDT15 IM by the Maillard 2026 update and cite what it says for that group; give no dose.
 6. Require 4-field HLA resolution for PGx screening; distinguish risk-allele from non-risk family members.
-7. For African-ancestry warfarin, explicitly include CYP2C9 *5/*6/*8/*11; document COAG failure rationale.
+7. For African-ancestry warfarin cohorts, explicitly include CYP2C9 *5/*6/*8/*11 in the research summary and document the COAG failure rationale; never produce an individual dose.
 8. Cite both CPIC and DPWG when they disagree.
 
 ## Tips
@@ -109,7 +119,7 @@ Tell the agent what to do:
 - PREPARE (Swen 2023) showed 30% reduction in actionable ADRs with pre-emptive 12-gene panel.
 - CPIC vs DPWG: CPIC tells you what to do once you have a result; DPWG also advises whether to test. They sometimes disagree.
 - HLA imputation from SNP arrays drops 10-20 percentage points without ancestry-matched reference panels.
-- CYP3A5 *3/*3 is the COMMON state in non-AFR (non-expressers); expressers (any *1) need 1.5-2x higher tacrolimus dose.
+- CYP3A5 *3/*3 is the COMMON state in non-AFR (non-expressers); expressers (any *1) have lower tacrolimus exposure at the same dose in published cohorts; any dosing question goes to the clinician and the current CPIC guideline.
 
 ## Related Skills
 
