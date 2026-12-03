@@ -1,49 +1,21 @@
 ---
 name: database-access-open-literature-discovery
-description: Discover and verify scholarly literature through PubMed, Crossref, OpenAlex, Semantic Scholar, arXiv, bioRxiv/medRxiv, Unpaywall, and DOI/PMID identifiers while avoiding fabricated references and stale claims.
+description: "Moved: this skill is now part of Literature Landscape Review (literature-landscape-review). Use literature-landscape-review instead."
 license: Apache-2.0
-tool_type: mixed
-primary_tool: openalex
-user-invocable: false
+user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
+  status: "superseded_by:literature-landscape-review"
   origin: "in-house"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-# Open Literature Discovery
+# database-access-open-literature-discovery has moved
 
-Use this skill when a research question needs current, verified literature.
+This skill is now part of **Literature Landscape Review** (`literature-landscape-review`).
 
-## Retrieval Rules
-
-- Prefer stable identifiers: DOI, PMID, PMCID, arXiv ID, OpenAlex ID.
-- Record query, date, database, and filters.
-- Separate peer-reviewed articles, preprints, reviews, guidelines, and datasets.
-- Verify title, authors, year, and venue before citing.
-- Use `claim-evidence-integrity` for final citation checks.
-
-## Workflow
-
-1. Translate the question into database-specific queries.
-2. Search at least one biomedical and one broad scholarly index when appropriate.
-3. Deduplicate by DOI/PMID/title.
-4. Screen for relevance and study type.
-5. Extract the citation ledger and key findings.
-6. Flag unresolved, retracted, or inaccessible sources.
-
-## Output
-
-Return a table:
-
-| Source | Identifier | Type | Why relevant | Supports which claim |
-|---|---|---|---|---|
-
-Do not invent a citation to fill a gap; report the gap.
-
-## Related Skills
-
-- `claim-evidence-integrity`
-- `scientific-research`
-- `database-access/entrez-search`
+- Use the `literature-landscape-review` skill for this work. If it is installed, load it now and follow it.
+- If `literature-landscape-review` is not installed, tell the person how to add it: in Biorouter, open Skills, choose Browse, search for "Literature Landscape Review" (a search for "database-access-open-literature-discovery" finds it too), and add it.
+- If an older copy of `database-access-open-literature-discovery` is still installed next to `literature-landscape-review`, `literature-landscape-review` is the current version of its content and wins.
+- This copy is only a pointer and can be removed.
