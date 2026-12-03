@@ -119,7 +119,7 @@ Tell the agent what to do:
 - PREPARE (Swen 2023) showed 30% reduction in actionable ADRs with pre-emptive 12-gene panel.
 - CPIC vs DPWG: CPIC tells you what to do once you have a result; DPWG also advises whether to test. They sometimes disagree.
 - HLA imputation from SNP arrays drops 10-20 percentage points without ancestry-matched reference panels.
-- CYP3A5 *3/*3 is the COMMON state in non-AFR (non-expressers); expressers (any *1) need 1.5-2x higher tacrolimus dose.
+- CYP3A5 *3/*3 is the COMMON state in non-AFR (non-expressers); expressers (any *1) have lower tacrolimus exposure at the same dose in published cohorts; any dosing question goes to the clinician and the current CPIC guideline.
 
 ## Related Skills
 
