@@ -74,8 +74,10 @@ export function hygieneGrowthFailures({ headBaseline = [], baseBaseline = null, 
       }
     }
     for (const name of DECLARED_LISTS) {
-      const had = new Set(list(baseConfig[name]));
-      for (const v of list(headConfig[name])) if (!had.has(v)) out.push(fail(`declared-added:${name}:${String(v)}`, `${name} gains ${String(v)}; a declaration is an owner decision, made in a change of its own`));
+      const had = list(baseConfig[name]);
+      const keyOf = (v) => (typeof v === 'string' ? v : JSON.stringify(v));
+      const hadKeys = new Set([...had].map(keyOf));
+      for (const v of list(headConfig[name])) if (!hadKeys.has(keyOf(v))) out.push(fail(`declared-added:${name}:${keyOf(v)}`, `${name} gains ${keyOf(v)}; a declaration is an owner decision, made in a change of its own`));
     }
   }
   return out;

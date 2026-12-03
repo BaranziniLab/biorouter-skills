@@ -1396,19 +1396,19 @@
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@617b51a8",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@9a0715d5",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "data/guideline and data/guidelineAnnotation are ClinPGx API endpoint paths in the SKILL.md, not files; the scanner reads them as relative paths",
-      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@1766bf2c"
+      "note": "the text names the API path data/guideline in backticks in a sentence that says the records are not served there; H2 reads it as a file of the skill. Re-keyed when J-H02e changed the file; the path is not a file",
+      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@617b51a8"
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@617b51a8",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@9a0715d5",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "data/guideline and data/guidelineAnnotation are ClinPGx API endpoint paths in the SKILL.md, not files; the scanner reads them as relative paths",
-      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@1766bf2c"
+      "note": "the text names the API path data/guidelineAnnotation in backticks, which is an API path and not a file of the skill. Re-keyed when J-H02e changed the file",
+      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@617b51a8"
     },
     {
       "rule": "H2",
@@ -1962,13 +1962,6 @@
       "rekeyed_from": "path:workflow-management:snakemake-workflows/SKILL.md:data/a/b.txt@b6c16cb2"
     },
     {
-      "rule": "H3",
-      "subject": "shared:claim-evidence-integrity/references/untrusted-content.md",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "note": "claim-evidence-integrity carries a byte-identical copy of the canonical untrusted-content.md, like the other items that already carry one; declaring all copies as shared_references is a separate change"
-    },
-    {
       "rule": "H4",
       "subject": "gone-id:autoskill-workflow-discovery:SKILL.md:develop-biorouter-extension",
       "wp": "W19-HYGIENE",
@@ -1988,13 +1981,6 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Kept at skills main 93615da9: H4 still fails for network-analysis:SKILL.md:scientific-visual-communication; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H4",
-      "subject": "gone-id:research-meeting-notes:SKILL.md:clinical-text-deidentification",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "note": "research-meeting-notes recommends the retired skill clinical-text-deidentification in two places; correcting it changes the published archive and belongs to that item's next release"
     },
     {
       "rule": "H5",
@@ -2033,11 +2019,11 @@
     },
     {
       "rule": "H6",
-      "subject": "body:clinical-databases:pharmacogenomics/SKILL.md@617b51a8",
+      "subject": "body:clinical-databases:pharmacogenomics/SKILL.md@9a0715d5",
       "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "the SKILL.md body is over the 500-line cap; it changed in the J-H02e fixes (the key ends in the content hash), so the entry is re-keyed",
-      "rekeyed_from": "body:clinical-databases:pharmacogenomics/SKILL.md@1766bf2c"
+      "since": "2026-12-03",
+      "note": "the body is longer than the 500 line cap after J-H02e extended the skill; the item needs a split into references/ or a reviewed cap. Re-keyed when J-H02e changed the file",
+      "rekeyed_from": "body:clinical-databases:pharmacogenomics/SKILL.md@617b51a8"
     },
     {
       "rule": "H6",
