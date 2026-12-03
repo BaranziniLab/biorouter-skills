@@ -106,8 +106,8 @@ with `python3 -I`.
 
 ## Related skills
 
-- `phi-deidentification` and `clinical-text-deidentification` before patient-derived cases leave a
-  private chat.
+- `phi-deidentification` before patient-derived cases leave a private chat; for clinical free text,
+  use your institution's approved de-identification process.
 - `independent-review-loop` for an independent review of a design or a report.
 - `biosecurity-dual-use-screening` before releasing a benchmark that could help build a harmful
   capability.

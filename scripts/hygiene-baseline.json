@@ -156,6 +156,13 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:biomedical-ai-evaluation:tests/test_evaluation.py@a7f60bfe",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test code: the word is in a list of imports the test asserts the scripts never make, not a network call the item makes"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:biomedical-imaging-pathology:references/imaging-data-commons/scripts/check_version.py@3bf30b9b",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
