@@ -29065,7 +29065,7 @@
       "release": {
         "tag": "skill-differential-expression",
         "asset": "differential-expression.zip",
-        "sha256": null
+        "sha256": "14839e3e050adf506c721eb868efd57c8d95c28dd63cf1a2cdbf33fada302bdb"
       },
       "components": {
         "batch-correction": {
@@ -30975,7 +30975,7 @@
       "release": {
         "tag": "skill-expression-matrix",
         "asset": "expression-matrix.zip",
-        "sha256": null
+        "sha256": "8c8289abbfa0c1d0d0cb605b9a4fdee8122f610866a1463654d9f64c8a2da233"
       },
       "components": {
         "counts-ingest": {
@@ -38441,7 +38441,7 @@
       "release": {
         "tag": "skill-primer-design",
         "asset": "primer-design.zip",
-        "sha256": null
+        "sha256": "794786923dec5e50dbcea36933cb3d19714a00b335e1eb698c2acde36b2112d8"
       },
       "components": {
         "primer-basics": {
@@ -64841,7 +64841,7 @@
       "release": {
         "tag": "skill-biomedical-ai-evaluation",
         "asset": "biomedical-ai-evaluation.zip",
-        "sha256": "d35072084ff9d0a5173d904f634b4a654919fc1078e0fd6bb87bd3a6e10dd964"
+        "sha256": "238662bdf14cdf533ac3442870b1018d5f7d24c0cda1ec14663f431c712b8328"
       },
       "id": "biomedical-ai-evaluation",
       "display_name": "Biomedical AI Evaluation",
