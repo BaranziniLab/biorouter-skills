@@ -143,6 +143,36 @@ class Ledger(unittest.TestCase):
         fresh = json.loads(r.stdout)
         self.assertEqual([x["doi"] for x in fresh], ["10.9999/c1"])
 
+    def test_title_match_with_one_sided_identifier_is_withheld_and_reported(self):
+        self.add({"title": "Invented preprint of a kelp survey", "year": 2024})
+        batch = [{"title": "Invented preprint of a kelp survey", "year": 2025, "doi": "10.9999/pub1"}]
+        r = run("lit_ledger.py", "new", self.ledger, stdin=json.dumps(batch))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), [], "a title-only match is withheld from the fresh list")
+        self.assertIn("Invented preprint of a kelp survey", r.stderr, "the withheld title must not be silent")
+        m = run("lit_ledger.py", "matches", self.ledger)
+        self.assertIn("Invented preprint of a kelp survey", m.stdout)
+
+    def test_new_writes_title_matches_once_and_never_the_ledger(self):
+        self.add({"title": "Invented earlier digest item about tides", "year": 2024, "doi": "10.9999/t1"})
+        before = Path(self.ledger).read_text(encoding="utf-8")
+        batch = [{"title": "Invented earlier digest item about tides", "year": 2024}]
+        for _ in range(3):
+            r = run("lit_ledger.py", "new", self.ledger, stdin=json.dumps(batch))
+            self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(Path(self.ledger).read_text(encoding="utf-8"), before, "new never writes the ledger")
+        matches_file = Path(self.ledger + ".title-matches")
+        self.assertTrue(matches_file.exists(), "new records the title-only match for review")
+        self.assertEqual(len(matches_file.read_text(encoding="utf-8").splitlines()), 1, "a rerun must not repeat the entry")
+
+    def test_repeated_add_does_not_repeat_title_matches(self):
+        self.add({"title": "Invented earlier digest item about moss", "year": 2024, "doi": "10.9999/m1"})
+        for _ in range(3):
+            r = self.add({"title": "Invented earlier digest item about moss", "year": 2024})
+            self.assertIn("matched-by=title", r.stdout)
+        m = run("lit_ledger.py", "matches", self.ledger)
+        self.assertEqual(len([x for x in m.stdout.splitlines() if x.strip()]), 1)
+
     def test_search_log_needs_an_explicit_date(self):
         ok = run("lit_ledger.py", "log", self.log, "--query", "kelp AND warming", "--source", "pubmed", "--date", "2026-12-02", "--hits", "14")
         self.assertEqual(ok.returncode, 0)

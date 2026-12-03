@@ -16,10 +16,15 @@ Commands:
 A record is {"title": ..., "year": ..., "doi": ..., "pmid": ..., "status": "kept|rejected|pending",
 "reason": ..., "source": ...}. Duplicates are found in this order: DOI, PMID, then a
 normalised title that is exactly equal. Title matches are reported and also appended to
-LEDGER.title-matches (list them with `matches`) so a person can look at them. A title match
-is skipped when both records carry a DOI, or both a PMID, and the values differ. A year
-that is not a plain number counts as unknown. Two records more than one year apart are never treated as the same paper by title
-alone. The order is DOI, PMID, then exact normalised title; fuzzy title similarity is not a
+LEDGER.title-matches (list them with `matches`) so a person can look at them; an entry already
+there is not written again, so rerunning a batch leaves one entry per match. A title match
+is not a duplicate when both records carry a DOI, or both a PMID, and the values differ. A
+title match where only one record carries an identifier is still treated as a duplicate: it is
+withheld from `new` and its title is printed to stderr, so a genuinely new version of a paper
+recorded without a DOI is never dropped without a trace; `matches` lists it for a person to
+overturn. `new` reports and never writes the ledger itself. A year that is not a plain number
+counts as unknown. Two records more than one year apart are never treated as the same paper
+by title alone. The order is DOI, PMID, then exact normalised title; fuzzy title similarity is not a
 deduplication key because related papers can have near-identical titles. Standard library
 only. This file is written for Biorouter.
 """
@@ -71,11 +76,24 @@ def matches_path(ledger: Path) -> Path:
     return ledger.with_name(ledger.name + ".title-matches")
 
 
-def record_title_match(ledger: Path, rec: dict, old: dict) -> None:
-    """A title-only match is dropped from the ledger but kept here for a person to review."""
+def _match_key(entry: dict) -> str:
+    return json.dumps([entry.get("record"), entry.get("matched_title")], ensure_ascii=False, sort_keys=True)
+
+
+def record_title_match(ledger: Path, rec: dict, old: dict) -> bool:
+    """A title-only match is dropped from the ledger but kept here for a person to review.
+
+    An identical record already listed (same record, same matched title) is not written again,
+    so rerunning a batch or re-adding a record leaves one entry. Returns True when it was written.
+    """
+    path = matches_path(ledger)
     entry = {"record": rec, "matched_title": old.get("title"), "matched_status": old.get("status")}
-    with matches_path(ledger).open("a", encoding="utf-8") as fh:
+    key = _match_key(entry)
+    if any(_match_key(e) == key for e in load(path)):
+        return False
+    with path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
+    return True
 
 
 def find_duplicate(rec: dict, existing: list[dict]) -> tuple[dict, str] | None:
@@ -151,6 +169,7 @@ def cmd_new(args: argparse.Namespace) -> int:
     if not isinstance(items, list):
         raise SystemExit("stdin must be a JSON list")
     fresh = []
+    withheld = []
     for rec in items:
         dup = find_duplicate(rec, existing)
         if not dup:
@@ -158,6 +177,9 @@ def cmd_new(args: argparse.Namespace) -> int:
             existing.append(rec)
         elif dup[1] == "title":
             record_title_match(Path(args.ledger), rec, dup[0])
+            withheld.append(rec.get("title"))
+    for title in withheld:
+        print(f"withheld as a title-only match (review with `matches`): {title}", file=sys.stderr)
     print(json.dumps(fresh, ensure_ascii=False, indent=2))
     return 0
 
