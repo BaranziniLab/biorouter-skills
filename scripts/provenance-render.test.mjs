@@ -325,7 +325,11 @@ test('NOTICE: each id once, distinct folders counted once, a holder-less source 
     formatOneRow('three', { origin: 'adapted', upstreams: [{ repo: 'n-org/plugins', path: 'plugins/x', commit: 'def5678', licence: 'Apache-2.0', copyright: null }], changes: 'folded' }),
   ];
   const n = renderNotice(catalogOf(items));
-  assert.match(n, /\none, two include material from m-org\/m-skills \(4 folders across the items named here, commit abc1234\),\nCopyright \(c\) 2026 M, licensed under MIT\./);
+  assert.match(n, /\none, two include material from m-org\/m-skills \(a, b, c, d, commit abc1234\),\nCopyright \(c\) 2026 M, licensed under MIT\./);
+  // Past the listing limit of individual files the block gives the count.
+  const many = Array.from({ length: 25 }, (_, i) => up(`f${i}`));
+  const big = renderNotice(catalogOf([formatOneRow('big', { origin: 'adapted', upstreams: many })]));
+  assert.match(big, /big includes material from m-org\/m-skills \(25 folders across the items named here, commit abc1234\)/);
   assert.match(n, /\nthree includes material from n-org\/plugins \(plugins\/x, commit def5678\), licensed under Apache-2\.0; its licence names no copyright holder\. Changes: folded/);
   noLeaks(n, 'NOTICE');
 });

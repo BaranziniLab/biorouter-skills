@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: GSVA
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from Medical Research Skills (AIpoch)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

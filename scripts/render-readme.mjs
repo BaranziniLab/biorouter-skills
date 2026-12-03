@@ -215,8 +215,14 @@ function subjectOf(ids, singular, plural) {
   return ids.length === 1 ? `${ids[0]} ${singular}` : `${ids.join(', ')} ${plural}`;
 }
 
+// A block names where its material sits while that stays readable: up to three
+// recorded paths, or any number whose individual files total at most
+// WHERE_LIST_LIMIT (a source recorded as one path string per item can name many
+// files). Beyond that the block gives the count, as it always did.
+const WHERE_LIST_LIMIT = 20;
 function whereText(paths) {
-  return paths.length > 3 ? `${paths.length} folders across the items named here` : paths.join(', ');
+  const files = new Set(paths.flatMap((p) => String(p).split(', ')));
+  return paths.length > 3 && files.size > WHERE_LIST_LIMIT ? `${paths.length} folders across the items named here` : paths.join(', ');
 }
 
 function pinText(u) {

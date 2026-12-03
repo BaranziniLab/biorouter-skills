@@ -4,7 +4,7 @@ description: Design, build, run, analyze and report evaluations of biomedical LL
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from claude-api shared evals (Anthropic skills) by Anthropic, PBC (Apache-2.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
@@ -37,6 +37,10 @@ validate a product for clinical use.
    for a test.
 7. **Say what was not run.** Report the n of every cell, the errors against the rows scored, and
    the limits of the claim.
+8. **An adapter is code you read, and its output is data.** The runner loads your adapter into its
+   own process with no confinement and believes the usage and model it reports; what a subject
+   returns is untrusted text, graded programmatically and never run (`references/runner.md`, "The
+   adapter trust boundary").
 
 ## Stage router
 
