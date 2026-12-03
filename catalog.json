@@ -41774,7 +41774,7 @@
       "release": {
         "tag": "skill-single-cell",
         "asset": "single-cell.zip",
-        "sha256": null
+        "sha256": "d71db5581eb8ff92184264b0ee311378abe9f77a2a79f46f0de62b717e697416"
       },
       "components": {
         "batch-integration": {
@@ -64531,7 +64531,7 @@
       "release": {
         "tag": "skill-biomedical-ai-evaluation",
         "asset": "biomedical-ai-evaluation.zip",
-        "sha256": null
+        "sha256": "d35072084ff9d0a5173d904f634b4a654919fc1078e0fd6bb87bd3a6e10dd964"
       },
       "id": "biomedical-ai-evaluation",
       "display_name": "Biomedical AI Evaluation",
