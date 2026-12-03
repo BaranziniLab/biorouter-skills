@@ -271,6 +271,35 @@ function noteSentence(note) {
 /** The lab's own work, which the copyright line at the top of the NOTICE covers. */
 const LAB_WORK = "the Baranzini Lab's own work, under the copyright line at the top of this file";
 
+const squash = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+
+/** What makes two credits the same organisation: case, spacing, a bracketed company name and a final stop do not. */
+const creditKey = (c) => squash(String(c).replace(/\([^)]*\)/g, ' ')).replace(/[.,;:\s]+$/, '');
+
+/** What makes two citations the same: case, spacing and a final full stop do not. */
+const citeKey = (c) => squash(c).replace(/[.\s]+$/, '');
+
+/**
+ * Credit lines with each organisation named once: credits that differ only in
+ * spelling (see `creditKey`) collapse to the fullest spelling, in the place of
+ * the first. A compound credit ("X and Jane Doe") is printed as its source
+ * gave it, because its wording is the source's own.
+ */
+export function dedupeCredits(credits) {
+  const best = new Map();
+  for (const c of credits) {
+    const k = creditKey(c);
+    if (!best.has(k) || c.length > best.get(k).length) best.set(k, c);
+  }
+  return [...best.values()];
+}
+
+/** Citations with each one printed once (see `citeKey`), the first spelling kept. */
+export function dedupeCites(cites) {
+  const seen = new Set();
+  return cites.filter((c) => !seen.has(citeKey(c)) && seen.add(citeKey(c)));
+}
+
 /** "a", "a and b", "a, b and c". */
 function joinAnd(xs) {
   return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
@@ -380,10 +409,10 @@ export function renderNotice(catalog, { baseline = null } = {}) {
     if (g.format === 2) {
       // One block may hold the same source as several items record it: every item's credit, people and
       // citation are printed, each once, and a person a credit already names is not repeated after it.
-      const credits = uniq(g.sources.map((x) => oneLine(x.credit)).filter(Boolean));
+      const credits = dedupeCredits(uniq(g.sources.map((x) => oneLine(x.credit)).filter(Boolean)));
       const people = uniq(g.sources.flatMap((x) => list(x.people)).map(oneLine).filter(Boolean)).filter((n) => !credits.some((c) => namesPerson(c, n)));
       text += `\nCredited to ${credits.length ? joinAnd(credits) : 'an uncredited author'}${people.length ? `, with ${people.join(', ')}` : ''}.`;
-      for (const c of uniq(g.sources.map((x) => oneLine(x.cite)).filter(Boolean))) text += `\nCite: ${c}`;
+      for (const c of dedupeCites(uniq(g.sources.map((x) => oneLine(x.cite)).filter(Boolean)))) text += `\nCite: ${c}`;
     }
     if (licenceTokens(u.licence).some((x) => BSD.has(x))) text += `\nThe names of the copyright holders and contributors are not used to endorse or promote Biorouter.`;
     if (g.format === 2 && u.upstream_notice === true) {

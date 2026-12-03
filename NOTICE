@@ -17,7 +17,7 @@ Upstream material
 
 scientific-research, claim-evidence-integrity, scientific-artifacts, simulation-optimization, grant-funding-strategy, empirical-paper-submission-rr, autoskill-workflow-discovery, arbor-optimization, manuscript-peer-review, science-superpowers, scientific-problem-selection, independent-review-loop, ml-experiment-campaign, patent-drafting, mathematical-derivation-and-proof, latex-manuscript-workbench, literature-landscape-review include material from wanshuiyin/Auto-claude-code-research-in-sleep (skills/shared-references (16 files), templates/RESEARCH_BRIEF_TEMPLATE.md, templates/RESEARCH_CONTRACT_TEMPLATE.md, tools/evidence_check.py, skills/paper-claim-audit/SKILL.md, skills/paper-poster-html (2 files), skills/paper-slides/SKILL.md, skills/paper-talk/SKILL.md, skills/slides-polish/SKILL.md, skills/dse-loop/SKILL.md, skills/grant-proposal/SKILL.md, skills/resubmit-pipeline/SKILL.md, skills/research-refine/SKILL.md, skills/rebuttal, skills/kill-argument/SKILL.md, skills/research-implement-feature/SKILL.md, skills/experiment-audit/SKILL.md, skills/result-to-claim/SKILL.md, skills/idea-creator/SKILL.md, templates/IDEA_CANDIDATES_TEMPLATE.md, skills/auto-review-loop/SKILL.md, skills/auto-paper-improvement-loop/SKILL.md, skills/experiment-plan/SKILL.md, skills/experiment-bridge/SKILL.md, skills/ablation-planner/SKILL.md, skills/monitor-experiment/SKILL.md, skills/experiment-queue/SKILL.md, skills/run-experiment/SKILL.md, skills/patent-pipeline, skills/invention-structuring, skills/prior-art-search, skills/patent-novelty-check, skills/claims-drafting, skills/specification-writing, skills/embodiment-description, skills/figure-description, skills/patent-review, templates/INVENTION_BRIEF_TEMPLATE.md, templates/PATENT_CLAIMS_TEMPLATE.md, skills/formula-derivation, skills/proof-writer, skills/proof-checker, skills/lean-formalize, skills/paper-compile/SKILL.md, skills/overleaf-sync/SKILL.md, tools/overleaf_audit.sh, skills/novelty-check/SKILL.md, commit da5ccc2a6bdf560631c0236c4902797a5a30c37a),
 Copyright (c) 2026 wanshuiyin, licensed under MIT.
-Credited to wanshuiyin and wanshuiyin (ARIS), with Yang Ruofeng, Dennis-Huangm, LukeLin, 3mom3, SyntaxSmith, JingxuanKang, Ruofeng Yang, Dengzhe Hou, Gaoyuan, allenjin123, thejesh23, heroarmor, Jianyang Zhang, Yuchen Fan, kiren, cjy4979, Maoli, Alex, ypd, Jeremy-xuan.
+Credited to wanshuiyin (ARIS), with Yang Ruofeng, Dennis-Huangm, LukeLin, 3mom3, SyntaxSmith, JingxuanKang, Ruofeng Yang, Dengzhe Hou, Gaoyuan, allenjin123, thejesh23, heroarmor, Jianyang Zhang, Yuchen Fan, kiren, cjy4979, Maoli, Alex, ypd, Jeremy-xuan.
 Cite: wanshuiyin. Auto-claude-code-research-in-sleep (ARIS). https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
 
 scientific-research, reporting, security-threat-model include material from openai/skills (skills/.curated/define-goal/SKILL.md, skills/.curated/jupyter-notebook/SKILL.md, skills/.curated/jupyter-notebook/assets/experiment-template.ipynb, skills/.curated/jupyter-notebook/assets/tutorial-template.ipynb, skills/.curated/jupyter-notebook/references, skills/.curated/jupyter-notebook/scripts, skills/.curated/security-threat-model, commit 49f948faa9258a0c61caceaf225e179651397431), licensed under Apache-2.0; its licence names no copyright holder.
@@ -111,7 +111,7 @@ Cite: Percie du Sert N, Hurst V, Ahluwalia A, Alam S, Avey MT, Baker M, et al. T
 
 replication-package-audit, statistical-modeling-bayes, python-visualization, literature-landscape-review include material from synthetic-sciences/openscience (backend/cli/skills/core/reproduce/SKILL.md, backend/cli/skills/core/statistical-conventions, backend/cli/skills/core/figures/SKILL.md, backend/cli/skills/core/figures/references/comparison.md, backend/cli/skills/core/figures/assets/figstyle.py, backend/cli/skills/core/literature-review/SKILL.md, commit fea7c5e8c5b710069a765cb07fbfea844440fb6b),
 Copyright 2026 InkVell Inc. (Synthetic Sciences), licensed under Apache-2.0.
-Credited to Synthetic Sciences (InkVell Inc.) and Synthetic Sciences, with Ishaan Gangwani, ishaan1124.
+Credited to Synthetic Sciences (InkVell Inc.), with Ishaan Gangwani, ishaan1124.
 Cite: Synthetic Sciences. OpenScience. https://github.com/synthetic-sciences/openscience
 Its NOTICE file is reproduced in the notice file of each item named here.
 
@@ -119,7 +119,6 @@ replication-package-audit, claim-evidence-integrity, statistical-modeling-bayes,
 Copyright (c) 2026 K-Dense, licensed under MIT.
 Credited to K-Dense, with Aubrey M. Brueckner, Darshil Patel, Yuhuan He, Timothy Kassis.
 Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074
-Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074.
 Cite: Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074. doi:10.48550/arXiv.2610.00074
 Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026).
 
@@ -149,7 +148,6 @@ Credited to GitHub, Inc., with Dan Velton, Guo Cheng, J Burton Lancaster, Shubha
 claim-evidence-integrity, clinical-decision-support-review, grant-funding-strategy, manuscript-peer-review, pharmacometrics-pkpd, bench-assay-analysis, researcher-profile-management include material from mims-harvard/ToolUniverse (plugin/commands/verify-references.md, plugin/commands/cross-validate.md, skills/tooluniverse-clinical-guidelines/SKILL.md, skills/tooluniverse-nih-funding-landscape/SKILL.md, skills/tooluniverse-scientific-peer-review, skills/tooluniverse-pharmacokinetics, skills/tooluniverse-dose-response, skills/tooluniverse-drug-synergy, skills/tooluniverse-enzyme-kinetics, skills/tooluniverse-nih-funding-landscape/SKILL.md, skills/tooluniverse-nih-funding-landscape/references/tool-reference.md, commit 23168a559128900f743be48f4094e4b99596f672), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik) and Shanghua Gao and the ToolUniverse team.
 Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025)
-Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025).
 
 claim-evidence-integrity, autoskill-workflow-discovery, email-inbox-triage, social-presence-manager include material from NousResearch/hermes-agent (skills/research/grounded-citations/SKILL.md, skills/email/email-inbox-triage/SKILL.md, skills/social-media/xurl/SKILL.md, commit 9d88be04def04247afa3ce4561a0b18a10a669cf),
 Copyright (c) 2025 Nous Research, licensed under MIT.
@@ -269,13 +267,12 @@ Credited to Kurt Thorn (kthorn).
 
 systematic-review-prisma, research-evaluation-venues, qualitative-thematic-analysis, psychometrics-sem-measurement, social-science-text-as-data, bibliometric-science-mapping, data-management-sharing-plan include material from wentorai/research-plugins (skills/research/deep-research/scoping-review-guide/SKILL.md, skills/research/deep-research/meta-synthesis-guide/SKILL.md, skills/literature/metadata/journal-metrics-guide/SKILL.md, skills/research/methodology/mixed-methods-guide/SKILL.md, skills/analysis/wrangling/questionnaire-design-guide, skills/domains/education/assessment-design-guide, skills/tools/scraping/web-scraping-ethics-guide/SKILL.md, skills/literature/metadata/bibliometrix-guide, skills/literature/metadata/citation-network-guide, skills/literature/discovery/literature-mapping-guide, skills/research/funding/open-science-guide/SKILL.md, skills/research/funding/zenodo-api/SKILL.md, commit bf44b3cd617fa94c8a1b254c5d1987142ca3d631),
 Copyright (c) 2026 Wentor AI, licensed under MIT.
-Credited to Wentor AI (wentorai) and Wentor AI, with SylvanL.
+Credited to Wentor AI (wentorai), with SylvanL.
 
 physical-science-computing, arbor-optimization, molecular-dynamics, clinical-ai-modeling, differential-expression, experimental-design, metabolomics, microscopy-image-analysis, scientific-problem-selection, pharmacometrics-pkpd, mechanistic-dynamic-modeling, paper-reading-and-appraisal, literature-landscape-review include material from K-Dense-AI/scientific-agent-skills (skills/qutip, skills/pymatgen, skills/arbor, skills/molecular-dynamics, skills/pyhealth, skills/scikit-survival, skills/pydeseq2, skills/experimental-design, skills/nmrglue, skills/13c-metabolic-flux, skills/omero-integration, skills/hypothesis-generation, skills/pkpd-modeling, skills/tellurium, skills/scientific-critical-thinking, skills/paper-lookup/SKILL.md, skills/paper-lookup/references/core.md, skills/paper-lookup/references/unpaywall.md, skills/paper-lookup/references/pmc.md, skills/paper-lookup/references/europepmc.md, commit c21d13b3cc2894680229ba9959a53281acb9200e),
 Copyright (c) 2025 K-Dense Inc. Licensed under MIT.
 Credited to K-Dense Inc. and K-Dense Inc., Timothy Kassis, with Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Kuan-lin Huang.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
-Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026).
 
 grant-funding-strategy, exploratory-data-analysis, research-data-cleaning, email-inbox-triage include material from anthropics/knowledge-work-plugins (small-business/skills/grant-rfp-writer/SKILL.md, data/skills/explore-data, data/skills/validate-data, small-business/skills/inbox-manager, sales/skills/inbox-sweep, commit 5e504ae11498f2b8daa30d86b7dab97b2ecd8092), licensed under Apache-2.0; its licence names no copyright holder.
@@ -472,7 +469,6 @@ figure-qa, science-superpowers, scientific-manuscript-writing, research-integrit
 Copyright (c) 2026 ai4s-research, licensed under MIT.
 Credited to The AI4S Skills Contributors, with ai-boost.
 Cite: The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455
-Cite: The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455.
 
 high-performance-r, interactive-dashboards include material from Broccolito/gptr (inst/gptr/skills/high-performance-r, inst/gptr/skills/shiny-bslib/SKILL.md, commit 0280d953ee426d277021902ebebd013848f7d092), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
 Credited to Baranzini Lab (Wanjun Gu, UCSF).
@@ -568,7 +564,7 @@ Cite: Yila-AI Contributors. Awesome Research Skills. https://github.com/Yila-AI/
 
 scientific-prose-review, latex-manuscript-workbench, paper-reading-and-appraisal include material from christopherkenny/skills (skills/pseudo-merge/SKILL.md, skills/latex-to-typst, skills/paper-summary, commit 4682938542db25c2169909cb4bf494d7a772bd30),
 Copyright (c) 2026 Christopher T. Kenny, licensed under MIT.
-Credited to Christopher T. Kenny and Christopher T. Kenny (christopherkenny).
+Credited to Christopher T. Kenny (christopherkenny).
 
 independent-review-loop includes material from synthetic-sciences/openscience (backend/cli/src/agent/prompt/critique.txt, commit 79c26bc770f2c40498249fd57061450f359121ae),
 Copyright 2025 Synthetic Sciences, licensed under Apache-2.0.

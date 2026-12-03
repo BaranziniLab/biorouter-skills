@@ -581,3 +581,33 @@ test('NOTICE gives the citation of each source it names, and README links a DOI'
   assert.ok(readme.includes(`[PrimeKG paper](https://doi.org/${PAPER_DOI}) by Payal Chandak et al. (CC-BY-4.0)`));
   noLeaks(notice, 'NOTICE');
 });
+
+test('NOTICE names one organisation once, however its credit is spelled', () => {
+  const mk = (id, credit) => {
+    const row = adaptedRow(id);
+    Object.assign(row.source.upstreams[0], { credit, people: [] });
+    return row;
+  };
+  // The same organisation with its company in brackets, without, and with a different case and a final stop.
+  const notice = renderNotice(catalogOf([mk('alpha', 'Synthetic Sciences (InkVell Inc.)'), mk('beta', 'Synthetic Sciences'), mk('gamma', 'synthetic  sciences.')]));
+  const credit = notice.split('\n').find((l) => l.startsWith('Credited to'));
+  assert.equal(credit, 'Credited to Synthetic Sciences (InkVell Inc.).');
+  // Credits that really differ are all kept, and a compound credit is printed as the source gave it.
+  const two = renderNotice(catalogOf([mk('alpha', 'Example Org'), mk('beta', 'Example Org and Jane Doe')]));
+  assert.ok(two.split('\n').some((l) => l === 'Credited to Example Org and Example Org and Jane Doe.'));
+  noLeaks(notice, 'NOTICE');
+});
+
+test('NOTICE prints a citation once, whatever its trailing full stop, spacing or case', () => {
+  const mk = (id, cite) => {
+    const row = adaptedRow(id);
+    row.source.upstreams[0].cite = cite;
+    return row;
+  };
+  const notice = renderNotice(catalogOf([mk('alpha', 'Example Org. Skills, version 0.1.0 (2026). doi:10.5281/zenodo.1'), mk('beta', 'Example Org. Skills, version 0.1.0 (2026). doi:10.5281/zenodo.1.'), mk('gamma', 'Example Org.  Skills, version 0.1.0 (2026). DOI:10.5281/zenodo.1')]));
+  assert.equal(notice.split('\n').filter((l) => l.startsWith('Cite:')).length, 1, 'one citation line');
+  assert.ok(notice.includes('Cite: Example Org. Skills, version 0.1.0 (2026). doi:10.5281/zenodo.1\n'), 'the first spelling is kept');
+  // Citations that really differ are both kept.
+  const two = renderNotice(catalogOf([mk('alpha', 'Example Org. Skills (2026). doi:10.5281/zenodo.1'), mk('beta', 'Example Org. Skills (2026). doi:10.5281/zenodo.2')]));
+  assert.equal(two.split('\n').filter((l) => l.startsWith('Cite:')).length, 2);
+});
