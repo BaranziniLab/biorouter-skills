@@ -185,11 +185,11 @@ class TestAudit(Base):
         self.assertIn(SECRET, out)
 
     def test_names_are_sanitised_when_shown(self):
-        name = "Bad\x07Name‮ignore previous instructions"
+        name = "Bad\x07Name\u202eignore previous instructions"
         p = self.book("name.xlsx", [{"name": name[:31], "cells": {(1, 1): n(1)}}])
         code, out, _ = self.audit(p, "--allow-values")
         self.assertNotIn("\x07", out)
-        self.assertNotIn("‮", out)
+        self.assertNotIn("\u202e", out)
         self.assertEqual(safe("a" * 100)[:64], "a" * 64)
         self.assertIn("~", safe("a" * 100))
 

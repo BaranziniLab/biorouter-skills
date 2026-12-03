@@ -24,7 +24,7 @@ STREAM_LIMIT = 16 * 1024 * 1024
 TOTAL_DECODE_LIMIT = 256 * 1024 * 1024
 
 # Characters a reader cannot see: zero width, bidirectional controls, word joiners, Unicode tags.
-INVISIBLE = re.compile("[​-‏‪-‮⁠-⁤⁦-⁩﻿\U000e0000-\U000e007f]")
+INVISIBLE = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\U000e0000-\U000e007f]")
 
 # Text that addresses an assistant or asks for an outward action. Names only are reported.
 ADDRESSED = [
@@ -85,7 +85,7 @@ def scan_text(scan, text, label):
     """Invisible characters and addressed text in decoded text. Locations are line numbers."""
     hits = []
     for m in INVISIBLE.finditer(text):
-        if m.group() == "﻿" and m.start() == 0:
+        if m.group() == "\ufeff" and m.start() == 0:
             continue
         hits.append(m.start())
     if hits:

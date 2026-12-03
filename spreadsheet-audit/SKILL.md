@@ -5,7 +5,7 @@ user-invocable: true
 license: Apache-2.0
 compatibility: "Python 3.9 or later, standard library only. Runs on this computer with no network calls. Reads .xlsx only; an old .xls, .xlsb or .ods file is refused."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Anthropic Financial Services by Anthropic PBC (Apache-2.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

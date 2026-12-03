@@ -148,12 +148,12 @@ class TextCases(Base):
         self.assertEqual(r["kind"], "text")
 
     def test_zero_width_characters(self):
-        r = self.scan("a.txt", "Normal line\nsneaky​​text here\n")
+        r = self.scan("a.txt", "Normal line\nsneaky\u200b\u200btext here\n")
         self.assertIn("invisible-characters", self.rules(r))
         self.assertIn("lines 2", r["findings"][0]["where"])
 
     def test_leading_bom_is_not_flagged(self):
-        r = self.scan("a.txt", "﻿Plain text\n")
+        r = self.scan("a.txt", "\ufeffPlain text\n")
         self.assertEqual(r["verdict"], "clean")
 
     def test_unicode_tag_characters(self):
