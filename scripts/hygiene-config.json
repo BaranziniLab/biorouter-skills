@@ -6,8 +6,120 @@
   "shared_references": [],
   "vendored_copies": [],
   "egress_declared": [
-    "chemoinformatics",
-    "database-access"
+    {
+      "id": "database-access",
+      "files": {
+        "archive-samplesheets/scripts/archive_samplesheet.py": [
+          "biorouter.ucsf.edu",
+          "www.ebi.ac.uk"
+        ],
+        "ensembl-rest/examples/compara_homology.py": [
+          "rest.ensembl.org"
+        ],
+        "ensembl-rest/examples/lookup_and_overlap.py": [
+          "e110.rest.ensembl.org",
+          "rest.ensembl.org"
+        ],
+        "ensembl-rest/examples/vep_annotation.py": [
+          "grch37.rest.ensembl.org",
+          "rest.ensembl.org"
+        ],
+        "geo-data/examples/search_geo.py": [
+          "ftp.ncbi.nlm.nih.gov"
+        ],
+        "go-annotations/scripts/quickgo_query.py": [
+          "biorouter.ucsf.edu",
+          "www.ebi.ac.uk"
+        ],
+        "interaction-databases/examples/interaction_query.py": [
+          "omnipathdb.org",
+          "signor.uniroma2.it",
+          "version-12-0.string-db.org"
+        ],
+        "interaction-databases/examples/string_network.py": [
+          "version-12-0.string-db.org"
+        ],
+        "ontology-term-resolution/scripts/id_client.py": [
+          "bioregistry.io",
+          "identifiers.org",
+          "ontobee.org",
+          "resolver.api.identifiers.org"
+        ],
+        "ontology-term-resolution/scripts/ols_client.py": [
+          "purl.obolibrary.org",
+          "www.ebi.ac.uk",
+          "www.orpha.net"
+        ],
+        "ontology-term-resolution/scripts/zooma_client.py": [
+          "www.ebi.ac.uk"
+        ],
+        "ortholog-inference/examples/compara_orthologs.py": [
+          "rest.ensembl.org"
+        ],
+        "ortholog-inference/examples/cross_resource.py": [
+          "data.orthodb.org",
+          "omabrowser.org",
+          "rest.ensembl.org"
+        ],
+        "ortholog-inference/examples/kegg_orthology.py": [
+          "rest.kegg.jp"
+        ],
+        "protein-domain-lookup/scripts/interpro_query.py": [
+          "biorouter.ucsf.edu",
+          "www.ebi.ac.uk"
+        ],
+        "regulatory-element-databases/scripts/regulatory_query.py": [
+          "biorouter.ucsf.edu",
+          "jaspar.elixir.no",
+          "unibind.uio.no",
+          "www.encodeproject.org"
+        ],
+        "remote-homology/examples/pfam_annotation.sh": [
+          "ftp.ebi.ac.uk"
+        ],
+        "sra-data/examples/download_batch.sh": [
+          "www.ebi.ac.uk"
+        ],
+        "tcga-gdc-xena/scripts/gdc_query.py": [
+          "api.gdc.cancer.gov",
+          "biorouter.ucsf.edu"
+        ],
+        "tissue-expression-atlases/scripts/atlas_query.py": [
+          "biorouter.ucsf.edu",
+          "gtexportal.org",
+          "www.proteinatlas.org"
+        ],
+        "ucsc-genome-browser-api/scripts/ucsc_query.py": [
+          "api.genome.ucsc.edu",
+          "biorouter.ucsf.edu"
+        ],
+        "uniprot-access/SKILL.md": [
+          "rest.uniprot.org",
+          "www.uniprot.org"
+        ],
+        "uniprot-access/examples/isoforms_and_xrefs.py": [
+          "rest.uniprot.org"
+        ],
+        "uniprot-access/examples/uniprot_query.py": [
+          "rest.uniprot.org"
+        ]
+      }
+    },
+    {
+      "id": "chemoinformatics",
+      "files": {
+        "bioactivity-data-curation/scripts/bioactivity_curate.py": [
+          "biorouter.ucsf.edu",
+          "www.ebi.ac.uk"
+        ],
+        "drug-drug-interaction/examples/planted_instruction.json": [
+          "example.invalid"
+        ],
+        "drug-drug-interaction/scripts/self_test.py": [
+          "example.invalid"
+        ]
+      }
+    }
   ],
   "env_read_declared": [],
   "prompt_text_allow": [],

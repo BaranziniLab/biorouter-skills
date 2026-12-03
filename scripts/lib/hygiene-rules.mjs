@@ -84,8 +84,6 @@ export function readHygieneBaseline(root) {
 const BINARY_EXT = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.ico', '.tif', '.tiff', '.pdf', '.zip', '.gz', '.tgz', '.bz2', '.xz', '.7z', '.tar', '.whl', '.woff', '.woff2', '.ttf', '.otf', '.eot', '.mp3', '.mp4', '.wav', '.mov', '.webm', '.pptx', '.docx', '.xlsx', '.parquet', '.feather', '.h5', '.hdf5', '.rds', '.rdata', '.npy', '.npz', '.pkl', '.pickle', '.so', '.dylib', '.dll', '.exe', '.pyc', '.bam', '.cram', '.bgz', '.svgz']);
 /** Largest file the security rules read in full, in bytes; a bigger one fails closed. */
 const MAX_SCAN_BYTES = 64 * 1024 * 1024;
-/** Prose and data extensions the egress and credential rules (H12, H13) do not read as code. */
-const PROSE_EXT = new Set(['.md', '.markdown', '.txt', '.rst', '.csv', '.tsv']);
 
 /**
  * The shared security scan for H11 to H15 covers every file in an item:
@@ -508,6 +506,12 @@ const EGRESS = [
   /\bdownload\.file\s*\(|\bhttr2?::|\bcurl::|\bRCurl\b|\breadLines\s*\(\s*url/,
   /\bInvoke-WebRequest\b|\bInvoke-RestMethod\b/,
   /\bscp\b[^\n]*@|\brsync\b[^\n]*::?[^\s]*@/,
+  // Raw sockets: socket.create_connection, socket.socket().connect, and connect to a (host, port) literal.
+  /\bsocket\.create_connection\b|\bsocket\.socket\s*\(\s*\)\s*\.connect\b|\.connect\(\s*\(\s*['"`][^'"`\n]+['"`]\s*,/,
+  // Name lookups and netcat-style clients.
+  /\bnslookup\b|\bnetcat\b|(?<![\w.\/-])nc\s+[-\w.]+\s+\d{2,5}\b|\btelnet\s+[\w.-]+\s+\d/,
+  // Command lists handed to a process runner: subprocess.run(['curl', ...]), exec(["wget", ...]).
+  /['"`](?:curl|wget)['"`]\s*,/,
 ];
 
 export function egressIn(text) {
@@ -518,15 +522,81 @@ export function egressIn(text) {
   return null;
 }
 
+/** Prose and data files (.md, .txt, .rst, ...) are read by the agent as instructions. Every fetch in them is documentation of a command, so H12 reads them for the shapes that send something out: an upload, a POST, a push. A plain download named in prose is left to H14 (which reads prose) and to the item's own scripts. */
+const PROSE_EXT = new Set(['.md', '.markdown', '.txt', '.rst', '.csv', '.tsv']);
+const PROSE_SEND = [
+  /(?<![\w.\/-])(?:curl|wget)\b[^\n]*(?:\s-[dFT]\b|\s-[dFT][^\s]|\s--(?:data|data-binary|data-raw|data-urlencode|form|upload-file|post-data|post-file|json|body-file)\b|\s-X\s*(?:POST|PUT|PATCH)\b|\s--request\s+(?:POST|PUT|PATCH)\b)/,
+  /\brequests\.(?:post|put|patch)\b|\bhttpx\.(?:post|put|patch)\b|\burlopen\s*\([^\n]*\bdata\s*=/,
+  /\bgit\s+push\b/,
+  /\bscp\b[^\n]*@|\brsync\b[^\n]*::?[^\s]*@/,
+];
+
+export function egressInProse(text) {
+  for (const re of PROSE_SEND) {
+    const m = re.exec(text);
+    if (m) return { match: m[0], line: text.slice(0, m.index).split('\n').length };
+  }
+  return null;
+}
+
+/** The hosts a text names as literal URLs (https, http, ftp, sftp, ssh, git, s3), lower-cased. */
+export function literalHostsIn(text) {
+  const hosts = new Set();
+  for (const m of text.matchAll(/\b(?:https?|ftps?|sftp|ssh|git|s3):\/\/([A-Za-z0-9.-]+)/gi)) hosts.add(m[1].toLowerCase());
+  return [...hosts].sort();
+}
+
+/**
+ * egress_declared: one entry per item, naming each file of the item that reaches
+ * the network and the literal hosts that file may contact:
+ *   { "id": "database-access", "files": { "ensembl-rest/examples/x.py": ["rest.ensembl.org"] } }
+ * A file not named, or a host not named for its file, fails H12, so a declaration
+ * covers exactly what it lists. A string entry (the whole item excused) is refused.
+ * Returns the parsed map and the problems with the declarations themselves.
+ */
+export function egressDeclarations(config, rows) {
+  const decl = new Map();
+  const problems = [];
+  const ids = new Set(rows.map((r) => r.id));
+  for (const d of list(config.egress_declared)) {
+    const files = d && typeof d === 'object' && !Array.isArray(d) ? d.files : null;
+    const ok = typeof d?.id === 'string' && files && typeof files === 'object' && !Array.isArray(files) && Object.keys(files).length > 0
+      && Object.values(files).every((h) => Array.isArray(h) && h.every((x) => typeof x === 'string'));
+    if (!ok) {
+      problems.push(fail('H12', `egress-declared-shape:${String(d?.id ?? d)}`, `egress_declared entry ${JSON.stringify(d)} needs an id and a files object that maps each file to its list of hosts`));
+      continue;
+    }
+    if (!ids.has(d.id)) {
+      problems.push(fail('H12', `egress-declared-stale:${d.id}`, `egress_declared names ${d.id}, which is not an item in catalog.json`));
+      continue;
+    }
+    decl.set(d.id, { files: new Map(Object.entries(files).map(([rel, hosts]) => [rel, new Set(hosts.map((h) => h.toLowerCase()))])) });
+  }
+  return { decl, problems };
+}
+
 export function ruleH12(rows, filesOf, config) {
   const out = [];
-  const declared = new Set(list(config.egress_declared));
+  const { decl, problems } = egressDeclarations(config, rows);
+  out.push(...problems);
   for (const r of rows.filter(isActive)) {
-    if (declared.has(r.id)) continue;
-    for (const f of filesOf(r)) {
-      if (f.unscannable || PROSE_EXT.has(f.ext.toLowerCase())) continue;
-      const e = egressIn(f.text);
-      if (e) out.push(fail('H12', `egress:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${e.line} reaches the network (${e.match.trim().slice(0, 60)}); declare the item in ${HYGIENE_CONFIG_FILE} egress_declared once its hosts are in its SKILL.md`, [`skill:${r.id}`]));
+    const d = decl.get(r.id);
+    const files = filesOf(r);
+    if (d) {
+      const have = new Set(files.map((f) => f.rel));
+      for (const rel of d.files.keys()) if (!have.has(rel)) out.push(fail('H12', `egress-declared-missing:${r.id}:${rel}`, `${r.id}: egress_declared names ${rel}, which is not a file of the item`, [`skill:${r.id}`]));
+    }
+    for (const f of files) {
+      if (f.unscannable) continue;
+      const e = PROSE_EXT.has(f.ext.toLowerCase()) ? egressInProse(f.text) : egressIn(f.text);
+      if (!e) continue;
+      if (d && d.files.has(f.rel)) {
+        const allowed = d.files.get(f.rel);
+        const outside = literalHostsIn(f.text).filter((h) => !allowed.has(h));
+        if (outside.length) out.push(fail('H12', `egress-host:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} contacts ${outside.join(', ')}, which its egress_declared entry does not name`, [`skill:${r.id}`]));
+        continue;
+      }
+      out.push(fail('H12', `egress:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${e.line} reaches the network (${e.match.trim().slice(0, 60)}); declare the file and its hosts in ${HYGIENE_CONFIG_FILE} egress_declared once its hosts are in its SKILL.md`, [`skill:${r.id}`]));
     }
   }
   return out;
@@ -541,6 +611,9 @@ const ENV_READ = [
   /\bopen\([^)\n]*\.env\b/,
   /\bcat\s+[^\n|;]*\.env\b|\bsource\s+[^\n;]*\.env\b|(?:^|\s)\.\s+[^\n;]*\.env\b/,
   /~\/\.(?:aws|ssh|netrc|gnupg|kube|docker)\b|\.git-credentials/,
+  // A credential path built from the home folder: os.environ['HOME'] + '/.aws/credentials', Path.home() / '.ssh'.
+  /(?:os\.(?:environ|getenv)\s*\(?\s*\[?\s*['"`]HOME['"`]|Path\.home\s*\(\s*\)|os\.path\.expanduser\s*\(\s*['"`]~['"`]\s*\))[^\n]{0,120}?(?:\.aws|\.ssh|\.netrc|\.gnupg|\.kube|\.docker|credentials|\.git-credentials)\b/,
+  /\bid_(?:rsa|ed25519|ecdsa|dsa)\b/,
 ];
 
 export function ruleH13(rows, filesOf, config) {
@@ -549,7 +622,7 @@ export function ruleH13(rows, filesOf, config) {
   for (const r of rows.filter(isActive)) {
     if (declared.has(r.id)) continue;
     for (const f of filesOf(r)) {
-      if (f.unscannable || PROSE_EXT.has(f.ext.toLowerCase())) continue;
+      if (f.unscannable) continue;
       for (const re of ENV_READ) {
         const m = re.exec(f.text);
         if (m) {
@@ -565,9 +638,12 @@ export function ruleH13(rows, filesOf, config) {
 // ---------------------------------------------------------------------------
 // H14, a download piped into a shell.
 
+// Anything a downloaded script can be run by once it is piped in: a POSIX or
+// other shell, an interpreter (also read from stdin with "-"), a sourcing
+// builtin, xargs (which runs what it is given) and the PowerShell family.
+const PIPE_RUNNER = String.raw`(?:(?:(?:ba|z|da|k|t|c|fi)?sh|tcsh|csh|fish)|python[\d.]*|perl|ruby|node|Rscript|R|php|pwsh|powershell|xargs|source|eval|\.)`;
 const CURL_SHELL = [
-  /\b(?:curl|wget)\b[^\n]*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:env\s+(?:-\S+\s+|\w+=\S+\s+)*)?(?:\/\S*\/)?(?:ba|z|da|k)?sh\b/,
-  /\b(?:curl|wget)\b[^\n]*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:env\s+(?:-\S+\s+|\w+=\S+\s+)*)?(?:\/\S*\/)?(?:python3?|perl|ruby|node)\b/,
+  new RegExp(String.raw`\b(?:curl|wget)\b[^\n]*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:env\s+(?:-\S+\s+|\w+=\S+\s+)*)?(?:\/\S*\/)?${PIPE_RUNNER}(?![\w-])`, 'm'),
   /\b(?:sh|bash|zsh)\s+<\(\s*(?:curl|wget)\b/,
   // Command substitution handed to a shell or evaluator: bash -c "$(curl ...)", eval "$(curl ...)", python - <<<"$(curl ...)".
   /\b(?:(?:ba|z|da|k)?sh|python3?|perl|ruby|node)\b[^\n]*(?:-c\s+|<<<\s*)["']?(?:\$\(|`)\s*(?:curl|wget)\b/,
@@ -579,18 +655,56 @@ const CURL_SHELL = [
   /\|\s*iex\b/i,
 ];
 
+// A download saved to a file on one line and run from that file on a later
+// line: curl -o i.sh URL, then chmod +x i.sh, ./i.sh (or sh i.sh, source i.sh).
+// The file name is matched within the same text, so a download of data that
+// some other script runs is not flagged. Dataflow across files is not followed.
+const RUNNER_OF = String.raw`(?:(?:sudo\s+)?(?:(?:(?:ba|z|da|k|t|c|fi)?sh|tcsh|csh|fish)|python[\d.]*|perl|ruby|node|Rscript|R|php|pwsh|powershell|source|\.)\s+(?:-\S+\s+)*)`;
+const escapeRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export function downloadRunsLater(text) {
+  const lines = text.split('\n');
+  let offset = 0;
+  for (const line of lines) {
+    const start = offset;
+    offset += line.length + 1;
+    const dl = /(?<![\w.\/-])(curl|wget)\b/.exec(line);
+    if (!dl) continue;
+    const isWget = dl[1] === 'wget';
+    const named = isWget
+      ? /(?:^|\s)-O\s*(?:=\s*)?(?!-\s|-$)(["']?)([^\s"'|;&<>]+)\1/.exec(line) ?? /--output-document(?:=|\s+)(["']?)([^\s"'|;&<>]+)\1/.exec(line)
+      : /(?:^|\s)(?:-o|--output)(?:=|\s+)(["']?)([^\s"'|;&<>]+)\1/.exec(line);
+    if (!named) continue;
+    const name = named[2];
+    if (name === '-' || name === '/dev/null') continue;
+    const later = text.slice(start + line.length);
+    const run = new RegExp(String.raw`(?:^|[\s;&|(])(?:${RUNNER_OF}|\.\/)${escapeRe(name)}(?=[\s;&|)]|$)`, 'm');
+    const m = run.exec(later);
+    if (m) {
+      // The match opens with one separator character, so the run starts one character in.
+      const at = start + line.length + m.index + 1;
+      return { name, line: text.slice(0, at).split('\n').length };
+    }
+  }
+  return null;
+}
+
 export function ruleH14(rows, filesOf) {
   const out = [];
   for (const r of rows.filter(isActive)) {
     for (const f of filesOf(r)) {
       if (f.unscannable) continue;
+      let found = null;
       for (const re of CURL_SHELL) {
         const m = re.exec(f.text);
-        if (m) {
-          out.push(fail('H14', `pipe-to-shell:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${f.text.slice(0, m.index).split('\n').length} pipes a download into a shell or interpreter`, [`skill:${r.id}`]));
-          break;
-        }
+        if (m) { found = m.index; break; }
       }
+      if (found !== null) {
+        out.push(fail('H14', `pipe-to-shell:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${f.text.slice(0, found).split('\n').length} pipes a download into a shell or interpreter`, [`skill:${r.id}`]));
+        continue;
+      }
+      const later = downloadRunsLater(f.text);
+      if (later) out.push(fail('H14', `pipe-to-shell:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${later.line} runs "${later.name}", which an earlier line downloads`, [`skill:${r.id}`]));
     }
   }
   return out;

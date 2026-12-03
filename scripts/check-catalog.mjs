@@ -79,7 +79,8 @@ import {
 export function folderFileKinds() {
   return Object.entries(FOLDER_FILE_SUBJECTS).map(([rule, kinds]) => `${rule} ${kinds.join(', ')}`).join('; ');
 }
-import { HYGIENE_CONFIG_FILE, hygieneFailures, readHygieneBaseline, readHygieneConfig } from './lib/hygiene-rules.mjs';
+import { HYGIENE_BASELINE_FILE, HYGIENE_CONFIG_FILE, hygieneFailures, readHygieneBaseline, readHygieneConfig } from './lib/hygiene-rules.mjs';
+import { hygieneGrowthFailures } from './lib/hygiene-growth.mjs';
 import { PROVENANCE_FILE, renderProvenanceMd } from './lib/provenance-md.mjs';
 import { REPO_ROOT, bundleComponents, discoverFolders, readSkillFile, skillFilesIn, listTree } from './lib/repo.mjs';
 import { setMetadata } from './lib/frontmatter.mjs';
@@ -614,6 +615,7 @@ export function runCheck({
   frozenRows = { count: PROVENANCE_BASELINE_ROWS, sha256: PROVENANCE_BASELINE_ROWS_SHA256 },
   hygiene = fs.existsSync(path.join(root, HYGIENE_CONFIG_FILE)),
   hygieneBaseline = null, baseCatalog = null, requireHygiene = false, requireBase = false,
+  baseHygiene = null,
 } = {}) {
   const errors = [];
   const warnings = [];
@@ -699,6 +701,7 @@ export function runCheck({
   // repository carries scripts/hygiene-config.json (or when asked to), and the
   // failures that exist today are accepted from scripts/hygiene-baseline.json.
   const hygieneEntries = [];
+  const hygieneGrowth = [];
   // The command line refuses to run without the config (deleting it must not turn
   // the rules off) and, in a pull request, without the base H18 compares against.
   if (requireHygiene && !fs.existsSync(path.join(root, HYGIENE_CONFIG_FILE)))
@@ -713,6 +716,19 @@ export function runCheck({
       extraJobs: list(jobs?.required).map((j) => j?.job).filter(Boolean),
     }));
     hygieneEntries.push(...(hygieneBaseline ?? readHygieneBaseline(root)));
+    // The growth guard: in a pull request (a base branch given), the baseline and the
+    // declarations may not gain a failure or a declaration the base does not have.
+    // Its failures are never baselined.
+    if (baseHygiene) {
+      hygieneGrowth.push(...hygieneGrowthFailures({
+        headBaseline: hygieneBaseline ?? readHygieneBaseline(root),
+        baseBaseline: baseHygiene.baseline,
+        headConfig: readHygieneConfig(root),
+        baseConfig: baseHygiene.config,
+        shaOf: baseHygiene.shaOf,
+        rowPath: (id) => list(catalog?.items).find((r) => r.id === id)?.path ?? null,
+      }));
+    }
   }
 
   // The baselines: catalog.json's and the extension catalog's (no provenance
@@ -729,7 +745,28 @@ export function runCheck({
   errors.push(...result.errors);
   // The guard's own failures are never baselined.
   errors.push(...guard.problems);
+  errors.push(...hygieneGrowth);
   return { errors, warnings, accepted: result.accepted, raw, threshold };
+}
+
+/** The base branch's hygiene baseline and config (null when it has none) and a reader of its file hashes. */
+function readBaseHygiene(root, ref) {
+  const show = (p) => spawnSync('git', ['-C', root, 'show', `${ref}:${p}`], { maxBuffer: 64 * 1024 * 1024 });
+  const json = (p) => {
+    const r = show(p);
+    if (r.status !== 0) return null;
+    return JSON.parse(r.stdout.toString('utf8'));
+  };
+  const baselineDoc = json(HYGIENE_BASELINE_FILE);
+  const shaOf = (p) => {
+    const r = show(p);
+    return r.status === 0 ? crypto.createHash('sha256').update(r.stdout).digest('hex').slice(0, 8) : null;
+  };
+  return {
+    baseline: baselineDoc ? list(baselineDoc.baseline_violations) : null,
+    config: json(HYGIENE_CONFIG_FILE),
+    shaOf,
+  };
 }
 
 function parseArgs(argv) {
@@ -797,7 +834,8 @@ async function main() {
     console.log(`wrote ${entries.length} hygiene baseline entries`);
     return 0;
   }
-  const res = runCheck({ root: args.root, catalog, builtins, jobs, extensions, baseCatalog, requireHygiene: true, requireBase: args.requireBase });
+  const baseHygiene = args.baseRef ? readBaseHygiene(args.root, args.baseRef) : null;
+  const res = runCheck({ root: args.root, catalog, builtins, jobs, extensions, baseCatalog, requireHygiene: true, requireBase: args.requireBase, baseHygiene });
   if (args.json) {
     console.log(JSON.stringify({ ok: res.errors.length === 0, errors: res.errors, warnings: res.warnings, accepted: res.accepted }, null, 2));
   } else {

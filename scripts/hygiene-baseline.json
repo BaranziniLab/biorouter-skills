@@ -177,10 +177,24 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:biomedical-imaging-pathology:references/imaging-data-commons/references/rest_api_guide.md@bb504309",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "reference example of a POST of a SQL query to the public Imaging Data Commons API; sends the query text only"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:biomedical-imaging-pathology:references/imaging-data-commons/scripts/check_version.py@3bf30b9b",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "a version check that reads the PyPI and GitHub release feeds; fixed public hosts, no user data sent"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:causal-genomics:effector-gene-prioritization/SKILL.md@c3916967",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "example GraphQL POST to the public Open Targets API; sends the gene query the person gives"
     },
     {
       "rule": "H12",
@@ -257,6 +271,13 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:clinical-databases:clinvar-lookup/SKILL.md@eedafbc3",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "example PUT to the ClinGen allele registry; sends the variant the person gives, and is a documented call the agent may run"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:clinical-databases:clinvar-lookup/examples/clinvar_query.py@782e449f",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -268,6 +289,13 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "an example client for the NCBI variation service (dbSNP); sends the rs number the person gives"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:clinical-databases:gnomad-frequencies/SKILL.md@5726fc9b",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "example GraphQL POST to the public gnomAD API; sends the variant query the person gives"
     },
     {
       "rule": "H12",
@@ -305,9 +333,37 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:commit-commands:SKILL.md@0c36ec81",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "names a git push to a remote as a step of the skill; baselined for review, the skill's own gate on it not yet checked"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:crispr-screens:bagel-essentiality/examples/run_bagel2.sh@896cd9f2",
       "wp": "W19-HYGIENE",
       "note": "an example that downloads a reference essential-gene list when it is missing; reference data in, nothing uploaded"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:crispr-screens:drugz-chemogenomic/examples/run_drugz.py@bfb94b7e",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "example that downloads a reference file with curl to a path the script names; reference data in, nothing uploaded"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:geospatial-science:references/geomaster/references/data-sources.md@47d14959",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "reference example of a POST query to the public Overpass API; sends the query text the person writes, nothing else"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:hookify:references/research-recipes.md@fbed00a0",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a regular expression in a recipe that recognises upload commands; the recipe sends nothing"
     },
     {
       "rule": "H12",
@@ -315,6 +371,20 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
       "note": "test input: the curl text is a string the test feeds to the checker, not a network call the item makes"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:interactive-dashboards:developing-with-streamlit/SKILL.md@63a2ad87",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "example POST to a Streamlit server on the loopback address; no external host"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:interactive-dashboards:developing-with-streamlit/references/testing.md@354c083e",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "example POST to a Streamlit server on the loopback address; no external host"
     },
     {
       "rule": "H12",
@@ -412,6 +482,13 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:repo-sensitive-data-hygiene:references/incident-response.md@a7e3992e",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "instruction for the person to push a cleaned history after an explicit yes naming the remote; baselined for review"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:repo-sensitive-data-hygiene:tests/test_check_secrets.py@45d62f98",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
@@ -440,6 +517,20 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:science-superpowers:reporting-and-archiving-findings/SKILL.md@9ed9fb35",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "names a git push to a remote as a step of the skill; baselined for review, the skill's own gate on it not yet checked"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:scientific-artifacts:markdown-mermaid/references/markdown_style_guide.md@ecc85928",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "style guide; the line lists git push as an example of a command name in code formatting, and no script runs it"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:scientific-prose-review:scripts/tests/test_scripts.py@fc73a782",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -450,6 +541,13 @@
       "subject": "egress:scientific-python-development:python-packaging/assets/github-actions-publish.yml@7fe0fd5e",
       "wp": "W19-HYGIENE",
       "note": "the match is a comment giving a git ls-remote command for a person to check a tag; the workflow does not run it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:scientific-python-development:python-release/SKILL.md@86f24ed9",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the skill makes the person approve each push and publish before it runs; the matched line is one such step; baselined for review"
     },
     {
       "rule": "H12",
@@ -471,6 +569,13 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "an example client for the AlphaFold Protein Structure Database; sends the accession the person gives"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:structural-biology:modern-structure-prediction/SKILL.md@baa34894",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "example POST of a protein sequence to a structure prediction service; the sequence leaves the machine by design and the skill names it"
     },
     {
       "rule": "H12",
@@ -507,10 +612,45 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:superpowers:finishing-a-development-branch/SKILL.md@1da92da8",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "names a git push to a remote as one of the options the person chooses from; baselined for review"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:systematic-review-prisma:references/meta-analysis-pipeline/scripts/cohort_overlap_check.py@7cbc0055",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "a client for NCBI E-utilities that looks up the PubMed records the person lists; sends only those identifiers"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:citation-library-management:SKILL.md@688f2eca",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "warns that a .env file in a project folder must not hold the library key; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:citation-library-management:references/pyzotero.md@7b8d12d8",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "says not to create a .env file inside a project; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:citation-library-management:references/pyzotero/references/authentication.md@7fdc7a9e",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "security guidance to keep API keys out of source and .env files; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:clinical-decision-support-review:references/treatment-plans/references/security_validation.md@6b87ff0e",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "lists removed capabilities, including .env loading; reads none"
     },
     {
       "rule": "H13",
@@ -535,6 +675,13 @@
     },
     {
       "rule": "H13",
+      "subject": "env:commit-commands:SKILL.md@0c36ec81",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "describes the pre-commit screen, which reads only staged file names and never contents; reads no .env file"
+    },
+    {
+      "rule": "H13",
       "subject": "env:commit-commands:scripts/precommit_screen.py@6328b464",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
@@ -549,6 +696,20 @@
     },
     {
       "rule": "H13",
+      "subject": "env:exploratory-data-analysis:references/database_route.md@82faa84e",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "tells the agent not to build a connection string or read a password from the environment; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:hookify:SKILL.md@ca1ed073",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "an example grep that flags .env and key file names in staged paths; it lists names and reads no credential file"
+    },
+    {
+      "rule": "H13",
       "subject": "env:hookify:tests/test_recipes.py@269d1785",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
@@ -556,10 +717,101 @@
     },
     {
       "rule": "H13",
+      "subject": "env:hugging-science-resource-discovery:SKILL.md@cb32175c",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "names .env files among places a token may sit when a gated resource fails; whether the skill itself reads them is to be checked in review"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:manuscript-peer-review:SKILL.md@50b5e4e3",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a list of things the reviewer must not read, including .env files; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:manuscript-peer-review:references/security_validation.md@3d24c7aa",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "lists removed capabilities, including .env loading; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:materials-informatics:references/pymatgen.md@04c568a3",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "tells the agent not to traverse .env files or dump environment variables; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:microscopy-image-analysis:references/omero-image-servers.md@3953b193",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "tells the agent not to search parent folders or load .env files; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:r-package-development:r-cli/references/inline-markup.md@1ed5cb03",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "an example cli message that names ~/.ssh/config as a file with insecure permissions; the example reads nothing"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:r-package-development:tidy-evaluation/SKILL.md@e026253a",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a table row about the .env pronoun in tidy evaluation; not a file read"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:ralph:agent-instructions.md@b97b52a2",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "instruction to commit only named files and never stage data outside the story; mentions .env handling as a limit; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:remote-compute-runs:references/detached-server-runs.md@2100fee8",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "says ssh calls use an alias from the person's ~/.ssh/config; the skill reads no key file"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:remote-compute-runs:references/safety-and-approvals.md@042207b0",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a row of an approvals table naming edits to ~/.ssh/config as a change the person approves; reads none"
+    },
+    {
+      "rule": "H13",
       "subject": "env:replication-package-audit:scripts/check_secrets.py@b6bdcedc",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
       "note": "the script lists credential file names so it can refuse them (or checks that .env is ignored); it never reads a .env file"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:repo-sensitive-data-hygiene:SKILL.md@0907abe1",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "advises keeping credentials out of the tree and names environment variables as the place for them; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:repo-sensitive-data-hygiene:references/incident-response.md@a7e3992e",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "gives a secrets-scanner command for the person to run on a clone; the command is named in prose and the scanner reads credential names only without --include-source"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:repo-sensitive-data-hygiene:references/prevention.md@04e1f260",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "advises committing .env.example with placeholders only; reads no .env file"
     },
     {
       "rule": "H13",
@@ -577,10 +829,73 @@
     },
     {
       "rule": "H13",
+      "subject": "env:reporting:marimo-notebook/references/ANYWIDGET.md@762e1beb",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a path-handling note that mentions .env only in passing; the skill reads no environment file"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:research-environments-and-ci:research-containers/references/failure-checklist.md@d204dfe5",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a checklist item warning against a .env file copied into an image; reads none"
+    },
+    {
+      "rule": "H13",
       "subject": "env:research-environments-and-ci:research-containers/scripts/dockerfile_audit.py@84ed4518",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
       "note": "the script lists credential file names so it can refuse them (or checks that .env is ignored); it never reads a .env file"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:scientific-artifacts:markdown-mermaid/templates/project_documentation.md@58da3442",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "template table row that lists .env as a file kept out of Git; the template reads no file"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:scientific-data-engineering:references/dask/references/schedulers.md@ad95a4a2",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "documents DASK_ environment variables for connecting to a cluster; no .env file is read"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:scientific-manuscript-writing:references/authorship_ai_confidentiality.md@bde7c701",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "says the assistant reads no variables or .env files; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:scientific-manuscript-writing:references/cli_reference.md@8ebc00ca",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "says the tool reads no environment variables or .env files; reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:scientific-python-development:python-release/references/release-and-cite.md@7ca19b94",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "advises a secret scan of the whole history before publishing; names .env files as something to check, reads none"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:skill-package-security-audit:SKILL.md@ef999697",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "describes the scanner's refusal to open a folder that holds SSH or cloud credentials; the scanner lists such entries and does not read them"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:skill-package-security-audit:references/investigate-and-refute.md@a4a97f6b",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "describes how the scanner lists credential entries without opening them; reads none"
     },
     {
       "rule": "H13",
@@ -595,6 +910,13 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "test code: writes a .env with a split-up fake key into a temporary package and asserts the scanner lists the file and never reads it"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:ucsf-hpc:SKILL.md@f2e8b256",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "example ssh-keygen command that creates a key under ~/.ssh for the person to run; the skill names the key path and reads no existing key"
     },
     {
       "rule": "H14",
