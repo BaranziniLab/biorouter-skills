@@ -41203,7 +41203,7 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/single-cell",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "aliases": [],
       "job": "biomed.single-cell",
@@ -41648,6 +41648,33 @@
             "owner": "external",
             "taken": "2026-12-01",
             "cite": null
+          },
+          {
+            "kind": "repository",
+            "repo": "PharMolix/OpenBioMed",
+            "display": "OpenBioMed",
+            "url": "https://github.com/PharMolix/OpenBioMed",
+            "path": "skills/single-cell-foundation-model-scrna-seq-geneformer",
+            "ref": "main",
+            "commit": "5ddc32de1849b3e8c41dd69c71761afc27899480",
+            "version": null,
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2023 Pharmolix",
+            "copyright_note": null,
+            "credit": "Pharmolix",
+            "people": [],
+            "use": [
+              "text"
+            ],
+            "what": "the Geneformer workflow facts of skills/single-cell-foundation-model-scrna-seq-geneformer (SKILL.md, references/workflows.md and references/sources-and-notes.md) at 5ddc32de, restated in new wording as this item's reference-mapping/references/geneformer-contract.md; no code is copied, and the project's USE_POLICY.md, which restricts the BioMedGPT models only, is not used",
+            "files": [
+              "reference-mapping/references/geneformer-contract.md"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-03",
+            "cite": null
           }
         ],
         "ideas_from": [],
@@ -41661,7 +41688,7 @@
             "reason": "the free-key fetcher, which obtains shared provider keys from a third-party server, and the proxy relay, which sends provider requests through a third-party worker, are not used or described as options: a person's own configured provider is the only route"
           }
         ],
-        "changes": "Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of every component, reference-mapping and the moved-in single-cell-pipeline included; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation. Also in 1.2.0: moved in: scrnaseq-pipeline (from workflows, now single-cell-pipeline). Version 1.3.0 adds to markers-annotation: references/active-evidence-annotation.md, references/subcluster-marker-views.md, references/macrophage-programs.md and references/t-cell-programs.md, rewritten for Biorouter from the CASSIA reference library and subcluster marker sets (new wording and layout, no code taken), and scripts/subcluster_marker_views.py (written for Biorouter, runs the shared HDF5 guard first and refuses raw counts, whose nonzero values are all whole numbers or whose maximum is above 20), with tests in markers-annotation/tests/test_subcluster_marker_views.py; the CASSIA free-key fetcher and proxy relay are not used. Every component's SKILL.md carries the new version. Version 1.3.0 adds a section on LLM-assisted hierarchical labelling to cell-annotation/SKILL.md, with scripts/check_label_table.py, scripts/self_test.py and three invented examples written for Biorouter, and a section on the three CellPhoneDB modes, microenvironments and the safe handling of inputs, installs and outputs to cell-communication/SKILL.md. Version 1.3.0 adds an embedding audit to batch-integration: batch-integration/references/embedding-audit.md and a section in batch-integration/SKILL.md restate, in new wording, the checks of the ClawBio scrna-embedding-audit skill (a same-run PCA baseline and random control, ten scIB-style metrics, a half-sample verdict rule, abstention reasons) with Biorouter handling added: the HDF5 guard first, file strings treated as data, file name only and pseudonymised batch values in shared output, and no use of the ClawBio runner. No upstream code is copied. Version 1.3.0 adds the genotype-demultiplexing component written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files. Version 1.3.0 adds the components single-cell-raw-to-counts and single-cell-pseudobulk-differential-state.",
+        "changes": "Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of every component, reference-mapping and the moved-in single-cell-pipeline included; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation. Also in 1.2.0: moved in: scrnaseq-pipeline (from workflows, now single-cell-pipeline). Version 1.3.0 adds to markers-annotation: references/active-evidence-annotation.md, references/subcluster-marker-views.md, references/macrophage-programs.md and references/t-cell-programs.md, rewritten for Biorouter from the CASSIA reference library and subcluster marker sets (new wording and layout, no code taken), and scripts/subcluster_marker_views.py (written for Biorouter, runs the shared HDF5 guard first and refuses raw counts, whose nonzero values are all whole numbers or whose maximum is above 20), with tests in markers-annotation/tests/test_subcluster_marker_views.py; the CASSIA free-key fetcher and proxy relay are not used. Every component's SKILL.md carries the new version. Version 1.3.0 adds a section on LLM-assisted hierarchical labelling to cell-annotation/SKILL.md, with scripts/check_label_table.py, scripts/self_test.py and three invented examples written for Biorouter, and a section on the three CellPhoneDB modes, microenvironments and the safe handling of inputs, installs and outputs to cell-communication/SKILL.md. Version 1.3.0 adds an embedding audit to batch-integration: batch-integration/references/embedding-audit.md and a section in batch-integration/SKILL.md restate, in new wording, the checks of the ClawBio scrna-embedding-audit skill (a same-run PCA baseline and random control, ten scIB-style metrics, a half-sample verdict rule, abstention reasons) with Biorouter handling added: the HDF5 guard first, file strings treated as data, file name only and pseudonymised batch values in shared output, and no use of the ClawBio runner. No upstream code is copied. Version 1.3.0 adds the genotype-demultiplexing component written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files. Version 1.3.0 adds the components single-cell-raw-to-counts and single-cell-pseudobulk-differential-state. Version 1.3.1 adds reference-mapping/references/geneformer-contract.md and a pointer to it in reference-mapping/SKILL.md, rewritten for Biorouter from the Geneformer skill of OpenBioMed (new wording, no code taken).",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -41669,7 +41696,7 @@
       "release": {
         "tag": "skill-single-cell",
         "asset": "single-cell.zip",
-        "sha256": "c57e15570913f6cf6c0468672e3b46b049269050bc1f9b39ae2d0bdeef8b05ba"
+        "sha256": null
       },
       "components": {
         "batch-integration": {
@@ -42070,6 +42097,11 @@
           "version": "1.3.0",
           "date": "2026-12-01",
           "note": "adds the components single-cell-raw-to-counts and single-cell-pseudobulk-differential-state; markers-annotation gains evidence-graded labelling and whole-object labelling, a three-view subcluster marker script that runs the shared HDF5 guard first, and macrophage and T-cell marker-program libraries adapted from the CASSIA project (MIT); cell-annotation gains LLM-assisted hierarchical labelling with a table checker; cell-communication gains the three CellPhoneDB modes, microenvironments and input, install and output safeguards; batch-integration gains an embedding audit (same-run PCA baseline, ten scIB-style metrics, half-sample verdicts, abstention) restated from ClawBio scrna-embedding-audit; adds genotype-demultiplexing, a new component written for Biorouter"
+        },
+        {
+          "version": "1.3.1",
+          "date": "2026-12-03",
+          "note": "reference-mapping gains references/geneformer-contract.md, the Geneformer input contract (tokeniser, classifier, embedding and perturbation requirements) restated in new wording from OpenBioMed by Pharmolix, with the rule that the agent installs and runs nothing from the Geneformer project; no code, model files or data are bundled"
         }
       ],
       "contributors": [
