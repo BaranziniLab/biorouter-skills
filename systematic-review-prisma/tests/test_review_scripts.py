@@ -80,6 +80,22 @@ class Audit(unittest.TestCase):
         self.assertEqual({x.split()[0] for x in findings},
                          {"AI_SOLE_EXCLUDER", "CONFLICT_UNRESOLVED", "UNCERTAIN_UNRESOLVED"})
 
+    def test_human_resolvers_must_agree_on_a_definite_decision(self):
+        rows = [
+            row("1", "ai", "ai", "include"),
+            row("1", "h1", "human", "exclude", role="resolver", reason="x"),
+        ]
+        cases = [
+            ("include", "", ["CONFLICT_UNRESOLVED 1"]),
+            ("uncertain", "", ["CONFLICT_UNRESOLVED 1", "UNCERTAIN_UNRESOLVED 1"]),
+            ("exclude", "x", []),
+        ]
+        for decision, reason, expected in cases:
+            with self.subTest(decision=decision):
+                other = row("1", "h2", "human", decision, role="resolver", reason=reason)
+                findings, _ = au.audit(rows + [other], "v1")
+                self.assertEqual(findings, expected)
+
     def test_no_silent_defaults_version_and_count(self):
         rows = [row("1", "h", "human", ""), row("2", "h", "human", "include", ver="v0")]
         f, _ = au.audit(rows, "v1", expect_n=3)

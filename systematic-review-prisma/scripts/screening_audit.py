@@ -14,8 +14,8 @@ The audit exits 1 when any of these hold, and prints one line per finding:
   MISSING_DECISION     a blank or unknown decision (no silent default)
   PROTOCOL_VERSION     a decision stamped with a different protocol version than the one given
   AI_SOLE_EXCLUDER     a record excluded with no human exclude decision or definite human resolution
-  CONFLICT_UNRESOLVED  reviewers disagree on include versus exclude without definite human resolution
-  UNCERTAIN_UNRESOLVED a record has an uncertain decision without definite human resolution
+  CONFLICT_UNRESOLVED  include and exclude decisions disagree without consistent, definite human resolution
+  UNCERTAIN_UNRESOLVED an uncertain decision lacks consistent, definite human resolution
   EXCLUDE_NO_REASON    an exclusion without one reason
   COUNT                the number of distinct records differs from --expect-n
 """
@@ -57,18 +57,18 @@ def audit(rows, protocol_version, expect_n=None):
         findings.append(f"COUNT expected {expect_n} records, found {len(by_record)}")
     for rid, rs in sorted(by_record.items()):
         decs = {r["decision"] for r in rs}
-        human_resolver = any(
-            r.get("reviewer_type", "").lower() == "human"
+        human_resolutions = {
+            r["decision"] for r in rs
+            if r.get("reviewer_type", "").lower() == "human"
             and r.get("role", "").lower() == "resolver"
-            and r["decision"] in DEFINITE
-            for r in rs
-        )
+        }
+        has_resolution = len(human_resolutions) == 1 and human_resolutions <= DEFINITE
         human_exclude = any(r.get("reviewer_type", "").lower() == "human" and r["decision"] == "exclude" for r in rs)
-        if "exclude" in decs and not (human_exclude or human_resolver):
+        if "exclude" in decs and not (human_exclude or has_resolution):
             findings.append(f"AI_SOLE_EXCLUDER {rid}")
-        if "exclude" in decs and "include" in decs and not human_resolver:
+        if "exclude" in decs and "include" in decs and not has_resolution:
             findings.append(f"CONFLICT_UNRESOLVED {rid}")
-        if "uncertain" in decs and not human_resolver:
+        if "uncertain" in decs and not has_resolution:
             findings.append(f"UNCERTAIN_UNRESOLVED {rid}")
         for r in rs:
             if r["decision"] == "exclude" and not r.get("reason"):

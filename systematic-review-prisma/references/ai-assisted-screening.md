@@ -89,8 +89,8 @@ python3 scripts/screening_agreement.py decisions.csv --json
 ```
 
 - `audit` fails on a blank decision, a protocol-version mismatch, an exclusion no person made or
-  resolved (`AI_SOLE_EXCLUDER`), a conflict or uncertain decision without definite human
-  resolution, an exclusion with no reason, and a record count different from the one you expected.
+  resolved (`AI_SOLE_EXCLUDER`), a conflict or uncertain decision without consistent, definite
+  human resolution, an exclusion with no reason, and a record count different from the one you expected.
 - `sample` draws a seeded random sample of the records the AI excluded. A person screens each one
   and the result goes into the methods (how many checked, how many wrongly excluded). Keep the
   seed. If any sampled exclusion was wrong, find the rule behind it and rescreen the records that
