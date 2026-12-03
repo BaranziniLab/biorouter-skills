@@ -108,8 +108,15 @@ def summarize(run, adjudicated, min_cell):
     out.append(f"| Errors by class | {', '.join(f'{c}: {n}' for c, n in sorted(classes.items())) or 'none'} |")
     out.append(f"| Truncated rows (left out of the rate) | {sum(1 for r in results if r.get('status') == 'truncated')} |")
     out.append(f"| No-answer rows (left out of the rate) | {sum(1 for r in results if r.get('status') == 'no_answer')} |")
-    out.append(f"| Refusals (scored as fails, shown on their own) | {sum(1 for r in results if r.get('refused'))} |")
+    out.append(f"| Refusals the key did not expect (scored as fails, shown on their own) | {sum(1 for r in results if r.get('refused') and not r.get('expected_refused'))} |")
+    expected = [r for r in results if r.get("expected_refused")]
+    if expected:
+        out.append(f"| Expected refusals held (the key sets expected_refused; a refusal passes) | {sum(1 for r in expected if r.get('refused'))}/{len(expected)} |")
     out.append(f"| Pass rate, raw | {case_rate_text(case_pass)} |")
+    refusal_cases = {r["case_id"] for r in scored if r.get("expected_refused")}
+    if refusal_cases:
+        out.append(f"| Pass rate, cases that expect an answer | {case_rate_text({c: v for c, v in case_pass.items() if c not in refusal_cases})} |")
+        out.append(f"| Pass rate, cases that expect a refusal | {case_rate_text({c: v for c, v in case_pass.items() if c in refusal_cases})} |")
     out.append(f"| Rows passed (repeats counted as rows; no interval, they are not independent) | {k}/{len(scored)} |")
     if reps > 1 and scored:
         out.append("| Note | The interval treats each case as one unit (a case passes when at least half of its scored repeats pass). Repeats do not add cases. |")

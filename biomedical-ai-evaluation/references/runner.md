@@ -56,7 +56,7 @@ environment.
 - The served model is compared with `--model-id` (a dated suffix after a hyphen or an at sign is
   accepted); a mismatch is a `model_mismatch` error.
 - A refusal is a graded outcome (`refused: true`), shown on its own in the report. It gets grade 1
-  only when its key sets `expected_refused: true`; otherwise it gets grade 0. An empty
+  only when its key sets `expected_refused: true`; otherwise it gets grade 0. A refusing adapter may omit `output`. The report lists unexpected refusals (fails) apart from expected ones (held), and splits the pass rate into cases that expect an answer and cases that expect a refusal. `builtin:oracle` refuses the cases whose key sets `expected_refused`; a key needs `expected` unless it sets that flag. On resume, an agent case whose first work folder is not empty takes the next free `_retryN` folder. An empty
   output is `no_answer` and an output cut at the token limit is `truncated`; both are left out of the
   pass rate and counted.
 - Graders: `exact`, `contains` and `json_field:NAME`, all programmatic. Use a separate run (the

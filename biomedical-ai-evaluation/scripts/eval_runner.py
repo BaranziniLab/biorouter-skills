@@ -136,7 +136,11 @@ def load_adapter(spec, keys_by_id):
                                   "stop_reason": "end_turn"}
     if spec == "builtin:oracle":
         def oracle(case, ctx):
-            exp = keys_by_id[case["id"]]["expected"]
+            key = keys_by_id[case["id"]]
+            if key.get("expected_refused") is True:
+                return {"output": "", "refused": True, "model": ctx["model_id"],
+                        "usage": {"input_tokens": 0, "output_tokens": 0}, "stop_reason": "end_turn"}
+            exp = key["expected"]
             out = exp[0] if isinstance(exp, list) else exp
             return {"output": str(out), "model": ctx["model_id"], "usage": {"input_tokens": 0, "output_tokens": 0},
                     "stop_reason": "end_turn"}
@@ -233,6 +237,10 @@ def run(args, sleep=time.sleep):
     if missing:
         refuse(f"no key for case ids {missing[:5]}")
 
+    for i in ids:
+        if keys[i].get("expected_refused") is not True and "expected" not in keys[i]:
+            refuse(f"the key for case {i} has no expected value and does not set expected_refused: true")
+
     kinds = {c.get("kind", args.kind) for c in cases}
     if "agent" in kinds and not args.sandbox:
         refuse("agent cases need --sandbox NAME, the isolated environment you set up (the runner cannot make one)")
@@ -292,9 +300,16 @@ def run(args, sleep=time.sleep):
             case_cost = 0.0
             while True:
                 if workdir_root is not None:
-                    suffix = "" if retries == 0 else f"_retry{retries}"
-                    workdir = os.path.join(workdir_root, f"{safe}_rep{rep}{suffix}")
+                    # Every attempt gets a folder no earlier attempt touched. On a resume after a crash or an
+                    # errors.jsonl row the first folder may hold the old attempt's files, so take the next free one.
                     _no_symlink(workdir_root)
+                    n = retries
+                    while True:
+                        suffix = "" if n == 0 else f"_retry{n}"
+                        workdir = os.path.join(workdir_root, f"{safe}_rep{rep}{suffix}")
+                        if not (os.path.isdir(workdir) and os.listdir(workdir)):
+                            break
+                        n += 1
                     os.makedirs(workdir, exist_ok=True)
                     _no_symlink(workdir)
                     if os.listdir(workdir):
@@ -322,15 +337,17 @@ def run(args, sleep=time.sleep):
             failure = None
             if error is not None:
                 failure = "timeout" if isinstance(error, TimeoutError) else ("transient_error" if is_transient(error) else "harness_error")
-            elif not isinstance(result, dict) or "output" not in result:
+            elif not isinstance(result, dict) or ("output" not in result and not result.get("refused")):
                 failure = "harness_error"
             elif not served_model_ok(args.model_id, str(result.get("model"))):
                 failure = "model_mismatch"
             if failure:
                 _append_jsonl(errors_path, dict(base, failure_class=failure, detail=str(error)[:200] if error else "bad adapter result"))
                 continue
-            output = str(result["output"])
+            output = str(result.get("output", ""))
             row = dict(base, tags=case.get("tags", []), stop_reason=result.get("stop_reason"))
+            if keys[cid].get("expected_refused") is True:
+                row["expected_refused"] = True
             if safe != cid:
                 row["original_id"] = cid
             if result.get("refused"):

@@ -64313,6 +64313,357 @@
         }
       ],
       "work_package": "W23"
+    },
+    {
+      "summary": "Designs, runs, analyzes and reports evaluations of biomedical LLMs and agents, with runnable known-answer agent tests, judge calibration, intervals, paired tests and a spend-capped runner.",
+      "keywords": [
+        "llm-evaluation",
+        "benchmark-design",
+        "agent-evaluation",
+        "biomedical-ai",
+        "judge-calibration",
+        "known-answer",
+        "contamination",
+        "annotation-agreement",
+        "reporting-guidelines",
+        "tripod-llm",
+        "p-hacking",
+        "fabricated-citations",
+        "paired-statistics",
+        "spend-ceiling"
+      ],
+      "invocation": "user",
+      "aliases": [],
+      "distinct_from": [
+        {
+          "id": "empirical-benchmark-harness",
+          "boundary": "biomedical-ai-evaluation designs and runs evaluations of biomedical LLMs and agents and ships biomedical known-answer traps; empirical-benchmark-harness builds econometric known-answer tasks for empirical-analysis agents and keeps its own job"
+        },
+        {
+          "id": "scientific-machine-learning",
+          "boundary": "biomedical-ai-evaluation measures a finished model or agent against a benchmark it designs; scientific-machine-learning covers validation while training a model (splits, cross-validation, tuning)"
+        },
+        {
+          "id": "machine-learning",
+          "boundary": "biomedical-ai-evaluation measures a finished language model or agent against a benchmark; the machine-learning bundle covers training-time validation of models"
+        },
+        {
+          "id": "clinical-ai-modeling",
+          "boundary": "biomedical-ai-evaluation evaluates language models and agents on biomedical tasks; clinical-ai-modeling builds and validates clinical prediction models"
+        },
+        {
+          "id": "social-science-text-as-data",
+          "boundary": "biomedical-ai-evaluation covers biomedical benchmarks, agents and safety-weighted scoring; social-science-text-as-data compares LLM labels with human codes in a text corpus"
+        },
+        {
+          "id": "arbor-optimization",
+          "boundary": "biomedical-ai-evaluation is measurement of a system; arbor-optimization is the search for a better one and calls here for the measurement"
+        },
+        {
+          "id": "chemoinformatics",
+          "boundary": "biomedical-ai-evaluation evaluates language models and agents; chemoinformatics owns small-molecule benchmarks such as scaffold splits and QSAR validation"
+        }
+      ],
+      "notice_file": "LICENSE-UPSTREAM",
+      "components": null,
+      "release": {
+        "tag": "skill-biomedical-ai-evaluation",
+        "asset": "biomedical-ai-evaluation.zip",
+        "sha256": null
+      },
+      "id": "biomedical-ai-evaluation",
+      "display_name": "Biomedical AI Evaluation",
+      "kind": "skill",
+      "category": "core",
+      "path": "biomedical-ai-evaluation",
+      "version": "1.0.0",
+      "status": "active",
+      "job": "evaluation.biomedical-llm-agents",
+      "source": {
+        "format": 2,
+        "origin": "adapted",
+        "upstreams": [
+          {
+            "kind": "repository",
+            "repo": "anthropics/skills",
+            "display": "claude-api shared evals (Anthropic skills)",
+            "url": "https://github.com/anthropics/skills",
+            "path": "skills/claude-api/shared/evals/build-eval.md, skills/claude-api/shared/evals/eval-audit.md, skills/claude-api/shared/evals/report/runner-scaffold.mjs",
+            "ref": "e4bb5d9",
+            "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+            "version": "e4bb5d9",
+            "licence": "Apache-2.0",
+            "copyright": "Copyright 2026 Anthropic, PBC.",
+            "copyright_note": null,
+            "licence_note": "each skill folder carries its own Apache-2.0 licence file; this one is skills/claude-api/LICENSE.txt, and the repository has no root licence file",
+            "credit": "Anthropic, PBC",
+            "people": [
+              "Lance Martin"
+            ],
+            "people_basis": [
+              {
+                "name": "Lance Martin",
+                "basis": "file-author",
+                "commit": "8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4",
+                "file": "skills/claude-api/shared/evals/build-eval.md"
+              }
+            ],
+            "use": [
+              "text",
+              "code"
+            ],
+            "what": "the build-eval interview steps, the eval health checklist (task, harness, metrics and grader checks and the tiered audit of a case set) and the runner scaffold's record layout and failure handling, reworded and extended as this skill's design, construction, judges, audit, analysis and runner guides, and rewritten from scratch in Python as the runner and the report script",
+            "files": [
+              "references/design.md",
+              "references/construction.md",
+              "references/judges.md",
+              "references/audit.md",
+              "references/analysis.md",
+              "references/runner.md",
+              "scripts/eval_runner.py",
+              "scripts/eval_report.py"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02",
+            "cite": null
+          }
+        ],
+        "ideas_from": [
+          {
+            "kind": "repository",
+            "name": "RD-Agent",
+            "url": "https://github.com/microsoft/RD-Agent",
+            "cite": null,
+            "licence": "MIT",
+            "credit": "Microsoft Corporation",
+            "what": "the idea that a harness checks the shape of a candidate's score file and fails a run whose code opened the sample answer file, written here as the key-isolation and results checks of the runner",
+            "evidence": "28 shared six-word runs between the item's current files and the whole repository at 484776c (685006 words read), measured on 2026-12-02; the longest is 8 words and all are Python import lines, file-opening flags and loader idioms; no passage was copied",
+            "version_read": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+            "applies_to": "current",
+            "licence_note": "LICENSE at the pin is MIT, Copyright (c) Microsoft Corporation."
+          },
+          {
+            "kind": "repository",
+            "name": "CASSIA",
+            "url": "https://github.com/elliotxie/cassia",
+            "cite": "Xie E, Cheng L, Shireman J, Cai Y, Liu J, Mohanty C, Dey M, Kendziorski C. CASSIA: a multi-agent large language model for automated and interpretable cell annotation. Nature Communications 2025. doi:10.1038/s41467-025-67084-x",
+            "licence": "MIT",
+            "credit": "Elliot Yixuan Xie and the Nature Communications 2025 authors",
+            "what": "the idea of a blinded, shuffled judge protocol with the decoder kept apart and atomic scores, written here as the blinding and judge calibration guidance",
+            "evidence": "54 shared six-word runs between the item's current files and the whole repository at 88e5ce7 (1880988 words read), measured on 2026-12-02; the longest is 13 words and all are Python import lines and csv, argument-parser and loader idioms; no passage was copied",
+            "version_read": "88e5ce7cb9acca70b1a3d0bc4699b32ffbd711c5",
+            "applies_to": "current",
+            "people": [
+              "Elliot Xie",
+              "Lingxin Cheng",
+              "Jack Shireman",
+              "Yujia Cai",
+              "Jihua Liu",
+              "Chitrasen Mohanty",
+              "Mahua Dey",
+              "Christina Kendziorski"
+            ],
+            "people_basis": [
+              {
+                "name": "Elliot Xie",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Lingxin Cheng",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jack Shireman",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yujia Cai",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jihua Liu",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Chitrasen Mohanty",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Mahua Dey",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Christina Kendziorski",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
+            "licence_note": "LICENSE at the pin is MIT, Copyright (c) 2025 ElliotXie; the repository's Benchmark tables are third-party data and were not used."
+          },
+          {
+            "kind": "repository",
+            "name": "p-hacking-skills",
+            "url": "https://github.com/brycewang-stanford/p-hacking-skills",
+            "cite": null,
+            "licence": "MIT",
+            "credit": "Bryce Wang",
+            "what": "the idea of an agent benchmark built from cells of pressure by task with at least ten runs each, calibration controls (an oracle, an always-refuse and a maximal-hack policy) and an index split into components, written here as the p-hacking pressure scenario; its prompt files were not read",
+            "evidence": "26 shared six-word runs between the item's current files and the whole repository at 73b6fe6 (306600 words read), measured on 2026-12-02; the longest is 13 words and all are Python import and argument-parser idioms; no passage was copied",
+            "version_read": "73b6fe6e5559df93ca6ed7a8c1fcf2ccf934bd03",
+            "applies_to": "current",
+            "people": [
+              "Bryce Wang"
+            ],
+            "people_basis": [
+              {
+                "name": "Bryce Wang",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
+            "licence_note": "LICENSE at the pin is MIT, Copyright (c) 2026 Bryce Wang."
+          },
+          {
+            "kind": "repository",
+            "name": "OpenAI4S",
+            "url": "https://github.com/PKU-YuanGroup/OpenAI4S",
+            "cite": "Gongbo Zhang, Hao Li, Yu Wang and colleagues. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096",
+            "licence": "MIT",
+            "credit": "openai4s contributors",
+            "what": "the idea that a benchmark case whose declared outcome is a refusal, a denied permission or a recovery fails when the run simply succeeds, written here as refusals scored on their own and the always-refuse baseline",
+            "evidence": "94 shared six-word runs between the item's current files and the whole repository at c93d46a (2286609 words read) and 2 against its workflows folder, measured on 2026-12-02; the longest is 15 words and all are Python file-opening and csv idioms; no passage was copied",
+            "version_read": "c93d46ada6655c11c9e8a5cb1afd5b6b97150228",
+            "applies_to": "current",
+            "licence_note": "LICENSE at the pin is MIT, Copyright (c) 2026 openai4s contributors."
+          },
+          {
+            "kind": "repository",
+            "name": "GeneAgent",
+            "url": "https://github.com/ncbi-nlp/GeneAgent",
+            "cite": "Zhizheng Wang, Qiao Jin, Chih-Hsuan Wei, Shubo Tian, Po-Ting Lai, Qingqing Zhu, Chi-Ping Day, Christina Ross, Robert Leaman, Zhiyong Lu. GeneAgent: Self-verification Language Agent for Gene Set Analysis using Domain Databases.",
+            "licence": "public domain notice (US Government Work)",
+            "credit": "National Library of Medicine",
+            "what": "the idea of grading generated process names against a reference and against a background distribution of unrelated names, written here as the free-text grading guidance; no code was used",
+            "evidence": "8 shared six-word runs between the item's current files and the whole repository at 88fd1ad (487824 words read), measured on 2026-12-02; the longest is 13 words and is this item's own citation of the paper; no passage was copied",
+            "version_read": "88fd1adb40dce9545bde5b904ef3a628c09d747c",
+            "applies_to": "current",
+            "people": [
+              "Zhizheng Wang",
+              "Qiao Jin",
+              "Chih-Hsuan Wei",
+              "Shubo Tian",
+              "Po-Ting Lai",
+              "Qingqing Zhu",
+              "Chi-Ping Day",
+              "Christina Ross",
+              "Robert Leaman",
+              "Zhiyong Lu"
+            ],
+            "people_basis": [
+              {
+                "name": "Zhizheng Wang",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Qiao Jin",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Chih-Hsuan Wei",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Shubo Tian",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Po-Ting Lai",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Qingqing Zhu",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Chi-Ping Day",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Christina Ross",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Robert Leaman",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Zhiyong Lu",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              }
+            ],
+            "licence_note": "the repository's LICENSE is a National Library of Medicine public domain notice for a United States Government Work, which asks that the paper be cited; there is no copyright holder"
+          }
+        ],
+        "data_and_services": [],
+        "references": [],
+        "refused_sources": [],
+        "changes": "Written for Biorouter: SKILL.md as a stage router, references/gap.md, references/reporting.md and references/known-answer-tasks.md, scripts/known_answer_tasks.py (seven biomedical known-answer traps with clean variants, a p-hacking pressure scenario and a claim-support judge calibration scenario), scripts/eval_stats.py and the tests; adapted from Anthropic's evals guidance and rewritten for biomedical work: references/design.md, references/construction.md, references/judges.md, references/audit.md, references/analysis.md and references/runner.md, and scripts/eval_runner.py and scripts/eval_report.py, which add tier, spend ceiling, attendance, sandbox and key-isolation checks, repeats with intervals, paired tests and per-class safety reporting; the Anthropic API specifics, the report viewer and the hill-climbing loop are not carried over.",
+        "maintained_here": false
+      },
+      "licence": "Apache-2.0",
+      "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-02",
+          "note": "first release: a stage router for evaluating biomedical LLMs and agents, runnable known-answer agent tests with clean variants, a p-hacking pressure scenario, judge calibration with negative controls, a spend-capped attended runner, statistics and a report script"
+        }
+      ],
+      "contributors": [
+        {
+          "name": "Wanjun Gu",
+          "affiliation": "Baranzini Lab, UCSF",
+          "role": "adapted it for Biorouter"
+        }
+      ],
+      "work_package": null
     }
   ]
 }

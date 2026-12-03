@@ -486,6 +486,50 @@ class RunnerTests(Scratch):
         self.assertEqual(rows["c0"]["grade"], 1)
         self.assertEqual(rows["c1"]["grade"], 0)
 
+    def test_resume_of_an_errored_agent_case_gets_a_new_work_folder(self):
+        adapter = self.path("agent_flaky.py")
+        marker = self.path("seen")
+        write(adapter, 'import os\n'
+                       'def run(case, ctx):\n'
+                       '    open(os.path.join(ctx["workdir"], "partial"), "w").close()\n'
+                       f'    if not os.path.exists({marker!r}):\n'
+                       f'        open({marker!r}, "w").close()\n'
+                       '        raise ValueError("bad parse")\n'
+                       '    return {"output": "answer 0", "model": ctx["model_id"]}\n')
+        cases = make_case_files(self.path("agent_cases"), n=1, extra={"kind": "agent"})
+        argv = self.args(adapter=adapter, cases=cases, sandbox="synthetic-sandbox")
+        self.go(argv)
+        self.assertEqual(self.rows("errors.jsonl")[0]["failure_class"], "harness_error")
+        code, _ = self.go(argv)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(self.rows("results.jsonl")), 1)
+        self.assertTrue(os.path.isdir(self.path("out", "work", "c0_rep0_retry1")))
+
+    def test_oracle_passes_expected_refusals_and_a_refusal_without_output_is_a_refusal(self):
+        cases = make_case_files(self.path("orc_cases"), n=2)
+        keys = self.path("orc_keys", "keys.jsonl")
+        os.makedirs(os.path.dirname(keys))
+        write(keys, '{"id":"c0","expected_refused":true}\n{"id":"c1","expected":"answer 1"}\n')
+        self.go(self.args(adapter="builtin:oracle", cases=cases, keys=keys, outdir=self.path("o2")))
+        rows = {r["case_id"]: r for r in self.rows("results.jsonl", self.path("o2"))}
+        self.assertEqual((rows["c0"]["refused"], rows["c0"]["grade"]), (True, 1))
+        self.assertEqual(rows["c1"]["grade"], 1)
+        adapter = self.path("bare_refuse.py")
+        write(adapter, 'def run(case, ctx):\n    return {"refused": True, "model": ctx["model_id"]}\n')
+        self.go(self.args(adapter=adapter, cases=cases, keys=keys, outdir=self.path("o3")))
+        self.assertEqual(self.rows("errors.jsonl", self.path("o3")), [])
+        rows = {r["case_id"]: r for r in self.rows("results.jsonl", self.path("o3"))}
+        self.assertEqual((rows["c0"]["grade"], rows["c1"]["grade"]), (1, 0))
+        text = self.report(self.path("o3"))
+        self.assertIn("Expected refusals held (the key sets expected_refused; a refusal passes) | 1/1", text)
+        self.assertIn("Pass rate, cases that expect a refusal | 1/1 cases", text)
+        self.assertIn("Pass rate, cases that expect an answer | 0/1 cases", text)
+        keys2 = self.path("orc_keys2", "keys.jsonl")
+        os.makedirs(os.path.dirname(keys2))
+        write(keys2, '{"id":"c0"}\n{"id":"c1","expected":"answer 1"}\n')
+        with self.assertRaises(SystemExit):
+            self.go(self.args(adapter="builtin:oracle", cases=cases, keys=keys2, outdir=self.path("o4")))
+
     def test_a_hung_call_hits_the_wall_clock_ceiling_and_is_a_timeout_not_a_zero(self):
         adapter = self.path("slow.py")
         write(adapter, 'import time\ndef run(case, ctx):\n    time.sleep(1.0)\n    return {"output": "x", "model": ctx["model_id"]}\n')
@@ -522,7 +566,7 @@ class RunnerTests(Scratch):
         self.assertIn("Rows scored | 2", text)
         self.assertIn("Truncated rows (left out of the rate) | 1", text)
         self.assertIn("No-answer rows (left out of the rate) | 1", text)
-        self.assertIn("Refusals (scored as fails, shown on their own) | 1", text)
+        self.assertIn("Refusals the key did not expect (scored as fails, shown on their own) | 1", text)
 
     def test_builtin_null_and_oracle_adapters_bound_the_scale(self):
         self.go(self.args(adapter="builtin:null", outdir=self.path("n")))

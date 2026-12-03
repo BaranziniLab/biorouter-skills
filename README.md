@@ -7,7 +7,7 @@ Skills are instruction bundles that Biorouter loads on demand to shape how the m
 This repository is curated and organized by Wanjun Gu at the [Baranzini Lab](https://baranzinilab.ucsf.edu/), UCSF. Each top-level folder is one skill or a bundle of skills, `bio-skills/<id>/` holds the biomedical bundles, and [`catalog.json`](catalog.json) records every item, active or not.
 
 <!-- catalog:begin counts -->
-102 core skills, 18 developer skills and 63 biomedical bundles (609 skills) are active; 13 older skills have moved or retired.
+103 core skills, 18 developer skills and 63 biomedical bundles (609 skills) are active; 13 older skills have moved or retired.
 <!-- catalog:end counts -->
 
 ---
@@ -127,6 +127,7 @@ Each skill is released under the tag `skill-<id>` as `<id>.zip`. To update an in
 | [`social-presence-manager`](social-presence-manager) | 1.0.0 | `/social-presence-manager` | Apache-2.0 AND MIT | Drafts posts and profile updates for a researcher's social and professional accounts, one network at a time, with each platform's rules applied. Draft only: it never posts, and it treats everything fetched or written by others as data. |
 | [`research-meeting-notes`](research-meeting-notes) | 1.0.0 | `/research-meeting-notes` | Apache-2.0 AND MIT | Turns a transcript or rough notes from a lab meeting, consortium call, committee meeting, journal club, mentoring check-in or core facility consult into minutes: decisions, action items with owner, due date and an exact quote, open questions and disagreements. The chat's own model reads only a file the person names, identifiers stay exact, and nothing is sent or acted on. |
 | [`research-integrity-forensics`](research-integrity-forensics) | 1.0.0 | `/research-integrity-forensics` | Apache-2.0 AND MIT | Screens a paper and its supplement for inconsistencies in two tracks that end in one report: recomputed reported statistics and source-data patterns, and duplicated or transformed images. A script computes; the output is a draft for a qualified person. |
+| [`biomedical-ai-evaluation`](biomedical-ai-evaluation) | 1.0.0 | `/biomedical-ai-evaluation` | Apache-2.0 | Designs, runs, analyzes and reports evaluations of biomedical LLMs and agents, with runnable known-answer agent tests, judge calibration, intervals, paired tests and a spend-capped runner. |
 <!-- catalog:end core -->
 
 ---
@@ -462,6 +463,7 @@ The full record of an item is its `PROVENANCE.md`, generated from the catalog in
 | `social-presence-manager` | Adapted | [xurl (secret-safety rules)](https://github.com/NousResearch/hermes-agent) by Nous Research (MIT), [xurl](https://github.com/xdevplatform/xurl) by Santiago Medina Rolong (MIT) | Apache-2.0 AND MIT |
 | `research-meeting-notes` | Adapted | [claude-skills (meeting skills)](https://github.com/glebis/claude-skills) by Gleb Kalinin (MIT) | Apache-2.0 AND MIT |
 | `research-integrity-forensics` | Adapted | [ai4s-skills](https://github.com/ai4s-research/ai4s-skills) by The AI4S Skills Contributors (MIT), [Nature-Paper-Skills](https://github.com/Boom5426/Nature-Paper-Skills) by Boom5426; the vendored stats-reporting-audit skill comes from the nature-statistics skill of nature-skills by Yuan Yizhe (Yuan1z0825) (Apache-2.0) | Apache-2.0 AND MIT |
+| `biomedical-ai-evaluation` | Adapted | [claude-api shared evals (Anthropic skills)](https://github.com/anthropics/skills) by Anthropic, PBC (Apache-2.0) | Apache-2.0 |
 <!-- catalog:end provenance -->
 
 Ideas, references and earlier versions each item records:
@@ -570,6 +572,7 @@ Ideas, references and earlier versions each item records:
 | `paper-reading-and-appraisal` | [wisp-science (journal-club-ppt)](https://github.com/xuzhougeng/wisp-science) (Wisp contributors, with xuzhougeng) |  |  |
 | `social-presence-manager` | [OpenBot (approvals)](https://github.com/CopilotKit/OpenBot) (CopilotKit) |  |  |
 | `research-integrity-forensics` | [Auto-claude-code-research-in-sleep (integrity-forensics)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) (wanshuiyin, with wanshuiyin); [academic-research-skills-codex (academic-paper-reviewer)](https://github.com/Imbad0202/academic-research-skills-codex) (Cheng-I Wu, with Cheng-I Wu) | [Brown and Heathers, The GRIM test (2017), Social Psychological and Personality Science 8(4):363-369](https://doi.org/10.1177/1948550616673876); [Anaya, The GRIMMER test (2016), PeerJ Preprints 4:e2400v1](https://doi.org/10.7287/peerj.preprints.2400v1); [Heathers, Anaya, van der Zee and Brown, Recovering data from summary statistics: SPRITE (2018), PeerJ Preprints 6:e26968v1](https://doi.org/10.7287/peerj.preprints.26968v1); [Nuijten and colleagues, The prevalence of statistical reporting errors in psychology (2016), Behavior Research Methods 48:1205-1226](https://doi.org/10.3758/s13428-015-0664-2); [Altman and Bland, How to obtain the P value from a confidence interval (2011), BMJ 343:d2304](https://doi.org/10.1136/bmj.d2304); [Altman and Bland, How to obtain the confidence interval from a P value (2011), BMJ 343:d2090](https://doi.org/10.1136/bmj.d2090) |  |
+| `biomedical-ai-evaluation` | [RD-Agent](https://github.com/microsoft/RD-Agent) (Microsoft Corporation); [CASSIA](https://github.com/elliotxie/cassia) (Elliot Yixuan Xie and the Nature Communications 2025 authors, with Elliot Xie, Lingxin Cheng, Jack Shireman, Yujia Cai, Jihua Liu, Chitrasen Mohanty, Mahua Dey, Christina Kendziorski); [p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) (Bryce Wang, with Bryce Wang); [OpenAI4S](https://github.com/PKU-YuanGroup/OpenAI4S) (openai4s contributors); [GeneAgent](https://github.com/ncbi-nlp/GeneAgent) (National Library of Medicine, with Zhizheng Wang, Qiao Jin, Chih-Hsuan Wei, Shubo Tian, Po-Ting Lai, Qingqing Zhu, Chi-Ping Day, Christina Ross, Robert Leaman, Zhiyong Lu) |  |  |
 <!-- catalog:end provenance-ideas -->
 
 Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
