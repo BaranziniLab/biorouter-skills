@@ -64,7 +64,7 @@ These four authorities are routinely conflated. They differ in scope, scale, and
 **Bank et al 2018** *Clin Pharmacol Ther* 103:599 (DOI 10.1002/cpt.762) is the canonical CPIC-vs-DPWG comparison. Notable disagreements:
 - CYP2D6 IM + multiple antidepressants: DPWG actionable; CPIC says insufficient evidence.
 - HLA-B*15:11 carbamazepine: DPWG actionable; CPIC silent.
-- CYP2C19 IM + voriconazole: dosing magnitudes differ 25-50%.
+- CYP2C19 IM + voriconazole: CPIC and DPWG differ in the size of the dosing recommendation; compare the two guideline texts.
 
 **Common PGx-evidence critiques:** (1) EUR over-representation in discovery cohorts; (2) most PGx RCTs are open-label / prescriber-unblinded; (3) publication bias in antiseizure PGx may overstate effects ~2x; (4) subjective composite endpoints.
 
@@ -179,7 +179,7 @@ EU universal pre-treatment testing standard since Henricks 2018 *Lancet Oncol* (
 
 ### TPMT + NUDT15 (Thiopurines); 2025 Update
 
-Maillard 2026 *Clin Pharmacol Ther* update emphasizes greater dose reduction for **compound TPMT/NUDT15 IM**.
+Maillard 2026 *Clin Pharmacol Ther* update covers **compound TPMT/NUDT15 IM**, a different CPIC category from single-gene IM; see that paper for what it says for this group.
 
 | Gene | Variant | Activity | Population |
 |------|---------|----------|-----------|
@@ -232,7 +232,7 @@ NUDT15 *3 is the **dominant thiopurine determinant in East Asians**; TPMT-alone 
 | HLA-B\*57:01 abacavir screen | T1K or OptiType (4-field); HIBAG if SNP-array | Need 4-field specificity |
 | African-ancestry warfarin | IWPC algorithm + CYP2C9 *5/*6/*8/*11 explicit | COAG failure paradigm |
 | East Asian thiopurine | NUDT15 + TPMT | NUDT15 *3 is dominant in EAS |
-| Compound IM (TPMT + NUDT15) | Apply 2025 update | More aggressive dose reduction than single-gene IM |
+| Compound IM (TPMT + NUDT15) | Apply 2025 update | A different CPIC category from single-gene IM; see Maillard 2026 |
 | Activity score interpretation | Caudle 2020 thresholds for CYP2D6; gene-specific for others | Per CPIC |
 
 ## PharmCAT Workflow (Recommended Multi-Gene Pipeline)
@@ -630,7 +630,7 @@ def cpic_guideline(gene_symbol):
 | "CYP2D6 SV calling is unreliable" | Cyrius 99.3% on GeT-RM (Chen 2021); not unreliable; the prior tools were. |
 | "*10 = 0.25 disagrees with old paper" | Caudle 2020 *Clin Transl Sci* consensus reset based on substrate-metabolic-ratio evidence. |
 | "GeneSight is approved by my hospital" | GUIDED trial (Greden 2019) missed primary endpoint; physician-unblinded; literature shows modest effects inseparable from expectancy bias. |
-| "Why pair TPMT + NUDT15?" | NUDT15 *3 is the dominant thiopurine determinant in East Asians (9.8% vs TPMT *3C ~2%); compound IM (TPMT + NUDT15) requires more aggressive dose reduction per Maillard 2026. |
+| "Why pair TPMT + NUDT15?" | NUDT15 *3 is the dominant thiopurine determinant in East Asians (9.8% vs TPMT *3C ~2%); compound IM (TPMT + NUDT15) is a different CPIC category from single-gene IM; see Maillard 2026 for what it says. |
 | "HLA imputation from SNP array reliable?" | EUR-trained panel on EUR samples ~95%; cross-ancestry drops to 70-80%; for HSCT use sequencing-based typing. |
 
 ## References
