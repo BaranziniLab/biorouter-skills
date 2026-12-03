@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "description": "What a skill may be excused from by the hygiene rules H1 to H19 (scripts/lib/hygiene-rules.mjs). Declarations live here, never inside a skill's own folder or catalog.json.",
+  "body_line_cap": 500,
+  "body_cap_allow": [],
+  "shared_references": [],
+  "vendored_copies": [],
+  "egress_declared": [
+    "chemoinformatics",
+    "database-access"
+  ],
+  "env_read_declared": [],
+  "prompt_text_allow": [],
+  "eval_folder_allow": [],
+  "tool_screen_allow": [],
+  "canonical_untrusted_content": "untrusted-content-reading/references/untrusted-content.md"
+}

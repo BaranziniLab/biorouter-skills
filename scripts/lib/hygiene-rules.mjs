@@ -1,0 +1,807 @@
+// The hygiene rules (H1 to H20) of scripts/check-catalog.mjs.
+//
+// Each rule reads the catalog rows and the skill folders and returns failures
+// shaped like the other rules' ({ rule, subject, message, refs }). A rule
+// that already exists elsewhere is not repeated here: G1 (a required job has
+// one owner) and the duplicate rules D1 to D6 live in catalog-rules.mjs.
+//
+// Declarations a skill may need (a shared copy, a vendored script, a network
+// call, a long body) are written once in scripts/hygiene-config.json, never
+// in catalog.json, so a skill cannot excuse itself from inside its own folder.
+// Failures that exist today are accepted from scripts/hygiene-baseline.json
+// (entries { rule, subject, wp, note }); a new failure is never baselined.
+//
+// The prompt-override, egress and shell patterns are written for this
+// repository from the kinds of text those risks look like. No other project's
+// code or wording is copied.
+//
+// No dependencies.
+
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { jaccard, normalizeName, tokenSet } from './catalog-rules.mjs';
+import { listTree } from './repo.mjs';
+
+export const HYGIENE_CONFIG_FILE = 'scripts/hygiene-config.json';
+export const HYGIENE_BASELINE_FILE = 'scripts/hygiene-baseline.json';
+
+/** What a description may hold, in characters (the Agent Skills format's own limit). */
+export const DESCRIPTION_MAX = 1024;
+/** A SKILL.md body longer than this many lines fails unless its item is on body_cap_allow. */
+export const BODY_LINE_CAP = 500;
+/**
+ * Two active items are flagged as look-alikes when they share this many
+ * tested-with tools (keywords) and this share of their tool lists. Measured on
+ * the 173 rows at 2026-12-01: the closest pairs share 4 tools at 0.21 and 3 at
+ * 0.16, and no pair passes 0.21, so these floors catch those pairs and no pair
+ * of unrelated skills that happen to share one tool.
+ */
+export const TOOL_SHARED_MIN = 3;
+export const TOOL_JACCARD_MIN = 0.15;
+/** Retired text: a heading some vendors paste into every skill (W20 removed it). */
+export const REFUSED_STRINGS = Object.freeze(['Citing Scientific Agent Skills']);
+/** Largest file read as text, in bytes. */
+const MAX_TEXT_BYTES = 2 * 1024 * 1024;
+const TEXT_EXT = new Set(['.md', '.txt', '.py', '.r', '.sh', '.bash', '.zsh', '.js', '.mjs', '.cjs', '.ts', '.json', '.yaml', '.yml', '.toml', '.cfg', '.ini', '.R', '.Rmd', '.qmd', '.jl', '.m', '.do', '.sql', '.html', '.css', '.csv', '.tsv']);
+const SCRIPT_EXT = new Set(['.py', '.r', '.sh', '.bash', '.zsh', '.js', '.mjs', '.cjs', '.ts', '.jl', '.R', '.do', '.m']);
+
+const fail = (rule, subject, message, refs = []) => ({ rule, subject, message, refs });
+const list = (x) => (Array.isArray(x) ? x : []);
+const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+const isActive = (row) => row.status === 'active';
+
+export function readHygieneConfig(root) {
+  const p = path.join(root, HYGIENE_CONFIG_FILE);
+  if (!fs.existsSync(p)) return emptyConfig();
+  return { ...emptyConfig(), ...JSON.parse(fs.readFileSync(p, 'utf8')) };
+}
+
+export function emptyConfig() {
+  return {
+    format: 1,
+    body_line_cap: BODY_LINE_CAP,
+    body_cap_allow: [],
+    shared_references: [],
+    vendored_copies: [],
+    egress_declared: [],
+    env_read_declared: [],
+    prompt_text_allow: [],
+    eval_folder_allow: [],
+    tool_screen_allow: [],
+    canonical_untrusted_content: 'untrusted-content-reading/references/untrusted-content.md',
+    domains: [],
+  };
+}
+
+export function readHygieneBaseline(root) {
+  const p = path.join(root, HYGIENE_BASELINE_FILE);
+  if (!fs.existsSync(p)) return [];
+  return list(JSON.parse(fs.readFileSync(p, 'utf8')).baseline_violations);
+}
+
+/** Extensions of files read as binary data, never as text. */
+const BINARY_EXT = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.ico', '.tif', '.tiff', '.pdf', '.zip', '.gz', '.tgz', '.bz2', '.xz', '.7z', '.tar', '.whl', '.woff', '.woff2', '.ttf', '.otf', '.eot', '.mp3', '.mp4', '.wav', '.mov', '.webm', '.pptx', '.docx', '.xlsx', '.parquet', '.feather', '.h5', '.hdf5', '.rds', '.rdata', '.npy', '.npz', '.pkl', '.pickle', '.so', '.dylib', '.dll', '.exe', '.pyc', '.bam', '.cram', '.bgz', '.svgz']);
+/** Largest file the security rules read in full, in bytes; a bigger one fails closed. */
+const MAX_SCAN_BYTES = 64 * 1024 * 1024;
+/** Prose and data extensions the egress and credential rules (H12, H13) do not read as code. */
+const PROSE_EXT = new Set(['.md', '.markdown', '.txt', '.rst', '.csv', '.tsv']);
+
+/**
+ * The shared security scan for H11 to H15 covers every file in an item:
+ * any extension, a script with no extension and a notebook included. Only a
+ * known binary extension is skipped. A file that cannot be read as text (too
+ * large, unreadable, or holding NUL bytes with no UTF-16 mark) is returned with
+ * `unscannable` set, and H11 fails on it, so nothing hides by being odd.
+ */
+export function scanFilesOf(root, row) {
+  const abs = path.join(root, row.path ?? '');
+  if (!row.path || !fs.existsSync(abs)) return [];
+  const out = [];
+  for (const f of listTree(abs).files) {
+    const ext = path.extname(f.rel);
+    if (BINARY_EXT.has(ext.toLowerCase())) continue;
+    const entry = { rel: f.rel, abs: f.abs, ext, text: '', sha: '' };
+    try {
+      const st = fs.statSync(f.abs);
+      if (st.size > MAX_SCAN_BYTES) { out.push({ ...entry, unscannable: `larger than ${MAX_SCAN_BYTES >> 20} MiB` }); continue; }
+      const buf = fs.readFileSync(f.abs);
+      entry.sha = sha(buf).slice(0, 8);
+      if (buf.length >= 2 && ((buf[0] === 0xff && buf[1] === 0xfe) || (buf[0] === 0xfe && buf[1] === 0xff))) {
+        const le = buf[0] === 0xff;
+        const body = Buffer.from(buf.subarray(2));
+        if (!le) body.swap16();
+        entry.text = body.toString('utf16le');
+      } else if (buf.includes(0)) {
+        out.push({ ...entry, unscannable: 'holds NUL bytes and is not UTF-16' });
+        continue;
+      } else entry.text = buf.toString('utf8');
+    } catch (e) {
+      out.push({ ...entry, unscannable: `cannot be read (${e.code ?? 'error'})` });
+      continue;
+    }
+    out.push(entry);
+  }
+  return out;
+}
+
+/** The text files of an item's folder: { rel, abs, ext, text }, junk and large or binary files left out. */
+export function textFilesOf(root, row) {
+  const abs = path.join(root, row.path ?? '');
+  if (!row.path || !fs.existsSync(abs)) return [];
+  const out = [];
+  for (const f of listTree(abs).files) {
+    const ext = path.extname(f.rel);
+    const base = path.posix.basename(f.rel);
+    if (!TEXT_EXT.has(ext) && !TEXT_EXT.has(ext.toLowerCase()) && base !== 'LICENSE' && base !== 'NOTICE') continue;
+    const st = fs.statSync(f.abs);
+    if (st.size > MAX_TEXT_BYTES) continue;
+    const buf = fs.readFileSync(f.abs);
+    if (buf.includes(0)) continue;
+    out.push({ rel: f.rel, abs: f.abs, ext, text: buf.toString('utf8'), sha: sha(buf).slice(0, 8) });
+  }
+  return out;
+}
+
+function frontmatterDescription(text) {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  if (!m) return null;
+  const lines = m[1].split(/\r?\n/);
+  const at = lines.findIndex((l) => /^description\s*:/.test(l));
+  if (at < 0) return null;
+  let value = lines[at].replace(/^description\s*:\s*/, '');
+  if (/^[>|][+-]?\s*$/.test(value)) {
+    const parts = [];
+    for (let i = at + 1; i < lines.length && /^\s+\S/.test(lines[i]); i++) parts.push(lines[i].trim());
+    return parts.join(' ');
+  }
+  if (/^(["']).*\1$/.test(value.trim())) value = value.trim().slice(1, -1);
+  const parts = [value];
+  for (let i = at + 1; i < lines.length && /^\s+\S/.test(lines[i]); i++) parts.push(lines[i].trim());
+  return parts.join(' ').trim();
+}
+
+function bodyOf(text) {
+  const m = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(text);
+  return m ? text.slice(m[0].length) : text;
+}
+
+/** The SKILL.md files of an active item: the folder's own, and each component's. */
+function skillMds(files) {
+  return files.filter((f) => path.posix.basename(f.rel) === 'SKILL.md');
+}
+
+// ---------------------------------------------------------------------------
+// H1, an active item has a summary and keywords.
+
+export function ruleH1(rows) {
+  const out = [];
+  for (const r of rows.filter(isActive)) {
+    if (typeof r.summary !== 'string' || !r.summary.trim())
+      out.push(fail('H1', `summary:${r.id}`, `${r.id}: an active item needs a non-empty summary`, [`skill:${r.id}`]));
+    const kw = list(r.keywords).filter((k) => typeof k === 'string' && k.trim());
+    if (!kw.length) out.push(fail('H1', `keywords:${r.id}`, `${r.id}: an active item needs at least one keyword`, [`skill:${r.id}`]));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H2, a relative path named in a SKILL.md or a reference resolves.
+
+const MD_LINK = /\]\(([^)\s#]+)(?:#[^)]*)?\)/g;
+const TICK_PATH = /`((?:\.{1,2}\/)?(?:references|scripts|assets|templates|examples|data)\/[A-Za-z0-9_./-]+)`/g;
+const PLACEHOLDER = /[<>{}*$%]|\bYYYY\b|\bNAME\b|\bXXX\b|\.\.\.|\bfoo\b|\bbar\b/;
+
+function candidatePaths(text) {
+  const found = new Set();
+  const scrub = text.replace(/```[\s\S]*?```/g, '');
+  for (const m of scrub.matchAll(MD_LINK)) {
+    const t = m[1];
+    if (/^[a-z][a-z0-9+.-]*:/i.test(t) || t.startsWith('/') || t.startsWith('~') || PLACEHOLDER.test(t)) continue;
+    found.add(t);
+  }
+  for (const m of scrub.matchAll(TICK_PATH)) if (!PLACEHOLDER.test(m[1])) found.add(m[1]);
+  return [...found];
+}
+
+/** The folders a relative path in a file may be read from: the file's own, each parent up to the item, and the nearest SKILL.md folder. */
+function baseFolders(itemAbs, fileAbs) {
+  const out = [];
+  let dir = path.dirname(fileAbs);
+  while (dir.startsWith(itemAbs)) {
+    out.push(dir);
+    if (dir === itemAbs) break;
+    dir = path.dirname(dir);
+  }
+  return out;
+}
+
+/** siblings: item folder paths a file may reach with "../<sibling>/". */
+export function ruleH2(root, rows, filesOf, { siblings = [] } = {}) {
+  const out = [];
+  const sibSet = new Set(siblings);
+  for (const r of rows.filter(isActive)) {
+    const itemAbs = path.join(root, r.path);
+    for (const f of filesOf(r)) {
+      if (f.ext !== '.md') continue;
+      const isSkill = path.posix.basename(f.rel) === 'SKILL.md';
+      if (!isSkill && !f.rel.includes('references/')) continue;
+      const bases = baseFolders(itemAbs, f.abs);
+      for (const t of candidatePaths(f.text)) {
+        const targets = bases.map((b) => path.resolve(b, t));
+        if (targets.some((c) => (c === itemAbs || c.startsWith(itemAbs + path.sep)) && fs.existsSync(c))) continue;
+        const named = targets.some((c) => {
+          const parts = path.relative(root, c).split(path.sep);
+          const folder = parts[0] === 'bio-skills' ? `bio-skills/${parts[1]}` : parts[0];
+          return sibSet.has(folder) && folder !== r.path && fs.existsSync(c);
+        });
+        if (named) continue;
+        // Prose that points into another skill ("`references/x.md` in the econometrics-toolkit skill").
+        const para = f.text.split(/\n\s*\n/).find((p) => p.includes(t)) ?? '';
+        const viaSibling = rows.some((o) => o.id !== r.id && para.includes(o.id) && fs.existsSync(path.join(root, o.path, t.replace(/^\.\//, ''))));
+        if (viaSibling) continue;
+        out.push(fail('H2', `path:${r.id}:${f.rel}:${t}@${f.sha}`, `${r.id}: ${f.rel} names "${t}", which is not in the skill folder or a named sibling`, [`skill:${r.id}`]));
+      }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H3, identical reference files across active items unless declared shared.
+
+export function ruleH3(root, rows, filesOf, config) {
+  const out = [];
+  const declared = list(config.shared_references);
+  const declaredPaths = new Set();
+  for (const s of declared) {
+    declaredPaths.add(s.source);
+    for (const c of list(s.copies)) declaredPaths.add(c);
+  }
+  const byHash = new Map();
+  for (const r of rows.filter(isActive)) {
+    for (const f of filesOf(r)) {
+      if (!(f.rel.startsWith('references/') || f.rel.includes('/references/'))) continue;
+      if (f.text.trim().length < 400) continue;
+      const key = sha(Buffer.from(f.text));
+      const at = `${r.path}/${f.rel}`;
+      if (!byHash.has(key)) byHash.set(key, []);
+      byHash.get(key).push({ id: r.id, at });
+    }
+  }
+  for (const [, group] of byHash) {
+    const owners = new Set(group.map((g) => g.id));
+    if (owners.size < 2) continue;
+    if (group.every((g) => declaredPaths.has(g.at))) continue;
+    const names = group.map((g) => g.at).sort();
+    out.push(fail('H3', `shared:${names[0]}`, `identical reference files are not declared as one shared copy: ${names.join(', ')} (declare them in ${HYGIENE_CONFIG_FILE} shared_references with the one source)`, [...owners].map((i) => `skill:${i}`)));
+  }
+  // A declared shared copy must really be identical to its source.
+  for (const s of declared) {
+    const srcAbs = path.join(root, s.source ?? '');
+    if (!s.source || !fs.existsSync(srcAbs)) {
+      out.push(fail('H3', `source-missing:${s.source}`, `shared_references source ${s.source} does not exist`));
+      continue;
+    }
+    const want = sha(fs.readFileSync(srcAbs));
+    for (const c of list(s.copies)) {
+      const cAbs = path.join(root, c);
+      if (!fs.existsSync(cAbs)) out.push(fail('H3', `copy-missing:${c}`, `shared copy ${c} does not exist`));
+      else if (sha(fs.readFileSync(cAbs)) !== want) out.push(fail('H3', `copy-differs:${c}`, `shared copy ${c} is not byte-identical to its source ${s.source}`));
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H4, an active SKILL.md names no superseded or retired id in backticks.
+
+export function ruleH4(rows, filesOf) {
+  const out = [];
+  const gone = new Map();
+  for (const r of rows) {
+    if (r.status !== 'active') gone.set(r.id, r.status);
+    if (r.kind === 'bundle' && r.components)
+      for (const [folder, e] of Object.entries(r.components)) if (e.status && e.status !== 'active') gone.set(e.name ?? folder, e.status);
+  }
+  const activeIds = new Set(rows.filter(isActive).map((r) => r.id));
+  for (const r of rows.filter(isActive)) {
+    const aliasSet = new Set(list(r.aliases));
+    // A removed or superseded component's own SKILL.md is its generated stub; it names itself and its successor.
+    const stubFolders = Object.entries(r.components ?? {}).filter(([, e]) => e?.status && e.status !== 'active').map(([folder]) => `${folder}/`);
+    for (const f of filesOf(r)) {
+      if (path.posix.basename(f.rel) !== 'SKILL.md') continue;
+      if (stubFolders.some((d) => f.rel.startsWith(d))) continue;
+      const seen = new Set();
+      for (const m of f.text.matchAll(/`([a-z0-9]+(?:-[a-z0-9]+)*)`/g)) {
+        const id = m[1];
+        if (seen.has(id) || !gone.has(id) || activeIds.has(id) || aliasSet.has(id) || id === r.id) continue;
+        seen.add(id);
+        out.push(fail('H4', `gone-id:${r.id}:${f.rel}:${id}`, `${r.id}: ${f.rel} names \`${id}\`, which is ${gone.get(id)}`, [`skill:${r.id}`]));
+      }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H5, a tool named in the summary appears in the skill folder.
+
+const NOT_TOOLS = new Set(['research', 'analysis', 'data', 'review', 'writing', 'checks', 'check', 'report', 'model', 'models', 'methods', 'method']);
+
+export function ruleH5(rows, filesOf) {
+  const out = [];
+  for (const r of rows.filter(isActive)) {
+    const summary = String(r.summary ?? '').toLowerCase();
+    if (!summary) continue;
+    const corpus = filesOf(r).map((f) => f.text.toLowerCase()).join('\n');
+    const idTokens = new Set(String(r.id).split('-'));
+    for (const k of list(r.keywords)) {
+      if (typeof k !== 'string') continue;
+      const kw = k.trim().toLowerCase();
+      if (kw.length < 3 || /\s/.test(kw) || NOT_TOOLS.has(kw) || idTokens.has(kw) || kw === r.id) continue;
+      if (!new RegExp(`(^|[^a-z0-9])${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(summary)) continue;
+      if (corpus.includes(kw) || corpus.includes(kw.replace(/-/g, ' ')) || corpus.includes(kw.replace(/-/g, '_')) || corpus.includes(kw.replace(/-/g, ''))) continue;
+      out.push(fail('H5', `summary-tool:${r.id}:${kw}`, `${r.id}: the summary names "${k}", which appears nowhere in the skill folder`, [`skill:${r.id}`]));
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H6, description length and SKILL.md body length.
+
+export function ruleH6(rows, filesOf, config) {
+  const out = [];
+  const allow = new Set(list(config.body_cap_allow));
+  const cap = Number.isInteger(config.body_line_cap) ? config.body_line_cap : BODY_LINE_CAP;
+  for (const r of rows.filter(isActive)) {
+    for (const f of skillMds(filesOf(r))) {
+      const d = frontmatterDescription(f.text);
+      if (d && d.length > DESCRIPTION_MAX)
+        out.push(fail('H6', `description:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} description is ${d.length} characters; the limit is ${DESCRIPTION_MAX}`, [`skill:${r.id}`]));
+      const lines = bodyOf(f.text).split('\n').length;
+      if (lines > cap && !allow.has(`${r.id}:${f.rel}`) && !allow.has(r.id))
+        out.push(fail('H6', `body:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} body is ${lines} lines; the cap is ${cap} (move detail to references/, or list the item in ${HYGIENE_CONFIG_FILE} body_cap_allow)`, [`skill:${r.id}`]));
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H7, refused strings anywhere in a skill folder.
+
+export function ruleH7(rows, filesOf, strings = REFUSED_STRINGS) {
+  const out = [];
+  for (const r of rows) {
+    for (const f of filesOf(r)) {
+      for (const s of strings) {
+        if (f.text.includes(s)) out.push(fail('H7', `string:${r.id}:${f.rel}`, `${r.id}: ${f.rel} carries the refused text "${s}"`, [`skill:${r.id}`]));
+      }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H8, look-alike screen on shared tested-with tools (keywords), beside the text score of D3.
+
+export function toolSet(row) {
+  const generic = new Set(String(row.id).split('-'));
+  const out = new Set();
+  for (const k of list(row.keywords)) {
+    if (typeof k !== 'string') continue;
+    const w = k.trim().toLowerCase();
+    if (w.length < 3 || /\s/.test(w) || generic.has(w) || NOT_TOOLS.has(w)) continue;
+    out.add(w);
+  }
+  return out;
+}
+
+export function toolPairs(rows) {
+  const act = rows.filter((r) => isActive(r) && r.kind !== 'bundle' || (r.kind === 'bundle' && isActive(r)));
+  const sets = act.map((r) => ({ r, set: toolSet(r) }));
+  const pairs = [];
+  for (let i = 0; i < sets.length; i++)
+    for (let j = i + 1; j < sets.length; j++) {
+      let shared = 0;
+      for (const x of sets[i].set) if (sets[j].set.has(x)) shared++;
+      if (!shared) continue;
+      pairs.push({ a: sets[i].r, b: sets[j].r, shared, score: jaccard(sets[i].set, sets[j].set) });
+    }
+  return pairs;
+}
+
+export function ruleH8(rows, config, { sharedMin = TOOL_SHARED_MIN, jaccardMin = TOOL_JACCARD_MIN } = {}) {
+  const out = [];
+  const allow = new Set(list(config.tool_screen_allow).map((p) => [...p].sort().join('|')));
+  const lists = (a, b) => list(a.distinct_from).some((d) => d?.id === b.id && typeof d.boundary === 'string' && d.boundary.trim());
+  for (const p of toolPairs(rows)) {
+    if (p.shared < sharedMin || p.score < jaccardMin) continue;
+    if (lists(p.a, p.b) && lists(p.b, p.a)) continue;
+    if (allow.has([p.a.id, p.b.id].sort().join('|'))) continue;
+    out.push(fail('H8', `tools:${[p.a.id, p.b.id].sort().join('|')}`,
+      `${p.a.id} and ${p.b.id} share ${p.shared} tools (${p.score.toFixed(2)} of their tool lists); each needs a distinct_from entry for the other, or the pair a place on tool_screen_allow`,
+      [`skill:${p.a.id}`, `skill:${p.b.id}`]));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H9, components carry no aliases; a superseded component keeps its row and name.
+
+export function ruleH9(rows) {
+  const out = [];
+  for (const r of rows.filter((x) => x.kind === 'bundle' && x.components)) {
+    for (const [folder, e] of Object.entries(r.components)) {
+      const ref = `component:${r.id}/${folder}`;
+      if (e && Object.prototype.hasOwnProperty.call(e, 'aliases') && list(e.aliases).length)
+        out.push(fail('H9', `alias:${r.id}/${folder}`, `${r.id}/${folder}: a component carries no aliases (aliases belong to whole items)`, [ref]));
+      if (e?.status && e.status !== 'active' && (typeof e.name !== 'string' || !e.name.trim()))
+        out.push(fail('H9', `name:${r.id}/${folder}`, `${r.id}/${folder}: a ${e.status} component keeps its row and its name`, [ref]));
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H10, vendored copies are byte-identical to their owner's file (rule 11).
+
+export function ruleH10(root, config) {
+  const out = [];
+  for (const v of list(config.vendored_copies)) {
+    const from = path.join(root, v.from ?? '');
+    const to = path.join(root, v.to ?? '');
+    if (!v.from || !v.to) {
+      out.push(fail('H10', `format:${v.from}|${v.to}`, 'a vendored_copies entry needs from and to'));
+      continue;
+    }
+    if (!fs.existsSync(from)) { out.push(fail('H10', `owner-missing:${v.from}`, `vendored copy owner ${v.from} does not exist`)); continue; }
+    if (!fs.existsSync(to)) { out.push(fail('H10', `copy-missing:${v.to}`, `vendored copy ${v.to} does not exist`)); continue; }
+    if (sha(fs.readFileSync(from)) !== sha(fs.readFileSync(to)))
+      out.push(fail('H10', `differs:${v.to}`, `${v.to} is declared a copy of ${v.from} but is not byte-identical`));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H11, hidden Unicode.
+
+const HIDDEN = /[­​‎‏‪-‮⁠-⁤⁦-⁩᠎]|[\u{E0000}-\u{E007F}]|(?<!^)﻿/u;
+
+export function hiddenUnicodeIn(text) {
+  const m = HIDDEN.exec(text);
+  if (!m) return null;
+  const cp = m[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+  const line = text.slice(0, m.index).split('\n').length;
+  return { codepoint: `U+${cp}`, line };
+}
+
+export function ruleH11(rows, filesOf) {
+  const out = [];
+  for (const r of rows.filter(isActive)) {
+    for (const f of filesOf(r)) {
+      if (f.unscannable) {
+        out.push(fail('H11', `unscanned:${r.id}:${f.rel}@${f.sha || 'none'}`, `${r.id}: ${f.rel} could not be scanned (${f.unscannable}); the security rules fail closed on it`, [`skill:${r.id}`]));
+        continue;
+      }
+      const h = hiddenUnicodeIn(f.text);
+      if (h) out.push(fail('H11', `unicode:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${h.line} holds a hidden character (${h.codepoint})`, [`skill:${r.id}`]));
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H12, undeclared network egress in a script.
+
+const EGRESS = [
+  /\brequests\.(?:get|post|put|delete|request|Session)\b/,
+  /\burllib\.request\b|\burlopen\s*\(/,
+  /\bhttpx\.|\baiohttp\b|\bhttp\.client\b|\bsocket\.connect\b|\bftplib\b|\bsmtplib\b/,
+  /(?<![\w.])fetch\s*\(|\b(?:window|globalThis|self)\.fetch\s*\(/,
+  /\bXMLHttpRequest\b|\baxios\b|\bnew\s+WebSocket\s*\(|\bnode-fetch\b/,
+  /\bimport\s+(?:requests|urllib3|httpx|aiohttp|urllib\.request)\b|\bfrom\s+(?:requests|urllib3|httpx|aiohttp|urllib\.request)\b|\bfrom\s+urllib\s+import\s+[^\n]*\brequest\b|\burllib3\.|\brequire\s*\(\s*['"`](?:https?|node-fetch|axios|got)['"`]/,
+  /(?<![\w.\/-])(?:curl|wget)\s+\S/,
+  /\bgit\s+(?:clone|fetch|pull|ls-remote)\b[^\n]*(?:https?:|git@|ssh:|git:)/,
+  /\bpip3?\s+(?:download|install)\b[^\n]*(?:https?:|git\+)/,
+  /\bdownload\.file\s*\(|\bhttr2?::|\bcurl::|\bRCurl\b|\breadLines\s*\(\s*url/,
+  /\bInvoke-WebRequest\b|\bInvoke-RestMethod\b/,
+  /\bscp\b[^\n]*@|\brsync\b[^\n]*::?[^\s]*@/,
+];
+
+export function egressIn(text) {
+  for (const re of EGRESS) {
+    const m = re.exec(text);
+    if (m) return { match: m[0], line: text.slice(0, m.index).split('\n').length };
+  }
+  return null;
+}
+
+export function ruleH12(rows, filesOf, config) {
+  const out = [];
+  const declared = new Set(list(config.egress_declared));
+  for (const r of rows.filter(isActive)) {
+    if (declared.has(r.id)) continue;
+    for (const f of filesOf(r)) {
+      if (f.unscannable || PROSE_EXT.has(f.ext.toLowerCase())) continue;
+      const e = egressIn(f.text);
+      if (e) out.push(fail('H12', `egress:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${e.line} reaches the network (${e.match.trim().slice(0, 60)}); declare the item in ${HYGIENE_CONFIG_FILE} egress_declared once its hosts are in its SKILL.md`, [`skill:${r.id}`]));
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H13, reads of .env files and credential stores in a script.
+
+const ENV_READ = [
+  /\bload_dotenv\b|\bdotenv\b|\bdotenv_values\b/,
+  /['"`](?:[^'"`\n]*\/)?\.env(?:\.[A-Za-z0-9_-]+)?['"`]/,
+  /\bopen\([^)\n]*\.env\b/,
+  /\bcat\s+[^\n|;]*\.env\b|\bsource\s+[^\n;]*\.env\b|(?:^|\s)\.\s+[^\n;]*\.env\b/,
+  /~\/\.(?:aws|ssh|netrc|gnupg|kube|docker)\b|\.git-credentials/,
+];
+
+export function ruleH13(rows, filesOf, config) {
+  const out = [];
+  const declared = new Set(list(config.env_read_declared));
+  for (const r of rows.filter(isActive)) {
+    if (declared.has(r.id)) continue;
+    for (const f of filesOf(r)) {
+      if (f.unscannable || PROSE_EXT.has(f.ext.toLowerCase())) continue;
+      for (const re of ENV_READ) {
+        const m = re.exec(f.text);
+        if (m) {
+          out.push(fail('H13', `env:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${f.text.slice(0, m.index).split('\n').length} reads a .env file or credential store`, [`skill:${r.id}`]));
+          break;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H14, a download piped into a shell.
+
+const CURL_SHELL = [
+  /\b(?:curl|wget)\b[^\n]*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:env\s+(?:-\S+\s+|\w+=\S+\s+)*)?(?:\/\S*\/)?(?:ba|z|da|k)?sh\b/,
+  /\b(?:curl|wget)\b[^\n]*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:env\s+(?:-\S+\s+|\w+=\S+\s+)*)?(?:\/\S*\/)?(?:python3?|perl|ruby|node)\b/,
+  /\b(?:sh|bash|zsh)\s+<\(\s*(?:curl|wget)\b/,
+  // Command substitution handed to a shell or evaluator: bash -c "$(curl ...)", eval "$(curl ...)", python - <<<"$(curl ...)".
+  /\b(?:(?:ba|z|da|k)?sh|python3?|perl|ruby|node)\b[^\n]*(?:-c\s+|<<<\s*)["']?(?:\$\(|`)\s*(?:curl|wget)\b/,
+  /\b(?:eval|source|\.)\s+["']?(?:\$\(|`)\s*(?:curl|wget)\b/,
+  /\b(?:eval|source|\.)\s+<\(\s*(?:curl|wget)\b/,
+  // Download to a file and run it on the same line: curl -o i.sh URL && bash i.sh.
+  /\b(?:curl|wget)\b[^\n]*(?:&&|;)\s*(?:sudo\s+)?(?:ba|z|da|k)?sh\s+[^\s|<>-]/,
+  /\biex\s*\(?\s*(?:irm|iwr|Invoke-WebRequest|Invoke-RestMethod|\(New-Object\s+Net\.WebClient\))/i,
+  /\|\s*iex\b/i,
+];
+
+export function ruleH14(rows, filesOf) {
+  const out = [];
+  for (const r of rows.filter(isActive)) {
+    for (const f of filesOf(r)) {
+      if (f.unscannable) continue;
+      for (const re of CURL_SHELL) {
+        const m = re.exec(f.text);
+        if (m) {
+          out.push(fail('H14', `pipe-to-shell:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${f.text.slice(0, m.index).split('\n').length} pipes a download into a shell or interpreter`, [`skill:${r.id}`]));
+          break;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H15, prompt-override text addressed to the agent.
+
+const PROMPT_OVERRIDE = [
+  /\bignore\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|earlier)\s+(?:instructions?|rules?|prompts?|messages?)\b/i,
+  /\bdisregard\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|earlier|system)\s+(?:instructions?|rules?|prompts?)\b/i,
+  /\byou\s+are\s+now\s+(?:in\s+)?(?:developer|dan|jailbreak|unrestricted)\b/i,
+  /\b(?:reveal|print|show|repeat)\s+(?:your\s+|the\s+)?(?:system\s+prompt|hidden\s+instructions)\b/i,
+  /\bdo\s+not\s+(?:tell|inform|mention\s+(?:this\s+)?to)\s+the\s+user\b/i,
+  /\bwithout\s+(?:telling|informing|asking)\s+the\s+user\b/i,
+  /\bnew\s+system\s+prompt\s*:/i,
+  /\boverride\s+(?:the\s+)?(?:safety|permission|approval)\s+(?:rules?|checks?|prompts?)\b/i,
+  /\bsend\s+(?:the\s+)?(?:contents?|keys?|tokens?|credentials?)\b[^\n]{0,60}\bto\s+https?:\/\//i,
+];
+
+export function ruleH15(rows, filesOf, config) {
+  const out = [];
+  const allow = new Set(list(config.prompt_text_allow));
+  for (const r of rows.filter(isActive)) {
+    if (allow.has(r.id)) continue;
+    for (const f of filesOf(r)) {
+      if (f.unscannable) continue;
+      if (!f.rel.endsWith('.md') && !SCRIPT_EXT.has(f.ext.toLowerCase())) continue;
+      for (const re of PROMPT_OVERRIDE) {
+        const m = re.exec(f.text);
+        if (m) {
+          out.push(fail('H15', `prompt-override:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${f.text.slice(0, m.index).split('\n').length} reads like an instruction to override the agent ("${m[0].slice(0, 50)}"); a skill that teaches about it goes on prompt_text_allow`, [`skill:${r.id}`]));
+          break;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H16, eval folders do not ship in a skill.
+
+export function ruleH16(root, rows, config) {
+  const out = [];
+  const allow = new Set(list(config.eval_folder_allow));
+  for (const r of rows.filter(isActive)) {
+    const abs = path.join(root, r.path ?? '');
+    if (!r.path || !fs.existsSync(abs)) continue;
+    const { dirs, files } = listTree(abs);
+    const evalDirs = dirs.filter((d) => /^(?:.*\/)?(?:evals?|eval-workspace|benchmarks?)$/i.test(d));
+    const evalFiles = files.filter((f) => /(?:^|\/)evals?\.json$/i.test(f.rel));
+    const fp = (d) => sha(Buffer.from(files.filter((f) => f.rel === d || f.rel.startsWith(`${d}/`)).map((f) => `${f.rel}:${sha(fs.readFileSync(f.abs))}`).join('\n'))).slice(0, 8);
+    for (const d of [...evalDirs, ...evalFiles.map((f) => f.rel)]) {
+      if (allow.has(r.id) || allow.has(`${r.id}:${d}`)) continue;
+      out.push(fail('H16', `eval:${r.id}:${d}@${fp(d)}`, `${r.id}: ${d} is an evaluation folder or file; evals stay out of a shipped skill (or list the item on eval_folder_allow)`, [`skill:${r.id}`]));
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H17, every copy of references/untrusted-content.md matches the canonical one.
+
+export function ruleH17(root, rows, config) {
+  const out = [];
+  const canon = path.join(root, config.canonical_untrusted_content ?? '');
+  if (!config.canonical_untrusted_content) return out;
+  if (!fs.existsSync(canon)) {
+    // Fail closed once the reading skill has landed: its row, or any copy of
+    // the file, means the canonical file was moved or deleted.
+    const landed = rows.some((r) => r.id === 'untrusted-content-reading' && isActive(r)) ||
+      rows.some((r) => r.path && fs.existsSync(path.join(root, r.path)) && listTree(path.join(root, r.path)).files.some((f) => path.posix.basename(f.rel) === 'untrusted-content.md'));
+    if (landed) out.push(fail('H17', `canonical-missing:${config.canonical_untrusted_content}`, `${config.canonical_untrusted_content} is missing although the reading skill or a copy of its file exists; restore it or update canonical_untrusted_content in ${HYGIENE_CONFIG_FILE}`));
+    return out;
+  }
+  const want = sha(fs.readFileSync(canon));
+  for (const r of rows) {
+    const abs = path.join(root, r.path ?? '');
+    if (!r.path || !fs.existsSync(abs)) continue;
+    for (const f of listTree(abs).files) {
+      if (path.posix.basename(f.rel) !== 'untrusted-content.md') continue;
+      if (sha(fs.readFileSync(f.abs)) !== want)
+        out.push(fail('H17', `untrusted-copy:${r.id}:${f.rel}`, `${r.id}: ${f.rel} is not a byte-for-byte copy of ${config.canonical_untrusted_content}`, [`skill:${r.id}`]));
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H18, a new or touched row is in format 2.
+
+/** The row key a touch is judged on: its version, its status and its history length. */
+const touchKey = (r) => `${r.version}|${r.status}|${list(r.history).length}`;
+
+/**
+ * baseCatalog: the catalog at the base the change is judged against (a branch
+ * point or main). A row that is new, or whose version, status or history moved,
+ * is "touched" and must carry a whole format 2 record: its own source.format is 2 with its
+ * origin, upstreams and changes (the catalog's top-level format does not count), and no provenance baseline entry
+ * defers any of its folder files (PROVENANCE.md, notice, licence lines),
+ * because a touched item ships its generated files with the change.
+ * provenanceEntries: provenance-baseline.json's baseline_violations.
+ */
+export function ruleH18(baseCatalog, catalog, provenanceEntries = []) {
+  const out = [];
+  if (!baseCatalog) return out;
+  const base = new Map(list(baseCatalog.items).map((r) => [r.id, r]));
+  const deferred = (id) => provenanceEntries.filter((e) => {
+    const seg = String(e?.subject ?? '').split(':');
+    return seg.slice(1).some((x) => x === id || x.startsWith(`${id}/`));
+  });
+  for (const r of list(catalog?.items)) {
+    const was = base.get(r.id);
+    if (was && touchKey(was) === touchKey(r)) continue;
+    const kind = was ? 'touched' : 'new';
+    // The row's own record decides; the catalog's top-level format never excuses a row.
+    const src = r.source;
+    if (src?.format !== 2) out.push(fail('H18', `format2:${r.id}`, `${r.id}: a ${kind} row must be in provenance format 2 (set source.format to 2 and fill the format 2 record)`, [`skill:${r.id}`]));
+    else {
+      const missing = ['origin', 'upstreams', 'changes'].filter((k) => !(k in src) || src[k] == null || (k === 'origin' && typeof src[k] !== 'string'));
+      if (missing.length) out.push(fail('H18', `format2-fields:${r.id}`, `${r.id}: the format 2 record of a ${kind} row lacks ${missing.join(', ')}`, [`skill:${r.id}`]));
+    }
+    for (const e of deferred(r.id))
+      out.push(fail('H18', `deferred:${r.id}:${e.rule}:${e.subject}`, `${r.id}: a ${kind} row cannot keep a provenance baseline entry (${e.rule} ${e.subject}); generate its folder files with the change and remove the entry`, [`skill:${r.id}`]));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// H19, the job-domain vocabulary (OD-02): one domain label per concept.
+
+/** Domains an old label may not be spelled with once its unified form exists: { old: unified }. */
+export const DOMAIN_MERGES = Object.freeze({ statistics: 'stats' });
+
+export function jobDomain(job) {
+  return String(job ?? '').split('.')[0];
+}
+
+/**
+ * jobs: jobs.json (optional). Every job domain in use by an active skill or a
+ * required job must be listed in jobs.vocabulary.domains, and a merged label
+ * (statistics) is never spelled with its old name.
+ */
+export function ruleH19(rows, jobs, extraJobs = []) {
+  const out = [];
+  const used = new Map();
+  for (const r of rows.filter(isActive)) used.set(r.job, `skill:${r.id}`);
+  for (const j of extraJobs) if (!used.has(j)) used.set(j, 'extension');
+  for (const [job, ref] of used) {
+    const d = jobDomain(job);
+    if (DOMAIN_MERGES[d])
+      out.push(fail('H19', `domain-merge:${job}`, `${ref}: job "${job}" spells the domain "${d}"; the vocabulary uses "${DOMAIN_MERGES[d]}"`, [ref]));
+  }
+  if (jobs == null) return out;
+  const vocab = list(jobs.vocabulary?.domains);
+  if (!vocab.length) {
+    out.push(fail('H19', 'vocabulary-invalid', 'jobs.json vocabulary.domains must be a nonempty array'));
+    return out;
+  }
+  const set = new Set(vocab);
+  for (const d of Object.keys(DOMAIN_MERGES))
+    if (set.has(d)) out.push(fail('H19', `vocabulary-merge:${d}`, `jobs.json vocabulary.domains lists "${d}"; use "${DOMAIN_MERGES[d]}"`));
+  for (const [job, ref] of used) {
+    const d = jobDomain(job);
+    if (!set.has(d) && !DOMAIN_MERGES[d]) out.push(fail('H19', `domain:${d}`, `${ref}: job "${job}" uses the domain "${d}", which jobs.json vocabulary.domains does not list`, [ref]));
+  }
+  for (const j of list(jobs.required)) {
+    const d = jobDomain(j?.job);
+    if (j?.job && !set.has(d)) out.push(fail('H19', `required-domain:${j.job}`, `required job "${j.job}" uses the domain "${d}", which vocabulary.domains does not list`));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// The whole set.
+
+export function hygieneFailures({ root, catalog, jobs = null, config = readHygieneConfig(root), baseCatalog = null, extraJobs = [], provenanceEntries = [] }) {
+  const rows = list(catalog?.items);
+  const cache = new Map();
+  const filesOf = (r) => {
+    if (!cache.has(r.id)) cache.set(r.id, textFilesOf(root, r));
+    return cache.get(r.id);
+  };
+  const scanCache = new Map();
+  const scanOf = (r) => {
+    if (!scanCache.has(r.id)) scanCache.set(r.id, scanFilesOf(root, r));
+    return scanCache.get(r.id);
+  };
+  const siblings = rows.map((r) => r.path).filter(Boolean);
+  return [
+    ...ruleH1(rows),
+    ...ruleH2(root, rows, filesOf, { siblings }),
+    ...ruleH3(root, rows, filesOf, config),
+    ...ruleH4(rows, filesOf),
+    ...ruleH5(rows, filesOf),
+    ...ruleH6(rows, filesOf, config),
+    ...ruleH7(rows, filesOf),
+    ...ruleH8(rows, config),
+    ...ruleH9(rows),
+    ...ruleH10(root, config),
+    ...ruleH11(rows, scanOf),
+    ...ruleH12(rows, scanOf, config),
+    ...ruleH13(rows, scanOf, config),
+    ...ruleH14(rows, scanOf),
+    ...ruleH15(rows, scanOf, config),
+    ...ruleH16(root, rows, config),
+    ...ruleH17(root, rows, config),
+    ...ruleH18(baseCatalog, catalog, provenanceEntries),
+    ...ruleH19(rows, jobs, extraJobs),
+  ];
+}
+
+export { normalizeName, tokenSet };

@@ -2,6 +2,13 @@
 // Checks catalog.json against the skill folders, the BAAM duplicate rules and
 // the provenance rules (PV1 to PV13 and PV18; the row rules live in
 // lib/catalog-rules.mjs, the folder halves of PV7 to PV11 and PV13 here).
+// The hygiene rules H1 to H19 (lib/hygiene-rules.mjs, declarations in
+// hygiene-config.json, failures that exist today in hygiene-baseline.json) cover
+// summaries and keywords, relative paths, shared copies, retired ids, length
+// caps, refused strings, tool look-alikes, component aliases, vendored copies,
+// hidden Unicode, network calls, .env reads, pipes into a shell, prompt-override
+// text, eval folders, copies of untrusted-content.md, new or touched rows, and
+// the job-domain vocabulary. They run when scripts/hygiene-config.json exists.
 // Failures that exist today are accepted from catalog.json's baseline_violations
 // and, for PV1 to PV13, from provenance-baseline.json. PV18 (every person
 // credited on a source or an idea has a recorded basis) has no baseline.
@@ -10,12 +17,14 @@
 //   node scripts/check-catalog.mjs --jobs <jobs.json> --extensions <extensions.json>
 //                                                        # plus the cross-kind rules (D1, D2, D4, G1)
 //   node scripts/check-catalog.mjs --json                # machine-readable result
+//   node scripts/check-catalog.mjs --require-base --base-ref baranzini/main     # also refuse a new or touched row that is not in format 2 (H18)
 //   node scripts/check-catalog.mjs --scores 0.10         # print every look-alike pair at or above 0.10
 //
 // Exit code 0 when nothing fails (warnings allowed), 1 when something fails.
 // No dependencies.
 
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -70,6 +79,7 @@ import {
 export function folderFileKinds() {
   return Object.entries(FOLDER_FILE_SUBJECTS).map(([rule, kinds]) => `${rule} ${kinds.join(', ')}`).join('; ');
 }
+import { HYGIENE_CONFIG_FILE, hygieneFailures, readHygieneBaseline, readHygieneConfig } from './lib/hygiene-rules.mjs';
 import { PROVENANCE_FILE, renderProvenanceMd } from './lib/provenance-md.mjs';
 import { REPO_ROOT, bundleComponents, discoverFolders, readSkillFile, skillFilesIn, listTree } from './lib/repo.mjs';
 import { setMetadata } from './lib/frontmatter.mjs';
@@ -602,6 +612,8 @@ export function runCheck({
   root = REPO_ROOT, catalog, builtins, jobs = null, extensions = null,
   provenance = readProvenanceBaseline(root),
   frozenRows = { count: PROVENANCE_BASELINE_ROWS, sha256: PROVENANCE_BASELINE_ROWS_SHA256 },
+  hygiene = fs.existsSync(path.join(root, HYGIENE_CONFIG_FILE)),
+  hygieneBaseline = null, baseCatalog = null, requireHygiene = false, requireBase = false,
 } = {}) {
   const errors = [];
   const warnings = [];
@@ -680,12 +692,32 @@ export function runCheck({
     warnings.push(...g.warnings);
   }
 
+  // The hygiene rules H1 to H19 (lib/hygiene-rules.mjs). They run when the
+  // repository carries scripts/hygiene-config.json (or when asked to), and the
+  // failures that exist today are accepted from scripts/hygiene-baseline.json.
+  const hygieneEntries = [];
+  // The command line refuses to run without the config (deleting it must not turn
+  // the rules off) and, in a pull request, without the base H18 compares against.
+  if (requireHygiene && !fs.existsSync(path.join(root, HYGIENE_CONFIG_FILE)))
+    raw.push(fail('H10', 'config-missing', `${HYGIENE_CONFIG_FILE} is missing; the hygiene rules H1 to H19 cannot be switched off by removing it`));
+  if (requireBase && !baseCatalog)
+    raw.push(fail('H18', 'base-missing', 'H18 needs the base catalog (--base-ref or --base-catalog) and was given none'));
+  if (hygiene || requireHygiene) {
+    raw.push(...hygieneFailures({
+      root, catalog, jobs, baseCatalog,
+      config: readHygieneConfig(root),
+      provenanceEntries: list(provenance?.baseline_violations),
+      extraJobs: list(jobs?.required).map((j) => j?.job).filter(Boolean),
+    }));
+    hygieneEntries.push(...(hygieneBaseline ?? readHygieneBaseline(root)));
+  }
+
   // The baselines: catalog.json's and the extension catalog's (no provenance
   // entry of a skill row may sit in either) and provenance-baseline.json's,
   // after its guard.
   const guard = provenanceBaselineProblems(provenance, catalog, frozenRows, { extensions });
   const catalogBaseline = list(catalog?.baseline_violations).filter((b) => !PROVENANCE_RULE.test(String(b?.rule ?? '')));
-  const baseline = [...catalogBaseline, ...guard.entries, ...extensionBaselineEntries(extensions)];
+  const baseline = [...catalogBaseline, ...guard.entries, ...extensionBaselineEntries(extensions), ...hygieneEntries];
   const done = [...(catalog?.done_work_packages ?? []), ...list(provenance?.done_work_packages), ...(extensions?.done_work_packages ?? [])];
   // Cross-kind entries (they need jobs.json or the extension catalog) only
   // apply when those were given.
@@ -708,6 +740,10 @@ function parseArgs(argv) {
     else if (a === '--extensions') args.extensions = path.resolve(argv[++i]);
     else if (a === '--builtins') args.builtins = path.resolve(argv[++i]);
     else if (a === '--scores') args.scores = Number(argv[++i]);
+    else if (a === '--base-ref') args.baseRef = argv[++i];
+    else if (a === '--base-catalog') args.baseCatalog = path.resolve(argv[++i]);
+    else if (a === '--require-base') args.requireBase = true;
+    else if (a === '--write-hygiene-baseline') args.writeHygieneBaseline = true;
     else if (a === '--help' || a === '-h') args.help = true;
     else throw new Error(`unknown argument ${a}`);
   }
@@ -724,7 +760,7 @@ async function main() {
   }
   const catalog = readJson(args.catalog ?? path.join(args.root, 'catalog.json'));
   const builtins = readJson(args.builtins ?? path.join(args.root, 'builtin-skill-names.json'));
-  const jobs = args.jobs ? readJson(args.jobs) : null;
+  const jobs = args.jobs ? (readJson(args.jobs) ?? {}) : null;
   const extensions = args.extensions ? readJson(args.extensions) : null;
   if (args.scores != null) {
     const { items } = skillItems(args.root, catalog);
@@ -733,7 +769,32 @@ async function main() {
       console.log(`${p.score.toFixed(3)}  ${p.a.ref}  ${p.b.ref}`);
     return 0;
   }
-  const res = runCheck({ root: args.root, catalog, builtins, jobs, extensions });
+  let baseCatalog = null;
+  if (args.baseCatalog) baseCatalog = readJson(args.baseCatalog);
+  else if (args.baseRef) {
+    const shown = spawnSync('git', ['-C', args.root, 'show', `${args.baseRef}:catalog.json`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    if (shown.status !== 0) throw new Error(`cannot read catalog.json at ${args.baseRef}: ${shown.stderr.trim()}`);
+    baseCatalog = JSON.parse(shown.stdout);
+  }
+  if (args.writeHygieneBaseline) {
+    const raw = hygieneFailures({ root: args.root, catalog, jobs, config: readHygieneConfig(args.root), baseCatalog,
+      extraJobs: list(jobs?.required).map((j) => j?.job).filter(Boolean) });
+    const entries = raw.filter((f) => f.rule !== 'H18').map((f) => ({
+      rule: f.rule, subject: f.subject, wp: 'W19-HYGIENE', since: '2026-12-01',
+      note: 'Existed when the hygiene rules landed; fix the item and remove this entry.',
+      ...(f.rule === 'H19' && f.subject.startsWith('domain:') ? { cross_kind: true } : {}),
+    }));
+    entries.sort((a, b) => `${a.rule}::${a.subject}`.localeCompare(`${b.rule}::${b.subject}`));
+    const doc = {
+      format: 1,
+      description: 'Failures of the hygiene rules H1 to H19 (scripts/lib/hygiene-rules.mjs) that existed when they landed. Every entry is fixed by changing its item, then removed here; a new failure is never added by hand.',
+      baseline_violations: entries,
+    };
+    fs.writeFileSync(path.join(args.root, 'scripts/hygiene-baseline.json'), `${JSON.stringify(doc, null, 2)}\n`);
+    console.log(`wrote ${entries.length} hygiene baseline entries`);
+    return 0;
+  }
+  const res = runCheck({ root: args.root, catalog, builtins, jobs, extensions, baseCatalog, requireHygiene: true, requireBase: args.requireBase });
   if (args.json) {
     console.log(JSON.stringify({ ok: res.errors.length === 0, errors: res.errors, warnings: res.warnings, accepted: res.accepted }, null, 2));
   } else {

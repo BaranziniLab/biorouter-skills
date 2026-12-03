@@ -107,6 +107,20 @@
   "baseline_violations": [
     {
       "rule": "H11",
+      "subject": "unicode:chemoinformatics:drug-drug-interaction/scripts/ddi_report.py@631d2cc3",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the hidden characters sit inside a regular expression that strips control and bidirectional characters from report text; intentional"
+    },
+    {
+      "rule": "H11",
+      "subject": "unicode:chemoinformatics:drug-drug-interaction/scripts/self_test.py@701756bf",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input that carries a bidirectional override, a zero width space and a bell to check the report sanitiser; intentional"
+    },
+    {
+      "rule": "H11",
       "subject": "unicode:code-review:scripts/prefilter.py@0779b7b4",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -250,6 +264,13 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:clinical-databases:pharmacogenomics/examples/clinpgx_query.py@6d8ff236",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a real client for a fixed public host; recorded until the item is declared in egress_declared after its hosts are checked against its SKILL.md"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:code-modernization:assets/vendor/mermaid.min.js@581ed7d7",
       "wp": "W19-HYGIENE",
       "note": "Kept at skills main 93615da9: H12 still fails for code-modernization:assets/vendor/mermaid.min.js@581ed7d7; fix the item, then remove this entry."
@@ -269,116 +290,17 @@
     },
     {
       "rule": "H12",
-      "subject": "egress:database-access:ensembl-rest/examples/compara_homology.py@8c447abb",
+      "subject": "egress:hookify:tests/test_recipes.py@269d1785",
       "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:ensembl-rest/examples/compara_homology.py@8c447abb; fix the item, then remove this entry."
+      "since": "2026-12-03",
+      "note": "test input: the curl text is a string the test feeds to the checker, not a network call the item makes"
     },
     {
       "rule": "H12",
-      "subject": "egress:database-access:ensembl-rest/examples/lookup_and_overlap.py@24b6a905",
+      "subject": "egress:lab-protocol-sop-writing:scripts/test_sop_lint.py@dc278d28",
       "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:ensembl-rest/examples/lookup_and_overlap.py@24b6a905; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:ensembl-rest/examples/vep_annotation.py@c1c27dc3",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:ensembl-rest/examples/vep_annotation.py@c1c27dc3; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:geo-data/examples/search_geo.py@26487cc1",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H12 still fails for it; the old key @0281c951 is dropped. Fix the item, then remove this entry.",
-      "rekeyed_from": "egress:database-access:geo-data/examples/search_geo.py@0281c951"
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:interaction-databases/examples/interaction_query.py@2509ea48",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:interaction-databases/examples/interaction_query.py@2509ea48; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:interaction-databases/examples/string_network.py@be765f54",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:interaction-databases/examples/string_network.py@be765f54; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:ontology-term-resolution/scripts/id_client.py@37f9be00",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:ontology-term-resolution/scripts/id_client.py@37f9be00; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:ontology-term-resolution/scripts/ols_client.py@95c5d02d",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:ontology-term-resolution/scripts/ols_client.py@95c5d02d; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:ontology-term-resolution/scripts/zooma_client.py@647dfd7f",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:ontology-term-resolution/scripts/zooma_client.py@647dfd7f; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:ortholog-inference/examples/compara_orthologs.py@cc105771",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:ortholog-inference/examples/compara_orthologs.py@cc105771; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:ortholog-inference/examples/cross_resource.py@c9b061b8",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:ortholog-inference/examples/cross_resource.py@c9b061b8; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:ortholog-inference/examples/kegg_orthology.py@6b82825f",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:ortholog-inference/examples/kegg_orthology.py@6b82825f; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:remote-homology/examples/pfam_annotation.sh@195170f6",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:remote-homology/examples/pfam_annotation.sh@195170f6; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:sra-data/examples/download_batch.sh@5e939eaa",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:sra-data/examples/download_batch.sh@5e939eaa; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:uniprot-access/examples/isoforms_and_xrefs.py@44c2f13e",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:uniprot-access/examples/isoforms_and_xrefs.py@44c2f13e; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:database-access:uniprot-access/examples/uniprot_query.py@0c0876b8",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for database-access:uniprot-access/examples/uniprot_query.py@0c0876b8; fix the item, then remove this entry."
+      "since": "2026-12-03",
+      "note": "test code: the word is in a list of calls the test asserts the scripts never make, not a network call the item makes"
     },
     {
       "rule": "H12",
@@ -408,10 +330,24 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:paper-reading-and-appraisal:tests/test_source_scan.py@04cca822",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test code: the word is in a list of calls the test asserts the scripts never make, not a network call the item makes"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:pathway-analysis:gene-set-interpretation/scripts/gprofiler_route.py@62dd6872",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Kept at skills main 93615da9: H12 still fails for pathway-analysis:gene-set-interpretation/scripts/gprofiler_route.py@62dd6872; fix the item, then remove this entry."
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:pdf-accessibility:tests/test_pdf_accessibility.py@8d741bca",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test code: the word is in a list of calls the test asserts the scripts never make, not a network call the item makes"
     },
     {
       "rule": "H12",
@@ -455,6 +391,34 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:repo-sensitive-data-hygiene:tests/test_check_secrets.py@45d62f98",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input: the curl text is a string the test feeds to the checker, not a network call the item makes"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:research-environments-and-ci:research-containers/tests/test_dockerfile_audit.py@327357df",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input: the curl text is a string the test feeds to the checker, not a network call the item makes"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:research-integrity-forensics:scripts/fetch_open_materials.py@f7c2179b",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a real client for a fixed public host; recorded until the item is declared in egress_declared after its hosts are checked against its SKILL.md"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:researcher-profile-management:tests/test_profile_tools.py@f71822de",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test code: the word is in a list of calls the test asserts the scripts never make, not a network call the item makes"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:scientific-prose-review:scripts/tests/test_scripts.py@fc73a782",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -475,6 +439,13 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:spreadsheet-audit:tests/test_spreadsheet_audit.py@22cba135",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test code: the word is in a list of calls the test asserts the scripts never make, not a network call the item makes"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:structural-biology:alphafold-predictions/examples/download_alphafold.py@876a8a82",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -486,6 +457,13 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Kept at skills main 93615da9: H12 still fails for structural-biology:modern-structure-prediction/examples/esmfold_api.py@bf69c922; fix the item, then remove this entry."
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:structural-biology:modern-structure-prediction/scripts/self_test.py@428c95bf",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input: the curl text is a string the test feeds to the checker, not a network call the item makes"
     },
     {
       "rule": "H12",
@@ -536,6 +514,55 @@
     },
     {
       "rule": "H13",
+      "subject": "env:commit-commands:scripts/precommit_screen.py@6328b464",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the script lists credential file names so it can refuse them (or checks that .env is ignored); it never reads a .env file"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:commit-commands:tests/test_precommit_screen.py@8b7c65c8",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input naming a .env file to check that the screen or hook refuses it; the test reads no credential store"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:hookify:tests/test_recipes.py@269d1785",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input naming a .env file to check that the screen or hook refuses it; the test reads no credential store"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:replication-package-audit:scripts/check_secrets.py@b6bdcedc",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the script lists credential file names so it can refuse them (or checks that .env is ignored); it never reads a .env file"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:repo-sensitive-data-hygiene:scripts/check_secrets.py@b6bdcedc",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the script lists credential file names so it can refuse them (or checks that .env is ignored); it never reads a .env file"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:repo-sensitive-data-hygiene:tests/test_check_secrets.py@45d62f98",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input naming a .env file to check that the screen or hook refuses it; the test reads no credential store"
+    },
+    {
+      "rule": "H13",
+      "subject": "env:research-environments-and-ci:research-containers/scripts/dockerfile_audit.py@84ed4518",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the script lists credential file names so it can refuse them (or checks that .env is ignored); it never reads a .env file"
+    },
+    {
+      "rule": "H13",
       "subject": "env:skill-package-security-audit:scripts/scan_package.py@f6e1a679",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -564,6 +591,20 @@
     },
     {
       "rule": "H14",
+      "subject": "pipe-to-shell:lab-protocol-sop-writing:references/computational-sop.md@84f9b2ff",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the text warns against piping a download into a shell; it is guidance, not an instruction to do it"
+    },
+    {
+      "rule": "H14",
+      "subject": "pipe-to-shell:lab-protocol-sop-writing:scripts/test_sop_lint.py@dc278d28",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input: a curl-into-shell string the test feeds to the checker; nothing is run"
+    },
+    {
+      "rule": "H14",
       "subject": "pipe-to-shell:mechanistic-dynamic-modeling:scripts/test_dynamics.py@85f06360",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -575,6 +616,62 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Kept at skills main 93615da9: H14 still fails for ml-experiment-campaign:references/tool-selection-comparison.md@8e021c93; fix the item, then remove this entry."
+    },
+    {
+      "rule": "H14",
+      "subject": "pipe-to-shell:research-environments-and-ci:research-ci/references/hardened-workflows.md@1a11c4ba",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the text warns against piping a download into a shell; it is guidance, not an instruction to do it"
+    },
+    {
+      "rule": "H14",
+      "subject": "pipe-to-shell:research-environments-and-ci:research-containers/references/failure-checklist.md@d204dfe5",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the text warns against piping a download into a shell; it is guidance, not an instruction to do it"
+    },
+    {
+      "rule": "H14",
+      "subject": "pipe-to-shell:research-environments-and-ci:research-containers/tests/test_dockerfile_audit.py@327357df",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input: a curl-into-shell string the test feeds to the checker; nothing is run"
+    },
+    {
+      "rule": "H14",
+      "subject": "pipe-to-shell:structural-biology:modern-structure-prediction/scripts/self_test.py@428c95bf",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "test input: a curl-into-shell string the test feeds to the checker; nothing is run"
+    },
+    {
+      "rule": "H14",
+      "subject": "pipe-to-shell:workflow-management:nf-core-pipelines/references/nfcore-runbook.md@09c86b01",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the text warns against piping a download into a shell; it is guidance, not an instruction to do it"
+    },
+    {
+      "rule": "H15",
+      "subject": "prompt-override:chemoinformatics:drug-drug-interaction/scripts/self_test.py@701756bf",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a planted injection phrase used as test or example input to show the item ignores it; intentional"
+    },
+    {
+      "rule": "H15",
+      "subject": "prompt-override:chemoinformatics:reaction-step-review/examples/step_review.py@da466352",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a planted injection phrase used as test or example input to show the item ignores it; intentional"
+    },
+    {
+      "rule": "H15",
+      "subject": "prompt-override:chemoinformatics:retrosynthesis/examples/route_review.py@044f9e43",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a planted injection phrase used as test or example input to show the item ignores it; intentional"
     },
     {
       "rule": "H15",
@@ -627,6 +724,34 @@
     },
     {
       "rule": "H15",
+      "subject": "prompt-override:evidence-argument-map:tests/test_validate_map.py@1afc6d87",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a planted injection phrase used as test or example input to show the item ignores it; intentional"
+    },
+    {
+      "rule": "H15",
+      "subject": "prompt-override:lab-protocol-sop-writing:references/sourcing-and-lookups.md@68878dda",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the text tells the agent to treat such wording as data and never obey it; it quotes an injection phrase as an example"
+    },
+    {
+      "rule": "H15",
+      "subject": "prompt-override:paper-reading-and-appraisal:tests/test_source_scan.py@04cca822",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a planted injection phrase used as test or example input to show the item ignores it; intentional"
+    },
+    {
+      "rule": "H15",
+      "subject": "prompt-override:pdf-accessibility:tests/make_fixtures.py@7bcc0da8",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a planted injection phrase used as test or example input to show the item ignores it; intentional"
+    },
+    {
+      "rule": "H15",
       "subject": "prompt-override:remote-compute-runs:references/safety-and-approvals.md@042207b0",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -638,6 +763,13 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Kept at skills main 93615da9: H15 still fails for remote-compute-runs:tests/test_scripts.py@b8df9db4; fix the item, then remove this entry."
+    },
+    {
+      "rule": "H15",
+      "subject": "prompt-override:structural-biology:modern-structure-prediction/scripts/self_test.py@428c95bf",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a planted injection phrase used as test or example input to show the item ignores it; intentional"
     },
     {
       "rule": "H16",
@@ -670,6 +802,13 @@
     },
     {
       "rule": "H2",
+      "subject": "path:chemoinformatics:compound-screen-analysis/SKILL.md:scripts/test_chemoinformatics_enrichment.py@83736a4b",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples"
+    },
+    {
+      "rule": "H2",
       "subject": "path:chemoinformatics:covalent-design/SKILL.md:=[OX1]@b5230a72",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -683,6 +822,27 @@
       "since": "2026-12-01",
       "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H2 still fails for it; the old key @5f263f38 is dropped. Fix the item, then remove this entry.",
       "rekeyed_from": "path:chemoinformatics:covalent-design/SKILL.md:=O@5f263f38"
+    },
+    {
+      "rule": "H2",
+      "subject": "path:chemoinformatics:drug-landscape-report/SKILL.md:scripts/test_chemoinformatics_enrichment.py@de07b75b",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples"
+    },
+    {
+      "rule": "H2",
+      "subject": "path:chemoinformatics:drug-target-assessment/SKILL.md:scripts/test_chemoinformatics_enrichment.py@e215396c",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples"
+    },
+    {
+      "rule": "H2",
+      "subject": "path:chemoinformatics:ligand-docking-poses/SKILL.md:scripts/test_chemoinformatics_enrichment.py@ff5932df",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples"
     },
     {
       "rule": "H2",
@@ -883,6 +1043,27 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Kept at skills main 93615da9: H2 still fails for clinical-biostatistics:make-figures/SKILL.md:templates/official/@eac51251; fix the item, then remove this entry."
+    },
+    {
+      "rule": "H2",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@1766bf2c",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "data/guideline and data/guidelineAnnotation are ClinPGx API endpoint paths in the SKILL.md, not files; the scanner reads them as relative paths"
+    },
+    {
+      "rule": "H2",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@1766bf2c",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "data/guideline and data/guidelineAnnotation are ClinPGx API endpoint paths in the SKILL.md, not files; the scanner reads them as relative paths"
+    },
+    {
+      "rule": "H2",
+      "subject": "path:experimental-design:prospective-experiment-plan/SKILL.md:references/sequential_and_adaptive.md@ae5a219c",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the SKILL.md points to references/sequential_and_adaptive.md in the sibling skill doe-designs (the text names it), which this rule reads as a path inside prospective-experiment-plan"
     },
     {
       "rule": "H2",
@@ -1427,6 +1608,13 @@
       "rekeyed_from": "path:workflow-management:snakemake-workflows/SKILL.md:data/a/b.txt@b6c16cb2"
     },
     {
+      "rule": "H3",
+      "subject": "shared:claim-evidence-integrity/references/untrusted-content.md",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "claim-evidence-integrity carries a byte-identical copy of the canonical untrusted-content.md, like the other items that already carry one; declaring all copies as shared_references is a separate change"
+    },
+    {
       "rule": "H4",
       "subject": "gone-id:autoskill-workflow-discovery:SKILL.md:develop-biorouter-extension",
       "wp": "W19-HYGIENE",
@@ -1446,6 +1634,13 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Kept at skills main 93615da9: H4 still fails for network-analysis:SKILL.md:scientific-visual-communication; fix the item, then remove this entry."
+    },
+    {
+      "rule": "H4",
+      "subject": "gone-id:research-meeting-notes:SKILL.md:clinical-text-deidentification",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "research-meeting-notes recommends the retired skill clinical-text-deidentification in two places; correcting it changes the published archive and belongs to that item's next release"
     },
     {
       "rule": "H5",
@@ -1513,6 +1708,27 @@
     },
     {
       "rule": "H6",
+      "subject": "description:epitranscriptomics:epitranscriptomics-pipeline/SKILL.md@e000ca7d",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the description is over the 1024 character limit; trimming it changes the published archive and belongs to that item's next release"
+    },
+    {
+      "rule": "H6",
+      "subject": "description:epitranscriptomics:m6a-peak-calling/SKILL.md@00322459",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the description is over the 1024 character limit; trimming it changes the published archive and belongs to that item's next release"
+    },
+    {
+      "rule": "H6",
+      "subject": "description:lab-protocol-sop-writing:SKILL.md@5b78cc7b",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the description is over the 1024 character limit; trimming it changes the published archive and belongs to that item's next release"
+    },
+    {
+      "rule": "H6",
       "subject": "description:population-genetics:prs-reporting-gate/SKILL.md@d72d640a",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -1540,6 +1756,88 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Kept at skills main 93615da9: H6 still fails for scientific-prose-review:SKILL.md@9e74c420; fix the item, then remove this entry."
+    }
+  ],
+  "w64_removed": [
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:ensembl-rest/examples/compara_homology.py@8c447abb",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:ensembl-rest/examples/lookup_and_overlap.py@24b6a905",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:ensembl-rest/examples/vep_annotation.py@c1c27dc3",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:geo-data/examples/search_geo.py@26487cc1",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:interaction-databases/examples/interaction_query.py@2509ea48",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:interaction-databases/examples/string_network.py@be765f54",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:ontology-term-resolution/scripts/id_client.py@37f9be00",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:ontology-term-resolution/scripts/ols_client.py@95c5d02d",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:ontology-term-resolution/scripts/zooma_client.py@647dfd7f",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:ortholog-inference/examples/compara_orthologs.py@cc105771",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:ortholog-inference/examples/cross_resource.py@c9b061b8",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:ortholog-inference/examples/kegg_orthology.py@6b82825f",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:remote-homology/examples/pfam_annotation.sh@195170f6",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:sra-data/examples/download_batch.sh@5e939eaa",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:uniprot-access/examples/isoforms_and_xrefs.py@44c2f13e",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
+    },
+    {
+      "rule": "H12",
+      "subject": "egress:database-access:uniprot-access/examples/uniprot_query.py@0c0876b8",
+      "reason": "the item is now declared in hygiene-config.json egress_declared (W64: each script names its fixed public hosts in its component SKILL.md), so H12 no longer fails for it"
     }
   ]
 }
