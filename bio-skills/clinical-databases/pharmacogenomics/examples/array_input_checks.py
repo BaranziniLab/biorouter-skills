@@ -1,6 +1,6 @@
 """Input checks for SNP-array genotype lines, before any star allele is called.
 
-Rules R3 to R8 and R11 of references/array-input-rules.md, on in-memory text lines.
+Rules R3 to R8, R11 and the R9 and R10 limit statements of references/array-input-rules.md, on in-memory text lines.
 Research use only. It reads no file, sends nothing, prints no genotype, and never
 returns "normal" for a missing read: anything it cannot trust is Indeterminate.
 
@@ -146,6 +146,16 @@ def snp_status(record, ref, alt, strand_confirmed=False):
     return {'status': 'called', 'alleles': alleles}
 
 
+# Rules R9 and R10 are stated, not checked: a chip cannot see these alleles or phase.
+GENE_LIMITS = (
+    'CYP2D6: deletion, duplication and hybrid alleles are not assessable from SNP calls (R9)',
+    'UGT1A1: the *28 TA repeat is not assessable from SNP calls (R9)',
+    'CYP3A5: the *7 insertion is not assessable from SNP calls (R9)',
+    'Any gene: phase of two heterozygous variants is not known from array data (R10)',
+)
+READ_BUT_LIMITED = 'panel SNPs read; structural alleles and phase not assessable (not a normal call)'
+
+
 def gene_status(gene_snps, records, panel, strand_confirmed=False):
     """Rule R11. panel maps rsid -> (ref, alt) for the gene's SNPs. Never returns normal for a gap."""
     if not gene_snps:
@@ -157,7 +167,7 @@ def gene_status(gene_snps, records, panel, strand_confirmed=False):
     if bad:
         return {'gene_status': INDETERMINATE, 'tested': '%d of %d' % (len(called), len(gene_snps)),
                 'reasons': bad}
-    return {'gene_status': 'all panel SNPs read', 'tested': '%d of %d' % (len(called), len(gene_snps)),
+    return {'gene_status': READ_BUT_LIMITED, 'tested': '%d of %d' % (len(called), len(gene_snps)),
             'reasons': {}}
 
 
@@ -166,7 +176,8 @@ def data_quality_block(lines, fmt, gene_snps_by_gene=None, panel=None):
     records = parse_lines(lines, fmt)
     build = detect_build(records)
     block = {'format': fmt, 'rows_read': len(records), 'build': build or 'not asserted',
-             'all_genes_withheld': build == 'unknown_build', 'genes': {}}
+             'all_genes_withheld': build == 'unknown_build', 'gene_limits': list(GENE_LIMITS),
+             'genes': {}}
     for gene, snps in (gene_snps_by_gene or {}).items():
         if build == 'unknown_build':
             block['genes'][gene] = {'gene_status': INDETERMINATE, 'tested': 'withheld',

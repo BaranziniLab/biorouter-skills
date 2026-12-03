@@ -144,6 +144,12 @@ class Status(unittest.TestCase):
         self.assertEqual(g['tested'], '2 of 2')
         self.assertEqual(g['reasons'], {})
 
+    def test_full_read_status_cannot_be_read_as_clear(self):
+        r = self.recs(('rsQ1', 1, 5, 'GA'), ('rsQ2', 1, 6, 'CC'))
+        g = aic.gene_status(['rsQ1', 'rsQ2'], r, PANEL)
+        self.assertIn('not assessable', g['gene_status'])
+        self.assertNotIn('normal', g['gene_status'].lower())
+
 
 class Block(unittest.TestCase):
     def test_unknown_build_withholds_every_gene(self):
@@ -160,6 +166,13 @@ class Block(unittest.TestCase):
         self.assertNotIn("'GA'", text)
         self.assertNotIn('GG', text)
         self.assertEqual(b['build'], 'GRCh38')
+
+    def test_block_states_the_r9_limits(self):
+        lines = f23(('rs4244285', 10, 94781859, 'GG'), ('rsQ1', 1, 5, 'GA'))
+        b = aic.data_quality_block(lines, '23andme', {'GENEQ': ['rsQ1']}, PANEL)
+        text = ' '.join(b['gene_limits']).lower()
+        for word in ('cyp2d6', 'ugt1a1', 'cyp3a5', 'phase'):
+            self.assertIn(word, text)
 
 
 if __name__ == '__main__':

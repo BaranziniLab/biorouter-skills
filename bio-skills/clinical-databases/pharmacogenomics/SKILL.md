@@ -195,7 +195,7 @@ NUDT15 *3 is the **dominant thiopurine determinant in East Asians**; TPMT-alone 
 
 - \*28 (TA7 promoter repeat vs \*1 = TA6, \*37 = TA8); EUR-common
 - \*6 (c.211G>A, p.G71R); East Asian dominant
-- Severe neutropenia in \*28/\*28 at irinotecan >=180 mg/m^2
+- Higher severe-neutropenia risk in \*28/\*28 carriers receiving irinotecan, reported in the trials and meta-analyses (an evidence finding, not a dose or a recommendation)
 
 ### CYP2C19 + Clopidogrel; The Most-Litigated Pair
 
@@ -256,7 +256,7 @@ java -jar pharmcat.jar \
     -vcf pharmcat_input/input.preprocessed.vcf.bgz \
     -o pharmcat_output/
 
-# Output: <sample>.report.html with phenotype, activity score, dosing recommendations
+# Output: <sample>.report.html with phenotype, activity score and PharmCAT's own guideline text (that text is PharmCAT's output; do not relay it as advice for a person)
 ```
 
 For CYP2D6 SV-rich samples, run Cyrius separately and pass outside calls to PharmCAT:
