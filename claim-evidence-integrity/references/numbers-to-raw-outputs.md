@@ -106,7 +106,7 @@ was run in this session. One row per figure the report or the manuscript quotes.
 
 | Figure | Value | Computed from (file, script or cell) | Filter or query | Method |
 | --- | --- | --- | --- | --- |
-| Rows after exclusions | 412 | `data/cohort.csv` via `scripts/make_table1.py` | `excluded == 0` | computed |
+| Rows after exclusions | 412 | The project’s cohort data file via its table-generation script | `excluded == 0` | computed |
 | Treated, n | 60 | `results/arms.csv` | `arm == "treated"` | computed |
 | Arms listed in Figure 2 | 3 | `figures/fig2.pdf` | read by eye | counted by reading, not computed |
 
