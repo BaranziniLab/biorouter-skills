@@ -33,7 +33,7 @@ Credited to Orchestra Research and the AI Research Skills contributors, with zec
 Cite: Orchestra Research. AI Research Skills Library, version 1.4.0 (2025).
 Cite: Orchestra Research. AI Research Skills Library, version 1.4.0 (2025). https://github.com/orchestra-research/AI-research-SKILLs
 
-scientific-research, claim-evidence-integrity, scientific-artifacts, statistical-modeling-bayes, autoskill-workflow-discovery, anti-ai-writing, superpowers, manuscript-peer-review, r-package-development, scientific-problem-selection, scientific-prose-review, scientific-python-development, ml-experiment-campaign, pdf-pii-redaction, remote-compute-runs, repo-sensitive-data-hygiene, research-meeting-notes include material from glebis/claude-skills (17 folders across the items named here, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
+scientific-research, claim-evidence-integrity, scientific-artifacts, statistical-modeling-bayes, systematic-review-prisma, autoskill-workflow-discovery, anti-ai-writing, superpowers, manuscript-peer-review, r-package-development, scientific-problem-selection, scientific-prose-review, scientific-python-development, ml-experiment-campaign, pdf-pii-redaction, remote-compute-runs, repo-sensitive-data-hygiene, research-meeting-notes include material from glebis/claude-skills (18 folders across the items named here, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
 Copyright (c) 2025-2026 Gleb Kalinin, licensed under MIT.
 Credited to Gleb Kalinin.
 
@@ -258,6 +258,19 @@ systematic-review-prisma includes material from choxos/BiostatAgent (plugins/r-t
 Copyright (c) 2026 Ahmad Sofi-Mahmudi, licensed under MIT.
 Credited to Ahmad Sofi-Mahmudi.
 
+systematic-review-prisma includes material from pinjun99/systematic-review-skills (SKILL.md and references/contracts.md of the coordinator, the title-abstract and full-text screening, synthesis-planning, reporting-package and independent-quality-control skills, and shared/prisma_flow.py (flow identities only), commit e7587d3a0fde50046f7ab509c446fee951ea2804),
+Copyright 2026 Ooi Pin Jun, licensed under Apache-2.0.
+Credited to Ooi Pin Jun (pinjun99), with Oikantik Basu.
+Its NOTICE file is reproduced in the notice file of each item named here.
+
+systematic-review-prisma includes material from kthorn/research-superpower (skills/research/building-screening-rubrics/SKILL.md, commit 2affbfea08b584465207680b906e208de52c4669),
+Copyright (c) 2025 Research Superpowers Contributors, licensed under MIT.
+Credited to Kurt Thorn (kthorn).
+
+systematic-review-prisma, research-evaluation-venues, qualitative-thematic-analysis, psychometrics-sem-measurement, social-science-text-as-data, bibliometric-science-mapping, data-management-sharing-plan include material from wentorai/research-plugins (7 folders across the items named here, commit bf44b3cd617fa94c8a1b254c5d1987142ca3d631),
+Copyright (c) 2026 Wentor AI, licensed under MIT.
+Credited to Wentor AI (wentorai) and Wentor AI, with SylvanL.
+
 physical-science-computing, arbor-optimization, molecular-dynamics, clinical-ai-modeling, differential-expression, experimental-design, metabolomics, microscopy-image-analysis, scientific-problem-selection, pharmacometrics-pkpd, mechanistic-dynamic-modeling, paper-reading-and-appraisal include material from K-Dense-AI/scientific-agent-skills (15 folders across the items named here, commit c21d13b3cc2894680229ba9959a53281acb9200e),
 Copyright (c) 2025 K-Dense Inc. Licensed under MIT.
 Credited to K-Dense Inc. and K-Dense Inc., Timothy Kassis, with Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Kuan-lin Huang.
@@ -272,10 +285,6 @@ grant-funding-strategy, anti-ai-writing include material from AIScientists-Dev/a
 Copyright (c) 2026 AIScientists-Dev, licensed under MIT.
 Credited to AIScientists-Dev.
 Cite: AIScientists-Dev. Academic text editor skill. https://github.com/AIScientists-Dev/academic-humanizer
-
-research-evaluation-venues, qualitative-thematic-analysis, psychometrics-sem-measurement, social-science-text-as-data, bibliometric-science-mapping, data-management-sharing-plan include material from wentorai/research-plugins (6 folders across the items named here, commit bf44b3cd617fa94c8a1b254c5d1987142ca3d631),
-Copyright (c) 2026 Wentor AI, licensed under MIT.
-Credited to Wentor AI, with SylvanL.
 
 qualitative-thematic-analysis includes material from keemanxp/thematic-analysis-skill (thematic-analysis/SKILL.md, thematic-analysis/references, commit b4f30e32bdd5a802c0ee24999b2584b45af524b8),
 Copyright (c) 2026 Chuah Kee Man, licensed under MIT.
