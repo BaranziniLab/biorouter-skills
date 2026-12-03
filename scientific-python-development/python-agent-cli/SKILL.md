@@ -4,7 +4,7 @@ description: "Use when a Python command-line script or tool should be driven by 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   origin: "adapted"
   credit: "Adapted from claude-skills by Gleb Kalinin (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
