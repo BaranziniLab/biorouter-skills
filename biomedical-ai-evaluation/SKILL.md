@@ -4,7 +4,7 @@ description: Design, build, run, analyze and report evaluations of biomedical LL
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   origin: "adapted"
   credit: "Adapted from claude-api shared evals (Anthropic skills) by Anthropic, PBC (Apache-2.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

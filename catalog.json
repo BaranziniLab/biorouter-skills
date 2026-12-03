@@ -338,7 +338,7 @@
       "release": {
         "tag": "skill-scientific-research",
         "asset": "scientific-research.zip",
-        "sha256": null
+        "sha256": "61c4056264cfc40e2bb42b4f11baca1dc8b91d2f3b5ea727ad24e61cdf97c3f2"
       },
       "components": null,
       "history": [
@@ -10052,7 +10052,7 @@
       "release": {
         "tag": "skill-systematic-review-prisma",
         "asset": "systematic-review-prisma.zip",
-        "sha256": null
+        "sha256": "971ba7a1c0a18fd2b2e738f212562316984fa8bc11172778b273814df311f34d"
       },
       "components": null,
       "history": [
@@ -27765,7 +27765,7 @@
       "release": {
         "tag": "skill-database-access",
         "asset": "database-access.zip",
-        "sha256": null
+        "sha256": "d1591e1f1e0d4656ff302828566184b0f2a0fc65a299f0c7158fdc086f5c4536"
       },
       "components": {
         "archive-samplesheets": {
@@ -51098,7 +51098,7 @@
       "release": {
         "tag": "skill-science-superpowers",
         "asset": "science-superpowers.zip",
-        "sha256": null
+        "sha256": "42eccaa4162b650646fc275f24f1bfe6a3fa865c52fef64cf36e74f1d4a67c5a"
       },
       "id": "science-superpowers",
       "display_name": "Science Superpowers",
@@ -65362,7 +65362,7 @@
       "release": {
         "tag": "skill-literature-landscape-review",
         "asset": "literature-landscape-review.zip",
-        "sha256": null
+        "sha256": "10daed7809170f01de83506d0294430202e5fdabbe3dfa5dc581bd247b496127"
       },
       "components": null,
       "history": [
@@ -65439,14 +65439,14 @@
       "release": {
         "tag": "skill-biomedical-ai-evaluation",
         "asset": "biomedical-ai-evaluation.zip",
-        "sha256": "238662bdf14cdf533ac3442870b1018d5f7d24c0cda1ec14663f431c712b8328"
+        "sha256": null
       },
       "id": "biomedical-ai-evaluation",
       "display_name": "Biomedical AI Evaluation",
       "kind": "skill",
       "category": "core",
       "path": "biomedical-ai-evaluation",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "active",
       "job": "evaluation.biomedical-llm-agents",
       "source": {
@@ -65729,6 +65729,11 @@
           "version": "1.0.1",
           "date": "2026-12-03",
           "note": "documents the evaluation adapter trust boundary (what an adapter is trusted to do and not, and that adapter output is untrusted data) in SKILL.md and references/runner.md; no script changed"
+        },
+        {
+          "version": "1.0.2",
+          "date": "2026-12-03",
+          "note": "references/runner.md states exactly where untrusted adapter text lands (traces, errors.jsonl detail and agent work folders; results.jsonl holds no output text) and separates what the runner enforces from guidance it does not; no script changed"
         }
       ],
       "contributors": [
