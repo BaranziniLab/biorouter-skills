@@ -153,7 +153,7 @@ GENE_LIMITS = (
     'CYP3A5: the *7 insertion is not assessable from SNP calls (R9)',
     'Any gene: phase of two heterozygous variants is not known from array data (R10)',
 )
-READ_BUT_LIMITED = 'panel SNPs read; structural alleles and phase not assessable (not a normal call)'
+READ_BUT_LIMITED = 'panel SNPs read; structural alleles and phase not assessable; not a clear result'
 
 
 def gene_status(gene_snps, records, panel, strand_confirmed=False):
