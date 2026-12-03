@@ -682,7 +682,10 @@ export function runCheck({
       return !(passes(a, owners[1]) && b.status === 'active') && !(passes(b, owners[0]) && a.status === 'active');
     })
   );
-  raw.push(...ruleD3(rowsOnly.filter((i) => i.kind !== 'bundled-skill'), { threshold, genericWords }));
+  // A pair of two extension rows is the app catalog's to judge (its own check
+  // runs D3); this repository fails only a pair that has a skill in it.
+  raw.push(...ruleD3(rowsOnly.filter((i) => i.kind !== 'bundled-skill'), { threshold, genericWords })
+    .filter((f) => !f.refs.every((ref) => ref.startsWith('extension:'))));
   raw.push(...ruleD4(all, builtinNames));
   raw.push(...ruleD5(all, { threshold: componentThreshold, genericWords, builtins: builtinNames }));
   raw.push(...ruleD6(bodies.filter((b) => seen.get(b.id)?.status === 'active'), { isTemplate: templatePredicate(root) }));

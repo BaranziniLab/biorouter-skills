@@ -467,7 +467,7 @@ export function ruleH10(root, config) {
 // ---------------------------------------------------------------------------
 // H11, hidden Unicode.
 
-const HIDDEN = /[­​‎‏‪-‮⁠-⁤⁦-⁩᠎]|[\u{E0000}-\u{E007F}]|(?<!^)﻿/u;
+const HIDDEN = /[\u00AD\u034F\u061C\u115F\u1160\u180E\u200B-\u200F\u2028\u2029\u202A-\u202E\u2060-\u206F\u3164\uFFA0]|[\u{E0000}-\u{E007F}]|(?<!^)\uFEFF/u;
 
 export function hiddenUnicodeIn(text) {
   const m = HIDDEN.exec(text);
@@ -618,7 +618,6 @@ export function ruleH15(rows, filesOf, config) {
     if (allow.has(r.id)) continue;
     for (const f of filesOf(r)) {
       if (f.unscannable) continue;
-      if (!f.rel.endsWith('.md') && !SCRIPT_EXT.has(f.ext.toLowerCase())) continue;
       for (const re of PROMPT_OVERRIDE) {
         const m = re.exec(f.text);
         if (m) {

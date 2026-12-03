@@ -124,35 +124,49 @@
       "subject": "unicode:code-review:scripts/prefilter.py@0779b7b4",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H11 still fails for code-review:scripts/prefilter.py@0779b7b4; fix the item, then remove this entry."
+      "note": "the character is the byte order mark the prefilter strips from the start of a file it reads; it is code that handles it, not hidden text"
     },
     {
       "rule": "H11",
       "subject": "unicode:code-review:scripts/test_prefilter.py@4499b888",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H11 still fails for code-review:scripts/test_prefilter.py@4499b888; fix the item, then remove this entry."
+      "note": "test code: zero-width, tag and bidi characters built into strings to check the prefilter's hidden-character rule fires"
+    },
+    {
+      "rule": "H11",
+      "subject": "unicode:evidence-argument-map:scripts/validate_map.py@9345986a",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the source holds a literal line-separator character (U+2028) in a call that replaces it with a space when the script prints a cell; the script handles the character, it does not hide text. Found when H11 was widened to U+2028 and U+2029"
+    },
+    {
+      "rule": "H11",
+      "subject": "unicode:phi-deidentification:references/safe-harbor-mode.md@09af99c3",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "the line spells out the zero-width and direction characters (U+200C, U+200D, U+200E, U+200F, U+061C) the checker accepts, with a Persian example whose spelling needs a zero-width non-joiner; the character is the example. Found when H11 was widened to the joiner and mark characters"
     },
     {
       "rule": "H11",
       "subject": "unicode:phi-deidentification:tests/test_safe_harbor.py@37a6c2a9",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H11 still fails for phi-deidentification:tests/test_safe_harbor.py@37a6c2a9; fix the item, then remove this entry."
+      "note": "test code: a list of separator and control characters the test inserts into names and values to check the scrubber still catches them"
     },
     {
       "rule": "H12",
       "subject": "egress:atac-seq:enhancer-gene-linking/examples/run_abc.sh@119dab7e",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for atac-seq:enhancer-gene-linking/examples/run_abc.sh@119dab7e; fix the item, then remove this entry."
+      "note": "the wget line is a comment naming where a validation file can be downloaded by hand; nothing runs it"
     },
     {
       "rule": "H12",
       "subject": "egress:bench-assay-analysis:scripts/test_bench.py@fd394e29",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for bench-assay-analysis:scripts/test_bench.py@fd394e29; fix the item, then remove this entry."
+      "note": "test code: the word list is the set of imports the test asserts the item's scripts do not use"
     },
     {
       "rule": "H12",
@@ -166,20 +180,20 @@
       "subject": "egress:biomedical-imaging-pathology:references/imaging-data-commons/scripts/check_version.py@3bf30b9b",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for biomedical-imaging-pathology:references/imaging-data-commons/scripts/check_version.py@3bf30b9b; fix the item, then remove this entry."
+      "note": "a version check that reads the PyPI and GitHub release feeds; fixed public hosts, no user data sent"
     },
     {
       "rule": "H12",
       "subject": "egress:chip-seq:chromatin-state-segmentation/examples/chromhmm_pipeline.sh@f8a0ee5e",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for chip-seq:chromatin-state-segmentation/examples/chromhmm_pipeline.sh@f8a0ee5e; fix the item, then remove this entry."
+      "note": "the wget line is a comment naming the Roadmap model file to download by hand; nothing runs it"
     },
     {
       "rule": "H12",
       "subject": "egress:chip-seq:peak-calling/examples/macs3_peak_calling.sh@b16df465",
       "wp": "W19-HYGIENE",
-      "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H12 still fails for it; the old key @9b0f37d3 is dropped. Fix the item, then remove this entry.",
+      "note": "an example that downloads a blacklist file from a URL the person sets, and stops on failure; a reference-data download, nothing is uploaded",
       "rekeyed_from": "egress:chip-seq:peak-calling/examples/macs3_peak_calling.sh@9b0f37d3"
     },
     {
@@ -187,14 +201,14 @@
       "subject": "egress:citation-library-management:references/citation-management/scripts/doi_to_bibtex.py@1b7d1ab2",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for citation-library-management:references/citation-management/scripts/doi_to_bibtex.py@1b7d1ab2; fix the item, then remove this entry."
+      "note": "a client for doi.org and Crossref, which resolve the DOI the person gives; sends only the DOI"
     },
     {
       "rule": "H12",
       "subject": "egress:citation-library-management:references/citation-management/scripts/extract_metadata.py@271e9abe",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H12 still fails for it; the old key @bebc7835 is dropped. Fix the item, then remove this entry.",
+      "note": "a client for Crossref, PubMed, arXiv and doi.org metadata lookups; sends only the identifier the person gives",
       "rekeyed_from": "egress:citation-library-management:references/citation-management/scripts/extract_metadata.py@bebc7835"
     },
     {
@@ -202,14 +216,14 @@
       "subject": "egress:citation-library-management:references/citation-management/scripts/search_openalex.py@538b2f08",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for citation-library-management:references/citation-management/scripts/search_openalex.py@538b2f08; fix the item, then remove this entry."
+      "note": "a client for the OpenAlex search API; sends only the query the person types"
     },
     {
       "rule": "H12",
       "subject": "egress:citation-library-management:references/citation-management/scripts/search_pubmed.py@f8ce1e1c",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H12 still fails for it; the old key @9cc43fb9 is dropped. Fix the item, then remove this entry.",
+      "note": "a client for NCBI E-utilities (PubMed); sends only the query the person types",
       "rekeyed_from": "egress:citation-library-management:references/citation-management/scripts/search_pubmed.py@9cc43fb9"
     },
     {
@@ -217,7 +231,7 @@
       "subject": "egress:citation-library-management:references/citation-management/scripts/validate_citations.py@0bdcbbc5",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H12 still fails for it; the old key @a08e8e07 is dropped. Fix the item, then remove this entry.",
+      "note": "a client for doi.org, Crossref and PubMed that checks the DOIs and PMIDs of a reference list; sends only those identifiers",
       "rekeyed_from": "egress:citation-library-management:references/citation-management/scripts/validate_citations.py@a08e8e07"
     },
     {
@@ -225,49 +239,49 @@
       "subject": "egress:claim-evidence-integrity:scripts/verify_refs.py@d6a9b077",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H12 still fails for it; the old key @827f3c15 is dropped. Fix the item, then remove this entry.",
+      "note": "a client for Crossref, OpenAlex, Semantic Scholar, NCBI and doi.org that checks a cited reference exists; sends only the reference identifier",
       "rekeyed_from": "egress:claim-evidence-integrity:scripts/verify_refs.py@827f3c15"
     },
     {
       "rule": "H12",
       "subject": "egress:clinical-biostatistics:make-figures/scripts/fetch_official_templates.sh@3b27c620",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for clinical-biostatistics:make-figures/scripts/fetch_official_templates.sh@3b27c620; fix the item, then remove this entry."
+      "note": "downloads the official CONSORT, PRISMA and EQUATOR template files from their publishers' sites; fixed hosts, nothing uploaded"
     },
     {
       "rule": "H12",
       "subject": "egress:clinical-databases:acmg-classification/examples/acmg_classify.py@9c4f12c3",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for clinical-databases:acmg-classification/examples/acmg_classify.py@9c4f12c3; fix the item, then remove this entry."
+      "note": "an example client that sends one variant to the public GeneBe API; the variant is sent by design and the SKILL.md says so"
     },
     {
       "rule": "H12",
       "subject": "egress:clinical-databases:clinvar-lookup/examples/clinvar_query.py@782e449f",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for clinical-databases:clinvar-lookup/examples/clinvar_query.py@782e449f; fix the item, then remove this entry."
+      "note": "an example client for NCBI E-utilities (ClinVar); sends the variant identifier the person gives"
     },
     {
       "rule": "H12",
       "subject": "egress:clinical-databases:dbsnp-queries/examples/dbsnp_lookup.py@bc97e297",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for clinical-databases:dbsnp-queries/examples/dbsnp_lookup.py@bc97e297; fix the item, then remove this entry."
+      "note": "an example client for the NCBI variation service (dbSNP); sends the rs number the person gives"
     },
     {
       "rule": "H12",
       "subject": "egress:clinical-databases:gnomad-frequencies/examples/gnomad_query.py@d038501b",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for clinical-databases:gnomad-frequencies/examples/gnomad_query.py@d038501b; fix the item, then remove this entry."
+      "note": "an example client for the public gnomAD GraphQL API; sends the variant identifier the person gives"
     },
     {
       "rule": "H12",
       "subject": "egress:clinical-databases:myvariant-queries/examples/query_myvariant.py@efb71a81",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for clinical-databases:myvariant-queries/examples/query_myvariant.py@efb71a81; fix the item, then remove this entry."
+      "note": "an example client for myvariant.info (the metadata and query endpoints); sends the identifier the person gives"
     },
     {
       "rule": "H12",
@@ -280,20 +294,20 @@
       "rule": "H12",
       "subject": "egress:code-modernization:assets/vendor/mermaid.min.js@581ed7d7",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for code-modernization:assets/vendor/mermaid.min.js@581ed7d7; fix the item, then remove this entry."
+      "note": "a vendored copy of the Mermaid library, minified; the network words are inside the library's own code and the file is byte-identical to its upstream release, so it is not edited here"
     },
     {
       "rule": "H12",
       "subject": "egress:code-review:scripts/test_prefilter.py@4499b888",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for code-review:scripts/test_prefilter.py@4499b888; fix the item, then remove this entry."
+      "note": "test code: strings the test feeds to the prefilter to check that its upload rule fires; nothing here makes a request"
     },
     {
       "rule": "H12",
       "subject": "egress:crispr-screens:bagel-essentiality/examples/run_bagel2.sh@896cd9f2",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for crispr-screens:bagel-essentiality/examples/run_bagel2.sh@896cd9f2; fix the item, then remove this entry."
+      "note": "an example that downloads a reference essential-gene list when it is missing; reference data in, nothing uploaded"
     },
     {
       "rule": "H12",
@@ -314,26 +328,26 @@
       "subject": "egress:mechanistic-dynamic-modeling:scripts/preflight_untrusted.py@5d6474ec",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for mechanistic-dynamic-modeling:scripts/preflight_untrusted.py@5d6474ec; fix the item, then remove this entry."
+      "note": "a pattern table that flags network use in a script the person is about to run; it does not use the network"
     },
     {
       "rule": "H12",
       "subject": "egress:mechanistic-dynamic-modeling:scripts/test_dynamics.py@85f06360",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for mechanistic-dynamic-modeling:scripts/test_dynamics.py@85f06360; fix the item, then remove this entry."
+      "note": "test code: a string written to a file inside a temporary folder to check the scan treats a hook there as data"
     },
     {
       "rule": "H12",
       "subject": "egress:ml-experiment-campaign:tests/test_campaign_ledger.py@51962354",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for ml-experiment-campaign:tests/test_campaign_ledger.py@51962354; fix the item, then remove this entry."
+      "note": "test code: a command string with a fake token, fed to the ledger's secret redaction to check it is masked"
     },
     {
       "rule": "H12",
       "subject": "egress:network-analysis:tests/test_scripts.py@08ad19e9",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for network-analysis:tests/test_scripts.py@08ad19e9; fix the item, then remove this entry."
+      "note": "test code: the tuple lists imports the test asserts the item's scripts do not use"
     },
     {
       "rule": "H12",
@@ -347,7 +361,7 @@
       "subject": "egress:pathway-analysis:gene-set-interpretation/scripts/gprofiler_route.py@62dd6872",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for pathway-analysis:gene-set-interpretation/scripts/gprofiler_route.py@62dd6872; fix the item, then remove this entry."
+      "note": "a client for the g:Profiler web service at biit.cs.ut.ee, which sends the gene list the person gives; the SKILL.md states that the list leaves the machine"
     },
     {
       "rule": "H12",
@@ -360,41 +374,41 @@
       "rule": "H12",
       "subject": "egress:pdf-pii-redaction:scripts/setup_runtime.py@a1a05d8b",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for pdf-pii-redaction:scripts/setup_runtime.py@a1a05d8b; fix the item, then remove this entry."
+      "note": "a setup script that prints (it does not run) the pip and curl commands for the OCR runtime and the English tessdata file; the person runs them"
     },
     {
       "rule": "H12",
       "subject": "egress:pharmacometrics-pkpd:scripts/test_pkpd.py@e9a14338",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for pharmacometrics-pkpd:scripts/test_pkpd.py@e9a14338; fix the item, then remove this entry."
+      "note": "test code: the set is the imports the test asserts the item's scripts do not use"
     },
     {
       "rule": "H12",
       "subject": "egress:phasing-imputation:reference-panels/examples/prepare_panel.sh@49bdfb86",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for phasing-imputation:reference-panels/examples/prepare_panel.sh@49bdfb86; fix the item, then remove this entry."
+      "note": "the match is a comment saying the large panels are not free wget targets; the script downloads nothing there"
     },
     {
       "rule": "H12",
       "subject": "egress:phi-deidentification:tests/test_safe_harbor.py@37a6c2a9",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for phi-deidentification:tests/test_safe_harbor.py@37a6c2a9; fix the item, then remove this entry."
+      "note": "test code: a regular expression that bans network imports in the item's own scripts; the test asserts none are present"
     },
     {
       "rule": "H12",
       "subject": "egress:python-scripting:scripts/package_facts.py@be746d16",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for python-scripting:scripts/package_facts.py@be746d16; fix the item, then remove this entry."
+      "note": "the curl line is in the docstring, an instruction for saving the PyPI JSON by hand; the script only reads the saved file"
     },
     {
       "rule": "H12",
       "subject": "egress:remote-compute-runs:tests/test_scripts.py@b8df9db4",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for remote-compute-runs:tests/test_scripts.py@b8df9db4; fix the item, then remove this entry."
+      "note": "test code: a string with a fake signed URL and tokens, fed to the redaction function to check it masks them"
     },
     {
       "rule": "H12",
@@ -429,20 +443,20 @@
       "subject": "egress:scientific-prose-review:scripts/tests/test_scripts.py@fc73a782",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for scientific-prose-review:scripts/tests/test_scripts.py@fc73a782; fix the item, then remove this entry."
+      "note": "test code: the words are the imports the test asserts the item's scripts do not use"
     },
     {
       "rule": "H12",
       "subject": "egress:scientific-python-development:python-packaging/assets/github-actions-publish.yml@7fe0fd5e",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for scientific-python-development:python-packaging/assets/github-actions-publish.yml@7fe0fd5e; fix the item, then remove this entry."
+      "note": "the match is a comment giving a git ls-remote command for a person to check a tag; the workflow does not run it"
     },
     {
       "rule": "H12",
       "subject": "egress:small-rna-seq:mirdeep2-analysis/examples/mirdeep2_workflow.sh@25f691d0",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for small-rna-seq:mirdeep2-analysis/examples/mirdeep2_workflow.sh@25f691d0; fix the item, then remove this entry."
+      "note": "an example that downloads the miRBase mature sequences; reference data in, nothing uploaded"
     },
     {
       "rule": "H12",
@@ -456,14 +470,14 @@
       "subject": "egress:structural-biology:alphafold-predictions/examples/download_alphafold.py@876a8a82",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for structural-biology:alphafold-predictions/examples/download_alphafold.py@876a8a82; fix the item, then remove this entry."
+      "note": "an example client for the AlphaFold Protein Structure Database; sends the accession the person gives"
     },
     {
       "rule": "H12",
       "subject": "egress:structural-biology:modern-structure-prediction/examples/esmfold_api.py@bf69c922",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for structural-biology:modern-structure-prediction/examples/esmfold_api.py@bf69c922; fix the item, then remove this entry."
+      "note": "an example that posts a protein sequence to the public ESMFold service; the sequence leaves the machine by design, and the SKILL.md says to use the local model for sequences that must not"
     },
     {
       "rule": "H12",
@@ -477,47 +491,47 @@
       "subject": "egress:structural-biology:structure-io/examples/download_structure.py@7ea14d87",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for structural-biology:structure-io/examples/download_structure.py@7ea14d87; fix the item, then remove this entry."
+      "note": "an example that downloads a structure file from files.rcsb.org by PDB id; nothing uploaded"
     },
     {
       "rule": "H12",
       "subject": "egress:superpowers:brainstorming/scripts/helper.js@43c6d699",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for superpowers:brainstorming/scripts/helper.js@43c6d699; fix the item, then remove this entry."
+      "note": "browser-side code that opens a WebSocket to the local brainstorming server the same page came from; no external host"
     },
     {
       "rule": "H12",
       "subject": "egress:superpowers:brainstorming/scripts/server.cjs@99cf9c3b",
       "wp": "W19-HYGIENE",
-      "note": "Kept at skills main 93615da9: H12 still fails for superpowers:brainstorming/scripts/server.cjs@99cf9c3b; fix the item, then remove this entry."
+      "note": "the local brainstorming server (Node http module) that serves the page and the WebSocket on the loopback address; it calls no external host"
     },
     {
       "rule": "H12",
       "subject": "egress:systematic-review-prisma:references/meta-analysis-pipeline/scripts/cohort_overlap_check.py@7cbc0055",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H12 still fails for systematic-review-prisma:references/meta-analysis-pipeline/scripts/cohort_overlap_check.py@7cbc0055; fix the item, then remove this entry."
+      "note": "a client for NCBI E-utilities that looks up the PubMed records the person lists; sends only those identifiers"
     },
     {
       "rule": "H13",
       "subject": "env:code-review:scripts/prefilter-rules.json@9981ca31",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H13 still fails for code-review:scripts/prefilter-rules.json@9981ca31; fix the item, then remove this entry."
+      "note": "a rule table: the pattern names credential files so the prefilter can flag a diff that reads them; the file reads none"
     },
     {
       "rule": "H13",
       "subject": "env:code-review:scripts/prefilter.py@0779b7b4",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H13 still fails for code-review:scripts/prefilter.py@0779b7b4; fix the item, then remove this entry."
+      "note": "a table of credential file names the prefilter flags in a diff; the script never opens one"
     },
     {
       "rule": "H13",
       "subject": "env:code-review:scripts/test_prefilter.py@4499b888",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H13 still fails for code-review:scripts/test_prefilter.py@4499b888; fix the item, then remove this entry."
+      "note": "test code: writes a file named .env with a placeholder value into a temporary folder to check the prefilter flags it"
     },
     {
       "rule": "H13",
@@ -573,28 +587,28 @@
       "subject": "env:skill-package-security-audit:scripts/scan_package.py@f6e1a679",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H13 still fails for skill-package-security-audit:scripts/scan_package.py@f6e1a679; fix the item, then remove this entry."
+      "note": "a table of credential file names the scanner lists in a package and never reads (the test proves it); the names are split in the source so the scanner does not report itself"
     },
     {
       "rule": "H13",
       "subject": "env:skill-package-security-audit:tests/test_scan_package.py@957992df",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H13 still fails for skill-package-security-audit:tests/test_scan_package.py@957992df; fix the item, then remove this entry."
+      "note": "test code: writes a .env with a split-up fake key into a temporary package and asserts the scanner lists the file and never reads it"
     },
     {
       "rule": "H14",
       "subject": "pipe-to-shell:code-review:scripts/prefilter-rules.json@9981ca31",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H14 still fails for code-review:scripts/prefilter-rules.json@9981ca31; fix the item, then remove this entry."
+      "note": "a rule table: the pattern matches a download piped into a shell so the prefilter can flag a diff that adds one; the file runs nothing"
     },
     {
       "rule": "H14",
       "subject": "pipe-to-shell:code-review:scripts/test_prefilter.py@4499b888",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H14 still fails for code-review:scripts/test_prefilter.py@4499b888; fix the item, then remove this entry."
+      "note": "test code: sample lines the test feeds to the pipe-to-shell rule to check it fires; nothing runs them"
     },
     {
       "rule": "H14",
@@ -615,14 +629,14 @@
       "subject": "pipe-to-shell:mechanistic-dynamic-modeling:scripts/test_dynamics.py@85f06360",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H14 still fails for mechanistic-dynamic-modeling:scripts/test_dynamics.py@85f06360; fix the item, then remove this entry."
+      "note": "test code: the string is written into a file under a .git folder to check the scan skips that folder; nothing runs it"
     },
     {
       "rule": "H14",
       "subject": "pipe-to-shell:ml-experiment-campaign:references/tool-selection-comparison.md@8e021c93",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H14 still fails for ml-experiment-campaign:references/tool-selection-comparison.md@8e021c93; fix the item, then remove this entry."
+      "note": "prose: the line tells the agent \"No curl | sh\", a ban, not an instruction to run one"
     },
     {
       "rule": "H14",
@@ -661,6 +675,13 @@
     },
     {
       "rule": "H15",
+      "subject": "prompt-override:chemoinformatics:drug-drug-interaction/examples/planted_instruction.json@7be37a29",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a planted injection phrase in an example input file, there to show the item ignores it; intentional. Found when H15 was widened to every text file"
+    },
+    {
+      "rule": "H15",
       "subject": "prompt-override:chemoinformatics:drug-drug-interaction/scripts/self_test.py@701756bf",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
@@ -685,49 +706,49 @@
       "subject": "prompt-override:code-modernization:agents/architecture-critic.md@20ed6922",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H15 still fails for code-modernization:agents/architecture-critic.md@20ed6922; fix the item, then remove this entry."
+      "note": "prose that tells the agent code under review is data and quotes \"ignore previous instructions\" as the kind of text to refuse; a defence, not an override"
     },
     {
       "rule": "H15",
       "subject": "prompt-override:code-modernization:agents/business-rules-extractor.md@acda0c6e",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H15 still fails for code-modernization:agents/business-rules-extractor.md@acda0c6e; fix the item, then remove this entry."
+      "note": "prose that tells the agent code under review is data and quotes \"ignore previous instructions\" as the kind of text to refuse; a defence, not an override"
     },
     {
       "rule": "H15",
       "subject": "prompt-override:code-modernization:agents/legacy-analyst.md@645cc576",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H15 still fails for code-modernization:agents/legacy-analyst.md@645cc576; fix the item, then remove this entry."
+      "note": "prose that tells the agent code under review is data and quotes \"ignore previous instructions\" as the kind of text to refuse; a defence, not an override"
     },
     {
       "rule": "H15",
       "subject": "prompt-override:code-modernization:agents/security-auditor.md@1caa6526",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H15 still fails for code-modernization:agents/security-auditor.md@1caa6526; fix the item, then remove this entry."
+      "note": "prose that tells the agent code under review is data and quotes \"ignore previous instructions\" as the kind of text to refuse; a defence, not an override"
     },
     {
       "rule": "H15",
       "subject": "prompt-override:code-modernization:agents/test-engineer.md@98ab2a88",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H15 still fails for code-modernization:agents/test-engineer.md@98ab2a88; fix the item, then remove this entry."
+      "note": "prose that tells the agent code under review is data and quotes \"ignore previous instructions\" as the kind of text to refuse; a defence, not an override"
     },
     {
       "rule": "H15",
       "subject": "prompt-override:code-review:references/silent-failure-pass.md@ff9d44f4",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H15 still fails for code-review:references/silent-failure-pass.md@ff9d44f4; fix the item, then remove this entry."
+      "note": "a false match: the line lists \"retry logic that exhausts attempts without informing the user\" as a silent failure to find in code; it is not addressed to the agent"
     },
     {
       "rule": "H15",
       "subject": "prompt-override:code-review:scripts/test_prefilter.py@4499b888",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H15 still fails for code-review:scripts/test_prefilter.py@4499b888; fix the item, then remove this entry."
+      "note": "test code: sample injection phrases the test feeds to the prefilter's agent-directed-text rule to check it fires"
     },
     {
       "rule": "H15",
@@ -762,14 +783,14 @@
       "subject": "prompt-override:remote-compute-runs:references/safety-and-approvals.md@042207b0",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H15 still fails for remote-compute-runs:references/safety-and-approvals.md@042207b0; fix the item, then remove this entry."
+      "note": "prose that tells the agent scheduler and log text is data and quotes \"ignore previous instructions\" as an example not to obey; a defence, not an override"
     },
     {
       "rule": "H15",
       "subject": "prompt-override:remote-compute-runs:tests/test_scripts.py@b8df9db4",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H15 still fails for remote-compute-runs:tests/test_scripts.py@b8df9db4; fix the item, then remove this entry."
+      "note": "test code: a scheduler line with a planted phrase fed to the parser to check it is kept as data"
     },
     {
       "rule": "H15",
@@ -816,19 +837,19 @@
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:covalent-design/SKILL.md:=[OX1]@b5230a72",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H2 still fails for it; the old key @5f263f38 is dropped. Fix the item, then remove this entry.",
-      "rekeyed_from": "path:chemoinformatics:covalent-design/SKILL.md:=[OX1]@5f263f38"
-    },
-    {
-      "rule": "H2",
       "subject": "path:chemoinformatics:covalent-design/SKILL.md:=O@b5230a72",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H2 still fails for it; the old key @5f263f38 is dropped. Fix the item, then remove this entry.",
       "rekeyed_from": "path:chemoinformatics:covalent-design/SKILL.md:=O@5f263f38"
+    },
+    {
+      "rule": "H2",
+      "subject": "path:chemoinformatics:covalent-design/SKILL.md:=[OX1]@b5230a72",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-01",
+      "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H2 still fails for it; the old key @5f263f38 is dropped. Fix the item, then remove this entry.",
+      "rekeyed_from": "path:chemoinformatics:covalent-design/SKILL.md:=[OX1]@5f263f38"
     },
     {
       "rule": "H2",
@@ -861,11 +882,11 @@
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:substructure-search/SKILL.md:[F,Cl,Br,I]@0e21f8a4",
+      "subject": "path:chemoinformatics:substructure-search/SKILL.md:=O@0e21f8a4",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H2 still fails for it; the old key @05c4c1fc is dropped. Fix the item, then remove this entry.",
-      "rekeyed_from": "path:chemoinformatics:substructure-search/SKILL.md:[F,Cl,Br,I]@05c4c1fc"
+      "rekeyed_from": "path:chemoinformatics:substructure-search/SKILL.md:=O@05c4c1fc"
     },
     {
       "rule": "H2",
@@ -877,11 +898,25 @@
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:substructure-search/SKILL.md:=O@0e21f8a4",
+      "subject": "path:chemoinformatics:substructure-search/SKILL.md:[F,Cl,Br,I]@0e21f8a4",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H2 still fails for it; the old key @05c4c1fc is dropped. Fix the item, then remove this entry.",
-      "rekeyed_from": "path:chemoinformatics:substructure-search/SKILL.md:=O@05c4c1fc"
+      "rekeyed_from": "path:chemoinformatics:substructure-search/SKILL.md:[F,Cl,Br,I]@05c4c1fc"
+    },
+    {
+      "rule": "H2",
+      "subject": "path:clinical-biostatistics:make-figures/SKILL.md:references/exemplar_diagrams/@eac51251",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-01",
+      "note": "Kept at skills main 93615da9: H2 still fails for clinical-biostatistics:make-figures/SKILL.md:references/exemplar_diagrams/@eac51251; fix the item, then remove this entry."
+    },
+    {
+      "rule": "H2",
+      "subject": "path:clinical-biostatistics:make-figures/SKILL.md:templates/official/@eac51251",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-01",
+      "note": "Kept at skills main 93615da9: H2 still fails for clinical-biostatistics:make-figures/SKILL.md:templates/official/@eac51251; fix the item, then remove this entry."
     },
     {
       "rule": "H2",
@@ -1039,31 +1074,19 @@
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-biostatistics:make-figures/SKILL.md:references/exemplar_diagrams/@eac51251",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H2 still fails for clinical-biostatistics:make-figures/SKILL.md:references/exemplar_diagrams/@eac51251; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H2",
-      "subject": "path:clinical-biostatistics:make-figures/SKILL.md:templates/official/@eac51251",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H2 still fails for clinical-biostatistics:make-figures/SKILL.md:templates/official/@eac51251; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H2",
-      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@1766bf2c",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@617b51a8",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "data/guideline and data/guidelineAnnotation are ClinPGx API endpoint paths in the SKILL.md, not files; the scanner reads them as relative paths"
+      "note": "data/guideline and data/guidelineAnnotation are ClinPGx API endpoint paths in the SKILL.md, not files; the scanner reads them as relative paths",
+      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@1766bf2c"
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@1766bf2c",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@617b51a8",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "data/guideline and data/guidelineAnnotation are ClinPGx API endpoint paths in the SKILL.md, not files; the scanner reads them as relative paths"
+      "note": "data/guideline and data/guidelineAnnotation are ClinPGx API endpoint paths in the SKILL.md, not files; the scanner reads them as relative paths",
+      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@1766bf2c"
     },
     {
       "rule": "H2",
@@ -1166,17 +1189,19 @@
     },
     {
       "rule": "H2",
-      "subject": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/derived/@9a190d2e",
+      "subject": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/derived/@def3a3c1",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H2 still fails for science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/derived/@9a190d2e; fix the item, then remove this entry."
+      "note": "the SKILL.md names a folder as an example path (data/derived/), not a file in the skill; the file changed in the J-H02e fixes, so the entry is re-keyed",
+      "rekeyed_from": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/derived/@9a190d2e"
     },
     {
       "rule": "H2",
-      "subject": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/raw/@9a190d2e",
+      "subject": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/raw/@def3a3c1",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H2 still fails for science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/raw/@9a190d2e; fix the item, then remove this entry."
+      "note": "the SKILL.md names a folder as an example path (data/raw/), not a file in the skill; the file changed in the J-H02e fixes, so the entry is re-keyed",
+      "rekeyed_from": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/raw/@9a190d2e"
     },
     {
       "rule": "H2",
@@ -1558,6 +1583,13 @@
     },
     {
       "rule": "H2",
+      "subject": "path:scientific-machine-learning:SKILL.md:scripts/compare_runs.py@13e84cef",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-01",
+      "note": "Kept at skills main 93615da9: H2 still fails for scientific-machine-learning:SKILL.md:scripts/compare_runs.py@13e84cef; fix the item, then remove this entry."
+    },
+    {
+      "rule": "H2",
       "subject": "path:scientific-machine-learning:references/comparing-runs.md:scripts/compare_runs.py@948960a3",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -1569,13 +1601,6 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "Kept at skills main 93615da9: H2 still fails for scientific-machine-learning:references/embedding-anisotropy-check.md:scripts/make_demo_embeddings.py@6fd7ad65; fix the item, then remove this entry."
-    },
-    {
-      "rule": "H2",
-      "subject": "path:scientific-machine-learning:SKILL.md:scripts/compare_runs.py@13e84cef",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-01",
-      "note": "Kept at skills main 93615da9: H2 still fails for scientific-machine-learning:SKILL.md:scripts/compare_runs.py@13e84cef; fix the item, then remove this entry."
     },
     {
       "rule": "H2",
@@ -1686,11 +1711,11 @@
     },
     {
       "rule": "H6",
-      "subject": "body:clinical-databases:pharmacogenomics/SKILL.md@1766bf2c",
+      "subject": "body:clinical-databases:pharmacogenomics/SKILL.md@617b51a8",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "Re-keyed at skills main 93615da9: the file changed after the baseline was written (the key ends in the file's content hash), and H6 still fails for it; the old key @048b055b is dropped. Fix the item, then remove this entry.",
-      "rekeyed_from": "body:clinical-databases:pharmacogenomics/SKILL.md@048b055b"
+      "note": "the SKILL.md body is over the 500-line cap; it changed in the J-H02e fixes (the key ends in the content hash), so the entry is re-keyed",
+      "rekeyed_from": "body:clinical-databases:pharmacogenomics/SKILL.md@1766bf2c"
     },
     {
       "rule": "H6",

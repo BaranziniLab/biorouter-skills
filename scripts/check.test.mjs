@@ -221,6 +221,16 @@ test('a retired extension may pass its name to the skill that took over its job,
   assert.equal(d2(check(ext({ reason: 'x', name_passes_to: 'skill:beta' }))).length, 1);
 });
 
+test('two look-alike rows of the app extension catalog do not fail this repository', () => {
+  const ext = (id, name) => ({ id, display_name: name, status: 'active', job: `fixture.${id}`, summary: 'Query protein structure databases and fetch protein structure records', keywords: ['protein', 'structure', 'database'] });
+  const check = (items) => {
+    const fx = makeFixture();
+    return runCheck({ root: fx.root, catalog: clone(fx.catalog), builtins: BUILTINS, extensions: { format: 1, items }, frozenRows: fx.frozenRows });
+  };
+  const d3 = (res) => rules(res).filter((r) => r.startsWith('D3:'));
+  assert.deepEqual(d3(check([ext('proteinone', 'Protein One'), ext('proteintwo', 'Protein Two')])), []);
+});
+
 test('a superseded component keeps its folder only as the generated redirect stub', () => {
   const supersede = (catalog) => {
     const g = catalog.items.find((r) => r.id === 'gamma');

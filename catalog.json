@@ -10,56 +10,7 @@
     "WP-18b",
     "WP-19"
   ],
-  "baseline_violations": [
-    {
-      "rule": "D3",
-      "subject": "pair:adaptyvbiofoundry|publicbiodatabases",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "cross_kind": true,
-      "note": "a look-alike pair of two extension rows in the app catalog; the extension catalog owns the distinction between them. Recorded here so the skills catalog check, which reads the app catalog, does not fail on rows it cannot edit; remove it when the app records the pair"
-    },
-    {
-      "rule": "D3",
-      "subject": "pair:adaptyvbiofoundry|zotero",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "cross_kind": true,
-      "note": "a look-alike pair of two extension rows in the app catalog; the extension catalog owns the distinction between them. Recorded here so the skills catalog check, which reads the app catalog, does not fail on rows it cannot edit; remove it when the app records the pair"
-    },
-    {
-      "rule": "D3",
-      "subject": "pair:benchling|lamindb",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "cross_kind": true,
-      "note": "a look-alike pair of two extension rows in the app catalog; the extension catalog owns the distinction between them. Recorded here so the skills catalog check, which reads the app catalog, does not fail on rows it cannot edit; remove it when the app records the pair"
-    },
-    {
-      "rule": "D3",
-      "subject": "pair:chemoinformatics-tools|rowanmolecularmodeling",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "cross_kind": true,
-      "note": "a look-alike pair of two extension rows in the app catalog; the extension catalog owns the distinction between them. Recorded here so the skills catalog check, which reads the app catalog, does not fail on rows it cannot edit; remove it when the app records the pair"
-    },
-    {
-      "rule": "D3",
-      "subject": "pair:dnanexus|proteinstructure",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "cross_kind": true,
-      "note": "a look-alike pair of two extension rows in the app catalog; the extension catalog owns the distinction between them. Recorded here so the skills catalog check, which reads the app catalog, does not fail on rows it cannot edit; remove it when the app records the pair"
-    },
-    {
-      "rule": "D3",
-      "subject": "pair:proteinstructure|protocolsio",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "cross_kind": true,
-      "note": "a look-alike pair of two extension rows in the app catalog; the extension catalog owns the distinction between them. Recorded here so the skills catalog check, which reads the app catalog, does not fail on rows it cannot edit; remove it when the app records the pair"
-    }
-  ],
+  "baseline_violations": [],
   "items": [
     {
       "id": "scientific-research",

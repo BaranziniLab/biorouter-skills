@@ -30,11 +30,27 @@ jobs:
         run: node scripts/check-catalog.mjs
       - name: Job-domain vocabulary (H19) and ownership (G1) against the app catalog
         shell: bash
+        env:
+          # The app commit whose catalog this check reads on a push or a pull
+          # request. It is pinned so that a later change in the app catalog
+          # cannot turn this repository's CI red with no change here; move it
+          # (in a reviewed change) when the app catalog moves. The weekly run
+          # and a manual dispatch read the app's current main instead, so a
+          # drift shows up there.
+          APP_CATALOG_SHA: f0d471795e80f05142f79e5e1a0fa23fa7eedce8
         run: |
-          app_ref=$(git ls-remote --exit-code https://github.com/BaranziniLab/biorouter.git refs/heads/main)
-          app_sha=${app_ref%%$'\t'*}
-          if [[ ! "$app_sha" =~ ^[0-9a-f]{40}$ || "$app_ref" != "$app_sha"$'\t'refs/heads/main ]]; then
-            echo "Could not resolve a valid Biorouter app main commit" >&2
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            app_ref=$(git ls-remote --exit-code https://github.com/BaranziniLab/biorouter.git refs/heads/main)
+            app_sha=${app_ref%%$'\t'*}
+            if [[ ! "$app_sha" =~ ^[0-9a-f]{40}$ || "$app_ref" != "$app_sha"$'\t'refs/heads/main ]]; then
+              echo "Could not resolve a valid Biorouter app main commit" >&2
+              exit 1
+            fi
+          else
+            app_sha=$APP_CATALOG_SHA
+          fi
+          if [[ ! "$app_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Not a full commit id: $app_sha" >&2
             exit 1
           fi
           catalog_url="https://raw.githubusercontent.com/BaranziniLab/biorouter/$app_sha/landing/catalog"
