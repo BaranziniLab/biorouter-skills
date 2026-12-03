@@ -65358,7 +65358,7 @@
       "release": {
         "tag": "skill-literature-landscape-review",
         "asset": "literature-landscape-review.zip",
-        "sha256": "10daed7809170f01de83506d0294430202e5fdabbe3dfa5dc581bd247b496127"
+        "sha256": null
       },
       "components": null,
       "history": [
