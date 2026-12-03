@@ -49,11 +49,13 @@ BANNED = {
 # A function that opens a file takes its path from the query text. The guard can
 # only judge a path it can read, so these must be given a quoted path (or a
 # bracketed list of quoted paths) as the first argument.
-READER_WORDS = {"GLOB", "SNIFF_CSV", "PARQUET_SCAN", "JSON_SCAN", "CSV_SCAN"}
+READER_WORDS = {"GLOB", "SNIFF_CSV", "PARQUET_SCAN", "JSON_SCAN", "CSV_SCAN", "ST_READ", "ST_READOSM"}
+READER_PREFIXES = ("READ_", "PARQUET_", "ICEBERG_", "DELTA_", "DUCKLAKE_", "ST_READ")
+READER_SUFFIXES = ("_SCAN", "_QUERY")
 
 
 def is_reader(word):
-    return word in READER_WORDS or word.startswith("READ_") or word.endswith("_SCAN") or word.startswith("PARQUET_")
+    return word in READER_WORDS or word.startswith(READER_PREFIXES) or word.endswith(READER_SUFFIXES)
 
 
 EXPORT_OPTION_WORDS = {
@@ -78,6 +80,9 @@ class Refused(Exception):
 
 def tokenize(text):
     """Split SQL into (kind, value, line) tokens; refuse what cannot be read for certain."""
+    for ch in text:
+        if ch == "\x00" or (ord(ch) < 32 and ch not in "\n\r\t\f"):
+            raise Refused("a control character is not allowed, not even inside a string")
     tokens = []
     i, n, line = 0, len(text), 1
     line_start = True
@@ -231,11 +236,22 @@ def check_path_value(value, line, allow_dirs, cwd):
         raise Refused("a URL or remote path is not allowed; use local files", line)
     if value.startswith("~"):
         raise Refused("a path starting with ~ is not allowed; use an absolute path", line)
+    if ".." in re.split(r"[\\/]", value) or (any(ch in value for ch in "*?[") and ".." in value):
+        raise Refused("a path with .. is not allowed, and a wildcard path may not contain ..", line)
+    if any(ch in value for ch in "*?[") and re.search(r"\[[^\]]*[./\\][^\]]*\]", value):
+        raise Refused("a wildcard class holding . or a separator is not allowed", line)
     base = value
-    # A glob keeps its folder part; the wildcard part must stay inside it.
+    # A glob keeps the folder part before its first wildcard; the wildcard part
+    # then stays inside that folder because it cannot hold a separator-free ..
     if any(ch in base for ch in "*?["):
-        base = re.split(r"[*?\[]", base)[0]
-        base = base.rstrip("/\\") or "."
+        prefix = re.split(r"[*?\[]", base)[0]
+        cut = max(prefix.rfind("/"), prefix.rfind("\\"))
+        if cut < 0:
+            base = "."
+        else:
+            base = prefix[:cut + 1]
+            if base.strip("/\\") == "":
+                base = "/"
     target = resolve(base, cwd)
     if not any(inside(target, d) for d in allow_dirs):
         raise Refused(f"the path {value[:80]!r} is outside the allowed folders", line)
@@ -252,7 +268,7 @@ def check_strings(tokens, allow_dirs, cwd, skip_index=None):
         check_path_value(value, line, allow_dirs, cwd)
 
 
-def check_readers(tokens):
+def check_readers(tokens, allow_dirs, cwd):
     """Refuse a file-reading function whose path is not a plain quoted literal."""
     for idx, (kind, value, line) in enumerate(tokens):
         if kind == "quoted":
@@ -267,6 +283,8 @@ def check_readers(tokens):
             continue
         if idx + 1 >= len(tokens) or tokens[idx + 1][:2] != ("punct", "("):
             continue
+        if value.endswith("_QUERY"):
+            raise Refused(f"the function {value} opens a database connection and is not allowed", line)
         j = idx + 2
         if j < len(tokens) and tokens[j][:2] == ("punct", "["):
             j += 1
@@ -275,6 +293,7 @@ def check_readers(tokens):
                 if expect_string:
                     if tokens[j][0] != "string":
                         raise Refused(f"{value}() must be given quoted paths; a path built while the query runs cannot be checked", line)
+                    check_path_value(tokens[j][1], tokens[j][2], allow_dirs, cwd)
                     expect_string = False
                 elif tokens[j][:2] == ("punct", ","):
                     expect_string = True
@@ -288,6 +307,7 @@ def check_readers(tokens):
             continue
         if j >= len(tokens) or tokens[j][0] != "string" or j + 1 >= len(tokens) or tokens[j + 1][:2] not in (("punct", ")"), ("punct", ",")):
             raise Refused(f"{value}() must be given one quoted path as its first argument; a path built while the query runs cannot be checked", line)
+        check_path_value(tokens[j][1], tokens[j][2], allow_dirs, cwd)
 
 
 def check_words(tokens):
@@ -301,7 +321,7 @@ def check_read(tokens, allow_dirs, cwd):
     if first[0] != "word" or first[1] not in READ_FIRST:
         raise Refused("a read-only statement starts with SELECT, WITH, FROM, VALUES, DESCRIBE, SUMMARIZE, SHOW or EXPLAIN", first[2])
     check_words(tokens)
-    check_readers(tokens)
+    check_readers(tokens, allow_dirs, cwd)
     check_strings(tokens, allow_dirs, cwd)
     return first[1]
 

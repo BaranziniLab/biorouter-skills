@@ -108,8 +108,8 @@ class GuardRead(Sandbox):
 
     def test_refuses_paths_outside_the_input_folder(self):
         self.refused("SELECT * FROM '/etc/hosts'", "outside")
-        self.refused("SELECT * FROM '../secret.csv'", "outside")
-        self.refused("SELECT * FROM 'sub/../../secret.csv'", "outside")
+        self.refused("SELECT * FROM '../secret.csv'", "..")
+        self.refused("SELECT * FROM 'sub/../../secret.csv'", "..")
         self.refused("SELECT * FROM read_text('/Users/someone/.ssh/id_rsa')", "outside")
         self.refused("SELECT * FROM glob('/tmp/*')", "outside")
         self.refused("SELECT * FROM read_csv('~/data.csv')", "~")

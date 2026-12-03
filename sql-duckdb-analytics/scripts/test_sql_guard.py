@@ -47,7 +47,7 @@ class GuardTests(unittest.TestCase):
 
     def test_double_quoted_path_outside(self):
         self.refused('SELECT * FROM "/etc/hosts.csv"', fragment="outside the allowed")
-        self.refused('SELECT * FROM "../x.parquet"', fragment="outside the allowed")
+        self.refused('SELECT * FROM "../x.parquet"', fragment="..")
         self.refused('SELECT * FROM "https://example.org/a.csv"', fragment="URL")
 
     def test_escape_strings_refused(self):
@@ -90,6 +90,46 @@ class GuardTests(unittest.TestCase):
         self.refused(f"COPY (SELECT * FROM '{p}') TO '/tmp/r.csv'", "export", "outside the output")
         self.refused(f"COPY (SELECT * FROM '{p}') TO '{self.inp}/r.csv'", "export")
         self.refused(f"COPY (SELECT * FROM \"/etc/hosts.csv\") TO '{self.out}/r.csv'", "export", "outside the allowed")
+
+    def test_glob_cannot_climb_out_with_dotdot(self):
+        d = self.inp
+        self.refused(f"SELECT * FROM '{d}/*/../../*.csv'", fragment="..")
+        self.refused(f"SELECT * FROM read_csv('{d}/**/../../x/*.csv')", fragment="..")
+        self.refused(f"SELECT * FROM glob('{d}/*/../../*')", fragment="..")
+        self.refused(f"SELECT * FROM '{d}/..*/x.csv'", fragment="..")
+        self.refused(f"SELECT * FROM '{d}/[.][.]/x/*.csv'")
+        self.refused(f'SELECT * FROM "{d}/*/../../*.parquet"', fragment="..")
+
+    def test_glob_with_empty_base_is_the_root_not_the_cwd(self):
+        for sql in ("SELECT * FROM '/*.csv'", "SELECT * FROM '/*'", "SELECT * FROM read_csv('/*/*.csv')"):
+            with self.assertRaises(sql_guard.Refused) as ctx:
+                sql_guard.judge(sql, "read", [self.inp], self.out, str(self.inp))
+            self.assertIn("outside the allowed", ctx.exception.reason)
+
+    def test_glob_prefix_is_judged_by_its_folder(self):
+        self.assertEqual(self.judge(f"SELECT * FROM '{self.inp}/*.csv'"), "SELECT")
+        self.assertEqual(self.judge(f"SELECT * FROM '{self.inp}/part*/x.parquet'"), "SELECT")
+        self.refused(f"SELECT * FROM '{self.inp}*/x.csv'", fragment="outside the allowed")
+
+    def test_reader_path_is_always_checked_even_without_an_extension(self):
+        self.refused("SELECT * FROM read_csv('passwd')", fragment="outside the allowed")
+        self.refused("SELECT * FROM read_text('hosts')", fragment="outside the allowed")
+        self.refused("SELECT * FROM read_blob('secret')", fragment="outside the allowed")
+        self.refused("SELECT * FROM read_csv(['ok_a', 'ok_b'])", fragment="outside the allowed")
+        self.refused("SELECT * FROM read_csv('/etc/passwd')", fragment="outside the allowed")
+        self.assertEqual(self.judge(f"SELECT * FROM read_csv('{self.inp}/plain')"), "SELECT")
+
+    def test_more_file_and_database_readers_are_judged(self):
+        self.refused("SELECT * FROM st_read(concat('a', 'b'))", fragment="built while")
+        self.refused("SELECT * FROM postgres_query('db', 'select 1')", fragment="not allowed")
+        self.refused("SELECT * FROM iceberg_metadata(path_col)", fragment="built while")
+        self.refused("SELECT * FROM delta_scan(path_col)", fragment="built while")
+        self.refused("SELECT * FROM st_read('/etc/x.shp')", fragment="outside the allowed")
+
+    def test_control_characters_refused_even_inside_strings(self):
+        self.refused(f"SELECT * FROM '{self.inp}/a.csv\x00/../../etc/x.csv'", fragment="control character")
+        self.refused("SELECT 'a\x07b'", fragment="control character")
+        self.assertEqual(self.judge("SELECT 'a\tb'"), "SELECT")
 
 
 if __name__ == "__main__":

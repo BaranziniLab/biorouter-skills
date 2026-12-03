@@ -63,7 +63,7 @@ DuckDB's allowed folders are readable and writable alike, so the sandbox does no
 
 ## What the guard can and cannot see
 
-`sql_guard.py` reads the text of the query. It checks every quoted path (single or double quotes), refuses URLs, `~` paths, escape strings (`E'...'`, `U&'...'`) and any file-reading function (`read_csv`, `read_parquet`, `glob` and the like) whose path is not a plain quoted string. A path that the query would build while it runs is therefore refused rather than judged. Treat the guard as a first filter; the sandbox settings are what stop a read outside the folders.
+`sql_guard.py` reads the text of the query. It checks every quoted path (single or double quotes), refuses URLs, `~` paths, escape strings (`E'...'`, `U&'...'`) and any file-reading function (`read_csv`, `read_parquet`, `glob` and the like) whose path is not a plain quoted string. A path that the query would build while it runs is therefore refused rather than judged. It refuses `..` in any path, wildcard paths that climb with `..` or a bracket class holding `.`, control characters anywhere (even inside a string), database-connection functions such as `postgres_query`, and checks the path given to a file reader even when it has no file extension. A wildcard path is judged by the folder before its first wildcard. Treat the guard as a first filter; the sandbox settings are what stop a read outside the folders.
 
 ## Excel files
 
