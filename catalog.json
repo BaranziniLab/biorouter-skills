@@ -2744,7 +2744,7 @@
       "release": {
         "tag": "skill-claim-evidence-integrity",
         "asset": "claim-evidence-integrity.zip",
-        "sha256": null
+        "sha256": "31c511e810c29d3b1a4a89c2aacb22f5d3b37fc50d27ee7fa60bb2277c706ffa"
       },
       "components": null,
       "history": [
@@ -4759,7 +4759,7 @@
       "release": {
         "tag": "skill-scientific-artifacts",
         "asset": "scientific-artifacts.zip",
-        "sha256": null
+        "sha256": "838fbc28eabfc5b5755005c6fc54e89806af02c56d0d1f33b1380f45e36674d9"
       },
       "components": null,
       "history": [
