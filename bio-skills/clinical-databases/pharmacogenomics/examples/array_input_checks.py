@@ -4,8 +4,8 @@ Rules R3 to R8, R11 and the R9 and R10 limit statements of references/array-inpu
 Research use only. It reads no file, sends nothing, prints no genotype, and never
 returns "normal" for a missing read: anything it cannot trust is Indeterminate.
 
-The rules follow the input handling of the ClawBio pharmgx-reporter skill (Manuel
-Corpas, MIT, commit aff1e26a51ef). No ClawBio code is copied: this module is written
+The rules follow the input handling of the ClawBio pharmgx-reporter skill (Manuel Corpas
+and contributors, MIT, commit aff1e26a51ef). No ClawBio code is copied: this module is written
 for Biorouter by the Baranzini Lab (Wanjun Gu, UCSF). Apache-2.0.
 """
 import csv

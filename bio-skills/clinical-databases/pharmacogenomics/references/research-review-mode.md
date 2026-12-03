@@ -2,14 +2,14 @@
 
 **What this is.** A fixed way to answer pharmacogenomic questions as a literature and cohort review, so that a genotype is never turned into an individual dose, drug choice or treatment change. Use it whenever a question touches a named person, a patient, a prescription, "what should I take", or a genotype file. The guideline tables and helper functions in this skill are for papers, cohorts and evidence reviews.
 
-**Where it comes from.** The data-quality block, the panel-limits statement and the rule that a missing result is shown before any result follow the report layout of the ClawBio pharmgx-reporter skill (Manuel Corpas, MIT). The refusal pattern, the procedure and the output template are written for Biorouter by the Baranzini Lab. The tables remain a selection of CPIC and PharmVar content: check every value against the current release before it goes into a paper.
+**Where it comes from.** The data-quality block, the panel-limits statement and the rule that a missing result is shown before any result follow the report layout of the ClawBio pharmgx-reporter skill (Manuel Corpas and contributors, MIT). The refusal pattern, the procedure and the output template are written for Biorouter by the Baranzini Lab. The tables remain a selection of CPIC and PharmVar content: check every value against the current release before it goes into a paper.
 
 ## Fixed rules
 
 1. **No individual dose, no drug choice, no start, stop, switch or change.** Not as advice, not as "what the guideline would say for this person", not in a table row labelled for a patient.
 2. **Fail closed.** An unknown allele, a malformed diplotype, a gene not fully called, an unphased pair that changes the score, a missing read, an unmapped diplotype or a file whose build does not check is Indeterminate. An empty result is "no data", never "normal", "safe" or "avoid".
 3. **A real person's genotype stays on a private model.** A diplotype, carried rsIDs, a VCF, BAM or direct-to-consumer file, or caller output for a sample goes into a chat only if the model is private. If the model is not known to be private, stop and say so before the genotype is pasted or opened. Public lookups (PharmGKB, CPIC, ClinVar) take gene symbols, drug names and published variants only.
-4. **Cite the source and its version.** A statement about a guideline names the guideline, its version or date and the section, and says whether CPIC, DPWG or PharmGKB wrote it. The three do not agree on every pair.
+4. **Cite the source and its version.** A statement about a guideline names the guideline, its version or date and the section, and says whether CPIC, DPWG or ClinPGx (formerly PharmGKB) wrote it. The three do not agree on every pair.
 5. **Say what the mode does not say.** Every answer ends with the fixed paragraph in the template below.
 
 ## Procedure

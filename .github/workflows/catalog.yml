@@ -21,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the clinical-databases count check diffs against commit 2341aa64 (a shallow clone cannot).
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -32,6 +35,8 @@ jobs:
         run: node scripts/write-stubs.mjs --check
       - name: Tests of the checks
         run: node --test scripts/*.test.mjs
+      - name: Pharmacogenomics research-only wording guard
+        run: python3 scripts/test_j_h02e_fixes.py
 
   releases:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

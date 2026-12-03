@@ -236,7 +236,7 @@ def cpic_guidelines(gene_symbol):
 
 
 def hla_pgx_screen(hla_alleles_4field):
-    '''Screen 4-field HLA alleles against established PGx contraindication table.
+    '''Check 4-field HLA alleles against the established PGx table of drug-risk alleles.
 
     Critical: requires 4-field resolution. B*57:01 (abacavir risk) vs B*57:03 (no risk).
     HLA-B*35:02 (minocycline DILI) vs B*35:01 (TMP-SMX DILI) -- different drugs.

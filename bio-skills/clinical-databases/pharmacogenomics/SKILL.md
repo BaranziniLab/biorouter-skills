@@ -140,7 +140,7 @@ Twesigomwe 2020 *npj Genom Med*: inter-tool discordance 10-18% on CYP2D6; nearly
 
 ## HLA-Drug Associations: Mechanistically Distinct from CYP
 
-HLA associations are **idiosyncratic immune reactions**, not dose-response phenomena. Effect sizes (OR 50-1000+) far exceed any CYP polymorphism. Testing rationale is **screen-and-avoid**, not dose-adjust.
+HLA associations are **idiosyncratic immune reactions**, not dose-response phenomena. Effect sizes (OR 50-1000+) far exceed any CYP polymorphism. The published rationale for testing is carrier status, not a dose-response relationship.
 
 | Allele | Drug | Reaction | Population | Landmark |
 |--------|------|----------|------------|----------|
@@ -175,7 +175,7 @@ Gene AS = the sum of the two alleles' activities, where each allele takes the lo
 
 c.85T>C (DPYD\*9A) is NOT in the CPIC actionable set despite frequent commercial reporting; evidence does not support clinical decrement.
 
-EU universal pre-treatment testing standard since Henricks 2018 *Lancet Oncol* (genotype-guided dosing lowered severe fluoropyrimidine toxicity in DPYD variant carriers, e.g. DPYD*2A grade >=3 toxicity RR 2.87 -> 1.31) and EMA 2020 endorsement. US lags; ASCO/NCCN moved 2022-2024.
+EU universal pre-treatment testing standard since Henricks 2018 *Lancet Oncol* (a published trial result, not a recommendation: in that study genotype-guided dosing lowered severe fluoropyrimidine toxicity in DPYD variant carriers, e.g. DPYD*2A grade >=3 toxicity RR 2.87 -> 1.31) and EMA 2020 endorsement. US lags; ASCO/NCCN moved 2022-2024.
 
 ### TPMT + NUDT15 (Thiopurines); 2025 Update
 
@@ -208,16 +208,16 @@ NUDT15 *3 is the **dominant thiopurine determinant in East Asians**; TPMT-alone 
 
 - **EU-PACT 2013** *NEJM*: PGx dosing positive (European).
 - **COAG 2013** *NEJM*: PGx dosing negative; worse in African Americans because algorithm omitted CYP2C9 \*5, \*6, \*8, \*11 alleles common in African ancestry. **Paradigmatic ancestry-algorithm failure** (Daneshjou 2014 *Blood*).
-- IWPC algorithm explains 47-55% of dose variance.
+- IWPC algorithm explains 47-55% of dose variance (a published model fit, not a recommendation).
 
 ### SLCO1B1 + Simvastatin
 
-- rs4149056 (c.521T>C, p.V174A); OR 4.5 per C allele for myopathy on 80 mg simvastatin (SEARCH 2008 *NEJM*).
+- rs4149056 (c.521T>C, p.V174A); OR 4.5 per C allele for myopathy at the 80 mg simvastatin dose of SEARCH 2008 *NEJM* (a study condition, not a recommendation).
 - 2022 CPIC update broadened to all statins with SLCO1B1 substrate behavior.
 
 ### Other Actionable
 
-- **CYP2B6 *6** (c.516G>T + c.785A>G): slow-metabolizer genotypes (including *6/*6) were linked to higher efavirenz exposure in the ENCORE1 trial, which compared a reduced-dose arm with the standard arm in treatment-naive HIV patients. Report it as a trial finding and cite the current CPIC guideline; do not state a dose.
+- **CYP2B6 *6** (c.516G>T + c.785A>G): slow-metabolizer genotypes (including *6/*6) were linked to higher efavirenz exposure in the ENCORE1 trial, which compared a reduced-dose arm with the standard arm in treatment-naive HIV patients (a trial design, not a recommendation). Report it as a trial finding and cite the current CPIC guideline; do not state a dose.
 - **CYP3A5 *3** (rs776746): non-expressers (\*3, \*6, \*7) are the *common* state in non-AFR; expressers have lower tacrolimus exposure at the same dose in published cohorts; the current CPIC guideline, not this skill, gives any dosing advice.
 - **G6PD** (CPIC 2022 Gammal 2023): X-linked; female heterozygotes have mosaic activity that single-timepoint assay misclassifies.
 
@@ -230,7 +230,7 @@ NUDT15 *3 is the **dominant thiopurine determinant in East Asians**; TPMT-alone 
 | All CPIC Level A + HLA from one sample | PacBio HiFi + StarPhase | Long-read single-pass typing |
 | Pre-emptive panel for cohort | PREPARE-style 12-gene panel | Swen 2023 RCT-validated |
 | HLA-B\*57:01 abacavir screen | T1K or OptiType (4-field); HIBAG if SNP-array | Need 4-field specificity |
-| African-ancestry warfarin | IWPC algorithm + CYP2C9 *5/*6/*8/*11 explicit | COAG failure paradigm |
+| African-ancestry warfarin | CYP2C9 *5/*6/*8/*11 called explicitly; review the COAG and IWPC studies | Evidence to review; no dose model is run here |
 | East Asian thiopurine | NUDT15 + TPMT | NUDT15 *3 is dominant in EAS |
 | Compound IM (TPMT + NUDT15) | Group by the CPIC 2025 update (Maillard et al. 2026); give no dose | A different CPIC category from single-gene IM; see Maillard 2026 |
 | Activity score interpretation | Caudle 2020 thresholds for CYP2D6; gene-specific for others | Per CPIC |
@@ -508,7 +508,7 @@ def cpic_guideline(gene_symbol):
 **1. *4xN -> "Ultrarapid Metabolizer"**
 - Trigger: Pipeline reports CYP2D6 \*4xN as UM.
 - Mechanism: \*4 has activity 0; \*4 x N = still 0. Only functional alleles (\*1, \*2, \*35) become UM when amplified.
-- Symptom: Patient labeled as needing dose reduction when they should be PM/IM.
+- Symptom: A sample is grouped as Ultrarapid when its correct CPIC group is Poor or Intermediate Metabolizer.
 - Fix: Look up per-allele activity BEFORE multiplying by N; \*4xN = 0; AS depends entirely on the other allele.
 
 **2. Calling CYP2D6 from short-read without SV-aware tool**
@@ -524,21 +524,21 @@ def cpic_guideline(gene_symbol):
 - Fix: Use Caudle 2020 activity table; \*10 = 0.25.
 
 **4. EUR-only DPYD panel**
-- Trigger: Pre-treat fluoropyrimidine using CPIC-core 4-variant panel only.
+- Trigger: A cohort is typed with the CPIC-core 4-variant panel only.
 - Mechanism: 4-variant panel captures EUR DPD-deficient carriers but misses additional DPYD variants enriched in non-European populations (Offer 2014 identified ~30 such deleterious variants).
-- Symptom: African-ancestry patients suffer severe toxicity despite "negative" PGx.
-- Fix: Use extended panel for AFR cohorts; supplement with phenotype testing (uracil/dihydrouracil plasma ratio).
+- Symptom: Samples from an African-ancestry cohort carry DPYD variants the panel did not test, so a "negative" result is incomplete.
+- Fix: Use an extended DPYD variant panel for AFR cohorts; record the uracil/dihydrouracil plasma ratio as a cohort measure where it exists.
 
 **5. TPMT testing without NUDT15**
-- Trigger: Pre-treat thiopurines using TPMT-only PGx in East Asian patient.
+- Trigger: A thiopurine cohort is typed for TPMT only, with East Asian samples in it.
 - Mechanism: NUDT15 *3 (9.8% EAS, <1% EUR) is the dominant determinant in EAS.
-- Symptom: EAS patients TPMT-wildtype suffer severe myelosuppression.
-- Fix: Always test NUDT15 alongside TPMT; group compound IM by the CPIC 2025 update (Maillard et al. 2026) and cite it; give no dose.
+- Symptom: EAS samples that are TPMT-wildtype show a myelosuppression signal that TPMT alone does not explain.
+- Fix: Type NUDT15 alongside TPMT in every cohort; group compound IM by the CPIC 2025 update (Maillard et al. 2026) and cite it; give no dose.
 
 **6. HLA-B\*57 -> "abacavir risk" (4-field underspecified)**
-- Trigger: Screen reports "B*57 present" as contraindication.
+- Trigger: A 2-field report of "B*57 present" is read as a risk call.
 - Mechanism: B*57:01 (HSS risk), B*57:02, B*57:03 (no HSS risk).
-- Symptom: False contraindication; patient denied effective therapy.
+- Symptom: Samples counted as HSS-risk carriers that are *57:02 or *57:03.
 - Fix: Report 4-field; B*57:01 specifically.
 
 **7. CYP3A5 *3 / non-expresser confusion**
@@ -570,7 +570,7 @@ def cpic_guideline(gene_symbol):
 - Fix: withhold every gene as Indeterminate and say the build is unknown (rule R3).
 
 **13. Answering a personal dosing question inside a review**
-- Trigger: "what dose should I take given my result" or a patient-labelled table row.
+- Trigger: A question about one named person's dose, or a table row labelled with a person.
 - Mechanism: the evidence tables look like an answer for one person.
 - Fix: research-review mode's refusal pattern; give the guideline's evidence for the phenotype group and send the person to a prescriber and a validated clinical test.
 
@@ -587,7 +587,7 @@ def cpic_guideline(gene_symbol):
 | Cyrius vs Aldy CYP2D6 disagree | SV-rich sample; Aldy less accurate | Trust Cyrius |
 | PharmCAT vs CPIC website disagree on phenotype | PharmCAT version lag or *10 activity value drift | Update PharmCAT to current release |
 | CPIC vs DPWG dosing differ | Independent guideline bodies | Cite both; use jurisdiction-appropriate one |
-| Patient phenotype doesn't match genotype | Drug-drug interaction; clearance physiology; non-pharmacogenetic factor | Consider phenoconversion; clinical reassessment |
+| Sample phenotype doesn't match genotype | Drug-drug interaction; clearance physiology; non-pharmacogenetic factor | Report the sample as discordant and the cause as unknown |
 | TPMT-only test vs IM phenotype | Missed NUDT15 in EAS | Re-test with NUDT15 |
 | *4xN reported as UM | Tool bug | Use SV-aware tool and Caudle 2020 activity table |
 | HLA-B*57 reported without 4-field | Insufficient resolution | Re-type at 4-field minimum |
@@ -613,10 +613,10 @@ def cpic_guideline(gene_symbol):
 | Symptom | Cause | Solution |
 |---------|-------|----------|
 | CYP2D6 reported as UM in samples with *4xN | Tool not SV-aware OR Caudle 2020 not applied | Use Cyrius; check *4xN handling |
-| East-Asian patient labeled CYP2D6 NM | *10 still at activity 0.5 | Update activity table to Caudle 2020 (*10 = 0.25) |
-| African patient suffers warfarin bleeding despite "wildtype" CYP2C9 | Panel omits *5/*6/*8/*11 (AFR-common) | Use an ancestry-aware panel; any dosing question goes to the clinician and the current guideline |
-| Severe thiopurine toxicity in TPMT-wildtype EAS patient | NUDT15 not tested | Always pair TPMT + NUDT15 |
-| Patient with CYP2C19 *2/*2 and clopidogrel failure | Expected for a poor-metabolizer genotype in a cohort review | Cite what CPIC says about alternative P2Y12 agents; the choice is a clinician's |
+| East-Asian samples labeled CYP2D6 NM | *10 still at activity 0.5 | Update activity table to Caudle 2020 (*10 = 0.25) |
+| African-ancestry samples labeled CYP2C9 wildtype | Panel omits *5/*6/*8/*11 (AFR-common) | Use an ancestry-aware panel before grouping; dosing questions are outside this skill and go to the current guideline |
+| Severe thiopurine toxicity in TPMT-wildtype EAS samples | NUDT15 not tested | Always pair TPMT + NUDT15 |
+| A sample with CYP2C19 *2/*2 and a reported clopidogrel failure | Expected for a poor-metabolizer genotype in a cohort review | Cite the evidence the current CPIC guideline reports for the poor-metabolizer phenotype group (its version and section), and draw no conclusion for any one person |
 | DPYD AS reported as 0 for one heterozygous no-function variant | One allele scored; the reference allele dropped | Score both alleles (AS 1.0 for a het \*2A) and keep phase |
 | Phenotype "Normal" for an allele nobody scored | Missing allele defaulted to normal function | Fail closed: unknown allele is Indeterminate |
 | HLA-B*57:01 false positive | 2-field B*57 result misinterpreted | Re-type at 4-field |
