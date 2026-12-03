@@ -918,48 +918,6 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:primer-design:primer-basics/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "primer-design: primer-basics/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component primer-basics says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:primer-design:primer-specificity/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "primer-design: primer-specificity/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component primer-specificity says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:primer-design:primer-validation/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "primer-design: primer-validation/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component primer-validation says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:primer-design:qpcr-primers/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "primer-design: qpcr-primers/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component qpcr-primers says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:primer-design",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "primer-design: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:primer-design",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "primer-design: front matter credits differ from the catalog in primer-basics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), primer-specificity/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), primer-validation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), qpcr-primers/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:read-alignment:bowtie2-alignment/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",

@@ -416,6 +416,11 @@ clinical-databases, population-genetics include material from ClawBio/ClawBio (4
 Copyright (c) 2026 Manuel Corpas, licensed under MIT.
 Credited to Manuel Corpas, Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026, Manuel Corpas; Aviv Madar and Manuel Corpas; David De Lorenzo; Julio Rozas and the DnaSP 6 authors, with Jay Moore, Cameron Lloyd, Albert Ferrer-Mata, Juan Carlos Sánchez-DelBarrio, Sara Guirao-Rico, Pablo Librado, Sebastián Ramos-Onsins, Alejandro Sánchez-Gracia.
 
+differential-expression, expression-matrix include material from Liu-Hy/GenoMAS (tools/preprocess.py, prompts/action_units/base, commit 2d934e122f66c1160207300da155655b4fcaeeee),
+Copyright (c) 2025 Haoyang Liu, Yijiang Li, Haohan Wang, licensed under MIT.
+Credited to Haoyang Liu, Yijiang Li, Haohan Wang.
+Cite: Liu H, Li Y, Wang H. GenoMAS: Guided Multi-Agent Programming for Scientific Discovery from Genomic Data. Findings of the Association for Computational Linguistics: EMNLP 2026. arXiv:2507.21035.
+
 metabolomics includes material from fumiomatsuda/mfapy (example files adapted into assets/tca-model.json (notice as shipped in assets/mfapy-license.txt), commit a10433af16682386548b360297e2476152d46ede),
 Copyright (c) 2018 Fumio Matsuda, licensed under MIT.
 Credited to Fumio Matsuda.
