@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "description": "Failures of the hygiene rules H1 to H19 (scripts/lib/hygiene-rules.mjs) that existed when they landed. Every entry is fixed by changing its item, then removed here; a new failure is never added by hand.",
+  "description": "Failures of the hygiene rules H1 to H19 (scripts/lib/hygiene-rules.mjs) that existed when they landed. Every entry is fixed by changing its item, then removed here; a new failure is never added by hand. A pull request may add an entry only for content its base branch already holds, or as a re-key of an entry it removes (scripts/lib/hygiene-growth.mjs).",
   "pruned_at": "93615da9",
   "pruned": [
     {
@@ -395,6 +395,13 @@
     },
     {
       "rule": "H12",
+      "subject": "egress:literature-landscape-review:LICENSE-UPSTREAM@c47ff870",
+      "wp": "W19-HYGIENE",
+      "since": "2026-12-03",
+      "note": "a licence note that says the curl recipes were not shipped; the line names no command, and no script in the item runs it"
+    },
+    {
+      "rule": "H12",
       "subject": "egress:mechanistic-dynamic-modeling:scripts/preflight_untrusted.py@5d6474ec",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -517,7 +524,7 @@
     },
     {
       "rule": "H12",
-      "subject": "egress:science-superpowers:reporting-and-archiving-findings/SKILL.md@9ed9fb35",
+      "subject": "egress:science-superpowers:reporting-and-archiving-findings/SKILL.md@ebe9e4da",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
       "note": "names a git push to a remote as a step of the skill; baselined for review, the skill's own gate on it not yet checked"
@@ -1511,7 +1518,7 @@
     },
     {
       "rule": "H2",
-      "subject": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/derived/@def3a3c1",
+      "subject": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/derived/@52bfe86b",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "the SKILL.md names a folder as an example path (data/derived/), not a file in the skill; the file changed in the J-H02e fixes, so the entry is re-keyed",
@@ -1519,7 +1526,7 @@
     },
     {
       "rule": "H2",
-      "subject": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/raw/@def3a3c1",
+      "subject": "path:science-superpowers:setting-up-reproducible-analysis/SKILL.md:data/raw/@52bfe86b",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "the SKILL.md names a folder as an example path (data/raw/), not a file in the skill; the file changed in the J-H02e fixes, so the entry is re-keyed",
