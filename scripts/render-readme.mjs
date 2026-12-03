@@ -273,15 +273,29 @@ const LAB_WORK = "the Baranzini Lab's own work, under the copyright line at the 
 
 const squash = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 
-/** A bracket that only names a legal entity ("InkVell Inc.") adds no one to a credit. */
-const ENTITY_BRACKET = /\b(inc|incorporated|ltd|limited|llc|llp|gmbh|corp|corporation|co|plc|ag|sa|bv|pbc)\b\.?/i;
+/**
+ * A bracket that is wholly a company name ("InkVell Inc.", "Acme Co., Ltd.",
+ * "Acme GmbH") adds no one to a credit. The test is on the whole bracket: a
+ * name of at least two words ending in a legal-entity suffix. Suffixes that
+ * are also ordinary surnames (Co, Sa, Ag, Bv) count only in the company
+ * spelling (Co. with its stop, SA, AG, BV in capitals), so "Maria Sa",
+ * "Tom Co" and "Li Ag" stay people.
+ */
+const SURE_SUFFIX = /^(inc|incorporated|ltd|limited|llc|llp|gmbh|corp|corporation|plc|pbc)\.?$/i;
+const SPELLING_SUFFIX = /^(Co\.|CO|CO\.|SA|S\.A\.|AG|BV|B\.V\.)$/;
+function isEntityBracket(raw) {
+  const words = String(raw).trim().replace(/[,;\s]+$/, '').split(/[\s,]+/).filter(Boolean);
+  if (words.length < 2) return false;
+  const last = words[words.length - 1];
+  return SURE_SUFFIX.test(last) || SPELLING_SUFFIX.test(last);
+}
 
 /** The credit with its brackets removed, case, spacing and a final stop ignored. */
 const creditBase = (c) => squash(String(c).replace(/\([^)]*\)/g, ' ')).replace(/[.,;:\s]+$/, '');
 
 /** The brackets of a credit that name something beyond a legal entity (a person, a team, a role). */
 const creditBrackets = (c) =>
-  [...String(c).matchAll(/\(([^)]*)\)/g)].map((m) => squash(m[1]).replace(/[.,;:\s]+$/, '')).filter((b) => b && !ENTITY_BRACKET.test(b));
+  [...String(c).matchAll(/\(([^)]*)\)/g)].filter((m) => !isEntityBracket(m[1])).map((m) => squash(m[1]).replace(/[.,;:\s]+$/, '')).filter(Boolean);
 
 /**
  * Whether two credits are one organisation spelled twice: the same name once

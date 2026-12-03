@@ -619,6 +619,22 @@ test('NOTICE keeps two credits whose brackets name different people', () => {
   assert.equal(creditOf('Acme (Acme Inc.)', 'Acme (Jane Doe)', 'Acme (John Roe)'), 'Credited to Acme (Jane Doe) and Acme (John Roe).');
 });
 
+test('NOTICE keeps a person whose name ends like a company suffix, and still drops a company in brackets', () => {
+  const mk = (id, credit) => {
+    const row = adaptedRow(id);
+    Object.assign(row.source.upstreams[0], { credit, people: [] });
+    return row;
+  };
+  const creditOf = (...credits) => renderNotice(catalogOf(credits.map((c, i) => mk(`id${i}`, c)))).split('\n').find((l) => l.startsWith('Credited to'));
+  for (const person of ['Maria Sa', 'Tom Co', 'Li Ag', 'Co Sa']) {
+    assert.equal(creditOf('Acme (Jane Doe)', `Acme (${person})`), `Credited to Acme (Jane Doe) and Acme (${person}).`, person);
+  }
+  // Companies in their usual spellings stay invisible beside a person.
+  for (const company of ['Acme Inc.', 'Acme Co., Ltd.', 'Acme Co.', 'Acme GmbH', 'Acme AG', 'Acme SA', 'Acme Corp', 'Acme Pty Ltd']) {
+    assert.equal(creditOf('Acme', `Acme (${company})`, 'Acme (Jane Doe)'), 'Credited to Acme (Jane Doe).', company);
+  }
+});
+
 test('NOTICE prints a citation once, whatever its trailing full stop, spacing or case', () => {
   const mk = (id, cite) => {
     const row = adaptedRow(id);
