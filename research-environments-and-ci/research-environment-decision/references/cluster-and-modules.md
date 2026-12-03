@@ -34,7 +34,7 @@ If no R module is offered, a conda-forge `r-base` environment is an option, with
 
 ## Containers on the cluster
 
-Docker is generally not offered to users on shared clusters. Use Apptainer: pull or build an `.sif`, bind only the project and scratch folders, and pass `--nv` for NVIDIA GPUs. Details and a Slurm pattern are in `research-containers` (`references/apptainer-hpc.md`).
+Docker is generally not offered to users on shared clusters. Use Apptainer: pull or build an `.sif`, bind only the project and scratch folders, and pass `--nv` for NVIDIA GPUs. See the [Apptainer guide](../../research-containers/references/apptainer-hpc.md) for details and a Slurm pattern.
 
 ## Data protection
 

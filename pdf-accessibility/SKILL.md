@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.10 or later and pypdf 7.2.0, installed hash-locked into a task folder after the person agrees. The scripts run locally, use no network and never open a link. A PDF viewer or Acrobat is needed for tagging and for the human checks."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from ada-pdf-compliance by Anita Srinivasan; anitasrinivasan (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

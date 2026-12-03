@@ -19313,7 +19313,7 @@
       "kind": "skill",
       "category": "developer",
       "path": "commit-commands",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "aliases": [],
       "job": "git.commit-push-pr",
@@ -19491,7 +19491,7 @@
       "release": {
         "tag": "skill-commit-commands",
         "asset": "commit-commands.zip",
-        "sha256": "2d3398e92f8735d1def0446866dd2d4f122e2361fa64ca7b81cbfc2e7dec0b1f"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -19513,6 +19513,11 @@
           "version": "1.3.0",
           "date": "2026-12-01",
           "note": "Adds a pre-commit screen that stops on data and archive files, large files, raw-data folders, notebooks with outputs, credential-named files and credentials-check hits; branch cleanup fetches and prunes first; adds a workflow for addressing pull request review threads."
+        },
+        {
+          "version": "1.3.1",
+          "date": "2026-12-02",
+          "note": "Clarifies where to find the local exclude file."
         }
       ],
       "contributors": [
@@ -59736,7 +59741,7 @@
       "kind": "skill",
       "category": "core",
       "path": "spreadsheet-audit",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "aliases": [],
       "job": "office.spreadsheet-qa",
@@ -59831,7 +59836,7 @@
       "release": {
         "tag": "skill-spreadsheet-audit",
         "asset": "spreadsheet-audit.zip",
-        "sha256": "0d8caf02dfd2d96872cff5300e1a76a1552ff5cbbd8f3ea27ab0b2c761a82145"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -59839,6 +59844,11 @@
           "version": "1.0.0",
           "date": null,
           "note": "first release"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-02",
+          "note": "Uses explicit Unicode escapes for invisible characters in test fixtures."
         }
       ],
       "contributors": [
@@ -61439,7 +61449,7 @@
       "kind": "skill",
       "category": "core",
       "path": "pdf-accessibility",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "aliases": [],
       "job": "documents.pdf-accessibility-remediation",
@@ -61559,7 +61569,7 @@
       "release": {
         "tag": "skill-pdf-accessibility",
         "asset": "pdf-accessibility.zip",
-        "sha256": "ecc1622c54e2f37781d611558fc3b67c0be2b0ada2cc0306c7da09bb5a89cc8b"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -61567,6 +61577,11 @@
           "version": "1.0.0",
           "date": null,
           "note": "initial Biorouter skill: read-only PDF accessibility audit and a confirmed-fix script on a hash-locked pypdf, with routes for untagged and scanned files"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-02",
+          "note": "Uses explicit Unicode escapes for invisible characters in fix text."
         }
       ],
       "contributors": [
@@ -62726,14 +62741,14 @@
       "release": {
         "tag": "skill-research-environments-and-ci",
         "asset": "research-environments-and-ci.zip",
-        "sha256": "719f270a61da58769b220069a12298d57f71d8739f85c9bd46f8d847cb1e329b"
+        "sha256": null
       },
       "id": "research-environments-and-ci",
       "display_name": "Research Environments and CI",
       "kind": "bundle",
       "category": "developer",
       "path": "research-environments-and-ci",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "job": "devops.containers-and-ci",
       "source": {
@@ -63092,6 +63107,11 @@
           "version": "1.0.0",
           "date": null,
           "note": "first release"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-02",
+          "note": "Links the cluster guide to the bundled reference."
         }
       ],
       "contributors": [
@@ -63253,7 +63273,7 @@
       "kind": "skill",
       "category": "core",
       "path": "paper-reading-and-appraisal",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "aliases": [],
       "job": "literature.single-paper-appraisal",
@@ -63301,7 +63321,7 @@
       "release": {
         "tag": "skill-paper-reading-and-appraisal",
         "asset": "paper-reading-and-appraisal.zip",
-        "sha256": "48bdb4922aee0cde6288678716531a2901c9bb6331781ec977aef8d39bb69af2"
+        "sha256": null
       },
       "components": null,
       "source": {
@@ -63685,6 +63705,11 @@
           "version": "1.0.0",
           "date": null,
           "note": "initial release: locator-anchored reading note, design-keyed appraisal, annotation plan and journal-club mode, with a source scan, a note audit and a numeric check"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-02",
+          "note": "Uses explicit Unicode escapes for invisible characters in the source scanner and its tests."
         }
       ],
       "contributors": [
