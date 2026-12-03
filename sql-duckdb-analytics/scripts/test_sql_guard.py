@@ -100,6 +100,27 @@ class GuardTests(unittest.TestCase):
         self.refused(f"SELECT * FROM '{d}/[.][.]/x/*.csv'")
         self.refused(f'SELECT * FROM "{d}/*/../../*.parquet"', fragment="..")
 
+    def test_scheme_prefixes_are_refused_in_reads_and_exports(self):
+        for sql in ("SELECT * FROM read_csv('file:/etc/passwd')", "SELECT * FROM 'file:/etc/passwd.csv'",
+                    "SELECT * FROM 'a:/x.csv'", "SELECT * FROM 'file:x.csv'", "SELECT * FROM 'C:\\\\x.csv'"):
+            with self.assertRaises(sql_guard.Refused, msg=sql):
+                sql_guard.judge(sql, "read", [self.inp], self.out, str(self.inp))
+        with self.assertRaises(sql_guard.Refused):
+            sql_guard.judge("COPY (SELECT 1) TO 'file:/x.csv'", "export", [self.inp], self.out, str(self.out))
+
+    def test_odd_path_forms(self):
+        d = self.inp
+        self.refused(f"SELECT * FROM '{d}\\\\..\\\\x.csv'", fragment="..")
+        self.refused(f"SELECT * FROM '{d}/a\\\\..\\\\..\\\\x.csv'", fragment="..")
+        self.refused("SELECT * FROM '//etc/x.csv'", fragment="outside the allowed")
+        self.refused("SELECT * FROM '//*'", fragment="outside the allowed")
+
+    def test_symlink_inside_allowed_folder_cannot_escape(self):
+        link = self.inp / "out_link"
+        os.symlink(self.out, link)
+        self.refused(f"SELECT * FROM '{link}/*.csv'", fragment="outside the allowed")
+        self.refused(f"SELECT * FROM '{link}/x.csv'", fragment="outside the allowed")
+
     def test_glob_with_empty_base_is_the_root_not_the_cwd(self):
         for sql in ("SELECT * FROM '/*.csv'", "SELECT * FROM '/*'", "SELECT * FROM read_csv('/*/*.csv')"):
             with self.assertRaises(sql_guard.Refused) as ctx:

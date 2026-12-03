@@ -211,7 +211,7 @@ def strip_end(tokens):
 
 def path_like(value):
     return bool(
-        URL_PATTERN.match(value)
+        has_scheme(value)
         or value.startswith(("/", "./", "../", "~", "\\\\"))
         or re.match(r"^[A-Za-z]:[\\/]", value)
         or ".." in re.split(r"[\\/]", value)
@@ -231,9 +231,18 @@ def inside(child, parent):
     return child == parent or parent in child.parents
 
 
+SCHEME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*:")
+
+
+def has_scheme(value):
+    """True for any 'name:' prefix (file:/x, http:x, s3://b, a:/x). Fails closed: a
+    Windows drive letter is refused too, since DuckDB may strip the prefix."""
+    return bool(SCHEME_PATTERN.match(value))
+
+
 def check_path_value(value, line, allow_dirs, cwd):
-    if URL_PATTERN.match(value):
-        raise Refused("a URL or remote path is not allowed; use local files", line)
+    if has_scheme(value):
+        raise Refused("a URL, scheme or remote path is not allowed; use local files", line)
     if value.startswith("~"):
         raise Refused("a path starting with ~ is not allowed; use an absolute path", line)
     if ".." in re.split(r"[\\/]", value) or (any(ch in value for ch in "*?[") and ".." in value):
@@ -350,7 +359,7 @@ def check_export(tokens, allow_dirs, out_dir, cwd):
     if len(rest) < 2 or rest[0][:2] != ("word", "TO") or rest[1][0] != "string":
         raise Refused("expected TO followed by one quoted file path", tokens[close][2])
     dest_value, dest_line = rest[1][1], rest[1][2]
-    if URL_PATTERN.match(dest_value):
+    if has_scheme(dest_value):
         raise Refused("a remote destination is not allowed", dest_line)
     if dest_value.startswith("~"):
         raise Refused("a destination starting with ~ is not allowed; use an absolute path", dest_line)
