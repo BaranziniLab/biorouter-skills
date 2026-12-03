@@ -412,6 +412,11 @@ Credited to openai4s contributors and openai4s contributors and Gongbo Zhang, wi
 Cite: Zhang G, Li H, Wang Y, et al. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096
 Cite: Gongbo Zhang, Hao Li, Yu Wang, Mujie Lin, Liuzhenghao Lv, Yicheng Mao, Yimi Wang, Jun Zhu, Minhan Tang, Zhengxiang Jiang, Yusong Wang, Jiayu Yao, Kunpeng Ning, Dawei Pang, Yonghong Tian, OpenAI4S Community, Yuyang Liu and Li Yuan. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096.
 
+differential-expression, expression-matrix include material from Liu-Hy/GenoMAS (tools/preprocess.py, prompts/action_units/base, commit 2d934e122f66c1160207300da155655b4fcaeeee),
+Copyright (c) 2025 Haoyang Liu, Yijiang Li, Haohan Wang, licensed under MIT.
+Credited to Haoyang Liu, Yijiang Li, Haohan Wang.
+Cite: Liu H, Li Y, Wang H. GenoMAS: Guided Multi-Agent Programming for Scientific Discovery from Genomic Data. Findings of the Association for Computational Linguistics: EMNLP 2026. arXiv:2507.21035.
+
 metabolomics includes material from fumiomatsuda/mfapy (example files adapted into assets/tca-model.json (notice as shipped in assets/mfapy-license.txt), commit a10433af16682386548b360297e2476152d46ede),
 Copyright (c) 2018 Fumio Matsuda, licensed under MIT.
 Credited to Fumio Matsuda.
