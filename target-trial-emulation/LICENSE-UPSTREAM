@@ -1,0 +1,65 @@
+target-trial-emulation 1.0.0: upstream notices
+
+Biorouter's own text and code in this folder are licensed under the Apache License 2.0 (see the
+LICENSE file of BaranziniLab/biorouter-skills). Copyright 2026 Baranzini Lab, University of
+California, San Francisco. Made by the Baranzini Lab (Wanjun Gu, UCSF).
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
+
+The scripts and tests in this folder were written for Biorouter. No upstream code is included.
+
+========================================================================
+target-trial-emulation includes structure and ideas adapted from the real-world-evidence-study-designer
+skill in aipoch/medical-research-skills (path awesome-med-research-skills/Protocol Design/
+real-world-evidence-study-designer, commit e12621d6a3bdc8ef2def65d467bcf0590cbf761a), licensed under
+the MIT License, Copyright (c) 2026 AIpoch. The skill's own frontmatter names the author as AIPOCH
+and the licence as MIT. The repository carries no NOTICE file. Its git history under that folder
+shows a single account name, lisiyang, which is a committer identity and not a credited author.
+The origin of the item was traced before adapting: the repository README says its skills are
+developed in-house, and the item folder states no upstream copy.
+
+What was taken, in new wording: the idea of an intake mode that first judges whether a real-world
+evidence design fits the question (the three-way ruling on target trial emulation: recommended,
+partly approximable, not appropriate); the comparison of what EHR, claims and registry sources
+capture well and badly (SKILL.md, references/data-sources-and-cohorts.md); the rule that time zero,
+baseline window, exposure episode, outcome window and censoring are written out and that variables
+measured after time zero are not baseline confounders (references/design-choices.md,
+references/protocol-table.md); the mandatory review of confounding by indication, immortal time,
+misclassification, informative censoring, missingness and linkage, with a statement of the strongest
+bias, the most assumption-dependent element and the result easiest to over-read
+(references/biases.md); the matching of the analysis family to the outcome and exposure structure
+(references/estimation.md); and the rules never to invent data capture, linkage or literature
+(SKILL.md, references/data-sources-and-cohorts.md).
+
+Changes: the persona line, the fixed redirect that stops the conversation, the A to L output
+template, the exclusion of case-control designs, the link to the upstream repository's moving main
+branch, and the vendor evaluation JSON were not carried over. Added: the target trial protocol table
+written before data, the emulation rating of each element, new-user, active-comparator, grace-period
+and clone-censor-weight designs, estimation with propensity score, weighting, marginal structural
+models and the g-formula, a bias table with a design fix for each bias, negative controls and the
+hand-off to robustness-and-sensitivity-analysis, cohort definitions on OMOP before the identified
+warehouse with recorded code lists, a data dictionary only rule, an IRB, data use agreement and
+minimum necessary line, small-cell suppression, de-identification before anything leaves a private
+chat, reporting to TARGET, RECORD-PE and STROBE, and a standard-library checklist script with tests.
+========================================================================
+
+MIT License
+
+Copyright (c) 2026 AIpoch
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

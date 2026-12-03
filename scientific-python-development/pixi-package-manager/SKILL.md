@@ -4,7 +4,7 @@ description: "Use when the user works with pixi (pixi.toml, pixi.lock, pixi add/
 license: Apache-2.0 AND BSD-3-Clause
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.2"
   origin: "third-party"
   upstream: "uw-ssec/savvy/plugins/scientific-python-development/skills/pixi-package-manager@e1084bba4ef18cfe9ce16a459e69df1ebe5018b0"
   credit: "From savvy by UW-SSEC, University of Washington (BSD-3-Clause), packaged for Biorouter by the Baranzini Lab."
@@ -23,13 +23,10 @@ metadata:
 ## Quick Reference Card
 
 ### Installation & Setup
+
+Follow the [official Pixi installation instructions](https://pixi.sh) for your platform.
+
 ```bash
-# Install pixi (macOS/Linux)
-curl -fsSL https://pixi.sh/install.sh | bash
-
-# Install pixi (Windows)
-irm -useb https://pixi.sh/install.ps1 | iex
-
 # Initialize new project with pyproject.toml
 pixi init --format pyproject
 

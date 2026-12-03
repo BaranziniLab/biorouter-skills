@@ -117,7 +117,7 @@ review is in [references/literature-review/references/example_workflow.md](refer
 ## Integration with Other Skills
 
 - **parallel-web**: Supplementary discovery, citation chaining, and URL extraction.
-- **citation-management**: Metadata normalization, BibTeX/CSL export, and citation formatting.
+- **citation-library-management**: Metadata normalization, BibTeX/CSL export, and citation formatting.
 - **pubmed-database / paper-lookup**: Domain-specific retrieval and lawful full-text discovery.
 - **matplotlib / seaborn**: Reproducible evidence plots and quantitative figures.
 - **venue-templates**: Target-journal structure, reference style, and submission requirements.

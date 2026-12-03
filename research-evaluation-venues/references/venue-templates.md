@@ -34,7 +34,6 @@ Use this skill for:
 - locating official journal or conference author instructions;
 - checking page limits, required sections, anonymity, supplemental-material rules, or citation style;
 - choosing and adapting a bundled LaTeX scaffold;
-- preparing NSF, NIH, DOE, DARPA, or foundation proposal documents;
 - designing a research poster after checking event-specific dimensions;
 - adapting prose to a venue's audience and reviewer expectations; or
 - inspecting a PDF's page count and embedded fonts.
@@ -60,7 +59,7 @@ Do not combine rules from similarly named venues or tracks.
 | Journal submission and official publisher resources | `references/venue-templates/references/journals_formatting.md` |
 | Conference rules and 2026 verified snapshots | `references/venue-templates/references/conferences_formatting.md` |
 | Poster sizes, layout, and accessibility | the `scientific-artifacts` skill, `latex-posters/references/posters_guidelines.md` |
-| NSF, NIH, DOE, DARPA, and foundation proposals | `references/venue-templates/references/grants_requirements.md` |
+| NSF, NIH, DOE, DARPA, and foundation proposals | the `grant-funding-strategy` skill (`references/grant-requirements.md`) |
 | Cross-venue writing comparison | `references/venue-templates/references/venue_writing_styles.md` |
 | Nature and Science writing | `references/venue-templates/references/nature_science_style.md` |
 | Cell Press writing | `references/venue-templates/references/cell_press_style.md` |
@@ -96,7 +95,7 @@ For annual conferences and publisher-managed workflows:
 3. Add content without overriding margins, font sizes, spacing, or headers.
 4. Use a bundled scaffold only for drafting or when the official source explicitly permits it.
 
-For grants, many components are entered or uploaded separately. Do not submit a combined bundled `.tex` file as if it were an agency-issued form.
+Grant proposals are handled by the `grant-funding-strategy` skill, which holds the NIH and NSF requirement notes and the two grant scaffolds. Do not submit a combined bundled `.tex` file as if it were an agency-issued form.
 
 ### 5. Validate manually and mechanically
 
@@ -127,15 +126,6 @@ The repository intentionally bundles only the following templates. Other venues 
 | `references/venue-templates/assets/journals/plos_one.tex` | PLOS ONE-oriented scaffold; compare with the current official PLOS LaTeX package |
 | `references/venue-templates/assets/journals/neurips_article.tex` | NeurIPS 2026 wrapper; requires the official `neurips_2026.sty` |
 | Elsevier `elsarticle` examples and `.bst` styles | Not bundled in Biorouter (LPPL licence); download the current bundle from https://ctan.org/pkg/elsarticle |
-
-### Grant scaffolds
-
-| File | Status |
-|---|---|
-| `references/venue-templates/assets/grants/nsf_proposal_template.tex` | Planning scaffold for common NSF narrative components; upload components separately |
-| `references/venue-templates/assets/grants/nih_specific_aims.tex` | Writing scaffold for a one-page NIH Specific Aims attachment |
-
-Use SciENcv and agency-provided common forms where required. Do not recreate biosketch or current-support forms in LaTeX. NSF DMSPs now use the Research.gov tool under Supplement 2; the bundled narrative is only a planning aid.
 
 ### Poster scaffold
 
@@ -172,15 +162,6 @@ python references/venue-templates/scripts/customize_template.py \
 
 Do not apply a publisher-wide template when the journal provides its own Guide for Authors.
 
-### Grant proposal
-
-1. Read the solicitation or NOFO before general agency guidance.
-2. Confirm the effective policy guide and form set.
-3. Map every required component to its page limit and upload field.
-4. Use agency systems and common forms for biosketches and support disclosures.
-5. Use bundled `.tex` files only as drafting aids.
-6. Have the institution's sponsored-research office review the final package.
-
 ### Research poster
 
 1. Read the event's presenter instructions.
@@ -201,7 +182,6 @@ for the 2026-10-01 source audit and executed compilation coverage.
 ```bash
 python references/venue-templates/scripts/query_template.py --list-all
 python references/venue-templates/scripts/query_template.py --venue NeurIPS --requirements
-python references/venue-templates/scripts/query_template.py --type grants
 ```
 
 The query helper reports only assets that exist in this skill and includes source/currency notes.
@@ -224,8 +204,7 @@ Review every replacement and compile before adding substantial content.
 
 ### Inspect a PDF
 
-Use a dated initial-submission preset (grant presets apply only to the named
-narrative attachment). Later-stage allowances require an explicit limit and source:
+Use a dated initial-submission preset. Later-stage allowances require an explicit limit and source:
 
 ```bash
 python references/venue-templates/scripts/validate_format.py \
@@ -239,10 +218,10 @@ Or provide an explicit limit and source:
 
 ```bash
 python references/venue-templates/scripts/validate_format.py \
-  --file proposal.pdf \
+  --file submission.pdf \
   --max-pages 15 \
   --content-pages 15 \
-  --source-url "https://www.nsf.gov/policies/pappg" \
+  --source-url "https://example.org/call-for-papers" \
   --check page-count,fonts \
   --report validation.txt
 ```

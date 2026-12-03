@@ -4,7 +4,7 @@ description: "Use when the person wants to cut a release of a Python package or 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.2"
   origin: "adapted"
   credit: "Adapted from claude-skills by Gleb Kalinin (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
@@ -16,7 +16,7 @@ metadata:
 
 A release is a promise to people who install the package: this version number means this much, and these parts keep working. The steps below make the promise explicit, write it down, and stop before anything leaves the person's computer.
 
-If the project already has its own release pipeline (a release script, a release workflow, a documented checklist), use that, and treat this skill as a source of questions to ask. Never replace a project's release process with these steps. The Biorouter application itself is released only through its own `scripts/release.sh`.
+If the project already has its own release pipeline (a release script, a release workflow, a documented checklist), use that, and treat this skill as a source of questions to ask. Never replace a project's release process with these steps. For the Biorouter application itself, use only the `release.sh` script in the Biorouter application repository.
 
 ## Ground rules
 
@@ -97,7 +97,7 @@ python3 -I scripts/check_release_files.py path/to/project
 4. **Before any push**, show the person the exact branch, the tag, the remote URL, the full changelog section and the commit message, and what the release workflow will publish and to which registry. Say that registry publication cannot be undone. Then push the branch and the tag together with `git push --atomic origin <branch> <tag>`, so a refused branch push does not leave a tag on a commit the branch never received.
 5. **Report** the tag, the workflow run address, and (read-only) the issues closed since the last tag.
 
-Prefer PyPI Trusted Publishing from the workflow (`assets/github-actions-publish.yml` in `python-packaging`) over a stored API token. Never ask for, print or store a token.
+Prefer PyPI Trusted Publishing with the [publish workflow in the Python Packaging component](../python-packaging/assets/github-actions-publish.yml) over a stored API token. Never ask for, print or store a token.
 
 ## Standards behind the steps
 

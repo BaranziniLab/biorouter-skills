@@ -1,19 +1,19 @@
 ---
 name: manuscript-peer-review
-description: "Two entry modes. Referee-side: prepares evidence-bounded, constructive peer-review drafts and structured assessments of authorized manuscripts, protocols, preprints or proposals (reporting guidelines, claim-evidence checks, methods, statistics, reproducibility, ethics, figures and citations). Author-side: audits your own manuscript before submission, answers reviewer reports point by point, and plans a conference rebuttal, each behind its own confidentiality gate."
-license: Apache-2.0 AND MIT
+description: "Two entry modes. Referee-side: prepares evidence-bounded, constructive peer-review drafts and structured assessments of authorized manuscripts, protocols, preprints or proposals (reporting guidelines, claim-evidence checks, methods, statistics, reproducibility, ethics, figures and citations). Author-side: audits your own manuscript before submission, answers reviewer reports point by point, and plans a conference rebuttal, each behind its own confidentiality gate. An opt-in, always-labelled simulated panel, a kill-argument stress test and a re-review of revisions are available in either mode."
+license: Apache-2.0 AND MIT AND CC0-1.0
 compatibility: "Python 3.11+ standard library. Bundled CLIs are deterministic and local-only; they accept bounded JSON, CSV, or Markdown and make no network, model, image, or external-service calls."
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: "third-party"
+  version: "1.2.0"
+  origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/peer-review@ec59a29a03d5c40f73ab40878df04860bc00e876"
   upstream_version: "2.4"
-  credit: "From Scientific Agent Skills by K-Dense Inc. (MIT) and 4 more, packaged for Biorouter by the Baranzini Lab."
+  credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 11 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
-<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5), MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; the vendor self-citation section removed; two medsci-skills references and a section on self-review and responses added; version 1.1.0 adds an author-side mode (pre-submission audit, responses to reviewers, conference rebuttal) adapted from three response workflows. See LICENSE-UPSTREAM. -->
+<!-- Adapted for Biorouter from K-Dense-AI/scientific-agent-skills (skills/peer-review, commit ec59a29a03d5), MIT. Changes: renamed from peer-review; frontmatter rewritten for Biorouter; the vendor self-citation section removed; two medsci-skills references and a section on self-review and responses added; version 1.1.0 adds an author-side mode (pre-submission audit, responses to reviewers, conference rebuttal) adapted from three response workflows. Version 1.1.1 reads the one reporting-guideline catalog of scientific-manuscript-writing and the one evidence auditor claim-evidence-integrity instead of carrying copies. Version 1.2.0 adds an opt-in simulated panel with a finding contract, a kill-argument stress test, a re-review of revisions and a reporting guide for software and benchmark papers, adapted from several reviewing workflows and rewritten in Biorouter words. See LICENSE-UPSTREAM. -->
 
 # Peer Review
 
@@ -59,7 +59,10 @@ Never:
 
 Delete local copies and derivatives when policy requires; otherwise retain only what the controlling policy authorizes. Record deletion or retention without copying confidential content into the record.
 
-Read `references/ethical_review_practice.md` before handling confidential material.
+Read `references/ethical_review_practice.md` before handling confidential material. When the person asks how
+to disclose assistance in a review, the venue's own review policy decides; `scientific-manuscript-writing`
+holds the general map of AI-use disclosure in `references/ai-use-disclosure.md`, which covers authors'
+statements and says where reviewer rules differ.
 
 ### Human accountability
 
@@ -75,10 +78,13 @@ Automated coverage, consistency, or lint results are not peer review and do not 
 
 ### Intake gate
 
+Set `SKILL_DIR` to the installed folder of this skill, as Biorouter lists it when the skill loads, and run
+the commands from your working folder through the Developer shell. Relative paths refer to that folder.
+
 Copy and complete `assets/review_intake_template.json`, then run:
 
 ```bash
-python3 scripts/validate_review_intake.py completed-intake.json
+python3 -I "$SKILL_DIR/scripts/validate_review_intake.py" completed-intake.json
 ```
 
 Proceed only when status is `READY_FOR_LOCAL_REVIEW`.
@@ -129,19 +135,26 @@ Do not write an acceptance/rejection recommendation. Identify what evidence woul
 
 #### 3. Select reporting guidance
 
+The one reporting-guideline catalog and selector belong to `scientific-manuscript-writing`. Set
+`WRITING_DIR` to the installed folder of that skill, as Biorouter lists it when the skill loads. If it is
+not installed, say so and ask the person to install it; do not rebuild the catalog from memory.
+
 Copy `assets/study_profile_template.json` and run:
 
 ```bash
-python3 scripts/select_reporting_guidelines.py local-profile.json
+python3 -I "$WRITING_DIR/scripts/select_reporting_guidelines.py" profile local-profile.json
 ```
 
 For checklist coverage:
 
 ```bash
-python3 scripts/select_reporting_guidelines.py \
+python3 -I "$WRITING_DIR/scripts/select_reporting_guidelines.py" profile \
   local-profile.json \
   --coverage local-coverage.csv
 ```
+
+Old upper-case guideline ids such as `CONSORT-2025` still work in a coverage file; the catalog lists them
+as aliases of the lower-case ids.
 
 Use the current base guideline, explanation/elaboration, applicable extensions, and target venue policy. See `references/reporting_standards.md`.
 
@@ -159,13 +172,21 @@ For each claim, record:
 - Limitation or alternative explanation
 - Bounded requested action
 
-Run:
+Record each claim as one row of a claims ledger and check it with the one evidence auditor,
+`claim-evidence-integrity` (set `CEI_DIR` to its installed folder):
 
 ```bash
-python3 scripts/validate_claim_evidence.py local-claim-matrix.csv
+python3 -I "$CEI_DIR/scripts/claims_ledger.py" local-claims-ledger.tsv \
+  --audit qc/reference_audit.json --project-root .
 ```
 
-Start from `assets/claim_evidence_matrix_template.csv`. The report emits IDs and counts, not claim text.
+The ledger columns are in `$CEI_DIR/references/claims-ledger.md`; start from the header of
+`$WRITING_DIR/assets/claims_ledger_template.tsv`. Put the alignment problem you found (direction,
+magnitude, population, outcome, timepoint, causal language, scope, uncertainty, selective reporting) in the
+`note` column, and keep `claim_public` free of the author's unpublished wording where venue policy
+requires it. Run the reference check first (`verify_refs.py`, local parse by default) so the ledger has an
+audit to read. Never pass `--ids-only` or `--online` on an unpublished submission without the
+authorization the intake gate records: they send identifiers or titles to public services.
 
 #### 5. Review methods and statistics
 
@@ -193,7 +214,7 @@ calculations. See the [ASA statement on p-values](https://doi.org/10.1080/000313
 For a structured local audit:
 
 ```bash
-python3 scripts/audit_statistics_reproducibility.py \
+python3 -I "$SKILL_DIR/scripts/audit_statistics_reproducibility.py" \
   local-statistics-reproducibility.json
 ```
 
@@ -229,20 +250,23 @@ For figures and tables, assess:
 
 This skill has no image-generation or PDF-conversion workflow. Use only user-authorized local artifacts and tools.
 
-For Pandoc-style citations such as `[@ref-id]`:
+For the reference list, run the one verifier from `claim-evidence-integrity` on a `.bib`, `.md` or `.docx`
+copy of the references:
 
 ```bash
-python3 scripts/audit_citations.py local-manuscript.md local-references.csv
+python3 -I "$CEI_DIR/scripts/verify_refs.py" local-references.bib --project-root .
 ```
 
-Start from `assets/citation_references_template.csv`. This checks a restricted, single-line bracketed citation subset and identifier format only; it does not implement the complete Pandoc citation grammar or verify that a source exists or supports a claim. See the parser limits in `references/tool_reference.md`.
+It parses locally by default and marks every row `UNVERIFIED` until a lookup runs, so a local run proves
+syntax and duplicates only. Whether a source exists, says what the manuscript claims, or has been retracted
+needs the approved lookup modes and a person's reading. See `references/tool_reference.md`.
 
 #### 9. Draft actionable comments
 
 Generate a private scaffold only after intake passes:
 
 ```bash
-python3 scripts/generate_review_scaffold.py \
+python3 -I "$SKILL_DIR/scripts/generate_review_scaffold.py" \
   completed-intake.json \
   -o private-review.md
 ```
@@ -277,7 +301,7 @@ Do not place ordinary criticism only in confidential notes. Do not reveal review
 #### 11. Lint and finalize
 
 ```bash
-python3 scripts/lint_review.py private-review.md
+python3 -I "$SKILL_DIR/scripts/lint_review.py" private-review.md
 ```
 
 The linter checks channel separation, unresolved placeholders, a narrow abusive-language lexicon, role/decision phrases, and required actionability fields. It emits line numbers and rule IDs, not review text. Human tone and scientific review remain mandatory.
@@ -293,15 +317,39 @@ Before handoff:
 - Ensure no invented citation, experiment, reanalysis, or outcome.
 - Follow the documented deletion/retention rule.
 
+### Optional: simulated panel, kill argument and re-review
+
+These are opt-in. Offer them when the person asks for several perspectives, a hostile read or a check of a
+revision; never start one on your own. Each pass is another model call that reads the manuscript, so the
+gate of the mode you are in comes first, every pass runs on this chat's model inside this chat's privacy
+tier, and nothing goes to another provider, model or service. A manuscript received for review goes to a
+panel only when the person has approved this model for this submission and the venue's policy and the
+editor's terms allow it; if that is unclear, stop and let the person ask the editor.
+
+- `references/panel-and-re-review.md`: the simulated panel (field analysis, frozen packet, role cards,
+  separate passes, finding contract, synthesis) and the re-review of a revision. Every panel output is
+  labelled SIMULATED and uncalibrated, and same-model lenses are never presented as independent reviewers.
+- `references/kill-argument.md`: the committed rejection memo, an independent adjudication and a verdict.
+  An unresolved critical point blocks a favourable self-review signal.
+- `scripts/check_finding_anchors.py`: checks the finding contract and grades each verbatim quote anchor
+  with the quote matcher of claim-evidence-integrity. The person runs it; it prints ids and grades, never
+  manuscript text. See `references/tool_reference.md`.
+- `references/software-empirical-standards.md`: reporting checks for software, benchmark and tool papers,
+  to use beside `reporting_standards.md`.
+
+A panel, a kill argument or a re-review is a working draft for the accountable human. It never announces an
+editorial decision, and the human still reads the manuscript, verifies every location and writes the report.
+
 ### Local tool index
 
 - `scripts/validate_review_intake.py` — scope, authorization, conflicts, policy, handling
-- `scripts/select_reporting_guidelines.py` — dated selector and non-scoring coverage audit
-- `scripts/validate_claim_evidence.py` — claim/evidence alignment matrix
+- `scientific-manuscript-writing/scripts/select_reporting_guidelines.py`: the one dated selector and non-scoring coverage audit (its `profile` command)
+- `claim-evidence-integrity/scripts/claims_ledger.py`: the one claim and evidence auditor
+- `claim-evidence-integrity/scripts/verify_refs.py`: the one reference verifier
 - `scripts/audit_statistics_reproducibility.py` — methods/statistics/reproducibility checklist
-- `scripts/audit_citations.py` — local citation/reference consistency
 - `scripts/generate_review_scaffold.py` — separated private Markdown scaffold
 - `scripts/lint_review.py` — tone, channel, and actionability lint
+- `scripts/check_finding_anchors.py`: simulated-panel finding contract and verbatim-quote check
 
 Full schemas and exit codes: `references/tool_reference.md`.
 
@@ -311,9 +359,12 @@ Full schemas and exit codes: `references/tool_reference.md`.
 - `references/reporting_standards.md` — current major guidelines and verified domain standards
 - `references/statistical_reproducibility.md` — methods, statistics, and reproducibility review
 - `references/common_issues.md` — contextual issue patterns and constructive responses
+- `references/panel-and-re-review.md`: opt-in simulated panel, finding contract, re-review of revisions
+- `references/kill-argument.md`: committed rejection memo, adjudication, verdict
+- `references/software-empirical-standards.md`: reporting checks for software and benchmark papers
 - `references/security_validation.md` — baseline remediation and local scan results
 - `assets/source_ledger.csv` — dated source checks and access limitations, reviewed 2026-10-01
-- `assets/reporting_guidelines.json` — local selector catalog
+- the reporting-guideline catalog is `scientific-manuscript-writing/assets/reporting_guidelines.json`; this skill no longer carries a copy
 - `assets/review_scaffold_template.md` — private structured draft
 
 The source ledger is dated. Recheck live primary sources and the target venue policy for a later review, without exposing confidential manuscript text in search queries.
@@ -326,6 +377,8 @@ Three guides, each with its own steps:
 - `references/pre-submission-audit.md`: audit the manuscript before it goes out.
 - `references/responding-to-reviews.md`: answer an editor letter and reviewer reports point by point.
 - `references/conference-rebuttal.md`: answer reviews under a length limit at a conference or an open-review venue.
+- `references/kill-argument.md`: stress-test the manuscript with the strongest rejection argument before submitting.
+- `references/panel-and-re-review.md`: a simulated panel on your own manuscript, and a check of your revision against the reports that asked for it. Same gate as above; the panel is labelled simulated and uncalibrated.
 
 ### Author-side confidentiality gate
 

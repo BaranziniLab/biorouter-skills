@@ -1,0 +1,78 @@
+research-environments-and-ci 1.0.0: upstream notices
+
+Biorouter's own additions and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
+
+========================================================================
+research-environments-and-ci includes material from uw-ssec/savvy (plugins/containerization, commit dcfafa2439acd27826389a84db8a16ec2e169cca),
+Copyright (c) 2026 University of Washington, eScience Institute, Scientific Software Engineering Center, licensed under MIT. Changes: the Dockerfile, Apptainer, GPU, dev container and container security guides, the starter Dockerfiles, definition files and dev container file, and the failure checklist are rewritten for Biorouter from that plugin's skills, with their checks and examples changed for research work, pinned base images and a scripted audit.
+The plugin's own MIT licence file is the licence that applies to the containerization material below.
+
+------------------------------------------------------------
+MIT licence (applies to: research-containers)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 University of Washington, eScience Institute, Scientific Software Engineering Center
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+research-environments-and-ci includes material from uw-ssec/savvy (plugins/supply-chain-security, commit dcfafa2439acd27826389a84db8a16ec2e169cca),
+Copyright (c) 2026 University of Washington, eScience Institute, Scientific Software Engineering Center, licensed under BSD-3-Clause. Changes: the hardened workflow rules, the release workflow example, the dependency rules and the ecosystem notes are rewritten for Biorouter from that plugin's skills; the action pins are resolved again, the examples are changed for research repositories (uv, R, Julia), and a scripted workflow audit is added.
+Neither the name of the University of Washington, the eScience Institute or the Scientific Software Engineering Center nor the names of its contributors are used to endorse or promote Biorouter.
+
+------------------------------------------------------------
+BSD-3-Clause licence (applies to: research-ci)
+------------------------------------------------------------
+
+BSD 3-Clause License
+
+Copyright (c) 2026 University of Washington, eScience Institute, Scientific Software Engineering Center
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+========================================================================
+Ideas only (no text, code or file taken, so no licence text is carried):
+
+- anthropics/claude-code at commit 2287e8ceed6e46623a5b913308515db683e25fbe (Copyright Anthropic PBC, all rights reserved): the design ideas behind research-ci/references/agent-jobs-in-ci.md and the egress and sandbox-definition rules of research-containers/references/container-security.md, written in original wording.
+- HKUDS/AI-Researcher at commit 6183315df2d475fbfd123ea7a0756cc54a632d57 (no licence file in the repository): the failures of its container sandbox, written as counter-examples in research-containers/references/failure-checklist.md and container-security.md in original wording.

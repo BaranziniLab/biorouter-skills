@@ -31,7 +31,7 @@ Constructive response:
 3. Explain the alignment problem.
 4. Request a bounded remedy: narrow wording, add uncertainty, clarify exploratory status, provide the prespecified analysis, or justify the inference.
 
-Use `scripts/validate_claim_evidence.py` for a local identifier-based matrix. Its report never echoes claim text.
+Record the claims in a claims ledger and check it with `claim-evidence-integrity` (`claims_ledger.py`), as `SKILL.md` step 4 describes. The ledger report never echoes claim text, and the alignment problem goes in its `note` column.
 
 ## Study question, design, and units
 
@@ -238,7 +238,7 @@ Check:
 - Self-citation requests are necessary, specific, and not coercive
 - Citation identifiers and reference entries are internally consistent
 
-The local `scripts/audit_citations.py` checks Pandoc-style keys such as `[@ref-id]` against a CSV. It does not verify source existence or support and must not be described as doing so.
+The reference verifier of `claim-evidence-integrity` (`verify_refs.py`) parses a reference list locally by default. A local run checks syntax and duplicates only; it does not verify that a source exists or supports a claim, and must not be described as doing so.
 
 ## Writing actionable comments
 

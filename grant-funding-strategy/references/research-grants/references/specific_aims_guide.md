@@ -146,7 +146,7 @@ can be appropriate; many large aims can exceed feasible scope.
 **Relationships between aims**:
 - **Independent**: Failure of one aim doesn't doom the others
 - **Synergistic**: Aims build on each other or address complementary questions
-- **Progressive**: Aim 1 enables Aim 2, Aim 2 enables Aim 3 (be careful—creates risk)
+- **Progressive**: a later aim uses what an earlier one produces. This is a risk reviewers read as fragility: write each aim so it can start from preliminary data alone, and state the fallback if the earlier aim falls short
 
 #### Example Aim Structure:
 
@@ -158,7 +158,7 @@ can be appropriate; many large aims can exceed feasible scope.
 
 *Approach*: We will (1) validate candidate factors using neutralizing antibodies in co-culture assays, (2) measure activation of downstream signaling pathways (STAT3, PI3K/AKT, MAPK) in tumor cells, and (3) perform CRISPR screens in CAFs to identify factors required for resistance phenotype. We will use patient-derived CAFs and tumor cells to ensure clinical relevance.
 
-*Expected Outcomes*: We expect to identify 3-5 CAF-secreted factors sufficient and necessary for gemcitabine resistance, and define their signaling mechanisms. These will serve as therapeutic targets for Aims 2-3.
+*Expected Outcomes*: We expect to identify 3-5 CAF-secreted factors sufficient and necessary for gemcitabine resistance, and define their signaling mechanisms. These will refine, and do not gate, the targets tested in Aims 2 and 3, which start from the candidates in Table 1.
 
 ---
 
@@ -170,7 +170,7 @@ can be appropriate; many large aims can exceed feasible scope.
 
 *Approach*: We will (1) measure autophagy flux in tumor cells exposed to CAF factors using LC3 turnover assays and electron microscopy, (2) define signaling pathways using phosphoproteomic analysis and pharmacologic inhibitors, and (3) validate pathways using genetic knockdowns (shRNA/CRISPR) of key nodes. Studies will be performed in 2D and 3D co-culture systems.
 
-*Expected Outcomes*: We will define the signaling cascade from CAF factors to autophagy activation, identifying druggable nodes for combination therapy. Results will inform Aim 3 therapeutic strategies.
+*Expected Outcomes*: We will define the signaling cascade from CAF factors to autophagy activation, identifying druggable nodes for combination therapy. Results may refine the treatment arms in Aim 3, which does not wait for them.
 
 ---
 
@@ -180,7 +180,7 @@ can be appropriate; many large aims can exceed feasible scope.
 
 *Working Hypothesis*: Dual inhibition of CAF signaling and autophagy will synergistically restore gemcitabine sensitivity in vivo.
 
-*Approach*: Using patient-derived xenograft (PDX) models and genetically engineered mouse models (GEMM) of PDAC, we will test combinations of (1) gemcitabine + CAF pathway inhibitors identified in Aim 1, (2) gemcitabine + autophagy inhibitors, and (3) triple combinations. We will assess tumor growth, survival, and mechanism (IHC, RNA-seq) in n=10-15 mice per group.
+*Approach*: Using patient-derived xenograft (PDX) models and genetically engineered mouse models (GEMM) of PDAC, we will test combinations of (1) gemcitabine + inhibitors of the candidate pathways already supported by the preliminary data (IL-6, CXCL12 and HGF signaling), (2) gemcitabine + autophagy inhibitors, and (3) triple combinations. If Aim 1 narrows the candidates, the arms are updated to match; if it does not, Aim 3 still tests the preliminary-data candidates, so no part of Aim 3 depends on Aim 1 finishing first. We will assess tumor growth, survival, and mechanism (IHC, RNA-seq) in n=10-15 mice per group.
 
 *Expected Outcomes*: We expect combination therapies will reduce tumor growth by ≥60% compared to gemcitabine alone, with synergistic effects. The most effective regimen will be advanced toward clinical translation through an investigator-initiated trial (we have IND-enabling resources available at our institution).
 
@@ -200,12 +200,12 @@ can be appropriate; many large aims can exceed feasible scope.
 **Writing tips**:
 - Be confident but not arrogant
 - Connect back to opening (full circle)
-- Emphasize transformative potential
+- State what changes if the work succeeds, at the size the evidence supports
 - Avoid over-promising
 
 **Examples**:
 
-"The proposed research is significant because it will define a novel mechanism of chemotherapy resistance in pancreatic cancer and identify new therapeutic targets to overcome this resistance. Results will provide mechanistic insights into CAF-tumor interactions that drive drug resistance, immediately applicable to clinical trial design. We expect findings will enable rational design of combination therapies that improve outcomes for PDAC patients, who currently have few effective treatment options. This work will establish new paradigms for targeting the tumor microenvironment in solid cancers."
+"The proposed research is significant because it will define a novel mechanism of chemotherapy resistance in pancreatic cancer and identify new therapeutic targets to overcome this resistance. Results will provide mechanistic insights into CAF-tumor interactions that drive drug resistance, immediately applicable to clinical trial design. We expect findings will enable rational design of combination therapies that improve outcomes for PDAC patients, who currently have few effective treatment options. This work will define one mechanism in pancreatic cancer that can then be tested in other solid tumors."
 
 ## Writing Principles
 
@@ -461,4 +461,4 @@ Communicate importance, innovation and feasibility without assuming a particular
 
 ---
 
-**Key Takeaway**: The perfect Specific Aims page tells a compelling story within the page limit—establishing a significant problem, presenting an innovative and feasible solution, showing preliminary evidence of success, and articulating transformative impact. Every sentence must earn its place.
+**Key Takeaway**: The perfect Specific Aims page tells a compelling story within the page limit—establishing a significant problem, presenting an innovative and feasible solution, showing preliminary evidence of success, and stating the impact at the size the evidence supports. Every sentence must earn its place.

@@ -1,13 +1,14 @@
 ---
 name: julia-review-implement
 description: "Implement a Julia review plan (API_REVIEW_PLAN.md and its siblings) chunk by chunk, with tests and deprecations, resuming from the plan's status after a break. Use after julia-review-api or when the user asks to carry out a review plan."
-license: Apache-2.0 AND MIT
+license: MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: "adapted"
+  version: "1.1.2"
+  origin: "third-party"
   upstream: "timholy/claude_config/skills/review-implement@225ce60094c1ecb823b3cb7abf2fd390185643ef"
-  upstream_licence: "MIT"
+  credit: "From claude_config by Tim Holy (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from timholy/claude_config (skills/review-implement, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents; maintenance edit of 2026-12-01 by the Baranzini Lab: the Julia session wording names the julia_eval or open-REPL fallback. See LICENSE-UPSTREAM. -->

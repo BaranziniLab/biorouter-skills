@@ -1,0 +1,43 @@
+research-meeting-notes 1.0.0: upstream notices
+
+Biorouter's own text and changes in this folder are licensed under the Apache License 2.0 (see the LICENSE file of BaranziniLab/biorouter-skills).
+
+Copyright 2026 Baranzini Lab, University of California, San Francisco
+
+The skill's `license` line is the SPDX expression of everything in this folder.
+
+Ideas and structure adapted from the upstream below, under its MIT licence:
+  SKILL.md
+  references/extraction-rules.md
+  references/meeting-types.md
+  references/output-templates.md
+Every file was written in new wording for Biorouter. A comparison of the four upstream SKILL.md files with this folder's files found no run of six or more words in common, so no upstream sentence is reproduced; the licence and copyright line are shipped in full anyway because the extraction categories, the begin and end markers around generated text, the series idea and the prep note come from the upstream. The HTML comment under SKILL.md's front matter is the notice that the text was changed.
+
+Files shipped unchanged from the Biorouter skill untrusted-content-reading, not from an upstream:
+  references/untrusted-content.md
+
+========================================================================
+research-meeting-notes includes ideas and structure from glebis/claude-skills (transcript-analyzer/SKILL.md, coaching-session-summarizer/SKILL.md, meeting-processor/SKILL.md and meeting-prep/SKILL.md, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
+Copyright (c) 2025-2026 Gleb Kalinin, licensed under MIT. Changes: rewritten as an instruction-only skill for research and work meetings. The scripts, the outside model call, the key and install steps, the bundled glossary, the fuzzy term merge, the automatic runs after a sync, the coaching and therapy modes, the sentiment and affect fields and the attendee research were not taken.
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

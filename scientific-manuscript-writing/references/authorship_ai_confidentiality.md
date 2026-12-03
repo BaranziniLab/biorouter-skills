@@ -45,6 +45,9 @@ and journal policy.
 
 ## AI-use disclosure
 
+See `ai-use-disclosure.md` for the session inventory, where each venue wants the statement and
+example wording; this section keeps the local validator rules.
+
 The January 2026 ICMJE Recommendations call for disclosure of the AI tool and purpose
 in the cover letter and appropriate manuscript section. Writing assistance belongs
 in acknowledgments; use for data collection, analysis, or figure generation belongs

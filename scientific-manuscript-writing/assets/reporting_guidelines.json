@@ -1,7 +1,35 @@
 {
+  "schema_version": "3.0",
   "as_of": "2026-10-01",
+  "reviewed_on": "2026-10-01",
+  "notice": "This catalog supports reporting-guideline selection only. Verify the official source, applicable extensions, and target venue policy. Checklist coverage is not a quality or merit score.",
   "guidelines": [
     {
+      "id": "consort-2025",
+      "aliases": [
+        "CONSORT-2025"
+      ],
+      "name": "CONSORT 2025",
+      "version": "2025",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "randomized_trial",
+        "pilot_randomized_trial"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "health",
+        "all"
+      ],
+      "main_item_count": 30,
+      "official_url": "https://www.consort-spirit.org/",
+      "notes": "Supersedes CONSORT 2010. Check design-specific extensions; CONSORT is not a quality assessment instrument.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -25,22 +53,38 @@
           "label": "Data sharing, funding, conflicts, and contributor information"
         }
       ],
-      "id": "consort-2025",
-      "name": "CONSORT 2025",
-      "official_url": "https://www.consort-spirit.org/",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S07",
         "SW-S08"
+      ]
+    },
+    {
+      "id": "consort-ai-2020",
+      "aliases": [
+        "CONSORT-AI-2020"
       ],
+      "name": "CONSORT-AI extension",
+      "version": "2020",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "extension",
+      "protocol": false,
       "study_designs": [
         "randomized_trial",
         "pilot_randomized_trial"
       ],
-      "version": "2025"
-    },
-    {
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [
+        "ai_intervention"
+      ],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": null,
+      "official_url": "https://www.equator-network.org/reporting-guidelines/consort-artificial-intelligence/",
+      "notes": "Use the 2020 extension alongside CONSORT 2025 for AI intervention trials. It was written against CONSORT 2010; map items by meaning, not inherited item numbers, and check current extension guidance.",
       "conditions": {
         "ai": true
       },
@@ -58,22 +102,37 @@
           "label": "Performance errors, failure cases, and subgroup behavior"
         }
       ],
-      "id": "consort-ai-2020",
-      "name": "CONSORT-AI extension",
-      "official_url": "https://www.equator-network.org/reporting-guidelines/consort-artificial-intelligence/",
-      "protocol": false,
-      "role": "extension",
       "source_ids": [
         "SW-S07",
         "SW-S31"
+      ]
+    },
+    {
+      "id": "spirit-2025",
+      "aliases": [
+        "SPIRIT-2025"
       ],
+      "name": "SPIRIT 2025",
+      "version": "2025",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": true,
       "study_designs": [
         "randomized_trial",
         "pilot_randomized_trial"
       ],
-      "version": "2020"
-    },
-    {
+      "report_kinds": [
+        "protocol"
+      ],
+      "required_features": [],
+      "domains": [
+        "health",
+        "all"
+      ],
+      "main_item_count": 34,
+      "official_url": "https://www.consort-spirit.org/",
+      "notes": "Supersedes SPIRIT 2013. Compare protocol, registry, statistical analysis plan, amendments, and final report for consistency.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -97,22 +156,38 @@
           "label": "Ethics, consent, confidentiality, dissemination, and access"
         }
       ],
-      "id": "spirit-2025",
-      "name": "SPIRIT 2025",
-      "official_url": "https://www.consort-spirit.org/",
-      "protocol": true,
-      "role": "primary",
       "source_ids": [
         "SW-S07",
         "SW-S09"
+      ]
+    },
+    {
+      "id": "spirit-ai-2020",
+      "aliases": [
+        "SPIRIT-AI-2020"
       ],
+      "name": "SPIRIT-AI extension",
+      "version": "2020",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "extension",
+      "protocol": true,
       "study_designs": [
         "randomized_trial",
         "pilot_randomized_trial"
       ],
-      "version": "2025"
-    },
-    {
+      "report_kinds": [
+        "protocol"
+      ],
+      "required_features": [
+        "ai_intervention"
+      ],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": null,
+      "official_url": "https://www.equator-network.org/reporting-guidelines/spirit-artificial-intelligence/",
+      "notes": "Use the 2020 AI-intervention extension alongside SPIRIT 2025. It was written against SPIRIT 2013; map items by meaning, not inherited item numbers, and check current extension guidance.",
       "conditions": {
         "ai": true
       },
@@ -130,22 +205,36 @@
           "label": "Error handling, performance monitoring, and safety"
         }
       ],
-      "id": "spirit-ai-2020",
-      "name": "SPIRIT-AI extension",
-      "official_url": "https://www.equator-network.org/reporting-guidelines/spirit-artificial-intelligence/",
-      "protocol": true,
-      "role": "extension",
       "source_ids": [
         "SW-S09",
         "SW-S32"
-      ],
-      "study_designs": [
-        "randomized_trial",
-        "pilot_randomized_trial"
-      ],
-      "version": "2020"
+      ]
     },
     {
+      "id": "prisma-2020",
+      "aliases": [
+        "PRISMA-2020"
+      ],
+      "name": "PRISMA 2020",
+      "version": "2020",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "systematic_review",
+        "meta_analysis"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "all"
+      ],
+      "main_item_count": 27,
+      "official_url": "https://www.prisma-statement.org/prisma-2020",
+      "notes": "Use the relevant extension for scoping, diagnostic, individual-participant-data, or other review types. PRISMA does not assess methodological quality.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -169,21 +258,41 @@
           "label": "Registration, protocol, amendments, support, conflicts, data, and code"
         }
       ],
-      "id": "prisma-2020",
-      "name": "PRISMA 2020",
-      "official_url": "https://www.prisma-statement.org/prisma-2020",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S10"
-      ],
-      "study_designs": [
-        "systematic_review",
-        "meta_analysis"
-      ],
-      "version": "2020"
+      ]
     },
     {
+      "id": "strobe-2007",
+      "aliases": [
+        "STROBE-2007"
+      ],
+      "name": "STROBE",
+      "version": "2007",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "cohort",
+        "case_control",
+        "cross_sectional",
+        "observational",
+        "observational_study",
+        "cohort_study",
+        "case_control_study",
+        "cross_sectional_study"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 22,
+      "official_url": "https://www.strobe-statement.org/checklists/",
+      "notes": "Select the design-specific checklist and applicable extensions such as RECORD, STREGA, or STROBE-MR.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -207,23 +316,34 @@
           "label": "Limitations, interpretation, generalizability, and funding"
         }
       ],
-      "id": "strobe-2007",
-      "name": "STROBE",
-      "official_url": "https://www.strobe-statement.org/checklists/",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S11"
-      ],
-      "study_designs": [
-        "cohort",
-        "case_control",
-        "cross_sectional",
-        "observational"
-      ],
-      "version": "2007"
+      ]
     },
     {
+      "id": "stard-2015",
+      "aliases": [
+        "STARD-2015"
+      ],
+      "name": "STARD 2015",
+      "version": "2015",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "diagnostic_accuracy"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 30,
+      "official_url": "https://resources.equator-network.org/reporting-guidelines/stard",
+      "notes": "For diagnostic accuracy studies. Use a separate risk-of-bias tool for design/conduct appraisal.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -243,20 +363,36 @@
           "label": "Participant flow, timing, adverse events, and applicability"
         }
       ],
-      "id": "stard-2015",
-      "name": "STARD 2015",
-      "official_url": "https://resources.equator-network.org/reporting-guidelines/stard",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S12"
+      ]
+    },
+    {
+      "id": "stard-ai-2025",
+      "aliases": [
+        "STARD-AI-2025"
       ],
+      "name": "STARD-AI",
+      "version": "2025",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "extension",
+      "protocol": false,
       "study_designs": [
         "diagnostic_accuracy"
       ],
-      "version": "2015"
-    },
-    {
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [
+        "ai_based"
+      ],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 40,
+      "official_url": "https://www.nature.com/articles/s41591-025-03953-8",
+      "notes": "Use for AI-centered diagnostic accuracy studies and alongside the applicable base and modality guidance.",
       "conditions": {
         "ai": true
       },
@@ -274,20 +410,36 @@
           "label": "Subgroups, fairness, failure cases, uncertainty, and generalizability"
         }
       ],
-      "id": "stard-ai-2025",
-      "name": "STARD-AI",
-      "official_url": "https://www.nature.com/articles/s41591-025-03953-8",
-      "protocol": false,
-      "role": "extension",
       "source_ids": [
         "SW-S13"
-      ],
-      "study_designs": [
-        "diagnostic_accuracy"
-      ],
-      "version": "2025"
+      ]
     },
     {
+      "id": "tripod-ai-2024",
+      "aliases": [
+        "TRIPOD-AI-2024"
+      ],
+      "name": "TRIPOD+AI",
+      "version": "2024",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "prediction_model",
+        "diagnostic_prediction_model",
+        "prognostic_prediction_model"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 27,
+      "official_url": "https://www.tripod-statement.org/",
+      "notes": "Replaces TRIPOD 2015 and applies to regression or machine-learning model development and performance evaluation.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -311,22 +463,39 @@
           "label": "Subgroups, fairness, interpretability, model access, data, and code"
         }
       ],
-      "id": "tripod-ai-2024",
-      "name": "TRIPOD+AI",
-      "official_url": "https://www.tripod-statement.org/",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S14"
+      ]
+    },
+    {
+      "id": "tripod-llm-2025",
+      "aliases": [
+        "TRIPOD-LLM-2025"
       ],
+      "name": "TRIPOD-LLM",
+      "version": "2025",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "extension",
+      "protocol": false,
       "study_designs": [
         "prediction_model",
         "diagnostic_prediction_model",
-        "prognostic_prediction_model"
+        "prognostic_prediction_model",
+        "llm_study"
       ],
-      "version": "2024"
-    },
-    {
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [
+        "large_language_model"
+      ],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 19,
+      "official_url": "https://www.tripod-statement.org/",
+      "notes": "For biomedical/healthcare studies developing, tuning, prompt engineering, or evaluating LLMs, including non-prediction tasks. Use TRIPOD+AI additionally when prediction-model reporting applies; consult the separate abstract checklist for abstracts.",
       "conditions": {
         "llm": true
       },
@@ -344,22 +513,34 @@
           "label": "Privacy, bias, safety, reproducibility, and access constraints"
         }
       ],
-      "id": "tripod-llm-2025",
-      "name": "TRIPOD-LLM",
-      "official_url": "https://www.tripod-statement.org/",
-      "protocol": false,
-      "role": "extension",
       "source_ids": [
         "SW-S14"
-      ],
-      "study_designs": [
-        "prediction_model",
-        "diagnostic_prediction_model",
-        "prognostic_prediction_model"
-      ],
-      "version": "2025"
+      ]
     },
     {
+      "id": "care-2013",
+      "aliases": [
+        "CARE-2013"
+      ],
+      "name": "CARE",
+      "version": "2013",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "case_report"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 13,
+      "official_url": "https://www.care-statement.org/checklist",
+      "notes": "Confirm informed consent and privacy requirements with the target venue and applicable law.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -379,20 +560,35 @@
           "label": "Context, strengths, limitations, and cautious take-away lessons"
         }
       ],
-      "id": "care-2013",
-      "name": "CARE",
-      "official_url": "https://www.care-statement.org/checklist",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S15"
-      ],
-      "study_designs": [
-        "case_report"
-      ],
-      "version": "2013"
+      ]
     },
     {
+      "id": "arrive-2.0-2020",
+      "aliases": [
+        "ARRIVE-2.0",
+        "arrive-2.0"
+      ],
+      "name": "ARRIVE 2.0",
+      "version": "2.0 (2020)",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "animal_in_vivo"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "all"
+      ],
+      "main_item_count": 21,
+      "official_url": "https://arriveguidelines.org/arrive-guidelines",
+      "notes": "Use Essential 10 and Recommended Set; reporting supports appraisal but does not by itself establish rigor.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -412,20 +608,35 @@
           "label": "Ethics, limitations, interpretation, protocol, data, and conflicts"
         }
       ],
-      "id": "arrive-2.0-2020",
-      "name": "ARRIVE 2.0",
-      "official_url": "https://arriveguidelines.org/arrive-guidelines",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S16"
-      ],
-      "study_designs": [
-        "animal_in_vivo"
-      ],
-      "version": "2.0 (2020)"
+      ]
     },
     {
+      "id": "squire-2.0-2015",
+      "aliases": [
+        "SQUIRE-2.0",
+        "squire-2.0"
+      ],
+      "name": "SQUIRE 2.0",
+      "version": "2.0 (2015)",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "quality_improvement"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 18,
+      "official_url": "https://www.squire-statement.org/index.cfm?fuseaction=page.viewPage&pageID=471&nodeID=1",
+      "notes": "For system-level work to improve healthcare; not every element is applicable to every manuscript.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -445,20 +656,35 @@
           "label": "Interpretation, limitations, sustainability, spread, and funding"
         }
       ],
-      "id": "squire-2.0-2015",
-      "name": "SQUIRE 2.0",
-      "official_url": "https://www.squire-statement.org/index.cfm?fuseaction=page.viewPage&pageID=471&nodeID=1",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S17"
-      ],
-      "study_designs": [
-        "quality_improvement"
-      ],
-      "version": "2.0 (2015)"
+      ]
     },
     {
+      "id": "cheers-2022",
+      "aliases": [
+        "CHEERS-2022"
+      ],
+      "name": "CHEERS 2022",
+      "version": "2022",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "health_economic_evaluation",
+        "economic_evaluation"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 28,
+      "official_url": "https://www.ispor.org/heor-resources/good-practices/article/consolidated-health-economic-evaluation-reporting-standards-2022-cheers-2022-statement-updated-reporting-guidance-for-health-economic-evaluations",
+      "notes": "For economic evaluations of health interventions; use the explanation and elaboration.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -478,20 +704,35 @@
           "label": "Stakeholder engagement, results, limitations, funding, and conflicts"
         }
       ],
-      "id": "cheers-2022",
-      "name": "CHEERS 2022",
-      "official_url": "https://www.ispor.org/heor-resources/good-practices/article/consolidated-health-economic-evaluation-reporting-standards-2022-cheers-2022-statement-updated-reporting-guidance-for-health-economic-evaluations",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S18"
-      ],
-      "study_designs": [
-        "health_economic_evaluation"
-      ],
-      "version": "2022"
+      ]
     },
     {
+      "id": "srqr-2014",
+      "aliases": [
+        "SRQR-2014"
+      ],
+      "name": "SRQR",
+      "version": "2014",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "qualitative",
+        "qualitative_study"
+      ],
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 21,
+      "official_url": "https://www.equator-network.org/reporting-guidelines/srqr/",
+      "notes": "Broad qualitative reporting standard; choose COREQ when interviews or focus groups are the primary methods.",
       "conditions": {},
       "coverage_topics": [
         {
@@ -511,19 +752,241 @@
           "label": "Limitations, implications, conflicts, and funding"
         }
       ],
-      "id": "srqr-2014",
-      "name": "SRQR",
-      "official_url": "https://www.equator-network.org/reporting-guidelines/srqr/",
-      "protocol": false,
-      "role": "primary",
       "source_ids": [
         "SW-S33"
+      ]
+    },
+    {
+      "id": "coreq-2007",
+      "aliases": [
+        "COREQ-2007"
       ],
+      "name": "COREQ",
+      "version": "2007",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": false,
       "study_designs": [
-        "qualitative"
+        "qualitative_interview",
+        "qualitative_focus_group"
       ],
-      "version": "2014"
+      "report_kinds": [
+        "results"
+      ],
+      "required_features": [],
+      "domains": [
+        "health"
+      ],
+      "main_item_count": 32,
+      "official_url": "https://www.equator-network.org/reporting-guidelines/coreq/",
+      "notes": "For interviews and focus groups; consider SRQR for broader qualitative study designs.",
+      "conditions": {},
+      "coverage_topics": [],
+      "source_ids": []
+    },
+    {
+      "id": "prisma-p-2015",
+      "aliases": [
+        "PRISMA-P-2015"
+      ],
+      "name": "PRISMA-P",
+      "version": "2015",
+      "status": "current",
+      "category": "reporting_guideline",
+      "role": "primary",
+      "protocol": true,
+      "study_designs": [
+        "systematic_review"
+      ],
+      "report_kinds": [
+        "protocol"
+      ],
+      "required_features": [],
+      "domains": [
+        "all"
+      ],
+      "main_item_count": null,
+      "official_url": "https://www.equator-network.org/reporting-guidelines/prisma-protocols/",
+      "notes": "Use for systematic review protocols rather than completed review reports.",
+      "conditions": {},
+      "coverage_topics": [],
+      "source_ids": []
+    },
+    {
+      "id": "miame-2001",
+      "aliases": [
+        "MIAME-2001"
+      ],
+      "name": "MIAME",
+      "version": "2001 content standard; repository guidance current",
+      "status": "legacy_current_qualified",
+      "category": "domain_metadata_standard",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "microarray"
+      ],
+      "report_kinds": [
+        "results",
+        "data_release"
+      ],
+      "required_features": [],
+      "domains": [
+        "functional_genomics"
+      ],
+      "main_item_count": null,
+      "official_url": "https://www.ncbi.nlm.nih.gov/geo/info/MIAME.html",
+      "notes": "GEO guidance supports MIAME; verify current repository submission fields and required data content.",
+      "conditions": {},
+      "coverage_topics": [],
+      "source_ids": []
+    },
+    {
+      "id": "miape-current",
+      "aliases": [
+        "MIAPE-CURRENT"
+      ],
+      "name": "MIAPE",
+      "version": "modular released components",
+      "status": "legacy_current_qualified",
+      "category": "domain_metadata_standard",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "proteomics"
+      ],
+      "report_kinds": [
+        "results",
+        "data_release"
+      ],
+      "required_features": [],
+      "domains": [
+        "proteomics"
+      ],
+      "main_item_count": null,
+      "official_url": "https://www.psidev.info/miape",
+      "notes": "Select the current PSI component for the actual workflow; MIAPE is modular, not one universal checklist.",
+      "conditions": {},
+      "coverage_topics": [],
+      "source_ids": []
+    },
+    {
+      "id": "miappe-1.2",
+      "aliases": [
+        "MIAPPE-1.2"
+      ],
+      "name": "MIAPPE",
+      "version": "1.2 (October 2024)",
+      "status": "current",
+      "category": "domain_metadata_standard",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "plant_phenotyping"
+      ],
+      "report_kinds": [
+        "results",
+        "data_release"
+      ],
+      "required_features": [],
+      "domains": [
+        "plant_science"
+      ],
+      "main_item_count": null,
+      "official_url": "https://www.miappe.org/releases",
+      "notes": "Use version 1.2; version 2.0 was still under early development at the review date.",
+      "conditions": {},
+      "coverage_topics": [],
+      "source_ids": []
+    },
+    {
+      "id": "miflowcyt-1.0",
+      "aliases": [
+        "MIFlowCyt-1.0"
+      ],
+      "name": "MIFlowCyt",
+      "version": "1.0; ISAC recommendation current",
+      "status": "legacy_current_qualified",
+      "category": "domain_metadata_standard",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "flow_cytometry"
+      ],
+      "report_kinds": [
+        "results",
+        "data_release"
+      ],
+      "required_features": [],
+      "domains": [
+        "cytometry"
+      ],
+      "main_item_count": null,
+      "official_url": "https://isac-net.org/miflowcyt-2/",
+      "notes": "Retained as an active ISAC recommendation; also verify FCS, gating, and repository requirements.",
+      "conditions": {},
+      "coverage_topics": [],
+      "source_ids": []
+    },
+    {
+      "id": "minseqe-current",
+      "aliases": [
+        "MINSEQE-CURRENT"
+      ],
+      "name": "MINSEQE",
+      "version": "repository guidance current",
+      "status": "legacy_current_qualified",
+      "category": "domain_metadata_standard",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "high_throughput_sequencing"
+      ],
+      "report_kinds": [
+        "results",
+        "data_release"
+      ],
+      "required_features": [],
+      "domains": [
+        "functional_genomics"
+      ],
+      "main_item_count": null,
+      "official_url": "https://www.ncbi.nlm.nih.gov/geo/info/MIAME.html",
+      "notes": "GEO guidance supports MINSEQE for high-throughput functional genomics experiments; verify platform-specific repository requirements.",
+      "conditions": {},
+      "coverage_topics": [],
+      "source_ids": []
+    },
+    {
+      "id": "mixs-current",
+      "aliases": [
+        "MIxS-CURRENT"
+      ],
+      "name": "MIxS",
+      "version": "current GSC release",
+      "status": "current",
+      "category": "domain_metadata_standard",
+      "role": "primary",
+      "protocol": false,
+      "study_designs": [
+        "genome_sequence",
+        "metagenome_sequence"
+      ],
+      "report_kinds": [
+        "results",
+        "data_release"
+      ],
+      "required_features": [],
+      "domains": [
+        "genomics"
+      ],
+      "main_item_count": null,
+      "official_url": "https://www.gensc.org/pages/standards-intro.html",
+      "notes": "Use MIxS as the current umbrella; MIGS and MIMS are legacy checklists within the MIxS framework.",
+      "conditions": {},
+      "coverage_topics": [],
+      "source_ids": []
     }
-  ],
-  "schema_version": "1.0"
+  ]
 }

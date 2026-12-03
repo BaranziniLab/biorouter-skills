@@ -1,0 +1,21 @@
+// Dev container for a locked Python analysis. Written for Biorouter.
+// The data mount is an example path: point it at the real data folder and keep it read-only.
+// Image resolved 2026-12-02; re-resolve the digest before use.
+{
+  "name": "analysis",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12@sha256:4c12f5b63120240d923320ddc16fb8a386d4a5e35236f3d0b6e5c2c170355041",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "postCreateCommand": "pip install --no-cache-dir uv==0.13.9 && uv sync --locked",
+  "mounts": [
+    "source=${localWorkspaceFolder}/../data,target=/data,type=bind,readonly"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": { "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python" }
+    }
+  }
+}

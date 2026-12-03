@@ -46,33 +46,34 @@ required-statement status. It does not read files named inside the manifest.
 ```bash
 python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" select --study-design systematic_review
 python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" check reporting_coverage.json
+python3 -I "$SKILL_DIR/scripts/select_reporting_guidelines.py" profile study_profile.json --coverage item_coverage.csv
 ```
 
-Selection and coverage are non-scoring. Open the official guideline after selection.
+`profile` takes the study-profile JSON and item-level CSV that `manuscript-peer-review` uses. Selection and coverage are non-scoring. Open the official guideline after selection.
 
 ## Claim and citation audit
 
+Claim and reference checks are the `claim-evidence-integrity` skill's scripts (`CEI_DIR` is its
+installed folder). This skill only ties the markers in the text to them:
+
 ```bash
-python3 -I "$SKILL_DIR/scripts/audit_claims.py" manuscript.md claims.csv source_manifest.json
+python3 -I "$CEI_DIR/scripts/verify_refs.py" refs.bib --project-root .
+python3 -I "$CEI_DIR/scripts/claims_ledger.py" claims_ledger.tsv --audit qc/reference_audit.json --project-root .
+python3 -I "$SKILL_DIR/scripts/lint_manuscript.py" manuscript.md --ledger claims_ledger.tsv --sources source_manifest.json
 ```
 
-Required CSV headers:
-
-```text
-claim_id,section,claim_kind,claim_text_sha256,evidence_ids,verification_status,uncertainty,analysis_intent
-```
-
-Separate multiple evidence IDs with semicolons in CSV. Use inline Markdown markers:
+Ledger columns are in `$CEI_DIR/references/claims-ledger.md`; `assets/claims_ledger_template.tsv`
+holds the header. Use inline Markdown markers, one claim per physical line:
 
 ```text
 [claim:C001] [evidence:E001,E002]
 ```
 
-Use exactly one claim per physical line. The audit checks the SHA-256 digest against
-that line after removing `[claim:...]`, `[evidence:...]`, and `[@E...]` markers
-and collapsing whitespace.
-It also validates source-manifest verification metadata and flags numeric content
-without a claim marker. See `evidence_workflow.md` for normalization and limits.
+A claim with two sources has two ledger rows, `C001` and `C001b`; the line must carry both
+evidence IDs. `lint_manuscript.py --ledger` flags unknown claim markers, missing evidence markers,
+missing or mismatched claim text digests, and numeric lines with no claim marker.
+`--sources` flags unknown or unverified evidence IDs. See `evidence_workflow.md` for the
+local digest and reverification procedure.
 
 ## Numeric and methods-results consistency
 
@@ -86,13 +87,8 @@ mappings, and confirmatory or exploratory status.
 
 ## Reference identifiers and duplicates
 
-```bash
-python3 -I "$SKILL_DIR/scripts/check_references.py" source_manifest.json
-```
-
-The command checks local syntax and duplicates for DOI, PMID, PMCID, ISBN, URL, and
-normalized title. It never resolves an identifier; a human must compare each value with
-the opened source.
+Use `verify_refs.py` from `claim-evidence-integrity` on `refs.bib`. It parses locally by default and
+sends nothing; a human must compare each identifier with the opened source.
 
 ## Authorship and disclosure
 

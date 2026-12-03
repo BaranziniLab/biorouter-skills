@@ -1,13 +1,14 @@
 ---
 name: julia-freshen-aqua
 description: "Add Aqua.jl quality checks to a Julia package's tests and fix what they report (ambiguities, unbound type parameters, stale dependencies, piracy, compat bounds). Use when freshening a package or when the user asks for Aqua."
-license: Apache-2.0 AND MIT
+license: MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: "adapted"
+  version: "1.1.2"
+  origin: "third-party"
   upstream: "timholy/claude_config/skills/freshen-aqua@225ce60094c1ecb823b3cb7abf2fd390185643ef"
-  upstream_licence: "MIT"
+  credit: "From claude_config by Tim Holy (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from timholy/claude_config (skills/freshen-aqua, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->

@@ -4,7 +4,7 @@ description: "Create a release checklist and GitHub issue for an R package from 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "posit-dev/skills/open-source/create-release-checklist@951959403f4ecc9d0274adf35538fc67153b6f31"
   upstream_version: "1.0"

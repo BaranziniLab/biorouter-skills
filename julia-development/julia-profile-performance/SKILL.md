@@ -1,13 +1,14 @@
 ---
 name: julia-profile-performance
 description: "Profile Julia code to find performance bottlenecks — CPU hot spots, runtime dispatch, GC pressure, allocations, and type instabilities — using a fully headless (no-GUI) workflow. Use whenever the user asks why Julia code is slow, wants it faster, mentions allocations or type instability, or asks to profile or benchmark something, even if they do not say \"profile\". Experience has shown that agents frequently make mistakes that are avoided by the techniques in this skill."
-license: Apache-2.0 AND MIT
+license: MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
-  origin: "adapted"
+  version: "1.1.2"
+  origin: "third-party"
   upstream: "timholy/claude_config/skills/profile-performance@225ce60094c1ecb823b3cb7abf2fd390185643ef"
-  upstream_licence: "MIT"
+  credit: "From claude_config by Tim Holy (MIT), packaged for Biorouter by the Baranzini Lab."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from timholy/claude_config (skills/profile-performance, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->

@@ -40,7 +40,7 @@ Label projections and unknowns rather than polishing them into apparent facts.
 2. **Problem**: Establish what's not known or not working
 3. **Solution**: Present your innovative approach
 4. **Evidence**: Support with preliminary data
-5. **Impact**: Show transformative potential
+5. **Impact**: Show what changes if the work succeeds, at the size the evidence supports
 6. **Team**: Demonstrate capability to deliver
 
 **Language Choices**:

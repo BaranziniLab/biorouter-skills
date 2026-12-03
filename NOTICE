@@ -7,15 +7,15 @@ the license line of its SKILL.md files. Material written here is licensed under
 the Apache License, Version 2.0 (see LICENSE). Material adapted from upstream
 projects keeps its upstream licence; the archive of each such skill carries the
 upstream copyright line and licence text in its notice file.
-The notice files of interactive-dashboards and replication-package-audit gain
-the lines they still lack at their next release.
+The notice file of interactive-dashboards gains the lines it still lacks at its
+next release.
 
 This file is generated from catalog.json by scripts/render-readme.mjs.
 
 Upstream material
 =================
 
-scientific-research, scientific-artifacts, simulation-optimization, empirical-paper-submission-rr, autoskill-workflow-discovery, arbor-optimization, manuscript-peer-review, science-superpowers, scientific-problem-selection, independent-review-loop, ml-experiment-campaign, patent-drafting, mathematical-derivation-and-proof, latex-manuscript-workbench include material from wanshuiyin/Auto-claude-code-research-in-sleep (14 folders across the items named here, commit da5ccc2a6bdf560631c0236c4902797a5a30c37a),
+scientific-research, claim-evidence-integrity, scientific-artifacts, simulation-optimization, grant-funding-strategy, empirical-paper-submission-rr, autoskill-workflow-discovery, arbor-optimization, manuscript-peer-review, science-superpowers, scientific-problem-selection, independent-review-loop, ml-experiment-campaign, patent-drafting, mathematical-derivation-and-proof, latex-manuscript-workbench include material from wanshuiyin/Auto-claude-code-research-in-sleep (17 folders across the items named here, commit da5ccc2a6bdf560631c0236c4902797a5a30c37a),
 Copyright (c) 2026 wanshuiyin, licensed under MIT.
 Credited to wanshuiyin and wanshuiyin (ARIS), with Yang Ruofeng, Dennis-Huangm, LukeLin, 3mom3, SyntaxSmith, JingxuanKang, Ruofeng Yang, Dengzhe Hou, Gaoyuan, allenjin123, thejesh23, heroarmor, Jianyang Zhang, Yuchen Fan, kiren, cjy4979, Maoli, Alex, ypd, Jeremy-xuan.
 Cite: wanshuiyin. Auto-claude-code-research-in-sleep (ARIS). https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
@@ -33,13 +33,14 @@ Credited to Orchestra Research and the AI Research Skills contributors, with zec
 Cite: Orchestra Research. AI Research Skills Library, version 1.4.0 (2025).
 Cite: Orchestra Research. AI Research Skills Library, version 1.4.0 (2025). https://github.com/orchestra-research/AI-research-SKILLs
 
-scientific-research, scientific-artifacts, statistical-modeling-bayes, autoskill-workflow-discovery, anti-ai-writing, superpowers, r-package-development, scientific-problem-selection, scientific-prose-review, scientific-python-development, ml-experiment-campaign, pdf-pii-redaction, remote-compute-runs, repo-sensitive-data-hygiene include material from glebis/claude-skills (14 folders across the items named here, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
+scientific-research, claim-evidence-integrity, scientific-artifacts, statistical-modeling-bayes, systematic-review-prisma, autoskill-workflow-discovery, anti-ai-writing, superpowers, manuscript-peer-review, r-package-development, scientific-problem-selection, scientific-prose-review, scientific-python-development, ml-experiment-campaign, pdf-pii-redaction, remote-compute-runs, repo-sensitive-data-hygiene, research-meeting-notes include material from glebis/claude-skills (18 folders across the items named here, commit 6ad40256007c8085389440616fb3bfdc63cdbe61),
 Copyright (c) 2025-2026 Gleb Kalinin, licensed under MIT.
 Credited to Gleb Kalinin.
 
-empirical-research-router, causal-identification-gates, econometrics-toolkit, causal-heterogeneity-policy-learning, science-superpowers, robustness-and-sensitivity-analysis, mathematical-derivation-and-proof include material from James-Traina/compound-science (7 folders across the items named here, commit 1ddb81fffbd95656322eed3577bee2080135d1af),
+empirical-research-router, causal-identification-gates, replication-package-audit, econometrics-toolkit, causal-heterogeneity-policy-learning, science-superpowers, robustness-and-sensitivity-analysis, mathematical-derivation-and-proof include material from James-Traina/compound-science (8 folders across the items named here, commit 1ddb81fffbd95656322eed3577bee2080135d1af),
 Copyright (c) 2026 James Traina, licensed under MIT.
-Credited to James Traina.
+Credited to James Traina and James-Traina.
+Cite: James Traina. compound-science. https://github.com/James-Traina/compound-science
 
 empirical-research-router, causal-identification-gates include material from pedrohcgs/claude-code-my-workflow (.claude/skills/interview-me/SKILL.md, .claude, commit fe7077463c06e6d1572bb6c13d1b00525a4ff28e),
 Copyright (c) 2026 Pedro H. C. Sant'Anna, licensed under MIT.
@@ -50,9 +51,9 @@ causal-identification-gates includes material from RobsonTigre/everyday-causal-s
 Copyright (c) 2026 Robson Tigre, licensed under MIT.
 Credited to Robson Tigre.
 
-causal-identification-gates, science-superpowers include material from hsantanna88/clo-author (.claude/agents/strategist-critic.md, .claude/skills/strategize, .claude/skills/review/templates/causal-audit-4-phases.md, .claude/skills/strategize/SKILL.md, commit 142c9f7d5e7199cd099039aa3c91732bafad8945),
+causal-identification-gates, manuscript-peer-review, science-superpowers include material from hsantanna88/clo-author (.claude/agents/strategist-critic.md, .claude/skills/strategize, .claude/skills/review/templates/causal-audit-4-phases.md, .claude/agents/methods-referee.md, .claude/agents/domain-referee.md, .claude/skills/strategize/SKILL.md, commit 142c9f7d5e7199cd099039aa3c91732bafad8945),
 Copyright (c) 2026 Hugo Sant'Anna, licensed under MIT.
-Credited to Hugo Sant'Anna, with Pedro H. C. Sant'Anna.
+Credited to Hugo Sant'Anna and Hugo Sant'Anna and Pedro H. C. Sant'Anna.
 
 causal-identification-gates, statistical-modeling-bayes include material from Learning-Bayesian-Statistics/baygent-skills (causal-inference/, bayesian-workflow, commit 18ab0de9b63b5bb03caa96146235e8f1534d45d4),
 Copyright (c) 2026 Learning Bayesian Statistics, licensed under MIT.
@@ -108,25 +109,59 @@ replication-package-audit includes material from ARRIVE 2.0 (DOI 10.1371/journal
 Credited to Percie du Sert N et al., with Hurst V, Ahluwalia A, Alam S, Avey MT, Baker M.
 Cite: Percie du Sert N, Hurst V, Ahluwalia A, Alam S, Avey MT, Baker M, et al. The ARRIVE guidelines 2.0: updated guidelines for reporting animal research. PLoS Biol 2020;18(7):e3000410. doi:10.1371/journal.pbio.3000410
 
+replication-package-audit, statistical-modeling-bayes, python-visualization include material from synthetic-sciences/openscience (backend/cli/skills/core/reproduce/SKILL.md, backend/cli/skills/core/statistical-conventions, backend/cli/skills/core/figures/SKILL.md, backend/cli/skills/core/figures/references/comparison.md, backend/cli/skills/core/figures/assets/figstyle.py, commit fea7c5e8c5b710069a765cb07fbfea844440fb6b),
+Copyright 2026 InkVell Inc. (Synthetic Sciences), licensed under Apache-2.0.
+Credited to Synthetic Sciences (InkVell Inc.), with Ishaan Gangwani, ishaan1124.
+Cite: Synthetic Sciences. OpenScience. https://github.com/synthetic-sciences/openscience
+Its NOTICE file is reproduced in the notice file of each item named here.
+
+replication-package-audit, claim-evidence-integrity, statistical-modeling-bayes, experimental-design, science-superpowers, human-subjects-research-protocols, independent-review-loop, robustness-and-sensitivity-analysis, plain-language-science-communication, mathematical-derivation-and-proof, research-data-cleaning, health-equity-analysis, lab-protocol-sop-writing, data-management-sharing-plan, paper-reading-and-appraisal include material from K-Dense-AI/k-dense-byok (7 folders across the items named here, commit 6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0),
+Copyright (c) 2026 K-Dense, licensed under MIT.
+Credited to K-Dense, with Aubrey M. Brueckner, Darshil Patel, Yuhuan He, Timothy Kassis.
+Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074
+Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074.
+Cite: Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074. doi:10.48550/arXiv.2610.00074
+Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026).
+
+replication-package-audit, research-evaluation-venues include material from regisely/superpapers (skills/replication-driven-research/SKILL.md, skills/data-collection/SKILL.md, skills/journal-selection/SKILL.md, commit 805a9a7369d57f01b67732645175ad0b7a8a3f23),
+Copyright (c) 2025 Regis A. Ely, licensed under MIT.
+Credited to regisely and Regis A. Ely.
+Cite: Regis A. Ely. superpapers. https://github.com/regisely/superpapers
+
+replication-package-audit, empirical-paper-submission-rr include material from quarcs-lab/project20XXy (.claude/skills/review/references/audit-checklist.md, legacy/skills/freeze-check/SKILL.md, legacy/skills/bib-check/SKILL.md, legacy/skills/submission-prep/SKILL.md, commit aaf589d9736fc27b4cc55f3c6300edafaefd2de0),
+Copyright (c) 2026 Carlos Mendez, licensed under MIT.
+Credited to quarcs-lab and Carlos Mendez.
+Cite: Carlos Mendez. project20XXy. https://github.com/quarcs-lab/project20XXy
+
+replication-package-audit, econometrics-toolkit include material from dariia-m/my_claude_skills (paper_verification, event-studies, commit 4ad3aac694c8cce2e615f02b6f8c2eca07250f9f),
+Copyright (c) 2026 Dariia Mykhailyshyna, licensed under MIT.
+Credited to dariia-m and Dariia Mykhailyshyna.
+Cite: Dariia Mykhailyshyna. my_claude_skills. https://github.com/dariia-m/my_claude_skills
+
 claim-evidence-integrity includes material from anthropics/life-sciences (clinical-trial-forecast/prompts/verify_claim.md, clinical-trial-forecast/prompts/card_checker.md, clinical-trial-forecast/prompts/apply_ledger.md, commit b39023a486b5b8ae97a5aa4cc2913dd6d5a3951c),
 Copyright Anthropic, PBC, licensed under Apache-2.0.
 Credited to Anthropic, PBC, with Paul Yang.
 
-claim-evidence-integrity, scientific-machine-learning, skill-package-security-audit, cloud-account-hygiene include material from github/awesome-copilot (6 folders across the items named here, commit 93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf),
+claim-evidence-integrity, scientific-machine-learning, skill-package-security-audit, cloud-account-hygiene, evidence-argument-map include material from github/awesome-copilot (7 folders across the items named here, commit 93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf),
 Copyright GitHub, Inc. Licensed under MIT.
-Credited to GitHub, Inc., with Dan Velton, Guo Cheng, J Burton Lancaster, Shubham Jiyani, Imran Siddique, ELIAS TOM, eeee2345, Preyas Prakasan, Stephen Benjamin, Adrien Clerbois, anthonychu, rahulbats, Massimo Bonanni.
+Credited to GitHub, Inc., with Dan Velton, Guo Cheng, J Burton Lancaster, Shubham Jiyani, Imran Siddique, ELIAS TOM, eeee2345, Preyas Prakasan, Stephen Benjamin, Adrien Clerbois, anthonychu, rahulbats, Massimo Bonanni, Oleg Alshaev.
 
-claim-evidence-integrity, clinical-decision-support-review, pharmacometrics-pkpd, bench-assay-analysis include material from mims-harvard/ToolUniverse (4 folders across the items named here, commit 23168a559128900f743be48f4094e4b99596f672), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik).
+claim-evidence-integrity, clinical-decision-support-review, grant-funding-strategy, manuscript-peer-review, pharmacometrics-pkpd, bench-assay-analysis, researcher-profile-management include material from mims-harvard/ToolUniverse (7 folders across the items named here, commit 23168a559128900f743be48f4094e4b99596f672), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik) and Shanghua Gao and the ToolUniverse team.
 Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025)
+Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025).
 
-claim-evidence-integrity, autoskill-workflow-discovery, email-inbox-triage include material from NousResearch/hermes-agent (skills/research/grounded-citations/SKILL.md, skills/email/email-inbox-triage/SKILL.md, commit 9d88be04def04247afa3ce4561a0b18a10a669cf),
+claim-evidence-integrity, autoskill-workflow-discovery, email-inbox-triage, social-presence-manager include material from NousResearch/hermes-agent (skills/research/grounded-citations/SKILL.md, skills/email/email-inbox-triage/SKILL.md, skills/social-media/xurl/SKILL.md, commit 9d88be04def04247afa3ce4561a0b18a10a669cf),
 Copyright (c) 2025 Nous Research, licensed under MIT.
-Credited to Nous Research, with Teknium, Ben Barclay.
+Credited to Nous Research, with Teknium, Ben Barclay, Julien Talbot.
 
 claim-evidence-integrity, scientific-artifacts include material from anthropics/financial-services (plugins/partner-built/spglobal, plugins/vertical-plugins/financial-analysis/skills/ib-check-deck/SKILL.md, plugins/vertical-plugins/financial-analysis/skills/ib-check-deck/references/report-format.md, commit 3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f),
 Copyright Anthropic, PBC, licensed under Apache-2.0.
 Credited to Anthropic, PBC; Kensho Technologies, LLC; Stu Harvey and Anthropic, PBC, with Nicholas Lin, Vinitra Rangan.
+
+claim-evidence-integrity includes material from anthropics/claude-plugins-official (plugins/claude-for-manufacturing/shared/computed-figures.md, commit 0fbfda5a91f4adc311daca25acc99132f40f0b6e),
+Copyright Anthropic, PBC, licensed under Apache-2.0.
+Credited to Anthropic, PBC, with Alex Becker.
 
 empirical-benchmark-harness, code-review, skill-package-security-audit, hookify, mathematical-derivation-and-proof, research-data-cleaning include material from anthropics/claude-plugins-official (6 folders across the items named here, commit 0fbfda5a91f4adc311daca25acc99132f40f0b6e), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to Anthropic and Anthropic PBC, with Kenshiro Nakagawa, David Dworken, Mohamed Hegazy, Dickson Tsai, Noah Zweben, ecprice-ant, Ralph Furman, Tobin South, Alex Becker.
@@ -135,7 +170,7 @@ scientific-artifacts includes material from cathrynlavery/diagram-design (skills
 Copyright (c) 2025 Cathryn Lavery, licensed under MIT.
 Credited to Cathryn Lavery, with Aristide, ActArtech, wolf10drc, Matt Van Horn, Praveen Bishnoi, Daan Balm, Vitalii Filiuchkov, 0xDarkMatter, FakeRocket543, Guan, buildnwrite, Ngo Quoc Viet, Jacopo Vendramin, Rupam Pal, mysoniw, thang, YinShaokun, Yuvraj3905, CHACON MONDRAGON, Oscar Madera, HunterKK1424, Zachary Halberd, Hank-tha-Cowdog, manojp99, Manoj Prabhakar Paidiparthy, Jenil Ghevariya, Leo Camus, kape, Rosen Velikov, Avionic Harshit, jassonbla, Rufus Hsu, Inference_, Kumaresan-AI-Engineer, Thomas Chauchefoin, Rudy Mizrahi Celekli, AntonioIbarraOrtiz, ammann, O. Riastanjung, Rahul, Alex, Dipras, Wasif, berce, anhaoXie, Ngọc Nguyễn, Yalcinkaya, RRFZ, Gaurav Jadhav, Ethereal49, jolinin, Ion, Cr, Tufail Akram, Dhilip Subramanian, takutosan.
 
-scientific-artifacts, scientific-data-engineering, statistical-modeling-bayes, scientific-machine-learning, geospatial-science, neurophysiology-analysis, quantum-scientific-computing, materials-informatics, biomedical-imaging-pathology, citation-library-management, laboratory-automation-planning, systematic-review-prisma, simulation-optimization, physical-science-computing, clinical-decision-support-review, grant-funding-strategy, regulatory-quality-systems, gpu-compute-optimization, research-evaluation-venues, database-access, exploratory-data-analysis, figure-qa, manuscript-peer-review, microscopy-image-analysis, python-visualization, scientific-manuscript-writing include material from K-Dense-AI/scientific-agent-skills (45 folders across the items named here, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
+scientific-artifacts, scientific-data-engineering, statistical-modeling-bayes, scientific-machine-learning, geospatial-science, neurophysiology-analysis, quantum-scientific-computing, materials-informatics, biomedical-imaging-pathology, citation-library-management, laboratory-automation-planning, systematic-review-prisma, simulation-optimization, physical-science-computing, clinical-decision-support-review, grant-funding-strategy, regulatory-quality-systems, gpu-compute-optimization, research-evaluation-venues, database-access, exploratory-data-analysis, figure-qa, manuscript-peer-review, microscopy-image-analysis, python-visualization, scientific-manuscript-writing include material from K-Dense-AI/scientific-agent-skills (46 folders across the items named here, commit ec59a29a03d5c40f73ab40878df04860bc00e876),
 Copyright (c) 2025 K-Dense Inc. Licensed under MIT.
 Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Dylan Pulver, Dr. Umair Rabbani, Robert, Andrey Fedorov, Tai An, backtrue.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
@@ -184,11 +219,6 @@ The names of the copyright holders and contributors are not used to endorse or p
 statistical-modeling-bayes includes material from ab604/claude-code-r-skills (.claude/skills/r-bayes, commit 529de4fcfe68fcc7c30cc56388bb625e8ddf37f0), licensed under MIT; its licence names no copyright holder.
 Credited to ab604.
 
-statistical-modeling-bayes, python-visualization include material from synthetic-sciences/openscience (backend/cli/skills/core/statistical-conventions, backend/cli/skills/core/figures/SKILL.md, backend/cli/skills/core/figures/references/comparison.md, backend/cli/skills/core/figures/assets/figstyle.py, commit fea7c5e8c5b710069a765cb07fbfea844440fb6b),
-Copyright 2026 InkVell Inc. (Synthetic Sciences), licensed under Apache-2.0.
-Credited to Synthetic Sciences (InkVell Inc.), with Ishaan Gangwani, ishaan1124.
-Its NOTICE file is reproduced in the notice file of each item named here.
-
 statistical-modeling-bayes includes material from statsclaw/statsclaw (skills/simulation-study/SKILL.md, commit 3de2edfdb763a6549701d04ed7f97c1df0ea8822),
 Copyright (c) 2026 Tianzhu Qin and Yiqing Xu, licensed under MIT.
 Credited to Tianzhu Qin and Yiqing Xu.
@@ -197,14 +227,6 @@ Cite: Tianzhu Qin and Yiqing Xu. StatsClaw: An AI-Collaborative Workflow for Sta
 statistical-modeling-bayes, mathematical-derivation-and-proof include material from Data-Wise/claude-plugins (statistical-research/skills/implementation/simulation-architect/SKILL.md, statistical-research/skills/research/method-transfer-engine, statistical-research/skills/mathematical/asymptotic-theory, commit f0c8935b994f0ee2cb7be385a838d17b28a55337),
 Copyright (c) 2025 Data-Wise, licensed under MIT.
 Credited to Data-Wise, with Davood Tofighi.
-
-statistical-modeling-bayes, experimental-design, science-superpowers, human-subjects-research-protocols, independent-review-loop, robustness-and-sensitivity-analysis, plain-language-science-communication, mathematical-derivation-and-proof, research-data-cleaning, health-equity-analysis, lab-protocol-sop-writing include material from K-Dense-AI/k-dense-byok (6 folders across the items named here, commit 6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0),
-Copyright (c) 2026 K-Dense, licensed under MIT.
-Credited to K-Dense, with Aubrey M. Brueckner, Darshil Patel, Yuhuan He, Timothy Kassis.
-Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074.
-Cite: Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074. doi:10.48550/arXiv.2610.00074
-Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026).
-Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074
 
 neurophysiology-analysis, neuropsychological-assessment, neuroimaging-analysis include material from NeuroAIHub/awesome_cognitive_and_neuroscience_skills (skills/spikeinterface-skill/references/curation, skills/neural-population-analysis-guide, skills/neuropsych-battery-selector, skills, commit 7034c3549c9a9b2efd22839ed60f27986a8842f2),
 Copyright (c) 2026 Awesome Cognitive Science Skills Contributors, licensed under MIT.
@@ -218,15 +240,11 @@ econometrics-toolkit includes material from py-econometrics/pyfixest (pyfixest/s
 Copyright (c) 2022 pyfixest authors, licensed under MIT.
 Credited to py-econometrics (The PyFixest Authors), with Alexander Fischer.
 
-econometrics-toolkit includes material from dariia-m/my_claude_skills (event-studies, commit 4ad3aac694c8cce2e615f02b6f8c2eca07250f9f),
-Copyright (c) 2026 Dariia Mykhailyshyna, licensed under MIT.
-Credited to Dariia Mykhailyshyna.
-
 econometrics-toolkit includes material from pymc-labs/CausalPy (causalpy/skills, commit 70104ad6747d988cea053e03abaea9db448f120b), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to PyMC Labs, with Benjamin T. Vincent, Carlos Trujillo.
 Cite: PyMC Labs. CausalPy: Causal inference for quasi-experiments in Python (2026).
 
-econometrics-toolkit, empirical-paper-submission-rr, manuscript-peer-review include material from brycewang-stanford/AER-Skills (skills/aer-tables-figures, skills/aer-statspai, skills/aer-robustness, skills/aer-submission/SKILL.md, skills/aer-submission/references/final-audit-checklist.md, skills/aer-rebuttal, commit 85eae99fe5935c79c209f597a56c88899082a090),
+econometrics-toolkit, empirical-paper-submission-rr, manuscript-peer-review include material from brycewang-stanford/AER-Skills (4 folders across the items named here, commit 85eae99fe5935c79c209f597a56c88899082a090),
 Copyright (c) 2026 Bryce Wang, licensed under MIT.
 Credited to Bryce Wang.
 Cite: Bryce Wang. AER-Skills: an identification-first agent skill stack for top-5 economics manuscripts (v1.5.0, 2026).
@@ -240,19 +258,33 @@ systematic-review-prisma includes material from choxos/BiostatAgent (plugins/r-t
 Copyright (c) 2026 Ahmad Sofi-Mahmudi, licensed under MIT.
 Credited to Ahmad Sofi-Mahmudi.
 
-physical-science-computing, arbor-optimization, molecular-dynamics, clinical-ai-modeling, differential-expression, experimental-design, metabolomics, microscopy-image-analysis, scientific-problem-selection, pharmacometrics-pkpd, mechanistic-dynamic-modeling include material from K-Dense-AI/scientific-agent-skills (14 folders across the items named here, commit c21d13b3cc2894680229ba9959a53281acb9200e),
+systematic-review-prisma includes material from pinjun99/systematic-review-skills (SKILL.md and references/contracts.md of the coordinator, the title-abstract and full-text screening, synthesis-planning, reporting-package and independent-quality-control skills, and shared/prisma_flow.py (flow identities only), commit e7587d3a0fde50046f7ab509c446fee951ea2804),
+Copyright 2026 Ooi Pin Jun, licensed under Apache-2.0.
+Credited to Ooi Pin Jun (pinjun99), with Oikantik Basu.
+Its NOTICE file is reproduced in the notice file of each item named here.
+
+systematic-review-prisma includes material from kthorn/research-superpower (skills/research/building-screening-rubrics/SKILL.md, commit 2affbfea08b584465207680b906e208de52c4669),
+Copyright (c) 2025 Research Superpowers Contributors, licensed under MIT.
+Credited to Kurt Thorn (kthorn).
+
+systematic-review-prisma, research-evaluation-venues, qualitative-thematic-analysis, psychometrics-sem-measurement, social-science-text-as-data, bibliometric-science-mapping, data-management-sharing-plan include material from wentorai/research-plugins (7 folders across the items named here, commit bf44b3cd617fa94c8a1b254c5d1987142ca3d631),
+Copyright (c) 2026 Wentor AI, licensed under MIT.
+Credited to Wentor AI (wentorai) and Wentor AI, with SylvanL.
+
+physical-science-computing, arbor-optimization, molecular-dynamics, clinical-ai-modeling, differential-expression, experimental-design, metabolomics, microscopy-image-analysis, scientific-problem-selection, pharmacometrics-pkpd, mechanistic-dynamic-modeling, paper-reading-and-appraisal include material from K-Dense-AI/scientific-agent-skills (15 folders across the items named here, commit c21d13b3cc2894680229ba9959a53281acb9200e),
 Copyright (c) 2025 K-Dense Inc. Licensed under MIT.
-Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Kuan-lin Huang.
+Credited to K-Dense Inc. and K-Dense Inc., Timothy Kassis, with Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Kuan-lin Huang.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
+Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026).
 
-research-evaluation-venues, qualitative-thematic-analysis, psychometrics-sem-measurement, social-science-text-as-data, bibliometric-science-mapping include material from wentorai/research-plugins (5 folders across the items named here, commit bf44b3cd617fa94c8a1b254c5d1987142ca3d631),
-Copyright (c) 2026 Wentor AI, licensed under MIT.
-Credited to Wentor AI, with SylvanL.
+grant-funding-strategy, exploratory-data-analysis, research-data-cleaning, email-inbox-triage include material from anthropics/knowledge-work-plugins (4 folders across the items named here, commit 5e504ae11498f2b8daa30d86b7dab97b2ecd8092), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to Anthropic PBC, with Tobin South, Matt Piccolella, jsires.
 
-research-evaluation-venues includes material from regisely/superpapers (skills/journal-selection/SKILL.md, commit 805a9a7369d57f01b67732645175ad0b7a8a3f23),
-Copyright (c) 2025 Regis A. Ely, licensed under MIT.
-Credited to Regis A. Ely.
+grant-funding-strategy, anti-ai-writing include material from AIScientists-Dev/academic-humanizer (SKILL.md, SKILL.md (Layers 1 to 3 and 5, Process, Output), commit 94b88b23703bed7df507acae7d6d5876209a0cdf),
+Copyright (c) 2026 AIScientists-Dev, licensed under MIT.
+Credited to AIScientists-Dev.
+Cite: AIScientists-Dev. Academic text editor skill. https://github.com/AIScientists-Dev/academic-humanizer
 
 qualitative-thematic-analysis includes material from keemanxp/thematic-analysis-skill (thematic-analysis/SKILL.md, thematic-analysis/references, commit b4f30e32bdd5a802c0ee24999b2584b45af524b8),
 Copyright (c) 2026 Chuah Kee Man, licensed under MIT.
@@ -270,11 +302,6 @@ Cite: Maya Arazi. research-co-pilot, version 0.10.0. doi:10.5281/zenodo.20186491
 psychometrics-sem-measurement, research-data-cleaning include material from phdemotions/research-methods (.claude/skills/process-model, .claude/skills/data-validate, .claude/skills/data-clean, commit 08aa5c418f3e5f465a6b330679dbf7588033c5c2),
 Copyright (c) 2026 Josh Gonzales / Opus Vita, licensed under MIT.
 Credited to Josh Gonzales / Opus Vita.
-
-empirical-paper-submission-rr includes material from quarcs-lab/project20XXy (legacy/skills/submission-prep/SKILL.md, commit aaf589d9736fc27b4cc55f3c6300edafaefd2de0),
-Copyright (c) 2026 Carlos Mendez, licensed under MIT.
-Credited to Carlos Mendez.
-Cite: Carlos Mendez. project20XXy. https://github.com/quarcs-lab/project20XXy
 
 empirical-paper-submission-rr includes material from Boom5426/Nature-Paper-Skills (skills/core/submission-audit/SKILL.md, commit c5cfe029b0453f687e5d81a92c4c36fe720118d0),
 Copyright (c) 2026 Boom5426, licensed under MIT.
@@ -309,11 +336,6 @@ computational-fluid-dynamics includes material from K-Dense-AI/scientific-agent-
 Copyright (c) 2025 K-Dense Inc. Licensed under MIT. The skill's own licence is MIT and applies to the skill text only; the FluidSim library is published under CeCILL-2.1 and none of it is bundled.
 Credited to K-Dense Inc., with Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
-
-anti-ai-writing includes material from AIScientists-Dev/academic-humanizer (SKILL.md (Layers 1 to 3 and 5, Process, Output), commit 94b88b23703bed7df507acae7d6d5876209a0cdf),
-Copyright (c) 2026 AIScientists-Dev, licensed under MIT.
-Credited to AIScientists-Dev.
-Cite: AIScientists-Dev. Academic text editor skill. https://github.com/AIScientists-Dev/academic-humanizer
 
 ggplot-visualization, workflow-management, r-package-development include material from jsperger/llm-r-skills (skills/ggplot2, skills/targets-pipelines, skills/tidy-evaluation, skills/rlang-conditions, commit 7a10126fafd6d19b340da2661c7559b120264ffb),
 Copyright (c) 2026 John Sperger, licensed under MIT.
@@ -423,9 +445,6 @@ workflow-management includes material from anthropics/knowledge-work-plugins (bi
 Anthropic, PBC, licensed under Apache-2.0.
 Credited to Anthropic, PBC; Matt Piccolella.
 
-exploratory-data-analysis, research-data-cleaning, email-inbox-triage include material from anthropics/knowledge-work-plugins (data/skills/explore-data, data/skills/validate-data, small-business/skills/inbox-manager, sales/skills/inbox-sweep, commit 5e504ae11498f2b8daa30d86b7dab97b2ecd8092), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to Anthropic PBC, with Matt Piccolella, Tobin South, jsires.
-
 figure-qa includes material from neuromechanist/research-skills (plugins/figures/skills/figure-qa/references/figure-qa-procedure.md, plugins/figures/agents/figure-qa-scripts/check_raster.py, plugins/figures/agents/figure-qa-scripts/check_svg.py, plugins/figures/agents/figure-qa-scripts/check_plot_script.py, commit 1bbc8382711216a39cee05e6e096acbf6b1b6d65),
 Copyright (c) 2026, Seyed (Yahya) Shirazi, licensed under BSD-3-Clause.
 Credited to Seyed (Yahya) Shirazi.
@@ -436,17 +455,17 @@ figure-qa, python-visualization include material from Haojae/scipilot-figure-ski
 Copyright (c) 2026 Haojae, licensed under MIT.
 Credited to Haojae.
 
-figure-qa, manuscript-peer-review, scientific-manuscript-writing include material from yuan1z0825/nature-skills (skills/nature-statistics/references/figure-statistics.md, skills/nature-figure/references/qa-contract.md, skills/nature-figure/scripts/audit_pdf_text.py, skills/nature-response, skills/nature-shared/core, skills/nature-writing, skills/nature-figure/references/multipanel-evidence-architecture.md, skills/nature-figure/references/figure-contract.md, commit 96a89bc7ef78e3bece9a50bb9ad08ddea4dc0e1e), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to Yizhe Yuan and the nature-skills contributors and Yizhe Yuan and the Nature Skills contributors, with Xin-Rui Ma, Bin Hu, Xinrui Ma, zhou-1314, chen-junluo, hurry.
+figure-qa, manuscript-peer-review, scientific-manuscript-writing, data-management-sharing-plan, paper-reading-and-appraisal include material from yuan1z0825/nature-skills (6 folders across the items named here, commit 96a89bc7ef78e3bece9a50bb9ad08ddea4dc0e1e), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to Yizhe Yuan and the nature-skills contributors, Yizhe Yuan and the Nature Skills contributors and Yizhe Yuan and Nature Skills contributors, with Xin-Rui Ma, Bin Hu, Xinrui Ma, zhou-1314, chen-junluo, hurry, Aitensa, dalu0415, Alan Zero (Kstheme), Xinrui Ma (Travisma2233), Wang-auspicious.
 Cite: nature-skills, Yizhe Yuan and contributors, Apache-2.0. https://github.com/yuan1z0825/nature-skills (commit 96a89bc7).
 
 figure-qa includes material from oh-da/dataink (scripts/check_palette.py, commit 693df1e5eb8b9bc776b1421f756d113f17806b42),
 Copyright (c) 2026 Ohad Dahan, licensed under MIT.
 Credited to Ohad Dahan.
 
-figure-qa, scientific-manuscript-writing include material from ai4s-research/ai4s-skills (skills/experiment-suite/references/04a-figure-contract.md, skills/experiment-suite/references/04b-figure-qa.md, skills/experiment-suite/figure_examples/FIGURE_CONTRACT_TEMPLATE.md, skills/paper-writer/references/00-incremental-execution.md, skills/paper-writer/references/04-layout-discipline.md, skills/paper-writer/references/05-quality-gate.md, skills/paper-writer/references/06-experiment-provenance.md, commit 2519e8d11fd49429fb41d39c2f35b7d453814b11),
+figure-qa, scientific-manuscript-writing, research-integrity-forensics include material from ai4s-research/ai4s-skills (skills/experiment-suite/references/04a-figure-contract.md, skills/experiment-suite/references/04b-figure-qa.md, skills/experiment-suite/figure_examples/FIGURE_CONTRACT_TEMPLATE.md, skills/paper-writer/references/00-incremental-execution.md, skills/paper-writer/references/04-layout-discipline.md, skills/paper-writer/references/05-quality-gate.md, skills/paper-writer/references/06-experiment-provenance.md, skills/integrity-auditor/SKILL.md, skills/integrity-auditor/references/00-incremental-execution.md, skills/integrity-auditor/references/01-image-evidence.md, skills/integrity-auditor/references/04-evidence-grading.md, skills/integrity-auditor/references/05-quality-gate.md, skills/integrity-auditor/templates/audit_report.md, skills/integrity-auditor/forensics_tools/decimal_match.py, skills/integrity-auditor/forensics_tools/xlsx_aggregate_consistency.py, skills/integrity-auditor/forensics_tools/magnitude_consistency.py, skills/integrity-auditor/forensics_tools/panel_split.py, skills/integrity-auditor/forensics_tools/image_dup.py, skills/integrity-auditor/forensics_tools/image_dup_orb.py, skills/integrity-auditor/forensics_tools/channel_check.py, commit 2519e8d11fd49429fb41d39c2f35b7d453814b11),
 Copyright (c) 2026 ai4s-research, licensed under MIT.
-Credited to The AI4S Skills Contributors.
+Credited to The AI4S Skills Contributors, with ai-boost.
 Cite: The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455
 
 high-performance-r, interactive-dashboards include material from Broccolito/gptr (inst/gptr/skills/high-performance-r, inst/gptr/skills/shiny-bslib/SKILL.md, commit 0280d953ee426d277021902ebebd013848f7d092), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
@@ -473,11 +492,27 @@ julia-development includes material from timholy/claude_config (skills/review-de
 Copyright (c) 2026: Tim Holy. Licensed under MIT.
 Credited to Tim Holy.
 
+manuscript-peer-review includes material from dipakkrishnan/deep-review-skill (skills/deep-review/references/orchestrator_protocol.md, commit 3577f62652a0f6ad11cc6c4903b31b1eae24c47b), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to Dipak Krishnan.
+
+manuscript-peer-review includes material from isitcredible/reviewer2 (src/reviewer2/prompts/02c_blue_team.txt, src/reviewer2/prompts/02e_assessment.txt, commit 7046817b252bc0566735ada5ce473786baf187e3),
+Copyright 2026 The Catalogue of Errors Ltd, licensed under Apache-2.0.
+Credited to The Catalogue of Errors Ltd and Joseph Francis.
+Its NOTICE file is reproduced in the notice file of each item named here.
+
+manuscript-peer-review includes material from poldrack/ai-peer-review (src/ai_peer_review/review.py, commit 9c474f7573d537b4cf65345ffebadcc47c7a3519),
+Copyright (c) 2026 Russ Poldrack, licensed under MIT.
+Credited to Russ Poldrack.
+
+manuscript-peer-review includes material from acmsigsoft/EmpiricalStandards (docs/standards/GeneralStandard.md, docs/standards/Benchmarking.md, commit a207141a8c909f3e92056b3d86ddde5ac7828d28), licensed under CC0-1.0; its licence names no copyright holder.
+Credited to Paul Ralph and the authors of the ACM SIGSOFT Empirical Standards.
+Cite: Paul Ralph and 43 co-authors. Empirical Standards for Software Engineering Research. arXiv:2010.03525 (2020).
+
 python-visualization includes material from alphaXiv/OpenResearch (orx_figstyle.py, commit e9b80a661ef260729816b3e2675f2143f64ffa34),
 Copyright (c) 2026 alphaXiv, licensed under MIT.
 Credited to alphaXiv.
 
-research-code-hardening includes material from uw-ssec/savvy (plugins/ai-research-workflows/skills/hardening-research-code, commit dcfafa2439acd27826389a84db8a16ec2e169cca),
+research-code-hardening, research-environments-and-ci include material from uw-ssec/savvy (plugins/ai-research-workflows/skills/hardening-research-code, plugins/supply-chain-security, commit dcfafa2439acd27826389a84db8a16ec2e169cca),
 Copyright (c) 2026 University of Washington, eScience Institute, Scientific Software Engineering Center, licensed under BSD-3-Clause.
 Credited to UW-SSEC, University of Washington, with Don Setiawan, Niki Burggraf, Cordero Core, Carlos Garcia Jurado Suarez, Anant Mittal, Anshul Tambay, Vraj Rajpura, Yongsin Park, Kshitij Dani, Praniket Walavalkar, Ishika Johari, David Beck, Vani Mandava.
 Cite: Don Setiawan, Niki Burggraf, Cordero Core, Carlos Garcia Jurado Suarez, Anant Mittal, Anshul Tambay, Vraj Rajpura, Yongsin Park, Kshitij Dani, Praniket Walavalkar, Ishika Johari, David Beck and Vani Mandava. savvy.
@@ -508,9 +543,9 @@ Cite: Wang, Bryce. p-hacking-skills: a specification-search audit and p-hacking 
 scientific-problem-selection includes material from anthropics/knowledge-work-plugins (bio-research/skills/scientific-problem-selection, commit 0e0fcacddcc892eb92a1b7873ff9d68159c47571), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to Anthropic, with Matt Piccolella.
 
-scientific-problem-selection, human-subjects-research-protocols include material from aipoch/medical-research-skills (awesome-med-research-skills/Evidence Insight/medical-research-gap-finder, awesome-med-research-skills/Protocol%20Design/inclusion-exclusion-criteria-builder, awesome-med-research-skills/Protocol%20Design/endpoint-definition-designer, commit e12621d6a3bdc8ef2def65d467bcf0590cbf761a),
+scientific-problem-selection, human-subjects-research-protocols, target-trial-emulation, paper-reading-and-appraisal include material from aipoch/medical-research-skills (4 folders across the items named here, commit e12621d6a3bdc8ef2def65d467bcf0590cbf761a),
 Copyright (c) 2026 AIpoch, licensed under MIT.
-Credited to AIpoch.
+Credited to AIpoch, with AIPOCH, lisiyang.
 
 scientific-problem-selection includes material from andrehuang/research-companion (skills/research-companion/SKILL.md, agents/brainstormer.md, agents/research-strategist.md, commit 733e9e8e1ae798e2752b1fc7b829fa8f0904b885),
 Copyright (c) 2026 Andre Huang, licensed under MIT.
@@ -525,9 +560,9 @@ scientific-prose-review includes material from Yila-AI/sci-ssci-skills (skills/s
 Credited to Yila-AI.
 Cite: Yila-AI Contributors. Awesome Research Skills. https://github.com/Yila-AI/awesome-research-skills
 
-scientific-prose-review, latex-manuscript-workbench include material from christopherkenny/skills (skills/pseudo-merge/SKILL.md, skills/latex-to-typst, commit 4682938542db25c2169909cb4bf494d7a772bd30),
+scientific-prose-review, latex-manuscript-workbench, paper-reading-and-appraisal include material from christopherkenny/skills (skills/pseudo-merge/SKILL.md, skills/latex-to-typst, skills/paper-summary, commit 4682938542db25c2169909cb4bf494d7a772bd30),
 Copyright (c) 2026 Christopher T. Kenny, licensed under MIT.
-Credited to Christopher T. Kenny.
+Credited to Christopher T. Kenny and Christopher T. Kenny (christopherkenny).
 
 independent-review-loop includes material from synthetic-sciences/openscience (backend/cli/src/agent/prompt/critique.txt, commit 79c26bc770f2c40498249fd57061450f359121ae),
 Copyright 2025 Synthetic Sciences, licensed under Apache-2.0.
@@ -551,7 +586,7 @@ research-data-cleaning includes material from zirui-song/claude-skills (data-doc
 Copyright (c) 2026 Zirui Song, licensed under MIT.
 Credited to Zirui Song.
 
-pdf-pii-redaction, clinical-text-deidentification include material from BaranziniLab/biorouter-skills (phi-deidentification/scripts/safe_harbor.py, commit 76c41e64b7d9200bf9a765a0c8ab77661a9ac950), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
+pdf-pii-redaction includes material from BaranziniLab/biorouter-skills (phi-deidentification/scripts/safe_harbor.py, commit 76c41e64b7d9200bf9a765a0c8ab77661a9ac950), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
 Credited to Baranzini Lab (Wanjun Gu, UCSF).
 
 remote-compute-runs includes material from ai4s-research/open-science (runtime/skills/core/remote-compute, commit 44b66dda6742b7154feb5f71c5af09c8bbf5580d),
@@ -608,11 +643,49 @@ pdf-accessibility includes material from anitasrinivasan/ada-pdf-compliance (ski
 Copyright (c) 2026 Anita Srinivasan, licensed under MIT.
 Credited to Anita Srinivasan; anitasrinivasan.
 
-clinical-text-deidentification includes material from BaranziniLab/biorouter-skills (pdf-pii-redaction/scripts/detect.py, commit 6dacfed13a2b8efdef6519c4c7e2f3b1bd87117f), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
-Credited to Baranzini Lab (Wanjun Gu, UCSF).
+researcher-profile-management includes material from cyanheads/orcid-mcp-server (skills/orcid-guide/SKILL.md, commit 16c6ab1f2cd3badff433563fe1e494fd042600d7),
+Copyright 2026 Casey Hand @cyanheads, licensed under Apache-2.0.
+Credited to Casey Hand.
+
+researcher-profile-management includes material from cyanheads/openalex-mcp-server (skills/openalex-guide/SKILL.md, commit b30505da1b2d77d8fb5a9382285c8d7463c8442e),
+Copyright 2026 Casey Hand @cyanheads, licensed under Apache-2.0.
+Credited to Casey Hand.
+
+researcher-profile-management includes material from Yuan1z0825/nature-skills (skills/nature-academic-search/references/workflows/wf6-strict-other-citation-impact-audit.md, skills/nature-academic-search/references/dedup-engine.md, commit 96a89bc7ef78e3bece9a50bb9ad08ddea4dc0e1e), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to Yizhe Yuan and the Nature Skills contributors, with Xin-Rui Ma, gebicundewazi.
+
+research-environments-and-ci includes material from uw-ssec/savvy (plugins/containerization, commit dcfafa2439acd27826389a84db8a16ec2e169cca),
+Copyright (c) 2026 University of Washington, eScience Institute, Scientific Software Engineering Center, licensed under MIT.
+Credited to UW-SSEC, University of Washington, with Don Setiawan, Niki Burggraf, Cordero Core, Carlos Garcia Jurado Suarez, Anant Mittal, Anshul Tambay, Vraj Rajpura, Yongsin Park, Kshitij Dani, Praniket Walavalkar, Ishika Johari, David Beck, Vani Mandava.
+Cite: Don Setiawan, Niki Burggraf, Cordero Core, Carlos Garcia Jurado Suarez, Anant Mittal, Anshul Tambay, Vraj Rajpura, Yongsin Park, Kshitij Dani, Praniket Walavalkar, Ishika Johari, David Beck and Vani Mandava. savvy.
+
+evidence-argument-map includes material from alsoleg89/doubt (skills/doubt/scripts/validate.mjs, skills/doubt/scripts/contract.mjs, commit 647482d536e8c3fdda573699426b7dc5673f9905),
+Copyright (c) 2026 Oleg Alshaev, licensed under MIT.
+Credited to Oleg Alshaev.
+
+paper-reading-and-appraisal includes material from 54yyyu/zotero-mcp (docs/skills/annotate-paper, commit 0e6ff62d7383a999bf918c765494c8228bff385d),
+Copyright (c) 2025 Zotero MCP Contributors, licensed under MIT.
+Credited to Zotero MCP Contributors, with Steven Yu (54yyyu).
+
+paper-reading-and-appraisal includes material from zLanqing/codex-claude-academic-skills (office-academic-skill/references/report-structure.md, commit 7ed6377f0efb6a38951b48ef03b19d996e454b1f),
+Copyright (c) 2026 [zLanqing], licensed under MIT.
+Credited to zLanqing.
+
+social-presence-manager includes material from xdevplatform/xurl (SKILL.md, commit 18dcb447f090667171ff23666a05d6d387e2aa73),
+Copyright (c) 2024 Santiago Medina Rolong, licensed under MIT.
+Credited to Santiago Medina Rolong, with Marat Khairullin.
+
+research-integrity-forensics includes material from Boom5426/Nature-Paper-Skills (skills/core/stats-reporting-audit/references/common-failure-modes.md, skills/core/stats-reporting-audit/references/figure-statistics.md, commit c5cfe029b0453f687e5d81a92c4c36fe720118d0),
+Copyright (c) 2026 Boom5426, licensed under Apache-2.0.
+Credited to Boom5426; the vendored stats-reporting-audit skill comes from the nature-statistics skill of nature-skills by Yuan Yizhe (Yuan1z0825), with Xin rui, sketch.
+Its NOTICE file is reproduced in the notice file of each item named here.
 
 Other credited work
 ===================
+
+grant-funding-strategy uses NIH RePORTER API (v2) and web interface (https://api.reporter.nih.gov/), a service by National Institutes of Health; terms: public NIH data; the API page asks users to send no more than one request per second and to run large jobs at off-peak hours; the API page and its data elements document were read on 2026-12-02 and the full terms and conditions page was not.
+
+grant-funding-strategy uses NSF award search (https://www.nsf.gov/awardsearch/), a service by National Science Foundation; terms: public NSF award records; the site's terms of use were not read when this record was written.
 
 hugging-science-resource-discovery uses Hugging Face Hub (anonymous read API) (https://huggingface.co/api), a service by Hugging Face; terms: each resource's own licence and gating terms govern its content, and the Hub's own terms govern use of the service (the terms page was not read when this record was written).
 

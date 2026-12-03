@@ -45,10 +45,8 @@ conference/ICRA hubs were checked; select the actual year's call before drafting
 
 ## Grants and reporting
 
-- [NSF PAPPG](https://www.nsf.gov/policies/pappg) and [Chapter II](https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation): 24-1 remains the effective base, with [26-200](https://www.nsf.gov/policies/document/pappg24-1-supplement-1) and [26-202](https://www.nsf.gov/policies/document/pappg24-1-supplement-2). The Research.gov DMSP tool supersedes the old two-page PDF process from 2026-04-27. Common-form/SciENcv workflows replace obsolete biosketch layouts. Prior-support publication lists are not capped at five publications.
-- NIH [page limits](https://grants.nih.gov/grants-process/write-application/how-to-apply-application-guide/page-limits) and [attachment formatting](https://grants.nih.gov/grants-process/write-application/how-to-apply-application-guide/format-attachments): generally one-page Aims, R01 Strategy 12 pages, R21 Strategy 6; body text at least 11 points, margins at least half an inch, density limits apply. Actual PDF and NOFO remain controlling.
-- NIH [Common Form](https://www.grants.nih.gov/grants-process/write-application/forms-directory/biographical-sketch-common-form) and [26-079](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-26-079.html): implementation for 2026-01-25 due dates, system enforcement from 2026-05-08, research-security-training certification for 2026-05-25 due dates. These are separate dates.
-- [DOE Office of Science guidance](https://science.osti.gov/grants/Policy-and-Guidance) and [DARPA Heilmeier questions](https://www.darpa.mil/about/heilmeier-catechism) are starting points; the active office-specific call determines submission system and limits.
+NSF, NIH, DOE and DARPA sources moved to the `grant-funding-strategy` skill (`references/grant-requirements.md`). The reporting-guideline sources stay here.
+
 - [CONSORT/SPIRIT](https://www.consort-spirit.org/): current core guidelines are 2025, not CONSORT 2010/SPIRIT 2013. [STROBE](https://www.strobe-statement.org/), [PRISMA](https://www.prisma-statement.org/), and [STARD](https://www.equator-network.org/reporting-guidelines/stard/) require design-appropriate checklists/extensions, not a universal medical-paper structure.
 
 ## Tool and template execution
@@ -74,7 +72,7 @@ patch warning and tikzposter's nullfont diagnostic were recorded during review.
 [tikzposter](https://ctan.org/pkg/tikzposter), and
 [qrcode](https://ctan.org/pkg/qrcode) package documentation informed the poster
 workflow. The beamerposter/tikzposter preambles and local QR generation compiled. A separate baposter preamble compatibility check also compiled using a cached archival v2.0 class dated 2011-11-26 from the [mloesch mirror](https://github.com/mloesch/baposter/tree/eabd151901a0f005faf0ff06e1f3ab88773a287f); this is not evidence of a current maintained upstream release.
-The NIH Aims placeholder is one page; the poster is one A0 portrait page with a
+The poster is one A0 portrait page with a
 visible title. Actual authored content must be recompiled and visually checked.
 Poster layout/type-size advice is heuristic. [WCAG contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 is a web accessibility criterion, not certification that a printed poster or PDF

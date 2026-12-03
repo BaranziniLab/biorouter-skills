@@ -4,10 +4,11 @@ description: "Review a Julia package by reading its source, tests and docs direc
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.2"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/review-integration@1e075abfef6e66fd61ccd60aba755ab5968e36f3"
-  upstream_licence: "MIT"
+  credit: "Adapted from claude_config by Tim Holy (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from timholy/claude_config (skills/review-integration, commit 1e075abfef6e), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents; the shared interview and plan-file notes and the Julia style section are read from this skill's references folder. See LICENSE-UPSTREAM. -->

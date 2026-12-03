@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.10 or later, Tesseract 4 or 5 and the pinned English OCR model; pypdfium2 5.12.1 in the skill's own runtime, installed hash-locked by setup_runtime.py after the person agrees. Runs locally under an operating-system sandbox with networking denied."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from claude-skills by Gleb Kalinin (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
@@ -85,7 +85,7 @@ Keep processing, detection and leak checking apart when you report: say what ran
 ## Neighbouring skills
 
 - `phi-deidentification` removes identifiers from tables (CSV, TSV, Excel) under HIPAA Safe Harbor. This skill handles PDF pages and borrows that skill's identifier patterns and date finder unchanged.
-- `clinical-text-deidentification`, when installed, handles free text (notes, reports, transcripts). This skill handles the pages of a PDF, scanned or not.
+- For clinical free text such as notes, reports and transcripts, use your institution’s approved de-identification process. This skill handles the pages of a PDF, scanned or not.
 - `office-pdf`, built into Biorouter, reads, creates, fills and edits PDFs. It puts a document's text into the chat, so it is never used on the sources here, and it has no redaction engine.
 
 ## References

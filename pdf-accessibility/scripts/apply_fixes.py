@@ -140,7 +140,7 @@ def set_xmp_title(writer, title):
     li = ET.SubElement(ET.SubElement(t, rdf + "Alt"), rdf + "li", {"{http://www.w3.org/XML/1998/namespace}lang": "x-default"})
     li.text = title
     body = ET.tostring(existing, encoding="unicode")
-    packet = '<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>' + body + '<?xpacket end="w"?>'
+    packet = '<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?>' + body + '<?xpacket end="w"?>'
     stream = DecodedStreamObject()
     stream.set_data(packet.encode("utf-8"))
     stream.update({NameObject("/Type"): NameObject("/Metadata"), NameObject("/Subtype"): NameObject("/XML")})
