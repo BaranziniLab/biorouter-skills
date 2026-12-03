@@ -6,8 +6,11 @@ tool_type: python
 primary_tool: chemprop
 user-invocable: false
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
+  origin: "adapted"
+  credit: "Adapted from bioSkills by GPTomics (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 ## Version Compatibility
@@ -166,10 +169,19 @@ model = RandomForestClassifier(n_estimators=500, random_state=42).fit(X_train, y
 explainer = shap.TreeExplainer(model)
 shap_values = explainer.shap_values(X_test)
 
-# Per-bit contribution; for atomic interpretation, map bits back to
-# generating atoms via AllChem.GetMorganFingerprintAsBitVect(mol, ..., bitInfo=bi)
-# and aggregate SHAP across all bits triggered by each atom.
+# Per-bit contribution; for atomic interpretation, map bits back to generating
+# atoms with the fingerprint generator's additional-output form, and aggregate
+# SHAP across all bits triggered by each atom. Use the SAME generator settings
+# (radius, fpSize) that built X_train / X_test.
+from rdkit.Chem import rdFingerprintGenerator
+gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)    # ECFP4-like
+ao = rdFingerprintGenerator.AdditionalOutput()
+ao.AllocateBitInfoMap()
+fp = gen.GetFingerprint(mol, additionalOutput=ao)       # one RDKit Mol; fp is the same bit vector as without ao
+bit_info = ao.GetBitInfoMap()                           # {bit: ((atom_index, radius), ...)}
 ```
+
+The older `AllChem.GetMorganFingerprintAsBitVect(mol, radius, nBits, bitInfo=bi)` call, with its `bitInfo` dictionary argument, is the deprecated form and prints deprecation warnings in current RDKit releases; the generator form above replaces it. `AdditionalOutput.GetBitInfoMap()` returns bit-to-(atom, radius) pairs, which is the mapping the comment above refers to. This snippet was not run in the packaging environment (RDKit was not installed there); confirm it on your installed RDKit version.
 
 For chemprop D-MPNN, SHAP requires a custom wrapper (chemprop is not sklearn-compatible). A PyTorch attribution method must be adapted to the model's graph inputs and validated; the chemprop 2.x CLI does not provide the `--uncertainty-method classification` atom-attribution interface. Use directly supported fingerprint SHAP for the classical baseline unless a tested graph-attribution implementation is available.
 

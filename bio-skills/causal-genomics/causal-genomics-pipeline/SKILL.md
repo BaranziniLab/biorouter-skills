@@ -31,7 +31,7 @@ qc_checkpoints:
   - after_mediation: "rho_crit > 0.3 OR mediational E-value > 2 (Imai sensitivity)"
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

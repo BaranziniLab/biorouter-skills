@@ -23,7 +23,7 @@ qc_checkpoints:
   - after_idr: "IDR rescue ratio max(Np,Nt)/min and self-consistency ratio max(N1,N2)/min both <=2 (ENCODE); IDR run on PER-REPLICATE peaks"
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

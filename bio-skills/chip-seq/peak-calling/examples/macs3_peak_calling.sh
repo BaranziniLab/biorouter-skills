@@ -1,10 +1,11 @@
 #!/bin/bash
 # Reference: MACS2 2.2.9+, MACS3 3.0.4+, HOMER 4.11+, phantompeakqualtools 1.2.2+, IDR 2.0.4+, bedtools 2.31+ | Verify API if version differs
-# ChIP-seq peak calling: ENCODE TF pipeline (MACS2 + IDR), ENCODE histone pipeline
-# (MACS2 broad + naive overlap), and HOMER alternatives. Assumes deduplicated BAMs
+# ChIP-seq peak calling: ENCODE TF pipeline (MACS3 + IDR), ENCODE histone pipeline
+# (MACS3 broad + naive overlap), and HOMER alternatives. Assumes deduplicated BAMs
 # already filtered with `samtools view -F 1804 -q 30` per ENCODE convention.
 
 set -euo pipefail
+MACS=${MACS:-macs3}   # macs3 callpeak takes the same arguments as macs2; set MACS=macs2 only to reproduce an ENCODE-processed peak set exactly
 OUTPUT_DIR="peaks"
 mkdir -p $OUTPUT_DIR
 
@@ -20,12 +21,12 @@ Rscript run_spp.R -c=chip.bam -savp=qc/chip_cc.pdf -out=qc/chip_cc.txt
 # Cross-correlation peak; ENCODE pattern reads this from $3 column-1 (estFragLen)
 FRAGLEN=$(cut -f3 qc/chip_cc.txt | cut -d',' -f1)
 
-# 2. Per-replicate MACS2 at loose -p 1e-2 threshold (IDR tightens downstream).
+# 2. Per-replicate MACS3 at loose -p 1e-2 threshold (IDR tightens downstream).
 # --nomodel --shift 0 --extsize $FRAGLEN is the ENCODE convention regardless of
 # whether model-building would succeed; ensures consistency across replicates
 # and matches signal-track generation.
 for rep in rep1 rep2; do
-    macs2 callpeak \
+    "$MACS" callpeak \
         -t ${rep}.bam -c input.bam \
         -f BAM -g $GSIZE -n $rep \
         --outdir $OUTPUT_DIR/$rep/ \
@@ -43,7 +44,7 @@ samtools view -b -h -s 2.7 rep2.bam > rep2.psr2.bam
 
 # 4. Call peaks on each pseudoreplicate (same parameters)
 for psr in rep1.psr1 rep1.psr2 rep2.psr1 rep2.psr2; do
-    macs2 callpeak -t ${psr}.bam -c input.bam \
+    "$MACS" callpeak -t ${psr}.bam -c input.bam \
         -f BAM -g $GSIZE -n $psr --outdir $OUTPUT_DIR/$psr/ \
         --nomodel --shift 0 --extsize $FRAGLEN \
         --keep-dup all -p 1e-2
@@ -86,7 +87,7 @@ echo "Rescue ratio: max(Nt,Nself)/min(Nt,Nself); ENCODE rule: both <= 2"
 # IDR's high-vs-low-rank assumption breaks for histone signal dynamic range).
 # --broad-cutoff 0.1 controls how MACS stitches sub-peaks within broad regions.
 for rep in rep1 rep2 rep3; do
-    macs2 callpeak \
+    "$MACS" callpeak \
         -t ${rep}.bam -c input.bam \
         -f BAM -g $GSIZE -n ${rep}_broad \
         --outdir $OUTPUT_DIR/${rep}_broad/ \

@@ -2,17 +2,44 @@ Third-party material in this skill
 ==================================
 
 This skill includes material adapted from the projects listed below. Each is used
-under its own licence, reproduced in full under its entry. Biorouter's own text and
-changes are licensed under Apache-2.0 (the LICENSE file of
-BaranziniLab/biorouter-skills). The skill's `license` line is the SPDX expression of
-everything in this folder.
+under its own licence, reproduced in full under its entry or, for Apache-2.0, once
+at the end. Biorouter's own text and changes are licensed under Apache-2.0 (the
+LICENSE file of BaranziniLab/biorouter-skills). The skill's `license` line is the
+SPDX expression of everything in this folder.
+
+Version 1.2.1 corrects the boundary text of SKILL.md only; no code and no upstream material changed.
+
+Version 1.2.0 adds the retraction and correction status, the read-coverage rule,
+the claims ledger, the verify-an-answer mode, the optional Semantic Scholar tier,
+the LaTeX citation harvest and the frozen-bibliography mode. The scripts
+_integrity.py, harvest_latex.py and claims_ledger.py and the new reference guides
+are written for Biorouter. The five sources added in 1.2.0 below were read at their
+pins as data; their text and code were not copied. What was taken is the method
+(an independent checker who sees only the claim and the sources, a number checker
+who re-derives each figure, a ledger that applies verdicts as proposals, three
+passes of extract, look up and attack, labels for how far a claim is confirmed, a
+source ledger with verbatim quotes), rewritten in Biorouter's words and code.
+
+Version 1.3.0 adds the guides on numbers and raw outputs, evaluation types, claim strength,
+figures and tables, the checker briefs and the document audit judge, the pre-check script
+evidence_precheck.py, and the judge scorer score_judge_eval.py. evidence_precheck.py is adapted
+from code of wanshuiyin's Auto-claude-code-research-in-sleep (MIT, entry below), whose docstring
+names NousResearch/hermes-agent as the origin of the pattern. The judge guide and the checker
+briefs are adapted from text of glebis/claude-skills and K-Dense BYOK (MIT, entries below), and
+the Figures block from the computed-figures rule of Anthropic's claude-plugins-official
+(Apache-2.0, entry below). Three further repositories were taken as ideas only, in original
+wording, and nothing of their text or code ships: HKUSTDial/Supervisor-Skills (CC BY-NC-SA 4.0),
+Imbad0202/academic-research-skills-codex (CC BY-NC 4.0) and jihe520/MathModelAgent (no licence).
 
 ------------------------------------------------------------------------------
 Aperivue/medsci-skills
 Source: https://github.com/Aperivue/medsci-skills (skills/verify-refs: SKILL.md, scripts/verify_refs.py, _quote_match.py, _claim_evidence.py, check_claim_fidelity.py, verify_cli.sh, references/manual_checkpoint_guide.md, references/claim_evidence_workflow.md)
 Commit: 7e9d133dd0216c29b0e030729e3719c3db5e0973
 Licence: MIT
-Changes: scripts copied; the HTTP User-Agent, NCBI tool name and default contact address changed so requests do not carry medsci-skills' name; the SKILL.md and two references became references/reference-verifier.md, manual-checkpoints.md and claim-fidelity-workflow.md, with cross-references to other medsci-skills commands replaced by Biorouter equivalents.
+Changes: scripts copied; the HTTP User-Agent, NCBI tool name and default contact address changed so requests do not carry medsci-skills' name; the SKILL.md and two references became references/reference-verifier.md, manual-checkpoints.md and claim-fidelity-workflow.md, with cross-references to other medsci-skills commands replaced by Biorouter equivalents. Version 1.2.0 adds to verify_refs.py: retraction and correction statuses from Crossref updated-by notices and OpenAlex is_retracted, a read-coverage input, an optional Semantic Scholar tier behind the title-similarity guard, a frozen-baseline revision mode and schema version 5; the stale file name in references/reference-verifier.md is corrected.
+Attribution requested by the upstream authors: Yoojin Nam, Jinhoon Jeong and Namkug Kim. Deterministic Integrity Gates for LLM-Assisted Clinical Manuscript Preparation: An Auditable Biomedical Informatics Architecture. arXiv:2606.09500 (2026).
+
+The MIT licence text with Aperivue's copyright line is below.
 
 MIT License
 
@@ -36,3 +63,349 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+------------------------------------------------------------------------------
+anthropics/life-sciences, clinical-trial-forecast prompts (verify_claim.md, card_checker.md, apply_ledger.md)
+Source: https://github.com/anthropics/life-sciences/tree/b39023a486b5b8ae97a5aa4cc2913dd6d5a3951c/clinical-trial-forecast/prompts
+Commit: b39023a486b5b8ae97a5aa4cc2913dd6d5a3951c
+Licence: Apache-2.0 (the folder's LICENSE.txt keeps the unfilled appendix line and names no copyright holder; the repository has no NOTICE file)
+Copyright Anthropic, PBC (the holder is taken to be the repository owner, as Biorouter's NOTICE does for its other Anthropic repositories)
+Credit as published: Anthropic; the files' commit author is Paul Yang (pauly-ant).
+Used for: references/claims-ledger.md and references/verify-an-answer.md (method, rewritten): the independent fact-checker that sees one claim and not the report, the number checker that re-derives each key number and names the error kind (wrong arm, dose, timepoint, denominator, unit), and a ledger whose findings are applied as proposals, with the omitted-condition and plan-stated-as-fact checks.
+Changes: none of the prompts' text, tool lists, schema or template fields ship here. The checker contract, the ledger columns and rules, and scripts/claims_ledger.py are Biorouter's own. Clinical-trial registry steps were not kept.
+
+------------------------------------------------------------------------------
+github/awesome-copilot, skills/doublecheck
+Source: https://github.com/github/awesome-copilot/tree/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/skills/doublecheck
+Commit: 93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf
+Licence: MIT
+Credit as published: GitHub, Inc. (licence holder); the skill's contributor is Dan Velton.
+Used for: references/verify-an-answer.md (method, rewritten): the three passes of extract, look up and attack, the confidence labels, the hallucination pattern checklist and the rule that a claim whose lookup failed is never rated as plausible.
+Changes: the skill's activation modes, report template and web-search steps do not ship. The labels were reduced to four and the checklist rewritten for biomedical citations.
+
+Copyright GitHub, Inc.
+
+The MIT licence text below applies with this holder line.
+
+------------------------------------------------------------------------------
+mims-harvard/ToolUniverse, plugin/commands/verify-references.md and cross-validate.md
+Source: https://github.com/mims-harvard/ToolUniverse/tree/23168a559128900f743be48f4094e4b99596f672/plugin/commands
+Commit: 23168a559128900f743be48f4094e4b99596f672
+Licence: Apache-2.0 (the licence file's appendix reads "Copyright [2025] [ToolUniverse team]", a template line; the repository has no NOTICE file)
+Author of the files: Shanghua Gao; the project is led by Marinka Zitnik.
+Used for: references/reference-verifier.md and references/grey-literature.md (method, rewritten): a keyword search hit is not an existence check, a registry 404 from one agency is not proof of a fake DOI, a second independent source for the same record, and a last general search before calling a reference not found.
+Changes: the commands' tool calls to the ToolUniverse runtime do not ship; the verifier is Biorouter's script and its rules are its own.
+Attribution requested by the upstream authors: Gao, S., Zhu, R., Sui, P., Kong, Z., Aldogom, S., Huang, Y., Noori, A., Shamji, R., Parvataneni, K., Tsiligkaridis, T., and Zitnik, M. (2025). Democratizing AI scientists using ToolUniverse. arXiv:2509.23426.
+
+------------------------------------------------------------------------------
+NousResearch/hermes-agent, skills/research/grounded-citations
+Source: https://github.com/NousResearch/hermes-agent/tree/9d88be04def04247afa3ce4561a0b18a10a669cf/skills/research/grounded-citations
+Commit: 9d88be04def04247afa3ce4561a0b18a10a669cf
+Licence: MIT
+Credit as published: Nous Research (licence holder); the skill's frontmatter credits Hermes Agent and Teknium.
+Used for: references/claims-ledger.md (method, rewritten): a source ledger whose identifiers come from retrieval and not from memory, verbatim quotes accepted only when they appear in the fetched text, and a draft that cites a source with no evidence fails. Version 1.3.0 also keeps this notice for scripts/evidence_precheck.py, whose reconcile pattern the upstream file of wanshuiyin credits to this repository's curator reconcile classifier; that file was not read here, and no code or text of it ships.
+Changes: the skill's ledger script and citation numbering do not ship. The quote-in-source rule is implemented in scripts/claims_ledger.py with a root-confined file read.
+
+Copyright (c) 2025 Nous Research
+
+------------------------------------------------------------------------------
+anthropics/financial-services (Kensho derived-number and quote checks)
+Source: https://github.com/anthropics/financial-services/tree/3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f
+Commit: 3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f
+Licence: Apache-2.0 (the licence file keeps the unfilled appendix line and names no holder; the repository has no NOTICE file)
+Copyright Anthropic, PBC (the holder is taken to be the repository owner, as Biorouter's NOTICE does for its other Anthropic repositories)
+Credit as published: Anthropic FSI as the plugin author; Kensho Technologies, LLC as the author of the S&P Global partner plugin, and Stu Harvey, who wrote its initial commit (1c7f044eb480) in kensho-technologies/spglobal-agent-skills.
+Used for: the derived-number rule in references/claims-ledger.md (method, rewritten): a percentage, difference or ratio is recomputed from the source's own counts and the arithmetic is shown.
+Changes: no text or code ships; the finance-specific steps were not used.
+
+
+------------------------------------------------------------------------------
+wanshuiyin/Auto-claude-code-research-in-sleep, tools/evidence_check.py and the paper-claim-audit skill
+Source: https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/da5ccc2a6bdf560631c0236c4902797a5a30c37a (tools/evidence_check.py, skills/paper-claim-audit/SKILL.md, skills/shared-references/evidence-precheck.md)
+Commit: da5ccc2a6bdf560631c0236c4902797a5a30c37a
+Licence: MIT
+Copyright (c) 2026 wanshuiyin
+Credit as published: wanshuiyin (the licence line is an account name); the files' commit author is Yang Ruofeng.
+Pattern origin kept with the notice: the docstring of evidence_check.py says its reconcile pattern (a model's own account cross-checked against mechanical ground truth) is adapted from NousResearch/hermes-agent, MIT, Copyright (c) 2025 Nous Research, whose notice is under the hermes-agent entry below.
+Used for: scripts/evidence_precheck.py (code adapted); references/numbers-to-raw-outputs.md (the zero-context reader, the failure modes of paper-to-evidence fidelity and the audit statuses, rewritten).
+Changes: the number matcher with its allow-list of safe boundaries and its exact decimal comparison are kept in substance and rewritten; added key binding to a JSON path or a CSV or TSV column and row, rounding to the claimed precision, root confinement with link and size checks, CSV, TSV and JSON readers, closed status reasons, a NOT_APPLICABLE and BLOCKED audit state, an inventory mode that prints counts only, and a rule that raw values are never printed unless asked. The skill's reviewer calls, trace files, HTML rendering and cross-model machinery do not ship. The ARIS citation-discipline and output-discipline text was not carried.
+
+------------------------------------------------------------------------------
+glebis/claude-skills, whitepaper-audit
+Source: https://github.com/glebis/claude-skills/tree/6ad40256007c8085389440616fb3bfdc63cdbe61/whitepaper-audit (SKILL.md, references/audit-prompt.md, references/checklist.md, evals/README.md)
+Commit: 6ad40256007c8085389440616fb3bfdc63cdbe61
+Licence: MIT
+Copyright (c) 2025-2026 Gleb Kalinin
+Credit as published: Gleb Kalinin (licence holder).
+Used for: references/document-audit-judge.md (the severity rubric, the calibration rules, the fresh-context rule and the planted-defect evaluation, rewritten) and scripts/score_judge_eval.py with assets/judge-eval/ (new code and new test documents; the upstream cases and its Lane 1 script do not ship).
+Changes: the judge is a Biorouter subagent with no extensions and never another model reached through a shell; the criteria list is shortened to the ones used here; the scorer, the planted document, the clean control and their keys are written for Biorouter on invented text.
+
+------------------------------------------------------------------------------
+K-Dense-AI/k-dense-byok, server/src/agent/subagents.ts (citation-checker and fact-checker)
+Source: https://github.com/K-Dense-AI/k-dense-byok/tree/6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0/server/src/agent
+Commit: 6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0
+Licence: MIT
+Copyright (c) 2026 K-Dense
+Credit as published: the repository's CITATION.cff names Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis.
+Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074.
+Used for: references/checker-briefs.md (the two briefs and the graded support scale, rewritten).
+Changes: the briefs are rewritten as procedures for a Biorouter subagent with no extensions, mapped to the claims ledger's verdicts, with the uncited-claims pass added. The TypeScript, the prompt contract variables and the agent wiring do not ship.
+
+------------------------------------------------------------------------------
+anthropics/claude-plugins-official, plugins/claude-for-manufacturing/shared/computed-figures.md
+Source: https://github.com/anthropics/claude-plugins-official/tree/0fbfda5a91f4adc311daca25acc99132f40f0b6e/plugins/claude-for-manufacturing/shared
+Commit: 0fbfda5a91f4adc311daca25acc99132f40f0b6e
+Licence: Apache-2.0 (the licence file keeps the unfilled appendix line and names no copyright holder; the repository has no NOTICE file)
+Copyright Anthropic, PBC (the holder is taken to be the repository owner, as Biorouter's NOTICE does for its other Anthropic repositories)
+Credit as published: Anthropic; the file's commit author is Alex Becker.
+Used for: the Figures block in SKILL.md and references/numbers-to-raw-outputs.md (rewritten): a number is printed from code run over the data and never retyped, a ratio comes from the same computation as its parts, a subtotal reconciles, a negative claim cites its query, and a count made by reading is labelled as one.
+Changes: rewritten for research reports; the manufacturing examples, the plant-profile and secret-configuration rules were not used; each figure also names its file, script or cell and its method.
+
+------------------------------------------------------------------------------
+MIT licence texts for the entries above whose holder line is given in the entry
+
+The MIT licence of github/awesome-copilot (Copyright GitHub, Inc.), of
+NousResearch/hermes-agent (Copyright (c) 2025 Nous Research), of
+wanshuiyin/Auto-claude-code-research-in-sleep (Copyright (c) 2026 wanshuiyin), of
+glebis/claude-skills (Copyright (c) 2025-2026 Gleb Kalinin) and of K-Dense-AI/k-dense-byok
+(Copyright (c) 2026 K-Dense) is the same text as the licence below with the holder line given
+in each entry:
+
+MIT License
+
+Copyright (c) <the holder line given in the entry>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+------------------------------------------------------------------------------
+Apache-2.0 text, for the Apache-2.0 entries above
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [2025] [ToolUniverse team]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+------------------------------------------------------------------------------
+Biorouter-original parts of this folder
+
+Copyright 2026 Baranzini Lab, University of California, San Francisco
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+these files except in compliance with the License. You may obtain a copy of the
+License at http://www.apache.org/licenses/LICENSE-2.0 (the text is reproduced
+above and is the same as the LICENSE file of this repository).

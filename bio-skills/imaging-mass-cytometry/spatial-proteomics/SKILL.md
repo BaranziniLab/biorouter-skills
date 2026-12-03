@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: scimap
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -60,10 +60,12 @@ CODEX/CyCIF/Opal yield continuous FLUORESCENCE intensity; MIBI/IMC yield semi-qu
 
 | Transform | Form | Best when | Fails / caveat |
 |-----------|------|-----------|----------------|
-| arcsinh (cofactor) | `arcsinh(x / cofactor)` | Mass-cytometry-like intensities (CyTOF/IMC/MIBI); compresses high values, near-linear near zero | Cofactor ~5 is a CyTOF CONVENTION (Bendall 2011), NOT auto-optimal for imaging -- too small over-expands near-zero noise into spurious populations; tune and sanity-check per dataset |
+| arcsinh (cofactor) | `arcsinh(x / cofactor)` | Mass-cytometry-like intensities (CyTOF/IMC/MIBI); compresses high values, near-linear near zero | No cofactor is universal; the default depends on the platform (next paragraph). Cofactor ~5 is a suspension-CyTOF CONVENTION (Bendall 2011), NOT auto-optimal for imaging -- too small over-expands near-zero noise into spurious populations, too large flattens real signal; tune and sanity-check per dataset |
 | z-score (per marker) | `(x - mean) / sd` | Cross-marker comparability for clustering | Sensitive to outliers; assumes roughly symmetric post-transform spread |
 | percentile / min-max (per marker) | clip to e.g. 1st-99th pct, scale 0-1 | Gating-style cutoffs; robust to extreme bright pixels | Throws away absolute scale; per-image rescaling can erase real cross-sample differences |
 | log1p-of-counts | `log(1 + x)` with NB/Poisson tooling | RNA UMI counts | WRONG for intensity -- there is no count process; imposes a model the data does not follow |
+
+**Platform defaults for the starting cofactor (tune per dataset, then report it):** IMC single-cell means start near 1 (integer ion counts; Hunter 2024 *Cytometry A*), IMC pixel or spot data near 5 (CATALYST IMC workflow), suspension CyTOF 5 (Bendall 2011). MIBI, CODEX/PhenoCycler, CyCIF and Opal/Vectra have no field-wide default: start from the scale of each marker's own background noise, check that the near-zero population is not split into a phantom positive cluster, and keep one cofactor per marker or per panel only if you can justify it. The imaging-mass-cytometry skills (data-preprocessing, phenotyping, the pipeline) carry the IMC value of ~1 for single-cell means; if this skill and one of them seem to disagree, the difference is the platform, not an error.
 
 scimap's `pp.rescale` fits a per-marker two/three-component Gaussian mixture to set the 0-1 gating scale (an intensity-aware step, distinct from log1p-as-counts); for clustering, an explicit arcsinh or z-score on `adata.X` is the transparent choice.
 
@@ -71,9 +73,10 @@ scimap's `pp.rescale` fits a per-marker two/three-component Gaussian mixture to 
 import numpy as np
 import scimap as sm
 
-# Tune the cofactor: start at 5 (CyTOF convention) but verify the near-zero
+# Tune the cofactor: start from the platform default (IMC single-cell means ~1, IMC pixels
+# ~5, CyTOF 5, CODEX/CyCIF/MIBI from the marker's own noise level) and verify the near-zero
 # population is not split into a phantom 'positive' cluster for each marker.
-cofactor = 5
+cofactor = 1   # IMC single-cell means; change for other platforms and record the value
 adata.layers['intensity'] = adata.X.copy()              # stash raw intensities
 adata.X = np.arcsinh(adata.X / cofactor)                # variance-stabilize; NOT log1p-of-counts
 
@@ -142,7 +145,7 @@ The neighbor count k and the upstream phenotype calls both define the result; re
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| Spurious "positive" populations near zero; clusters that split noise | Treated intensity as counts with `log1p`, or used an untuned tiny arcsinh cofactor | Use arcsinh with a per-dataset-tuned cofactor (start ~5, verify near-zero is not over-expanded), or z-score/percentile -- never log1p-of-counts |
+| Spurious "positive" populations near zero; clusters that split noise | Treated intensity as counts with `log1p`, or used an untuned tiny arcsinh cofactor | Use arcsinh with a per-dataset-tuned cofactor (start from the platform default, verify near-zero is not over-expanded), or z-score/percentile -- never log1p-of-counts |
 | Phantom CD3+CD20+ (or any lineage-incompatible) double-positive cells | Channel spillover and/or segmentation lateral spillover between adjacent cells | Compensate spillover (NNLS, Chevrier 2018) and audit segmentation; treat double-positives as artifacts until proven |
 | Cell types differ wildly between two runs of the same data | Normalization x clustering choice dominates calls (Hickey 2021: 20 annotations from one CODEX dataset) | Fix and report the transform, cofactor, normalization, and clustering; do not present one pipeline's calls as ground truth |
 | Cross-sample comparison shows a "batch" cell type | Antibody-lot/staining/fixation intensity differences not normalized | Correct batch (combat or per-image rescale) before merging or comparing samples |

@@ -13,7 +13,7 @@ import numpy as np
 
 adata = ad.read_h5ad('imc_segmented.h5ad')
 adata.layers['counts'] = adata.X.copy()
-adata.X = np.arcsinh(adata.X / 1.0)   # cofactor ~1 for IMC means; 5 (CyTOF) over-compresses
+adata.X = np.arcsinh(adata.X / 1.0)   # starting cofactor ~1 for IMC means (5, the CyTOF value, over-compresses); tune per dataset
 
 # lineage markers only -- mixing state markers (Ki67, PD-1) splits one type into
 # proliferating/resting pseudo-types

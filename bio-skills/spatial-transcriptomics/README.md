@@ -22,6 +22,8 @@ Analyze spatial transcriptomics and multiplexed-imaging data while respecting th
 | spatial-multiomics | Integrate spatial RNA with a second modality (protein/ATAC/histone marks); decide vertical same-pixel (MOFA/WNN) vs diagonal serial-section (PASTE/STalign) integration |
 | spatial-visualization | Plot expression, clusters, and scores on tissue with fork-aware plotters and honest rendering (no interpolation, true spot size, perceptually-uniform colormaps) |
 | spatial-transcriptomics-pipeline | Spatial transcriptomics end-to-end: platform-class fork first (imaging-segment vs sequencing-deconvolve), physical-space neighbors, FDR-gated SVGs, real domain methods, handing off to deconvolution and communication |
+| panel-design | Plan a targeted imaging panel: matched single-cell reference first, allocation by separability, a recovery check against random panels, and an audit that each stated reason is backed by a table |
+| reference-mapping-imputation | Map a single-cell reference onto imaging data to place cells and predict unmeasured genes, with genes held out before training and scored against a cluster-mean baseline |
 
 ## Example Prompts
 
@@ -38,6 +40,8 @@ Analyze spatial transcriptomics and multiplexed-imaging data while respecting th
 - "Integrate my spatial CITE-seq RNA and protein into joint factors -- same pixels or adjacent sections?"
 - "Analyze my CODEX/MIBI data: transform the protein intensities, phenotype the cells, and find spatial neighbors"
 - "Overlay my Xenium cell types as a point cloud and my Visium clusters on the H&E with correct scalefactors"
+- "Design a 100-gene add-on panel for a Xenium human liver study and show how well it separates the cell types"
+- "Predict genes my Xenium panel did not measure from this scRNA-seq reference, and tell me how far to trust them"
 
 ## Requirements
 

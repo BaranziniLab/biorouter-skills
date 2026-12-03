@@ -2,9 +2,10 @@
 # verify-refs CLI wrapper — thin shell in front of verify_refs.py for use by
 # the pre-submission hook and ad-hoc manual runs.
 #
-# Usage:   verify_cli.sh <manuscript.docx|.md|.bib|.txt|.tsv> [--offline | --ids-only | --online] [--strict]
+# Usage:   verify_cli.sh <manuscript.docx|.md|.bib|.txt|.tsv> [--offline | --ids-only | --online] [--strict] [--semantic-scholar] [--coverage FILE] [--frozen-baseline FILE]
 # Exit:    0 = no blocking audit findings
-#          1 = blocking findings, including UNVERIFIED in strict mode
+#          1 = blocking findings: FABRICATED, MISMATCH, RETRACTED, EXPRESSION_OF_CONCERN, duplicates,
+#              or a "check failed" retraction lookup; with --strict also UNVERIFIED and CORRECTED
 #          2 = missing input, usage error, or missing heading for online prose
 #          3 = no references detected (unusual; treated as non-blocking)
 #

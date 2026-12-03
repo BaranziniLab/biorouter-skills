@@ -1,0 +1,205 @@
+Third-party notices for the Biorouter skill "causal-identification-gates"
+============================================================
+
+SKILL.md, scripts/gate_record.py, the tests and the references are Biorouter-written
+text and code, Copyright 2026 Baranzini Lab, University of California, San Francisco,
+licensed under the Apache License, Version 2.0. The scripts and tests were written for
+Biorouter; no upstream code is included.
+
+Five upstream projects supplied structure and ideas that were rewritten in new words for
+Biorouter. Each is MIT-licensed; its copyright line and licence text follow, with what
+was taken and what was changed.
+
+- references/design-checklists.md (the order of the phases, the early stop and the
+  shape of the per-design checklists) and SKILL.md (the interview-first flow and
+  the sequence of questions)
+  Source: https://github.com/RobsonTigre/everyday-causal-skills/tree/40cb9c17c9932c8db88cc09ac5be08cbc53a151f (skills/causal-planner, skills/causal-auditor)
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Robson Tigre
+  Changes: the five audit categories become phases and a per-design item list; the
+  severity labels become pass, caveat and fail; the weak-instrument line that treated
+  an F statistic below 10 as the test is replaced (see design-checklists.md, iv); the
+  mechanism that writes mistakes into a lessons file after each audit is not adopted,
+  and nothing in this skill edits its own files.
+
+- references/design-checklists.md and SKILL.md (four-phase review with an early stop,
+  one checklist per design, a reviewer that judges and does not repair)
+  Source: https://github.com/hsantanna88/clo-author/tree/142c9f7d5e7199cd099039aa3c91732bafad8945 (.claude/agents/strategist-critic.md, .claude/skills/strategize, .claude/skills/review/templates/causal-audit-4-phases.md)
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Hugo Sant'Anna
+  The source's licence file adds: "Portions of this software are derived from
+  claude-code-my-workflow, Copyright (c) 2026 Pedro H. C. Sant'Anna, used under the
+  MIT License." Both copyright lines are kept here.
+  Changes: reduced to the reduced-form designs and rewritten; the paper-type branches
+  for structural and descriptive work, the scoring rubric, the agent protocol and the
+  tool and file references are left out.
+
+- the portions of the scaffold that clo-author carries (reached through clo-author)
+  Source: https://github.com/pedrohcgs/claude-code-my-workflow/tree/fe7077463c06e6d1572bb6c13d1b00525a4ff28e
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Pedro H. C. Sant'Anna
+  Changes: none beyond the clo-author entry above; no file of this repository was
+  read for a separate use.
+
+- references/assumptions.md and references/design-checklists.md (the questions an
+  identification argument must answer: exclusion, functional form, support, monotonicity,
+  point versus set identification)
+  Source: https://github.com/James-Traina/compound-science/tree/1ddb81fffbd95656322eed3577bee2080135d1af (agents/review/identification-critic.md)
+  Licence: MIT
+  Copyright: Copyright (c) 2026 James Traina
+  Changes: reduced and rewritten as questions to put to the person; the structural
+  and equilibrium sections, the agent configuration and the confidence-gating scheme are
+  left out. The source's README names the compound-engineering plugin by Every as the
+  pattern it follows; no text of that plugin is included here.
+
+- references/dag-in-code.md, references/assumptions.md (the pass or fail reading of a
+  refutation and the rule not to re-run until one passes) and the pass, caveat and fail
+  verdicts of scripts/gate_record.py
+  Source: https://github.com/Learning-Bayesian-Statistics/baygent-skills/tree/18ab0de9b63b5bb03caa96146235e8f1534d45d4 (causal-inference/)
+  Licence: MIT
+  Copyright: Copyright (c) 2026 Learning Bayesian Statistics
+  Changes: the Bayesian modelling steps, the PyMC and CausalPy recipes, the numeric
+  rules of thumb for passing and the reporting template are left out; the script is a
+  new one that records answers and does not run refutations.
+
+Ideas only. No text or code from these was copied; they are credited in PROVENANCE.md
+and carry no licence obligation here:
+  brycewang-stanford/AER-Skills (MIT, Copyright (c) 2026 Bryce Wang): the pointers to
+  weak-instrument-robust inference, to the pre-trend caution and to the shift-share
+  routes. Its own rules about the first-stage F statistic and the F threshold at 50
+  are not carried over.
+  brycewang-stanford/Auto-Empirical-Research-Skills (CC-BY-SA-4.0, Bryce Wang,
+  CoPaper.AI): the original idea of a design gate before estimation.
+
+------------------------------------------------------------
+MIT licence (applies to: everyday-causal-skills)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Robson Tigre
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: clo-author)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Hugo Sant'Anna
+
+Portions of this software are derived from claude-code-my-workflow,
+Copyright (c) 2026 Pedro H. C. Sant'Anna, used under the MIT License.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: claude-code-my-workflow)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Pedro H. C. Sant'Anna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: compound-science)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 James Traina
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+MIT licence (applies to: baygent-skills)
+------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Learning Bayesian Statistics
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

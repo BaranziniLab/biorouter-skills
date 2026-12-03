@@ -4,7 +4,7 @@
 Examples:
     python scripts/query_template.py --list-all
     python scripts/query_template.py --venue NeurIPS --requirements
-    python scripts/query_template.py --type grants
+    python scripts/query_template.py --type journals
     python scripts/query_template.py --keyword author-year
 """
 
@@ -63,28 +63,6 @@ TEMPLATES = {
             "status": "Not bundled; download from CTAN (LPPL). The journal's Guide for Authors controls.",
             "source": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions",
             "requirements": "Author-year citations using elsarticle-harv.bst from CTAN.",
-        },
-    },
-    "grants": {
-        "nsf": {
-            "file": "nsf_proposal_template.tex",
-            "full_name": "NSF narrative planning scaffold",
-            "status": "Not an NSF-issued upload package; split components in the submission portal.",
-            "source": "https://www.nsf.gov/policies/pappg",
-            "requirements": (
-                "Check the current PAPPG and solicitation. Use SciENcv for required "
-                "senior/key-person forms."
-            ),
-        },
-        "nih-specific-aims": {
-            "file": "nih_specific_aims.tex",
-            "full_name": "NIH Specific Aims writing scaffold",
-            "status": "Drafting scaffold; the NOFO and current application guide control.",
-            "source": (
-                "https://grants.nih.gov/grants-process/write-application/"
-                "how-to-apply-application-guide/page-limits"
-            ),
-            "requirements": "Specific Aims is generally limited to one page unless the NOFO says otherwise.",
         },
     },
 }
@@ -156,7 +134,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--venue", help="Venue or agency name")
     parser.add_argument(
         "--type",
-        choices=["journals", "grants", "all"],
+        choices=["journals", "all"],
         dest="template_type",
         help="Template category",
     )

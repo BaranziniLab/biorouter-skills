@@ -8,7 +8,8 @@
 #
 # Release model is a moving target: QIIME2 is calendar-versioned, ships as separate
 # distributions (amplicon/moshpit/pathogenome/tiny), the framework is now `rachis`
-# (2026.1), and `amplicon` is renamed `qiime2` in 2026.4. Run `qiime info` and verify
+# (formerly the QIIME 2 Framework), and the QIIME 2 Library lists the amplicon
+# distribution as `qiime2`. Floor: 2026.1. Run `qiime info` and verify
 # distribution/action names against the current docs before pinning.
 
 set -euo pipefail

@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of microbiome/microbiome-pipeline (m
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   status: "superseded_by:microbiome/microbiome-pipeline"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

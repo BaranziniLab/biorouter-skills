@@ -20,8 +20,9 @@ radiology journal (Park HY et al. *Korean J Radiol* 2022;23(3):355–369; PMID:3
 item 5 (risk-of-bias methods) by 3 of 23. Run this checklist as its own pass — a compliance
 percentage computed over the main checklist says nothing about it.
 
-For a DTA review the abstract items still apply; pair them with `PRISMA_DTA.md` for the main text.
-For a scoping review use the abstract item inside `PRISMA_ScR.md` instead. Word limits are real:
+For a DTA review the abstract items still apply; pair them with PRISMA-DTA for the main text. For a
+scoping review use the abstract item inside PRISMA-ScR instead. Neither extension is bundled here:
+score against the official checklist the person supplies. Word limits are real:
 where an item genuinely cannot fit, that is a judgement to record, not an item to score PRESENT.
 
 ## Reporting items (grouped by abstract section)

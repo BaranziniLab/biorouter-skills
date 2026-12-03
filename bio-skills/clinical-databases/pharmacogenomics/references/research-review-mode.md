@@ -17,8 +17,8 @@
 1. **Restate the question as a research question.** "Which phenotype group does CYP2C19 \*2/\*17 fall in, and what do CPIC and DPWG say about it?" is a research question. "What should I take for my heart?" is not; use the refusal pattern.
 2. **Classify the input.** Public or literature only; a cohort summary (counts, no individual rows); an individual's genotype (apply rule 3 at once). Never mix an individual's data into a public lookup.
 3. **Check array input first** when the data come from a consumer or research array. Apply `array-input-rules.md` (format, build, no-calls, partial calls, strand, duplicates, structural alleles, coverage) and write its data-quality block. A gene the rules withhold stays withheld in every later step.
-4. **Group genotypes with the fail-closed helpers** (`examples/pharmgkb_query.py`: `dpyd_activity`, `cyp2d6_phenotype`, `cyp2c9_phenotype`, `cyp2c19_phenotype` and `hla_pgx_screen`). Pass alleles explicitly and keep phase. State which table variants were called. Do not edit a helper to make an Indeterminate result disappear.
-5. **Collect the evidence.** For each gene and drug pair in the question, record the CPIC level, whether DPWG has a text, the PharmGKB clinical annotation level and what each says in the guideline's own terms. Quote or point to the section; do not turn a recommendation into an instruction to a person.
+4. **Group genotypes with the fail-closed helpers** (`examples/clinpgx_query.py`: `dpyd_activity`, `cyp2d6_phenotype`, `cyp2c9_phenotype`, `cyp2c19_phenotype` and `hla_pgx_screen`). Pass alleles explicitly and keep phase. State which table variants were called. Do not edit a helper to make an Indeterminate result disappear.
+5. **Collect the evidence.** For each gene and drug pair in the question, record the CPIC level, whether DPWG has a text, the ClinPGx clinical annotation level and what each says in the guideline's own terms. Quote or point to the section; do not turn a recommendation into an instruction to a person.
 6. **Reconcile.** Where CPIC and DPWG differ, show both. Where tools differ on a call, follow the reconciliation table in `SKILL.md`, and keep the disagreement in the answer.
 7. **State the limits.** Ancestry coverage of the panel, structural alleles not assessable, guideline date, table selection, array content, small studies.
 8. **Write the answer in the template.**
@@ -34,7 +34,7 @@ Calls and phenotype groups:
   Indeterminate or withheld genes first, each with its reason
   then the grouped genes, with both alleles, phase assumption and the table used
 Guideline evidence:
-  gene and drug | CPIC level | DPWG text | PharmGKB level | version or date | where it differs
+  gene and drug | CPIC level | DPWG text | ClinPGx level | version or date | where it differs
 Limits:
 This is a research and evidence review. It gives no dose, drug choice or treatment change for any
 person. Prescribing decisions belong to a clinician working from the current guideline text and a

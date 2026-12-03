@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: DeepVariant
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -24,7 +24,7 @@ Before using code patterns, verify installed versions match. If versions differ:
 If code throws errors, introspect the installed container and adapt the example
 to match the actual API rather than retrying.
 
-Note: newer DeepVariant releases (1.8.x+) add model types and rename image tags; always confirm the `--model_type` tokens against the exact container in use rather than assuming this list is complete.
+Note: newer DeepVariant releases (1.8.x and later, up to 1.10.0 when this was last checked) add model types and rename image tags; an agent running this skill should check the current release first, set `DV_VERSION` once, and re-read the flags with `--helpfull`; always confirm the `--model_type` tokens against the exact container in use rather than assuming this list is complete.
 
 # DeepVariant Variant Calling
 
@@ -73,20 +73,25 @@ The full engine-selection decision table lives in variant-calling/variant-callin
 ## Installation
 
 ```bash
-docker pull google/deepvariant:1.6.1
+# One variable holds the image tag; every command below reads it. 1.6.1 is the tag these examples were
+# tested with. DeepVariant releases often (latest seen on GitHub, 2026-12-01: v1.10.0), so before a real run
+# check the current release and its notes (github.com/google/deepvariant/releases), then set the tag here.
+# Newer releases add or rename --model_type tokens and image tags; confirm them with --helpfull on that image.
+DV_VERSION=1.6.1
+docker pull google/deepvariant:${DV_VERSION}
 
 # GPU support (NVIDIA GPU + nvidia-container-toolkit required)
-docker pull google/deepvariant:1.6.1-gpu
+docker pull google/deepvariant:${DV_VERSION}-gpu
 
 # Singularity alternative
-singularity pull docker://google/deepvariant:1.6.1
+singularity pull docker://google/deepvariant:${DV_VERSION}
 ```
 
 ## One-Shot Run
 
 ```bash
 docker run -v "${PWD}:/input" -v "${PWD}/output:/output" \
-    google/deepvariant:1.6.1 \
+    google/deepvariant:${DV_VERSION} \
     /opt/deepvariant/bin/run_deepvariant \
     --model_type=WGS \
     --ref=/input/reference.fa \
@@ -101,7 +106,7 @@ Always generate a gVCF (`--output_gvcf`) even for a single sample -- it enables 
 Exome/targeted calling adds `--regions`:
 
 ```bash
-docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
+docker run -v "${PWD}:/data" google/deepvariant:${DV_VERSION} \
     /opt/deepvariant/bin/run_deepvariant \
     --model_type=WES \
     --ref=/data/reference.fa \
@@ -119,7 +124,7 @@ For control over intermediates (custom sharding, resuming, mixing CPU/GPU nodes)
 
 ```bash
 # Stage 1: render pileup images (CPU-bound; parallelize with sharded --examples)
-docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
+docker run -v "${PWD}:/data" google/deepvariant:${DV_VERSION} \
     /opt/deepvariant/bin/make_examples \
     --mode calling \
     --ref /data/reference.fa \
@@ -128,14 +133,14 @@ docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
     --gvcf /data/gvcf.tfrecord.gz
 
 # Stage 2: CNN inference (the GPU-accelerable stage)
-docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
+docker run -v "${PWD}:/data" google/deepvariant:${DV_VERSION} \
     /opt/deepvariant/bin/call_variants \
     --outfile /data/call_variants.tfrecord.gz \
     --examples /data/examples.tfrecord.gz \
     --checkpoint /opt/models/wgs
 
 # Stage 3: emit VCF/gVCF
-docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
+docker run -v "${PWD}:/data" google/deepvariant:${DV_VERSION} \
     /opt/deepvariant/bin/postprocess_variants \
     --ref /data/reference.fa \
     --infile /data/call_variants.tfrecord.gz \
@@ -150,7 +155,7 @@ GPU acceleration benefits ONLY `call_variants` (CNN inference); `make_examples` 
 
 ```bash
 docker run --gpus all -v "${PWD}:/data" \
-    google/deepvariant:1.6.1-gpu \
+    google/deepvariant:${DV_VERSION}-gpu \
     /opt/deepvariant/bin/run_deepvariant \
     --model_type=WGS \
     --ref=/data/reference.fa \
@@ -164,7 +169,7 @@ docker run --gpus all -v "${PWD}:/data" \
 DeepTrio extends the pileup image to span proband plus both parents simultaneously, so the CNN learns inheritance context and calls de-novo variants directly. This beats naive trio subtraction, whose apparent de-novo set is dominated by false positives from independent per-sample errors. Use DeepTrio for family studies, Mendelian-consistency work, and de-novo discovery. It ships proband and parent models for Illumina WGS/WES and PacBio (`--model_type WGS|WES|PACBIO`) and uses a separate image tag (`deeptrio-<version>`).
 
 ```bash
-docker run -v "${PWD}:/data" google/deepvariant:deeptrio-1.6.1 \
+docker run -v "${PWD}:/data" google/deepvariant:deeptrio-${DV_VERSION} \
     /opt/deepvariant/bin/run_deeptrio \
     --model_type=WGS \
     --ref=/data/reference.fa \
@@ -192,7 +197,7 @@ DeepVariant gVCFs are joint-genotyped with GLnexus, NOT GATK GenotypeGVCFs -- GL
 ```bash
 for bam in *.bam; do
     sample=$(basename "$bam" .bam)
-    docker run -v "${PWD}:/data" google/deepvariant:1.6.1 \
+    docker run -v "${PWD}:/data" google/deepvariant:${DV_VERSION} \
         /opt/deepvariant/bin/run_deepvariant \
         --model_type=WGS --ref=/data/reference.fa --reads=/data/$bam \
         --output_vcf=/data/${sample}.vcf.gz \

@@ -1,4 +1,5 @@
-# Reference: exomePeak2 1.14+ (Bioconductor 3.18+), GenomicFeatures 1.54+, BSgenome.Hsapiens.UCSC.hg38 1.4+, rtracklayer 1.62+ | Verify with packageVersion('exomePeak2'); ?exomePeak2 if installed releases differ.
+# LEGACY: exomePeak2 was deprecated in Bioconductor 3.19 and removed in 3.20; this runs only on Bioconductor 3.18. For new work use macs3_peaks.sh.
+# Reference: exomePeak2 1.14 (Bioconductor 3.18), GenomicFeatures 1.54+, BSgenome.Hsapiens.UCSC.hg38 1.4+, rtracklayer 1.62+ | Verify with packageVersion('exomePeak2'); ?exomePeak2 if installed releases differ.
 # m6A peak calling with exomePeak2 — transcript-aware, GC-bias-corrected, paired IP/input GLM.
 # Output: BED12 + RDS + per-peak fold-change / FDR in save_dir/experiment_name/.
 

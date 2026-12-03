@@ -64,7 +64,7 @@ Entrez.api_key = os.environ.get('NCBI_API_KEY')  # optional; raises the limit fr
 
 - The SuperSeries trap is the single biggest GEO mistake. ALWAYS check `!Series_relation` for `SuperSeries of: ...` before treating a GSE as one experiment.
 - Submitter-normalized series matrices vary widely. For Affymetrix, default to CEL + locally-run RMA. For RNA-seq, default to SRA FASTQ + locally-run quantification.
-- GEOparse (Python) is OK for SOFT parsing but flakey on supplementary-file download since ~2022. For Python pipelines that need suppl files, use direct FTP (`wget -r` on `suppl/`).
+- GEOparse (Python) is OK for SOFT parsing but flakey on supplementary-file download since ~2022. For Python pipelines that need suppl files, use a direct HTTPS download from the GEO file server (`wget -r -np` on `suppl/` under `https://ftp.ncbi.nlm.nih.gov/geo/`).
 - For R workflows, GEOquery is the mature choice; getGEOSuppFiles is more reliable than GEOparse's equivalent.
 - `[Entry Type]` is case-sensitive: `gse[Entry Type]` works; `gse[entry_type]` returns empty.
 - GEOmetadb is unmaintained since 2020. Use pysradb for GSE<->SRA mapping; Entrez gds for full GEO search.

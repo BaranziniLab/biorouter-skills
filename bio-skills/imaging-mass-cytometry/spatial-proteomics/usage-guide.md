@@ -50,7 +50,7 @@ Tell your AI agent what you want to do:
 
 ## Tips
 
-- Treat intensity as continuous and confounded: arcsinh (tune the cofactor; ~5 is a CyTOF convention, not auto-optimal for imaging), z-score, or percentile -- never log1p applied as if values were UMIs.
+- Treat intensity as continuous and confounded: arcsinh (tune the cofactor per dataset; defaults differ by platform: ~1 for IMC single-cell means, ~5 for IMC pixels and suspension CyTOF, none established for CODEX, CyCIF or MIBI), z-score, or percentile -- never log1p applied as if values were UMIs.
 - Channel spillover and segmentation lateral spillover both fabricate double-positive cells; compensate and audit segmentation before trusting any phenotype.
 - The antibody panel is targeted: a marker or cell type that is "absent" was most likely not stained, so absence is uninformative -- there is no de-novo discovery.
 - Normalization x clustering choices dominate cell-type calls (Hickey 2021: one CODEX dataset gave 20 annotations); fix and report the transform, cofactor, normalization, and clustering.

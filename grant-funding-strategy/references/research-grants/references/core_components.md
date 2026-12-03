@@ -37,7 +37,7 @@ Every proposal needs a concise overview that communicates the essential elements
 - State specific, measurable objectives
 - Convey enthusiasm and confidence
 - Ensure every sentence adds value (no filler)
-- End with transformative vision or impact statement
+- End with the impact if the work succeeds, stated at the size the preliminary evidence supports
 
 **Common Mistakes to Avoid**:
 - Being too technical or detailed (save for project description)
@@ -63,7 +63,7 @@ The core technical narrative that presents the research plan in detail.
 
 **NIH Research Strategy** (normally up to 12 pages for R01):
 - Significance (why the problem matters)
-- Innovation (what's novel and transformative)
+- Innovation (what is new, and which limit of current approaches it removes)
 - Approach (detailed research plan)
   - Preliminary data
   - Research design and methods
@@ -177,9 +177,9 @@ requirements, including participant eligibility. Possible approaches include:
 
 For detailed guidance, refer to `references/broader_impacts.md`.
 
-### 5. Innovation and Transformative Potential
+### 5. Innovation
 
-Articulate what is novel, creative, and paradigm-shifting about the research.
+Articulate what is novel about the research and which limit of current approaches it removes. Use a word such as transformative or paradigm-shifting only beside the named evidence that supports it (see `references/proposal-prose-pass.md`).
 
 **Innovation Elements to Highlight**:
 - **Conceptual Innovation**: New frameworks, models, or theories
@@ -193,7 +193,7 @@ Articulate what is novel, creative, and paradigm-shifting about the research.
 - Explain why current approaches are insufficient
 - Describe how your innovation overcomes limitations
 - Provide evidence that innovation is feasible (preliminary data, proof-of-concept)
-- Distinguish incremental from transformative advances
+- Distinguish incremental from larger advances by naming the specific limit removed, not by adjectives
 - Balance innovation with feasibility (not too risky)
 
 **Common Mistakes**:

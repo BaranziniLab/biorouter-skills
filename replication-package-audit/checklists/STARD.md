@@ -7,11 +7,7 @@ updated list of essential items for reporting diagnostic accuracy studies. *BMJ*
 (DOI 10.1136/bmj.h5527).
 Licence: CC BY 4.0 — confirmed via the PubMed Central record (PMC4623764). Item text below is
 reproduced from the published checklist with attribution.
-Verification: every item's text is compared word for word against Table 1 of the published statement
-(Europe PMC full text, PMC4623764), extracted without a model by
-`tests/checklist_sources/refresh_from_europepmc.py`; `verify_checklist_fidelity.py` runs the
-comparison in CI. An id-only comparison had missed the next section's heading carried into items 1
-and 2 (fixed 2026-09-30).
+Verification: when the item text was transcribed it was compared word for word with Table 1 of the published statement (Europe PMC full text, PMC4623764). If an item matters to a verdict, read it in the published statement.
 
 > **What this file used to be.** It listed 30 rows ending at item 28. It **invented a split at item 8**
 > (8a/8b, where the statement has a single item), **collapsed the a/b pairs at 12, 13 and 21** into
@@ -123,6 +119,7 @@ and 2 (fixed 2026-09-30).
   (item 10b), a different quantity from the item-22 interval between index test and reference
   standard. A table footnote that blends when the index measurement was taken with the follow-up
   that confirmed the diagnosis invites misreading; ask for the two to be stated separately.
-- For a systematic review of diagnostic accuracy studies use `PRISMA_DTA.md`; for risk of bias in the
-  included studies, `QUADAS2.md`.
+- For a systematic review of diagnostic accuracy studies use PRISMA-DTA, and for risk of bias in the
+  included studies QUADAS-2 or QUADAS-3. Neither is bundled here: score against the official checklist
+  the person supplies.
 

@@ -155,20 +155,6 @@
   "baseline_violations": [
     {
       "rule": "PV9",
-      "subject": "folder:replication-package-audit",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "replication-package-audit: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:replication-package-audit",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "replication-package-audit: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:citation-temporal-integrity",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -180,20 +166,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "open-science-review: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:geospatial-science",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "geospatial-science: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:geospatial-science",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "geospatial-science: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -239,20 +211,6 @@
     },
     {
       "rule": "PV9",
-      "subject": "folder:grant-funding-strategy",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "grant-funding-strategy: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:grant-funding-strategy",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "grant-funding-strategy: front matter credits differ from the catalog in SKILL.md (metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
       "subject": "folder:financial-accounting-econometrics",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -271,20 +229,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "econ-finance-data-sources: the folder is not its format 2 stub with credit lines (SKILL.md differs); node scripts/write-stubs.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:anti-ai-writing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "anti-ai-writing: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:anti-ai-writing",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "anti-ai-writing: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV9",
@@ -425,139 +369,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "alignment-files: front matter credits differ from the catalog in alignment-amplicon-clipping/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), alignment-filtering/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), alignment-indexing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), alignment-sorting/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), alignment-validation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), bam-statistics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), duplicate-handling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), pileup-generation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), reference-operations/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), sam-bam-basics/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:admet-prediction/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: admet-prediction/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component admet-prediction says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:conformer-generation/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: conformer-generation/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component conformer-generation says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:covalent-design/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: covalent-design/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component covalent-design says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:free-energy-calculations/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: free-energy-calculations/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component free-energy-calculations says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:generative-design/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: generative-design/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component generative-design says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:molecular-descriptors/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: molecular-descriptors/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component molecular-descriptors says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:molecular-io/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: molecular-io/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component molecular-io says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:pharmacophore-modeling/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: pharmacophore-modeling/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component pharmacophore-modeling says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:pose-validation/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: pose-validation/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component pose-validation says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:protac-degraders/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: protac-degraders/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component protac-degraders says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:reaction-enumeration/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: reaction-enumeration/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component reaction-enumeration says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:retrosynthesis/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: retrosynthesis/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component retrosynthesis says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:scaffold-analysis/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: scaffold-analysis/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component scaffold-analysis says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:shape-similarity/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: shape-similarity/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component shape-similarity says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:similarity-searching/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: similarity-searching/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component similarity-searching says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:substructure-search/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: substructure-search/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component substructure-search says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:chemoinformatics:virtual-screening/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: virtual-screening/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component virtual-screening says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:chemoinformatics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:chemoinformatics",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "chemoinformatics: front matter credits differ from the catalog in admet-prediction/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), conformer-generation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), covalent-design/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), free-energy-calculations/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), generative-design/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), ml-docking-rescoring/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), molecular-descriptors/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), molecular-io/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), molecular-standardization/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), pharmacophore-modeling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), pose-validation/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), protac-degraders/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), qsar-modeling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), reaction-enumeration/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), retrosynthesis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), scaffold-analysis/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), shape-similarity/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), similarity-searching/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), substructure-search/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), virtual-screening/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -1006,20 +817,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "genome-assembly: short-read-assembly/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component short-read-assembly says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:genome-assembly",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "genome-assembly: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:genome-assembly",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "genome-assembly: front matter credits differ from the catalog in assembly-polishing/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), assembly-qc/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), contamination-detection/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), genome-profiling/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), hifi-assembly/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), long-read-assembly/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), metagenome-assembly/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), scaffolding/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), short-read-assembly/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
     },
     {
       "rule": "PV8",
@@ -1492,104 +1289,6 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-docs/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-docs/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-docs says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-freshen-aqua/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-freshen-aqua/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-freshen-aqua says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-freshen-coverage/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-freshen-coverage/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-freshen-coverage says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-freshen-docs/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-freshen-docs/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-freshen-docs says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-freshen-docstrings/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-freshen-docstrings/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-freshen-docstrings says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-freshen-explicit-imports/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-freshen-explicit-imports/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-freshen-explicit-imports says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-freshen-generic-axes/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-freshen-generic-axes/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-freshen-generic-axes says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-profile-performance/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-profile-performance/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-profile-performance says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-review-api/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-review-api/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-review-api says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:julia-development:julia-review-implement/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: julia-review-implement/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component julia-review-implement says \"MIT\""
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:julia-development",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:julia-development",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "julia-development: front matter credits differ from the catalog in julia-docs/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), julia-freshen-aqua/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), julia-freshen-coverage/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), julia-freshen-docs/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), julia-freshen-docstrings/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), julia-freshen-explicit-imports/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), julia-freshen-generic-axes/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), julia-freshen-gitignore/SKILL.md (metadata.credit, metadata.curated_by), julia-freshen-package/SKILL.md (metadata.credit, metadata.curated_by), julia-profile-performance/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), julia-review-api/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by), julia-review-implement/SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV9",
-      "subject": "folder:manuscript-peer-review",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "manuscript-peer-review: has no PROVENANCE.md; node scripts/render-readme.mjs writes it once the row's folder files are due"
-    },
-    {
-      "rule": "PV10",
-      "subject": "frontmatter:manuscript-peer-review",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "manuscript-peer-review: front matter credits differ from the catalog in SKILL.md (metadata.origin, metadata.credit, metadata.curated_by); node scripts/render-readme.mjs writes them once the row's folder files are due"
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:r-package-development:r-cli/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",
@@ -1664,48 +1363,6 @@
       "wp": "PROV-S4",
       "since": "2026-11-28",
       "note": "scientific-python-development: python-scientific-documentation/SKILL.md declares license \"Apache-2.0 AND BSD-3-Clause\"; its component python-scientific-documentation says \"BSD-3-Clause\""
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-copyright:replication-package-audit:https://doi.org/10.1371/journal.pmed.0040296",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "replication-package-audit: LICENSE-UPSTREAM lacks the copyright line of https://doi.org/10.1371/journal.pmed.0040296: \"© 2007 von Elm et al.\""
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-copyright:replication-package-audit:https://doi.org/10.1136/bmj.h5527",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "replication-package-audit: LICENSE-UPSTREAM lacks the copyright line of https://doi.org/10.1136/bmj.h5527: \"© Bossuyt et al 2015\""
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-copyright:replication-package-audit:https://doi.org/10.1136/bmj-2023-078378",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "replication-package-audit: LICENSE-UPSTREAM lacks the copyright line of https://doi.org/10.1136/bmj-2023-078378: \"© Author(s) (or their employer(s)) 2019. Re-use permitted under CC BY. No commercial re-use. See rights and permissions. Published by BMJ.\""
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-copyright:replication-package-audit:https://doi.org/10.1136/bmj.n71",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "replication-package-audit: LICENSE-UPSTREAM lacks the copyright line of https://doi.org/10.1136/bmj.n71: \"© Author(s) (or their employer(s)) 2019. Re-use permitted under CC BY. No commercial re-use. See rights and permissions. Published by BMJ.\""
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-copyright:replication-package-audit:https://doi.org/10.1136/bmj-2024-081123",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "replication-package-audit: LICENSE-UPSTREAM lacks the copyright line of https://doi.org/10.1136/bmj-2024-081123: \"© Author(s) (or their employer(s)) 2019. Re-use permitted under CC BY. No commercial re-use. See rights and permissions. Published by BMJ.\""
-    },
-    {
-      "rule": "PV7",
-      "subject": "notice-copyright:replication-package-audit:https://doi.org/10.1136/bmj-2024-081477",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "replication-package-audit: LICENSE-UPSTREAM lacks the copyright line of https://doi.org/10.1136/bmj-2024-081477: \"© Author(s) (or their employer(s)) 2019. Re-use permitted under CC BY. No commercial re-use. See rights and permissions. Published by BMJ.\""
     }
   ]
 }

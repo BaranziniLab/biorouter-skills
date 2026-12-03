@@ -19,6 +19,7 @@ Assemble genomes from short-read, long-read, and PacBio HiFi data, then polish, 
 | scaffolding | Hi-C/Omni-C and optical-map scaffolding with YaHS, SALSA2, and 3D-DNA, plus contact-map curation |
 | contamination-detection | Foreign-sequence screening (FCS-GX/BlobToolKit) and MAG quality (CheckM2/GUNC/GTDB-Tk) |
 | assembly-qc | Three-axis quality assessment: contiguity (QUAST/auN), completeness (BUSCO/compleasm), correctness (Merqury QV) |
+| organelle-assembly | Mitochondrial and plastid assembly with GetOrganelle, NOVOPlasty, MitoHiFi and Oatk, checked by read mapping |
 
 ## Example Prompts
 
@@ -32,6 +33,7 @@ Assemble genomes from short-read, long-read, and PacBio HiFi data, then polish, 
 - "Scaffold my contigs to chromosome level with Hi-C"
 - "Check my assembly for foreign contamination before submission"
 - "Run QUAST, BUSCO, and Merqury QV to judge whether my assembly is good enough to publish"
+- "Assemble the chloroplast genome from these reads and check the inverted repeats and coverage"
 
 ## Requirements
 

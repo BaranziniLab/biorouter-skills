@@ -1,6 +1,6 @@
 # BioSkills Index
 
-All 558 skills organized by category. Each link points to the SKILL.md within this bundle. The former reporting category now lives in the top-level `reporting` bundle of this repository.
+All 580 skills organized by category. Each link points to the SKILL.md within this bundle. The former reporting category now lives in the top-level `reporting` bundle of this repository.
 
 ## Alignment (7)
 _Multiple sequence alignment and pairwise alignment_
@@ -66,7 +66,7 @@ _Tumour-level somatic genomics: signatures, burden, MSI, fusions, driver genes a
 - [cancer-genomics-somatic-signatures](cancer-genomics/somatic-signatures/SKILL.md) — Extracts and assigns COSMIC v3.4 mutational signatures (86 SBS / 11 DBS / 18 ID / 21 CN / 16 SV) from somatic VCFs using SigProfilerSuite, MutationalPatterns, MuSiCal mvNMF, SigNet, or HRDetect.
 - [cancer-genomics-tumor-mutational-burden](cancer-genomics/tumor-mutational-burden/SKILL.md) — Calculates tumor mutational burden from WES/WGS/panel data with Friends of Cancer Research harmonization equations, per-assay calibration (FDA 10/Mb = 7.8 TSO500 = 8.4 OncomineTML), synonymous/indel/germline filtering, hypermutator tiering, blood TMB, and integration with HLA-LOH and neoantigen quality (Luksza 2017 fitness).
 
-## Causal Genomics (12)
+## Causal Genomics (14)
 _Mendelian randomization and genetic inference_
 
 - [causal-genomics-pipeline](causal-genomics/causal-genomics-pipeline/SKILL.md) — End-to-end post-GWAS causal inference pipeline orchestrating heritability partitioning, genetic correlation, Mendelian randomization with CHP-aware sensitivity (CAUSE / LHC-MR), colocalization, fine-mapping with SuSiE / FOCUS, mediation, TWAS triangulation, cis-pQTL drug-target MR, effector-gene prioritization (L2G / PoPS / cS2G), and GenomicSEM common-factor GWAS.
@@ -80,12 +80,15 @@ _Mendelian randomization and genetic inference_
 - [causal-genomics-mendelian-randomization](causal-genomics/mendelian-randomization/SKILL.md) — Estimate causal effects of an exposure on an outcome from GWAS summary statistics using genetic instruments.
 - [causal-genomics-pleiotropy-detection](causal-genomics/pleiotropy-detection/SKILL.md) — Detect and adjust for horizontal pleiotropy in two-sample Mendelian randomization by distinguishing uncorrelated (UHP) from correlated (CHP) pleiotropy and choosing among Egger, MR-PRESSO, MR-RAPS, CAUSE, LHC-MR, LCV, MR-Clust, MR-Mix, and contamination-mixture methods.
 - [causal-genomics-proteome-mr-drug-target](causal-genomics/proteome-mr-drug-target/SKILL.md) — Runs cis-pQTL Mendelian randomization for drug-target validation using UKB-PPP (Olink), deCODE (SomaScan), Fenland, INTERVAL, ARIC, and FinnGen-PPP proteomes plus colocalization triangulation, phenome-wide on-target adverse-effect scans, cross-platform Olink/SomaScan replication, and PAV (protein-altering variant) sensitivity.
+- [causal-genomics-qtl-mapping](causal-genomics/qtl-mapping/SKILL.md) — Map eQTL, sQTL, pQTL and caQTL from individual-level data with tensorQTL or QTLtools: phenotype preparation, covariates, cis permutation passes, independent signals, trans and mashr sharing
+- [causal-genomics-sumstats-harmonisation-and-meta-analysis](causal-genomics/sumstats-harmonisation-and-meta-analysis/SKILL.md) — Harmonise GWAS summary statistics (columns, build, allele and strand alignment, palindromic variants with counted drops) then combine with METAL or MR-MEGA
 - [causal-genomics-transcriptome-wide-association](causal-genomics/transcriptome-wide-association/SKILL.md) — Performs gene-level association from GWAS summary statistics via genetically predicted tissue expression using FUSION, PrediXcan, S-PrediXcan, S-MultiXcan, UTMOST, MOSTWAS, kTWAS, EpiXcan, TIGAR-V2, and probabilistic fine-mapping with FOCUS and MA-FOCUS.
 
-## Chemoinformatics (20)
+## Chemoinformatics (21)
 _Molecular structure and drug discovery tools_
 
 - [admet-prediction](chemoinformatics/admet-prediction/SKILL.md) — Predicts ADMET properties using ADMETlab 3.0 (119 platform features, including 77 prediction models with modeled-endpoint uncertainty), ADMET-AI, DeepChem MolNet, and chemprop D-MPNN with explicit handling of OECD QSAR principles, applicability domain assessment, calibration, hERG/CYP/AMES endpoints, and PAINS / Lipinski / Ro5 / Veber / BBB druglikeness filters.
+- [chemoinformatics-bioactivity-data-curation](chemoinformatics/bioactivity-data-curation/SKILL.md) — ChEMBL, PubChem and BindingDB activities: DOI or PubMed id check, units, censoring, validity flags, replicates and leakage-aware splits
 - [conformer-generation](chemoinformatics/conformer-generation/SKILL.md) — Generates 3D conformer ensembles using RDKit ETKDGv3 with knowledge-enhanced distance geometry, MMFF94/UFF force-field optimization, CREST + GFN2-xTB semi-empirical refinement, and macrocycle-aware torsion preferences.
 - [covalent-design](chemoinformatics/covalent-design/SKILL.md) — Designs covalent inhibitors and warheads targeting cysteine, lysine, serine, threonine, tyrosine, and aspartate residues, with explicit handling of warhead reactivity (acrylamide, chloroacetamide, vinyl sulfone, sulfonyl fluoride, fluorosulfate, aldehyde, boronate, nitrile), reversibility (kinact/Ki, t_residence), glutathione (GSH) stability, intrinsic reactivity assays, and covalent docking (DOCKovalent, GOLD, HCovDock).
 - [free-energy-calculations](chemoinformatics/free-energy-calculations/SKILL.md) — Performs alchemical free-energy calculations including relative binding free energy (RBFE / FEP+) and absolute binding free energy (ABFE) via OpenFE, FEP+, GROMACS, AMBER pmemd, and OpenMM with explicit lambda scheduling, soft-core potentials, MBAR/BAR analysis, cycle-closure validation, and protocol-appropriate enhanced sampling.
@@ -244,12 +247,19 @@ _Publication-quality figure generation_
 - [data-visualization-upset-plots](data-visualization/upset-plots/SKILL.md) — Build UpSet plots to visualize set intersections beyond 4 sets (where Venn fails) using ComplexUpset (modern, ggplot2-grammar) or the unmaintained UpSetR, with explicit cardinality vs degree sorting, attribute panels, and query highlighting.
 - [data-visualization-volcano-and-ma-plots](data-visualization/volcano-and-ma-plots/SKILL.md) — Build volcano and MA plots from differential-expression / association results with LFC shrinkage, FDR-adjusted thresholds, sensible label placement, and axis-truncation conventions.
 
-## Database Access (17)
+## Database Access (24)
 _NCBI, UniProt, and biological database queries_
 
 - [batch-downloads](database-access/batch-downloads/SKILL.md) — Download large datasets from NCBI efficiently using EPost, history server, batching, rate limiting, and retry logic.
 - [biomart-queries](database-access/biomart-queries/SKILL.md) — Bulk-query Ensembl BioMart (and other BioMart instances) for cross-database ID mapping, gene/transcript/exon coordinates, and ortholog tables.
 - [blast-searches](database-access/blast-searches/SKILL.md) — Run remote BLAST searches against NCBI servers using Biopython Bio.Blast.NCBIWWW.
+- [database-access-archive-samplesheets](database-access/archive-samplesheets/SKILL.md) — Checked sample sheets from ENA file reports and a cohort usability ledger for public series; nothing is downloaded
+- [database-access-go-annotations](database-access/go-annotations/SKILL.md) — Gene Ontology terms and annotations from QuickGO with evidence codes; negated rows marked, electronic annotations counted when dropped
+- [database-access-protein-domain-lookup](database-access/protein-domain-lookup/SKILL.md) — InterPro domains, families and sites for a protein, or the proteins of an entry; fixed host, bounded pages, dry run by default
+- [database-access-regulatory-element-databases](database-access/regulatory-element-databases/SKILL.md) — JASPAR motifs, UniBind binding sites and released ENCODE records; key allowlists and what a motif, a site and an element each mean
+- [database-access-tcga-gdc-xena](database-access/tcga-gdc-xena/SKILL.md) — GDC and TCGA project and open-access file metadata, Xena hubs, and a cohort usability ledger; never downloads
+- [database-access-tissue-expression-atlases](database-access/tissue-expression-atlases/SKILL.md) — GTEx medians and eQTLs and the Human Protein Atlas gene record; exact symbol handling, units and licence (Atlas data are CC BY-SA 4.0)
+- [database-access-ucsc-genome-browser-api](database-access/ucsc-genome-browser-api/SKILL.md) — Conservation and binding-site tracks over a small region from the UCSC API; region cap, one request a second, track licences noted
 - [ensembl-rest](database-access/ensembl-rest/SKILL.md) — Query the Ensembl REST API for gene/transcript/protein lookup, sequence retrieval, comparative genomics (Compara), variant effect prediction (VEP), regulatory features, and cross-species ortholog/paralog calls.
 - [entrez-fetch](database-access/entrez-fetch/SKILL.md) — Retrieve records from NCBI databases using Biopython Bio.Entrez (EFetch, ESummary).
 - [entrez-link](database-access/entrez-link/SKILL.md) — Find cross-database references between NCBI databases using Biopython Bio.Entrez (ELink).
@@ -533,15 +543,18 @@ _Cross-modality data fusion_
 - [multi-omics-integration-pipeline](multi-omics-integration/multi-omics-integration-pipeline/SKILL.md) — Orchestrates VERTICAL bulk multi-omics integration (RNA + protein + methylation on the SAME samples) from harmonization to a validated result, routing to MOFA2 (shared factors), mixOmics/DIABLO (predictive signature), or SNF (patient subtypes).
 - [multi-omics-similarity-network](multi-omics-integration/similarity-network/SKILL.md) — Stratifies patients into multi-omics subtypes by building one patient-by-patient similarity network per omic, fusing them with SNF's cross-network diffusion, and spectral-clustering the fused graph - then defending the clusters with stability, survival separation, and replication.
 
-## Pathway Analysis (8)
+## Pathway Analysis (11)
 _GO/KEGG enrichment testing_
 
+- [pathway-activity-inference](pathway-analysis/activity-inference/SKILL.md) — Pathway and transcription-factor activity per sample with decoupler, PROGENy and CollecTRI; method choice and what a score means
 - [pathway-enrichment-visualization](pathway-analysis/enrichment-visualization/SKILL.md) — Turns an enrichResult or gseaResult from clusterProfiler/enrichplot into a figure that collapses or shows gene-set redundancy, using dotplot, barplot, cnetplot, emapplot, treeplot, ridgeplot, gseaplot2, and upsetplot.
 - [pathway-gene-set-interpretation](pathway-analysis/gene-set-interpretation/SKILL.md) — Names what a small gene set does (a gene LIST of about 5 to 100 genes, such as a co-expression module, a screen hit list or a cluster marker set) and checks every claim in the write-up against database evidence before it is reported.
+- [pathway-gene-set-retrieval](pathway-analysis/gene-set-retrieval/SKILL.md) — Find, fetch and record gene sets with a retrieval ledger of source, release, checksum, mapping loss and licence
 - [pathway-go-enrichment](pathway-analysis/go-enrichment/SKILL.md) — Runs Gene Ontology over-representation analysis (ORA) on a gene LIST with clusterProfiler enrichGO, the one-sided hypergeometric/Fisher 2x2 test phyper(k-1, M, N-M, n, lower.tail=FALSE).
 - [pathway-gsea](pathway-analysis/gsea/SKILL.md) — Tests a ranked gene vector for coordinated expression shifts in GO, KEGG, Reactome, or MSigDB gene sets with clusterProfiler's gseGO, gseKEGG, gsePathway, and GSEA (fgseaMultilevel engine), and scores per-sample pathway activity with ssGSEA and GSVA.
 - [pathway-kegg-pathways](pathway-analysis/kegg-pathways/SKILL.md) — Tests gene lists, ranked vectors, and fold-change vectors against KEGG pathways and modules with clusterProfiler enrichKEGG/enrichMKEGG (ORA), gseKEGG (GSEA), and SPIA/graphite (signed-topology perturbation) in R.
 - [pathway-analysis-pipeline](pathway-analysis/pathway-analysis-pipeline/SKILL.md) — 'Orchestrates the full path from differential expression results to redundancy-collapsed functional enrichment: choose ORA vs GSEA, convert gene IDs per method, run enrichGO/enrichKEGG/enrichPathway/enrichWP or gseGO/gseKEGG (clusterProfiler, ReactomePA, rWikiPathways), and visualize.
+- [pathway-python-enrichment](pathway-analysis/python-enrichment/SKILL.md) — Over-representation and prerank enrichment in Python with gseapy and g:Profiler; background, versions and what is sent to public services
 - [pathway-reactome](pathway-analysis/reactome-pathways/SKILL.md) — Tests a gene list or ranked gene vector for over-representation or coordinated shifts in Reactome's curated, peer-reviewed, reaction-level pathways using ReactomePA's enrichPathway (ORA) and gsePathway (GSEA), reading the local reactome.db so a run is reproducible given the Bioconductor release.
 - [pathway-wikipathways](pathway-analysis/wikipathways/SKILL.md) — Tests a gene list (ORA, enrichWP) or a ranked gene vector (GSEA, gseWP) against the WikiPathways community-curated pathway collection with clusterProfiler and rWikiPathways.
 
@@ -565,11 +578,13 @@ _Evolutionary tree construction and analysis_
 - [phylo-tree-manipulation](phylogenetics/tree-manipulation/SKILL.md) — Edit phylogenetic tree structure with Biopython Bio.Phylo, and treat rooting as a separate statistical inference rather than a display choice.
 - [phylo-tree-visualization](phylogenetics/tree-visualization/SKILL.md) — Draw and export phylogenetic trees with Bio.Phylo plus matplotlib, and route rich figures to ggtree, ETE4, or iTOL.
 
-## Population Genetics (9)
+## Population Genetics (11)
 _GWAS and population structure analysis_
 
 - [population-genetics-association-testing](population-genetics/association-testing/SKILL.md) — Single-variant common-variant GWAS with plink2 --glm (linear/logistic, Firth) and the linear mixed models GEMMA, BOLT-LMM, SAIGE, regenie (SPA).
+- [population-genetics-demographic-inference](population-genetics/demographic-inference/SKILL.md) — Population size history, splits and migration with PSMC, MSMC2, SMC++, dadi and moments; mutation rate, masks and uncertainty
 - [population-genetics-linkage-disequilibrium](population-genetics/linkage-disequilibrium/SKILL.md) — Computes linkage disequilibrium (r2, D', composite Rogers-Huff r2), prunes correlated variants, clumps GWAS summary statistics to lead SNPs, and defines haplotype blocks with PLINK 1.9/2.0 and scikit-allel.
+- [population-genetics-local-ancestry-and-ibd](population-genetics/local-ancestry-and-ibd/SKILL.md) — Local ancestry (FLARE, RFMix) and IBD segments (hap-ibd, ibd-ne) from phased data; panels, cut-offs and kinship privacy
 - [population-genetics-plink-basics](population-genetics/plink-basics/SKILL.md) — Manages PLINK genotype filesets - format conversion (VCF, BED/BIM/FAM, PED/MAP, pgen/pvar/psam) and sample/variant QC (missingness, MAF, HWE, sex check, heterozygosity, KING relatedness) with PLINK 1.9 and 2.0.
 - [population-genetics-polygenic-risk](population-genetics/polygenic-risk/SKILL.md) — Constructs and validates polygenic risk scores using LDpred2-auto, SBayesRC, MegaPRS, PRS-CS, PROSPER, MUSSEL, BridgePRS, JointPRS, PRSmix, or PGS Catalog Calculator with ancestry-aware reference panels (HapMap3, UKB-LD), ancestry-conditional calibration, and PRS-RS reporting standards.
 - [population-genetics-population-structure](population-genetics/population-structure/SKILL.md) — Infers and describes population structure with PCA (plink2 --pca, smartpca/EIGENSOFT, FlashPCA2), model-based clustering (ADMIXTURE, fastSTRUCTURE), FST estimators (Weir-Cockerham vs Hudson), and f-statistics (f3/f4/D via AdmixTools/admixr), plus Python plotting of PCs and Q barplots.
@@ -586,9 +601,10 @@ _PCR and qPCR primer generation_
 - [primer-design-primer-validation](primer-design/primer-validation/SKILL.md) — Validates chosen PCR/qPCR oligos for intramolecular thermodynamic liabilities with primer3-py - hairpins, self-dimers, cross-dimers (calc_hairpin/homodimer/heterodimer), and 3'-end stability (calc_end_stability) - returning ThermoResult dG/Tm and ASCII structures.
 - [primer-design-qpcr-primers](primer-design/qpcr-primers/SKILL.md) — Co-designs qPCR/RT-qPCR primers and hydrolysis (TaqMan) or molecular-beacon probes with primer3-py (PRIMER_PICK_INTERNAL_OLIGO, PRIMER_INTERNAL_* tags), for assays whose deliverable is a quantitative measurement device.
 
-## Proteomics (10)
+## Proteomics (11)
 _Mass spec quantification and protein abundance_
 
+- [proteomics-affinity-proteomics](proteomics/affinity-proteomics/SKILL.md) — Olink NPX and SomaScan RFU: units, LOD, bridging, plate and ANML normalisation, epitope-altering variants and platform disagreement
 - [proteomics-data-import](proteomics/data-import/SKILL.md) — Loads mass-spectrometry data into Python/R and strips the search engine's bookkeeping before any number is trusted -- removes decoys (REV__/Reverse), contaminants (CON__/Potential contaminant), Only-identified-by-site groups, and resolves semicolon razor/leading protein-ID ambiguity in MaxQuant proteinGroups.txt, DIA-NN report.parquet, and mzML/mzXML.
 - [proteomics-dia-analysis](proteomics/dia-analysis/SKILL.md) — Analyzes data-independent acquisition (DIA) proteomics by scoring reconstructed fragment-chromatogram peak groups against a decoy null with DIA-NN (library-free directDIA, library-based, or deep-learning predicted-library routes), Spectronaut, OpenSWATH, and EncyclopeDIA.
 - [proteomics-differential-abundance](proteomics/differential-abundance/SKILL.md) — Tests for differentially abundant proteins between conditions with limma/DEqMS empirical-Bayes moderation, proDA/msqrob2/MSstats missingness modeling, and Python Welch+BH alternatives.
@@ -677,7 +693,7 @@ _Transcription, translation, and motif search_
 - [sequence-manipulation-sequence-slicing](sequence-manipulation/sequence-manipulation-sequence-slicing/SKILL.md) — Slice, extract, and concatenate biological sequences and annotated records using Biopython.
 - [sequence-manipulation-transcription-translation](sequence-manipulation/sequence-manipulation-transcription-translation/SKILL.md) — Transcribe DNA to RNA and translate to protein using Biopython, with NCBI codon-table selection, CDS validation, and six-frame ORF finding.
 
-## Single Cell (17)
+## Single Cell (19)
 _scRNA-seq clustering and cell type annotation_
 
 - [single-cell-batch-integration](single-cell/batch-integration/SKILL.md) — Integrate multiple scRNA-seq samples or batches with Harmony, scVI/scANVI, Seurat (CCA/RPCA), fastMNN, Scanorama, or BBKNN.
@@ -694,6 +710,8 @@ _scRNA-seq clustering and cell type annotation_
 - [single-cell-metabolite-communication](single-cell/metabolite-communication/SKILL.md) — Infers metabolite-mediated cell-cell communication from scRNA-seq by scoring enzyme-to-sensor pairs (MEBOCOST), with metabolic flux (scFEA), FBA state (Compass), and neurotransmitter (NeuronChat) alternatives.
 - [single-cell-multimodal-integration](single-cell/multimodal-integration/SKILL.md) — Integrate multimodal single-cell data (CITE-seq RNA+protein, 10x Multiome RNA+ATAC, unpaired/diagonal RNA+ATAC) and choose the right joint method.
 - [single-cell-preprocessing](single-cell/preprocessing/SKILL.md) — Quality control, ambient-RNA handling, normalization, and feature selection for single-cell RNA-seq using Scanpy (Python) and Seurat (R).
+- [single-cell-pseudobulk-differential-state](single-cell/pseudobulk-differential-state/SKILL.md) — Condition differences within a cell type by pseudobulk with edgeR, DESeq2 or limma-voom; aggregation, replicate limits and reporting
+- [single-cell-raw-to-counts](single-cell/raw-to-counts/SKILL.md) — FASTQ to counts with Cell Ranger, STARsolo, alevin-fry or kb-python; chemistry, reference, introns for nuclei, ambient RNA and cell calling
 - [single-cell-reference-mapping](single-cell/reference-mapping/SKILL.md) — Maps query single-cell data onto reference atlases and transfers cell-type labels using scArches surgery (scVI/scANVI), Symphony, Azimuth, CellTypist, scPoli, popV, and foundation models, with explicit out-of-distribution and label-transfer uncertainty.
 - [single-cell-pipeline](single-cell/single-cell-pipeline/SKILL.md) — Orchestrates the end-to-end single-cell RNA-seq pipeline from 10x Cell Ranger output to annotated cell types, chaining ambient-RNA removal, doublet detection, MAD-adaptive QC, normalization, integration, clustering, marker annotation, and (separately) pseudobulk DE + differential abundance.
 - [single-cell-trajectory-inference](single-cell/trajectory-inference/SKILL.md) — Infers developmental trajectories, pseudotime, RNA velocity, and directed fate probabilities from single-cell data using PAGA, Slingshot, Monocle3, DPT, Palantir, scVelo, and CellRank 2.
@@ -725,7 +743,7 @@ _Tissue imaging and location-based expression_
 - [spatial-transcriptomics-pipeline](spatial-transcriptomics/spatial-transcriptomics-pipeline/SKILL.md) — Orchestrates the end-to-end spatial transcriptomics pipeline from Space Ranger / vendor output to spatial domains and statistics, branching FIRST on platform class (imaging in-situ Xenium/MERFISH/CosMx vs sequencing/capture Visium/Visium HD/Slide-seq).
 - [spatial-transcriptomics-spatial-visualization](spatial-transcriptomics/spatial-visualization/SKILL.md) — Plots spatial transcriptomics expression, clusters, and annotations on tissue using Squidpy and Scanpy.
 
-## Structural Biology (11)
+## Structural Biology (12)
 _PDB parsing and protein structure prediction_
 
 - [structural-biology-alphafold-predictions](structural-biology/alphafold-predictions/SKILL.md) — Retrieves and interprets AlphaFold Protein Structure Database (AFDB) models by UniProt accession, reading pLDDT and PAE confidence correctly.
@@ -738,6 +756,7 @@ _PDB parsing and protein structure prediction_
 - [pdb-structure-modification](structural-biology/structure-modification/SKILL.md) — Modifies protein structures in place with Biopython Bio.PDB - transforms coordinates, strips waters/heteroatoms, overloads the B-factor column, renumbers, and builds entities.
 - [pdb-structure-navigation](structural-biology/structure-navigation/SKILL.md) — Navigate the Bio.PDB SMCRA hierarchy (Structure-Model-Chain-Residue-Atom) safely, surfacing the heterogeneity it hides by default.
 - [structural-biology-structure-preparation](structural-biology/structure-preparation/SKILL.md) — Prepares a deposited or predicted structure for docking, molecular dynamics, or electrostatics by adding hydrogens, assigning protonation and tautomer states, and filling missing atoms and short loops with PDBFixer, reduce, PROPKA, and PDB2PQR.
+- [structural-biology-structure-rendering](structural-biology/structure-rendering/SKILL.md) — Render a structure to PNG with open-source PyMOL from coordinate files only; refuses scripts and sessions; colour by chain, secondary structure or confidence
 - [structural-biology-structure-validation](structural-biology/structure-validation/SKILL.md) — Judges whether a macromolecular model (or a region of it) is reliable enough to build on, using resolution, R-free, B-factors, MolProbity geometry, and predicted-model confidence with Bio.PDB.
 
 ## Systems Biology (8)
@@ -773,12 +792,15 @@ _Time-series and circadian expression analysis_
 - [temporal-genomics-temporal-grn](temporal-genomics/temporal-grn/SKILL.md) — Infers directed, time-delayed gene regulatory edges from BULK time-series expression using Granger causality (statsmodels VAR F-test), dynGENIE3 (tree ensembles regressing ODE-derived derivatives; Random Forests by default, Extra-Trees optional), and dynamic Bayesian networks (bnlearn).
 - [temporal-genomics-trajectory-modeling](temporal-genomics/trajectory-modeling/SKILL.md) — Models continuous temporal trajectories from BULK or time-resolved omics where the x-axis is measured experimental time: penalized GAMs (mgcv) for smooth trends and changepoint detection (segmented, ruptures) for abrupt regime shifts.
 
-## Variant Calling (13)
+## Variant Calling (16)
 _SNP, indel, and structural variant detection_
 
 - [variant-calling-deepvariant](variant-calling/deepvariant/SKILL.md) — Calls germline SNPs and indels with Google DeepVariant, which reframes variant calling as CNN image classification over multi-channel pileup tensors.
 - [variant-calling-filtering-best-practices](variant-calling/filtering-best-practices/SKILL.md) — Filters germline and somatic variant callsets at the site and genotype level with GATK VQSR (VQSLOD, truth-sensitivity tranches), VETS/ScoreVariantAnnotations, NVScoreVariants, hard filters with per-annotation thresholds, and bcftools/cyvcf2 expressions, plus Ti/Tv-based QC.
 - [variant-calling-joint-calling](variant-calling/joint-calling/SKILL.md) — Joint genotype a cohort of per-sample gVCFs with GATK (HaplotypeCaller -ERC GVCF -> GenomicsDBImport or CombineGVCFs -> GenotypeGVCFs) or GLnexus for DeepVariant gVCFs, producing a squared-off sample-by-site genotype matrix.
+- [variant-calling-regulatory-variant-effect](variant-calling/regulatory-variant-effect/SKILL.md) — Plan and read a sequence-model prediction of a non-coding variant effect; public-tier chat and public variants only, key in the secret store, sends nothing itself
+- [variant-calling-repeat-expansions](variant-calling/repeat-expansions/SKILL.md) — Repeat-expansion genotyping with ExpansionHunter, STRling, TRGT, LongTR and Straglr, with read length limits, interruptions and how to report a size range
+- [variant-calling-somatic-variant-calling](variant-calling/somatic-variant-calling/SKILL.md) — Somatic SNV and indel calling with Mutect2 (panel of normals, contamination, orientation bias), a second caller, consensus and CHIP separation; research use only
 - [variant-calling-structural-variant-calling](variant-calling/structural-variant-calling/SKILL.md) — Call structural variants (>=50 bp deletions, insertions, inversions, duplications, translocations) from short- or long-read data by reconstructing four orthogonal signals (discordant pairs, split reads via the SA tag, read depth, local assembly).
 - [variant-calling-annotation](variant-calling/variant-calling-annotation/SKILL.md) — Annotates VCF variants with functional consequences, population frequencies, and pathogenicity scores using bcftools annotate/csq, Ensembl VEP, SnpEff, and ANNOVAR.
 - [variant-calling-consensus-sequences](variant-calling/variant-calling-consensus-sequences/SKILL.md) — Generate consensus FASTA sequences by applying VCF variants onto a reference with bcftools consensus, or build viral/amplicon consensus with iVar.

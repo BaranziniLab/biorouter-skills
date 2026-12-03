@@ -6,7 +6,7 @@ tool_type: cli
 primary_tool: macs3
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -26,7 +26,7 @@ If code throws unexpected errors, introspect the installed binary (`<tool> -h`) 
 
 **"Call accessible regions from my ATAC-seq BAM"** -> Identify Tn5-hypersensitive open chromatin, treating fragments as point insertion events (not protein-bound regions as in ChIP-seq) and accounting for the lack of input control.
 
-- CLI (canonical, ENCODE 4): `macs2 callpeak -t atac.bam -f BAM -g hs -n sample --nomodel --shift -75 --extsize 150 --keep-dup all -B --SPMR -p 0.01` (use `-f BAM`, not `-f BAMPE` -- BAMPE reads true fragment ends and ignores `--shift`/`--extsize`)
+- CLI (default, ENCODE-style parameters): `macs3 callpeak -t atac.bam -f BAM -g hs -n sample --nomodel --shift -75 --extsize 150 --keep-dup all -B --SPMR -p 0.01` (use `-f BAM`, not `-f BAMPE` -- BAMPE reads true fragment ends and ignores `--shift`/`--extsize`). `macs2 callpeak` accepts the same arguments and is only needed to reproduce a peak set that ENCODE itself produced with MACS2
 - CLI (HMM-based, single sample): `macs3 hmmratac -i atac.bam -n sample --outdir hmm_out`
 - CLI (joint replicates): `Genrich -j -t rep1.bam,rep2.bam -o peaks.narrowPeak -e chrM -E blacklist.bed`
 
@@ -42,7 +42,7 @@ The `-p 0.01` (loose) plus IDR is the ENCODE pattern: low stringency increases p
 | HOMER `findPeaks -style dnase` | Fixed window + fold-change cutoff | Tag positions | 1 | Convenient for downstream HOMER motif analysis | Less calibrated p-values than MACS; window-size sensitive |
 | nf-core/atacseq | Wrapper (MACS2 by default) | Same as MACS2 | 1 | Reproducible Nextflow pipeline with QC built in | Only as good as the underlying caller |
 
-Methodology evolves; verify the current ENCODE ATAC-seq Standards (encodeproject.org pipelines/atac-seq) before locking parameters. ENCODE 4 still defaults to MACS2 (not MACS3) at time of writing; `macs3 callpeak` is API-compatible for ATAC parameters but not yet the official ENCODE binary.
+Methodology evolves; verify the current ENCODE ATAC-seq Standards (encodeproject.org pipelines/atac-seq) before locking parameters. ENCODE 4 still defaults to MACS2 (not MACS3) at time of writing; `macs3 callpeak` is API-compatible for ATAC parameters, so the examples here lead with MACS3; run `macs2` instead only when the goal is to match an ENCODE-processed peak set exactly.
 
 ## Shift-Extend vs BAMPE: The Critical Choice
 
@@ -165,7 +165,7 @@ The exact ENCODE pattern produces the most-comparable peak sets:
 
 ```bash
 # Per-replicate peak calling (loose threshold)
-macs2 callpeak \
+macs3 callpeak \
     -t rep1.filt.dedup.bam \
     -f BAM -g hs \
     -n rep1 --outdir peaks/rep1/ \
@@ -175,7 +175,7 @@ macs2 callpeak \
     -p 0.01
 
 # Pooled (all replicates)
-macs2 callpeak \
+macs3 callpeak \
     -t rep1.filt.dedup.bam rep2.filt.dedup.bam \
     -f BAM -g hs -n pooled --outdir peaks/pooled/ \
     --nomodel --shift -75 --extsize 150 --keep-dup all -B --SPMR -p 0.01
@@ -219,7 +219,7 @@ idr --samples psr1_peaks.narrowPeak psr2_peaks.narrowPeak \
 
 | Scenario | Recommended caller | Why |
 |----------|-------------------|-----|
-| Bulk ATAC, 2-3 reps, depth >= 25M | MACS2 ENCODE pipeline + IDR | Reproducible, comparable to published peaksets |
+| Bulk ATAC, 2-3 reps, depth >= 25M | MACS3 with the ENCODE parameters + IDR (MACS2 only to match an ENCODE-processed set) | Reproducible, comparable to published peaksets |
 | Bulk ATAC, 1 sample (no rep) | MACS3 callpeak with `-q 0.05`; do not run IDR | IDR is meaningless without reps; tighter q-value substitutes |
 | Bulk ATAC, depth >= 30M, want NFR + flanking nuc structure | MACS3 hmmratac | HMM separates NFR from nucleosome flanks |
 | Multi-replicate joint analysis where rep weighting is symmetric | Genrich `-j` ATAC mode | Joint p-value across reps; built-in chrM and blacklist |
@@ -268,7 +268,7 @@ samtools view -h sample.dedup.bam | \
     samtools view -b > nfr.bam
 samtools index nfr.bam
 
-macs2 callpeak -t nfr.bam -f BAM -g hs -n sample_nfr \
+macs3 callpeak -t nfr.bam -f BAM -g hs -n sample_nfr \
     --nomodel --shift -37 --extsize 75 \
     --keep-dup all -p 0.01
 ```

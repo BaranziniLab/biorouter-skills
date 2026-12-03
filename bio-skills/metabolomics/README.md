@@ -20,6 +20,8 @@ Decision-grade LC-MS and GC-MS metabolomics, from raw data to biological interpr
 | targeted-analysis | MRM/PRM absolute quantification, SIL internal standards, weighted calibration, ICH M10 validation |
 | isotope-tracing | Stable-isotope-resolved metabolomics: 13C/15N tracers, MID, natural-abundance correction, flux vs pool |
 | metabolomics-pipeline | Raw MS to differential metabolites via XCMS and pathway mapping |
+| nmr-metabolomics | 1D NMR FID processing with nmrglue (phase, baseline, integrals) and the referencing, solvent and quantitation limits of a 1H metabolomics study |
+| 13c-metabolic-flux | Steady-state 13C flux inference with mfapy: atom maps, multistart fits and profile-based identifiability |
 
 ## Example Prompts
 
@@ -30,6 +32,8 @@ Decision-grade LC-MS and GC-MS metabolomics, from raw data to biological interpr
 - "Run mummichog on my m/z peaks using the full feature table as the background"
 - "Quantify these targets against an isotope-labeled internal standard with a weighted calibration curve"
 - "Correct my 13C-glucose isotopologue data for natural abundance and compute the labeling pattern"
+- "Process this 1D 1H NMR FID with my acquisition settings and integrate these two regions"
+- "Fit steady-state fluxes to my 13C labeling data and tell me which fluxes the data actually constrain"
 
 ## Requirements
 

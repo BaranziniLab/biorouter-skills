@@ -1,6 +1,6 @@
 # Reporting Guidelines and Domain Metadata Standards
 
-Reviewed against primary or official sources on **2026-10-01**; source-specific access limitations are recorded in the ledger. The dated evidence record is `assets/source_ledger.csv`; the machine-readable selector catalog is `assets/reporting_guidelines.json`.
+Reviewed against primary or official sources on **2026-10-01**; source-specific access limitations are recorded in the ledger. The dated evidence record is `assets/source_ledger.csv`; the machine-readable selector catalog is the one in `scientific-manuscript-writing` (`assets/reporting_guidelines.json` there); this skill keeps no copy.
 
 ## What reporting guidelines do—and do not do
 
@@ -29,7 +29,7 @@ Use the guideline’s current statement together with its explanation and elabor
 Run:
 
 ```bash
-python3 scripts/select_reporting_guidelines.py \
+python3 -I "$WRITING_DIR/scripts/select_reporting_guidelines.py" profile \
   assets/study_profile_template.json \
   --coverage assets/reporting_checklist_template.csv
 ```

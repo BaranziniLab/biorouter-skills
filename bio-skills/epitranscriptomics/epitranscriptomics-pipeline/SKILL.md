@@ -1,9 +1,9 @@
 ---
 name: epitranscriptomics-pipeline
-description: Orchestrates an end-to-end MeRIP-seq / m6A-seq analysis from raw FASTQ to differential m6A peak calls and metagene plots, chaining fastp adapter trimming, STAR splice-aware alignment (NO deduplication for non-UMI MeRIP), deepTools replicate-concordance + IP-enrichment QC, PreSeq saturation curves, exomePeak2 (transcript-aware, GC-bias-aware negative-binomial GLM) peak calling, optional MACS3 broad-peak cross-check, DRACH motif confirmation as a sanity check (NOT a per-peak filter), exomePeak2 differential calling via the four-BAM-vector interface (bam_ip + bam_input control; bam_treated_ip + bam_treated_input treatment), ChIPseeker annotation, and the canonical Guitar metagene with stop-codon enrichment as the biological QC anchor. Use when running a complete MeRIP analysis from raw reads, when chaining the constituent epitranscriptomics skills (merip-preprocessing -> m6a-peak-calling -> m6a-differential -> modification-visualization), or when wrapping the pipeline in Snakemake / Nextflow.
+description: Orchestrates an end-to-end MeRIP-seq / m6A-seq analysis from raw FASTQ to differential m6A peak calls and metagene plots, chaining fastp adapter trimming, STAR splice-aware alignment (NO deduplication for non-UMI MeRIP), deepTools replicate-concordance + IP-enrichment QC, PreSeq saturation curves, peak calling with MACS3 (`--keep-dup all`) or MeTPeak on a current Bioconductor (exomePeak2 only in a pinned Bioconductor 3.18 environment), DRACH motif confirmation as a sanity check (NOT a per-peak filter), differential calling by counting reads on one merged peak set and fitting an IP x condition interaction in DESeq2 (legacy exomePeak2 four-BAM-vector interface only in Bioconductor 3.18), ChIPseeker annotation, and the canonical Guitar metagene with stop-codon enrichment as the biological QC anchor. Use when running a complete MeRIP analysis from raw reads, when chaining the constituent epitranscriptomics skills (merip-preprocessing -> m6a-peak-calling -> m6a-differential -> modification-visualization), or when wrapping the pipeline in Snakemake / Nextflow.
 license: MIT
 tool_type: mixed
-primary_tool: exomePeak2
+primary_tool: DESeq2
 workflow: true
 depends_on:
   - read-qc/fastp-workflow
@@ -19,7 +19,7 @@ qc_checkpoints:
   - after_metagene: "Guitar metagene shows the stop-codon/3'UTR-proximal peak; else STOP (IP failure)"
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -36,11 +36,11 @@ Before using code patterns, verify installed versions match. If versions differ:
 
 If code throws ImportError, AttributeError, or TypeError, introspect the installed package and adapt the example to match the actual API rather than retrying.
 
-exomePeak2 has NO `mode=` or `experiment_design=` argument; differential is triggered by populating `bam_treated_ip` + `bam_treated_input`. MeTPeak defaults are `WINDOW_WIDTH=50, SLIDING_STEP=50, FRAGMENT_LENGTH=100`. MACS3 default `--keep-dup` is 1 and MUST be overridden to `all` for non-UMI MeRIP. Guitar `txTxdb=` is the modern argument name (older releases used `txdb=`).
+exomePeak2 (Bioconductor 3.18 only) has NO `mode=` or `experiment_design=` argument; differential is triggered by populating `bam_treated_ip` + `bam_treated_input`. MeTPeak defaults are `WINDOW_WIDTH=50, SLIDING_STEP=50, FRAGMENT_LENGTH=100`. MACS3 default `--keep-dup` is 1 and MUST be overridden to `all` for non-UMI MeRIP. Guitar `txTxdb=` is the modern argument name (older releases used `txdb=`).
 
 # MeRIP-seq End-to-End Pipeline
 
-**"Analyze my MeRIP-seq data from FASTQ to differential m6A peaks"** -> Orchestrate read alignment (STAR splice-aware to GENOME), IP-enrichment QC (deepTools plotFingerprint, replicate Spearman, PreSeq saturation), m6A peak calling (exomePeak2 transcript-aware default, MACS3 broad as cross-check), DRACH motif sanity check (HOMER), exomePeak2 differential via the four-BAM-vector interface, ChIPseeker feature annotation, and Guitar transcript-feature metagene confirming canonical stop-codon enrichment. Defer per-skill deep treatment to `epitranscriptomics/merip-preprocessing`, `epitranscriptomics/m6a-peak-calling`, `epitranscriptomics/m6a-differential`, and `epitranscriptomics/modification-visualization`.
+**"Analyze my MeRIP-seq data from FASTQ to differential m6A peaks"** -> Orchestrate read alignment (STAR splice-aware to GENOME), IP-enrichment QC (deepTools plotFingerprint, replicate Spearman, PreSeq saturation), m6A peak calling (MACS3 or MeTPeak on a current Bioconductor; exomePeak2 only in a pinned 3.18 environment), DRACH motif sanity check (HOMER), differential by count-on-peaks DESeq2 with an IP x condition interaction, ChIPseeker feature annotation, and Guitar transcript-feature metagene confirming canonical stop-codon enrichment. Defer per-skill deep treatment to `epitranscriptomics/merip-preprocessing`, `epitranscriptomics/m6a-peak-calling`, `epitranscriptomics/m6a-differential`, and `epitranscriptomics/modification-visualization`.
 
 This is a workflow skill: it owns the chaining decisions and hand-offs, not the internals of any one step.
 
@@ -49,7 +49,7 @@ This is a workflow skill: it owns the chaining decisions and hand-offs, not the 
 MeRIP-seq inverts several DNA-pipeline reflexes; the trustworthy callset is decided at these seams.
 
 1. **Do NOT deduplicate non-UMI MeRIP — duplicates are signal, not artifact.** A highly methylated, highly expressed transcript legitimately produces many identical fragments; removing them (or MACS3 default `--keep-dup 1`) erases the strongest m6A peaks. Keep all reads (`--keep-dup all`); only dedup when a UMI is present.
-2. **Enrichment is IP-vs-Input, and differential is a FOUR-BAM comparison.** Every condition needs its own IP AND Input. exomePeak2 has no `mode=`/`experiment_design=` argument; differential is triggered simply by populating `bam_treated_ip` + `bam_treated_input` alongside the control `bam_ip` + `bam_input`.
+2. **Enrichment is IP-vs-Input, and differential is a FOUR-BAM comparison.** Every condition needs its own IP AND Input, and the inputs go into the differential model: the interaction between condition and fraction (IP vs input) is the differential-enrichment test, so an expression change cancels. (Legacy exomePeak2 encoded the same four-BAM comparison by populating `bam_treated_ip` + `bam_treated_input` alongside `bam_ip` + `bam_input`.)
 3. **DRACH is a peak-SET sanity check, never a per-peak filter.** Confirm the motif is enriched across the whole peak set (P-value < 1e-50); post-hoc dropping individual peaks that lack a DRACH match discards real non-canonical sites and biases the callset.
 4. **The Guitar stop-codon metagene is the biological go/no-go.** m6A concentrates near the stop codon / 3'UTR-proximal CDS end; if that enrichment is absent, the IP failed or the antibody is wrong — STOP, do not interpret downstream. And before comparing peak COUNTS across conditions, rarefy BAMs to a common unique-read depth (peak number scales with depth).
 
@@ -57,9 +57,9 @@ MeRIP-seq inverts several DNA-pipeline reflexes; the trustworthy callset is deci
 
 ```
 FASTQ -> fastp trim -> STAR genome align -> samtools sort/index -> deepTools QC + PreSeq saturation
-       -> exomePeak2 peak calling (+ MeTPeak / MACS3 cross-check)
+       -> peak calling: MACS3 (--keep-dup all) or MeTPeak (exomePeak2 only in Bioconductor 3.18)
        -> HOMER DRACH sanity check
-       -> exomePeak2 differential (bam_ip + bam_treated_ip)
+       -> featureCounts on one merged peak set -> DESeq2 ~ condition + fraction + condition:fraction
        -> ChIPseeker feature annotation
        -> Guitar metagene (stop-codon QC anchor) + pyGenomeTracks browser figures
 ```
@@ -126,7 +126,9 @@ preseq lc_extrap -B -o qc/IP_rep1_lc_extrap.txt aligned/IP_rep1.bam
 
 For peak-count comparison across conditions, rarefy BAMs to a common unique-read depth informed by the saturation curve before calling peaks.
 
-## Step 4: exomePeak2 Peak Calling (Per-Condition)
+## Step 4: exomePeak2 Peak Calling (Per-Condition; legacy, Bioconductor 3.18 only)
+
+exomePeak2 was deprecated in Bioconductor 3.19 and removed in 3.20. On a current Bioconductor, skip this step and use Step 5 (MACS3) or MeTPeak as the peak caller; the later steps then read the MACS3 or MeTPeak peak file where they name `exomePeak2_output/Mod.bed`.
 
 **Goal:** Produce a transcript-aware set of m6A peaks with FDR and IP/input fold-change from paired IP/Input genome BAM files, suitable as input to differential analysis, motif scanning, or downstream visualisation.
 
@@ -155,7 +157,9 @@ nrow(peaks)   # SummarizedExomePeak has no length method (would return 1); nrow 
 
 `exomePeak2()` writes fixed filenames under `save_dir/`: `Mod.bed` (BED12 peaks), `Mod.csv` (per-peak fold-change / FDR), `Mod.rds`.
 
-## Step 5: MACS3 Broad-Peak Cross-Check (Optional)
+## Step 5: MACS3 Peak Calling (primary on current Bioconductor; cross-check otherwise)
+
+Call peaks on all IP libraries together against all inputs so that one merged peak set exists for counting in Step 7. Keep the broad or narrow choice the same for every sample and report it.
 
 ```bash
 macs3 callpeak \
@@ -179,46 +183,36 @@ findMotifsGenome.pl \
     -rna -size 100 -len 5,6 -p 8
 ```
 
+`exomePeak2_output/Mod.bed` here and in Steps 8 and 9 is the legacy peak file; substitute your MACS3 or MeTPeak peak BED on a current Bioconductor.
+
 Report DRACH enrichment on the peak set as a sanity check (P-value < 1e-50 expected). NEVER post-hoc filter individual peaks by DRACH.
 
-## Step 7: exomePeak2 Differential (Control vs Treatment)
+## Step 7: Differential m6A by Count-on-Peaks with an IP x Condition Interaction
 
-**Goal:** Identify m6A peaks that change between control and treatment conditions, with per-peak log2FC + FDR, using exomePeak2's integrated peak-calling + differential interface.
+**Goal:** Identify m6A peaks whose IP enrichment over input changes between control and treatment, with per-peak log2FC + FDR, without calling expression changes as methylation changes.
 
-**Approach:** Populate `bam_ip` + `bam_input` with the control arm and `bam_treated_ip` + `bam_treated_input` with the treatment arm; populating the treated arms triggers differential mode (there is NO `mode=` argument). Apply effect-size + FDR filters downstream.
+**Approach:** Count every IP and input library over the ONE merged peak set from Step 5 (or MeTPeak) with featureCounts, then fit `~ condition + fraction + condition:fraction` in DESeq2 with size factors estimated within each fraction. The interaction coefficient is the differential enrichment. Add `batch`, `antibody_lot` or `patient` terms when they vary. The full recipe, the self-testing script and the checks (dispersion, full-rank design, GC) are in `epitranscriptomics/m6a-differential`.
 
 ```r
-library(exomePeak2)
-library(GenomicFeatures)
-library(BSgenome.Hsapiens.UCSC.hg38)
-
-txdb <- makeTxDbFromGFF('refs/annotation.gtf', format='gtf')
-
-ctrl_ip     <- c('aligned/ctrl_IP1.bam', 'aligned/ctrl_IP2.bam', 'aligned/ctrl_IP3.bam')
-ctrl_input  <- c('aligned/ctrl_Input1.bam', 'aligned/ctrl_Input2.bam', 'aligned/ctrl_Input3.bam')
-treat_ip    <- c('aligned/treat_IP1.bam', 'aligned/treat_IP2.bam', 'aligned/treat_IP3.bam')
-treat_input <- c('aligned/treat_Input1.bam', 'aligned/treat_Input2.bam', 'aligned/treat_Input3.bam')
-
-diff_result <- exomePeak2(
-    bam_ip            = ctrl_ip,
-    bam_input         = ctrl_input,
-    bam_treated_ip    = treat_ip,
-    bam_treated_input = treat_input,
-    txdb              = txdb,
-    bsgenome          = BSgenome.Hsapiens.UCSC.hg38,   # bsgenome=, not genome=
-    paired_end        = TRUE,
-    library_type      = 'unstranded',
-    peak_calling_mode = 'exon',
-    save_dir          = 'exomePeak2_diff_output'       # writes DiffMod.bed / DiffMod.csv; no experiment_name arg
-)
-
-diff_table <- Results(diff_result)   # SummarizedExomePeak has no as.data.frame method; Results() returns the data.frame
-# differential effect-size column is DiffModLog2FC (not log2FC)
-sig <- diff_table[diff_table$padj < 0.05 & abs(diff_table$DiffModLog2FC) > 0.5, ]
+library(DESeq2)
+# counts: peaks x libraries from featureCounts on the merged peak set
+# coldata: sample, condition (ctrl/treat), fraction (input/ip), + covariates
+coldata$condition <- factor(coldata$condition, levels = c('ctrl', 'treat'))
+coldata$fraction  <- factor(coldata$fraction,  levels = c('input', 'ip'))
+dds <- DESeqDataSetFromMatrix(counts, coldata, design = ~ condition + fraction + condition:fraction)
+sf <- numeric(ncol(dds))
+for (f in levels(coldata$fraction)) {            # IP and input differ in composition: size factors within each fraction
+    i <- coldata$fraction == f
+    sf[i] <- sizeFactors(estimateSizeFactors(dds[, i]))
+}
+sizeFactors(dds) <- sf
+dds <- DESeq(dds)
+res <- results(dds, name = 'conditiontreat.fractionip')
+sig <- subset(as.data.frame(res), padj < 0.05 & abs(log2FoldChange) > 0.5)
 nrow(sig)
 ```
 
-exomePeak2 has NO `mode=` or `experiment_design=` argument. Populating `bam_treated_ip` + `bam_treated_input` triggers differential output. For batch / antibody-lot covariate adjustment, fall through to featureCounts-on-peaks -> DESeq2 (see `epitranscriptomics/m6a-differential`).
+Legacy only (an environment pinned to Bioconductor 3.18): `exomePeak2(bam_ip=, bam_input=, bam_treated_ip=, bam_treated_input=, txdb=, ...)` with the treated arms populated gives an integrated peak-plus-differential call; there is NO `mode=` or `experiment_design=` argument, and the effect-size column is `DiffModLog2FC`. It cannot encode batch, lot or patient covariates.
 
 ## Step 8: Peak Annotation to Transcript Features
 
@@ -291,7 +285,7 @@ macs3 callpeak \
     --outdir "${OUTPUT_DIR}/peaks" --name m6a
 ```
 
-The full pipeline (incl. exomePeak2 peak calling, DRACH check, ChIPseeker annotation, Guitar metagene) is best orchestrated in Snakemake or Nextflow with the per-skill recipes from the four `epitranscriptomics/` skills.
+The full pipeline (incl. peak calling, DRACH check, ChIPseeker annotation, Guitar metagene) is best orchestrated in Snakemake or Nextflow with the per-skill recipes from the four `epitranscriptomics/` skills.
 
 ## QC Checkpoints
 
@@ -309,8 +303,8 @@ The full pipeline (incl. exomePeak2 peak calling, DRACH check, ChIPseeker annota
 
 | File | Description |
 |------|-------------|
-| `exomePeak2_output/Mod.bed` | exomePeak2 peak BED12 |
-| `exomePeak2_diff_output/DiffMod.bed` | Differential peaks with log2FC + FDR |
+| `exomePeak2_output/Mod.bed` | peak BED12 from legacy exomePeak2 (use the MACS3 or MeTPeak peak file on a current Bioconductor) |
+| `m6a_differential/differential_peaks_all.csv` | Differential peaks (interaction log2FC + FDR) |
 | `motif_output/` | HOMER DRACH motif enrichment report |
 | `figures/m6a_metagene.pdf` | Guitar transcript-feature metagene (stop-codon QC anchor) |
 | `qc/replicate_correlation.pdf` | deepTools Spearman heatmap |
@@ -322,7 +316,7 @@ The full pipeline (incl. exomePeak2 peak calling, DRACH check, ChIPseeker annota
 | Symptom | Cause | Fix |
 |---------|-------|-----|
 | Strongest m6A peaks (high-expression transcripts) vanish | Deduplicated non-UMI MeRIP, or MACS3 default `--keep-dup 1` | Keep all reads (`--keep-dup all`); never dedup non-UMI MeRIP |
-| exomePeak2 runs but gives no differential output | Expected a `mode=`/`experiment_design=` argument | Populate `bam_treated_ip` + `bam_treated_input` to trigger differential |
+| Legacy exomePeak2 runs but gives no differential output | Expected a `mode=`/`experiment_design=` argument | Populate `bam_treated_ip` + `bam_treated_input` to trigger differential (or use the DESeq2 interaction route) |
 | Real non-canonical m6A sites lost | Filtered individual peaks by DRACH presence | DRACH is a peak-SET sanity check (E<1e-50), never a per-peak filter |
 | Peak counts "differ" between conditions but it's depth | Compared raw peak numbers at unequal depth | Rarefy BAMs to a common unique-read depth before cross-condition counts |
 | No stop-codon enrichment in the metagene | IP failure, wrong antibody, or non-m6A signal | STOP; do not interpret downstream (Guitar go/no-go) |
@@ -339,7 +333,7 @@ The full pipeline (incl. exomePeak2 peak calling, DRACH check, ChIPseeker annota
 
 - epitranscriptomics/merip-preprocessing - Per-step preprocessing (trim, align, QC, saturation, IP-over-Input bigWig)
 - epitranscriptomics/m6a-peak-calling - exomePeak2 / MeTPeak / MACS3 deep treatment, DRACH sanity check, m6A-vs-m6Am 5'UTR flag
-- epitranscriptomics/m6a-differential - Differential methods (exomePeak2, QNB, RADAR), batch / lot covariate handling, stoichiometry-vs-expression confound
+- epitranscriptomics/m6a-differential - Differential methods (count-on-peaks DESeq2 interaction, QNB, RADAR; legacy exomePeak2), batch / lot covariate handling, stoichiometry-vs-expression confound
 - epitranscriptomics/modification-visualization - Guitar metagene, peak-centred heatmaps, pyGenomeTracks browser figures
 - epitranscriptomics/m6anet-analysis - ONT direct-RNA alternative for orthogonal stoichiometry validation
 - chip-seq/peak-calling - Sibling IP-vs-input peak-calling framework

@@ -509,3 +509,63 @@ Used in: the number-consistency, narrative-against-data and severity checks of s
 There is no upstream NOTICE file.
 
 The Apache License, Version 2.0, whose full text is reproduced above under K-Dense-AI/scientific-agent-skills, applies to this material.
+
+------------------------------------------------------------------------------
+sxy1499894281/drawio-reconstruction-skill
+Source: https://github.com/sxy1499894281/drawio-reconstruction-skill (SKILL.md, references/batch-scheduling.md, README.md and scripts/check_drawio.py, export_drawio.py, crop_assist.py, batch_manifest.py and batch_verify.py)
+Commit: 7e72ed6d04a138f8da60779d349e97396964d7ac
+Licence: MIT
+Used in: drawio-reconstruction/GUIDE.md (a condensed rewrite of its workflow in Biorouter's words) and the five scripts in drawio-reconstruction/scripts/, which are its scripts with the changes below. The upstream asks that VCG-Bench be cited: Xiaoyan Su, Peijie Dong, Zhenheng Tang, Song Tang, Yuyao Zhai, Kaitao Lin, Liang Chen, Gai Yuhang, Yuyu Luo, Qiang Wang and Xiaowen Chu, "VCG-Bench: Towards A Unified Visual-Centric Benchmark for Structured Generation and Editing" (2026, arXiv:2605.15677).
+Changes: check_drawio.py now refuses a file that declares a DOCTYPE or entity and exits 3 for a compressed page it cannot read; export_drawio.py and batch_verify.py give every child process a timeout; a one-line header was added to each script; the guide drops the host-specific install paths, the agent-identity audit apparatus and the PPTX conversion route. Not included: scripts/validate_review_result.py, the PPTX scripts (check_pptx_compatibility.py, inspect_drawio_for_pptx.py, verify_drawio_pptx.py), references/drawio-to-pptx.md, tests/, agents/openai.yaml, the Chinese README and every image under examples/ and assets/cases/, whose reference pictures may be third-party figures.
+
+MIT License
+
+Copyright (c) 2026 VCG-Bench Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+glebis/claude-skills
+Source: https://github.com/glebis/claude-skills (tufte-report/SKILL.md and tufte-report/references/blocks.md, charts.md, components.md, data-adapter.md and design-tokens.md)
+Commit: 6ad40256007c8085389440616fb3bfdc63cdbe61
+Licence: MIT
+Used in: data-report/GUIDE.md, which rewrites in Biorouter's words the skill's report structure, scope limits, block catalogue, colour roles, data-contract fields and chart guidance, and data-report/scripts/build_report.py, which is new code that implements the block contracts and limits and copies none of the skill's HTML, CSS or JavaScript.
+Changes: pie, donut, 3D and radar charts are refused outright; every KPI must name its source; the report is drawn as inline SVG with no script, no web font, no Chart.js and no network request, and is built from validated JSON only; a patient-level source switches on small-cell, date and identifier rules. Not included: scripts/serve.py and references/preview-server.md (a live-reload web server), the skill's plugin manifest and its example data.
+
+MIT License
+
+Copyright (c) 2025-2026 Gleb Kalinin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -84,12 +84,77 @@ test('D2 lets an extension share a name with its own bundled skill', () => {
   assert.deepEqual(ruleD2([e, b]), []);
 });
 
+test('D2 combines a redirect with the successor’s own bundled skill', () => {
+  const legacy = ext('sample-editor-agent', { status: 'superseded_by:document-tools' });
+  const successor = ext('document-tools', { aliases: [legacy.id] });
+  const bundled = item('sample-editor', {
+    ref: 'bundled:document-tools/sample-editor', catalog: 'extensions',
+    kind: 'bundled-skill', parent: successor.ref,
+  });
+  const rows = [legacy, successor, bundled];
+  assert.deepEqual(ruleD2(rows), []);
+  assert.deepEqual(ruleD4(rows), []);
+
+  const collision = ['D2:name:sampleeditor'];
+  assert.deepEqual(subjects(ruleD2([legacy, successor, { ...bundled, parent: 'extension:other' }])), collision);
+  assert.deepEqual(subjects(ruleD2([{ ...legacy, status: 'superseded_by:other' }, successor, bundled])), collision);
+  assert.deepEqual(subjects(ruleD2([legacy, successor, item('sample-editor')])), collision);
+  assert.deepEqual(subjects(ruleD2([...rows, ext('extra', { aliases: ['sample-editor'] })])), collision);
+  assert.deepEqual(subjects(ruleD2(rows, { skills: ['sample-editor'] })), collision);
+
+  const differentAlias = [legacy, { ...successor, aliases: ['sample-editor'] }, bundled];
+  assert.deepEqual(subjects(ruleD2(differentAlias)), collision);
+  assert.deepEqual(subjects(ruleD4(differentAlias)), ['D4:alias:extension:sample-editor-agent']);
+});
+
 test('D2 lets a skill and an extension share a normalized name only with a written boundary', () => {
   const s = item('chem');
   const e = ext('chemagent', { display_name: 'ChemAgent' });
   assert.deepEqual(subjects(ruleD2([s, e])), ['D2:name:chem']);
   assert.deepEqual(ruleD2([s, { ...e, distinct_from: [{ id: 'chem', boundary: 'methods vs tools' }] }]), []);
   assert.deepEqual(subjects(ruleD2([s, { ...e, distinct_from: [{ id: 'chem', boundary: ' ' }] }])), ['D2:name:chem']);
+});
+
+test('D2 composes a validated extension redirect with the successor’s independent skill boundary', () => {
+  const skill = item('sample-editor', { kind: 'bundle' });
+  const legacy = ext('sample-editor-agent', { status: 'superseded_by:document-tools' });
+  const boundary = { id: skill.id, boundary: 'Editing methods and document tools have separate roles.' };
+  const successor = ext('document-tools', { aliases: [legacy.id], distinct_from: [boundary] });
+
+  assert.deepEqual(ruleD2([legacy, successor, skill]), []);
+  assert.deepEqual(ruleD2([
+    legacy,
+    { ...successor, distinct_from: [] },
+    { ...skill, distinct_from: [{ ...boundary, id: successor.id }] },
+  ]), []);
+});
+
+test('D2 rejects an extension redirect and skill collision with missing or unrelated ownership', () => {
+  const skill = item('sample-editor');
+  const legacy = ext('sample-editor-agent', { status: 'superseded_by:document-tools' });
+  const boundary = { id: skill.id, boundary: 'Editing methods and document tools have separate roles.' };
+  const successor = ext('document-tools', {
+    display_name: 'Sample Editor Agent', aliases: [legacy.id], distinct_from: [boundary],
+  });
+  const collision = ['D2:name:sampleeditor'];
+
+  for (const wrongLegacy of [
+    { ...legacy, status: 'retired' },
+    { ...legacy, status: 'superseded_by:unrelated-tools' },
+  ]) assert.deepEqual(subjects(ruleD2([wrongLegacy, successor, skill])), collision);
+
+  for (const wrongSuccessor of [
+    { ...successor, aliases: ['sample-editor'] },
+    { ...successor, distinct_from: [] },
+    { ...successor, distinct_from: [{ ...boundary, boundary: ' ' }] },
+    { ...successor, distinct_from: [{ ...boundary, id: legacy.id }] },
+  ]) assert.deepEqual(subjects(ruleD2([legacy, wrongSuccessor, skill])), collision);
+
+  const legacyOnlyBoundary = { ...skill, distinct_from: [{ ...boundary, id: legacy.id }] };
+  assert.deepEqual(subjects(ruleD2([legacy, { ...successor, distinct_from: [] }, legacyOnlyBoundary])), collision);
+  assert.deepEqual(subjects(ruleD2([legacy, successor, { ...skill, status: 'retired' }])), collision);
+  assert.deepEqual(subjects(ruleD2([legacy, successor, skill, ext('extra', { aliases: [skill.id] })])), collision);
+  assert.deepEqual(subjects(ruleD2([legacy, successor, skill], { skills: [skill.id] })), collision);
 });
 
 test('D3 flags look-alikes of one catalog and accepts a written boundary', () => {

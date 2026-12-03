@@ -4,7 +4,7 @@ description: "Use when programming with tidyverse data-masked functions (dplyr, 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.2.1"
   origin: "third-party"
   upstream: "jsperger/llm-r-skills/skills/tidy-evaluation@7a10126fafd6d19b340da2661c7559b120264ffb"
   credit: "From llm-r-skills by John Sperger (MIT), packaged for Biorouter by the Baranzini Lab."

@@ -1,0 +1,96 @@
+Third-party material in this skill
+==================================
+
+This skill includes material adapted from the two projects listed below, each
+used under its own licence, reproduced in full under its entry. Biorouter's own
+text and changes are licensed under the Apache License 2.0 (the LICENSE file of
+BaranziniLab/biorouter-skills):
+
+Copyright 2026 Baranzini Lab, University of California, San Francisco
+
+The skill's `license` line is the SPDX expression of everything in this folder.
+
+Files with text adapted from the upstreams below:
+  SKILL.md
+The text was rewritten in new wording for drafting and for a person who signs
+in themselves. The HTML comment under SKILL.md's front matter is the notice that
+the text was changed.
+
+Files shipped unchanged from the Biorouter skill untrusted-content-reading, not
+from an upstream: references/untrusted-content.md.
+
+Ideas only, no text or code taken, and so no licence text shipped: CopilotKit/OpenBot
+(MIT, Copyright (c) 2026 CopilotKit), whose rule that the person is shown exactly what
+would be sent, posted or deleted before it happens, and that a yes covers one kind of
+action and not the next, shaped the "Signing in and posting tools" section.
+
+------------------------------------------------------------------------------
+NousResearch/hermes-agent
+Source: https://github.com/NousResearch/hermes-agent (skills/social-media/xurl/SKILL.md)
+Commit: 9d88be04def04247afa3ce4561a0b18a10a669cf
+Licence: MIT (LICENSE at the repository root)
+Copyright: Copyright (c) 2025 Nous Research
+NOTICE: the repository has no NOTICE file that covers this skill.
+Names as the file publishes them: its author line reads "xdevplatform + openclaw + Hermes Agent", and its attribution section names the X developer platform team's xurl command-line tool (xdevplatform/xurl), the OpenClaw skill it derives from (openclaw/openclaw, skills/xurl/SKILL.md) and a Hermes adaptation that keeps the safety guardrails verbatim.
+People: Teknium and Julien Talbot wrote the lines of the file that were drawn on (blame at the commit above).
+Changes: the secret-safety rules (never read or print the credential file, never ask for credentials in chat, no inline secrets, no verbose mode, check sign-in only through a status answer), the rule to stop when sign-in is missing, the rule to confirm the target and the person's intent before any write and the rule that only the provider's own answer proves a write were rewritten in new wording for a drafting skill with no command-line tool. The command-line tool, its commands, raw API mode, direct messages, follow, block and mute commands, the search-and-engage workflow and the plain-file token store were not taken.
+
+------------------------------------------------------------------------------
+Licence text of NousResearch/hermes-agent (LICENSE), verbatim:
+
+MIT License
+
+Copyright (c) 2025 Nous Research
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+xdevplatform/xurl
+Source: https://github.com/xdevplatform/xurl (SKILL.md, lines 18 to 30)
+Commit: 18dcb447f090667171ff23666a05d6d387e2aa73 (v1.3.4)
+Licence: MIT (LICENSE at the repository root)
+Copyright: Copyright (c) 2024 Santiago Medina Rolong
+NOTICE: the repository has no NOTICE file.
+People: Marat Khairullin and Santiago Medina Rolong wrote the lines of the file that were drawn on (blame at the commit above).
+Changes: the "Secret Safety (Mandatory)" block was rewritten in new wording: the credential store and a live-token printing command are never read or run, nothing secret goes on a command line, and no credential is asked for in chat. Its tool-specific commands and flags were not taken, and the skill ships no command.
+
+------------------------------------------------------------------------------
+Licence text of xdevplatform/xurl (LICENSE), verbatim:
+
+MIT License
+
+Copyright (c) 2024 Santiago Medina Rolong
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

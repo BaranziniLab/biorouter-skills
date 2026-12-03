@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: requests
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -15,19 +15,19 @@ metadata:
 
 ## Version Compatibility
 
-Reference examples tested with: requests 2.31+, Ensembl REST API (release 110+); Ensembl release schedule is roughly quarterly
+Reference examples tested with: requests 2.31+, Ensembl REST API (release 110+; release 116 was current on 2026-12-01); Ensembl release schedule is roughly quarterly
 
 Before using code patterns, verify installed versions match. If versions differ:
 - Python: `pip show requests`
 - API surface: check release notes at https://rest.ensembl.org
 
-Each Ensembl release has an archive REST endpoint (e.g. `https://e110.rest.ensembl.org`) for reproducibility.
+Each Ensembl release has an archive REST host for reproducibility, written `https://e<release>.rest.ensembl.org` (for example `e110`). Checked with live requests on 2026-12-01: `e110.rest.ensembl.org` answers with an HTTP redirect to the month-named host `jul2023.rest.ensembl.org`, `e115` to `sep2025.rest.ensembl.org` and `e116` (the current release, per `https://rest.ensembl.org/info/data`) to `jun2026.rest.ensembl.org`. The `eNNN` form therefore works, but your HTTP client must follow redirects (Python `requests` does for GET; `curl` needs `-L`), and you may pin either spelling.
 
 # Ensembl REST
 
 **"Pull Ensembl-native gene / transcript / variant data programmatically"** -> Ensembl REST is distinct from NCBI Entrez and BioMart. It is the right answer for: stable Ensembl IDs, transcript / exon structure, VEP (Variant Effect Predictor) annotation, Compara orthologs at vertebrate scale, regulatory feature annotation, and any workflow rooted in Ensembl's coordinate system.
 
-Two facts dominate Ensembl REST work: (1) the **15 req/sec / 55,000 req/hour rate limit** — high enough for hundreds of queries, low enough that bulk work (>5,000) belongs in BioMart instead; (2) **versioned archive endpoints** — `https://e110.rest.ensembl.org` pins to release 110 for reproducibility, while `https://rest.ensembl.org` follows the current release.
+Two facts dominate Ensembl REST work: (1) the **15 req/sec / 55,000 req/hour rate limit** - high enough for hundreds of queries, low enough that bulk work (>5,000) belongs in BioMart instead; (2) **versioned archive endpoints** - `https://e110.rest.ensembl.org` pins to release 110 for reproducibility (it redirects to `jul2023.rest.ensembl.org`), while `https://rest.ensembl.org` follows the current release.
 
 - Python: `requests.get('https://rest.ensembl.org/...')`
 - Web: https://rest.ensembl.org (interactive doc with try-it-now)
@@ -65,8 +65,9 @@ For non-vertebrate work, check `ensemblgenomes.org` mirrors. As of 2024, Ensembl
 | URL | Behavior |
 |---|---|
 | `https://rest.ensembl.org` | Current release (rolling) |
-| `https://e110.rest.ensembl.org` | Pinned to release 110 |
-| `https://e111.rest.ensembl.org` | Pinned to release 111 |
+| `https://e110.rest.ensembl.org` | Pinned to release 110 (redirects to `jul2023.rest.ensembl.org`) |
+| `https://e115.rest.ensembl.org` | Pinned to release 115 (redirects to `sep2025.rest.ensembl.org`) |
+| `https://e116.rest.ensembl.org` | Release 116, the current release when checked (redirects to `jun2026.rest.ensembl.org`) |
 | `https://grch37.rest.ensembl.org` | Pinned to GRCh37 (legacy assembly) |
 
 For any published analysis, pin the release. Ensembl releases change gene model versions, exon coordinates, and transcript annotations — re-running a pipeline a year later against the live endpoint may produce different results.
@@ -264,7 +265,7 @@ def batch_symbols(species, symbols):
 ### Archive endpoint for reproducibility
 
 ```python
-# Pin to release 110
+# Pin to release 110 (the host redirects to jul2023.rest.ensembl.org; requests follows redirects for GET)
 ARCHIVE = 'https://e110.rest.ensembl.org'
 r = requests.get(f'{ARCHIVE}/lookup/symbol/human/BRCA1', headers={'Accept': 'application/json'})
 print(r.json()['id'])

@@ -18,6 +18,7 @@ Phylogenetic tree analysis covering I/O, manipulation, visualization, distance-b
 | bayesian-inference | MrBayes, BEAST2, RevBayes, PhyloBayes, MCMC convergence diagnostics, stepping-stone model comparison, CAT models |
 | divergence-dating | Molecular clocks, fossil calibration, BEAST2/MCMCTree/TreePL, tip-dating, effective-prior checks |
 | species-trees | ASTRAL/coalescent methods, concordance factors, gene tree discordance, ILS and the anomaly zone |
+| comparative-methods-and-placement | Phylogenetic comparative methods (PGLS, signal) and placement of query sequences on a reference tree (EPA-ng, pplacer, gappa) |
 
 ## Example Prompts
 
@@ -40,6 +41,7 @@ Phylogenetic tree analysis covering I/O, manipulation, visualization, distance-b
 - "Infer a species tree from my multi-locus dataset using ASTRAL"
 - "Should I concatenate or use coalescent methods for my phylogenomic data?"
 - "Analyze my multi-gene dataset with partitioned models"
+- "Test whether these two traits are related across species with PGLS and estimate lambda"
 
 ## Requirements
 

@@ -13,7 +13,7 @@ line below says otherwise. Files listed as excluded were not copied. The two
 other MIT sources (Wentor AI, Regis A. Ely) were rewritten in Biorouter's words,
 as the lines for them say.
 
-Changes: Version 1.2.0 rewords the source-change note at the top of 2 reference guides; no upstream text changes.
+Changes: Version 1.2.0 rewords the source-change note at the top of 2 reference guides; no upstream text changes. Version 1.2.1 moves the grant requirements guide and the two grant scaffolds to grant-funding-strategy; no other upstream text changes.
 
 - references/scholar-evaluation.md and references/scholar-evaluation/
   Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/ec59a29a03d5c40f73ab40878df04860bc00e876/skills/scholar-evaluation

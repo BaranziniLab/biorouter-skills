@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: g:Profiler
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from GeneAgent (National Library of Medicine; Zhizheng Wang, Qiao Jin, Chih-Hsuan Wei, Shubo Tian, Po-Ting Lai, Qingqing Zhu, Chi-Ping Day, Christina Ross, Robert Leaman and Zhiyong Lu)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

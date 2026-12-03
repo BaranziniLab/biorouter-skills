@@ -15,7 +15,7 @@
   },
   "registries": {
     "authorship_manifest": "authorship.json",
-    "claim_evidence": "claims.csv",
+    "claim_evidence": "claims_ledger.tsv",
     "consistency_manifest": "consistency_manifest.json",
     "reporting_coverage": "reporting_coverage.json",
     "source_manifest": "source_manifest.json"

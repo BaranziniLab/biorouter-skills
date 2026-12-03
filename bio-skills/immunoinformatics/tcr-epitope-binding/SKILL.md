@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of tcr-bcr-analysis/tcr-bcr-analysis
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   status: "superseded_by:tcr-bcr-analysis/tcr-bcr-analysis-specificity-annotation"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

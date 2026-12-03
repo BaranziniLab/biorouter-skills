@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: Bio.Entrez
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -23,7 +23,7 @@ Before using code patterns, verify installed versions match. If versions differ:
 - Python: `pip show biopython geoparse` then introspect signatures
 - R: `packageVersion('GEOquery')`
 
-If the GSE structure doesn't match expectations (missing fields, malformed series matrix), re-fetch from FTP directly and inspect the SOFT or MINiML file as source of truth.
+If the GSE structure doesn't match expectations (missing fields, malformed series matrix), re-fetch from the NCBI GEO file server directly (use the HTTPS mirror, `https://ftp.ncbi.nlm.nih.gov/geo/...`, which serves the same tree as FTP and passes through proxies and firewalls that block FTP) and inspect the SOFT or MINiML file as source of truth.
 
 # GEO Data
 
@@ -33,7 +33,7 @@ The single most-missed gotcha: **SuperSeries**. A GSE may be a meta-container (`
 
 - Python: `Entrez.esearch(db='gds')`, GEOparse for full series download
 - R: `GEOquery::getGEO()` (Bioconductor; more mature than GEOparse)
-- CLI: `wget` from `ftp.ncbi.nlm.nih.gov/geo/series/...`
+- CLI: `wget` or `curl -O` from `https://ftp.ncbi.nlm.nih.gov/geo/series/...` (the HTTPS mirror of the GEO FTP tree; same paths)
 
 ## Required Setup
 
@@ -73,7 +73,7 @@ h = Entrez.esummary(db='gds', id='200122288')   # example
 r = Entrez.read(h)[0]; h.close()
 print(r.get('summary'))   # may or may not flag SuperSeries
 # Definitive check: download SOFT and grep:
-#   curl ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE122nnn/GSE122288/soft/GSE122288_family.soft.gz | zgrep Series_relation
+#   curl -sL https://ftp.ncbi.nlm.nih.gov/geo/series/GSE122nnn/GSE122288/soft/GSE122288_family.soft.gz | zgrep Series_relation
 ```
 
 A `SuperSeries of: GSE12345` line means the SuperSeries' samples are the union of all SubSeries — almost certainly mixed-platform / mixed-batch. Process each SubSeries independently.
@@ -368,9 +368,9 @@ def geo_from_pubmed(pmid):
 
 ### GEOparse supplementary files flakey
 - **Trigger:** `gse.download_supplementary_files()` silently misses files.
-- **Mechanism:** Known issue with the GEOparse FTP enumeration since ~2022.
+- **Mechanism:** Known issue with the GEOparse FTP enumeration of supplementary files since ~2022.
 - **Symptom:** Local cache missing CEL or counts files.
-- **Fix:** Use R GEOquery or direct FTP `wget -r` on the suppl/ subdirectory.
+- **Fix:** Use R GEOquery or a direct HTTPS download (`wget -r -np` on the series `suppl/` directory under `https://ftp.ncbi.nlm.nih.gov/geo/`).
 
 ### ArrayExpress URL rot
 - **Trigger:** Old paper links `https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-1234/`.
@@ -392,7 +392,7 @@ def geo_from_pubmed(pmid):
 | Matrix file has no expression data | SuperSeries with no aggregate matrix | Pull per-SubSeries matrices |
 | Submitter "normalized" matrix gives different result than paper | Hidden submitter transforms | Re-process from raw |
 | 404 on ArrayExpress URL | Migrated to BioStudies | Use new BioStudies URL |
-| GEOparse missing CEL files | Known flake | Use R GEOquery or direct FTP |
+| GEOparse missing CEL files | Known flake | Use R GEOquery or direct HTTPS download from the GEO file server |
 | GEOmetadb-based pipeline missing recent series | DB unmaintained | Switch to pysradb / Entrez |
 
 ## References

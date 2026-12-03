@@ -4,7 +4,7 @@ description: "Prepare R packages for CRAN submission by checking for common ad-h
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.2.1"
   origin: "third-party"
   upstream: "posit-dev/skills/r-lib/r-cran-extrachecks@951959403f4ecc9d0274adf35538fc67153b6f31"
   upstream_version: "1.1"

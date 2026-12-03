@@ -31,7 +31,7 @@ Tell your AI agent what you want to do:
 
 ### CONSORT trial diagram
 
-> "CONSORT 2010-compliant trial flow: 200 assessed, 50 excluded with reasons, 150 randomized 1:1, then per-arm allocation/loss/analyzed boxes."
+> "CONSORT 2025-compliant trial flow (participant flow items 22a-22b): 200 assessed, 50 excluded with reasons, 150 randomized 1:1, then per-arm allocation/loss/analyzed boxes."
 
 ### Variant QC pipeline
 
@@ -68,7 +68,7 @@ Tell your AI agent what you want to do:
 
 - **Max 4-5 axes for alluvial.** Above this, even with optimal ordering, crossings dominate.
 
-- **CONSORT 2010 is required** for randomized clinical trials. Use the `consort` R package to ensure all required boxes are present.
+- **CONSORT 2025 replaced CONSORT 2010** as the reporting guideline for randomised trials, and its participant flow items (22a-22b) are what the flow diagram shows. Use the `consort` R package to scaffold the boxes, then check every number and reason against those items.
 
 - **plotly Sankey static export requires kaleido.** `pip install kaleido`; orca is EOL.
 

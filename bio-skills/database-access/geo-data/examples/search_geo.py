@@ -63,7 +63,7 @@ for s in search_geo(
     print(f'  {s["Accession"]:12} {s["n_samples"]:>4} samples  {s["GPL"]:<10}  {s["title"][:60]}')
     time.sleep(DELAY)
 
-print('\n=== SuperSeries detection (live FTP check) ===')
+print('\n=== SuperSeries detection (live check against the GEO HTTPS mirror) ===')
 for gse in ['GSE122288', 'GSE123456']:
     info = detect_super_series(gse)
     if info['super_of']:

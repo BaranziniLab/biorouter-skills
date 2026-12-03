@@ -43,29 +43,24 @@ web excerpt, or machine summary as if the full paper was assessed.
 
 ## DOI checks and bibliographic identity
 
+`scripts/verify_citations.py` was retired and is now a stub that prints the replacement. Check a
+reference list with `claim-evidence-integrity`'s `verify_refs.py`, after approval to send the
+public DOIs (CEI_DIR is that skill's directory):
+
 ```bash
-python scripts/verify_citations.py review.md --output review_citation_report.json
+python3 "$CEI_DIR/scripts/verify_refs.py" review.md --project-root . --ids-only
 ```
 
-Optional `--email` supplies a real contact to the Crossref polite pool. The
-helper extracts unique DOI candidates, URL-encodes them, and checks
-`GET https://doi.org/api/handles/{doi}`. Registration requires a successful
-Handle `responseCode=1` and matching identifier, not HTTP 200 alone. It then
-requests `GET https://api.crossref.org/works/{doi}` and checks metadata identity.
-These public singleton reads require no key or pagination.
+It resolves each DOI or PMID in Crossref, the doi.org handle registry, OpenAlex and PubMed,
+compares the record's title and authors with the entry, and reads retraction and correction
+notices. Registration alone does not establish identity: a registered DOI can belong to a
+different paper. Transient errors and throttling are not proof of fabrication, and a failed
+notice check means the status is unknown, not clear.
 
-Read the report's `verified` as **registration confirmed**, `failed` as
-**unresolved/missing/inconclusive**, and `metadata_unavailable` as **manual
-metadata follow-up needed**. Transient errors and throttling are not proof of
-fabrication. Crossref does not cover every registration agency. The script
-preserves the original Crossref message and full author list; its compatibility
-formatting methods are previews, not compliant APA or Nature output.
-
-DOI extraction is heuristic: inspect ambiguous trailing punctuation and older
-suffixes with parentheses. Citations without DOIs require manual verification.
-Check titles, authors, year, version, correction/retraction notices, and that
-the source actually supports the cited statement. Registered identifiers and
-accessible URLs do not establish those properties.
+DOI extraction is heuristic: inspect ambiguous trailing punctuation and older suffixes with
+parentheses. Citations without DOIs require manual verification. Check titles, authors, year,
+version, correction and retraction notices, and that the source actually supports the cited
+statement. Registered identifiers and accessible URLs do not establish those properties.
 
 Sources: [Handle proxy API](https://www.handle.net/proxy_servlet.html),
 [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/).

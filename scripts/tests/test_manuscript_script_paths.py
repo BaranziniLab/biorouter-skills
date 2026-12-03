@@ -32,7 +32,7 @@ class ManuscriptScriptPathTest(unittest.TestCase):
         )
 
     def test_every_entry_point_runs_isolated_from_the_working_folder(self):
-        self.assertEqual(len(ENTRY_POINTS), 8)
+        self.assertEqual(len(ENTRY_POINTS), 6)
         with tempfile.TemporaryDirectory() as tmp:
             for planted in ("_common.py", "validate_manifest.py"):
                 (Path(tmp) / planted).write_text(PLANTED, encoding="utf-8")
@@ -61,11 +61,10 @@ class ManuscriptScriptPathTest(unittest.TestCase):
                 ("validate_manifest.py", "source_manifest.json", "--kind", "source"),
                 ("select_reporting_guidelines.py", "select", "--study-design", "randomized_trial"),
                 ("select_reporting_guidelines.py", "check", "reporting_coverage.json"),
-                ("audit_claims.py", "manuscript.md", "claims.csv", "source_manifest.json"),
                 ("check_consistency.py", "consistency_manifest.json"),
-                ("check_references.py", "source_manifest.json"),
                 ("validate_authorship.py", "authorship.json"),
-                ("lint_manuscript.py", "manuscript.md", "--manifest", "manuscript_manifest.json"),
+                ("lint_manuscript.py", "manuscript.md", "--manifest", "manuscript_manifest.json",
+                 "--ledger", "claims_ledger.tsv", "--sources", "source_manifest.json"),
             ]
             for name, *args in commands:
                 with self.subTest(command=name, args=args):

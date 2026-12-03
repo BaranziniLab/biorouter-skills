@@ -1,13 +1,13 @@
 ---
 name: figure-qa
-description: "Check a rendered scientific figure before it goes into a paper, poster or slide: size, DPI, fonts embedded and large enough, palette and colour-blind safety, clipped or overlapping text, verbatim labels present, and a visual review of the rendered PNG. Use when the user says check this figure, QA this figure, is this figure ready for the journal, or after you make a figure that will be submitted. Works on PNG, TIFF, JPEG, PDF, SVG and on the Python script that drew the figure."
+description: "Check a rendered scientific figure before it goes into a paper, poster or slide: size, DPI, fonts embedded and large enough (measured from the PDF as drawn), palette and colour-blind safety (simulated colour vision deficiency), plot-type and statistics checks per panel, clipped or overlapping text, verbatim labels present, and a visual review of the rendered PNG. Use when the user says check this figure, QA this figure, is this figure ready for the journal, or after you make a figure that will be submitted. Works on PNG, TIFF, JPEG, PDF, SVG and on the Python script that drew the figure."
 license: Apache-2.0 AND MIT AND BSD-3-Clause
 user-invocable: true
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
   origin: "adapted"
   upstream: "Haojae/scipilot-figure-skill@43098ddb9e6a6d142218540c114f9ed38922fc42; K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876; neuromechanist/research-skills@1bbc8382711216a39cee05e6e096acbf6b1b6d65; posit-dev/skills@951959403f4ecc9d0274adf35538fc67153b6f31 (see LICENSE-UPSTREAM)"
-  credit: "Adapted from research-skills by Seyed (Yahya) Shirazi (BSD-3-Clause) and 3 more."
+  credit: "Adapted from research-skills by Seyed (Yahya) Shirazi (BSD-3-Clause) and 6 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
@@ -41,6 +41,7 @@ Before running anything, find or ask for:
 - every verbatim string the figure must show (panel letters, axis titles, key labels): without
   this list the text check in `check_raster.py` does not run, and a missing label looks like a pass;
 - the project's palette, if it has one (a `theme.json`, or a named palette such as `okabe-ito`).
+- the figure's argument: fill in `references/figure-contract.md` (core conclusion, panel map, hero and control panels, statistics needed, reviewer risk, whether the data are measured or simulated) from what the author gives you. A field you cannot fill is reported as not stated.
 
 `references/journal-specs.json` is the one data file for the journal numbers the scripts check
 (minimum point size and DPI, column widths, panel-label style, and how recently each was confirmed);
@@ -62,6 +63,8 @@ the user's environment.
 | matplotlib `Figure` in a script you control | `from visual_qa import audit_layout, render_preview` | missing glyphs, text clipped at the canvas edge, overlapping tick labels; writes a PNG preview |
 | the palette used | `python scripts/palette_audit.py --color '#0072B2' --color '#E69F00' --background '#FFFFFF'` (or `--palette <name>`, `--list-palettes`) | contrast against the background and grayscale separation of each pair of colours |
 | label text, colours, caption, axis limits | `python3 -I scripts/semantic_checks.py spelling --svg FIG.svg` (also `colour-state`, `caption-groups`, `limits`; see `references/publication-checklist.md`) | possible misspellings in SVG text or OCR output, red and green as the only state code, plotted groups the caption never names, values outside or hard against the axis limits |
+| exported PDF | `python3 -I scripts/pdf_text_sizes.py FIG.pdf --journal nature` | the smallest text size the PDF really draws (font size times the matrices in force), so mathtext superscripts and figures rescaled on placement are measured; exit 1 below the journal minimum, 3 when nothing could be read |
+| colours used | `python3 -I scripts/cvd_palette_check.py --palette okabe-ito` (or `--colour HEX` for each colour) | the colour difference of every pair under normal vision and simulated protanopia, deuteranopia and tritanopia; a screen, not a standard |
 | any raster image | `python scripts/image_metadata.py FIG` | embedded DPI, physical size in mm, colour mode, ICC profile |
 
 The exit-code contract of `check_raster.py`, `check_svg.py` and `check_plot_script.py`
@@ -86,6 +89,8 @@ another image-reading tool your chat has) and judge:
 - can readers identify groups or states in grayscale or with colour vision differences through markers, line styles or direct labels?
 - is anything decorative that carries no data (3D effects, heavy grids, shadows)?
 
+Judge the figure panel by panel as well as whole: cut one crop per panel from the PNG at final size and look at each, because faint labels, annotation lines that cross each other and series colours a reader could swap do not stand out in the whole-figure view. A defect seen only in a crop is still a finding.
+
 If you cannot view images in this chat, say so, skip this step, and report the figure as checked
 by scripts only. Do not guess at what the figure looks like.
 
@@ -94,6 +99,7 @@ by scripts only. Do not guess at what the figure looks like.
 - The caption states the error type (SD, SEM, 95% CI, IQR), n, the test and its correction, and
   what the significance marks mean.
 - Compare the axis, panel and legend labels with the plotted variables and units. Check that group names and visual encodings agree with the caption (`semantic_checks.py caption-groups` lists plotted groups the caption never names).
+- Each panel's plot type owes the reader certain things (what `n` counts, what the interval is, the whisker rule, the normalisation of a heat map). `references/plot-type-checks.md` lists them; report a gap as a finding and ask the author rather than filling it in.
 - A comparison in the caption is made between groups that were measured the same way; if the arms differ (assay, cohort, time point, denominator), the caption says so instead of comparing them.
 - A plot that trades two measures against each other marks which corner is better.
 - Every number on the figure matches the source table or the script's output.

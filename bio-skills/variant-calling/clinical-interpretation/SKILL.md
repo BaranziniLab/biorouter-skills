@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of clinical-databases/clinical-datab
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   status: "superseded_by:clinical-databases/clinical-databases-acmg-classification"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

@@ -4,10 +4,11 @@ description: "Orchestrate a full Julia package freshening, one step at a time wi
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.1.2"
   origin: "adapted"
   upstream: "timholy/claude_config/skills/freshen-package@225ce60094c1ecb823b3cb7abf2fd390185643ef"
-  upstream_licence: "MIT"
+  credit: "Adapted from claude_config by Tim Holy (MIT)."
+  curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from timholy/claude_config (skills/freshen-package, commit 225ce60094c1), MIT. Changes: renamed with a julia- prefix; Claude Code paths, slash commands and subagent names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
@@ -66,7 +67,7 @@ Not part of this bundle. Look for `mutable struct` types whose fields are never 
 
 ### Optional: design review
 
-Not part of this bundle. If the user wants one, review the package's overall design (module structure, abstractions, extension points) and write the findings as a plan in the format of julia-review-api's `references/plan-file.md`, so julia-review-implement can carry it out.
+Not part of this bundle. If the user wants one, review the package's overall design (module structure, abstractions, extension points) and write the findings as a plan in the [plan schema](../julia-review-api/references/plan-file.md), so julia-review-implement can carry it out.
 
 ---
 

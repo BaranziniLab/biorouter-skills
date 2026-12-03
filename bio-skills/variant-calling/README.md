@@ -23,6 +23,9 @@ Variant calling and VCF/BCF file manipulation. Covers germline SNP/indel calling
 | variant-calling-vcf-statistics | Interpret QC metrics (Ti/Tv, het/hom by ancestry, HWE excess-het, contamination, relatedness) and screen cohorts for swaps/sex with bcftools stats, vcftools, somalier, peddy, KING |
 | variant-calling-consensus-sequences | Apply variants to a reference FASTA (bcftools) or build viral consensus (iVar), with phasing/chimera checks, no-coverage masking, and diploid/symbolic-SV boundaries |
 | variant-calling-pipeline | Germline FASTQ to a filtered, normalized, benchmarked VCF: reference-genome commitment, canonical step order (normalize before annotate), engine + joint-calling selection, cohort-size filtering, stratified hap.py/vcfeval benchmarking |
+| somatic-variant-calling | Somatic SNV and indel calling with Mutect2 (panel of normals, contamination, orientation bias), a second caller, consensus and CHIP separation; research use only |
+| repeat-expansions | Repeat-expansion genotyping with ExpansionHunter, STRling, TRGT, LongTR and Straglr, with read length limits, interruptions and how to report a size range |
+| regulatory-variant-effect | Plan and read a sequence-model prediction of a non-coding variant effect; public-tier chat and public variants only, key in the secret store, sends nothing itself |
 
 ## Example Prompts
 

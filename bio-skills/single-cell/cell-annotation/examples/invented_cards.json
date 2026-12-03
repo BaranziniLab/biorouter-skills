@@ -1,0 +1,5 @@
+{
+  "0": {"n_cells": 812, "top_markers": ["CD3E", "CD3D", "IL7R", "TRAC"], "reference_label": "T cell"},
+  "1": {"n_cells": 640, "top_markers": ["MS4A1", "CD79A", "CD74"], "reference_label": "B cell"},
+  "2": {"n_cells": 95, "top_markers": ["CD3E", "CD79A", "MS4A1", "CD3D"], "reference_label": "T cell"}
+}
