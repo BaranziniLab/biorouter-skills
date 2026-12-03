@@ -121,6 +121,57 @@ class GuardTests(unittest.TestCase):
         self.refused(f"SELECT * FROM '{link}/*.csv'", fragment="outside the allowed")
         self.refused(f"SELECT * FROM '{link}/x.csv'", fragment="outside the allowed")
 
+    def test_wildcard_cannot_reach_a_symlinked_folder_outside_the_allowed_folder(self):
+        secret = self.root / "secret"
+        secret.mkdir()
+        (secret / "passwd.csv").write_text("x\n")
+        os.symlink(secret, self.inp / "lnk")
+        self.refused(f"SELECT * FROM '{self.inp}/*/passwd.csv'", fragment="outside the allowed")
+        self.refused(f"SELECT * FROM read_csv('{self.inp}/*/passwd.csv')", fragment="outside the allowed")
+        self.refused(f"SELECT * FROM '{self.inp}/*/*.csv'", fragment="outside the allowed")
+        self.refused(f"SELECT * FROM '{self.inp}/**/passwd.csv'", fragment="**")
+
+    def test_wildcard_in_last_segment_cannot_match_a_symlinked_file(self):
+        target = self.root / "outside.csv"
+        target.write_text("x\n")
+        os.symlink(target, self.inp / "leak.csv")
+        self.refused(f"SELECT * FROM '{self.inp}/*.csv'", fragment="outside the allowed")
+        self.refused(f"SELECT * FROM '{self.inp}/l*.csv'", fragment="outside the allowed")
+
+    def test_wildcard_inside_the_allowed_folder_still_passes(self):
+        (self.inp / "sub").mkdir()
+        (self.inp / "sub" / "x.csv").write_text("1\n")
+        self.assertEqual(self.judge(f"SELECT * FROM '{self.inp}/*/x.csv'"), "SELECT")
+        self.assertEqual(self.judge(f"SELECT * FROM '{self.inp}/*.csv'"), "SELECT")
+
+    def test_scheme_text_outside_a_path_position_is_allowed(self):
+        self.assertEqual(self.judge("SELECT * FROM t WHERE c = 'ICD10CM:E11.9'"), "SELECT")
+        self.assertEqual(self.judge("SELECT 'Note: ok' AS n, 'SNOMED:44054006' AS code"), "SELECT")
+        self.assertEqual(self.judge("SELECT 'LOINC:2160-0' AS code FROM t"), "SELECT")
+
+    def test_scheme_text_in_a_path_position_is_refused(self):
+        self.refused("SELECT * FROM 'file:x'", fragment="scheme")
+        self.refused("SELECT * FROM read_csv('file:x')", fragment="scheme")
+        self.refused("SELECT 'file:x.csv' AS f", fragment="scheme")
+        self.refused("SELECT * FROM t JOIN 'a:x' USING (id)", fragment="scheme")
+
+    def test_traversal_spellings_are_refused(self):
+        d = self.inp
+        self.refused(f"SELECT * FROM '{d}/ ../x.csv'", fragment="..")
+        self.refused(f"SELECT * FROM '{d}/\t../x.csv'", fragment="..")
+        self.refused(f"SELECT * FROM '{d}/%2e%2e/x.csv'", fragment="..")
+        self.refused(f"SELECT * FROM '{d}/%2E%2E/x.csv'", fragment="..")
+        self.refused(f"SELECT * FROM '{d}/**'", fragment="**")
+        self.refused(f"SELECT * FROM '{d}/**/x.csv'", fragment="**")
+
+    def test_export_cannot_write_through_a_symlink_in_the_output_folder(self):
+        p = self.inp / "a.csv"
+        p.write_text("a\n")
+        os.symlink(self.root / "elsewhere.csv", self.out / "link.csv")
+        self.refused(f"COPY (SELECT * FROM '{p}') TO '{self.out}/link.csv'", "export", "outside the output")
+        os.symlink(p, self.out / "into_input.csv")
+        self.refused(f"COPY (SELECT * FROM '{p}') TO '{self.out}/into_input.csv'", "export")
+
     def test_glob_with_empty_base_is_the_root_not_the_cwd(self):
         for sql in ("SELECT * FROM '/*.csv'", "SELECT * FROM '/*'", "SELECT * FROM read_csv('/*/*.csv')"):
             with self.assertRaises(sql_guard.Refused) as ctx:

@@ -28,8 +28,10 @@ import os
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 MAX_BYTES = 256 * 1024
+MAX_GLOB_ENTRIES = 5000
 EXIT_REFUSED = 3
 
 READ_FIRST = {"SELECT", "WITH", "FROM", "VALUES", "DESCRIBE", "SUMMARIZE", "SHOW", "EXPLAIN"}
@@ -209,12 +211,16 @@ def strip_end(tokens):
     return tokens
 
 
+def path_segments(value):
+    """The parts of a path, decoded and trimmed, so '%2e%2e', ' ..' and a tab before '..' all read as '..'."""
+    return [part.strip() for part in re.split(r"[\\/]", unquote(value))]
+
+
 def path_like(value):
     return bool(
-        has_scheme(value)
-        or value.startswith(("/", "./", "../", "~", "\\\\"))
+        value.startswith(("/", "./", "../", "~", "\\\\"))
         or re.match(r"^[A-Za-z]:[\\/]", value)
-        or ".." in re.split(r"[\\/]", value)
+        or ".." in path_segments(value)
         or Path(value.lower()).suffix in DATA_EXTENSIONS
         or any(ch in value for ch in "*?") and ("/" in value or "." in value)
     )
@@ -235,9 +241,67 @@ SCHEME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*:")
 
 
 def has_scheme(value):
-    """True for any 'name:' prefix (file:/x, http:x, s3://b, a:/x). Fails closed: a
-    Windows drive letter is refused too, since DuckDB may strip the prefix."""
+    """True for any 'name:' prefix (file:/x, http:x, s3://b, a:/x). Used where the text
+    is a path: a Windows drive letter is refused too, since DuckDB may strip the prefix."""
     return bool(SCHEME_PATTERN.match(value))
+
+
+def text_scheme_refused(value, in_from):
+    """A 'name:' text is refused only where DuckDB could read it as a file: in a FROM or
+    JOIN position, or when what follows the colon looks like a path. Ordinary codes such as
+    ICD10CM:E11.9 and 'Note: ok' stay allowed."""
+    m = SCHEME_PATTERN.match(value)
+    if not m:
+        return False
+    tail = value[m.end():]
+    return in_from or bool(re.search(r"[\\/]", tail)) or Path(tail.lower()).suffix in DATA_EXTENSIONS
+
+
+def inside_any(path, allow_dirs):
+    return any(inside(path, d) for d in allow_dirs)
+
+
+def outside_error(value, line):
+    return Refused(f"the path {value[:80]!r} is outside the allowed folders", line)
+
+
+def check_glob(value, line, allow_dirs, cwd):
+    """Judge a wildcard path by walking it. At each wildcard, the folder it searches must
+    resolve inside an allowed folder, and so must every entry it lists (symlinks followed,
+    as DuckDB does), so a link in the allowed folder cannot lead a later wildcard out of it.
+    The final path is checked last. A recursive ** is refused, because its reach cannot be
+    listed in full. Listing every entry is a superset of the matches, so it fails closed."""
+    if "**" in value:
+        raise Refused("a recursive ** glob is not allowed; name each folder level", line)
+    start = "/" if value.startswith(("/", "\\")) else cwd
+    candidates = {start}
+    seen = 0
+    for seg in [part for part in re.split(r"[\\/]+", value) if part not in ("", ".")]:
+        if not any(ch in seg for ch in "*?["):
+            candidates = {os.path.join(folder, seg) for folder in candidates}
+            continue
+        listed = set()
+        for folder in candidates:
+            if not os.path.isdir(folder):
+                continue
+            if not inside_any(resolve(folder, cwd), allow_dirs):
+                raise outside_error(value, line)
+            try:
+                entries = list(os.scandir(folder))
+            except OSError:
+                raise Refused("a folder in the wildcard path cannot be listed, so it cannot be checked", line)
+            for entry in entries:
+                seen += 1
+                if seen > MAX_GLOB_ENTRIES:
+                    raise Refused(f"the wildcard path reaches more than {MAX_GLOB_ENTRIES} entries; name a narrower folder", line)
+                path = os.path.join(folder, entry.name)
+                if not inside_any(resolve(path, cwd), allow_dirs):
+                    raise outside_error(value, line)
+                listed.add(path)
+        candidates = listed
+    for path in candidates:
+        if not inside_any(resolve(path, cwd), allow_dirs):
+            raise outside_error(value, line)
 
 
 def check_path_value(value, line, allow_dirs, cwd):
@@ -245,25 +309,25 @@ def check_path_value(value, line, allow_dirs, cwd):
         raise Refused("a URL, scheme or remote path is not allowed; use local files", line)
     if value.startswith("~"):
         raise Refused("a path starting with ~ is not allowed; use an absolute path", line)
-    if ".." in re.split(r"[\\/]", value) or (any(ch in value for ch in "*?[") and ".." in value):
+    wildcard = any(ch in value for ch in "*?[")
+    if ".." in path_segments(value) or (wildcard and ".." in value):
         raise Refused("a path with .. is not allowed, and a wildcard path may not contain ..", line)
-    if any(ch in value for ch in "*?[") and re.search(r"\[[^\]]*[./\\][^\]]*\]", value):
+    if wildcard and re.search(r"\[[^\]]*[./\\][^\]]*\]", value):
         raise Refused("a wildcard class holding . or a separator is not allowed", line)
-    base = value
-    # A glob keeps the folder part before its first wildcard; the wildcard part
-    # then stays inside that folder because it cannot hold a separator-free ..
-    if any(ch in base for ch in "*?["):
-        prefix = re.split(r"[*?\[]", base)[0]
-        cut = max(prefix.rfind("/"), prefix.rfind("\\"))
-        if cut < 0:
-            base = "."
-        else:
-            base = prefix[:cut + 1]
-            if base.strip("/\\") == "":
-                base = "/"
-    target = resolve(base, cwd)
-    if not any(inside(target, d) for d in allow_dirs):
-        raise Refused(f"the path {value[:80]!r} is outside the allowed folders", line)
+    if wildcard:
+        check_glob(value, line, allow_dirs, cwd)
+        return
+    if not inside_any(resolve(value, cwd), allow_dirs):
+        raise outside_error(value, line)
+
+
+def in_from_position(tokens, idx):
+    """True when the token at idx follows FROM or JOIN, or follows '(' that does."""
+    def is_from_or_join(i):
+        return i >= 0 and tokens[i][0] == "word" and tokens[i][1] in ("FROM", "JOIN")
+    if is_from_or_join(idx - 1):
+        return True
+    return idx >= 2 and tokens[idx - 1][:2] == ("punct", "(") and is_from_or_join(idx - 2)
 
 
 def check_strings(tokens, allow_dirs, cwd, skip_index=None):
@@ -272,6 +336,8 @@ def check_strings(tokens, allow_dirs, cwd, skip_index=None):
     for idx, (kind, value, line) in enumerate(tokens):
         if kind not in ("string", "quoted") or idx == skip_index:
             continue
+        if text_scheme_refused(value, in_from_position(tokens, idx)):
+            raise Refused("a URL, scheme or remote path is not allowed; use local files", line)
         if not path_like(value):
             continue
         check_path_value(value, line, allow_dirs, cwd)
