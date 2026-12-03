@@ -401,7 +401,7 @@ frontend-design includes material from Leonxlnx/taste-skill (skills/taste-skill/
 Copyright (c) 2026 Leonxlnx, licensed under MIT.
 Credited to Leonxlnx, with Leon Lin.
 
-chemoinformatics, structural-biology, protein-design include material from PharMolix/OpenBioMed (4 folders across the items named here, commit 5ddc32de1849b3e8c41dd69c71761afc27899480),
+chemoinformatics, single-cell, structural-biology, protein-design include material from PharMolix/OpenBioMed (5 folders across the items named here, commit 5ddc32de1849b3e8c41dd69c71761afc27899480),
 Copyright (c) 2023 Pharmolix, licensed under MIT.
 Credited to Pharmolix, and the account icycookies (account name only; no personal name is published) and Pharmolix, with Yizhen Luo, Kai Yang, Siqi Fan, Massimo Hong, Suyuan Zhao, Xinrui Chen, Zikun Nie, Wen Luo, Ailin Xie, Xing Yi Liu, Jiahuan Zhang, Yushuai Wu, Zaiqing Nie.
 Cite: Luo Y, Yang K, Fan S, Hong M, Zhao S, Chen X, Nie Z, Luo W, Xie A, Liu XY, Zhang J, Wu Y, Nie Z. Code of OpenBioMed. 2023. https://github.com/Pharmolix/OpenBioMed
