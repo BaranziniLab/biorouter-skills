@@ -4,7 +4,7 @@ description: "Look up an R package's live status on cran.r-project.org: submissi
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "posit-dev/skills/r-lib/r-cran-status@951959403f4ecc9d0274adf35538fc67153b6f31"
   upstream_version: "1.1"

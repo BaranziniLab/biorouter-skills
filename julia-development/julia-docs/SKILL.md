@@ -4,7 +4,7 @@ description: "Read Julia documentation from the command line with `jldocs`, at t
 license: MIT
 user-invocable: true
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   origin: "third-party"
   upstream: "JuliaLang/DocBrowser.jl/skills/julia-docs@0146653c42f926e309c4b1739479ad54fc0f9694"
   credit: "From DocBrowser.jl by Ian Butterworth, Kristoffer Carlsson and contributors (MIT), packaged for Biorouter by the Baranzini Lab."

@@ -4,7 +4,7 @@ description: "R package development workflow with devtools, testthat and roxygen
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "third-party"
   upstream: "posit-dev/skills/r-lib/r-package-development@951959403f4ecc9d0274adf35538fc67153b6f31"
   upstream_version: "1.2"
@@ -98,4 +98,4 @@ Release discipline is the same in R as in Python: a version that means something
 - Add citation metadata: `usethis::use_citation()` writes `inst/CITATION`, and a `CITATION.cff` at the repository root is read by GitHub. Keep the version and date in both in step with `DESCRIPTION`.
 - For a DOI, the person turns on Zenodo's GitHub integration with their own account; each GitHub release is then archived. Never sign in for them or ask for a token.
 - Before anything is committed, tagged, pushed or submitted to CRAN, show the person what will happen and wait for a yes. A CRAN submission and a pushed tag cannot be taken back. Stage files by name, never `git add -A`.
-- The Python version of these steps, with a compatibility-tier template and `scripts/check_release_files.py`, is `scientific-python-development/python-release`. For a command-line tool written in R that an agent will run, the output rules in `scientific-python-development/python-agent-cli` apply equally: JSON events on standard output, human text on standard error, and a refusal instead of a skipped prompt.
+- The separately installed `scientific-python-development` skill covers Python releases and includes a compatibility-tier template and `python-release/scripts/check_release_files.py`. For a command-line tool written in R that an agent will run, the output rules in `scientific-python-development/python-agent-cli` apply equally: JSON events on standard output, human text on standard error, and a refusal instead of a skipped prompt.
