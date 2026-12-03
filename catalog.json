@@ -25263,7 +25263,7 @@
       "release": {
         "tag": "skill-clinical-databases",
         "asset": "clinical-databases.zip",
-        "sha256": "19eda05f8d4a7237e7096b4c930cd0a6e8d2a406a61a120dd8198db7115fa32a"
+        "sha256": null
       },
       "components": {
         "acmg-classification": {

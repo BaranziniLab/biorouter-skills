@@ -15,7 +15,7 @@ metadata:
 
 ## Version Compatibility
 
-Reference examples tested with: PharmCAT 2.13+, Cyrius 1.1+ (Chen 2021), Aldy 4.0+, Stargazer 2.0+, StarPhase 1.0+ (PacBio HiFi), HIBAG 1.40+, requests 2.31+, pandas 2.2+. CPIC guideline versions are gene-specific; PharmVar releases are quarterly. DPYD dosing uses the CPIC gene activity-score system (Amstutz 2018 *Clin Pharmacol Ther* 103:210, the 2017-update guideline); the 2025 TPMT/NUDT15 update (Maillard 2026) refines compound-IM dosing.
+Reference examples tested with: PharmCAT 2.13+, Cyrius 1.1+ (Chen 2021), Aldy 4.0+, Stargazer 2.0+, StarPhase 1.0+ (PacBio HiFi), HIBAG 1.40+, requests 2.31+, pandas 2.2+. CPIC guideline versions are gene-specific; PharmVar releases are quarterly. DPYD dosing uses the CPIC gene activity-score system (Amstutz 2018 *Clin Pharmacol Ther* 103:210, the 2017-update guideline); the CPIC 2025 TPMT/NUDT15 update (Maillard et al. 2026, see References) is the source for compound TPMT+NUDT15 IM; this skill states no dose from it.
 
 Before using code patterns, verify installed versions match. If versions differ:
 - Python: `pip show <package>` then `help(module.function)` to check signatures
@@ -232,7 +232,7 @@ NUDT15 *3 is the **dominant thiopurine determinant in East Asians**; TPMT-alone 
 | HLA-B\*57:01 abacavir screen | T1K or OptiType (4-field); HIBAG if SNP-array | Need 4-field specificity |
 | African-ancestry warfarin | IWPC algorithm + CYP2C9 *5/*6/*8/*11 explicit | COAG failure paradigm |
 | East Asian thiopurine | NUDT15 + TPMT | NUDT15 *3 is dominant in EAS |
-| Compound IM (TPMT + NUDT15) | Apply 2025 update | A different CPIC category from single-gene IM; see Maillard 2026 |
+| Compound IM (TPMT + NUDT15) | Group by the CPIC 2025 update (Maillard et al. 2026); give no dose | A different CPIC category from single-gene IM; see Maillard 2026 |
 | Activity score interpretation | Caudle 2020 thresholds for CYP2D6; gene-specific for others | Per CPIC |
 
 ## PharmCAT Workflow (Recommended Multi-Gene Pipeline)
@@ -533,7 +533,7 @@ def cpic_guideline(gene_symbol):
 - Trigger: Pre-treat thiopurines using TPMT-only PGx in East Asian patient.
 - Mechanism: NUDT15 *3 (9.8% EAS, <1% EUR) is the dominant determinant in EAS.
 - Symptom: EAS patients TPMT-wildtype suffer severe myelosuppression.
-- Fix: Always test NUDT15 alongside TPMT; apply Maillard 2026 compound-IM rules.
+- Fix: Always test NUDT15 alongside TPMT; group compound IM by the CPIC 2025 update (Maillard et al. 2026) and cite it; give no dose.
 
 **6. HLA-B\*57 -> "abacavir risk" (4-field underspecified)**
 - Trigger: Screen reports "B*57 present" as contraindication.
@@ -653,6 +653,7 @@ def cpic_guideline(gene_symbol):
 - Hung SI et al. 2005. HLA-B*5801 allele as a genetic marker for severe cutaneous adverse reactions caused by allopurinol. *PNAS* 102:4134.
 - Yang JJ et al. 2015. Inherited NUDT15 variant is a genetic determinant of mercaptopurine intolerance. *J Clin Oncol* 33:1235.
 - Relling MV et al. 2019. CPIC guideline for thiopurine dosing based on TPMT and NUDT15 genotypes: 2018 update. *Clin Pharmacol Ther* 105:1095.
+- Maillard M, Schwab M, Whirl-Carrillo M, Moyer AM, Suarez-Kurtz G, Pui C-H, Stein CM, Klein TE, Spahn C, Kwon S, Hartono JL, de Boer NK, Ahmad T, Antillon-Klussmann FG, Caudle KE, Kato M, Yeoh AEJ, Schmiegelow K, Yang JJ. 2026. Clinical Pharmacogenetics Implementation Consortium (CPIC) guideline for thiopurine dosing based on TPMT and NUDT15 genotypes: 2025 update. *Clin Pharmacol Ther* 119(4):916-927. doi:10.1002/cpt.70209 (a correction is published as doi:10.1002/cpt.70298). Cited here as "the CPIC 2025 update (Maillard et al. 2026)".
 - PharmCAT documentation: `https://pharmcat.org`
 - PharmVar: `https://www.pharmvar.org`
 - CPIC: `https://cpicpgx.org`
