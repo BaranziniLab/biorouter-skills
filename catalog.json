@@ -4759,7 +4759,7 @@
       "release": {
         "tag": "skill-scientific-artifacts",
         "asset": "scientific-artifacts.zip",
-        "sha256": null
+        "sha256": "cf1eeaf1502e8484aceff70a9a799a321e0bc6cd19190d191e11e3af0ee03183"
       },
       "components": null,
       "history": [
@@ -52629,7 +52629,7 @@
       "release": {
         "tag": "skill-scientific-python-development",
         "asset": "scientific-python-development.zip",
-        "sha256": null
+        "sha256": "7d4488a4d305e0e8a7b5d3eb7ddc2b45b0c46f1adfcfee892b3849cfa7afeb39"
       },
       "id": "scientific-python-development",
       "display_name": "Scientific Python Development",
@@ -59727,7 +59727,7 @@
       "release": {
         "tag": "skill-manuscript-docx-typesetting",
         "asset": "manuscript-docx-typesetting.zip",
-        "sha256": null
+        "sha256": "d94ff3c9f181ee64a53050c08d35d55bc1c8ac674fb8aa9fd9d6a515110109f8"
       },
       "components": null,
       "history": [
