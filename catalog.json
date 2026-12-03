@@ -19491,7 +19491,7 @@
       "release": {
         "tag": "skill-commit-commands",
         "asset": "commit-commands.zip",
-        "sha256": null
+        "sha256": "fadf2f9e4219d3670e2b8d1b7ef2f24034038d5c6abcc062d1ed099fe9495eb5"
       },
       "components": null,
       "history": [
@@ -59836,7 +59836,7 @@
       "release": {
         "tag": "skill-spreadsheet-audit",
         "asset": "spreadsheet-audit.zip",
-        "sha256": null
+        "sha256": "96a74a64f25372a5bfb507213a4ac3d9c0a1d3accae10d56d3a712600995afa3"
       },
       "components": null,
       "history": [
@@ -61569,7 +61569,7 @@
       "release": {
         "tag": "skill-pdf-accessibility",
         "asset": "pdf-accessibility.zip",
-        "sha256": null
+        "sha256": "ecfe606d2edc3b5461c78e98aa8ef8b90e5da33a483fa7d86506cba92d2dac7e"
       },
       "components": null,
       "history": [
@@ -62741,7 +62741,7 @@
       "release": {
         "tag": "skill-research-environments-and-ci",
         "asset": "research-environments-and-ci.zip",
-        "sha256": null
+        "sha256": "703ae60976dc927d7228b49eb7aaa36221882a4c81c583bc3758df70313fe071"
       },
       "id": "research-environments-and-ci",
       "display_name": "Research Environments and CI",
@@ -63321,7 +63321,7 @@
       "release": {
         "tag": "skill-paper-reading-and-appraisal",
         "asset": "paper-reading-and-appraisal.zip",
-        "sha256": null
+        "sha256": "3140a09e3934049d90445e35433e7ed5b89867511ddb0e3e37beb40df05f7aec"
       },
       "components": null,
       "source": {
