@@ -36,7 +36,7 @@ import { parseFrontmatter, readSkillText, retiredMetadataKey, setMetadata, split
 import { STUB_LAST_BULLET, stubFiles } from './lib/stub.mjs';
 import { REPO_ROOT } from './lib/repo.mjs';
 import { readProvenanceBaseline } from './lib/provenance-baseline.mjs';
-import { renderNotice, renderSections } from './render-readme.mjs';
+import { containedIn, renderNotice, renderSections } from './render-readme.mjs';
 
 const EM_DASH = String.fromCharCode(0x2014);
 const catalogOf = (items) => ({ format: 1, items });
@@ -387,7 +387,8 @@ test("the repository's generated NOTICE names every person every shipped source 
       const mine = blocks.filter((b) => b.includes(` material from ${ident}`) && new RegExp(`(^|, )${row.id}( |,)`).test(b.split('\n')[0]));
       assert.ok(mine.length, `${row.id}: no NOTICE block for ${ident}`);
       for (const who of [u.credit, ...(u.people ?? [])].filter(Boolean)) {
-        assert.ok(mine.some((b) => b.includes(oneLine(who))), `${row.id}: ${ident} credits ${who}, which the NOTICE leaves out`);
+        // A credit is named when the NOTICE prints it, or prints a compound credit that names every part of it.
+        assert.ok(mine.some((b) => b.includes(oneLine(who)) || containedIn(oneLine(who), b.split('\n').find((l) => l.startsWith('Credited to')) ?? '')), `${row.id}: ${ident} credits ${who}, which the NOTICE leaves out`);
         checked += 1;
       }
     }

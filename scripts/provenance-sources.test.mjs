@@ -592,10 +592,31 @@ test('NOTICE names one organisation once, however its credit is spelled', () => 
   const notice = renderNotice(catalogOf([mk('alpha', 'Synthetic Sciences (InkVell Inc.)'), mk('beta', 'Synthetic Sciences'), mk('gamma', 'synthetic  sciences.')]));
   const credit = notice.split('\n').find((l) => l.startsWith('Credited to'));
   assert.equal(credit, 'Credited to Synthetic Sciences (InkVell Inc.).');
-  // Credits that really differ are all kept, and a compound credit is printed as the source gave it.
+  // A compound credit is printed as the source gave it, and a credit it already contains is not printed again.
   const two = renderNotice(catalogOf([mk('alpha', 'Example Org'), mk('beta', 'Example Org and Jane Doe')]));
-  assert.ok(two.split('\n').some((l) => l === 'Credited to Example Org and Example Org and Jane Doe.'));
+  assert.ok(two.split('\n').some((l) => l === 'Credited to Example Org and Jane Doe.'));
+  const creditOf = (...credits) => renderNotice(catalogOf(credits.map((c, i) => mk(`id${i}`, c)))).split('\n').find((l) => l.startsWith('Credited to'));
+  assert.equal(creditOf('K-Dense Inc.', 'K-Dense Inc., Timothy Kassis'), 'Credited to K-Dense Inc., Timothy Kassis.');
+  assert.equal(
+    creditOf('ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik)', 'Shanghua Gao and the ToolUniverse team'),
+    'Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik).',
+  );
   noLeaks(notice, 'NOTICE');
+});
+
+test('NOTICE keeps two credits whose brackets name different people', () => {
+  const mk = (id, credit) => {
+    const row = adaptedRow(id);
+    Object.assign(row.source.upstreams[0], { credit, people: [] });
+    return row;
+  };
+  const creditOf = (...credits) => renderNotice(catalogOf(credits.map((c, i) => mk(`id${i}`, c)))).split('\n').find((l) => l.startsWith('Credited to'));
+  assert.equal(creditOf('Acme (Jane Doe)', 'Acme (John Roe)'), 'Credited to Acme (Jane Doe) and Acme (John Roe).');
+  // A person in brackets is not folded into the bare name, and a legal entity beside a person does not hide the person.
+  assert.equal(creditOf('Acme', 'Acme (Jane Doe)'), 'Credited to Acme (Jane Doe).');
+  // A handle is a credit of its own, not a shortened person's name.
+  assert.equal(creditOf('dariia-m', 'Dariia Mykhailyshyna'), 'Credited to dariia-m and Dariia Mykhailyshyna.');
+  assert.equal(creditOf('Acme (Acme Inc.)', 'Acme (Jane Doe)', 'Acme (John Roe)'), 'Credited to Acme (Jane Doe) and Acme (John Roe).');
 });
 
 test('NOTICE prints a citation once, whatever its trailing full stop, spacing or case', () => {

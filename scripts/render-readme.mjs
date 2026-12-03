@@ -273,25 +273,63 @@ const LAB_WORK = "the Baranzini Lab's own work, under the copyright line at the 
 
 const squash = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 
-/** What makes two credits the same organisation: case, spacing, a bracketed company name and a final stop do not. */
-const creditKey = (c) => squash(String(c).replace(/\([^)]*\)/g, ' ')).replace(/[.,;:\s]+$/, '');
+/** A bracket that only names a legal entity ("InkVell Inc.") adds no one to a credit. */
+const ENTITY_BRACKET = /\b(inc|incorporated|ltd|limited|llc|llp|gmbh|corp|corporation|co|plc|ag|sa|bv|pbc)\b\.?/i;
+
+/** The credit with its brackets removed, case, spacing and a final stop ignored. */
+const creditBase = (c) => squash(String(c).replace(/\([^)]*\)/g, ' ')).replace(/[.,;:\s]+$/, '');
+
+/** The brackets of a credit that name something beyond a legal entity (a person, a team, a role). */
+const creditBrackets = (c) =>
+  [...String(c).matchAll(/\(([^)]*)\)/g)].map((m) => squash(m[1]).replace(/[.,;:\s]+$/, '')).filter((b) => b && !ENTITY_BRACKET.test(b));
+
+/**
+ * Whether two credits are one organisation spelled twice: the same name once
+ * brackets are set aside, and the brackets of one (leaving out a legal-entity
+ * name) all found in the other. "Acme (Jane Doe)" and "Acme (John Roe)" are
+ * two credits; "Synthetic Sciences (InkVell Inc.)" and "Synthetic Sciences" are one.
+ */
+function sameCredit(a, b) {
+  if (creditBase(a) !== creditBase(b)) return false;
+  const ba = creditBrackets(a);
+  const bb = creditBrackets(b);
+  return ba.every((x) => bb.includes(x)) || bb.every((x) => ba.includes(x));
+}
+
+/** The parts of a credit line that each name someone: split at commas, semicolons and "and", brackets kept whole. */
+function creditParts(c) {
+  return String(c)
+    .replace(/\([^)]*\)/g, (m) => m.replace(/[,;]/g, '\u0000').replace(/ and /g, '\u0001'))
+    .split(/\s*[,;]\s*|\s+and\s+/)
+    .map((p) => squash(p.replace(/\u0000/g, ',').replace(/\u0001/g, ' and ').replace(/^the\s+/i, '')).replace(/-/g, ' ').replace(/[.\s]+$/, ''))
+    .filter(Boolean);
+}
+
+/** True when every part of credit `a` is named in credit `b`, so printing `a` as well says nothing `b` does not. */
+export function containedIn(a, b) {
+  const hay = squash(b).replace(/-/g, ' ').replace(/\bthe\s+/g, '');
+  return creditParts(a).every((p) => namesPerson(hay, p));
+}
 
 /** What makes two citations the same: case, spacing and a final full stop do not. */
 const citeKey = (c) => squash(c).replace(/[.\s]+$/, '');
 
 /**
  * Credit lines with each organisation named once: credits that differ only in
- * spelling (see `creditKey`) collapse to the fullest spelling, in the place of
+ * spelling (see `sameCredit`) collapse to the fullest spelling, in the place of
  * the first. A compound credit ("X and Jane Doe") is printed as its source
  * gave it, because its wording is the source's own.
  */
 export function dedupeCredits(credits) {
-  const best = new Map();
+  const kept = [];
   for (const c of credits) {
-    const k = creditKey(c);
-    if (!best.has(k) || c.length > best.get(k).length) best.set(k, c);
+    const i = kept.findIndex((k) => sameCredit(k, c));
+    if (i < 0) kept.push(c);
+    else if (creditBrackets(c).length > creditBrackets(kept[i]).length || (creditBrackets(c).length === creditBrackets(kept[i]).length && c.length > kept[i].length)) kept[i] = c;
   }
-  return [...best.values()];
+  // A credit a compound credit of the same line already contains ("K-Dense Inc." beside
+  // "K-Dense Inc., Timothy Kassis") is not printed twice; every name stays in the line.
+  return kept.filter((c, i) => !kept.some((o, j) => j !== i && containedIn(c, o) && (!containedIn(o, c) || j < i)));
 }
 
 /** Citations with each one printed once (see `citeKey`), the first spelling kept. */
