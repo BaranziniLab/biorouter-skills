@@ -50501,7 +50501,8 @@
           "upstream_path": "K-Dense-AI/science-superpowers:skills/reporting-and-archiving-findings",
           "name": "reporting-and-archiving-findings",
           "sources": [
-            0
+            0,
+            6
           ],
           "origin": "adapted",
           "licence": "Apache-2.0 AND MIT",
@@ -50601,7 +50602,8 @@
           "name": "verifying-results-before-claiming",
           "sources": [
             0,
-            1
+            1,
+            6
           ],
           "origin": "adapted",
           "licence": "Apache-2.0 AND MIT",
@@ -50664,14 +50666,14 @@
       "release": {
         "tag": "skill-science-superpowers",
         "asset": "science-superpowers.zip",
-        "sha256": "ba32563ad5a88c784f3e40dd8f87d2e480787011ba42d4c03486803923c51220"
+        "sha256": null
       },
       "id": "science-superpowers",
       "display_name": "Science Superpowers",
       "kind": "bundle",
       "category": "core",
       "path": "science-superpowers",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "job": "research.method-discipline",
       "source": {
@@ -50982,6 +50984,51 @@
             "owner": "external",
             "taken": "2026-12-01",
             "cite": "Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074. doi:10.48550/arXiv.2610.00074"
+          },
+          {
+            "kind": "repository",
+            "repo": "ai4s-research/ai4s-skills",
+            "display": "AI4S Skills",
+            "url": "https://github.com/ai4s-research/ai4s-skills",
+            "path": "skills/experiment-suite/references/01a-data-contract.md, skills/paper-writer/references/06-experiment-provenance.md, examples/fno-burgers/results.json",
+            "ref": "2519e8d",
+            "commit": "2519e8d11fd49429fb41d39c2f35b7d453814b11",
+            "version": "2519e8d",
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2026 ai4s-research",
+            "copyright_note": "CITATION.cff names the authors as The AI4S Skills Contributors; the LICENSE holder line is ai4s-research; both are quoted as published",
+            "credit": "The AI4S Skills Contributors",
+            "people": [
+              "The AI4S Skills Contributors",
+              "ai-boost"
+            ],
+            "people_basis": [
+              {
+                "name": "The AI4S Skills Contributors",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "ai-boost",
+                "basis": "file-author",
+                "commit": "11f32e1b9866a4b05af5bf836315fcaab0e5092d",
+                "file": "skills/experiment-suite/references/01a-data-contract.md"
+              }
+            ],
+            "use": [
+              "text"
+            ],
+            "what": "the data contract template and the minimum rules for calling a run measured (skills/experiment-suite/references/01a-data-contract.md), the three provenance categories and the caption rules (skills/paper-writer/references/06-experiment-provenance.md) and the shape of results.json and its provenance block (examples/fno-burgers/results.json) at 2519e8d, rewritten in Biorouter's words as reporting-and-archiving-findings/results-record.md and as the provenance-label rule in verifying-results-before-claiming/SKILL.md. Nothing else of the repository was read or used for this item",
+            "files": [
+              "reporting-and-archiving-findings/results-record.md",
+              "verifying-results-before-claiming/SKILL.md"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-03",
+            "cite": "The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455"
           }
         ],
         "ideas_from": [
@@ -51087,7 +51134,7 @@
           }
         ],
         "refused_sources": [],
-        "changes": "K-Dense-AI/science-superpowers: twelve of the sixteen skills taken; the dispatcher, the skill-writing guide and the two subagent-orchestration skills dropped, and references to them replaced with Biorouter's subagent tool and superpowers; Claude Code tool names replaced. Version 1.1.0: framing now fires for a confirmatory analysis when no orchestrator is running and adds the FINER check, sub-question scope and a pointer to causal-identification-gates for causal wording; preregistering-analysis adds intent, prior data exposure, QC criteria, a deviation ledger kept outside the frozen folder, registry choice, a supported, falsified or inconclusive decision rule with a smallest effect size of interest and an equivalence test, a dry run of the registered code on simulated data, hold-out and blinded designs and registered reports, and says a local freeze is not an external preregistration; requesting-red-team-review adds design and synthesis checkpoints, an evaluation-integrity block, a follow-up step, an argument-strength note and a reasoning-error reference; verifying-results-before-claiming adds an own-every-number audit before interpretation, a claim verdict with routing and a negative-result postmortem; investigating-anomalous-results adds a solutions note; setting-up-reproducible-analysis uses uv for Python environments and no longer names a Claude Code worktree tool; the prereg.sh and worktree paths follow what Biorouter prints when it loads a skill; a new component, declaring-implementation-assumptions, adds an assumption ledger, a spine-first ladder and stub rules.",
+        "changes": "K-Dense-AI/science-superpowers: twelve of the sixteen skills taken; the dispatcher, the skill-writing guide and the two subagent-orchestration skills dropped, and references to them replaced with Biorouter's subagent tool and superpowers; Claude Code tool names replaced. Version 1.1.0: framing now fires for a confirmatory analysis when no orchestrator is running and adds the FINER check, sub-question scope and a pointer to causal-identification-gates for causal wording; preregistering-analysis adds intent, prior data exposure, QC criteria, a deviation ledger kept outside the frozen folder, registry choice, a supported, falsified or inconclusive decision rule with a smallest effect size of interest and an equivalence test, a dry run of the registered code on simulated data, hold-out and blinded designs and registered reports, and says a local freeze is not an external preregistration; requesting-red-team-review adds design and synthesis checkpoints, an evaluation-integrity block, a follow-up step, an argument-strength note and a reasoning-error reference; verifying-results-before-claiming adds an own-every-number audit before interpretation, a claim verdict with routing and a negative-result postmortem; investigating-anomalous-results adds a solutions note; setting-up-reproducible-analysis uses uv for Python environments and no longer names a Claude Code worktree tool; the prereg.sh and worktree paths follow what Biorouter prints when it loads a skill; a new component, declaring-implementation-assumptions, adds an assumption ledger, a spine-first ladder and stub rules. Version 1.1.1: reporting-and-archiving-findings gains results-record.md (the three provenance labels measured, simulated and illustrative, a data contract and a results record), a number-labelling rule and a what-to-run-next step that points to planning-next-experiments in the experimental-design bundle; verifying-results-before-claiming says a claim about the world is supported only on measured numbers.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -51101,6 +51148,11 @@
           "version": "1.1.0",
           "date": "2026-12-01",
           "note": "adds the declaring-implementation-assumptions component; makes framing fire for confirmatory analyses with no orchestrator; adds registry choice, intent, prior data exposure, QC criteria, equivalence-based decision rules, a dry run on simulated data and a deviation ledger to preregistering-analysis; adds an evaluation-integrity block, a follow-up step and a reasoning-error reference to requesting-red-team-review; adds a claim verdict, a negative-result postmortem and an own-every-number audit to verifying-results-before-claiming; adds a solutions note; moves Python environments to uv and fixes the prereg.sh and worktree paths"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-12-03",
+          "note": "adds results-record.md to reporting-and-archiving-findings (the three provenance labels measured, simulated and illustrative, a data contract and a results record), a rule in verifying-results-before-claiming that a claim about the world is supported only on measured numbers, and a what-to-run-next step in the report that points to planning-next-experiments"
         }
       ],
       "card": {
@@ -51126,7 +51178,7 @@
           "archiving"
         ],
         "data-license": "Apache-2.0 AND MIT",
-        "data-version": "1.1.0",
+        "data-version": "1.1.1",
         "data-tags": "science-superpowers research-question prior-work study-design preregistration feasibility reproducibility anomalies verification red-team critique archiving",
         "download": "https://github.com/BaranziniLab/biorouter-skills/releases/download/skill-science-superpowers/science-superpowers.zip"
       },
