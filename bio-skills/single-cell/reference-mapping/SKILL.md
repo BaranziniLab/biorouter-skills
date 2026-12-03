@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: scvi-tools
 user-invocable: false
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "adapted"
   credit: "Adapted from bioSkills by GPTomics (MIT)."
@@ -206,6 +206,7 @@ print(f'Flagged Unknown: {(uncertainty > 0.2).mean():.1%}')
 - **Mechanism:** The masked-gene pretraining objective does not guarantee a label- or batch-aware embedding; zero-shot embeddings are not batch-corrected.
 - **Symptom:** Worse AvgBio/integration than scVI or even HVG-PCA + Harmony.
 - **Fix:** Fine-tune with task labels, or use an established mapper; reserve foundation models for cross-modality/species/data-scarce cases (Kedzierska 2025).
+- **Geneformer input rules:** the tokenizer, classifier, embedding and perturbation interfaces and what each requires are in `references/geneformer-contract.md`.
 
 ## Reconciliation: When Methods Disagree
 

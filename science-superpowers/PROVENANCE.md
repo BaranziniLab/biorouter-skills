@@ -2,7 +2,7 @@
 
 <!-- Generated from catalog.json by scripts/render-readme.mjs. Do not edit by hand. -->
 
-Adapted from science-superpowers by K-Dense, Inc. (MIT) and 5 more.
+Adapted from science-superpowers by K-Dense, Inc. (MIT) and 6 more.
 
 Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
@@ -16,13 +16,15 @@ Includes text or code from the sources below, changed for Biorouter. Their licen
 | [clo-author](https://github.com/hsantanna88/clo-author): `hsantanna88/clo-author`, `.claude/skills/strategize/SKILL.md` | commit `142c9f7d5e71`, taken 2026-12-01 | MIT; Copyright (c) 2026 Hugo Sant'Anna (the LICENSE adds that portions are derived from claude-code-my-workflow, Copyright (c) 2026 Pedro H. C. Sant'Anna, used under the MIT License; both lines are kept in LICENSE-UPSTREAM) | Hugo Sant'Anna; people: Hugo Sant'Anna, Pedro H. C. Sant'Anna | text: the registry platforms, the ASSUMED-item review and the deviations log of the pre-analysis plan mode of skills/strategize at 142c9f7, rewritten in Biorouter's words in preregistering-analysis/SKILL.md | `preregistering-analysis/SKILL.md` |  |
 | [compound-science](https://github.com/James-Traina/compound-science): `James-Traina/compound-science`, `skills/workflows-compound/SKILL.md` | commit `1ddb81fffbd9`, taken 2026-12-01 | MIT; Copyright (c) 2026 James Traina (the README says the plugin is inspired by the compound-engineering plugin by Every (https://every.to); its core loop is credited here as the pattern the solutions note follows, and no text of that plugin was read or used) | James Traina; people: James Traina | text: the problem-solution note of skills/workflows-compound at 1ddb81f (symptom, what did not work, root cause, fix, checks for next time), shortened and rewritten as the solutions note in investigating-anomalous-results/SKILL.md | `investigating-anomalous-results/SKILL.md` |  |
 | [K-Dense BYOK](https://github.com/K-Dense-AI/k-dense-byok): `K-Dense-AI/k-dense-byok`, `server/pi-packages/kady-notebook/plan-schema.ts, docs/lab-notebook.md` | commit `6a55f5ce6f4b`, taken 2026-12-01 | MIT; Copyright (c) 2026 K-Dense | K-Dense; people: Timothy Kassis, Aubrey M. Brueckner, Darshil Patel, Yuhuan He | text: the analysis-plan fields (intent, prior data exposure, QC criteria, multiplicity, stopping) of server/pi-packages/kady-notebook/plan-schema.ts and the frozen-plan and deviation-record rules of docs/lab-notebook.md at 6a55f5c, rewritten in Biorouter's words in preregistering-analysis/SKILL.md; a local freeze is described as the source does, as not an external preregistration | `preregistering-analysis/SKILL.md` |  |
+| [AI4S Skills](https://github.com/ai4s-research/ai4s-skills): `ai4s-research/ai4s-skills`, `skills/experiment-suite/references/01a-data-contract.md, skills/paper-writer/references/06-experiment-provenance.md, examples/fno-burgers/results.json` | version 2519e8d, taken 2026-12-03 | MIT; Copyright (c) 2026 ai4s-research (CITATION.cff names the authors as The AI4S Skills Contributors; the LICENSE holder line is ai4s-research; both are quoted as published) | The AI4S Skills Contributors; people: The AI4S Skills Contributors, ai-boost | text: the data contract template and the minimum rules for calling a run measured (skills/experiment-suite/references/01a-data-contract.md), the three provenance categories and the caption rules (skills/paper-writer/references/06-experiment-provenance.md) and the shape of results.json and its provenance block (examples/fno-burgers/results.json) at 2519e8d, rewritten in Biorouter's words as reporting-and-archiving-findings/results-record.md and as the provenance-label rule in verifying-results-before-claiming/SKILL.md. Nothing else of the repository was read or used for this item | `reporting-and-archiving-findings/results-record.md`, `verifying-results-before-claiming/SKILL.md` |  |
 
 How each source asks to be cited:
 
 - [p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills): Wang, Bryce. p-hacking-skills: a specification-search audit and p-hacking benchmark for econometric designs. Version 0.4.1 (2026).
 - [K-Dense BYOK](https://github.com/K-Dense-AI/k-dense-byok): Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074. doi:10.48550/arXiv.2610.00074.
+- [AI4S Skills](https://github.com/ai4s-research/ai4s-skills): The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455.
 
-Changes for Biorouter: K-Dense-AI/science-superpowers: twelve of the sixteen skills taken; the dispatcher, the skill-writing guide and the two subagent-orchestration skills dropped, and references to them replaced with Biorouter's subagent tool and superpowers; Claude Code tool names replaced. Version 1.1.0: framing now fires for a confirmatory analysis when no orchestrator is running and adds the FINER check, sub-question scope and a pointer to causal-identification-gates for causal wording; preregistering-analysis adds intent, prior data exposure, QC criteria, a deviation ledger kept outside the frozen folder, registry choice, a supported, falsified or inconclusive decision rule with a smallest effect size of interest and an equivalence test, a dry run of the registered code on simulated data, hold-out and blinded designs and registered reports, and says a local freeze is not an external preregistration; requesting-red-team-review adds design and synthesis checkpoints, an evaluation-integrity block, a follow-up step, an argument-strength note and a reasoning-error reference; verifying-results-before-claiming adds an own-every-number audit before interpretation, a claim verdict with routing and a negative-result postmortem; investigating-anomalous-results adds a solutions note; setting-up-reproducible-analysis uses uv for Python environments and no longer names a Claude Code worktree tool; the prereg.sh and worktree paths follow what Biorouter prints when it loads a skill; a new component, declaring-implementation-assumptions, adds an assumption ledger, a spine-first ladder and stub rules.
+Changes for Biorouter: K-Dense-AI/science-superpowers: twelve of the sixteen skills taken; the dispatcher, the skill-writing guide and the two subagent-orchestration skills dropped, and references to them replaced with Biorouter's subagent tool and superpowers; Claude Code tool names replaced. Version 1.1.0: framing now fires for a confirmatory analysis when no orchestrator is running and adds the FINER check, sub-question scope and a pointer to causal-identification-gates for causal wording; preregistering-analysis adds intent, prior data exposure, QC criteria, a deviation ledger kept outside the frozen folder, registry choice, a supported, falsified or inconclusive decision rule with a smallest effect size of interest and an equivalence test, a dry run of the registered code on simulated data, hold-out and blinded designs and registered reports, and says a local freeze is not an external preregistration; requesting-red-team-review adds design and synthesis checkpoints, an evaluation-integrity block, a follow-up step, an argument-strength note and a reasoning-error reference; verifying-results-before-claiming adds an own-every-number audit before interpretation, a claim verdict with routing and a negative-result postmortem; investigating-anomalous-results adds a solutions note; setting-up-reproducible-analysis uses uv for Python environments and no longer names a Claude Code worktree tool; the prereg.sh and worktree paths follow what Biorouter prints when it loads a skill; a new component, declaring-implementation-assumptions, adds an assumption ledger, a spine-first ladder and stub rules. Version 1.1.1: reporting-and-archiving-findings gains results-record.md (the three provenance labels measured, simulated and illustrative, a data contract and a results record), a number-labelling rule and a what-to-run-next step that points to planning-next-experiments in the experimental-design bundle; verifying-results-before-claiming says a claim about the world is supported only on measured numbers. Version 1.1.2: surveying-prior-work sends searches of more than a few queries and novelty checks to literature-landscape-review.
 
 ## Written for Biorouter
 
@@ -102,13 +104,13 @@ Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers
 
 ### reporting-and-archiving-findings (`reporting-and-archiving-findings`)
 
-Adapted from science-superpowers by K-Dense, Inc. (MIT).
+Adapted from science-superpowers by K-Dense, Inc. (MIT) and 1 more.
 
 Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: Apache-2.0 AND MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/reporting-and-archiving-findings`.
 
-Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers).
+Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers), [AI4S Skills](https://github.com/ai4s-research/ai4s-skills).
 
 ### requesting-red-team-review (`requesting-red-team-review`)
 
@@ -146,13 +148,13 @@ Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers
 
 ### verifying-results-before-claiming (`verifying-results-before-claiming`)
 
-Adapted from science-superpowers by K-Dense, Inc. (MIT) and 1 more.
+Adapted from science-superpowers by K-Dense, Inc. (MIT) and 2 more.
 
 Includes text or code from the sources below, changed for Biorouter. Their licences and copyright lines ship with it.
 
 Licence: Apache-2.0 AND MIT. Status: active. Source path: `K-Dense-AI/science-superpowers:skills/verifying-results-before-claiming`.
 
-Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers), [Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep).
+Sources: [science-superpowers](https://github.com/K-Dense-AI/science-superpowers), [Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), [AI4S Skills](https://github.com/ai4s-research/ai4s-skills).
 
 Ideas from [MixtapeTools](https://github.com/scunning1975/MixtapeTools), a repository by Scott Cunningham, with Scott Cunningham (none published; the repository has no LICENSE file at the pin, so no text was copied): the idea of auditing every feature of an output, including what is conspicuously absent, before interpreting it, rewritten in original wording as the own-every-number audit of verifying-results-before-claiming/SKILL.md; the skill names Jason Fletcher as its inspiration. Ideas only, no text or code taken: 0 shared six-word runs between the item's current files and .claude/skills/blindspot/SKILL.md and skills/blindspot/README.md at 9163a2e (2,493 words read), measured on 2026-12-01. Version read: 9163a2e791db841870571598a70aaf6accd816f1.
 

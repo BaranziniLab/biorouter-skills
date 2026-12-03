@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of cancer-genomics/cancer-genomics-m
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   status: "superseded_by:cancer-genomics/cancer-genomics-msi-detection"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

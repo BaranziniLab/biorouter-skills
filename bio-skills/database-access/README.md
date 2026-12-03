@@ -27,7 +27,7 @@ Programmatic access to NCBI, EMBL-EBI (Ensembl, ENA, UniProt, BioStudies), and i
 | ensembl-rest | Ensembl REST API; archive endpoints for reproducibility, VEP, Compara homology |
 | biomart-queries | Ensembl BioMart for bulk ID mapping and coordinate / ortholog wide-tables (>5K rows) |
 | interaction-databases | STRING, BioGRID, IntAct, SIGNOR, Reactome, HuRI, HuMAP, OmniPath; signed vs unsigned, license matrix |
-| open-literature-discovery | Search and verify scholarly literature through PubMed, Crossref, OpenAlex, preprint servers, and stable identifiers |
+| open-literature-discovery | Moved: use the `literature-landscape-review` skill (search, landscape, novelty and monitor modes); this folder holds only a redirect stub |
 | ontology-term-resolution | Resolve free-text labels to ontology term IDs and validate CURIEs through OLS4, Bioregistry, Identifiers.org and ZOOMA |
 | protein-domain-lookup | InterPro domains, families and sites for a protein, or the proteins of an entry; fixed host, bounded pages, dry run by default |
 | tissue-expression-atlases | GTEx medians and eQTLs and the Human Protein Atlas gene record; exact symbol handling, units and licence (Atlas data are CC BY-SA 4.0) |

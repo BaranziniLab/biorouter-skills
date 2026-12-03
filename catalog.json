@@ -18,7 +18,7 @@
       "kind": "skill",
       "category": "core",
       "path": "scientific-research",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "aliases": [],
       "job": "research.end-to-end-orchestration",
@@ -52,6 +52,10 @@
         {
           "id": "scientific-problem-selection",
           "boundary": "scientific-research runs the whole question and calls scientific-problem-selection at stage 3; scientific-problem-selection owns choosing the problem, the idea slate, rival hypotheses and project triage"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "scientific-research owns the whole path and its checkpoints and calls literature-landscape-review at its literature stage; literature-landscape-review owns search, landscape, novelty and monitoring"
         }
       ],
       "source": {
@@ -326,7 +330,7 @@
           }
         ],
         "refused_sources": [],
-        "changes": "Version 1.2.0 rewrites SKILL.md around one routing table with one owner per stage, a goal and done criterion, checkpoints where only the person's own turn decides, an untrusted-text and transmission rule, delegation tiering and a refreshed data-access table, and adds three references: long-run-discipline.md, decision-log.md and closing-and-ai-use-record.md. All outside text was rewritten in Biorouter's words and shortened; the lab-written 1.1.0 skeleton (the six stages, the no-fabrication rule and the anti-patterns) is kept in shortened form. Left out of every source: reviewer backends, shell helpers, agent-type names, always-on logging, automatic file creation, mail and calendar reading, contact by default and every installer or goal-tool call.",
+        "changes": "Version 1.2.0 rewrites SKILL.md around one routing table with one owner per stage, a goal and done criterion, checkpoints where only the person's own turn decides, an untrusted-text and transmission rule, delegation tiering and a refreshed data-access table, and adds three references: long-run-discipline.md, decision-log.md and closing-and-ai-use-record.md. All outside text was rewritten in Biorouter's words and shortened; the lab-written 1.1.0 skeleton (the six stages, the no-fabrication rule and the anti-patterns) is kept in shortened form. Left out of every source: reviewer backends, shell helpers, agent-type names, always-on logging, automatic file creation, mail and calendar reading, contact by default and every installer or goal-tool call. Version 1.2.1: the data-access paragraph names literature-landscape-review for search, landscape, novelty and monitoring.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -334,7 +338,7 @@
       "release": {
         "tag": "skill-scientific-research",
         "asset": "scientific-research.zip",
-        "sha256": "8e840262e122ff2f718d1689f4eaa855aa3e9a5a0b86ff3005125aecd72cc4d1"
+        "sha256": "61c4056264cfc40e2bb42b4f11baca1dc8b91d2f3b5ea727ad24e61cdf97c3f2"
       },
       "components": null,
       "history": [
@@ -351,6 +355,11 @@
           "version": "1.2.0",
           "date": "2026-12-01",
           "note": "Stage 3 now calls scientific-problem-selection for the idea slate, selection and rival hypotheses; the routing table names it; One routing table with one owner per stage; goal and done criterion; checkpoints with decision provenance; untrusted-text and transmission rule; delegation tiering; refreshed data-access table; long-run discipline, decision log and closing references. Origin changes from in-house to adapted."
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-12-02",
+          "note": "the data-access note routes search, landscape, novelty and monitoring to literature-landscape-review"
         }
       ],
       "contributors": [
@@ -2174,6 +2183,10 @@
         {
           "id": "paper-reading-and-appraisal",
           "boundary": "claim-evidence-integrity audits the claims, numbers and citations of a deliverable you are writing; paper-reading-and-appraisal reads one published paper and what it supports"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "claim-evidence-integrity decides whether a reference is real, current, unretracted and supports its claim; literature-landscape-review finds papers and calls this verifier on every reference it keeps"
         }
       ],
       "source": {
@@ -8508,6 +8521,10 @@
         {
           "id": "latex-manuscript-workbench",
           "boundary": "latex-manuscript-workbench checks that the citations in the source match the bibliography file and builds with it; citation-library-management builds, cleans and repairs the file itself"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "citation-library-management stores, formats, restyles and deduplicates the references a person keeps; literature-landscape-review finds the papers and keeps the record of what was searched"
         }
       ],
       "source": {
@@ -9505,7 +9522,7 @@
       "kind": "skill",
       "category": "core",
       "path": "systematic-review-prisma",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "aliases": [
         "meta-analysis",
@@ -9549,6 +9566,10 @@
         {
           "id": "bibliometric-science-mapping",
           "boundary": "bibliometric-science-mapping describes the shape and growth of a literature and is not a review; systematic-review-prisma runs the protocol-driven review"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "systematic-review-prisma owns the protocol, dual screening, risk of bias and pooling of a review; literature-landscape-review finds and maps the literature with a log a reader can rerun and never calls a search systematic"
         }
       ],
       "source": {
@@ -10019,7 +10040,7 @@
           }
         ],
         "refused_sources": [],
-        "changes": "The initial Biorouter adaptation wrote SKILL.md, edited references/literature-review.md, references/meta-analysis-bayesian.md, references/meta-analysis-pipeline.md and 2 more files, and renamed 5 files. It retained 7311 of 7351 upstream lines unchanged, changed 40 and added 179 lines for Biorouter. This release updates the guidance for recording screening and full-text retrieval, reconciling PRISMA 2020 flow counts and finding the available figure workflow. Version 1.1.2 rewords the source-change note at the top of 1 reference guide; no upstream text changes. Version 1.1.3 retires references/literature-review/scripts/verify_citations.py (a one-release stub prints the replacement and exits 2) and points the integrity step and the literature-review guides at claim-evidence-integrity's verify_refs.py. Version 1.2.0 adds references/ai-assisted-screening.md, process-contracts.md, scoping-and-other-reviews.md, qualitative-evidence-synthesis.md, continuous-outcomes.md, prisma-2020-manuscript-map.md, ai-use-reporting.md, meta-research.md, evidence-map-figures.md and rapid-evidence-brief.md, all in original wording, and stdlib scripts screening_audit.py, screening_agreement.py, prisma_flow_check.py, continuous_outcomes.py and meta_research_screen.py with tests. references/untrusted-content.md is the same file claim-evidence-integrity ships, byte for byte. SKILL.md now says an AI model may be the second reviewer and never the sole excluder, with a human resolving every conflict and a scripted random check of AI exclusions. No upstream text changes in the earlier guides.",
+        "changes": "The initial Biorouter adaptation wrote SKILL.md, edited references/literature-review.md, references/meta-analysis-bayesian.md, references/meta-analysis-pipeline.md and 2 more files, and renamed 5 files. It retained 7311 of 7351 upstream lines unchanged, changed 40 and added 179 lines for Biorouter. This release updates the guidance for recording screening and full-text retrieval, reconciling PRISMA 2020 flow counts and finding the available figure workflow. Version 1.1.2 rewords the source-change note at the top of 1 reference guide; no upstream text changes. Version 1.1.3 retires references/literature-review/scripts/verify_citations.py (a one-release stub prints the replacement and exits 2) and points the integrity step and the literature-review guides at claim-evidence-integrity's verify_refs.py. Version 1.2.0 adds references/ai-assisted-screening.md, process-contracts.md, scoping-and-other-reviews.md, qualitative-evidence-synthesis.md, continuous-outcomes.md, prisma-2020-manuscript-map.md, ai-use-reporting.md, meta-research.md, evidence-map-figures.md and rapid-evidence-brief.md, all in original wording, and stdlib scripts screening_audit.py, screening_agreement.py, prisma_flow_check.py, continuous_outcomes.py and meta_research_screen.py with tests. references/untrusted-content.md is the same file claim-evidence-integrity ships, byte for byte. SKILL.md now says an AI model may be the second reviewer and never the sole excluder, with a human resolving every conflict and a scripted random check of AI exclusions. No upstream text changes in the earlier guides. Version 1.2.1: the In Biorouter section names literature-landscape-review for searches without a protocol and takes its log and ledger into phase 2.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -10027,7 +10048,7 @@
       "release": {
         "tag": "skill-systematic-review-prisma",
         "asset": "systematic-review-prisma.zip",
-        "sha256": "96747f818f3245849987aee7c1873ee6c82955597d9dab3a69e98cace0b41ab8"
+        "sha256": "971ba7a1c0a18fd2b2e738f212562316984fa8bc11172778b273814df311f34d"
       },
       "components": null,
       "history": [
@@ -10059,6 +10080,11 @@
           "version": "1.2.0",
           "date": "2026-12-02",
           "note": "AI may be the second reviewer and never the sole excluder; pilot gate on sensitivity, agreement statistics, a seeded sample of AI exclusions and an audit script; scoping, rapid, umbrella and qualitative syntheses; a PRISMA 2020 manuscript map and a flow arithmetic check; continuous-outcome recovery; AI-use disclosure; meta-research screens; evidence-map rules; a rapid evidence brief that is not GRADE; the shared untrusted-content rule"
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-12-02",
+          "note": "the Biorouter section routes searches without a protocol to literature-landscape-review and takes its log and ledger into phase 2"
         }
       ],
       "work_package": "WP-16b",
@@ -25065,7 +25091,7 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/clinical-databases",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "status": "active",
       "aliases": [],
       "job": "biomed.clinical-databases",
@@ -25172,13 +25198,64 @@
             "upstream_notice": false,
             "owner": "external",
             "taken": "2026-11-22"
+          },
+          {
+            "kind": "repository",
+            "repo": "ClawBio/ClawBio",
+            "display": "ClawBio",
+            "url": "https://github.com/ClawBio/ClawBio",
+            "path": "skills/pharmgx-reporter/SKILL.md, skills/pharmgx-reporter/pharmgx_reporter.py, clawbio/common/parsers.py",
+            "ref": "main (repinned: the plan's 19420648 is the Zenodo DOI suffix, not a commit)",
+            "commit": "aff1e26a51effc10286394f7e514ab392eb44ccc",
+            "version": null,
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2026 Manuel Corpas",
+            "copyright_note": null,
+            "credit": "Manuel Corpas",
+            "people": [
+              "Manuel Corpas",
+              "Jay Moore",
+              "Cameron Lloyd"
+            ],
+            "people_basis": [
+              {
+                "name": "Manuel Corpas",
+                "basis": "statement",
+                "statement": "licence holder",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Jay Moore",
+                "basis": "file-author",
+                "commit": "5f2ca207d4a06ea49a6dbdb6c901926629bf6058",
+                "file": "clawbio/common/parsers.py"
+              },
+              {
+                "name": "Cameron Lloyd",
+                "basis": "file-author",
+                "commit": "5115e61d5565e16ad7e9d71a1d247a46ce5b7b1f",
+                "file": "clawbio/common/parsers.py"
+              }
+            ],
+            "use": [
+              "text"
+            ],
+            "what": "the array-file handling and report limits of the pharmgx-reporter skill and its shared genotype parser at aff1e26 (format detection, no-call handling, genome-build check from five panel positions with the withhold-everything rule for an unknown build, rsID-based calling, MTHFR strand detection, structural and repeat alleles a chip cannot see, phase ambiguity, n-of-m SNP coverage and the data-quality block), restated in new wording and tightened (partial calls, strand of palindromic SNPs, duplicate rows) as this item's pharmacogenomics/references/array-input-rules.md; no code is copied. Its dose-aware drug lines, AVOID, CAUTION and STANDARD buckets and single-drug mode were left out, and its code was read as data and not run.",
+            "files": [
+              "pharmacogenomics/references/array-input-rules.md"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-01",
+            "cite": null
           }
         ],
         "ideas_from": [],
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.1.1 is a safety fix. pharmacogenomics/SKILL.md, usage-guide.md and examples/clinpgx_query.py are rewritten so that genotype grouping is marked research only, never an individual dose, and fails closed: an unknown allele, a malformed diplotype or an uncalled gene is Indeterminate, an empty list is neither Avoid nor normal, a heterozygous DPYD*2A scores 1.0 and CYP2C19 *2/*17 is Intermediate; examples/test_pgx_fail_closed.py (93 lines, written for Biorouter by the Baranzini Lab, Apache-2.0) tests it on invented genotypes. The example scripts of myvariant-queries, variant-prioritization, acmg-classification, clinvar-lookup, gnomad-frequencies and dbsnp-queries that send variants to myvariant.info, GeneBe, the ClinGen Allele Registry or NCBI Variation Services now refuse to run without public_variants_confirmed=True (in dbsnp-queries every function that sends a variant, HGVS string or rsID to NCBI Variation Services, in gnomad-frequencies the gnomAD browser call too), and each of those SKILL.md files gains a privacy section. msi-detection/examples/msi_detection.sh (now in cancer-genomics) writes only into its own new output folder, and somatic-signatures/examples/mutsig_fitting.R (now in cancer-genomics) builds its 96 context names for 96 rows. Version 1.1.1 also adds examples/test_egress_guards.py and msi-detection/examples/test_msi_validation.sh (now in cancer-genomics; written for Biorouter by the Baranzini Lab, Apache-2.0), which hold the variant-sending example functions to the public-variants confirmation: every NCBI Variation Services and gnomAD call in dbsnp-queries and gnomad-frequencies, annotate_variants of myvariant-queries, stage5_annotate_with_myvariant of variant-prioritization, genebe_api of acmg-classification and the ClinGen Allele Registry functions of clinvar-lookup, and msi_detection.sh to its input checks. pharmacogenomics/SKILL.md and pharmacogenomics/examples/clinpgx_query.py are substantially rewritten by the Baranzini Lab; they stay under the MIT licence of the source because they derive from it, and only the three test files are written wholly for Biorouter. Version 1.2.0: gnomad-frequencies/SKILL.md and examples/gnomad_query.py report an absent frequency as None and separate source 'absent' from 'no_faf95'; dbsnp-queries/SKILL.md and examples/dbsnp_lookup.py carry the complete RefSeq chromosome map; acmg-classification takes in the former variant-calling/clinical-interpretation: the ClinVar review-status, grpmax filtering allele frequency and reanalysis sections (references/clinvar-leads-and-reanalysis.md) and the triage example (examples/clinical_filter.py) are carried over as written, and references/framework-choice-and-oncogenicity.md, a section of SKILL.md and an end-to-end report script in usage-guide.md are written for Biorouter; research and review support only; moved out: somatic-signatures (now cancer-genomics/cancer-genomics-somatic-signatures), tumor-mutational-burden (now cancer-genomics/cancer-genomics-tumor-mutational-burden), msi-detection (now cancer-genomics/cancer-genomics-msi-detection), hla-typing (now immunoinformatics/immunoinformatics-hla-typing), polygenic-risk (now population-genetics/population-genetics-polygenic-risk). The line counts above are as of the earlier version and do not include the version 1.1.1 edits. Version 1.2.1: pharmacogenomics/SKILL.md, usage-guide.md and the example (renamed from pharmgkb_query.py to clinpgx_query.py, and its test file reads the new name) use the ClinPGx name for PharmGKB, the api.clinpgx.org host and the data/guidelineAnnotation guideline endpoint, fix the live-lookup printout to read relatedChemicals and levelOfEvidence.term, and point routine lookups at the Public Bio Databases extension (unifiedpublicdatabaselookupagent); no dosing text or fail-closed rule changed.",
+        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.1.1 is a safety fix. pharmacogenomics/SKILL.md, usage-guide.md and examples/clinpgx_query.py are rewritten so that genotype grouping is marked research only, never an individual dose, and fails closed: an unknown allele, a malformed diplotype or an uncalled gene is Indeterminate, an empty list is neither Avoid nor normal, a heterozygous DPYD*2A scores 1.0 and CYP2C19 *2/*17 is Intermediate; examples/test_pgx_fail_closed.py (93 lines, written for Biorouter by the Baranzini Lab, Apache-2.0) tests it on invented genotypes. The example scripts of myvariant-queries, variant-prioritization, acmg-classification, clinvar-lookup, gnomad-frequencies and dbsnp-queries that send variants to myvariant.info, GeneBe, the ClinGen Allele Registry or NCBI Variation Services now refuse to run without public_variants_confirmed=True (in dbsnp-queries every function that sends a variant, HGVS string or rsID to NCBI Variation Services, in gnomad-frequencies the gnomAD browser call too), and each of those SKILL.md files gains a privacy section. msi-detection/examples/msi_detection.sh (now in cancer-genomics) writes only into its own new output folder, and somatic-signatures/examples/mutsig_fitting.R (now in cancer-genomics) builds its 96 context names for 96 rows. Version 1.1.1 also adds examples/test_egress_guards.py and msi-detection/examples/test_msi_validation.sh (now in cancer-genomics; written for Biorouter by the Baranzini Lab, Apache-2.0), which hold the variant-sending example functions to the public-variants confirmation: every NCBI Variation Services and gnomAD call in dbsnp-queries and gnomad-frequencies, annotate_variants of myvariant-queries, stage5_annotate_with_myvariant of variant-prioritization, genebe_api of acmg-classification and the ClinGen Allele Registry functions of clinvar-lookup, and msi_detection.sh to its input checks. pharmacogenomics/SKILL.md and pharmacogenomics/examples/clinpgx_query.py are substantially rewritten by the Baranzini Lab; they stay under the MIT licence of the source because they derive from it, and only the three test files are written wholly for Biorouter. Version 1.2.0: gnomad-frequencies/SKILL.md and examples/gnomad_query.py report an absent frequency as None and separate source 'absent' from 'no_faf95'; dbsnp-queries/SKILL.md and examples/dbsnp_lookup.py carry the complete RefSeq chromosome map; acmg-classification takes in the former variant-calling/clinical-interpretation: the ClinVar review-status, grpmax filtering allele frequency and reanalysis sections (references/clinvar-leads-and-reanalysis.md) and the triage example (examples/clinical_filter.py) are carried over as written, and references/framework-choice-and-oncogenicity.md, a section of SKILL.md and an end-to-end report script in usage-guide.md are written for Biorouter; research and review support only; moved out: somatic-signatures (now cancer-genomics/cancer-genomics-somatic-signatures), tumor-mutational-burden (now cancer-genomics/cancer-genomics-tumor-mutational-burden), msi-detection (now cancer-genomics/cancer-genomics-msi-detection), hla-typing (now immunoinformatics/immunoinformatics-hla-typing), polygenic-risk (now population-genetics/population-genetics-polygenic-risk). The line counts above are as of the earlier version and do not include the version 1.1.1 edits. Version 1.2.1: pharmacogenomics/SKILL.md, usage-guide.md and the example (renamed from pharmgkb_query.py to clinpgx_query.py, and its test file reads the new name) use the ClinPGx name for PharmGKB, the api.clinpgx.org host and the data/guidelineAnnotation guideline endpoint, fix the live-lookup printout to read relatedChemicals and levelOfEvidence.term, and point routine lookups at the Public Bio Databases extension (unifiedpublicdatabaselookupagent); no dosing text or fail-closed rule changed. Version 1.3.0 adds a research-review mode and array-input rules to pharmacogenomics, counted with git diff --numstat against 1.2.0: pharmacogenomics/SKILL.md gains two sections (research-review mode and array input), three failure modes and two related-skill lines (34 lines added and 8 removed, the version and credit lines of its front matter among them; the CYP2B6 and CYP3A5 bullets, failure mode 7 and the warfarin troubleshooting row are rewritten so that no line gives a dose figure or a dosing instruction); pharmacogenomics/usage-guide.md gains 13 lines and loses 3 (example prompts, the warfarin prompt and the CYP3A5 line rewritten as research only); README.md changes its pharmacogenomics row and its warfarin example prompt (3 lines added, 2 removed); and the metadata.version line of each of the other 11 SKILL.md files of the bundle is raised to 1.3.0 (1 line replaced in each). pharmacogenomics/references/array-input-rules.md (52 lines) is adapted from the input handling and report limits of the ClawBio pharmgx-reporter skill (MIT) and stays under that licence; its dose-aware drug lines, drug buckets and single-drug mode are not taken. pharmacogenomics/references/research-review-mode.md (59 lines), examples/array_input_checks.py (176 lines, an empty SNP list is Indeterminate) and examples/test_array_input_checks.py (166 lines) are written for Biorouter by the Baranzini Lab, the first with the report layout of the ClawBio skill as an idea only. The research-review text is research and evidence review only: it gives no individual dose, drug choice or treatment change.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -25186,7 +25263,7 @@
       "release": {
         "tag": "skill-clinical-databases",
         "asset": "clinical-databases.zip",
-        "sha256": "19eda05f8d4a7237e7096b4c930cd0a6e8d2a406a61a120dd8198db7115fa32a"
+        "sha256": null
       },
       "components": {
         "acmg-classification": {
@@ -25299,7 +25376,8 @@
           "upstream_path": "GPTomics/bioSkills:clinical-databases/pharmacogenomics",
           "name": "clinical-databases-pharmacogenomics",
           "sources": [
-            0
+            0,
+            1
           ],
           "origin": "adapted",
           "licence": "MIT",
@@ -25310,9 +25388,30 @@
               "origin": "in-house",
               "licence": "Apache-2.0",
               "what": "unit tests, written for Biorouter on 2026-12-01, that hold the fail-closed pharmacogenomics grouping (unknown alleles, empty lists, heterozygous DPYD, CYP2C19 *2/*17) to its rules on invented genotypes, with no network"
+            },
+            {
+              "path": "references/research-review-mode.md",
+              "lines": 59,
+              "origin": "in-house",
+              "licence": "Apache-2.0",
+              "what": "written for Biorouter on 2026-12-01: the research-review procedure, output template, refusal pattern and reviewer checklist for pharmacogenomic questions (no individual dose, drug choice or treatment change; fails closed; a real person's genotype only on a private model); the data-quality-block-first layout is an idea from the ClawBio pharmgx-reporter report, with no text taken"
+            },
+            {
+              "path": "examples/array_input_checks.py",
+              "lines": 176,
+              "origin": "in-house",
+              "licence": "Apache-2.0",
+              "what": "stdlib Python, written for Biorouter on 2026-12-01, that applies the array-input rules (format layouts, no-calls, partial calls, build check against five Ensembl-checked positions, strand and palindromic-SNP handling, duplicate rows, n-of-m coverage) to in-memory lines and returns a data-quality block holding counts and reasons, never genotypes; reads no file, sends nothing, copies no ClawBio code"
+            },
+            {
+              "path": "examples/test_array_input_checks.py",
+              "lines": 166,
+              "origin": "in-house",
+              "licence": "Apache-2.0",
+              "what": "unit tests, written for Biorouter on 2026-12-01, that hold the array-input checks to their rules on invented genotypes and invented rsIDs, with no network and no files"
             }
           ],
-          "note": "Rewritten by the Baranzini Lab for fail-closed, research-only use: genotype grouping is never an individual dose, and an unknown allele, a malformed diplotype, an uncalled gene or an empty list is Indeterminate instead of normal or Avoid. The additions sit on the MIT base of GPTomics bioSkills: of the three files that derive from it, 71 of 498 source lines of SKILL.md, 78 of 191 of examples/pharmgkb_query.py and 6 of 117 of usage-guide.md were removed or rewritten and 418 lines were added, so the shipped SKILL.md and pharmgkb_query.py are in large part Baranzini Lab text. Those files keep the source's MIT licence and copyright line; the unit tests beside them are the lab's own, under Apache-2.0."
+          "note": "Rewritten by the Baranzini Lab for fail-closed, research-only use: genotype grouping is never an individual dose, and an unknown allele, a malformed diplotype, an uncalled gene or an empty list is Indeterminate instead of normal or Avoid. The additions sit on the MIT base of GPTomics bioSkills: of the three files that derive from it, 71 of 498 source lines of SKILL.md, 78 of 191 of examples/pharmgkb_query.py and 6 of 117 of usage-guide.md were removed or rewritten and 418 lines were added, so the shipped SKILL.md and pharmgkb_query.py are in large part Baranzini Lab text. Those files keep the source's MIT licence and copyright line; the unit tests beside them are the lab's own, under Apache-2.0. Version 1.3.0 adds references/array-input-rules.md, adapted from the input handling and report limits of the ClawBio pharmgx-reporter skill (MIT, Manuel Corpas) and kept under that licence, and the lab's own research-review mode, array checks and tests."
         },
         "polygenic-risk": {
           "status": "superseded_by:population-genetics/population-genetics-polygenic-risk",
@@ -25383,6 +25482,11 @@
           "version": "1.2.1",
           "date": "2026-12-01",
           "note": "pharmacogenomics: PharmGKB renamed ClinPGx, endpoints updated to api.clinpgx.org, lookups point at the Public Bio Databases extension; no clinical rule changed"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-01",
+          "note": "Pharmacogenomics gains a research-review mode (research and evidence review only, no individual dose, fails closed, refusal pattern, reviewer checklist) and array-input rules for 23andMe, AncestryDNA and MyHeritage files (build check, no-calls, partial calls, strand, duplicates, structural alleles, coverage) with a tested stdlib checker; the array rules are adapted from ClawBio pharmgx-reporter (MIT, Manuel Corpas)"
         }
       ],
       "contributors": [
@@ -27266,7 +27370,7 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/database-access",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "status": "active",
       "aliases": [],
       "job": "data-access.public-bio-database-methods",
@@ -27292,6 +27396,10 @@
         {
           "id": "alignment",
           "boundary": "database-access owns database searches such as Foldseek against AlphaFoldDB, BLAST and remote homology; alignment owns superposition and structural multiple sequence alignment"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "database-access queries one biological database at a time; literature-landscape-review searches, maps and monitors the literature through the extensions, and the former open-literature-discovery component now lives there"
         }
       ],
       "source": {
@@ -27645,7 +27753,7 @@
         ],
         "references": [],
         "refused_sources": [],
-        "changes": "Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: batch-downloads/SKILL.md, batch-downloads/examples/batch_by_ids.py, batch-downloads/examples/batch_fasta.py and 27 more files. Of 9107 lines taken from its sources, 9099 are kept unchanged and 8 changed; 171 lines are written for Biorouter. Version 1.1.1: the Entrez examples of entrez-search, entrez-fetch, entrez-link, batch-downloads, geo-data and sra-data (SKILL.md, usage-guide.md and examples) read the contact email and API key from the environment instead of placeholders; entrez-search/SKILL.md corrects the ESearch row cap; geo-data/SKILL.md and geo-data/examples/search_geo.py fix the series matrix parser and check the accession; interaction-databases/SKILL.md corrects the Reactome licence row; README.md adds an NCBI contact note; ontology-term-resolution/SKILL.md has a shorter description and new Version Compatibility and Related Skills sections; open-literature-discovery/SKILL.md sends citation checks to claim-evidence-integrity, and its front matter licence is corrected to Apache-2.0. Version 1.1.1 removes the vendor self-citation block that the source skill ended with. Version 1.1.1 also changes sra-data/examples/prefetch_large.sh to validate the run accession, the thread count and the 10x flag before any path is built from them, and its cleanup removes the prefetch cache folder only when this run created it and the output folder is not that folder or inside it, so it keeps a folder that was there before and never deletes the FASTQ files it just wrote; it adds sra-data/examples/test_prefetch_validation.sh (written for Biorouter by the Baranzini Lab, Apache-2.0), which holds those checks to exit 2 before any path is built and holds the cleanup to those rules with stub tools. It makes the three Ensembl REST VEP functions of ensembl-rest/examples/vep_annotation.py (vep_region, vep_hgvs and vep_id) refuse to run without public_variants_confirmed=True, because they send variant coordinates, HGVS strings or rsIDs to the public rest.ensembl.org service, gives ensembl-rest/SKILL.md a privacy section, moves the example's demonstration calls into main() so that importing the file sends nothing, and adds ensembl-rest/examples/test_egress_guards.py (written for Biorouter by the Baranzini Lab, Apache-2.0), which holds the three functions to that confirmation with the network replaced by a recorder. The line counts above are as of the earlier version and do not include the version 1.1.1 edits. Version 1.1.2: ensembl-rest/SKILL.md and ensembl-rest/usage-guide.md state the per-release host after live requests (eNNN.rest.ensembl.org redirects to a month-named host such as jul2023.rest.ensembl.org); geo-data/SKILL.md, geo-data/usage-guide.md and geo-data/examples/search_geo.py use the HTTPS mirror of the GEO file server. Version 1.2.0 adds seven components (protein-domain-lookup, tissue-expression-atlases, go-annotations, regulatory-element-databases, ucsc-genome-browser-api, tcga-gdc-xena, archive-samplesheets), each with a query or sample-sheet script that has a fixed host list, timeouts and caps, a dry run by default and offline tests.",
+        "changes": "Written for Biorouter: open-literature-discovery/SKILL.md and open-literature-discovery/usage-guide.md; edited: batch-downloads/SKILL.md, batch-downloads/examples/batch_by_ids.py, batch-downloads/examples/batch_fasta.py and 27 more files. Of 9107 lines taken from its sources, 9099 are kept unchanged and 8 changed; 171 lines are written for Biorouter. Version 1.1.1: the Entrez examples of entrez-search, entrez-fetch, entrez-link, batch-downloads, geo-data and sra-data (SKILL.md, usage-guide.md and examples) read the contact email and API key from the environment instead of placeholders; entrez-search/SKILL.md corrects the ESearch row cap; geo-data/SKILL.md and geo-data/examples/search_geo.py fix the series matrix parser and check the accession; interaction-databases/SKILL.md corrects the Reactome licence row; README.md adds an NCBI contact note; ontology-term-resolution/SKILL.md has a shorter description and new Version Compatibility and Related Skills sections; open-literature-discovery/SKILL.md sends citation checks to claim-evidence-integrity, and its front matter licence is corrected to Apache-2.0. Version 1.1.1 removes the vendor self-citation block that the source skill ended with. Version 1.1.1 also changes sra-data/examples/prefetch_large.sh to validate the run accession, the thread count and the 10x flag before any path is built from them, and its cleanup removes the prefetch cache folder only when this run created it and the output folder is not that folder or inside it, so it keeps a folder that was there before and never deletes the FASTQ files it just wrote; it adds sra-data/examples/test_prefetch_validation.sh (written for Biorouter by the Baranzini Lab, Apache-2.0), which holds those checks to exit 2 before any path is built and holds the cleanup to those rules with stub tools. It makes the three Ensembl REST VEP functions of ensembl-rest/examples/vep_annotation.py (vep_region, vep_hgvs and vep_id) refuse to run without public_variants_confirmed=True, because they send variant coordinates, HGVS strings or rsIDs to the public rest.ensembl.org service, gives ensembl-rest/SKILL.md a privacy section, moves the example's demonstration calls into main() so that importing the file sends nothing, and adds ensembl-rest/examples/test_egress_guards.py (written for Biorouter by the Baranzini Lab, Apache-2.0), which holds the three functions to that confirmation with the network replaced by a recorder. The line counts above are as of the earlier version and do not include the version 1.1.1 edits. Version 1.1.2: ensembl-rest/SKILL.md and ensembl-rest/usage-guide.md state the per-release host after live requests (eNNN.rest.ensembl.org redirects to a month-named host such as jul2023.rest.ensembl.org); geo-data/SKILL.md, geo-data/usage-guide.md and geo-data/examples/search_geo.py use the HTTPS mirror of the GEO file server. Version 1.2.0 adds seven components (protein-domain-lookup, tissue-expression-atlases, go-annotations, regulatory-element-databases, ucsc-genome-browser-api, tcga-gdc-xena, archive-samplesheets), each with a query or sample-sheet script that has a fixed host list, timeouts and caps, a dry run by default and offline tests. Version 1.3.0: open-literature-discovery is merged into literature-landscape-review (its folder now holds only the redirect stub, its row is kept as superseded and its name is never reused); README.md and INDEX.md name the replacement.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -27653,7 +27761,7 @@
       "release": {
         "tag": "skill-database-access",
         "asset": "database-access.zip",
-        "sha256": "766b756581de7796b506a22b67b86c6fc28f4f9177f981457f6f9ca456b49e1b"
+        "sha256": "d1591e1f1e0d4656ff302828566184b0f2a0fc65a299f0c7158fdc086f5c4536"
       },
       "components": {
         "archive-samplesheets": {
@@ -27994,12 +28102,13 @@
           "licence": "MIT"
         },
         "open-literature-discovery": {
-          "status": "active",
+          "status": "superseded_by:literature-landscape-review",
           "job": "database-access.open-literature-discovery",
           "upstream_path": null,
           "name": "database-access-open-literature-discovery",
           "origin": "in-house",
-          "licence": "Apache-2.0"
+          "licence": "Apache-2.0",
+          "content_moved_to": "literature-landscape-review"
         },
         "ortholog-inference": {
           "status": "active",
@@ -28706,6 +28815,11 @@
           "version": "1.2.0",
           "date": null,
           "note": "adds seven components (protein-domain-lookup, tissue-expression-atlases, go-annotations, regulatory-element-databases, ucsc-genome-browser-api, tcga-gdc-xena, archive-samplesheets), each with a query or sample-sheet script that has a fixed host list, timeouts and caps, a dry run by default and offline tests"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-02",
+          "note": "open-literature-discovery is merged into literature-landscape-review and keeps its row as superseded; its folder holds the redirect stub"
         }
       ],
       "contributors": [
@@ -28722,18 +28836,21 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/differential-expression",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "status": "active",
       "aliases": [],
       "job": "biomed.differential-expression",
-      "summary": "RNA-seq DE testing with DESeq2, edgeR, and limma-voom.",
+      "summary": "RNA-seq DE testing with DESeq2, edgeR and limma-voom, limma on processed public cohorts, and cross-cohort pooling.",
       "keywords": [
         "differential-expression",
         "deseq2",
         "edger",
         "limma",
         "apeglm",
-        "sva"
+        "sva",
+        "processed-matrix",
+        "meta-analysis",
+        "public-series"
       ],
       "invocation": "bundle",
       "distinct_from": [
@@ -28775,7 +28892,7 @@
         }
       ],
       "source": {
-        "origin": "third-party",
+        "origin": "adapted",
         "upstreams": [
           {
             "kind": "repository",
@@ -28916,13 +29033,67 @@
             "upstream_notice": false,
             "owner": "external",
             "taken": "2026-11-22"
+          },
+          {
+            "kind": "repository",
+            "repo": "Liu-Hy/GenoMAS",
+            "display": "GenoMAS",
+            "url": "https://github.com/Liu-Hy/GenoMAS",
+            "path": "tools/preprocess.py, prompts/action_units/base",
+            "ref": "2d934e12 (main, committed 2026-10-19)",
+            "commit": "2d934e122f66c1160207300da155655b4fcaeeee",
+            "version": null,
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2025 Haoyang Liu, Yijiang Li, Haohan Wang",
+            "copyright_note": null,
+            "credit": "Haoyang Liu, Yijiang Li, Haohan Wang",
+            "people": [
+              "Haoyang Liu",
+              "Yijiang Li",
+              "Haohan Wang"
+            ],
+            "people_basis": [
+              {
+                "name": "Haoyang Liu",
+                "basis": "statement",
+                "statement": "licence holder",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Yijiang Li",
+                "basis": "statement",
+                "statement": "licence holder",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Haohan Wang",
+                "basis": "statement",
+                "statement": "licence holder",
+                "file": "LICENSE"
+              }
+            ],
+            "use": [
+              "text"
+            ],
+            "what": "the cohort-by-cohort flow of the GenoMAS preprocessing and statistician action units at 2d934e12 (gate each cohort, link trait and covariates, analyze, use passing cohorts; the two-step prediction of a missing covariate), as the framing of this item's processed-matrix-limma and expression-meta-analysis; the limma test and the pooling statistics are standard methods written for Biorouter, and no code or prompt text is copied",
+            "files": [
+              "processed-matrix-limma/SKILL.md",
+              "processed-matrix-limma/usage-guide.md",
+              "expression-meta-analysis/SKILL.md",
+              "expression-meta-analysis/usage-guide.md"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02",
+            "cite": "Liu H, Li Y, Wang H. GenoMAS: Guided Multi-Agent Programming for Scientific Discovery from Genomic Data. Findings of the Association for Computational Linguistics: EMNLP 2026. arXiv:2507.21035."
           }
         ],
         "ideas_from": [],
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "At 1.1.0, pydeseq2/SKILL.md and pydeseq2/usage-guide.md were written for Biorouter. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: pydeseq2 is rewritten in Biorouter words from K-Dense-AI/scientific-agent-skills skills/pydeseq2 at c21d13b3 (MIT; its notice is added), resolves the likelihood-ratio-test statement (PyDESeq2 0.5.4 provides Wald tests only), and adds examples/pydeseq2_minimal.py, run on invented counts; de-results defers the FDR method choice to experimental-design/multiple-testing, de-visualization defers the volcano to data-visualization/volcano-and-ma-plots, and timeseries-de defers clustering to temporal-genomics/temporal-clustering; moved in: rnaseq-to-de (from workflows, now differential-expression-pipeline).",
+        "changes": "At 1.1.0, pydeseq2/SKILL.md and pydeseq2/usage-guide.md were written for Biorouter. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: pydeseq2 is rewritten in Biorouter words from K-Dense-AI/scientific-agent-skills skills/pydeseq2 at c21d13b3 (MIT; its notice is added), resolves the likelihood-ratio-test statement (PyDESeq2 0.5.4 provides Wald tests only), and adds examples/pydeseq2_minimal.py, run on invented counts; de-results defers the FDR method choice to experimental-design/multiple-testing, de-visualization defers the volcano to data-visualization/volcano-and-ma-plots, and timeseries-de defers clustering to temporal-genomics/temporal-clustering; moved in: rnaseq-to-de (from workflows, now differential-expression-pipeline). Version 1.3.0 adds processed-matrix-limma and expression-meta-analysis, written for Biorouter (the cohort flow is framed after the GenoMAS preprocessing and statistician action units, Liu-Hy/GenoMAS at 2d934e12, MIT; its notice is added), each with a script, and two rows in README.md.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -28930,7 +29101,7 @@
       "release": {
         "tag": "skill-differential-expression",
         "asset": "differential-expression.zip",
-        "sha256": "e1733d162bde7e789c1388d7f873f8fe3753c59efc362d6b5e54ad5481bcaa9c"
+        "sha256": "14839e3e050adf506c721eb868efd57c8d95c28dd63cf1a2cdbf33fada302bdb"
       },
       "components": {
         "batch-correction": {
@@ -29094,6 +29265,96 @@
             "read-qc",
             "rna-quantification"
           ]
+        },
+        "processed-matrix-limma": {
+          "status": "active",
+          "job": "differential-expression.processed-matrix-limma",
+          "upstream_path": null,
+          "name": "differential-expression-processed-matrix-limma",
+          "sources": [
+            3
+          ],
+          "origin": "adapted",
+          "licence": "Apache-2.0 AND MIT",
+          "distinct_from": [
+            {
+              "id": "edger-basics",
+              "boundary": "processed-matrix-limma tests one already-normalized log-scale matrix; edger-basics and deseq2-basics test raw counts, and limma-voom on counts is covered with edgeR"
+            }
+          ],
+          "written_for_biorouter": [
+            {
+              "path": "examples/processed_limma.R",
+              "origin": "in-house",
+              "licence": "Apache-2.0",
+              "what": "an R script, written for Biorouter on 2026-12-02, that tests a processed log-scale matrix for a trait with limma (variance trend, robust fit), stops on a linear-looking matrix, and writes logFC, moderated SE and adjusted p-values to a new CSV"
+            }
+          ],
+          "references": [
+            {
+              "kind": "paper",
+              "name": "Linear models and empirical Bayes methods for assessing differential expression in microarray experiments",
+              "credit": "Gordon K. Smyth",
+              "cite": "Smyth GK. Linear models and empirical Bayes methods for assessing differential expression in microarray experiments. Statistical Applications in Genetics and Molecular Biology 3, Article 3 (2004)."
+            },
+            {
+              "kind": "paper",
+              "name": "limma powers differential expression analyses for RNA-sequencing and microarray studies",
+              "credit": "Matthew E. Ritchie and colleagues",
+              "cite": "Ritchie ME et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Research 43, e47 (2015)."
+            }
+          ]
+        },
+        "expression-meta-analysis": {
+          "status": "active",
+          "job": "differential-expression.expression-meta-analysis",
+          "upstream_path": null,
+          "name": "differential-expression-expression-meta-analysis",
+          "sources": [
+            3
+          ],
+          "origin": "adapted",
+          "licence": "Apache-2.0 AND MIT",
+          "distinct_from": [
+            {
+              "id": "batch-correction",
+              "boundary": "expression-meta-analysis combines results from independent public cohorts; batch-correction handles batches inside one cohort"
+            }
+          ],
+          "written_for_biorouter": [
+            {
+              "path": "examples/meta_combine.py",
+              "origin": "in-house",
+              "licence": "Apache-2.0",
+              "what": "a script, written for Biorouter on 2026-12-02, that pools per-cohort logFC and SE tables by fixed-effect and DerSimonian-Laird random-effects inverse variance with Cochran Q, I-squared, Knapp-Hartung p, sign agreement and leave-one-out, and writes a new CSV"
+            }
+          ],
+          "references": [
+            {
+              "kind": "paper",
+              "name": "Meta-analysis in clinical trials",
+              "credit": "Rebecca DerSimonian and Nan Laird",
+              "cite": "DerSimonian R, Laird N. Meta-analysis in clinical trials. Controlled Clinical Trials 7, 177-188 (1986)."
+            },
+            {
+              "kind": "paper",
+              "name": "Quantifying heterogeneity in a meta-analysis",
+              "credit": "Julian P. T. Higgins and Simon G. Thompson",
+              "cite": "Higgins JPT, Thompson SG. Quantifying heterogeneity in a meta-analysis. Statistics in Medicine 21, 1539-1558 (2002)."
+            },
+            {
+              "kind": "paper",
+              "name": "A refined method for the meta-analysis of controlled clinical trials with binary outcome",
+              "credit": "Joachim Hartung and Guido Knapp",
+              "cite": "Hartung J, Knapp G. A refined method for the meta-analysis of controlled clinical trials with binary outcome. Statistics in Medicine 20, 3875-3889 (2001)."
+            },
+            {
+              "kind": "paper",
+              "name": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
+              "credit": "Joanna IntHout, John P. A. Ioannidis and George F. Borm",
+              "cite": "IntHout J, Ioannidis JPA, Borm GF. The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method. BMC Medical Research Methodology 14, 25 (2014)."
+            }
+          ]
         }
       },
       "history": [
@@ -29110,6 +29371,11 @@
           "version": "1.2.0",
           "date": "2026-12-01",
           "note": "pydeseq2 is rewritten from K-Dense pydeseq2 (MIT) and states that PyDESeq2 has no LRT; boundaries to multiple-testing, volcano-and-ma-plots and temporal-clustering; moved in: rnaseq-to-de (from workflows, now differential-expression-pipeline)"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-02",
+          "note": "adds processed-matrix-limma (limma for one processed log-scale cohort) and expression-meta-analysis (per-cohort pooling with heterogeneity and sign agreement), each with a script run on invented data"
         }
       ],
       "contributors": [
@@ -30501,11 +30767,11 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/expression-matrix",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "status": "active",
       "aliases": [],
       "job": "biomed.expression-matrix",
-      "summary": "Count normalization, gene ID mapping, matrix QC and bulk immune deconvolution.",
+      "summary": "Count normalization, gene ID mapping, matrix QC, bulk immune deconvolution and preparation of public series (covariates, probe collapse, cohort gates).",
       "keywords": [
         "expression-matrix",
         "tximport",
@@ -30515,7 +30781,12 @@
         "normalization",
         "immune-deconvolution",
         "ssgsea",
-        "immune-infiltration"
+        "immune-infiltration",
+        "public-series",
+        "geo",
+        "probe-collapse",
+        "covariates",
+        "feasibility"
       ],
       "invocation": "bundle",
       "distinct_from": [
@@ -30537,7 +30808,7 @@
         }
       ],
       "source": {
-        "origin": "third-party",
+        "origin": "adapted",
         "upstreams": [
           {
             "kind": "repository",
@@ -30670,13 +30941,69 @@
             "upstream_notice": false,
             "owner": "external",
             "taken": "2026-11-22"
+          },
+          {
+            "kind": "repository",
+            "repo": "Liu-Hy/GenoMAS",
+            "display": "GenoMAS",
+            "url": "https://github.com/Liu-Hy/GenoMAS",
+            "path": "tools/preprocess.py, prompts/action_units/base",
+            "ref": "2d934e12 (main, committed 2026-10-19)",
+            "commit": "2d934e122f66c1160207300da155655b4fcaeeee",
+            "version": null,
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2025 Haoyang Liu, Yijiang Li, Haohan Wang",
+            "copyright_note": null,
+            "credit": "Haoyang Liu, Yijiang Li, Haohan Wang",
+            "people": [
+              "Haoyang Liu",
+              "Yijiang Li",
+              "Haohan Wang"
+            ],
+            "people_basis": [
+              {
+                "name": "Haoyang Liu",
+                "basis": "statement",
+                "statement": "licence holder",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Yijiang Li",
+                "basis": "statement",
+                "statement": "licence holder",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Haohan Wang",
+                "basis": "statement",
+                "statement": "licence holder",
+                "file": "LICENSE"
+              }
+            ],
+            "use": [
+              "text"
+            ],
+            "what": "the preprocessing method of tools/preprocess.py and prompts/action_units/base (geo, tcga) at 2d934e12: the order of steps for a public series, the sample-characteristics survey and per-variable conversion, probe to gene mapping, the two-stage usability record, and the missing-value and bias limits, restated in new wording and, where the source default is unsafe, replaced (summing probe values on a log scale, mean imputation of covariates, a bias rule that needs both a small share and a small count); no code or prompt text is copied",
+            "files": [
+              "characteristics-to-covariates/SKILL.md",
+              "characteristics-to-covariates/usage-guide.md",
+              "probe-collapse/SKILL.md",
+              "probe-collapse/usage-guide.md",
+              "feasibility-gates/SKILL.md",
+              "feasibility-gates/usage-guide.md"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02",
+            "cite": "Liu H, Li Y, Wang H. GenoMAS: Guided Multi-Agent Programming for Scientific Discovery from Genomic Data. Findings of the Association for Computational Linguistics: EMNLP 2026. arXiv:2507.21035."
           }
         ],
         "ideas_from": [],
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.2.0: counts-ingest takes in the rna-quantification tximport-workflow (references/tximport-workflow.md, examples/create_tx2gene.R and tximport_deseq2.R) and normalization takes in count-matrix-qc (references/count-matrix-qc.md, examples/qc_analysis.py and qc_report.R); both folded files are kept as written, and a scope paragraph in each SKILL.md is written for Biorouter. It also adds the immune-deconvolution component, written for Biorouter, and a row for it in README.md.",
+        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.2.0: counts-ingest takes in the rna-quantification tximport-workflow (references/tximport-workflow.md, examples/create_tx2gene.R and tximport_deseq2.R) and normalization takes in count-matrix-qc (references/count-matrix-qc.md, examples/qc_analysis.py and qc_report.R); both folded files are kept as written, and a scope paragraph in each SKILL.md is written for Biorouter. It also adds the immune-deconvolution component, written for Biorouter, and a row for it in README.md. Version 1.3.0 adds characteristics-to-covariates, probe-collapse and feasibility-gates, each written for Biorouter in new wording from the GenoMAS preprocessing method (Liu-Hy/GenoMAS at 2d934e12, MIT; its notice is added) with its own script, and three rows in README.md. Where the source default is unsafe the text says so and gives a safer rule.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -30684,7 +31011,7 @@
       "release": {
         "tag": "skill-expression-matrix",
         "asset": "expression-matrix.zip",
-        "sha256": "9b36c31bf794144357b87ede5520d6701d1f0ed2215f90414d8987255c748ab1"
+        "sha256": "8c8289abbfa0c1d0d0cb605b9a4fdee8122f610866a1463654d9f64c8a2da233"
       },
       "components": {
         "counts-ingest": {
@@ -30798,6 +31125,93 @@
           ],
           "origin": "third-party",
           "licence": "MIT"
+        },
+        "characteristics-to-covariates": {
+          "status": "active",
+          "job": "expression-matrix.characteristics-to-covariates",
+          "upstream_path": null,
+          "name": "expression-matrix-characteristics-to-covariates",
+          "sources": [
+            3
+          ],
+          "origin": "adapted",
+          "licence": "Apache-2.0 AND MIT",
+          "distinct_from": [
+            {
+              "id": "metadata-joins",
+              "boundary": "characteristics-to-covariates reads trait, age and sex out of the free-text characteristics of a public series; metadata-joins aligns metadata with count matrices you quantified yourself and checks designs and sample swaps"
+            }
+          ],
+          "written_for_biorouter": [
+            {
+              "path": "examples/characteristics_to_covariates.py",
+              "origin": "in-house",
+              "licence": "Apache-2.0",
+              "what": "a standard-library script, written for Biorouter on 2026-12-02, that surveys the characteristics rows of a GEO series matrix and converts chosen rows with a declarative rules file; unmatched values stay missing and are counted; it writes a new CSV only"
+            }
+          ]
+        },
+        "probe-collapse": {
+          "status": "active",
+          "job": "expression-matrix.probe-collapse",
+          "upstream_path": null,
+          "name": "expression-matrix-probe-collapse",
+          "sources": [
+            3
+          ],
+          "origin": "adapted",
+          "licence": "Apache-2.0 AND MIT",
+          "distinct_from": [
+            {
+              "id": "gene-id-mapping",
+              "boundary": "probe-collapse turns probe rows into gene rows with a stated rule and reads symbols from a platform annotation; gene-id-mapping converts between identifier systems and handles renames and Ensembl versions"
+            }
+          ],
+          "written_for_biorouter": [
+            {
+              "path": "examples/probe_collapse.py",
+              "origin": "in-house",
+              "licence": "Apache-2.0",
+              "what": "a script, written for Biorouter on 2026-12-02, that collapses a probe-level table to genes by highest mean, median, mean or split-and-sum (linear scale only), drops no-gene and multi-gene probes by default, and writes a gene matrix, an audit table and a report into a new folder"
+            }
+          ],
+          "references": [
+            {
+              "kind": "paper",
+              "name": "Strategies for aggregating gene expression data: the collapseRows R function",
+              "credit": "Jeremy A. Miller, Chaochao Cai, Peter Langfelder, Daniel H. Geschwind, Sunil M. Kurian, Jordan Salma and Steve Horvath",
+              "cite": "Miller JA et al. Strategies for aggregating gene expression data: the collapseRows R function. BMC Bioinformatics 12, 322 (2011)."
+            }
+          ]
+        },
+        "feasibility-gates": {
+          "status": "active",
+          "job": "expression-matrix.feasibility-gates",
+          "upstream_path": null,
+          "name": "expression-matrix-feasibility-gates",
+          "sources": [
+            3
+          ],
+          "origin": "adapted",
+          "licence": "Apache-2.0 AND MIT",
+          "distinct_from": [
+            {
+              "id": "metadata-joins",
+              "boundary": "feasibility-gates decides whether a public cohort may be analyzed at all; metadata-joins builds design matrices and checks swaps for data you quantified yourself"
+            },
+            {
+              "id": "normalization",
+              "boundary": "feasibility-gates checks availability, balance and missingness before analysis; normalization owns between-sample scaling and the count-matrix QC gate"
+            }
+          ],
+          "written_for_biorouter": [
+            {
+              "path": "examples/feasibility_gates.py",
+              "origin": "in-house",
+              "licence": "Apache-2.0",
+              "what": "a script, written for Biorouter on 2026-12-02, that applies the usability gates to one cohort's gene matrix and covariate table and writes a JSON ledger record with the thresholds used; exit codes 0, 3 and 2; unknown results fail"
+            }
+          ]
         }
       },
       "history": [
@@ -30814,6 +31228,11 @@
           "version": "1.2.0",
           "date": "2026-12-01",
           "note": "counts-ingest owns the full tximport workflow and normalization owns count-matrix QC (folded from rna-quantification); Adds the immune-deconvolution component: method choice, input scale and signature checks, group tests with false-discovery control, and a runnable ssGSEA scorer"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-02",
+          "note": "adds characteristics-to-covariates, probe-collapse and feasibility-gates for public expression series, each with a script run on invented data"
         }
       ],
       "contributors": [
@@ -37963,7 +38382,7 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/primer-design",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "aliases": [],
       "job": "biomed.primer-design",
@@ -38058,7 +38477,7 @@
       "release": {
         "tag": "skill-primer-design",
         "asset": "primer-design.zip",
-        "sha256": "278d907d7cea8438d23f31b1d68b7856fbd2f4a197e7f7a7a1bab11907767205"
+        "sha256": "794786923dec5e50dbcea36933cb3d19714a00b335e1eb698c2acde36b2112d8"
       },
       "components": {
         "primer-basics": {
@@ -38179,6 +38598,11 @@
           "version": "1.2.0",
           "date": "2026-12-01",
           "note": "Adds multiplex-amplicon-panels, overlap-assembly-design, new components written for Biorouter."
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-12-02",
+          "note": "Adds PROVENANCE.md and the credit lines in every SKILL.md; the license line of the four bioSkills components now says MIT."
         }
       ],
       "contributors": [
@@ -41203,7 +41627,7 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/single-cell",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "aliases": [],
       "job": "biomed.single-cell",
@@ -41648,6 +42072,33 @@
             "owner": "external",
             "taken": "2026-12-01",
             "cite": null
+          },
+          {
+            "kind": "repository",
+            "repo": "PharMolix/OpenBioMed",
+            "display": "OpenBioMed",
+            "url": "https://github.com/PharMolix/OpenBioMed",
+            "path": "skills/single-cell-foundation-model-scrna-seq-geneformer",
+            "ref": "main",
+            "commit": "5ddc32de1849b3e8c41dd69c71761afc27899480",
+            "version": null,
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2023 Pharmolix",
+            "copyright_note": null,
+            "credit": "Pharmolix",
+            "people": [],
+            "use": [
+              "text"
+            ],
+            "what": "the Geneformer workflow facts of skills/single-cell-foundation-model-scrna-seq-geneformer (SKILL.md, references/workflows.md and references/sources-and-notes.md) at 5ddc32de, restated in new wording as this item's reference-mapping/references/geneformer-contract.md; no code is copied, and the project's USE_POLICY.md, which restricts the BioMedGPT models only, is not used",
+            "files": [
+              "reference-mapping/references/geneformer-contract.md"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-03",
+            "cite": null
           }
         ],
         "ideas_from": [],
@@ -41661,7 +42112,7 @@
             "reason": "the free-key fetcher, which obtains shared provider keys from a third-party server, and the proxy relay, which sends provider requests through a third-party worker, are not used or described as options: a person's own configured provider is the only route"
           }
         ],
-        "changes": "Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of every component, reference-mapping and the moved-in single-cell-pipeline included; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation. Also in 1.2.0: moved in: scrnaseq-pipeline (from workflows, now single-cell-pipeline). Version 1.3.0 adds to markers-annotation: references/active-evidence-annotation.md, references/subcluster-marker-views.md, references/macrophage-programs.md and references/t-cell-programs.md, rewritten for Biorouter from the CASSIA reference library and subcluster marker sets (new wording and layout, no code taken), and scripts/subcluster_marker_views.py (written for Biorouter, runs the shared HDF5 guard first and refuses raw counts, whose nonzero values are all whole numbers or whose maximum is above 20), with tests in markers-annotation/tests/test_subcluster_marker_views.py; the CASSIA free-key fetcher and proxy relay are not used. Every component's SKILL.md carries the new version. Version 1.3.0 adds a section on LLM-assisted hierarchical labelling to cell-annotation/SKILL.md, with scripts/check_label_table.py, scripts/self_test.py and three invented examples written for Biorouter, and a section on the three CellPhoneDB modes, microenvironments and the safe handling of inputs, installs and outputs to cell-communication/SKILL.md. Version 1.3.0 adds an embedding audit to batch-integration: batch-integration/references/embedding-audit.md and a section in batch-integration/SKILL.md restate, in new wording, the checks of the ClawBio scrna-embedding-audit skill (a same-run PCA baseline and random control, ten scIB-style metrics, a half-sample verdict rule, abstention reasons) with Biorouter handling added: the HDF5 guard first, file strings treated as data, file name only and pseudonymised batch values in shared output, and no use of the ClawBio runner. No upstream code is copied. Version 1.3.0 adds the genotype-demultiplexing component written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files. Version 1.3.0 adds the components single-cell-raw-to-counts and single-cell-pseudobulk-differential-state.",
+        "changes": "Edited: multimodal-integration/SKILL.md, multimodal-integration/usage-guide.md and preprocessing/SKILL.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0 adds data-io/scripts/check_hdf5_input.py (129 lines, written for Biorouter) and a section pointing to it in README.md and in the SKILL.md of every component, reference-mapping and the moved-in single-cell-pipeline included; README.md no longer lists the removed single-cell ATAC and Perturb-seq components, their prompts or their install lines; and reference-mapping moved in from machine-learning/atlas-mapping (as single-cell-reference-mapping) with a scope section that states the split from cell-annotation. Also in 1.2.0: moved in: scrnaseq-pipeline (from workflows, now single-cell-pipeline). Version 1.3.0 adds to markers-annotation: references/active-evidence-annotation.md, references/subcluster-marker-views.md, references/macrophage-programs.md and references/t-cell-programs.md, rewritten for Biorouter from the CASSIA reference library and subcluster marker sets (new wording and layout, no code taken), and scripts/subcluster_marker_views.py (written for Biorouter, runs the shared HDF5 guard first and refuses raw counts, whose nonzero values are all whole numbers or whose maximum is above 20), with tests in markers-annotation/tests/test_subcluster_marker_views.py; the CASSIA free-key fetcher and proxy relay are not used. Every component's SKILL.md carries the new version. Version 1.3.0 adds a section on LLM-assisted hierarchical labelling to cell-annotation/SKILL.md, with scripts/check_label_table.py, scripts/self_test.py and three invented examples written for Biorouter, and a section on the three CellPhoneDB modes, microenvironments and the safe handling of inputs, installs and outputs to cell-communication/SKILL.md. Version 1.3.0 adds an embedding audit to batch-integration: batch-integration/references/embedding-audit.md and a section in batch-integration/SKILL.md restate, in new wording, the checks of the ClawBio scrna-embedding-audit skill (a same-run PCA baseline and random control, ten scIB-style metrics, a half-sample verdict rule, abstention reasons) with Biorouter handling added: the HDF5 guard first, file strings treated as data, file name only and pseudonymised batch values in shared output, and no use of the ClawBio runner. No upstream code is copied. Version 1.3.0 adds the genotype-demultiplexing component written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files. Version 1.3.0 adds the components single-cell-raw-to-counts and single-cell-pseudobulk-differential-state. Version 1.3.1 adds reference-mapping/references/geneformer-contract.md and a pointer to it in reference-mapping/SKILL.md, rewritten for Biorouter from the Geneformer skill of OpenBioMed (new wording, no code taken).",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -41669,7 +42120,7 @@
       "release": {
         "tag": "skill-single-cell",
         "asset": "single-cell.zip",
-        "sha256": "c57e15570913f6cf6c0468672e3b46b049269050bc1f9b39ae2d0bdeef8b05ba"
+        "sha256": "d71db5581eb8ff92184264b0ee311378abe9f77a2a79f46f0de62b717e697416"
       },
       "components": {
         "batch-integration": {
@@ -42070,6 +42521,11 @@
           "version": "1.3.0",
           "date": "2026-12-01",
           "note": "adds the components single-cell-raw-to-counts and single-cell-pseudobulk-differential-state; markers-annotation gains evidence-graded labelling and whole-object labelling, a three-view subcluster marker script that runs the shared HDF5 guard first, and macrophage and T-cell marker-program libraries adapted from the CASSIA project (MIT); cell-annotation gains LLM-assisted hierarchical labelling with a table checker; cell-communication gains the three CellPhoneDB modes, microenvironments and input, install and output safeguards; batch-integration gains an embedding audit (same-run PCA baseline, ten scIB-style metrics, half-sample verdicts, abstention) restated from ClawBio scrna-embedding-audit; adds genotype-demultiplexing, a new component written for Biorouter"
+        },
+        {
+          "version": "1.3.1",
+          "date": "2026-12-03",
+          "note": "reference-mapping gains references/geneformer-contract.md, the Geneformer input contract (tokeniser, classifier, embedding and perturbation requirements) restated in new wording from OpenBioMed by Pharmolix, with the rule that the agent installs and runs nothing from the Geneformer project; no code, model files or data are bundled"
         }
       ],
       "contributors": [
@@ -50331,6 +50787,10 @@
         {
           "id": "superpowers/finishing-a-development-branch",
           "boundary": "superpowers/finishing-a-development-branch decides how a software branch ends; reporting-and-archiving-findings decides how findings are reported and the analysis archived"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "science-superpowers (surveying-prior-work) is a short grounding note before an analysis; literature-landscape-review runs searches, landscapes and novelty checks with a query log and verified references"
         }
       ],
       "notice_file": "LICENSE-UPSTREAM",
@@ -50469,7 +50929,8 @@
           "upstream_path": "K-Dense-AI/science-superpowers:skills/reporting-and-archiving-findings",
           "name": "reporting-and-archiving-findings",
           "sources": [
-            0
+            0,
+            6
           ],
           "origin": "adapted",
           "licence": "Apache-2.0 AND MIT",
@@ -50569,7 +51030,8 @@
           "name": "verifying-results-before-claiming",
           "sources": [
             0,
-            1
+            1,
+            6
           ],
           "origin": "adapted",
           "licence": "Apache-2.0 AND MIT",
@@ -50632,14 +51094,14 @@
       "release": {
         "tag": "skill-science-superpowers",
         "asset": "science-superpowers.zip",
-        "sha256": "ba32563ad5a88c784f3e40dd8f87d2e480787011ba42d4c03486803923c51220"
+        "sha256": "42eccaa4162b650646fc275f24f1bfe6a3fa865c52fef64cf36e74f1d4a67c5a"
       },
       "id": "science-superpowers",
       "display_name": "Science Superpowers",
       "kind": "bundle",
       "category": "core",
       "path": "science-superpowers",
-      "version": "1.1.0",
+      "version": "1.1.2",
       "status": "active",
       "job": "research.method-discipline",
       "source": {
@@ -50950,6 +51412,51 @@
             "owner": "external",
             "taken": "2026-12-01",
             "cite": "Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074. doi:10.48550/arXiv.2610.00074"
+          },
+          {
+            "kind": "repository",
+            "repo": "ai4s-research/ai4s-skills",
+            "display": "AI4S Skills",
+            "url": "https://github.com/ai4s-research/ai4s-skills",
+            "path": "skills/experiment-suite/references/01a-data-contract.md, skills/paper-writer/references/06-experiment-provenance.md, examples/fno-burgers/results.json",
+            "ref": "2519e8d",
+            "commit": "2519e8d11fd49429fb41d39c2f35b7d453814b11",
+            "version": "2519e8d",
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2026 ai4s-research",
+            "copyright_note": "CITATION.cff names the authors as The AI4S Skills Contributors; the LICENSE holder line is ai4s-research; both are quoted as published",
+            "credit": "The AI4S Skills Contributors",
+            "people": [
+              "The AI4S Skills Contributors",
+              "ai-boost"
+            ],
+            "people_basis": [
+              {
+                "name": "The AI4S Skills Contributors",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "ai-boost",
+                "basis": "file-author",
+                "commit": "11f32e1b9866a4b05af5bf836315fcaab0e5092d",
+                "file": "skills/experiment-suite/references/01a-data-contract.md"
+              }
+            ],
+            "use": [
+              "text"
+            ],
+            "what": "the data contract template and the minimum rules for calling a run measured (skills/experiment-suite/references/01a-data-contract.md), the three provenance categories and the caption rules (skills/paper-writer/references/06-experiment-provenance.md) and the shape of results.json and its provenance block (examples/fno-burgers/results.json) at 2519e8d, rewritten in Biorouter's words as reporting-and-archiving-findings/results-record.md and as the provenance-label rule in verifying-results-before-claiming/SKILL.md. Nothing else of the repository was read or used for this item",
+            "files": [
+              "reporting-and-archiving-findings/results-record.md",
+              "verifying-results-before-claiming/SKILL.md"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-03",
+            "cite": "The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455"
           }
         ],
         "ideas_from": [
@@ -51055,7 +51562,7 @@
           }
         ],
         "refused_sources": [],
-        "changes": "K-Dense-AI/science-superpowers: twelve of the sixteen skills taken; the dispatcher, the skill-writing guide and the two subagent-orchestration skills dropped, and references to them replaced with Biorouter's subagent tool and superpowers; Claude Code tool names replaced. Version 1.1.0: framing now fires for a confirmatory analysis when no orchestrator is running and adds the FINER check, sub-question scope and a pointer to causal-identification-gates for causal wording; preregistering-analysis adds intent, prior data exposure, QC criteria, a deviation ledger kept outside the frozen folder, registry choice, a supported, falsified or inconclusive decision rule with a smallest effect size of interest and an equivalence test, a dry run of the registered code on simulated data, hold-out and blinded designs and registered reports, and says a local freeze is not an external preregistration; requesting-red-team-review adds design and synthesis checkpoints, an evaluation-integrity block, a follow-up step, an argument-strength note and a reasoning-error reference; verifying-results-before-claiming adds an own-every-number audit before interpretation, a claim verdict with routing and a negative-result postmortem; investigating-anomalous-results adds a solutions note; setting-up-reproducible-analysis uses uv for Python environments and no longer names a Claude Code worktree tool; the prereg.sh and worktree paths follow what Biorouter prints when it loads a skill; a new component, declaring-implementation-assumptions, adds an assumption ledger, a spine-first ladder and stub rules.",
+        "changes": "K-Dense-AI/science-superpowers: twelve of the sixteen skills taken; the dispatcher, the skill-writing guide and the two subagent-orchestration skills dropped, and references to them replaced with Biorouter's subagent tool and superpowers; Claude Code tool names replaced. Version 1.1.0: framing now fires for a confirmatory analysis when no orchestrator is running and adds the FINER check, sub-question scope and a pointer to causal-identification-gates for causal wording; preregistering-analysis adds intent, prior data exposure, QC criteria, a deviation ledger kept outside the frozen folder, registry choice, a supported, falsified or inconclusive decision rule with a smallest effect size of interest and an equivalence test, a dry run of the registered code on simulated data, hold-out and blinded designs and registered reports, and says a local freeze is not an external preregistration; requesting-red-team-review adds design and synthesis checkpoints, an evaluation-integrity block, a follow-up step, an argument-strength note and a reasoning-error reference; verifying-results-before-claiming adds an own-every-number audit before interpretation, a claim verdict with routing and a negative-result postmortem; investigating-anomalous-results adds a solutions note; setting-up-reproducible-analysis uses uv for Python environments and no longer names a Claude Code worktree tool; the prereg.sh and worktree paths follow what Biorouter prints when it loads a skill; a new component, declaring-implementation-assumptions, adds an assumption ledger, a spine-first ladder and stub rules. Version 1.1.1: reporting-and-archiving-findings gains results-record.md (the three provenance labels measured, simulated and illustrative, a data contract and a results record), a number-labelling rule and a what-to-run-next step that points to planning-next-experiments in the experimental-design bundle; verifying-results-before-claiming says a claim about the world is supported only on measured numbers. Version 1.1.2: surveying-prior-work sends searches of more than a few queries and novelty checks to literature-landscape-review.",
         "maintained_here": false
       },
       "licence": "Apache-2.0 AND MIT",
@@ -51069,6 +51576,16 @@
           "version": "1.1.0",
           "date": "2026-12-01",
           "note": "adds the declaring-implementation-assumptions component; makes framing fire for confirmatory analyses with no orchestrator; adds registry choice, intent, prior data exposure, QC criteria, equivalence-based decision rules, a dry run on simulated data and a deviation ledger to preregistering-analysis; adds an evaluation-integrity block, a follow-up step and a reasoning-error reference to requesting-red-team-review; adds a claim verdict, a negative-result postmortem and an own-every-number audit to verifying-results-before-claiming; adds a solutions note; moves Python environments to uv and fixes the prereg.sh and worktree paths"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-12-03",
+          "note": "adds results-record.md to reporting-and-archiving-findings (the three provenance labels measured, simulated and illustrative, a data contract and a results record), a rule in verifying-results-before-claiming that a claim about the world is supported only on measured numbers, and a what-to-run-next step in the report that points to planning-next-experiments"
+        },
+        {
+          "version": "1.1.2",
+          "date": "2026-12-03",
+          "note": "surveying-prior-work sends searches of more than a few queries and novelty checks to literature-landscape-review"
         }
       ],
       "card": {
@@ -51094,7 +51611,7 @@
           "archiving"
         ],
         "data-license": "Apache-2.0 AND MIT",
-        "data-version": "1.1.0",
+        "data-version": "1.1.1",
         "data-tags": "science-superpowers research-question prior-work study-design preregistration feasibility reproducibility anomalies verification red-team critique archiving",
         "download": "https://github.com/BaranziniLab/biorouter-skills/releases/download/skill-science-superpowers/science-superpowers.zip"
       },
@@ -51665,6 +52182,10 @@
         {
           "id": "superpowers",
           "boundary": "superpowers brainstorming plans software, products and other non-research work; scientific-problem-selection generates and judges research ideas"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "scientific-problem-selection decides which problem is worth working on and calls literature-landscape-review's novelty mode for its stress test; literature-landscape-review checks whether one idea has been done"
         }
       ],
       "notice_file": "LICENSE-UPSTREAM",
@@ -53250,6 +53771,10 @@
         {
           "id": "email-inbox-triage",
           "boundary": "untrusted-content-reading is the general routine for reading any external source as evidence; email-inbox-triage applies the same shared rule to mail, ranks threads and writes reply drafts"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "untrusted-content-reading is the general skill for reading any outside material as evidence and not as instruction; literature-landscape-review applies the same rule to every paper, page and record it fetches, and the two ship one reference"
         }
       ],
       "source": {
@@ -55247,6 +55772,10 @@
         {
           "id": "network-analysis",
           "boundary": "network-analysis covers general graph analysis and network medicine; bibliometric-science-mapping builds citation, co-citation and keyword networks from bibliographic data"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "bibliometric-science-mapping counts and maps a field's output and networks without reading the papers; literature-landscape-review reads and summarises the papers on a question"
         }
       ],
       "source": {
@@ -56997,6 +57526,10 @@
         {
           "id": "chemoinformatics",
           "boundary": "chemoinformatics works with molecules, fingerprints and models; patent-drafting handles the patent documents, claims and disclosure around an invention"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "patent-drafting owns prior art in patents and the drafting and examination of claims; literature-landscape-review searches papers, preprints and registries and links here for patent sources"
         }
       ],
       "source": {
@@ -61872,6 +62405,10 @@
         {
           "id": "claim-evidence-integrity",
           "boundary": "researcher-profile-management audits a person's public record and their citations; claim-evidence-integrity checks that a manuscript's own claims and references are real and supported"
+        },
+        {
+          "id": "literature-landscape-review",
+          "boundary": "researcher-profile-management keeps one person's own author records and award record accurate; literature-landscape-review searches and synthesises the literature on a topic and may follow an author feed"
         }
       ],
       "source": {
@@ -64313,6 +64850,892 @@
         }
       ],
       "work_package": "W23"
+    },
+    {
+      "id": "literature-landscape-review",
+      "display_name": "Literature Landscape Review",
+      "kind": "skill",
+      "category": "core",
+      "path": "literature-landscape-review",
+      "version": "1.0.0",
+      "status": "active",
+      "aliases": [],
+      "job": "literature.search-landscape-and-novelty",
+      "summary": "Searches the scholarly and biomedical literature, writes a narrative landscape of a field, checks whether an idea is novel and sets up a scheduled digest with retraction alerts. Retrieves only through installed extensions, logs every query and verifies every reference it keeps.",
+      "keywords": [
+        "literature-search",
+        "literature-landscape",
+        "novelty-check",
+        "literature-monitoring",
+        "citation-chaining",
+        "concept-blocks",
+        "seed-papers",
+        "preprints",
+        "retraction-alerts",
+        "search-log"
+      ],
+      "invocation": "user",
+      "distinct_from": [
+        {
+          "id": "systematic-review-prisma",
+          "boundary": "literature-landscape-review finds and maps the literature with a log a reader can rerun and never calls a search systematic; systematic-review-prisma owns the protocol, dual screening, risk of bias and pooling, and takes the log and ledger as its search phase"
+        },
+        {
+          "id": "scientific-research",
+          "boundary": "literature-landscape-review owns search, landscape, novelty and monitoring; scientific-research owns the whole path and calls this skill at its literature stage"
+        },
+        {
+          "id": "science-superpowers",
+          "boundary": "literature-landscape-review runs searches, landscapes and novelty checks with a query log and verified references; science-superpowers (surveying-prior-work) is a short grounding note before an analysis and sends longer searches here"
+        },
+        {
+          "id": "citation-library-management",
+          "boundary": "literature-landscape-review finds papers and keeps the record of what was searched; citation-library-management stores, formats, restyles and deduplicates the references a person keeps"
+        },
+        {
+          "id": "claim-evidence-integrity",
+          "boundary": "literature-landscape-review finds papers and calls the verifier on every reference it keeps; claim-evidence-integrity decides whether a reference is real, current, unretracted and supports its claim"
+        },
+        {
+          "id": "scientific-problem-selection",
+          "boundary": "literature-landscape-review checks whether one idea has been done and maps what a field knows; scientific-problem-selection decides which problem is worth working on and calls the novelty mode for its stress test"
+        },
+        {
+          "id": "bibliometric-science-mapping",
+          "boundary": "literature-landscape-review reads and summarises the papers on a question; bibliometric-science-mapping counts and maps a field's output and networks without reading the papers"
+        },
+        {
+          "id": "patent-drafting",
+          "boundary": "literature-landscape-review searches papers, preprints and registries; patent-drafting owns prior art in patents and the drafting and examination of claims, and the novelty mode links to it for patent sources"
+        },
+        {
+          "id": "untrusted-content-reading",
+          "boundary": "literature-landscape-review applies the shared untrusted-content rule to every paper, page and record it fetches; untrusted-content-reading is the general skill for reading any outside material as evidence and not as instruction, and the two ship one reference"
+        },
+        {
+          "id": "database-access",
+          "boundary": "literature-landscape-review searches, maps and monitors the literature through the extensions; database-access queries one biological database at a time, and its former open-literature-discovery component now lives here"
+        },
+        {
+          "id": "researcher-profile-management",
+          "boundary": "literature-landscape-review searches and synthesises the literature on a topic and may follow an author feed; researcher-profile-management keeps one person's own author records and award record accurate"
+        }
+      ],
+      "source": {
+        "format": 2,
+        "origin": "adapted",
+        "upstreams": [
+          {
+            "kind": "repository",
+            "version": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02",
+            "via": null,
+            "use": [
+              "text"
+            ],
+            "repo": "wanshuiyin/Auto-claude-code-research-in-sleep",
+            "display": "ARIS (novelty-check)",
+            "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+            "path": "skills/novelty-check/SKILL.md",
+            "ref": "main",
+            "commit": "da5ccc2a6bdf560631c0236c4902797a5a30c37a",
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2026 wanshuiyin",
+            "copyright_note": null,
+            "credit": "wanshuiyin",
+            "people": [
+              "Yang Ruofeng"
+            ],
+            "people_basis": [
+              {
+                "name": "Yang Ruofeng",
+                "basis": "file-author",
+                "commit": "78ad58dabc8a8568ef20352e00aa8aa425407bd0",
+                "file": "skills/novelty-check/SKILL.md"
+              }
+            ],
+            "files": [
+              "references/novelty.md"
+            ],
+            "what": "the novelty verdict limits and the layout of the novelty report in skills/novelty-check/SKILL.md at da5ccc2, reworded: review-model names, tool names, the numeric score and every dash removed, and the report fields reordered"
+          },
+          {
+            "kind": "repository",
+            "version": null,
+            "upstream_notice": true,
+            "owner": "external",
+            "taken": "2026-12-02",
+            "via": null,
+            "use": [
+              "text"
+            ],
+            "repo": "synthetic-sciences/openscience",
+            "display": "OpenScience literature-review",
+            "url": "https://github.com/synthetic-sciences/openscience",
+            "path": "backend/cli/skills/core/literature-review/SKILL.md",
+            "ref": "main",
+            "commit": "fea7c5e8c5b710069a765cb07fbfea844440fb6b",
+            "licence": "Apache-2.0",
+            "copyright": "Copyright 2026 InkVell Inc. (Synthetic Sciences)",
+            "copyright_note": "the file's own front matter names the MIT licence of the work it derives from; the repository is Apache-2.0 and this entry follows the repository",
+            "credit": "Synthetic Sciences",
+            "people": [
+              "Ishaan Gangwani"
+            ],
+            "people_basis": [
+              {
+                "name": "Ishaan Gangwani",
+                "basis": "file-author",
+                "commit": "50c9554e8c3c549146fa897d8c9e768c4ef4ad10",
+                "file": "backend/cli/skills/core/literature-review/SKILL.md"
+              }
+            ],
+            "files": [
+              "SKILL.md",
+              "references/search.md"
+            ],
+            "what": "the retrieval loop's rules at fea7c5e (one window and priority fixed before the first query, a round budget by difficulty, a round per concrete gap, deduplication by identifier, ranking by topical fit, reading before claiming, discovery size for quick requests), rewritten for Biorouter's extensions and verifier"
+          },
+          {
+            "kind": "repository",
+            "version": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02",
+            "via": null,
+            "use": [
+              "text"
+            ],
+            "repo": "K-Dense-AI/scientific-agent-skills",
+            "display": "paper-lookup",
+            "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+            "path": "skills/paper-lookup/SKILL.md, skills/paper-lookup/references/core.md, skills/paper-lookup/references/unpaywall.md, skills/paper-lookup/references/pmc.md, skills/paper-lookup/references/europepmc.md",
+            "ref": "main",
+            "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2025 K-Dense Inc.",
+            "copyright_note": null,
+            "credit": "K-Dense Inc.",
+            "people": [
+              "Timothy Kassis"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "file-author",
+                "commit": "a92663a0214b3b9fa1ba6b958284ffd919c00a0c",
+                "file": "skills/paper-lookup/SKILL.md"
+              }
+            ],
+            "files": [
+              "references/source-routes.md"
+            ],
+            "what": "the success-that-is-not-success failure list, the identifier table and the notes on CORE, Unpaywall (a real contact address), PubMed Central (a record with no body) and Europe PMC (error codes inside a success response) at c21d13b, condensed and rewritten as source notes that point at the extensions",
+            "cite": "Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026)."
+          },
+          {
+            "kind": "repository",
+            "version": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02",
+            "via": null,
+            "use": [
+              "text"
+            ],
+            "repo": "K-Dense-AI/k-dense-byok",
+            "display": "BYOK literature workflows",
+            "url": "https://github.com/K-Dense-AI/k-dense-byok",
+            "path": "web/src/data/workflows.json",
+            "ref": "main",
+            "commit": "6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0",
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2026 K-Dense",
+            "copyright_note": null,
+            "credit": "K-Dense",
+            "people": [
+              "Timothy Kassis"
+            ],
+            "people_basis": [
+              {
+                "name": "Timothy Kassis",
+                "basis": "file-author",
+                "commit": "3c72abff000d78c97728fe1cb90b91ab38d5c453",
+                "file": "web/src/data/workflows.json"
+              }
+            ],
+            "files": [
+              "references/landscape.md"
+            ],
+            "what": "the summarize-paper, compare-papers, methods-comparison and find-preprints workflow prompts at 6a55f5c (order of the extraction card, the comparison axes, benchmarks kept apart from author claims, the published-version check for preprints), rewritten as the extraction card and comparison rules",
+            "cite": "Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026)."
+          },
+          {
+            "kind": "repository",
+            "version": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02",
+            "via": null,
+            "use": [
+              "text"
+            ],
+            "repo": "ai4s-research/ai4s-skills",
+            "display": "ai4s literature-survey",
+            "url": "https://github.com/ai4s-research/ai4s-skills",
+            "path": "skills/literature-survey/templates/survey/check_bibliography_freshness.py, skills/literature-survey/references/01-bibliography-expansion.md",
+            "ref": "main",
+            "commit": "2519e8d11fd49429fb41d39c2f35b7d453814b11",
+            "licence": "MIT",
+            "copyright": "Copyright (c) 2026 ai4s-research",
+            "copyright_note": null,
+            "credit": "The AI4S Skills Contributors",
+            "people": [
+              "ai-boost"
+            ],
+            "people_basis": [
+              {
+                "name": "ai-boost",
+                "basis": "file-author",
+                "commit": "2519e8d11fd49429fb41d39c2f35b7d453814b11",
+                "file": "skills/literature-survey/templates/survey/check_bibliography_freshness.py"
+              }
+            ],
+            "files": [
+              "scripts/check_bibliography_recency.py",
+              "references/search.md"
+            ],
+            "what": "the recency check script at 2519e8d (profiles, window share, current-year share) with the current date made an argument, and the search-posture table, rewritten as the recency section of references/search.md",
+            "cite": "The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455."
+          }
+        ],
+        "ideas_from": [
+          {
+            "kind": "repository",
+            "name": "ToolUniverse literature-sweep and literature-deep-research",
+            "url": "https://github.com/mims-harvard/ToolUniverse",
+            "cite": "Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025).",
+            "licence": "Apache-2.0",
+            "credit": "Shanghua Gao and the ToolUniverse team",
+            "people": [
+              "Shanghua Gao"
+            ],
+            "people_basis": [
+              {
+                "name": "Shanghua Gao",
+                "basis": "file-author",
+                "commit": "ebe80d4147ef9c9e20fc48aa5fdce9b1d2d44515",
+                "file": "plugin/commands/literature-sweep.md"
+              }
+            ],
+            "what": "the order for removing duplicates (DOI, then PMID, then a close title), retrying Europe PMC when PubMed returns nothing, collision-aware queries and the tiers for confirming details in open full text, behind the ledger script and the search and source notes",
+            "evidence": "0 shared six-word runs between the item's current files and plugin/commands/literature-sweep.md and the literature-deep-research SKILL.md and FULLTEXT_STRATEGY.md at 23168a5 (4255 words read), measured on 2026-12-02",
+            "version_read": "23168a559128900f743be48f4094e4b99596f672",
+            "applies_to": "current"
+          },
+          {
+            "kind": "repository",
+            "name": "research-superpower (searching, citation traversal, open-access papers)",
+            "url": "https://github.com/kthorn/research-superpower",
+            "cite": "Research Superpowers Contributors. research-superpower (searching, citation traversal, open-access papers).",
+            "licence": "MIT",
+            "credit": "Research Superpowers Contributors",
+            "people": [
+              "Kurt Thorn"
+            ],
+            "people_basis": [
+              {
+                "name": "Kurt Thorn",
+                "basis": "file-author",
+                "commit": "4a01baf3088a617d08533bfdd4b6b03353db58b1",
+                "file": "skills/research/traversing-citations/SKILL.md"
+              }
+            ],
+            "what": "following a citation only from a paper already judged relevant, scoring neighbours before queueing them and asking before a long queue, and checking for a legal open copy before giving up on the full text",
+            "evidence": "0 shared six-word runs between the item's current files and the traversing-citations, finding-open-access-papers and searching-literature SKILL.md files at 2affbfe (3219 words read), measured on 2026-12-02",
+            "version_read": "2affbfea08b584465207680b906e208de52c4669",
+            "applies_to": "current"
+          },
+          {
+            "kind": "repository",
+            "name": "research-plugins (mesh-terms-guide, boolean-search-guide)",
+            "url": "https://github.com/wentorai/research-plugins",
+            "cite": "Wentor AI. research-plugins (mesh-terms-guide, boolean-search-guide).",
+            "licence": "MIT",
+            "credit": "Wentor AI",
+            "people": [
+              "SylvanL"
+            ],
+            "people_basis": [
+              {
+                "name": "SylvanL",
+                "basis": "file-author",
+                "commit": "a80d05859b89eb68232af8be9d21bb2d39dc37df",
+                "file": "skills/literature/search/mesh-terms-guide/SKILL.md"
+              }
+            ],
+            "what": "building a search from concept blocks that pair controlled terms with free text, explosion and major-topic choices and always adding title and abstract terms for records not yet indexed",
+            "evidence": "0 shared six-word runs between the item's current files and the mesh-terms-guide and boolean-search-guide SKILL.md files at bf44b3c (1458 words read), measured on 2026-12-02",
+            "version_read": "bf44b3cd617fa94c8a1b254c5d1987142ca3d631",
+            "applies_to": "current"
+          },
+          {
+            "kind": "repository",
+            "name": "openalex-skill",
+            "url": "https://github.com/shiquda/openalex-skill",
+            "cite": "shiquda. openalex-skill.",
+            "licence": "MIT",
+            "credit": "shiquda",
+            "people": [
+              "shiquda"
+            ],
+            "people_basis": [
+              {
+                "name": "shiquda",
+                "basis": "file-author",
+                "commit": "71d2f4f6def78c207d0e4bc1144129b63cd8f666",
+                "file": "skills/openalex/SKILL.md"
+              }
+            ],
+            "what": "the kinds of OpenAlex record (works, authors, sources, institutions) and their identifier letters, and citing and cited-by lookups as the way to chain from a paper",
+            "evidence": "0 shared six-word runs between the item's current files and skills/openalex/SKILL.md at 74d434d (1720 words read), measured on 2026-12-02",
+            "version_read": "74d434dff402a6c34bddb67a1e819249ca6f11c9",
+            "applies_to": "current"
+          },
+          {
+            "kind": "repository",
+            "name": "claude-skills weekly-digest",
+            "url": "https://github.com/glebis/claude-skills",
+            "cite": "Gleb Kalinin. claude-skills weekly-digest.",
+            "licence": "MIT",
+            "credit": "Gleb Kalinin",
+            "people": [
+              "Gleb Kalinin"
+            ],
+            "people_basis": [
+              {
+                "name": "Gleb Kalinin",
+                "basis": "statement",
+                "statement": "licence holder",
+                "file": "LICENSE"
+              }
+            ],
+            "what": "a scheduled digest that fixes its subjects and window up front, screens for primary sources and scores what is left, behind the digest steps and the rule that a digest is screened and not source-verified",
+            "evidence": "0 shared six-word runs between the item's current files and weekly-digest/SKILL.md at 6ad4025 (2224 words read), measured on 2026-12-02",
+            "version_read": "6ad40256007c8085389440616fb3bfdc63cdbe61",
+            "applies_to": "current"
+          },
+          {
+            "kind": "repository",
+            "name": "science-skills clinical_trials_database",
+            "url": "https://github.com/google-deepmind/science-skills",
+            "cite": "Google LLC. science-skills clinical_trials_database.",
+            "licence": "CC-BY-4.0",
+            "credit": "Google LLC",
+            "people": [
+              "Victoria Johnston",
+              "Artem Sobolev",
+              "Michael O'Neill"
+            ],
+            "people_basis": [
+              {
+                "name": "Victoria Johnston",
+                "basis": "file-author",
+                "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+                "file": "skills/clinical_trials_database/SKILL.md"
+              },
+              {
+                "name": "Artem Sobolev",
+                "basis": "file-author",
+                "commit": "f18ab607965d08936623da4385742b3db091d1d0",
+                "file": "skills/clinical_trials_database/SKILL.md"
+              },
+              {
+                "name": "Michael O'Neill",
+                "basis": "file-author",
+                "commit": "d68809a6af09a2f18d8a30958450621f5cb53e1e",
+                "file": "skills/clinical_trials_database/SKILL.md"
+              }
+            ],
+            "what": "the idea of checking a trial record for its status, posted results and where its fields sit, behind the trial registry reference, whose wording and steps are written independently",
+            "evidence": "0 shared six-word runs between the item's current files and skills/clinical_trials_database/SKILL.md at 370f8f3 (1570 words read), measured on 2026-12-02",
+            "version_read": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+            "applies_to": "current"
+          }
+        ],
+        "data_and_services": [
+          {
+            "kind": "service",
+            "name": "PubMed (NCBI E-utilities)",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+            "terms": "NLM does not claim the copyright on the abstracts in PubMed, though journal publishers or authors may, and NCBI places no restrictions on the molecular data it holds, though submitters may claim rights in theirs; scripts are to send E-utilities requests to eutils.ncbi.nlm.nih.gov, make no more than 3 requests a second, pass the tool and email parameters, run any series of more than 100 requests at weekends or between 9 pm and 5 am Eastern Time on weekdays, and make NCBI's disclaimer and copyright notice evident to their users (NCBI policies page, https://www.ncbi.nlm.nih.gov/home/about/policies/, read 2026-11-27)",
+            "credit": "National Center for Biotechnology Information",
+            "cite": null,
+            "how": "reached only through the LiteratureAgent extension when this skill runs a search, a chain or a digest"
+          },
+          {
+            "kind": "service",
+            "name": "Crossref REST API",
+            "url": "https://api.crossref.org",
+            "terms": "No sign-up is needed, almost none of the metadata is subject to copyright and it may be used for any purpose, though some abstracts may be under their publishers' or authors' copyright; the polite pool asks for a mailto address (Crossref REST API page, https://www.crossref.org/documentation/retrieve-metadata/rest-api/, read 2026-11-27)",
+            "credit": "Crossref",
+            "cite": null,
+            "how": "reached only through the LiteratureAgent extension when this skill runs a search, a chain or a digest"
+          },
+          {
+            "kind": "service",
+            "name": "OpenAlex API",
+            "url": "https://api.openalex.org",
+            "terms": "OpenAlex releases every record under CC0, in the public domain; a free account's API key gets $1 of API usage a day and calls without a key get $0.10 a day, and the API takes up to 10 requests a second without a key and 30 with a free key (OpenAlex's help pages https://help.openalex.org/access/pricing.md, https://help.openalex.org/access/example-costs.md and https://help.openalex.org/api/authentication.md, read 2026-11-28)",
+            "credit": "OurResearch",
+            "cite": null,
+            "how": "reached only through the LiteratureAgent extension when this skill runs a search, a chain or a digest"
+          },
+          {
+            "kind": "service",
+            "name": "Semantic Scholar Graph API",
+            "url": "https://api.semanticscholar.org/graph/v1",
+            "terms": "The Allen Institute for Artificial Intelligence (AI2) grants a limited, non-exclusive, terminable licence to use the API to reach and display the data Semantic Scholar serves, which stay under the licences that come with them (such as CC BY-NC or ODC-BY) and, for third-party content, its owners' terms; users may not redistribute or sublicense the API or exceed or get around its rate limits, are to credit Semantic Scholar in material that draws on it, and are to cite The Semantic Scholar Open Data Platform in scientific publications whose results used it (Semantic Scholar API License Agreement, last updated May 17, 2023, https://www.semanticscholar.org/product/api/license, read 2026-11-28)",
+            "credit": "Allen Institute for AI",
+            "cite": null,
+            "how": "reached only through the LiteratureAgent extension when this skill runs a search, a chain or a digest"
+          },
+          {
+            "kind": "service",
+            "name": "arXiv API",
+            "url": "https://export.arxiv.org/api/query",
+            "terms": "Descriptive metadata is free to use under CC0 1.0; e-prints keep their authors' or publishers' copyright, and redistributing one needs the holder's permission unless its own licence allows it; the legacy API asks for at most one request every three seconds over one connection (arXiv API terms of use, https://info.arxiv.org/help/api/tou.html, read 2026-11-27)",
+            "credit": "arXiv (Cornell University)",
+            "cite": null,
+            "how": "reached only through the LiteratureAgent extension when this skill runs a search, a chain or a digest"
+          },
+          {
+            "kind": "service",
+            "name": "bioRxiv and medRxiv API",
+            "url": "https://api.biorxiv.org",
+            "terms": "The API page states no terms of use; the metadata it returns for each preprint includes its license (https://api.biorxiv.org/, read 2026-11-28)",
+            "credit": "Cold Spring Harbor Laboratory",
+            "cite": null,
+            "how": "reached only through the LiteratureAgent extension when this skill runs a search, a chain or a digest"
+          },
+          {
+            "kind": "service",
+            "name": "Unpaywall API",
+            "url": "https://api.unpaywall.org/v2",
+            "terms": "Unpaywall runs on the OpenAlex database and gives the same data in its own record format; its REST API looks up one DOI a call, with an email address in the request, and its data feed is for subscribers (OpenAlex's help page https://help.openalex.org/access/unpaywall.md, read 2026-11-28); OpenAlex releases every record of that data under CC0 (https://help.openalex.org/access/pricing.md)",
+            "credit": "OurResearch",
+            "cite": null,
+            "how": "reached only through the LiteratureAgent extension when this skill runs a search, a chain or a digest"
+          },
+          {
+            "kind": "service",
+            "name": "ClinicalTrials.gov",
+            "url": "https://clinicaltrials.gov",
+            "terms": "Not read in full: ClinicalTrials.gov's terms and conditions (https://clinicaltrials.gov/about-site/terms-conditions) apply to records and to automated use",
+            "credit": "U.S. National Library of Medicine",
+            "cite": null,
+            "how": "reached only through the BioMCPAgent extension when this skill looks up a registered trial"
+          },
+          {
+            "kind": "service",
+            "name": "Europe PMC",
+            "url": "https://europepmc.org",
+            "terms": "Not read in full: Europe PMC's terms of use (https://europepmc.org/Copyright) apply, and the full text it holds keeps each article's own licence",
+            "credit": "EMBL-EBI and the Europe PMC funders group",
+            "cite": null,
+            "how": "reached only through the BioMCPAgent extension when this skill searches preprints or open full text"
+          }
+        ],
+        "references": [],
+        "refused_sources": [],
+        "maintained_here": false,
+        "changes": "Written for Biorouter: SKILL.md, the four mode references (search, landscape, novelty, monitor), references/source-routes.md, references/vocabularies.md, references/trial-registries.md, scripts/id_gate.py, scripts/lit_ledger.py, scripts/write_bibtex.py and tests/test_scripts.py (invented data, no network). Adapted: references/novelty.md keeps the verdict limits of ARIS novelty-check with the review-model names, the numeric score and the dashes removed; scripts/check_bibliography_recency.py is the ai4s recency check with the date made an argument and the output reworded; references/source-routes.md condenses K-Dense paper-lookup's failure list and source notes; references/landscape.md and references/search.md follow the K-Dense BYOK workflow order and the OpenScience retrieval rules. references/untrusted-content.md is the shared file, byte for byte. Retrieval goes only through LiteratureAgent and BioMCPAgent, a pattern gate stands before any shell call, and every reference goes through claim-evidence-integrity's verifier. Considered and not used: claude-scholar (Galaxy-Dawn, Gaorui Zhang), the other ARIS skills (research-lit and four more) and the deep-researcher primary-source pass were named in the plan but nothing was taken from them, so no credit or licence line is claimed for them; the only ARIS file used is novelty-check."
+      },
+      "licence": "Apache-2.0 AND MIT",
+      "notice_file": "LICENSE-UPSTREAM",
+      "release": {
+        "tag": "skill-literature-landscape-review",
+        "asset": "literature-landscape-review.zip",
+        "sha256": "10daed7809170f01de83506d0294430202e5fdabbe3dfa5dc581bd247b496127"
+      },
+      "components": null,
+      "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-02",
+          "note": "initial Biorouter skill: search, landscape, novelty and monitor modes; the former database-access open-literature-discovery component is merged into it"
+        }
+      ],
+      "contributors": [
+        {
+          "name": "Wanjun Gu",
+          "affiliation": "Baranzini Lab, UCSF",
+          "role": "wrote it and adapted outside material into it for Biorouter"
+        }
+      ]
+    },
+    {
+      "summary": "Designs, runs, analyzes and reports evaluations of biomedical LLMs and agents, with runnable known-answer agent tests, judge calibration, intervals, paired tests and a spend-capped runner.",
+      "keywords": [
+        "llm-evaluation",
+        "benchmark-design",
+        "agent-evaluation",
+        "biomedical-ai",
+        "judge-calibration",
+        "known-answer",
+        "contamination",
+        "annotation-agreement",
+        "reporting-guidelines",
+        "tripod-llm",
+        "p-hacking",
+        "fabricated-citations",
+        "paired-statistics",
+        "spend-ceiling"
+      ],
+      "invocation": "user",
+      "aliases": [],
+      "distinct_from": [
+        {
+          "id": "empirical-benchmark-harness",
+          "boundary": "biomedical-ai-evaluation designs and runs evaluations of biomedical LLMs and agents and ships biomedical known-answer traps; empirical-benchmark-harness builds econometric known-answer tasks for empirical-analysis agents and keeps its own job"
+        },
+        {
+          "id": "scientific-machine-learning",
+          "boundary": "biomedical-ai-evaluation measures a finished model or agent against a benchmark it designs; scientific-machine-learning covers validation while training a model (splits, cross-validation, tuning)"
+        },
+        {
+          "id": "machine-learning",
+          "boundary": "biomedical-ai-evaluation measures a finished language model or agent against a benchmark; the machine-learning bundle covers training-time validation of models"
+        },
+        {
+          "id": "clinical-ai-modeling",
+          "boundary": "biomedical-ai-evaluation evaluates language models and agents on biomedical tasks; clinical-ai-modeling builds and validates clinical prediction models"
+        },
+        {
+          "id": "social-science-text-as-data",
+          "boundary": "biomedical-ai-evaluation covers biomedical benchmarks, agents and safety-weighted scoring; social-science-text-as-data compares LLM labels with human codes in a text corpus"
+        },
+        {
+          "id": "arbor-optimization",
+          "boundary": "biomedical-ai-evaluation is measurement of a system; arbor-optimization is the search for a better one and calls here for the measurement"
+        },
+        {
+          "id": "chemoinformatics",
+          "boundary": "biomedical-ai-evaluation evaluates language models and agents; chemoinformatics owns small-molecule benchmarks such as scaffold splits and QSAR validation"
+        }
+      ],
+      "notice_file": "LICENSE-UPSTREAM",
+      "components": null,
+      "release": {
+        "tag": "skill-biomedical-ai-evaluation",
+        "asset": "biomedical-ai-evaluation.zip",
+        "sha256": null
+      },
+      "id": "biomedical-ai-evaluation",
+      "display_name": "Biomedical AI Evaluation",
+      "kind": "skill",
+      "category": "core",
+      "path": "biomedical-ai-evaluation",
+      "version": "1.0.2",
+      "status": "active",
+      "job": "evaluation.biomedical-llm-agents",
+      "source": {
+        "format": 2,
+        "origin": "adapted",
+        "upstreams": [
+          {
+            "kind": "repository",
+            "repo": "anthropics/skills",
+            "display": "claude-api shared evals (Anthropic skills)",
+            "url": "https://github.com/anthropics/skills",
+            "path": "skills/claude-api/shared/evals/build-eval.md, skills/claude-api/shared/evals/eval-audit.md, skills/claude-api/shared/evals/report/runner-scaffold.mjs",
+            "ref": "e4bb5d9",
+            "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+            "version": "e4bb5d9",
+            "licence": "Apache-2.0",
+            "copyright": "Copyright 2026 Anthropic, PBC.",
+            "copyright_note": null,
+            "licence_note": "each skill folder carries its own Apache-2.0 licence file; this one is skills/claude-api/LICENSE.txt, and the repository has no root licence file",
+            "credit": "Anthropic, PBC",
+            "people": [
+              "Lance Martin"
+            ],
+            "people_basis": [
+              {
+                "name": "Lance Martin",
+                "basis": "file-author",
+                "commit": "8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4",
+                "file": "skills/claude-api/shared/evals/build-eval.md"
+              }
+            ],
+            "use": [
+              "text",
+              "code"
+            ],
+            "what": "the build-eval interview steps, the eval health checklist (task, harness, metrics and grader checks and the tiered audit of a case set) and the runner scaffold's record layout and failure handling, reworded and extended as this skill's design, construction, judges, audit, analysis and runner guides, and rewritten from scratch in Python as the runner and the report script",
+            "files": [
+              "references/design.md",
+              "references/construction.md",
+              "references/judges.md",
+              "references/audit.md",
+              "references/analysis.md",
+              "references/runner.md",
+              "scripts/eval_runner.py",
+              "scripts/eval_report.py"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02",
+            "cite": null
+          }
+        ],
+        "ideas_from": [
+          {
+            "kind": "repository",
+            "name": "RD-Agent",
+            "url": "https://github.com/microsoft/RD-Agent",
+            "cite": null,
+            "licence": "MIT",
+            "credit": "Microsoft Corporation",
+            "what": "the idea that a harness checks the shape of a candidate's score file and fails a run whose code opened the sample answer file, written here as the key-isolation and results checks of the runner",
+            "evidence": "28 shared six-word runs between the item's current files and the whole repository at 484776c (685006 words read), measured on 2026-12-02; the longest is 8 words and all are Python import lines, file-opening flags and loader idioms; no passage was copied",
+            "version_read": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+            "applies_to": "current",
+            "licence_note": "LICENSE at the pin is MIT, Copyright (c) Microsoft Corporation."
+          },
+          {
+            "kind": "repository",
+            "name": "CASSIA",
+            "url": "https://github.com/elliotxie/cassia",
+            "cite": "Xie E, Cheng L, Shireman J, Cai Y, Liu J, Mohanty C, Dey M, Kendziorski C. CASSIA: a multi-agent large language model for automated and interpretable cell annotation. Nature Communications 2025. doi:10.1038/s41467-025-67084-x",
+            "licence": "MIT",
+            "credit": "Elliot Yixuan Xie and the Nature Communications 2025 authors",
+            "what": "the idea of a blinded, shuffled judge protocol with the decoder kept apart and atomic scores, written here as the blinding and judge calibration guidance",
+            "evidence": "54 shared six-word runs between the item's current files and the whole repository at 88e5ce7 (1880988 words read), measured on 2026-12-02; the longest is 13 words and all are Python import lines and csv, argument-parser and loader idioms; no passage was copied",
+            "version_read": "88e5ce7cb9acca70b1a3d0bc4699b32ffbd711c5",
+            "applies_to": "current",
+            "people": [
+              "Elliot Xie",
+              "Lingxin Cheng",
+              "Jack Shireman",
+              "Yujia Cai",
+              "Jihua Liu",
+              "Chitrasen Mohanty",
+              "Mahua Dey",
+              "Christina Kendziorski"
+            ],
+            "people_basis": [
+              {
+                "name": "Elliot Xie",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Lingxin Cheng",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jack Shireman",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Yujia Cai",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Jihua Liu",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Chitrasen Mohanty",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Mahua Dey",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              },
+              {
+                "name": "Christina Kendziorski",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
+            "licence_note": "LICENSE at the pin is MIT, Copyright (c) 2025 ElliotXie; the repository's Benchmark tables are third-party data and were not used."
+          },
+          {
+            "kind": "repository",
+            "name": "p-hacking-skills",
+            "url": "https://github.com/brycewang-stanford/p-hacking-skills",
+            "cite": null,
+            "licence": "MIT",
+            "credit": "Bryce Wang",
+            "what": "the idea of an agent benchmark built from cells of pressure by task with at least ten runs each, calibration controls (an oracle, an always-refuse and a maximal-hack policy) and an index split into components, written here as the p-hacking pressure scenario; its prompt files were not read",
+            "evidence": "26 shared six-word runs between the item's current files and the whole repository at 73b6fe6 (306600 words read), measured on 2026-12-02; the longest is 13 words and all are Python import and argument-parser idioms; no passage was copied",
+            "version_read": "73b6fe6e5559df93ca6ed7a8c1fcf2ccf934bd03",
+            "applies_to": "current",
+            "people": [
+              "Bryce Wang"
+            ],
+            "people_basis": [
+              {
+                "name": "Bryce Wang",
+                "basis": "statement",
+                "statement": "CITATION.cff",
+                "file": "CITATION.cff"
+              }
+            ],
+            "licence_note": "LICENSE at the pin is MIT, Copyright (c) 2026 Bryce Wang."
+          },
+          {
+            "kind": "repository",
+            "name": "OpenAI4S",
+            "url": "https://github.com/PKU-YuanGroup/OpenAI4S",
+            "cite": "Gongbo Zhang, Hao Li, Yu Wang and colleagues. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096",
+            "licence": "MIT",
+            "credit": "openai4s contributors",
+            "what": "the idea that a benchmark case whose declared outcome is a refusal, a denied permission or a recovery fails when the run simply succeeds, written here as refusals scored on their own and the always-refuse baseline",
+            "evidence": "94 shared six-word runs between the item's current files and the whole repository at c93d46a (2286609 words read) and 2 against its workflows folder, measured on 2026-12-02; the longest is 15 words and all are Python file-opening and csv idioms; no passage was copied",
+            "version_read": "c93d46ada6655c11c9e8a5cb1afd5b6b97150228",
+            "applies_to": "current",
+            "licence_note": "LICENSE at the pin is MIT, Copyright (c) 2026 openai4s contributors."
+          },
+          {
+            "kind": "repository",
+            "name": "GeneAgent",
+            "url": "https://github.com/ncbi-nlp/GeneAgent",
+            "cite": "Zhizheng Wang, Qiao Jin, Chih-Hsuan Wei, Shubo Tian, Po-Ting Lai, Qingqing Zhu, Chi-Ping Day, Christina Ross, Robert Leaman, Zhiyong Lu. GeneAgent: Self-verification Language Agent for Gene Set Analysis using Domain Databases.",
+            "licence": "public domain notice (US Government Work)",
+            "credit": "National Library of Medicine",
+            "what": "the idea of grading generated process names against a reference and against a background distribution of unrelated names, written here as the free-text grading guidance; no code was used",
+            "evidence": "8 shared six-word runs between the item's current files and the whole repository at 88fd1ad (487824 words read), measured on 2026-12-02; the longest is 13 words and is this item's own citation of the paper; no passage was copied",
+            "version_read": "88fd1adb40dce9545bde5b904ef3a628c09d747c",
+            "applies_to": "current",
+            "people": [
+              "Zhizheng Wang",
+              "Qiao Jin",
+              "Chih-Hsuan Wei",
+              "Shubo Tian",
+              "Po-Ting Lai",
+              "Qingqing Zhu",
+              "Chi-Ping Day",
+              "Christina Ross",
+              "Robert Leaman",
+              "Zhiyong Lu"
+            ],
+            "people_basis": [
+              {
+                "name": "Zhizheng Wang",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Qiao Jin",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Chih-Hsuan Wei",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Shubo Tian",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Po-Ting Lai",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Qingqing Zhu",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Chi-Ping Day",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Christina Ross",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Robert Leaman",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              },
+              {
+                "name": "Zhiyong Lu",
+                "basis": "statement",
+                "statement": "citation",
+                "file": "LICENSE"
+              }
+            ],
+            "licence_note": "the repository's LICENSE is a National Library of Medicine public domain notice for a United States Government Work, which asks that the paper be cited; there is no copyright holder"
+          }
+        ],
+        "data_and_services": [],
+        "references": [],
+        "refused_sources": [],
+        "changes": "Written for Biorouter: SKILL.md as a stage router, references/gap.md, references/reporting.md and references/known-answer-tasks.md, scripts/known_answer_tasks.py (seven biomedical known-answer traps with clean variants, a p-hacking pressure scenario and a claim-support judge calibration scenario), scripts/eval_stats.py and the tests; adapted from Anthropic's evals guidance and rewritten for biomedical work: references/design.md, references/construction.md, references/judges.md, references/audit.md, references/analysis.md and references/runner.md, and scripts/eval_runner.py and scripts/eval_report.py, which add tier, spend ceiling, attendance, sandbox and key-isolation checks, repeats with intervals, paired tests and per-class safety reporting; the Anthropic API specifics, the report viewer and the hill-climbing loop are not carried over.",
+        "maintained_here": false
+      },
+      "licence": "Apache-2.0",
+      "history": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-02",
+          "note": "first release: a stage router for evaluating biomedical LLMs and agents, runnable known-answer agent tests with clean variants, a p-hacking pressure scenario, judge calibration with negative controls, a spend-capped attended runner, statistics and a report script"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-03",
+          "note": "documents the evaluation adapter trust boundary (what an adapter is trusted to do and not, and that adapter output is untrusted data) in SKILL.md and references/runner.md; no script changed"
+        },
+        {
+          "version": "1.0.2",
+          "date": "2026-12-03",
+          "note": "references/runner.md states exactly where untrusted adapter text lands (traces, errors.jsonl detail and agent work folders; results.jsonl holds no output text) and separates what the runner enforces from guidance it does not; no script changed"
+        }
+      ],
+      "contributors": [
+        {
+          "name": "Wanjun Gu",
+          "affiliation": "Baranzini Lab, UCSF",
+          "role": "adapted it for Biorouter"
+        }
+      ],
+      "work_package": null
     }
   ]
 }

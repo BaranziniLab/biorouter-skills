@@ -325,7 +325,13 @@ test('NOTICE: each id once, distinct folders counted once, a holder-less source 
     formatOneRow('three', { origin: 'adapted', upstreams: [{ repo: 'n-org/plugins', path: 'plugins/x', commit: 'def5678', licence: 'Apache-2.0', copyright: null }], changes: 'folded' }),
   ];
   const n = renderNotice(catalogOf(items));
-  assert.match(n, /\none, two include material from m-org\/m-skills \(4 folders across the items named here, commit abc1234\),\nCopyright \(c\) 2026 M, licensed under MIT\./);
+  assert.match(n, /\none, two include material from m-org\/m-skills \(a, b, c, d, commit abc1234\),\nCopyright \(c\) 2026 M, licensed under MIT\./);
+  // Past the listing limit of individual files the block gives the count.
+  const many = Array.from({ length: 25 }, (_, i) => up(`f${i}`));
+  const big = renderNotice(catalogOf([formatOneRow('big', { origin: 'adapted', upstreams: many })]));
+  const f = (i) => `f${i}`;
+  assert.match(big, new RegExp(`big includes material from m-org/m-skills \\(${Array.from({ length: 25 }, (_, i) => f(i)).join(', ')}, commit abc1234\\)`));
+  assert.doesNotMatch(big, /folders across the items named here/);
   assert.match(n, /\nthree includes material from n-org\/plugins \(plugins\/x, commit def5678\), licensed under Apache-2\.0; its licence names no copyright holder\. Changes: folded/);
   noLeaks(n, 'NOTICE');
 });
@@ -722,4 +728,73 @@ test('stubs: a retired stub starts its reason with a capital letter in the body 
   const text = stubFiles(row, { items: [row] })['SKILL.md'];
   assert.match(text, /\n\nIt was an empty template\.\n/);
   assert.match(text, /description: "Retired: it was an empty template\./);
+});
+
+// ---------------------------------------------------------------------------
+// NOTICE: a block names every path entry, never a bare count (the #48 finding)
+
+const PATHS_UP = { repo: 'ai4s-research/ai4s-skills', commit: 'abc1234', licence: 'MIT', copyright: 'Copyright (c) 2026 ai4s-research' };
+function pathsNotice(rows) {
+  const items = rows.map(([id, path]) => formatOneRow(id, { origin: 'adapted', upstreams: [{ ...PATHS_UP, path }] }));
+  return renderNotice(catalogOf(items));
+}
+const dirFiles = (dir, n, from = 0) => Array.from({ length: n }, (_, i) => `${dir}/f${from + i}.md`);
+function blockOf(n) {
+  const i = n.indexOf('material from ai4s-research/ai4s-skills');
+  return n.slice(i, n.indexOf('\n', i));
+}
+
+test('NOTICE: the ai4s block (4 path entries, 22 files) names all four and never a bare count', () => {
+  const n = pathsNotice([
+    ['figure-qa', 'skills/experiment-suite/references/04a-figure-contract.md, skills/experiment-suite/references/04b-figure-qa.md, skills/experiment-suite/figure_examples/FIGURE_CONTRACT_TEMPLATE.md'],
+    ['science-superpowers', 'skills/experiment-suite/references/01a-data-contract.md, skills/paper-writer/references/06-experiment-provenance.md, examples/fno-burgers/results.json'],
+    ['scientific-manuscript-writing', 'skills/paper-writer/references/00-incremental-execution.md, skills/paper-writer/references/04-layout-discipline.md, skills/paper-writer/references/05-quality-gate.md, skills/paper-writer/references/06-experiment-provenance.md'],
+    ['research-integrity-forensics', dirFiles('skills/integrity-auditor/references', 13).join(', ')],
+  ]);
+  const b = blockOf(n);
+  assert.match(b, /skills\/experiment-suite \(4 files\)/);
+  assert.match(b, /skills\/paper-writer \(4 files\)/);
+  assert.match(b, /examples\/fno-burgers\/results\.json/);
+  assert.match(b, /skills\/integrity-auditor \(13 files\)/);
+  assert.doesNotMatch(n, /folders across the items named here/);
+});
+
+test('NOTICE: at the old 20-file cap every file is named; just over it the entries are grouped with counts', () => {
+  const rows = (last) => [
+    ['a-one', dirFiles('d/a', 5).join(', ')],
+    ['a-two', dirFiles('d/b', 5).join(', ')],
+    ['a-three', dirFiles('d/c', 5).join(', ')],
+    ['a-four', dirFiles('d/e', last).join(', ')],
+  ];
+  const at = blockOf(pathsNotice(rows(5)));
+  assert.ok(at.includes('d/a/f0.md') && at.includes('d/e/f4.md'));
+  const over = blockOf(pathsNotice(rows(6)));
+  for (const d of ['d/a (5 files)', 'd/b (5 files)', 'd/c (5 files)', 'd/e (6 files)']) assert.ok(over.includes(d), d);
+  for (const n of [pathsNotice(rows(5)), pathsNotice(rows(6))]) assert.doesNotMatch(n, /folders across/);
+});
+
+test('NOTICE: a catalog root shared by every file is looked past, so its entries stay apart', () => {
+  const rows = Array.from({ length: 8 }, (_, i) => [`c-${i}`, dirFiles(`skills/.curated/s${i}`, 3).join(', ')]);
+  const b = blockOf(pathsNotice(rows));
+  for (let i = 0; i < 8; i++) assert.ok(b.includes(`skills/.curated/s${i} (3 files)`), `s${i}`);
+  assert.ok(!b.includes('skills/.curated ('));
+});
+
+test('NOTICE: one entry with many files is one entry with its count; one file keeps its name', () => {
+  const one = pathsNotice([['solo', dirFiles('skills/big', 30).join(', ')]]);
+  assert.ok(blockOf(one).includes('skills/big (30 files)'));
+  const mixed = pathsNotice([
+    ['m-one', dirFiles('skills/big', 30).join(', ')],
+    ['m-two', 'x/y/only.md'],
+    ['m-three', 'top.md'],
+    ['m-four', 'z/w'],
+  ]);
+  const b = blockOf(mixed);
+  assert.ok(b.includes('skills/big (30 files)') && b.includes('x/y/only.md') && b.includes('top.md') && b.includes('z/w'));
+});
+
+test('NOTICE: many entries are all listed, each once', () => {
+  const rows = Array.from({ length: 40 }, (_, i) => [`item-${i}`, `lib/dir${i}/a.md, lib/dir${i}/b.md`]);
+  const b = blockOf(pathsNotice(rows));
+  for (let i = 0; i < 40; i++) assert.equal(b.split(`lib/dir${i} (2 files)`).length, 2, `dir${i}`);
 });

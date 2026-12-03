@@ -4,7 +4,7 @@ description: "Run a research question end to end and own the path: frame it, rev
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from ARIS by wanshuiyin (MIT) and 4 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
@@ -90,7 +90,7 @@ Before unpublished material (a draft, data, a reviewer letter, grant text) goes 
 | The open web | **ScientificWebResearchAgent**, or the web search Biorouter exposes |
 | The person's own knowledge bases and the project log | the built-in **Knowledge** extension (search it first; it may already hold the answer) |
 
-Systematic search or meta-analysis goes through `systematic-review-prisma`. A clinical-record or graph connector the person installed on their own may be used too, but it is not part of BAAM. For every source capture title, authors, year, venue and a stable ID (DOI, PMID, arXiv); drop anything that cannot be resolved. Summarize per source, then across sources, noting agreements, contradictions and gaps. Keep a **cross-paper tension inventory** while reading (`references/closing-and-ai-use-record.md`).
+Search, a landscape of a field, a novelty check and a scheduled digest go through `literature-landscape-review`, which holds the retrieval rules (extensions only, concept-only queries, a gated shell, every query logged). Systematic search or meta-analysis goes through `systematic-review-prisma`. A clinical-record or graph connector the person installed on their own may be used too, but it is not part of BAAM. For every source capture title, authors, year, venue and a stable ID (DOI, PMID, arXiv); drop anything that cannot be resolved. Summarize per source, then across sources, noting agreements, contradictions and gaps. Keep a **cross-paper tension inventory** while reading (`references/closing-and-ai-use-record.md`).
 
 ## Verification and write-up
 

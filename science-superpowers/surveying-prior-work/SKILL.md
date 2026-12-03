@@ -4,7 +4,7 @@ description: "Use after framing a question and before designing an analysis, or 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.2"
   origin: "adapted"
   upstream: "K-Dense-AI/science-superpowers/skills/surveying-prior-work@0374bdf82c2372bdf1667e3c762146c3a29215f5"
   credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT)."
@@ -43,7 +43,7 @@ Survey four things:
 ## The Process
 
 1. **List what needs grounding** — turn the "open questions for prior-work survey" from the question document into concrete search targets.
-2. **Search** — use web search and any available literature tools for published methods and effect sizes; search the repo and your human partner's prior analyses for in-house precedent and conventions.
+2. **Search** — use web search and any available literature tools for published methods and effect sizes; search the repo and your human partner's prior analyses for in-house precedent and conventions. For more than a few queries, or when the question is whether something is novel, use `literature-landscape-review` when it is installed (its search and novelty modes keep a query log and verify each reference); this skill stays the short grounding note.
 3. **For broad surveys, dispatch parallel subagents** — one per independent sub-topic (a method, a confound, a prior estimate). Use Biorouter's `subagent` tool: one subagent per sub-topic, each given only its sub-topic and the question, so their findings stay independent (superpowers' `dispatching-parallel-agents` describes the pattern). This keeps your own context clean.
 4. **Synthesize** — write a short prior-work note (or a section appended to the question document):
    - Established method(s) you will adopt and why
