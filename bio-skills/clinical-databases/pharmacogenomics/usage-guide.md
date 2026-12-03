@@ -36,7 +36,7 @@ Tell the agent what to do:
 - "For this East-Asian research cohort, count NUDT15 *3 carriers alongside TPMT; do NOT rely on TPMT alone"
 - "Apply the CPIC DPYD activity-score framework to group this research cohort by activity score (no dosing)"
 - "Pre-emptive PGx panel from VCF: report all CPIC Level A genes with phenotype group and the guideline category (no dose)"
-- "Screen HLA-B*57:01 before abacavir; require 4-field specificity to distinguish from *57:03"
+- "Count HLA-B*57:01 carriers in this research cohort; require 4-field specificity to distinguish *57:01 from *57:03"
 
 ## Example Prompts
 
@@ -58,7 +58,7 @@ Tell the agent what to do:
 
 > "Apply the CPIC DPYD activity-score framework to my research cohort. Report activity score and phenotype group per sample, with both alleles and phase stated; mark any sample whose variants were not all called as Indeterminate. Note: c.85T>C is NOT in the CPIC actionable set. Do not give doses."
 
-> "For African-ancestry patients, supplement the 4-variant CPIC core panel with extended DPYD coverage."
+> "For this African-ancestry research cohort, list the DPYD variants called beyond the 4-variant CPIC core panel, and count the samples carrying each one."
 
 ### TPMT + NUDT15
 
