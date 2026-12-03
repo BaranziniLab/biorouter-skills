@@ -70,6 +70,16 @@ class Audit(unittest.TestCase):
         f, _ = au.audit(rows, "v1")
         self.assertEqual(f, [])
 
+    def test_uncertain_human_resolver_cannot_clear_audit_findings(self):
+        rows = [
+            row("1", "ai", "ai", "exclude", reason="x"),
+            row("1", "h", "human", "include"),
+            row("1", "h2", "human", "uncertain", role="resolver"),
+        ]
+        findings, _ = au.audit(rows, "v1")
+        self.assertEqual({x.split()[0] for x in findings},
+                         {"AI_SOLE_EXCLUDER", "CONFLICT_UNRESOLVED", "UNCERTAIN_UNRESOLVED"})
+
     def test_no_silent_defaults_version_and_count(self):
         rows = [row("1", "h", "human", ""), row("2", "h", "human", "include", ver="v0")]
         f, _ = au.audit(rows, "v1", expect_n=3)
@@ -100,6 +110,27 @@ class Audit(unittest.TestCase):
         short = au.pilot(gold, good[:30], 0.95, 10)
         self.assertEqual(short["verdict"], "FAIL")
 
+    def test_pilot_rejects_malformed_or_mismatched_tables(self):
+        includes = [{"record_id": str(i), "decision": "include"} for i in range(10)]
+        excluded = {"record_id": "10", "decision": "exclude"}
+        full = includes + [excluded]
+        ai_retained = includes + [dict(excluded, decision="uncertain")]
+        self.assertEqual(au.pilot(full, ai_retained, 0.95, 10)["verdict"], "PASS")
+        cases = [
+            (full + [excluded], full, "gold row 13: duplicate record_id"),
+            (full, full + [excluded], "AI row 13: duplicate record_id"),
+            (includes + [dict(excluded, decision="typo")], full, "gold row 12: invalid decision"),
+            (includes + [dict(excluded, decision="uncertain")], full, "gold row 12: invalid decision"),
+            (full, includes + [{"record_id": "10"}], "AI row 12: invalid decision"),
+            (full, includes + [{"decision": "exclude"}], "AI row 12: missing record_id"),
+            (includes, full, "record IDs absent from the gold table"),
+        ]
+        for gold_rows, ai_rows, expected_note in cases:
+            with self.subTest(note=expected_note):
+                result = au.pilot(gold_rows, ai_rows, 0.95, 10)
+                self.assertEqual(result["verdict"], "FAIL")
+                self.assertTrue(any(expected_note in note for note in result["notes"]))
+
 
 class Flow(unittest.TestCase):
     base = {"records_identified": 1000, "duplicates_removed": 200, "records_screened": 800, "records_excluded": 740,
@@ -110,6 +141,12 @@ class Flow(unittest.TestCase):
 
     def test_consistent_flow_passes(self):
         self.assertEqual(pf.check(self.base), [])
+
+    def test_mermaid_accounts_for_other_removals_before_screening(self):
+        counts = dict(self.base, records_removed_other=10, records_screened=790, records_excluded=730)
+        self.assertEqual(pf.check(counts), [])
+        self.assertIn('A --> A3["Records removed for other reasons (n = 10)"]', pf.render_mermaid(counts))
+        self.assertNotIn("Records removed for other reasons", pf.render_mermaid(self.base))
 
     def test_each_identity_can_fail(self):
         for key, delta in [("records_screened", 1), ("records_excluded", 1), ("reports_assessed", 1), ("reports_included", 1)]:

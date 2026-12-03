@@ -85,9 +85,12 @@ def render_text(d):
 
 def render_mermaid(d):
     reasons = "".join(f"<br/>{_label(i.get('label'))}: {i['count']}" for i in d.get("reports_excluded_reasons", []))
+    other = d.get("records_removed_other", 0)
+    other_removals = f'  A --> A3["Records removed for other reasons (n = {other})"]\n' if other else ""
     return ("flowchart TD\n"
             f'  A["Records identified (n = {d["records_identified"]})"] --> B["Records screened (n = {d["records_screened"]})"]\n'
             f'  A --> A2["Duplicates removed (n = {d["duplicates_removed"]})"]\n'
+            f'{other_removals}'
             f'  B --> C["Reports sought (n = {d["reports_sought"]})"]\n'
             f'  B --> B2["Records excluded (n = {d["records_excluded"]})"]\n'
             f'  C --> D["Reports assessed (n = {d["reports_assessed"]})"]\n'

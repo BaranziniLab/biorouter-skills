@@ -13,9 +13,9 @@ decision (include, exclude or uncertain), reason, protocol_version.
 The audit exits 1 when any of these hold, and prints one line per finding:
   MISSING_DECISION     a blank or unknown decision (no silent default)
   PROTOCOL_VERSION     a decision stamped with a different protocol version than the one given
-  AI_SOLE_EXCLUDER     a record excluded with no human exclude decision and no human resolver
-  CONFLICT_UNRESOLVED  reviewers disagree on include versus exclude and no human resolver row exists
-  UNCERTAIN_UNRESOLVED a record with any uncertain decision and no human resolver row
+  AI_SOLE_EXCLUDER     a record excluded with no human exclude decision or definite human resolution
+  CONFLICT_UNRESOLVED  reviewers disagree on include versus exclude without definite human resolution
+  UNCERTAIN_UNRESOLVED a record has an uncertain decision without definite human resolution
   EXCLUDE_NO_REASON    an exclusion without one reason
   COUNT                the number of distinct records differs from --expect-n
 """
@@ -28,7 +28,8 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _safe import emit, read_table
 
-VALID = {"include", "exclude", "uncertain"}
+DEFINITE = {"include", "exclude"}
+VALID = DEFINITE | {"uncertain"}
 
 
 def _clean(row):
@@ -56,7 +57,12 @@ def audit(rows, protocol_version, expect_n=None):
         findings.append(f"COUNT expected {expect_n} records, found {len(by_record)}")
     for rid, rs in sorted(by_record.items()):
         decs = {r["decision"] for r in rs}
-        human_resolver = any(r.get("reviewer_type", "").lower() == "human" and r.get("role", "").lower() == "resolver" for r in rs)
+        human_resolver = any(
+            r.get("reviewer_type", "").lower() == "human"
+            and r.get("role", "").lower() == "resolver"
+            and r["decision"] in DEFINITE
+            for r in rs
+        )
         human_exclude = any(r.get("reviewer_type", "").lower() == "human" and r["decision"] == "exclude" for r in rs)
         if "exclude" in decs and not (human_exclude or human_resolver):
             findings.append(f"AI_SOLE_EXCLUDER {rid}")
@@ -86,28 +92,44 @@ def draw_sample(ids, seed, fraction, minimum):
     return sorted(random.Random(seed).sample(sorted(ids), size))
 
 
+def _pilot_decisions(rows, label, allowed, notes):
+    decisions = {}
+    for i, raw in enumerate(rows, start=2):
+        row = _clean(raw)
+        rid = row.get("record_id", "")
+        decision = row.get("decision", "").lower()
+        if not rid:
+            notes.append(f"{label} row {i}: missing record_id")
+        elif rid in decisions:
+            notes.append(f"{label} row {i}: duplicate record_id '{rid}'")
+        else:
+            decisions[rid] = decision
+        if decision not in allowed:
+            notes.append(f"{label} row {i}: invalid decision '{decision}'")
+    return decisions
+
+
 def pilot(gold_rows, ai_rows, min_sensitivity, min_includes):
-    gold = {_clean(r)["record_id"]: _clean(r)["decision"].lower() for r in gold_rows}
-    ai = {_clean(r)["record_id"]: _clean(r)["decision"].lower() for r in ai_rows}
-    missing = sorted(set(gold) - set(ai))
+    notes = []
+    gold = _pilot_decisions(gold_rows, "gold", DEFINITE, notes)
+    ai = _pilot_decisions(ai_rows, "AI", VALID, notes)
+    missing = gold.keys() - ai.keys()
+    extra = ai.keys() - gold.keys()
     gold_inc = [r for r, d in gold.items() if d == "include"]
     gold_exc = [r for r, d in gold.items() if d == "exclude"]
     kept = [r for r in gold_inc if ai.get(r) in ("include", "uncertain")]
     sens = len(kept) / len(gold_inc) if gold_inc else None
     spare = [r for r in gold_exc if ai.get(r) == "exclude"]
     spec = len(spare) / len(gold_exc) if gold_exc else None
-    verdict = "PASS"
-    notes = []
     if missing:
-        verdict = "FAIL"
         notes.append(f"the AI left {len(missing)} gold records undecided")
+    if extra:
+        notes.append(f"the AI returned {len(extra)} record IDs absent from the gold table")
     if len(gold_inc) < min_includes:
-        verdict = "FAIL"
         notes.append(f"only {len(gold_inc)} person-labelled includes; at least {min_includes} are needed to judge sensitivity")
     elif sens < min_sensitivity:
-        verdict = "FAIL"
         notes.append(f"sensitivity {sens:.3f} is below {min_sensitivity}")
-    return {"verdict": verdict, "gold_includes": len(gold_inc), "gold_excludes": len(gold_exc),
+    return {"verdict": "FAIL" if notes else "PASS", "gold_includes": len(gold_inc), "gold_excludes": len(gold_exc),
             "sensitivity": None if sens is None else round(sens, 4),
             "ai_excluded_share_of_gold_excludes": None if spec is None else round(spec, 4),
             "missed_includes": sorted(r for r in gold_inc if ai.get(r) not in ("include", "uncertain")),
