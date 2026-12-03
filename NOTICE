@@ -680,6 +680,10 @@ Copyright (c) 2026 Boom5426, licensed under Apache-2.0.
 Credited to Boom5426; the vendored stats-reporting-audit skill comes from the nature-statistics skill of nature-skills by Yuan Yizhe (Yuan1z0825), with Xin rui, sketch.
 Its NOTICE file is reproduced in the notice file of each item named here.
 
+biomedical-ai-evaluation includes material from anthropics/skills (skills/claude-api/shared/evals/build-eval.md, skills/claude-api/shared/evals/eval-audit.md, skills/claude-api/shared/evals/report/runner-scaffold.mjs, commit e4bb5d960d87126ff3b3a8af1a104b7db67560ba),
+Copyright 2026 Anthropic, PBC. Licensed under Apache-2.0. Each skill folder carries its own Apache-2.0 licence file; this one is skills/claude-api/LICENSE.txt, and the repository has no root licence file.
+Credited to Anthropic, PBC, with Lance Martin.
+
 Other credited work
 ===================
 
