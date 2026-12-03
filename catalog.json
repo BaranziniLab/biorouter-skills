@@ -64538,7 +64538,7 @@
       "kind": "skill",
       "category": "core",
       "path": "biomedical-ai-evaluation",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "job": "evaluation.biomedical-llm-agents",
       "source": {
@@ -64816,6 +64816,11 @@
           "version": "1.0.0",
           "date": "2026-12-02",
           "note": "first release: a stage router for evaluating biomedical LLMs and agents, runnable known-answer agent tests with clean variants, a p-hacking pressure scenario, judge calibration with negative controls, a spend-capped attended runner, statistics and a report script"
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-03",
+          "note": "documents the evaluation adapter trust boundary (what an adapter is trusted to do and not, and that adapter output is untrusted data) in SKILL.md and references/runner.md; no script changed"
         }
       ],
       "contributors": [
