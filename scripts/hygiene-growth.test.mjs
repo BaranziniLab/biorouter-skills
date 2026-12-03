@@ -55,3 +55,30 @@ test('parseSubject reads a file subject, a two-path H2 subject and an unpinned o
   assert.deepEqual(parseSubject('path:alpha:SKILL.md:references/x.md@12345678'), { kind: 'path', id: 'alpha', rel: 'SKILL.md', sha: '12345678' });
   assert.deepEqual(parseSubject('summary-tool:alpha:essays'), { kind: 'summary-tool', id: 'alpha', rel: 'essays', sha: null });
 });
+
+test('growth: every configuration key is guarded, body_line_cap and canonical_untrusted_content included', () => {
+  const baseConfig = { format: 1, description: 'a', body_line_cap: 500, canonical_untrusted_content: 'reading/references/untrusted-content.md', prompt_text_allow: ['alpha'], egress_declared: [] };
+  const judge = (head) => subjectsOf(hygieneGrowthFailures({ baseConfig, headConfig: head, shaOf: () => null, rowPath }));
+  assert.deepEqual(judge({ ...baseConfig }), []);
+  // body_line_cap: raising it loosens H6; lowering it tightens; a value that falls back to the default 500 counts as 500.
+  assert.deepEqual(judge({ ...baseConfig, body_line_cap: 501 }), ['declared-changed:body_line_cap']);
+  assert.deepEqual(judge({ ...baseConfig, body_line_cap: 100000 }), ['declared-changed:body_line_cap']);
+  assert.deepEqual(judge({ ...baseConfig, body_line_cap: 400 }), []);
+  assert.deepEqual(judge({ ...baseConfig, body_line_cap: 'unlimited' }), []);
+  const tight = { ...baseConfig, body_line_cap: 300 };
+  const raise = (head) => subjectsOf(hygieneGrowthFailures({ baseConfig: tight, headConfig: head, shaOf: () => null, rowPath }));
+  assert.deepEqual(raise({ ...tight, body_line_cap: undefined }), ['declared-changed:body_line_cap']);
+  assert.deepEqual(raise({ ...tight, body_line_cap: 'unlimited' }), ['declared-changed:body_line_cap']);
+  // canonical_untrusted_content: blanking it switches H17 off, and pointing it elsewhere moves the reference copy.
+  assert.deepEqual(judge({ ...baseConfig, canonical_untrusted_content: '' }), ['declared-changed:canonical_untrusted_content']);
+  assert.deepEqual(judge({ ...baseConfig, canonical_untrusted_content: null }), ['declared-changed:canonical_untrusted_content']);
+  assert.deepEqual(judge({ ...baseConfig, canonical_untrusted_content: 'other/untrusted-content.md' }), ['declared-changed:canonical_untrusted_content']);
+  const removed = { ...baseConfig }; delete removed.canonical_untrusted_content;
+  assert.deepEqual(judge(removed), ['declared-changed:canonical_untrusted_content']);
+  // A key the guard has no rule for fails on any change, so a later setting cannot slip through.
+  assert.deepEqual(judge({ ...baseConfig, new_exemption_list: ['alpha'] }), ['declared-added:new_exemption_list:alpha']);
+  assert.deepEqual(judge({ ...baseConfig, new_switch: true }), ['declared-changed:new_switch']);
+  // Tightening and the free keys pass.
+  assert.deepEqual(judge({ ...baseConfig, prompt_text_allow: [] }), []);
+  assert.deepEqual(judge({ ...baseConfig, format: 2, description: 'b' }), []);
+});

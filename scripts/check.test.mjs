@@ -275,3 +275,21 @@ test('a_real_stub_has_the_shape_the_app_reads', () => {
   assert.match(text, /^ {2}status: "superseded_by:causal-heterogeneity-policy-learning"$/m);
   assert.match(text, /^description: "Moved: /m);
 });
+
+test('a cross-kind G1 baseline entry accepts a required job with no owner yet, and goes stale once the app catalog names the owner', async () => {
+  const { DEFAULT_SIMILARITY_THRESHOLD, DEFAULT_COMPONENT_SIMILARITY_THRESHOLD, DEFAULT_GENERIC_WORDS } = await import('./lib/catalog-rules.mjs');
+  const jobsWith = (owner) => ({ similarity_threshold: DEFAULT_SIMILARITY_THRESHOLD, component_similarity_threshold: DEFAULT_COMPONENT_SIMILARITY_THRESHOLD, generic_words: [...DEFAULT_GENERIC_WORDS], builtin: [], required: [{ job: 'test.alpha', why: 'fixture', owner, planned: 'after the app sync' }] });
+  const check = ({ owner, entry = true, jobs = true }) => {
+    const fx = makeFixture();
+    const catalog = clone(fx.catalog);
+    if (entry) catalog.baseline_violations = [{ rule: 'G1', subject: 'owner:test.alpha', wp: 'W19-G1-OWNER', cross_kind: true, since: '2026-12-03', note: 'fixture' }];
+    return runCheck({ root: fx.root, catalog, builtins: BUILTINS, jobs: jobs ? jobsWith(owner) : null, frozenRows: fx.frozenRows });
+  };
+  // The app catalog lists the job with owner null: the claim fails G1, and the entry accepts exactly that.
+  assert.deepEqual(rules(check({ owner: null })), []);
+  assert.deepEqual(rules(check({ owner: null, entry: false })), ['G1:owner:test.alpha']);
+  // The app catalog names the owner: the entry no longer fails and must be removed.
+  assert.deepEqual(rules(check({ owner: 'alpha' })), ['baseline:G1::owner:test.alpha']);
+  // A cross-kind entry is not read when no app catalog is given (this repository alone).
+  assert.deepEqual(rules(check({ owner: null, jobs: false })), []);
+});

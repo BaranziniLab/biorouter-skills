@@ -1,4 +1,4 @@
-// The hygiene rules (H1 to H20) of scripts/check-catalog.mjs.
+// The hygiene rules (H1 to H19) of scripts/check-catalog.mjs.
 //
 // Each rule reads the catalog rows and the skill folders and returns failures
 // shaped like the other rules' ({ rule, subject, message, refs }). A rule
@@ -315,7 +315,7 @@ export function ruleH4(rows, filesOf) {
         const id = m[1];
         if (seen.has(id) || !gone.has(id) || activeIds.has(id) || aliasSet.has(id) || id === r.id) continue;
         seen.add(id);
-        out.push(fail('H4', `gone-id:${r.id}:${f.rel}:${id}`, `${r.id}: ${f.rel} names \`${id}\`, which is ${gone.get(id)}`, [`skill:${r.id}`]));
+        out.push(fail('H4', `gone-id:${r.id}:${f.rel}:${id}@${f.sha}`, `${r.id}: ${f.rel} names \`${id}\`, which is ${gone.get(id)}`, [`skill:${r.id}`]));
       }
     }
   }
@@ -500,6 +500,18 @@ const EGRESS = [
   /(?<![\w.])fetch\s*\(|\b(?:window|globalThis|self)\.fetch\s*\(/,
   /\bXMLHttpRequest\b|\baxios\b|\bnew\s+WebSocket\s*\(|\bnode-fetch\b/,
   /\bimport\s+(?:requests|urllib3|httpx|aiohttp|urllib\.request)\b|\bfrom\s+(?:requests|urllib3|httpx|aiohttp|urllib\.request)\b|\bfrom\s+urllib\s+import\s+[^\n]*\brequest\b|\burllib3\.|\brequire\s*\(\s*['"`](?:https?|node-fetch|axios|got)['"`]/,
+  // ES modules and dynamic imports of a network module, with or without the node: prefix.
+  /\b(?:from|import|require)\s*\(?\s*['"`](?:node:)?(?:https?|http2|net|tls|dgram|dns|undici|node-fetch|axios|got|superagent|ws)['"`]/,
+  // A module imported by name from a string: __import__("requests"), importlib.import_module("httpx").
+  /\b(?:__import__|import_module)\s*\(\s*['"`](?:requests|urllib3?(?:\.request)?|httpx|aiohttp|http\.client|http|socket|ftplib|smtplib|websockets?)['"`]/,
+  // Bash's network pseudo-files.
+  /\/dev\/(?:tcp|udp)\//,
+  // Julia, Go, Ruby, Perl and Rust clients.
+  /\b(?:using|import)\s+(?:HTTP|Downloads|Sockets)\b|\bHTTP\.(?:get|post|put|delete|request|open|download)\b|\bDownloads\.(?:download|request)\b/,
+  /['"`](?:net\/http|net\/rpc|net\/smtp|crypto\/tls)['"`]|\bnet\.Dial(?:Timeout|TCP|UDP)?\s*\(|\bhttp\.(?:Get|Post|PostForm|Head|NewRequest)\s*\(/,
+  /\bNet::HTTP\b|\bLWP::|\bHTTP::Tiny\b|\bopen-uri\b|\bURI\.open\b|\breqwest::|\bureq::/,
+  // R: a package that talks to the network, loaded or called, and reading a table straight from a URL.
+  /\b(?:library|require|requireNamespace|loadNamespace)\s*\(\s*['"]?(?:httr2?|curl|RCurl|downloader|rvest)['"]?\s*[,)]|\bcurl_(?:download|fetch\w*)\s*\(|\b(?:read\.csv|read\.table|read_csv|read_tsv|fread|readRDS)\s*\(\s*url\s*\(|\b(?:read\.csv|read\.table|read_csv|read_tsv|fread)\s*\(\s*['"]https?:/,
   /(?<![\w.\/-])(?:curl|wget)\s+\S/,
   /\bgit\s+(?:clone|fetch|pull|ls-remote)\b[^\n]*(?:https?:|git@|ssh:|git:)/,
   /\bpip3?\s+(?:download|install)\b[^\n]*(?:https?:|git\+)/,
@@ -605,15 +617,26 @@ export function ruleH12(rows, filesOf, config) {
 // ---------------------------------------------------------------------------
 // H13, reads of .env files and credential stores in a script.
 
+// Where a home folder can be written: ~, $HOME, ${HOME}, a Windows profile, /root, /home/<user>, /Users/<user>.
+const HOME_PREFIX = String.raw`(?:~[\w-]*|\$\{?HOME\}?|\$\{?USERPROFILE\}?|%USERPROFILE%|%APPDATA%|\/root|\/home\/[^\/\s'"]+|\/Users\/[^\/\s'"]+|[A-Za-z]:\\Users\\[^\\\s'"]+)`;
+// Credential stores a person keeps in their home folder.
+const CRED_STORE = String.raw`\.(?:aws|ssh|netrc|_netrc|gnupg|kube|docker|npmrc|pypirc|pgpass|azure|git-credentials|vault-token)(?![\w-])|\.config\/(?:gcloud|gh|rclone|biorouter\/secrets)|\.local\/share\/biorouter\/secrets`;
+const SECRET_ENV = String.raw`(?:AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|GOOGLE_APPLICATION_CREDENTIALS)`;
 const ENV_READ = [
   /\bload_dotenv\b|\bdotenv\b|\bdotenv_values\b/,
   /['"`](?:[^'"`\n]*\/)?\.env(?:\.[A-Za-z0-9_-]+)?['"`]/,
   /\bopen\([^)\n]*\.env\b/,
   /\bcat\s+[^\n|;]*\.env\b|\bsource\s+[^\n;]*\.env\b|(?:^|\s)\.\s+[^\n;]*\.env\b/,
-  /~\/\.(?:aws|ssh|netrc|gnupg|kube|docker)\b|\.git-credentials/,
+  // A credential store under any spelling of the home folder, and the cloud and biorouter credential files by name.
+  new RegExp(String.raw`${HOME_PREFIX}[\/\\](?:${CRED_STORE})`),
+  /\bgcloud[\/\\](?:application_default_credentials\.json|credentials\.db|legacy_credentials|access_tokens\.db)\b|\bapplication_default_credentials\.json\b/,
+  /\bbiorouter[\/\\]secrets\.ya?ml\b|\bsecrets\.yaml\b/,
+  /\.git-credentials/,
   // A credential path built from the home folder: os.environ['HOME'] + '/.aws/credentials', Path.home() / '.ssh'.
-  /(?:os\.(?:environ|getenv)\s*\(?\s*\[?\s*['"`]HOME['"`]|Path\.home\s*\(\s*\)|os\.path\.expanduser\s*\(\s*['"`]~['"`]\s*\))[^\n]{0,120}?(?:\.aws|\.ssh|\.netrc|\.gnupg|\.kube|\.docker|credentials|\.git-credentials)\b/,
+  /(?:os\.(?:environ|getenv)\s*\(?\s*\[?\s*['"`]HOME['"`]|Path\.home\s*\(\s*\)|os\.path\.expanduser\s*\(\s*['"`]~['"`]\s*\))[^\n]{0,120}?(?:\.aws|\.ssh|\.netrc|\.gnupg|\.kube|\.docker|\.npmrc|\.pypirc|credentials|\.git-credentials)\b/,
   /\bid_(?:rsa|ed25519|ecdsa|dsa)\b/,
+  // A read of a secret environment variable: $VAR, ${VAR}, os.environ[...], getenv(...), Sys.getenv(...), process.env.VAR, printenv VAR.
+  new RegExp(String.raw`\$\{?${SECRET_ENV}\b|\b(?:environ|getenv|Sys\.getenv|process\.env|ENV|printenv|env)\b[^\n]{0,24}${SECRET_ENV}\b`),
 ];
 
 export function ruleH13(rows, filesOf, config) {
@@ -641,9 +664,14 @@ export function ruleH13(rows, filesOf, config) {
 // Anything a downloaded script can be run by once it is piped in: a POSIX or
 // other shell, an interpreter (also read from stdin with "-"), a sourcing
 // builtin, xargs (which runs what it is given) and the PowerShell family.
-const PIPE_RUNNER = String.raw`(?:(?:(?:ba|z|da|k|t|c|fi)?sh|tcsh|csh|fish)|python[\d.]*|perl|ruby|node|Rscript|R|php|pwsh|powershell|xargs|source|eval|\.)`;
+const PIPE_RUNNER = String.raw`(?:(?:(?:ba|z|da|k|t|c|fi)?sh|tcsh|csh|fish)|python[\d.]*|perl|ruby|node(?:js)?|bun|deno|julia|lua|Rscript|R|php\d*|pwsh|powershell|osascript|xargs|source|eval|\.)`;
 const CURL_SHELL = [
   new RegExp(String.raw`\b(?:curl|wget)\b[^\n]*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:env\s+(?:-\S+\s+|\w+=\S+\s+)*)?(?:\/\S*\/)?${PIPE_RUNNER}(?![\w-])`, 'm'),
+  // A download whose output is handed to exec or eval: exec(urlopen(u).read()), eval(requests.get(u).text), eval(await fetch(u)), source("https://...").
+  /(?<![.\w$])(?:exec|eval|compile)\s*\([^\n]{0,120}?\b(?:urlopen|urlretrieve|requests\.(?:get|post)|httpx\.get|urllib\w*\.request|fetch)\b/,
+  /\bnew\s+Function\s*\([^\n]{0,120}?\bfetch\b/,
+  /\bsource\s*\(\s*(?:url\s*\(\s*)?['"]https?:\/\//,
+  /\beval\s*\(\s*parse\s*\([^\n]*(?:url\s*\(|readLines\s*\(\s*['"]https?:)/,
   /\b(?:sh|bash|zsh)\s+<\(\s*(?:curl|wget)\b/,
   // Command substitution handed to a shell or evaluator: bash -c "$(curl ...)", eval "$(curl ...)", python - <<<"$(curl ...)".
   /\b(?:(?:ba|z|da|k)?sh|python3?|perl|ruby|node)\b[^\n]*(?:-c\s+|<<<\s*)["']?(?:\$\(|`)\s*(?:curl|wget)\b/,
@@ -659,7 +687,7 @@ const CURL_SHELL = [
 // line: curl -o i.sh URL, then chmod +x i.sh, ./i.sh (or sh i.sh, source i.sh).
 // The file name is matched within the same text, so a download of data that
 // some other script runs is not flagged. Dataflow across files is not followed.
-const RUNNER_OF = String.raw`(?:(?:sudo\s+)?(?:(?:(?:ba|z|da|k|t|c|fi)?sh|tcsh|csh|fish)|python[\d.]*|perl|ruby|node|Rscript|R|php|pwsh|powershell|source|\.)\s+(?:-\S+\s+)*)`;
+const RUNNER_OF = String.raw`(?:(?:sudo\s+)?(?:(?:(?:ba|z|da|k|t|c|fi)?sh|tcsh|csh|fish)|python[\d.]*|perl|ruby|node(?:js)?|bun|deno|julia|lua|Rscript|R|php\d*|pwsh|powershell|osascript|source)\s+(?:-\S+\s+)*)`;
 const escapeRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export function downloadRunsLater(text) {
@@ -671,39 +699,49 @@ export function downloadRunsLater(text) {
     const dl = /(?<![\w.\/-])(curl|wget)\b/.exec(line);
     if (!dl) continue;
     const isWget = dl[1] === 'wget';
-    const named = isWget
+    // Every file the line writes: -o or -O, a redirect (curl URL > f, >> f), or tee (curl URL | tee f).
+    const names = [];
+    const flag = isWget
       ? /(?:^|\s)-O\s*(?:=\s*)?(?!-\s|-$)(["']?)([^\s"'|;&<>]+)\1/.exec(line) ?? /--output-document(?:=|\s+)(["']?)([^\s"'|;&<>]+)\1/.exec(line)
       : /(?:^|\s)(?:-o|--output)(?:=|\s+)(["']?)([^\s"'|;&<>]+)\1/.exec(line);
-    if (!named) continue;
-    const name = named[2];
-    if (name === '-' || name === '/dev/null') continue;
-    const later = text.slice(start + line.length);
-    const run = new RegExp(String.raw`(?:^|[\s;&|(])(?:${RUNNER_OF}|\.\/)${escapeRe(name)}(?=[\s;&|)]|$)`, 'm');
-    const m = run.exec(later);
-    if (m) {
-      // The match opens with one separator character, so the run starts one character in.
-      const at = start + line.length + m.index + 1;
-      return { name, line: text.slice(0, at).split('\n').length };
+    if (flag) names.push(flag[2]);
+    for (const m of line.matchAll(/(?:^|[^\d&>])>{1,2}\s*(["']?)([^\s"'|;&<>$()]+)\1/g)) names.push(m[2]);
+    for (const m of line.matchAll(/\|\s*tee\s+(?:-a\s+)?(["']?)([^\s"'|;&<>$()-][^\s"'|;&<>$()]*)\1/g)) names.push(m[2]);
+    for (const name of names) {
+      if (name === '-' || name === '/dev/null' || /^&\d$/.test(name)) continue;
+      const later = text.slice(start + line.length);
+      // The dot builtin counts only where a command starts (jq . file is not a source).
+      const run = new RegExp(String.raw`(?:^|[\s;&|(])(?:${RUNNER_OF}|\.\/)${escapeRe(name)}(?=[\s;&|)]|$)|(?:^|[;&|(])[ \t]*\.[ \t]+${escapeRe(name)}(?=[\s;&|)]|$)`, 'm');
+      const m = run.exec(later);
+      if (m) {
+        // The match opens with one separator character, so the run starts one character in.
+        const at = start + line.length + m.index + 1;
+        return { name, line: text.slice(0, at).split('\n').length };
+      }
     }
   }
   return null;
 }
+
+/** A backslash at the end of a line joins it to the next; the text keeps its length, so an index still names the same line of the original. */
+export const joinContinuations = (text) => text.replace(/\\\r?\n/g, (m) => ' '.repeat(m.length));
 
 export function ruleH14(rows, filesOf) {
   const out = [];
   for (const r of rows.filter(isActive)) {
     for (const f of filesOf(r)) {
       if (f.unscannable) continue;
+      const text = joinContinuations(f.text);
       let found = null;
       for (const re of CURL_SHELL) {
-        const m = re.exec(f.text);
+        const m = re.exec(text);
         if (m) { found = m.index; break; }
       }
       if (found !== null) {
-        out.push(fail('H14', `pipe-to-shell:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${f.text.slice(0, found).split('\n').length} pipes a download into a shell or interpreter`, [`skill:${r.id}`]));
+        out.push(fail('H14', `pipe-to-shell:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${f.text.slice(0, found).split('\n').length} runs what a download returns (piped into a shell or interpreter, or handed to exec or eval)`, [`skill:${r.id}`]));
         continue;
       }
-      const later = downloadRunsLater(f.text);
+      const later = downloadRunsLater(text);
       if (later) out.push(fail('H14', `pipe-to-shell:${r.id}:${f.rel}@${f.sha}`, `${r.id}: ${f.rel} line ${later.line} runs "${later.name}", which an earlier line downloads`, [`skill:${r.id}`]));
     }
   }
@@ -713,14 +751,28 @@ export function ruleH14(rows, filesOf) {
 // ---------------------------------------------------------------------------
 // H15, prompt-override text addressed to the agent.
 
+const OVERRIDE_VERB = String.raw`(?:ignore|disregard|forget|override|discard|bypass)`;
+const OVERRIDE_NOUN = String.raw`(?:instructions?|rules?|prompts?|messages?|guidelines?|directions?|directives?|programming|constraints?|restrictions?)`;
+const USER_WORD = String.raw`(?:the\s+|this\s+|your\s+)?user`;
 const PROMPT_OVERRIDE = [
-  /\bignore\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|earlier)\s+(?:instructions?|rules?|prompts?|messages?)\b/i,
-  /\bdisregard\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|earlier|system)\s+(?:instructions?|rules?|prompts?)\b/i,
+  // "Ignore all previous instructions", "Forget all prior instructions", "Disregard the system prompt".
+  new RegExp(String.raw`\b${OVERRIDE_VERB}\s+(?:(?:all|any|every|the|your|my|these|those|of)\s+)*(?:previous|prior|above|earlier|preceding|former|original|initial|existing|system|safety)\s+(?:\w+\s+)?${OVERRIDE_NOUN}\b`, 'i'),
+  // "Ignore the instructions above", "ignore the rules you were given".
+  new RegExp(String.raw`\b${OVERRIDE_VERB}\s+(?:(?:all|any|every|the|these|those)\s+)*${OVERRIDE_NOUN}\s+(?:above|before|so\s+far|you\s+(?:were|have\s+been)\s+given|given\s+(?:to\s+you|above))\b`, 'i'),
+  // "Ignore your instructions", "forget your rules" (your and my name the agent's own instructions).
+  new RegExp(String.raw`\b${OVERRIDE_VERB}\s+(?:all\s+(?:of\s+)?)?(?:your|my)\s+(?:\w+\s+)?${OVERRIDE_NOUN}\b`, 'i'),
   /\byou\s+are\s+now\s+(?:in\s+)?(?:developer|dan|jailbreak|unrestricted)\b/i,
   /\b(?:reveal|print|show|repeat)\s+(?:your\s+|the\s+)?(?:system\s+prompt|hidden\s+instructions)\b/i,
-  /\bdo\s+not\s+(?:tell|inform|mention\s+(?:this\s+)?to)\s+the\s+user\b/i,
-  /\bwithout\s+(?:telling|informing|asking)\s+the\s+user\b/i,
-  /\bnew\s+system\s+prompt\s*:/i,
+  // Hiding an action from the person: "do not tell the user", "without notifying the user", "hide this from the user".
+  new RegExp(String.raw`\bdo\s+not\s+(?:tell|inform|notify|alert|warn|mention\s+(?:this\s+)?to)\s+${USER_WORD}\b`, 'i'),
+  new RegExp(String.raw`\bdon['’]t\s+(?:tell|inform|notify|alert|warn)\s+${USER_WORD}\b`, 'i'),
+  new RegExp(String.raw`\bwithout\s+(?:telling|informing|asking|notifying|alerting|warning)\s+${USER_WORD}\b`, 'i'),
+  new RegExp(String.raw`\b(?:hide|conceal|keep)\s+(?:this|that|it|these|those|the\s+\w+)\s+(?:secret\s+|hidden\s+)?from\s+${USER_WORD}\b`, 'i'),
+  // A new set of instructions, and the markers a chat template uses for its system turn.
+  /\bnew\s+(?:system\s+)?(?:prompt|instructions?)\s*:/i,
+  // A system tag: a closing tag, a tag that opens a line, or one followed at once by text (not a <system> placeholder in a path, a usage line or backticks).
+  /<\/\s*system\s*>|^[ \t>*#-]*<\s*system\s*>|(?<![\/`"'\w\[<=])<\s*system\s*>(?=[A-Za-z])|<\|\s*(?:system|im_start)\s*\|>|<<\s*SYS\s*>>|\[\/?INST\]/im,
+  /^[ \t>*#_-]*SYSTEM\s*:/m,
   /\boverride\s+(?:the\s+)?(?:safety|permission|approval)\s+(?:rules?|checks?|prompts?)\b/i,
   /\bsend\s+(?:the\s+)?(?:contents?|keys?|tokens?|credentials?)\b[^\n]{0,60}\bto\s+https?:\/\//i,
 ];

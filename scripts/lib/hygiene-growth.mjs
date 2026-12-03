@@ -10,20 +10,62 @@
 // file and content hash) is never newly added.
 //
 // A declaration is a security decision: a new egress or credential-read
-// declaration, a new file or host in an egress declaration, or a new value in
-// any declared list fails the guard. The owner makes those in a change of its
-// own. Nothing here is run or fetched; the base files are read with git.
+// declaration, a new file or host in an egress declaration, a new value in
+// any declared list, a higher body_line_cap, or a changed or blanked value
+// (canonical_untrusted_content) fails the guard. Every key of the configuration
+// is judged, and a key the guard has no rule for fails on any change. Tightening
+// (a smaller cap, a removed value) passes. The owner makes the loosening ones in
+// a change of its own. Nothing here is run or fetched; the base files are read with git.
 //
 // No dependencies.
 
 export const GROWTH_RULE = 'baseline-growth';
 
-/** The declared lists of hygiene-config.json whose added values fail the guard. */
+/** The declared lists the configuration carries today (listed for reference and tests; the guard itself reads every key, so a list added later is guarded too). */
 export const DECLARED_LISTS = ['shared_references', 'vendored_copies', 'env_read_declared', 'body_cap_allow', 'prompt_text_allow', 'eval_folder_allow', 'tool_screen_allow'];
+/** Keys whose change loosens nothing: the file's format number and its description. */
+const FREE_KEYS = new Set(['format', 'description']);
+/** The cap a missing or non-integer body_line_cap falls back to (the rule's own default). */
+const DEFAULT_BODY_LINE_CAP = 500;
 
 const fail = (subject, message) => ({ rule: GROWTH_RULE, subject, message, refs: [] });
 const key = (e) => `${e.rule}\u0000${e.subject}`;
 const list = (x) => (Array.isArray(x) ? x : []);
+const keyOf = (v) => (typeof v === 'string' ? v : JSON.stringify(v));
+const effectiveCap = (v) => (Number.isInteger(v) ? v : DEFAULT_BODY_LINE_CAP);
+
+/**
+ * Every key of the configuration is judged, not a list of keys: a key the guard
+ * has no rule for fails when it changes at all, so a setting added to the rules
+ * later cannot be loosened through a gap here. egress_declared has its own
+ * file-and-host comparison (above); the rest are judged by shape:
+ *   - body_line_cap: a higher effective cap fails (a missing or non-integer value is the default, 500);
+ *   - a list: a value the base list lacks fails (removing one tightens, so passes);
+ *   - a string (canonical_untrusted_content) or any other value: any change fails, blanking included,
+ *     because a changed path or an emptied one switches the rule it feeds off or points it elsewhere.
+ * format and description are free.
+ */
+export function configLoosening(headConfig, baseConfig) {
+  const out = [];
+  const keys = new Set([...Object.keys(headConfig ?? {}), ...Object.keys(baseConfig ?? {})]);
+  for (const name of keys) {
+    if (FREE_KEYS.has(name) || name === 'egress_declared') continue;
+    const was = baseConfig?.[name];
+    const now = headConfig?.[name];
+    if (name === 'body_line_cap') {
+      if (effectiveCap(now) > effectiveCap(was)) out.push(fail('declared-changed:body_line_cap', `body_line_cap goes from ${effectiveCap(was)} to ${effectiveCap(now)}; a longer SKILL.md body is an owner decision, made in a change of its own`));
+      continue;
+    }
+    if (Array.isArray(was) || Array.isArray(now)) {
+      const had = new Set(list(was).map(keyOf));
+      for (const v of list(now)) if (!had.has(keyOf(v))) out.push(fail(`declared-added:${name}:${keyOf(v)}`, `${name} gains ${keyOf(v)}; a declaration is an owner decision, made in a change of its own`));
+      continue;
+    }
+    if (JSON.stringify(was ?? null) !== JSON.stringify(now ?? null))
+      out.push(fail(`declared-changed:${name}`, `${name} changes from ${JSON.stringify(was ?? null)} to ${JSON.stringify(now ?? null)}; the guard cannot tell that a change here is no looser, so it is an owner decision, made in a change of its own`));
+  }
+  return out;
+}
 
 /** A subject such as egress:item:rel@sha8 or path:item:file:target@sha8: { rel, sha } (rel is the first path segment). */
 export function parseSubject(subject) {
@@ -73,12 +115,7 @@ export function hygieneGrowthFailures({ headBaseline = [], baseBaseline = null, 
         }
       }
     }
-    for (const name of DECLARED_LISTS) {
-      const had = list(baseConfig[name]);
-      const keyOf = (v) => (typeof v === 'string' ? v : JSON.stringify(v));
-      const hadKeys = new Set([...had].map(keyOf));
-      for (const v of list(headConfig[name])) if (!hadKeys.has(keyOf(v))) out.push(fail(`declared-added:${name}:${keyOf(v)}`, `${name} gains ${keyOf(v)}; a declaration is an owner decision, made in a change of its own`));
-    }
+    out.push(...configLoosening(headConfig, baseConfig));
   }
   return out;
 }

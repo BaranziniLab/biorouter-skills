@@ -138,6 +138,23 @@
           "example.invalid"
         ]
       }
+    },
+    {
+      "id": "clinical-databases",
+      "files": {
+        "pharmacogenomics/examples/clinpgx_query.py": [
+          "api.clinpgx.org"
+        ]
+      }
+    },
+    {
+      "id": "research-integrity-forensics",
+      "files": {
+        "scripts/fetch_open_materials.py": [
+          "arxiv.org",
+          "doi.org"
+        ]
+      }
     }
   ],
   "env_read_declared": [],

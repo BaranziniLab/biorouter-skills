@@ -10,7 +10,16 @@
     "WP-18b",
     "WP-19"
   ],
-  "baseline_violations": [],
+  "baseline_violations": [
+    {
+      "rule": "G1",
+      "subject": "owner:evaluation.biomedical-llm-agents",
+      "wp": "W19-G1-OWNER",
+      "cross_kind": true,
+      "since": "2026-12-03",
+      "note": "skill:biomedical-ai-evaluation claims the required job evaluation.biomedical-llm-agents, and the app catalog's jobs.json still lists that job with owner null. The app marketplace sync after the 1.94.8 freeze sets the owner to biomedical-ai-evaluation; the bump of the APP_CATALOG_SHA pin in .github/workflows/catalog.yml to that commit then makes this entry stale, which fails the check until the entry is removed in the same change."
+    }
+  ],
   "items": [
     {
       "id": "scientific-research",
