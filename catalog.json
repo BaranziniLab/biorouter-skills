@@ -2055,7 +2055,7 @@
       "kind": "skill",
       "category": "core",
       "path": "claim-evidence-integrity",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "aliases": [
         "citation-temporal-integrity",
@@ -2744,7 +2744,7 @@
       "release": {
         "tag": "skill-claim-evidence-integrity",
         "asset": "claim-evidence-integrity.zip",
-        "sha256": "f8aa6182c8a3f455693e5ab5f523dbbdda4e7ebe00b0a753ea1c46bb425833b1"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -2781,6 +2781,11 @@
           "version": "1.3.0",
           "date": "2026-12-02",
           "note": "Adds a pre-check that traces numbers to raw outputs with key binding and root confinement, guides on evaluation types, claim strength and caption fidelity, a Figures block, graded support checkers and a document audit judge tested on planted defects, with a routing table in SKILL.md"
+        },
+        {
+          "version": "1.3.1",
+          "date": "2026-12-02",
+          "note": "Clarifies that the cohort data and table-generation script in the Figures example belong to the project."
         }
       ],
       "contributors": [
@@ -3032,7 +3037,7 @@
       "kind": "skill",
       "category": "core",
       "path": "scientific-artifacts",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "aliases": [
         "scientific-visual-communication",
@@ -4754,7 +4759,7 @@
       "release": {
         "tag": "skill-scientific-artifacts",
         "asset": "scientific-artifacts.zip",
-        "sha256": "c2fed21f45a461aad86c821e8690bd703499fd1402e59fe03e91363e95750093"
+        "sha256": null
       },
       "components": null,
       "history": [
@@ -4786,6 +4791,11 @@
           "version": "1.3.0",
           "date": "2026-12-01",
           "note": "adds a schematic specification guide with four compiled TikZ skeletons, editable Draw.io reconstruction from a diagram image, a standalone offline data report built from validated JSON, and notes on planning a paper's figures and on keeping a conversion from changing content"
+        },
+        {
+          "version": "1.3.1",
+          "date": "2026-12-02",
+          "note": "Links the guide to bundled scripts and a slide reference at their actual component paths."
         }
       ],
       "contributors": [

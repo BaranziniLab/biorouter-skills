@@ -4,7 +4,7 @@ description: "Check that a manuscript, report, grant, slide deck, analysis summa
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   origin: "adapted"
   upstream: "Aperivue/medsci-skills/skills/verify-refs@7e9d133dd0216c29b0e030729e3719c3db5e0973"
   credit: "Adapted from medsci-skills by Aperivue (MIT) and 9 more."
