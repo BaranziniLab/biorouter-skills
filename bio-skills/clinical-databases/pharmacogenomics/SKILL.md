@@ -140,7 +140,7 @@ Twesigomwe 2020 *npj Genom Med*: inter-tool discordance 10-18% on CYP2D6; nearly
 
 ## HLA-Drug Associations: Mechanistically Distinct from CYP
 
-HLA associations are **idiosyncratic immune reactions**, not dose-response phenomena. Effect sizes (OR 50-1000+) far exceed any CYP polymorphism. Testing rationale is **screen-and-avoid**, not dose-adjust.
+HLA associations are **idiosyncratic immune reactions**, not dose-response phenomena. Effect sizes (OR 50-1000+) far exceed any CYP polymorphism. The published rationale for testing is carrier status, not a dose-response relationship.
 
 | Allele | Drug | Reaction | Population | Landmark |
 |--------|------|----------|------------|----------|
@@ -175,7 +175,7 @@ Gene AS = the sum of the two alleles' activities, where each allele takes the lo
 
 c.85T>C (DPYD\*9A) is NOT in the CPIC actionable set despite frequent commercial reporting; evidence does not support clinical decrement.
 
-EU universal pre-treatment testing standard since Henricks 2018 *Lancet Oncol* (genotype-guided dosing lowered severe fluoropyrimidine toxicity in DPYD variant carriers, e.g. DPYD*2A grade >=3 toxicity RR 2.87 -> 1.31) and EMA 2020 endorsement. US lags; ASCO/NCCN moved 2022-2024.
+EU universal pre-treatment testing standard since Henricks 2018 *Lancet Oncol* (a published trial result, not a recommendation: in that study genotype-guided dosing lowered severe fluoropyrimidine toxicity in DPYD variant carriers, e.g. DPYD*2A grade >=3 toxicity RR 2.87 -> 1.31) and EMA 2020 endorsement. US lags; ASCO/NCCN moved 2022-2024.
 
 ### TPMT + NUDT15 (Thiopurines); 2025 Update
 
@@ -208,16 +208,16 @@ NUDT15 *3 is the **dominant thiopurine determinant in East Asians**; TPMT-alone 
 
 - **EU-PACT 2013** *NEJM*: PGx dosing positive (European).
 - **COAG 2013** *NEJM*: PGx dosing negative; worse in African Americans because algorithm omitted CYP2C9 \*5, \*6, \*8, \*11 alleles common in African ancestry. **Paradigmatic ancestry-algorithm failure** (Daneshjou 2014 *Blood*).
-- IWPC algorithm explains 47-55% of dose variance.
+- IWPC algorithm explains 47-55% of dose variance (a published model fit, not a recommendation).
 
 ### SLCO1B1 + Simvastatin
 
-- rs4149056 (c.521T>C, p.V174A); OR 4.5 per C allele for myopathy on 80 mg simvastatin (SEARCH 2008 *NEJM*).
+- rs4149056 (c.521T>C, p.V174A); OR 4.5 per C allele for myopathy at the 80 mg simvastatin dose of SEARCH 2008 *NEJM* (a study condition, not a recommendation).
 - 2022 CPIC update broadened to all statins with SLCO1B1 substrate behavior.
 
 ### Other Actionable
 
-- **CYP2B6 *6** (c.516G>T + c.785A>G): slow-metabolizer genotypes (including *6/*6) were linked to higher efavirenz exposure in the ENCORE1 trial, which compared a reduced-dose arm with the standard arm in treatment-naive HIV patients. Report it as a trial finding and cite the current CPIC guideline; do not state a dose.
+- **CYP2B6 *6** (c.516G>T + c.785A>G): slow-metabolizer genotypes (including *6/*6) were linked to higher efavirenz exposure in the ENCORE1 trial, which compared a reduced-dose arm with the standard arm in treatment-naive HIV patients (a trial design, not a recommendation). Report it as a trial finding and cite the current CPIC guideline; do not state a dose.
 - **CYP3A5 *3** (rs776746): non-expressers (\*3, \*6, \*7) are the *common* state in non-AFR; expressers have lower tacrolimus exposure at the same dose in published cohorts; the current CPIC guideline, not this skill, gives any dosing advice.
 - **G6PD** (CPIC 2022 Gammal 2023): X-linked; female heterozygotes have mosaic activity that single-timepoint assay misclassifies.
 
@@ -508,7 +508,7 @@ def cpic_guideline(gene_symbol):
 **1. *4xN -> "Ultrarapid Metabolizer"**
 - Trigger: Pipeline reports CYP2D6 \*4xN as UM.
 - Mechanism: \*4 has activity 0; \*4 x N = still 0. Only functional alleles (\*1, \*2, \*35) become UM when amplified.
-- Symptom: Patient labeled as needing dose reduction when they should be PM/IM.
+- Symptom: A sample is grouped as Ultrarapid when its correct CPIC group is Poor or Intermediate Metabolizer.
 - Fix: Look up per-allele activity BEFORE multiplying by N; \*4xN = 0; AS depends entirely on the other allele.
 
 **2. Calling CYP2D6 from short-read without SV-aware tool**
@@ -616,7 +616,7 @@ def cpic_guideline(gene_symbol):
 | East-Asian patient labeled CYP2D6 NM | *10 still at activity 0.5 | Update activity table to Caudle 2020 (*10 = 0.25) |
 | African patient suffers warfarin bleeding despite "wildtype" CYP2C9 | Panel omits *5/*6/*8/*11 (AFR-common) | Use an ancestry-aware panel; any dosing question goes to the clinician and the current guideline |
 | Severe thiopurine toxicity in TPMT-wildtype EAS patient | NUDT15 not tested | Always pair TPMT + NUDT15 |
-| Patient with CYP2C19 *2/*2 and clopidogrel failure | Expected for a poor-metabolizer genotype in a cohort review | Cite what CPIC says about alternative P2Y12 agents; the choice is a clinician's |
+| A sample with CYP2C19 *2/*2 and a reported clopidogrel failure | Expected for a poor-metabolizer genotype in a cohort review | Cite the evidence the current CPIC guideline reports for the poor-metabolizer phenotype group (its version and section), and draw no conclusion for any one person |
 | DPYD AS reported as 0 for one heterozygous no-function variant | One allele scored; the reference allele dropped | Score both alleles (AS 1.0 for a het \*2A) and keep phase |
 | Phenotype "Normal" for an allele nobody scored | Missing allele defaulted to normal function | Fail closed: unknown allele is Indeterminate |
 | HLA-B*57:01 false positive | 2-field B*57 result misinterpreted | Re-type at 4-field |

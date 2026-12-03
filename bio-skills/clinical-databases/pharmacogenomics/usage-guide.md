@@ -44,7 +44,7 @@ Tell the agent what to do:
 
 > "Run PharmCAT on my cohort VCF. For samples with CYP2D6 suspected SVs (CN!=2 in BAM coverage), run Cyrius and merge outside calls. Generate per-sample CPIC report."
 
-> "Apply Swen 2023 PREPARE-style 12-gene panel to this cohort; flag patients with actionable interactions for their prescribed drugs."
+> "Apply Swen 2023 PREPARE-style 12-gene panel to this cohort; count the samples in each CPIC category for each drug-gene pair, as cohort totals with no per-person flag."
 
 ### CYP2D6-Specific
 
@@ -68,9 +68,9 @@ Tell the agent what to do:
 
 ### HLA Screening
 
-> "Pre-prescription HLA-B*57:01 screen for abacavir; require 4-field. Distinguish *57:01 (risk) from *57:02 / *57:03 (no risk)."
+> "Count HLA-B*57:01 carriers in this research cohort (abacavir hypersensitivity association); require 4-field. Distinguish *57:01 (risk) from *57:02 / *57:03 (no risk)."
 
-> "Screen this Han Chinese patient for B*15:02 (carbamazepine SJS), B*58:01 (allopurinol), B*13:01 (dapsone) before any prescribing."
+> "Count the carriers of B*15:02 (carbamazepine SJS), B*58:01 (allopurinol) and B*13:01 (dapsone) in this Han Chinese research cohort, as a carrier count and frequency per allele with no per-person result."
 
 > "Impute HLA from SNP-array genotypes using HIBAG with the ancestry-matched reference panel."
 

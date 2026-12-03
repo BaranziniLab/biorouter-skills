@@ -414,7 +414,7 @@ Cite: Gongbo Zhang, Hao Li, Yu Wang, Mujie Lin, Liuzhenghao Lv, Yicheng Mao, Yim
 
 clinical-databases, population-genetics include material from ClawBio/ClawBio (skills/pharmgx-reporter/SKILL.md, skills/pharmgx-reporter/pharmgx_reporter.py, clawbio/common/parsers.py, skills/prs-applicability-gate, skills/prs-abstain, skills/snp-phewas, skills/dnasp, commit aff1e26a51effc10286394f7e514ab392eb44ccc),
 Copyright (c) 2026 Manuel Corpas, licensed under MIT.
-Credited to Manuel Corpas, Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026, Manuel Corpas; Aviv Madar and Manuel Corpas; David De Lorenzo; Julio Rozas and the DnaSP 6 authors, with Jay Moore, Cameron Lloyd, Albert Ferrer-Mata, Juan Carlos Sánchez-DelBarrio, Sara Guirao-Rico, Pablo Librado, Sebastián Ramos-Onsins, Alejandro Sánchez-Gracia.
+Credited to ClawBio contributors, Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026, Manuel Corpas; Aviv Madar and Manuel Corpas; David De Lorenzo; Julio Rozas and the DnaSP 6 authors, with Jay Moore, Cameron Lloyd, abotescu20-maker, zhihaovme50, Albert Ferrer-Mata, Juan Carlos Sánchez-DelBarrio, Sara Guirao-Rico, Pablo Librado, Sebastián Ramos-Onsins, Alejandro Sánchez-Gracia.
 
 differential-expression, expression-matrix include material from Liu-Hy/GenoMAS (tools/preprocess.py, prompts/action_units/base, commit 2d934e122f66c1160207300da155655b4fcaeeee),
 Copyright (c) 2025 Haoyang Liu, Yijiang Li, Haohan Wang, licensed under MIT.
