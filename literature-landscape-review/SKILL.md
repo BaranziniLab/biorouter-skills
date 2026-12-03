@@ -4,7 +4,7 @@ description: Search the scholarly and biomedical literature, write a narrative l
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from ARIS (novelty-check) by wanshuiyin (MIT) and 4 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
@@ -34,7 +34,7 @@ Supporting references: [source routes and failure traps](references/source-route
 5. **Every reference is verified before it is cited.** Run the list through `claim-evidence-integrity`'s verifier (`scripts/verify_refs.py`; its `references/reference-verifier.md` gives the modes and the wording) with the person's approval to send public identifiers. `RETRACTED`, `CORRECTED` and `EXPRESSION_OF_CONCERN` rows are reported beside the citation. A reference the verifier cannot confirm is listed as unverified, not cited as fact. When `claim-evidence-integrity` is not installed, say so, check each DOI or PMID resolves to the title you hold, and label the list "resolved by hand, not verified".
 6. **Nothing from memory.** A paper, number or quotation not retrieved in this run does not appear. Say "not located within the documented search" and name the queries, sources and dates; never "no one has done this".
 7. **Legal full text only.** Use open versions: PubMed Central and Europe PMC open access, the publisher's open copy, an author or institutional repository found through Unpaywall or OpenAlex locations, and preprint servers. Record the version and licence. Never use a shadow library or a way around a paywall; a closed paper is read through its abstract, or the person is asked for the PDF.
-8. **Keep the paper trail.** Every query goes in the search log and every record in the dedup ledger, rejects included (`scripts/lit_ledger.py`). The log and ledger sit in the project folder beside the report. A reader must be able to rerun the search.
+8. **Keep the paper trail.** Every query goes in the search log and every record in the dedup ledger, rejects included (`scripts/lit_ledger.py`). The log and ledger sit in the project folder beside the report. A reader must be able to rerun the search. When `new` prints a stderr line that starts "withheld as a title-only match", a paper was left out of the output because its title equals a ledger record that has no DOI or PMID: run `matches` before writing a digest and decide each withheld paper explicitly (see [references/monitor.md](references/monitor.md)).
 9. **Be honest about coverage.** Preprints are marked as such, with a check for the published version. Abstract-only reading is stated. Counts of papers are not counts of independent studies.
 10. **Do not write the person's conclusion.** The skill reports what the literature shows and where it is thin. Clinical, dosing or regulatory advice is out of scope: point to the guideline issuer through `clinical-decision-support-review`.
 
