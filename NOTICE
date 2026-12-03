@@ -401,7 +401,7 @@ frontend-design includes material from Leonxlnx/taste-skill (skills/taste-skill/
 Copyright (c) 2026 Leonxlnx, licensed under MIT.
 Credited to Leonxlnx, with Leon Lin.
 
-chemoinformatics, structural-biology, protein-design include material from PharMolix/OpenBioMed (4 folders across the items named here, commit 5ddc32de1849b3e8c41dd69c71761afc27899480),
+chemoinformatics, single-cell, structural-biology, protein-design include material from PharMolix/OpenBioMed (5 folders across the items named here, commit 5ddc32de1849b3e8c41dd69c71761afc27899480),
 Copyright (c) 2023 Pharmolix, licensed under MIT.
 Credited to Pharmolix, and the account icycookies (account name only; no personal name is published) and Pharmolix, with Yizhen Luo, Kai Yang, Siqi Fan, Massimo Hong, Suyuan Zhao, Xinrui Chen, Zikun Nie, Wen Luo, Ailin Xie, Xing Yi Liu, Jiahuan Zhang, Yushuai Wu, Zaiqing Nie.
 Cite: Luo Y, Yang K, Fan S, Hong M, Zhao S, Chen X, Nie Z, Luo W, Xie A, Liu XY, Zhang J, Wu Y, Nie Z. Code of OpenBioMed. 2023. https://github.com/Pharmolix/OpenBioMed
@@ -680,6 +680,10 @@ research-integrity-forensics includes material from Boom5426/Nature-Paper-Skills
 Copyright (c) 2026 Boom5426, licensed under Apache-2.0.
 Credited to Boom5426; the vendored stats-reporting-audit skill comes from the nature-statistics skill of nature-skills by Yuan Yizhe (Yuan1z0825), with Xin rui, sketch.
 Its NOTICE file is reproduced in the notice file of each item named here.
+
+biomedical-ai-evaluation includes material from anthropics/skills (skills/claude-api/shared/evals/build-eval.md, skills/claude-api/shared/evals/eval-audit.md, skills/claude-api/shared/evals/report/runner-scaffold.mjs, commit e4bb5d960d87126ff3b3a8af1a104b7db67560ba),
+Copyright 2026 Anthropic, PBC. Licensed under Apache-2.0. Each skill folder carries its own Apache-2.0 licence file; this one is skills/claude-api/LICENSE.txt, and the repository has no root licence file.
+Credited to Anthropic, PBC, with Lance Martin.
 
 Other credited work
 ===================
