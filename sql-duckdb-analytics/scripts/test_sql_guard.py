@@ -204,5 +204,37 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(self.judge("SELECT 'a\tb'"), "SELECT")
 
 
+    def test_json_serialized_sql_is_refused(self):
+        # DuckDB runs SQL held in a string through these, so the path check above
+        # would never see the inner reader.
+        inner = "select a from read_csv(''/etc/passwd'')"
+        self.refused(f"SELECT * FROM json_execute_serialized_sql(json_serialize_sql('{inner}'))", fragment="JSON_EXECUTE_SERIALIZED_SQL")
+        self.refused("SELECT * FROM json_execute_serialized_sql('{}')", fragment="JSON_EXECUTE_SERIALIZED_SQL")
+        self.refused("SELECT * FROM json_deserialize_sql('{}')", fragment="JSON_DESERIALIZE_SQL")
+        self.refused('SELECT * FROM "json_execute_serialized_sql"(\'{}\')', fragment="JSON_EXECUTE_SERIALIZED_SQL")
+
+    def test_metadata_table_functions_are_refused(self):
+        self.refused("SELECT * FROM duckdb_secrets()", fragment="DUCKDB_SECRETS")
+        self.refused("SELECT * FROM duckdb_settings()", fragment="DUCKDB_SETTINGS")
+        self.refused("SELECT * FROM pragma_table_info('t')", fragment="PRAGMA_TABLE_INFO")
+        self.refused('SELECT * FROM "duckdb_extensions"()', fragment="DUCKDB_EXTENSIONS")
+
+    def test_table_functions_outside_the_allowlist_are_refused(self):
+        self.refused("SELECT * FROM some_unknown_function(1)", fragment="not on the allowed list")
+        self.refused("SELECT * FROM t JOIN some_unknown_function(1) ON true", fragment="not on the allowed list")
+        self.refused("SELECT * FROM (some_unknown_function(1))", fragment="not on the allowed list")
+        self.refused("SELECT * FROM t, some_unknown_function(1)", fragment="not on the allowed list")
+        self.refused("SELECT * FROM t WHERE x IN (SELECT y FROM t2, some_unknown_function(1))", fragment="not on the allowed list")
+
+    def test_allowlisted_table_functions_still_pass(self):
+        self.assertEqual(self.judge("SELECT * FROM range(3)"), "SELECT")
+        self.assertEqual(self.judge("SELECT * FROM generate_series(1, 3)"), "SELECT")
+        self.assertEqual(self.judge("SELECT * FROM unnest([1, 2])"), "SELECT")
+        self.assertEqual(self.judge("SELECT count(*) FROM range(3) AS r(x)"), "SELECT")
+        self.assertEqual(self.judge("SELECT * FROM t, range(3) AS r(x)"), "SELECT")
+        self.assertEqual(self.judge("SELECT f(a, b), abs(c) FROM range(3) AS r(x)"), "SELECT")
+        self.assertEqual(self.judge("SELECT * FROM range(3) AS r(x) WHERE x IN (1, abs(2))"), "SELECT")
+
+
 if __name__ == "__main__":
     unittest.main()

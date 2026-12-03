@@ -38,15 +38,25 @@ READ_FIRST = {"SELECT", "WITH", "FROM", "VALUES", "DESCRIBE", "SUMMARIZE", "SHOW
 
 # Words that change state, load code, run other statements or reach outside.
 # QUERY and QUERY_TABLE run a string as SQL, which would hide a statement
-# from this check.
+# from this check. JSON_EXECUTE_SERIALIZED_SQL and JSON_DESERIALIZE_SQL do the
+# same with serialized SQL, so a reader inside that text would never be seen.
 BANNED = {
     "ATTACH", "DETACH", "COPY", "EXPORT", "IMPORT", "INSTALL", "LOAD", "FORCE",
     "SET", "RESET", "PRAGMA", "CALL", "CREATE", "DROP", "ALTER", "INSERT",
     "UPDATE", "DELETE", "MERGE", "TRUNCATE", "USE", "VACUUM", "CHECKPOINT",
     "EXECUTE", "PREPARE", "DEALLOCATE", "BEGIN", "COMMIT", "ROLLBACK", "ABORT",
     "GRANT", "REVOKE", "COMMENT", "UPSERT", "REPLACE_INTO", "QUERY",
-    "QUERY_TABLE", "GETENV", "SYSTEM", "SHELL", "HTTPFS",
+    "QUERY_TABLE", "JSON_EXECUTE_SERIALIZED_SQL", "JSON_DESERIALIZE_SQL",
+    "GETENV", "SYSTEM", "SHELL", "HTTPFS",
 }
+
+# Catalog and settings table functions. They expose secrets, settings and
+# metadata that a read has no reason to name, so any name with these prefixes is refused.
+BANNED_PREFIXES = ("DUCKDB_", "PRAGMA_")
+
+# The only functions a FROM or JOIN may call without a file path. Anything else
+# is a table function this list has not vetted, so it is refused (fail closed).
+TABLE_FUNCTIONS_ALLOWED = {"RANGE", "GENERATE_SERIES", "UNNEST"}
 
 # A function that opens a file takes its path from the query text. The guard can
 # only judge a path it can read, so these must be given a quoted path (or a
@@ -389,6 +399,52 @@ def check_words(tokens):
     for kind, value, line in tokens:
         if kind == "word" and value in BANNED:
             raise Refused(f"the word {value} is not allowed in a read-only query (quote it if it is a column name)", line)
+        if kind == "word" and value.startswith(BANNED_PREFIXES):
+            raise Refused(f"the function {value} is not allowed in a read-only query", line)
+
+
+CLAUSE_WORDS = {"SELECT", "FROM", "WHERE", "JOIN", "ON", "GROUP", "ORDER", "HAVING",
+                "LIMIT", "WINDOW", "QUALIFY", "UNION", "EXCEPT", "INTERSECT", "VALUES",
+                "USING", "WITH"}
+
+
+def from_list_positions(tokens):
+    """Indexes of tokens that begin a table source: the one after FROM or JOIN, or the
+    one after a comma that sits in the same FROM clause (not inside a call's parentheses)."""
+    starts = set()
+    stack = [None]  # per paren depth: the last clause word seen at that depth
+    for idx, (kind, value, _line) in enumerate(tokens):
+        if kind == "punct" and value == "(":
+            stack.append(None)
+        elif kind == "punct" and value == ")":
+            if len(stack) > 1:
+                stack.pop()
+        elif kind == "word" and value in CLAUSE_WORDS:
+            stack[-1] = value
+        elif kind == "punct" and value == "," and stack[-1] in ("FROM", "JOIN"):
+            starts.add(idx + 1)
+        if kind == "word" and value in ("FROM", "JOIN"):
+            starts.add(idx + 1)
+    return starts
+
+
+def check_table_functions(tokens):
+    """Refuse a function called as a table source (after FROM, JOIN, or a comma in a FROM
+    list) unless it is a file reader (judged by check_readers) or on TABLE_FUNCTIONS_ALLOWED.
+    A denylist alone cannot name every table function a DuckDB version ships, so this one
+    is an allowlist."""
+    sources = from_list_positions(tokens)
+    for idx, (kind, value, line) in enumerate(tokens):
+        if kind not in ("word", "quoted"):
+            continue
+        if idx + 1 >= len(tokens) or tokens[idx + 1][:2] != ("punct", "("):
+            continue
+        if idx not in sources and not in_from_position(tokens, idx):
+            continue
+        name = value.upper()
+        if is_reader(name) or name in TABLE_FUNCTIONS_ALLOWED:
+            continue
+        raise Refused(f"the table function {name} is not on the allowed list", line)
 
 
 def check_read(tokens, allow_dirs, cwd):
@@ -397,6 +453,7 @@ def check_read(tokens, allow_dirs, cwd):
         raise Refused("a read-only statement starts with SELECT, WITH, FROM, VALUES, DESCRIBE, SUMMARIZE, SHOW or EXPLAIN", first[2])
     check_words(tokens)
     check_readers(tokens, allow_dirs, cwd)
+    check_table_functions(tokens)
     check_strings(tokens, allow_dirs, cwd)
     return first[1]
 
