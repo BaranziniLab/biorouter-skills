@@ -4,7 +4,7 @@ description: "Use when writing or organizing tests for scientific Python code, o
 license: Apache-2.0 AND BSD-3-Clause AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   origin: "third-party"
   upstream: "uw-ssec/savvy/plugins/scientific-python-development/skills/python-testing@e1084bba4ef18cfe9ce16a459e69df1ebe5018b0"
   credit: "From savvy by UW-SSEC, University of Washington (BSD-3-Clause) and 1 more, packaged for Biorouter by the Baranzini Lab."

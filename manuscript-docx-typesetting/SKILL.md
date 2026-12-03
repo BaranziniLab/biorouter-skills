@@ -4,7 +4,7 @@ description: "Typeset a scientific manuscript as a Word (.docx) file in a journa
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from officecli-academic-paper by OfficeCLI (Apache-2.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
@@ -21,7 +21,7 @@ This skill turns finished manuscript content into a correctly laid-out `.docx`. 
 - Drafting, structure, reporting guidelines and declarations: `scientific-manuscript-writing`. Every declaration printed here (funding, conflicts, ethics, data availability, author contributions, AI use) comes from its records.
 - Choosing the journal and reading its policy: `research-evaluation-venues`.
 - Building and formatting the reference records themselves (Zotero, BibTeX, RIS, CSL-JSON) and citation style correctness: `citation-library-management`. Every reference printed here comes from one of its verified records.
-- Checking that claims have evidence and cited works are real and in date: `claim-evidence-integrity`, `citation-temporal-integrity`. Run them before delivery.
+- Checking that claims have evidence and cited works are real and in date: run `claim-evidence-integrity` before delivery.
 - Other deliverables (slides, posters, workbooks, PDFs): `scientific-artifacts`. This skill is the Word manuscript step it can call for.
 - Patient or participant data in a case report, table or image: follow `phi-deidentification` first. A chat holding such material stays on private models.
 
