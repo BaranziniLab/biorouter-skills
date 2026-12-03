@@ -47460,7 +47460,7 @@
       "release": {
         "tag": "skill-julia-development",
         "asset": "julia-development.zip",
-        "sha256": null
+        "sha256": "986fab2d38f568e9c3afbf01ce95ec1cd4d38ee458b8f89674ef4b4b61faeacc"
       },
       "id": "julia-development",
       "display_name": "Julia Development",
@@ -49508,7 +49508,7 @@
       "release": {
         "tag": "skill-r-package-development",
         "asset": "r-package-development.zip",
-        "sha256": null
+        "sha256": "44f4339b01d4c7cdec983f1b812d94b9da7b37bf7ceb22546f474528c2d6cbc1"
       },
       "id": "r-package-development",
       "display_name": "R Package Development",
@@ -52619,7 +52619,7 @@
       "release": {
         "tag": "skill-scientific-python-development",
         "asset": "scientific-python-development.zip",
-        "sha256": null
+        "sha256": "f48a732a4651d3e44bb249bc92e577be60863dc27632535d76fd678c6a1936a0"
       },
       "id": "scientific-python-development",
       "display_name": "Scientific Python Development",
