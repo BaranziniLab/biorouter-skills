@@ -57,7 +57,7 @@ All are Python 3 standard library only, tested on invented data (`tests/test_scr
 | Script | Use |
 |---|---|
 | `scripts/id_gate.py KIND VALUE` | Gate a DOI, PMID, PMCID, arXiv id, NCT number, OpenAlex id or URL before a shell call |
-| `scripts/lit_ledger.py` | Dedup ledger (DOI, then PMID, then title similarity of 0.85), search log, and `new` to filter a batch against history |
+| `scripts/lit_ledger.py` | Dedup ledger (DOI, then PMID, then exact normalised title, with title-only matches listed for review (`matches`)), search log, and `new` to filter a batch against history |
 | `scripts/write_bibtex.py` | Write a `.bib` from verified records; refuses `@preamble`, `@string`, `@comment`, any TeX control word outside a short allowlist of text macros (accents, letter forms, Greek letters, font styles), and unknown fields |
 | `scripts/check_bibliography_recency.py` | Check a `.bib` against a recency profile and the person's window |
 

@@ -9,13 +9,16 @@ Commands:
   add LEDGER           read one JSON record on stdin; print added, duplicate or reject-kept
   summary LEDGER       counts by status
   new LEDGER           read a JSON list on stdin; print the records the ledger has not seen
+  matches LEDGER       list title-only matches that were not added, for a person to review
   log SEARCHLOG --query Q --source S --date YYYY-MM-DD --hits N [--note T]
   show-log SEARCHLOG   print the log as a table
 
 A record is {"title": ..., "year": ..., "doi": ..., "pmid": ..., "status": "kept|rejected|pending",
 "reason": ..., "source": ...}. Duplicates are found in this order: DOI, PMID, then a
-normalised title that is exactly equal. Title matches are reported so a person can look at
-them, and two records more than one year apart are never treated as the same paper by title
+normalised title that is exactly equal. Title matches are reported and also appended to
+LEDGER.title-matches (list them with `matches`) so a person can look at them. A title match
+is skipped when both records carry a DOI, or both a PMID, and the values differ. A year
+that is not a plain number counts as unknown. Two records more than one year apart are never treated as the same paper by title
 alone. The order is DOI, PMID, then exact normalised title; fuzzy title similarity is not a
 deduplication key because related papers can have near-identical titles. Standard library
 only. This file is written for Biorouter.
@@ -56,6 +59,25 @@ def load(path: Path) -> list[dict]:
     return out
 
 
+def year_of(rec: dict) -> int | None:
+    """The year as an int, or None when absent or not a plain number ('n.d.', '2020a')."""
+    try:
+        return int(str(rec.get("year")).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def matches_path(ledger: Path) -> Path:
+    return ledger.with_name(ledger.name + ".title-matches")
+
+
+def record_title_match(ledger: Path, rec: dict, old: dict) -> None:
+    """A title-only match is dropped from the ledger but kept here for a person to review."""
+    entry = {"record": rec, "matched_title": old.get("title"), "matched_status": old.get("status")}
+    with matches_path(ledger).open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
+
+
 def find_duplicate(rec: dict, existing: list[dict]) -> tuple[dict, str] | None:
     doi = norm_doi(rec.get("doi"))
     pmid = str(rec.get("pmid") or "").strip() or None
@@ -73,8 +95,14 @@ def find_duplicate(rec: dict, existing: list[dict]) -> tuple[dict, str] | None:
         if not other:
             continue
         if title == other:
-            y1, y2 = rec.get("year"), old.get("year")
-            if y1 and y2 and abs(int(y1) - int(y2)) > 1:
+            # Distinct identifiers on both sides mean distinct papers (corrections, errata,
+            # annual updates and Part I/II titles repeat).
+            if doi and norm_doi(old.get("doi")) and norm_doi(old.get("doi")) != doi:
+                continue
+            if pmid and str(old.get("pmid") or "").strip() and str(old.get("pmid")).strip() != pmid:
+                continue
+            y1, y2 = year_of(rec), year_of(old)
+            if y1 is not None and y2 is not None and abs(y1 - y2) > 1:
                 continue
             return old, "title"
     return None
@@ -98,6 +126,8 @@ def cmd_add(args: argparse.Namespace) -> int:
     dup = find_duplicate(rec, existing)
     if dup:
         old, how = dup
+        if how == "title":
+            record_title_match(path, rec, old)
         print(f"duplicate\tmatched-by={how}\tstatus={old.get('status')}\ttitle={old.get('title')}")
         return 0
     with path.open("a", encoding="utf-8") as fh:
@@ -122,10 +152,19 @@ def cmd_new(args: argparse.Namespace) -> int:
         raise SystemExit("stdin must be a JSON list")
     fresh = []
     for rec in items:
-        if not find_duplicate(rec, existing):
+        dup = find_duplicate(rec, existing)
+        if not dup:
             fresh.append(rec)
             existing.append(rec)
+        elif dup[1] == "title":
+            record_title_match(Path(args.ledger), rec, dup[0])
     print(json.dumps(fresh, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_matches(args: argparse.Namespace) -> int:
+    for e in load(matches_path(Path(args.ledger))):
+        print(f"{e['record'].get('title')}\tmatched={e.get('matched_title')}\tstatus={e.get('matched_status')}")
     return 0
 
 
@@ -151,7 +190,7 @@ def cmd_show_log(args: argparse.Namespace) -> int:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("add", cmd_add), ("summary", cmd_summary), ("new", cmd_new)):
+    for name, fn in (("add", cmd_add), ("summary", cmd_summary), ("new", cmd_new), ("matches", cmd_matches)):
         s = sub.add_parser(name)
         s.add_argument("ledger")
         s.set_defaults(fn=fn)

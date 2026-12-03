@@ -103,6 +103,26 @@ class Ledger(unittest.TestCase):
         self.assertIn("total=4", r.stdout)
         self.assertIn("rejected=1", r.stdout)
 
+    def test_title_match_skipped_when_identifiers_differ(self):
+        self.add({"title": "Correction to: Invented genome-wide association of X", "year": 2021, "doi": "10.1/a"})
+        r = self.add({"title": "Correction to: Invented genome-wide association of X", "year": 2021, "doi": "10.1/b"})
+        self.assertEqual(r.stdout.strip(), "added")
+        self.add({"title": "Erratum for invented annual guideline", "year": 2021, "pmid": "1"})
+        r = self.add({"title": "Erratum for invented annual guideline", "year": 2021, "pmid": "2"})
+        self.assertEqual(r.stdout.strip(), "added")
+
+    def test_unparseable_year_is_unknown_and_title_match_is_reviewable(self):
+        self.add({"title": "Invented undated report on moss", "year": "n.d."})
+        r = self.add({"title": "Invented undated report on moss", "year": "2020a"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("matched-by=title", r.stdout)
+        m = run("lit_ledger.py", "matches", self.ledger)
+        self.assertIn("Invented undated report on moss", m.stdout)
+        batch = [{"title": "Invented undated report on moss", "year": "n.d."}]
+        n = run("lit_ledger.py", "new", self.ledger, stdin=json.dumps(batch))
+        self.assertEqual(n.returncode, 0, n.stderr)
+        self.assertEqual(json.loads(n.stdout), [])
+
     def test_near_matching_research_titles_remain_new(self):
         self.add({"title": "Invented effects of warming on coastal kelp growth under low light", "year": 2024})
         r = self.add({"title": "Invented effects of warming on coastal kelp growth under high light", "year": 2024})
