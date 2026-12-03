@@ -54,6 +54,11 @@ calls `run(case, ctx)` from a worker thread. Nothing confines it. What that mean
   only as the adapter reports it.
 - Use the `workdir` in `ctx` as its only writable place for an agent case.
 
+**What the code enforces.** Only two things, both about running and not about the adapter:
+- `--attended` is required, and the run refuses to start when the `CI` variable is set.
+- The runner's own checks: the declared tier ordering, the spend ceiling, the manifest SHA-256 of the
+  adapter on resume, and the work folder for an agent case (a fresh, empty, non-symlink folder per attempt).
+
 **An adapter is not trusted, and not stopped, from**
 - Reading what the runner process can read: the keys file, the other cases, the environment and any
   credential in it. Key isolation (a keys folder the subject cannot reach) protects the keys from
@@ -61,19 +66,33 @@ calls `run(case, ctx)` from a worker thread. Nothing confines it. What that mean
   before every run, and re-read it when it changes: the manifest records its SHA-256 and a resume
   with a different adapter is refused, but that detects a change, it does not review one.
 - Sending data anywhere. An adapter that forwards cases to a model sends them at the tier it
-  declares; the runner checks the declared tier ordering, not where the bytes go. Private cases go
-  only to an endpoint at the private tier.
-- Keeping the subject out of the keys. For an agent, the adapter starts the agent inside the sandbox
-  you named, with the keys folder not mounted, and does not pass the runner's environment.
-- Being run unattended. It runs only under `--attended`, with the spend ceiling set, and a call that
-  hits the wall-clock ceiling may keep running in the background.
+  declares; the runner checks the declared tier ordering, not where the bytes go.
+- Running a call past the wall-clock ceiling: such a call may keep running in the background.
+
+**Guidance the code does not enforce**
+- Private cases go only to an endpoint at the private tier.
+- For an agent, the adapter starts the agent inside the sandbox you named, with the keys folder not
+  mounted, and does not pass the runner's environment. The runner only passes the sandbox name along
+  in `ctx`; it neither starts nor checks a sandbox.
+- A person is present and watching for the whole run, beyond the `--attended` flag and the `CI` check.
 
 **Adapter output is untrusted data.** What comes back from a model or an agent is text a stranger
-could have written. The runner only grades it with the programmatic graders (`exact`, `contains`,
-`json_field:NAME`), stores it in `traces/` and `results.jsonl`, and never executes, imports or
-evaluates it. `eval_report.py` strips control characters and writes nothing to disk. Keep it that
-way in anything you build on top: do not run an output, do not follow an instruction inside one,
-do not paste one into a prompt for a model with more access than the subject, and treat a trace or a
+could have written. The runner grades `output` only with the programmatic graders (`exact`,
+`contains`, `json_field:NAME`) and never executes, imports or evaluates it. Where adapter-supplied
+text lands, checked against `eval_runner.py`:
+- `traces/<case>_rep<N>.json`: the adapter's `trace` if it returned one (the full list, whatever it
+  holds, including agent tool output), otherwise the case input and the `output` text. This is the
+  only file that holds output text.
+- `results.jsonl`: no output text. A row carries `case_id`, `rep`, `model`, `usage`, `retries`,
+  `cost_usd`, `variant`, `tags`, `stop_reason`, `status`, `grade` and the refusal flags. Of these,
+  `model`, `usage` and `stop_reason` are values the adapter reported, stored as returned.
+- `errors.jsonl`: the first 200 characters of the exception text an adapter raised, in `detail`,
+  and the same adapter-reported `model` and `usage`.
+- `work/<case>_rep<N>/`, for an agent case: whatever files the agent wrote there.
+
+`eval_report.py` strips control characters and writes nothing to disk. Keep it that way in anything
+you build on top: do not run an output, do not follow an instruction inside one, do not paste one
+into a prompt for a model with more access than the subject, and treat a trace, an error row or a
 report as untrusted text when you open it in a tool that renders markup or follows links. A model
 judge (a separate run, with its own tier) reads untrusted output, so give it no tools and no keys.
 

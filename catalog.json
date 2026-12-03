@@ -65436,14 +65436,14 @@
       "release": {
         "tag": "skill-biomedical-ai-evaluation",
         "asset": "biomedical-ai-evaluation.zip",
-        "sha256": "238662bdf14cdf533ac3442870b1018d5f7d24c0cda1ec14663f431c712b8328"
+        "sha256": null
       },
       "id": "biomedical-ai-evaluation",
       "display_name": "Biomedical AI Evaluation",
       "kind": "skill",
       "category": "core",
       "path": "biomedical-ai-evaluation",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "active",
       "job": "evaluation.biomedical-llm-agents",
       "source": {
@@ -65726,6 +65726,11 @@
           "version": "1.0.1",
           "date": "2026-12-03",
           "note": "documents the evaluation adapter trust boundary (what an adapter is trusted to do and not, and that adapter output is untrusted data) in SKILL.md and references/runner.md; no script changed"
+        },
+        {
+          "version": "1.0.2",
+          "date": "2026-12-03",
+          "note": "references/runner.md states exactly where untrusted adapter text lands (traces, errors.jsonl detail and agent work folders; results.jsonl holds no output text) and separates what the runner enforces from guidance it does not; no script changed"
         }
       ],
       "contributors": [
