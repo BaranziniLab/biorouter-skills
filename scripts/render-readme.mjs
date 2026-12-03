@@ -215,8 +215,35 @@ function subjectOf(ids, singular, plural) {
   return ids.length === 1 ? `${ids[0]} ${singular}` : `${ids.join(', ')} ${plural}`;
 }
 
+// A block names where its material sits, always by path entry and never as a
+// bare count (the #48 finding: "4 folders" names nothing). A recorded path is
+// one folder or file, or a comma-joined list of files (one string per item).
+// While the distinct files number at most WHERE_LIST_LIMIT they are listed as
+// recorded. Past that the files are grouped by
+// entry, the first two path segments of a file three or more segments deep, so
+// a long list reads "skills/integrity-auditor (13 files)"; when every file falls
+// under one such entry (a catalog root such as skills/.curated) the grouping
+// goes a segment deeper. An entry holding one file keeps that file's full path,
+// and no entry is dropped however many there are.
+const WHERE_LIST_LIMIT = 20;
+function entriesAt(files, depth) {
+  const entries = new Map();
+  for (const f of files) {
+    const seg = f.split('/');
+    const key = seg.length > depth ? seg.slice(0, depth).join('/') : f;
+    if (!entries.has(key)) entries.set(key, []);
+    entries.get(key).push(f);
+  }
+  return entries;
+}
 function whereText(paths) {
-  return paths.length > 3 ? `${paths.length} folders across the items named here` : paths.join(', ');
+  const files = [...new Set(paths.flatMap((p) => String(p).split(', ')))];
+  if (files.length <= WHERE_LIST_LIMIT) return paths.join(', ');
+  const deepest = Math.max(...files.map((f) => f.split('/').length));
+  let depth = 2;
+  let entries = entriesAt(files, depth);
+  while (entries.size === 1 && depth < deepest - 1) entries = entriesAt(files, ++depth);
+  return [...entries].map(([key, fs]) => (fs.length === 1 ? fs[0] : `${key} (${fs.length} files)`)).join(', ');
 }
 
 function pinText(u) {

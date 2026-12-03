@@ -41,6 +41,42 @@ agent inside the sandbox you named, with the work folder as its only writable pl
 folder not mounted, and read the agent's output back; never hand the agent the runner's own
 environment.
 
+## The adapter trust boundary
+
+The adapter is code you wrote or read. The runner loads it into its own process (`exec_module`) and
+calls `run(case, ctx)` from a worker thread. Nothing confines it. What that means:
+
+**An adapter is trusted to**
+- Call the system under test, over the network or by starting a process, as you intended.
+- Return `output`, `model`, `usage` and `stop_reason`, honestly. The runner has no way to check them:
+  `usage` sets the cost charged against the spend ceiling (a missing or absent `usage` is charged at
+  the per-call cap, but an understated one is believed), and `model` is compared with `--model-id`
+  only as the adapter reports it.
+- Use the `workdir` in `ctx` as its only writable place for an agent case.
+
+**An adapter is not trusted, and not stopped, from**
+- Reading what the runner process can read: the keys file, the other cases, the environment and any
+  credential in it. Key isolation (a keys folder the subject cannot reach) protects the keys from
+  the subject and its sandbox, not from an adapter that runs beside the runner. Read the adapter
+  before every run, and re-read it when it changes: the manifest records its SHA-256 and a resume
+  with a different adapter is refused, but that detects a change, it does not review one.
+- Sending data anywhere. An adapter that forwards cases to a model sends them at the tier it
+  declares; the runner checks the declared tier ordering, not where the bytes go. Private cases go
+  only to an endpoint at the private tier.
+- Keeping the subject out of the keys. For an agent, the adapter starts the agent inside the sandbox
+  you named, with the keys folder not mounted, and does not pass the runner's environment.
+- Being run unattended. It runs only under `--attended`, with the spend ceiling set, and a call that
+  hits the wall-clock ceiling may keep running in the background.
+
+**Adapter output is untrusted data.** What comes back from a model or an agent is text a stranger
+could have written. The runner only grades it with the programmatic graders (`exact`, `contains`,
+`json_field:NAME`), stores it in `traces/` and `results.jsonl`, and never executes, imports or
+evaluates it. `eval_report.py` strips control characters and writes nothing to disk. Keep it that
+way in anything you build on top: do not run an output, do not follow an instruction inside one,
+do not paste one into a prompt for a model with more access than the subject, and treat a trace or a
+report as untrusted text when you open it in a tool that renders markup or follows links. A model
+judge (a separate run, with its own tier) reads untrusted output, so give it no tools and no keys.
+
 ## Behavior
 
 - Rows are written as each case finishes (a crash costs only the case in flight) and resume skips
