@@ -4,14 +4,15 @@ description: "Use when about to claim a result, effect, significance, or that an
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "adapted"
   upstream: "K-Dense-AI/science-superpowers/skills/verifying-results-before-claiming@0374bdf82c2372bdf1667e3c762146c3a29215f5"
-  credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT) and 1 more."
+  credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT) and 2 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/science-superpowers (skills/verifying-results-before-claiming, commit 0374bdf82c23), MIT. Changes: dispatcher and subagent-orchestration skills dropped; references to them and Claude Code tool names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
+<!-- 1.1.1: the provenance-label rule in the claim verdict follows ai4s-research/ai4s-skills (skills/paper-writer/references/06-experiment-provenance.md, commit 2519e8d11fd4), MIT, in Biorouter's words; see reporting-and-archiving-findings/results-record.md. -->
 <!-- 1.1.0 additions: the claim verdict and the negative-result postmortem are adapted from wanshuiyin/Auto-claude-code-research-in-sleep (skills/result-to-claim, commit da5ccc2a6bdf), MIT; the own-every-number audit is original wording, with the idea from scunning1975/MixtapeTools (no licence, nothing copied). See LICENSE-UPSTREAM and PROVENANCE.md. -->
 
 # Verifying Results Before Claiming
@@ -76,6 +77,8 @@ After the fresh run, give each claim one verdict, written down with the number t
 | **partly supported** | The output supports a narrower claim, or the claim holds in one setting only | Rewrite the claim to what holds; list the gap as a limitation or a follow-up analysis; re-verify the rewritten claim fresh |
 | **not supported** | The output contradicts the claim or cannot distinguish it from no effect | Write the negative-result postmortem below; do not rework the analysis until it "works" |
 | **cannot tell** | The evidence is missing, was not produced by this run, or the reviewer was unavailable | Say so. Do not default to supported. Produce the evidence, or report the claim as unverified |
+
+A claim about the world is **supported** only on numbers labelled `measured` (see `reporting-and-archiving-findings/results-record.md`). Simulated or hand-written numbers can show how a method behaves, and a claim that says exactly that, "in this simulation", may rest on them. If you cannot tell which label a number has, treat it as `simulated`: a claim about the world then gets the verdict **cannot tell**.
 
 A single positive result on one dataset does not support a general claim. Words such as "robust" and "generalises" need the settings that were actually run to match.
 

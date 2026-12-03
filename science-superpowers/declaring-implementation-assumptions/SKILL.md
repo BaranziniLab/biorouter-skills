@@ -4,7 +4,7 @@ description: "Use when you are asked to implement or prototype analysis code, a 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "adapted"
   upstream: "wanshuiyin/Auto-claude-code-research-in-sleep/skills/research-implement-feature@da5ccc2a6bdf560631c0236c4902797a5a30c37a"
   credit: "Adapted from Auto-claude-code-research-in-sleep by wanshuiyin (MIT)."

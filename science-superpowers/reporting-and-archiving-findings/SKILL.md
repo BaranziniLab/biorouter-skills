@@ -4,15 +4,16 @@ description: "Use when an analysis is complete and verified, and you need to dec
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "adapted"
   upstream: "K-Dense-AI/science-superpowers/skills/reporting-and-archiving-findings@0374bdf82c2372bdf1667e3c762146c3a29215f5"
-  credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT)."
+  credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 <!-- Adapted for Biorouter from K-Dense-AI/science-superpowers (skills/reporting-and-archiving-findings, commit 0374bdf82c23), MIT. Changes: dispatcher and subagent-orchestration skills dropped; references to them and Claude Code tool names replaced with Biorouter equivalents. See LICENSE-UPSTREAM. -->
 <!-- 1.1.0: worktree and prereg.sh paths follow what Biorouter prints; Biorouter's own change, no new upstream text. -->
+<!-- 1.1.1: results-record.md (the three provenance labels, the data contract and the results record) is adapted from ai4s-research/ai4s-skills (skills/experiment-suite/references/01a-data-contract.md, skills/paper-writer/references/06-experiment-provenance.md and examples/fno-burgers, commit 2519e8d11fd4), MIT, in Biorouter's words. See LICENSE-UPSTREAM and PROVENANCE.md. -->
 
 # Reporting and Archiving Findings
 
@@ -42,6 +43,8 @@ For any confirmatory claim, also run the pre-registration audit and keep its out
 # Package root is the path Biorouter printed when it loaded this skill.
 <Package root>/preregistering-analysis/prereg.sh audit
 ```
+
+Also write the data contract and the results record for the run, and label every reported number `measured`, `simulated` or `illustrative`. The template, the labels and the checks are in `results-record.md` in this folder.
 
 **If the audit fails, the confirmatory label is indefensible** — the registration changed after its freeze, or outputs predate it. Relabel the affected analyses exploratory (or pre-register a fresh test on unused data) before reporting.
 
@@ -174,6 +177,8 @@ Every report MUST:
 - **Report effect sizes and intervals**, not just p-values. Describe null results as inconclusive vs. evidence of absence honestly.
 - **Document every deviation** from the pre-registration and note that the affected analysis is exploratory.
 - **State limitations and threats to validity** carried from the design.
+- **Label every number** `measured`, `simulated` or `illustrative` (see `results-record.md`), and never describe a simulated or illustrative number as a measurement.
+- **Say what to run next.** End with the open questions the result leaves and what would settle each. To turn them into a designed follow-up experiment, use `planning-next-experiments` from the experimental-design bundle if it is installed; otherwise state the follow-up as a new question for `framing-research-questions`.
 - **Avoid over-claiming** — no causal language from observational data; no generalizing past the sample.
 
 ## Archive for Reproducibility
@@ -186,6 +191,7 @@ Whatever the option, ensure the archive contains everything needed to regenerate
 - The frozen pre-registration (commit reference) and the passing `prereg.sh audit` output
 - Data provenance + checksums for raw inputs (and the data itself, or instructions to obtain it, per any data-sharing constraints)
 - The exact command(s) to re-run
+- The data contract and the results record, with the `provenance.mode` label of the run
 
 ## Red Flags
 

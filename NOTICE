@@ -412,13 +412,13 @@ Credited to openai4s contributors and openai4s contributors and Gongbo Zhang, wi
 Cite: Zhang G, Li H, Wang Y, et al. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096
 Cite: Gongbo Zhang, Hao Li, Yu Wang, Mujie Lin, Liuzhenghao Lv, Yicheng Mao, Yimi Wang, Jun Zhu, Minhan Tang, Zhengxiang Jiang, Yusong Wang, Jiayu Yao, Kunpeng Ning, Dawei Pang, Yonghong Tian, OpenAI4S Community, Yuyang Liu and Li Yuan. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096.
 
+clinical-databases, population-genetics include material from ClawBio/ClawBio (4 folders across the items named here, commit aff1e26a51effc10286394f7e514ab392eb44ccc),
+Copyright (c) 2026 Manuel Corpas, licensed under MIT.
+Credited to Manuel Corpas, Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026, Manuel Corpas; Aviv Madar and Manuel Corpas; David De Lorenzo; Julio Rozas and the DnaSP 6 authors, with Jay Moore, Cameron Lloyd, Albert Ferrer-Mata, Juan Carlos Sánchez-DelBarrio, Sara Guirao-Rico, Pablo Librado, Sebastián Ramos-Onsins, Alejandro Sánchez-Gracia.
+
 metabolomics includes material from fumiomatsuda/mfapy (example files adapted into assets/tca-model.json (notice as shipped in assets/mfapy-license.txt), commit a10433af16682386548b360297e2476152d46ede),
 Copyright (c) 2018 Fumio Matsuda, licensed under MIT.
 Credited to Fumio Matsuda.
-
-population-genetics includes material from ClawBio/ClawBio (skills/prs-applicability-gate, skills/prs-abstain, skills/snp-phewas, skills/dnasp, commit aff1e26a51effc10286394f7e514ab392eb44ccc),
-Copyright (c) 2026 Manuel Corpas, licensed under MIT.
-Credited to Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026, Manuel Corpas; Aviv Madar and Manuel Corpas; David De Lorenzo; Julio Rozas and the DnaSP 6 authors, with Albert Ferrer-Mata, Juan Carlos Sánchez-DelBarrio, Sara Guirao-Rico, Pablo Librado, Sebastián Ramos-Onsins, Alejandro Sánchez-Gracia.
 
 reporting includes material from marimo-team/skills (skills/marimo-notebook, skills/jupyter-to-marimo, commit d5783f16066d6b05576e8a8637466c11f2433734), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to marimo, with vincent d warmerdam, Myles Scolnick, Arpit Garg, Trevor Manz, Konstantin Taletskiy.
@@ -463,7 +463,7 @@ figure-qa includes material from oh-da/dataink (scripts/check_palette.py, commit
 Copyright (c) 2026 Ohad Dahan, licensed under MIT.
 Credited to Ohad Dahan.
 
-figure-qa, scientific-manuscript-writing, research-integrity-forensics include material from ai4s-research/ai4s-skills (skills/experiment-suite/references/04a-figure-contract.md, skills/experiment-suite/references/04b-figure-qa.md, skills/experiment-suite/figure_examples/FIGURE_CONTRACT_TEMPLATE.md, skills/paper-writer/references/00-incremental-execution.md, skills/paper-writer/references/04-layout-discipline.md, skills/paper-writer/references/05-quality-gate.md, skills/paper-writer/references/06-experiment-provenance.md, skills/integrity-auditor/SKILL.md, skills/integrity-auditor/references/00-incremental-execution.md, skills/integrity-auditor/references/01-image-evidence.md, skills/integrity-auditor/references/04-evidence-grading.md, skills/integrity-auditor/references/05-quality-gate.md, skills/integrity-auditor/templates/audit_report.md, skills/integrity-auditor/forensics_tools/decimal_match.py, skills/integrity-auditor/forensics_tools/xlsx_aggregate_consistency.py, skills/integrity-auditor/forensics_tools/magnitude_consistency.py, skills/integrity-auditor/forensics_tools/panel_split.py, skills/integrity-auditor/forensics_tools/image_dup.py, skills/integrity-auditor/forensics_tools/image_dup_orb.py, skills/integrity-auditor/forensics_tools/channel_check.py, commit 2519e8d11fd49429fb41d39c2f35b7d453814b11),
+figure-qa, science-superpowers, scientific-manuscript-writing, research-integrity-forensics include material from ai4s-research/ai4s-skills (4 folders across the items named here, commit 2519e8d11fd49429fb41d39c2f35b7d453814b11),
 Copyright (c) 2026 ai4s-research, licensed under MIT.
 Credited to The AI4S Skills Contributors, with ai-boost.
 Cite: The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455
