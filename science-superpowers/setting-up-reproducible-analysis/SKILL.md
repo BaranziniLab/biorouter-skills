@@ -4,7 +4,7 @@ description: "Use when starting analysis work that needs isolation, or before ex
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   origin: "adapted"
   upstream: "K-Dense-AI/science-superpowers/skills/setting-up-reproducible-analysis@0374bdf82c2372bdf1667e3c762146c3a29215f5"
   credit: "Adapted from science-superpowers by K-Dense, Inc. (MIT)."
