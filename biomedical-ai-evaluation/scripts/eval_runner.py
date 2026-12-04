@@ -29,6 +29,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 import os
 import platform
 import random
@@ -253,6 +254,11 @@ def run(args, sleep=time.sleep):
         prices = prices or {"input_per_mtok": 0.0, "output_per_mtok": 0.0}
     elif not prices:
         refuse("--prices must name this --model-id with input_per_mtok and output_per_mtok")
+    if prices is not None:
+        for field in ("input_per_mtok", "output_per_mtok"):
+            value = prices.get(field) if isinstance(prices, dict) else None
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+                refuse(f"the --prices entry for {args.model_id} needs {field} as a non-negative number")
 
     os.makedirs(args.outdir, exist_ok=True)
     _no_symlink(args.outdir)

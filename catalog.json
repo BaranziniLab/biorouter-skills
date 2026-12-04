@@ -65436,7 +65436,7 @@
       "release": {
         "tag": "skill-biomedical-ai-evaluation",
         "asset": "biomedical-ai-evaluation.zip",
-        "sha256": null
+        "sha256": "5be752d56368eca9dbabd7b2b41312d82d1bebda5ce1ce2944835f0499d8fa82"
       },
       "id": "biomedical-ai-evaluation",
       "display_name": "Biomedical AI Evaluation",
@@ -65730,7 +65730,7 @@
         {
           "version": "1.0.2",
           "date": "2026-12-03",
-          "note": "references/runner.md states exactly where untrusted adapter text lands (traces, errors.jsonl detail and agent work folders; results.jsonl holds no output text) and separates what the runner enforces from guidance it does not; no script changed"
+          "note": "references/runner.md lists every check eval_runner.py enforces, says which run at the start and which mid-run, and states exactly where untrusted adapter text lands (traces, which are written only for scored attempts, errors.jsonl detail and agent work folders, including the _retry folders and the --workroot location; results.jsonl holds no output text), separates what the runner enforces from guidance it does not, and corrects how retried attempts are charged against the spend ceiling and what happens when the ceiling is reached during a retry; eval_runner.py now refuses a --prices entry without non-negative input_per_mtok and output_per_mtok before any call (it raised KeyError on the first attempt that reported usage), with a test"
         }
       ],
       "contributors": [
