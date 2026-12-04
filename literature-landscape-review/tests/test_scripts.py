@@ -173,6 +173,27 @@ class Ledger(unittest.TestCase):
         m = run("lit_ledger.py", "matches", self.ledger)
         self.assertEqual(len([x for x in m.stdout.splitlines() if x.strip()]), 1)
 
+    def test_a_ledger_line_that_is_json_but_not_an_object_is_refused(self):
+        for bad in ("[1, 2]", '"a string"', "42", "null", "true"):
+            Path(self.ledger).write_text(
+                json.dumps({"title": "Invented valid record about reefs", "doi": "10.9999/r1"}) + "\n" + bad + "\n",
+                encoding="utf-8",
+            )
+            r = run("lit_ledger.py", "summary", self.ledger)
+            self.assertNotEqual(r.returncode, 0, f"summary accepted {bad!r}")
+            self.assertIn("line 2", r.stderr, "the message names the line")
+            self.assertIn("not a JSON object", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+            r = run("lit_ledger.py", "new", self.ledger, stdin="[]")
+            self.assertNotEqual(r.returncode, 0)
+            Path(self.ledger + ".title-matches").write_text(bad + "\n", encoding="utf-8")
+            r = run("lit_ledger.py", "matches", self.ledger)
+            self.assertNotEqual(r.returncode, 0, f"matches accepted {bad!r} in the title-matches file")
+            Path(self.ledger + ".title-matches").unlink()
+            r = self.add({"title": "Invented another record about reefs"})
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("line 2", r.stderr)
+
     def test_search_log_needs_an_explicit_date(self):
         ok = run("lit_ledger.py", "log", self.log, "--query", "kelp AND warming", "--source", "pubmed", "--date", "2026-12-02", "--hits", "14")
         self.assertEqual(ok.returncode, 0)
@@ -180,6 +201,30 @@ class Ledger(unittest.TestCase):
         self.assertNotEqual(bad.returncode, 0)
         shown = run("lit_ledger.py", "show-log", self.log)
         self.assertIn("2026-12-02\tpubmed\t14\tkelp AND warming", shown.stdout)
+
+
+class MonitorWorkflowNamesTheTitleMatchSignal(unittest.TestCase):
+    """The digest steps must tell the agent about the signal the script really prints."""
+
+    ROOT = Path(__file__).resolve().parent.parent
+
+    def test_the_printed_signal_is_the_one_the_docs_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = str(Path(tmp) / "history.jsonl")
+            run("lit_ledger.py", "add", ledger, stdin=json.dumps({"title": "Invented tidal survey of a cove", "year": 2024}))
+            r = run("lit_ledger.py", "new", ledger, stdin=json.dumps([{"title": "Invented tidal survey of a cove", "year": 2025, "doi": "10.9999/c1"}]))
+            printed = r.stderr.split(":")[0]
+        self.assertTrue(printed.startswith("withheld as a title-only match"), printed)
+        monitor = (self.ROOT / "references" / "monitor.md").read_text(encoding="utf-8")
+        skill = (self.ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for name, text in (("monitor.md", monitor), ("SKILL.md", skill)):
+            self.assertIn("withheld as a title-only match", text, f"{name} must quote the stderr line")
+        self.assertIn("lit_ledger.py matches", monitor, "monitor.md must give the matches command")
+        self.assertIn("run `matches`", skill, "SKILL.md must name the matches command")
+        self.assertIn("title-matches", monitor)
+        step = monitor.split("3. **Diff against history.**")[1].split("4. **Score and rank**")[0]
+        self.assertIn("before writing the digest", step)
+        self.assertIn("decide", step, "each withheld paper is decided explicitly")
 
 
 class BibTeX(unittest.TestCase):

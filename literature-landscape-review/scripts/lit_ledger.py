@@ -58,9 +58,12 @@ def load(path: Path) -> list[dict]:
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.strip():
             try:
-                out.append(json.loads(line))
+                rec = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise SystemExit(f"{path}: line {n} is not JSON ({exc})")
+            if not isinstance(rec, dict):
+                raise SystemExit(f"{path}: line {n} is not a JSON object (found {type(rec).__name__}); each line holds one record")
+            out.append(rec)
     return out
 
 

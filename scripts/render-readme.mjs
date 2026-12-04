@@ -271,6 +271,31 @@ function noteSentence(note) {
 /** The lab's own work, which the copyright line at the top of the NOTICE covers. */
 const LAB_WORK = "the Baranzini Lab's own work, under the copyright line at the top of this file";
 
+const squash = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+
+/**
+ * What makes two credits or citations the same: case, runs of spacing and one
+ * trailing full stop, comma, semicolon or colon do not. Nothing else.
+ */
+const sameKey = (c) => squash(c).replace(/[.,;:]$/, '').trim();
+
+/**
+ * Credit lines with a repeat of the same normalised text dropped (see `sameKey`),
+ * the first spelling kept in its place. This fails closed: no bracket, legal-entity,
+ * containment or fullest-spelling rule exists, because a credit printed twice is
+ * acceptable and a credit lost is not.
+ */
+export function dedupeCredits(credits) {
+  const seen = new Set();
+  return credits.filter((c) => !seen.has(sameKey(c)) && seen.add(sameKey(c)));
+}
+
+/** Citations with each one printed once (see `sameKey`), the first spelling kept. */
+export function dedupeCites(cites) {
+  const seen = new Set();
+  return cites.filter((c) => !seen.has(sameKey(c)) && seen.add(sameKey(c)));
+}
+
 /** "a", "a and b", "a, b and c". */
 function joinAnd(xs) {
   return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
@@ -380,10 +405,10 @@ export function renderNotice(catalog, { baseline = null } = {}) {
     if (g.format === 2) {
       // One block may hold the same source as several items record it: every item's credit, people and
       // citation are printed, each once, and a person a credit already names is not repeated after it.
-      const credits = uniq(g.sources.map((x) => oneLine(x.credit)).filter(Boolean));
+      const credits = dedupeCredits(uniq(g.sources.map((x) => oneLine(x.credit)).filter(Boolean)));
       const people = uniq(g.sources.flatMap((x) => list(x.people)).map(oneLine).filter(Boolean)).filter((n) => !credits.some((c) => namesPerson(c, n)));
       text += `\nCredited to ${credits.length ? joinAnd(credits) : 'an uncredited author'}${people.length ? `, with ${people.join(', ')}` : ''}.`;
-      for (const c of uniq(g.sources.map((x) => oneLine(x.cite)).filter(Boolean))) text += `\nCite: ${c}`;
+      for (const c of dedupeCites(uniq(g.sources.map((x) => oneLine(x.cite)).filter(Boolean)))) text += `\nCite: ${c}`;
     }
     if (licenceTokens(u.licence).some((x) => BSD.has(x))) text += `\nThe names of the copyright holders and contributors are not used to endorse or promote Biorouter.`;
     if (g.format === 2 && u.upstream_notice === true) {
