@@ -581,3 +581,76 @@ test('NOTICE gives the citation of each source it names, and README links a DOI'
   assert.ok(readme.includes(`[PrimeKG paper](https://doi.org/${PAPER_DOI}) by Payal Chandak et al. (CC-BY-4.0)`));
   noLeaks(notice, 'NOTICE');
 });
+
+test('NOTICE names one organisation once, however its credit is spelled', () => {
+  const mk = (id, credit) => {
+    const row = adaptedRow(id);
+    Object.assign(row.source.upstreams[0], { credit, people: [] });
+    return row;
+  };
+  // Only the same normalised text is one credit: a bracket makes a different credit, a different case, spacing and a final stop do not.
+  const notice = renderNotice(catalogOf([mk('alpha', 'Synthetic Sciences (InkVell Inc.)'), mk('beta', 'Synthetic Sciences'), mk('gamma', 'synthetic  sciences.')]));
+  const credit = notice.split('\n').find((l) => l.startsWith('Credited to'));
+  assert.equal(credit, 'Credited to Synthetic Sciences (InkVell Inc.) and Synthetic Sciences.');
+  // A compound credit is printed as the source gave it; a credit it repeats is kept too (a duplicate is accepted, a lost credit is not).
+  const two = renderNotice(catalogOf([mk('alpha', 'Example Org'), mk('beta', 'Example Org and Jane Doe')]));
+  assert.ok(two.split('\n').some((l) => l === 'Credited to Example Org and Example Org and Jane Doe.'));
+  const creditOf = (...credits) => renderNotice(catalogOf(credits.map((c, i) => mk(`id${i}`, c)))).split('\n').find((l) => l.startsWith('Credited to'));
+  assert.equal(creditOf('K-Dense Inc.', 'K-Dense Inc., Timothy Kassis'), 'Credited to K-Dense Inc. and K-Dense Inc., Timothy Kassis.');
+  // Fail closed: the bracketed credit says more than the part "the ToolUniverse team" does, so both are printed.
+  assert.equal(
+    creditOf('ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik)', 'Shanghua Gao and the ToolUniverse team'),
+    'Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik) and Shanghua Gao and the ToolUniverse team.',
+  );
+  // A credit that only sits inside another name is never dropped.
+  assert.equal(creditOf('Li', 'Wei Li'), 'Credited to Li and Wei Li.');
+  assert.equal(creditOf('Anthropic', 'Anthropic Foundation'), 'Credited to Anthropic and Anthropic Foundation.');
+  noLeaks(notice, 'NOTICE');
+});
+
+test('NOTICE keeps two credits whose brackets name different people', () => {
+  const mk = (id, credit) => {
+    const row = adaptedRow(id);
+    Object.assign(row.source.upstreams[0], { credit, people: [] });
+    return row;
+  };
+  const creditOf = (...credits) => renderNotice(catalogOf(credits.map((c, i) => mk(`id${i}`, c)))).split('\n').find((l) => l.startsWith('Credited to'));
+  assert.equal(creditOf('Acme (Jane Doe)', 'Acme (John Roe)'), 'Credited to Acme (Jane Doe) and Acme (John Roe).');
+  // A bracket is never stripped: the bare name and the bracketed name are both kept.
+  assert.equal(creditOf('Acme', 'Acme (Jane Doe)'), 'Credited to Acme and Acme (Jane Doe).');
+  assert.equal(creditOf('Foo (Alpha Inc.)', 'Foo (Beta Inc.)'), 'Credited to Foo (Alpha Inc.) and Foo (Beta Inc.).');
+  assert.equal(creditOf('Jane Doe (UCSF)', 'Jane Doe (UCSF Inc.)'), 'Credited to Jane Doe (UCSF) and Jane Doe (UCSF Inc.).');
+  // A handle is a credit of its own, not a shortened person's name.
+  assert.equal(creditOf('dariia-m', 'Dariia Mykhailyshyna'), 'Credited to dariia-m and Dariia Mykhailyshyna.');
+  assert.equal(creditOf('Acme (Acme Inc.)', 'Acme (Jane Doe)', 'Acme (John Roe)'), 'Credited to Acme (Acme Inc.), Acme (Jane Doe) and Acme (John Roe).');
+});
+
+test('NOTICE keeps every bracketed credit, whatever the bracket holds', () => {
+  const mk = (id, credit) => {
+    const row = adaptedRow(id);
+    Object.assign(row.source.upstreams[0], { credit, people: [] });
+    return row;
+  };
+  const creditOf = (...credits) => renderNotice(catalogOf(credits.map((c, i) => mk(`id${i}`, c)))).split('\n').find((l) => l.startsWith('Credited to'));
+  for (const person of ['Maria Sa', 'Tom Co', 'Li Ag', 'Co Sa']) {
+    assert.equal(creditOf('Acme (Jane Doe)', `Acme (${person})`), `Credited to Acme (Jane Doe) and Acme (${person}).`, person);
+  }
+  // A company in brackets is a credit of its own, not dropped beside a person.
+  for (const company of ['Acme Inc.', 'Acme Co., Ltd.', 'Acme Co.', 'Acme GmbH', 'Acme AG', 'Acme SA', 'Acme Corp', 'Acme Pty Ltd']) {
+    assert.equal(creditOf('Acme', `Acme (${company})`, 'Acme (Jane Doe)'), `Credited to Acme, Acme (${company}) and Acme (Jane Doe).`, company);
+  }
+});
+
+test('NOTICE prints a citation once, whatever its trailing full stop, spacing or case', () => {
+  const mk = (id, cite) => {
+    const row = adaptedRow(id);
+    row.source.upstreams[0].cite = cite;
+    return row;
+  };
+  const notice = renderNotice(catalogOf([mk('alpha', 'Example Org. Skills, version 0.1.0 (2026). doi:10.5281/zenodo.1'), mk('beta', 'Example Org. Skills, version 0.1.0 (2026). doi:10.5281/zenodo.1.'), mk('gamma', 'Example Org.  Skills, version 0.1.0 (2026). DOI:10.5281/zenodo.1')]));
+  assert.equal(notice.split('\n').filter((l) => l.startsWith('Cite:')).length, 1, 'one citation line');
+  assert.ok(notice.includes('Cite: Example Org. Skills, version 0.1.0 (2026). doi:10.5281/zenodo.1\n'), 'the first spelling is kept');
+  // Citations that really differ are both kept.
+  const two = renderNotice(catalogOf([mk('alpha', 'Example Org. Skills (2026). doi:10.5281/zenodo.1'), mk('beta', 'Example Org. Skills (2026). doi:10.5281/zenodo.2')]));
+  assert.equal(two.split('\n').filter((l) => l.startsWith('Cite:')).length, 2);
+});
