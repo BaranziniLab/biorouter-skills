@@ -91,7 +91,7 @@ These are DuckDB's own and shorten a query. They do not carry to other engines, 
 
 | Want | Write |
 |---|---|
-| Read a file as a table | `FROM 'data.parquet'` |
+| Read a file as a table | `FROM '/data/in/data.parquet'` |
 | Select everything, query starts with FROM | `FROM t WHERE x > 10` |
 | Group by every column you did not aggregate | `GROUP BY ALL` |
 | Sort by every column, for a repeatable order | `ORDER BY ALL` |

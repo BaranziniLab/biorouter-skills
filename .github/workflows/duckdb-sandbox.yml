@@ -1,0 +1,104 @@
+name: duckdb-sandbox
+
+# Evidence for the sql-duckdb-analytics sandbox on a real DuckDB, gathered on
+# GitHub's runners only (nothing here runs on a person's computer). Optional:
+# it is not a required check. It runs the skill's unit tests, then, for the
+# newest DuckDB 1.5 and 2 releases (pinned by hash in scripts/tests/duckdb-sandbox/),
+# the shipped self-test, a pass that removes one protection at a time and checks
+# that the cases it guards fail, and a few report-only probes. Results go to
+# the job summary and to an artifact.
+
+on:
+  pull_request:
+    paths:
+      - 'sql-duckdb-analytics/**'
+      - '.github/workflows/duckdb-sandbox.yml'
+      - 'scripts/tests/sql_duckdb_sandbox_evidence.py'
+      - 'scripts/tests/test_sql_duckdb_analytics.py'
+      - 'scripts/tests/duckdb-sandbox/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: duckdb-sandbox-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: unit tests (no DuckDB)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Skill folder tests
+        run: python -I -m unittest discover -s sql-duckdb-analytics/scripts -p 'test_*.py'
+      - name: Repository tests for the skill
+        run: python -I -m unittest discover -s scripts/tests -p 'test_sql_duckdb_analytics.py'
+
+  sandbox:
+    name: sandbox (${{ matrix.os }}, DuckDB ${{ matrix.duckdb }}, ${{ matrix.backend }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        duckdb: ['1.5', '2.0']
+        backend: [cli, python]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned DuckDB into a fresh environment
+        env:
+          BACKEND: ${{ matrix.backend }}
+          SERIES: ${{ matrix.duckdb }}
+        run: |
+          python -I -m venv "$RUNNER_TEMP/venv"
+          if [ "$BACKEND" = cli ]; then req="duckdb-cli-$SERIES.txt"; else req="duckdb-$SERIES.txt"; fi
+          "$RUNNER_TEMP/venv/bin/python" -I -m pip install --disable-pip-version-check --no-deps \
+            --only-binary ':all:' --require-hashes -r "scripts/tests/duckdb-sandbox/$req"
+          "$RUNNER_TEMP/venv/bin/python" -I -m pip list --disable-pip-version-check
+      - name: Which write lock this runner offers
+        run: |
+          uname -a
+          "$RUNNER_TEMP/venv/bin/python" -I sql-duckdb-analytics/scripts/run_locked.py --check
+      - name: Self-test as shipped
+        env:
+          BACKEND: ${{ matrix.backend }}
+        run: |
+          py="$RUNNER_TEMP/venv/bin/python"
+          if [ "$BACKEND" = cli ]; then
+            "$RUNNER_TEMP/venv/bin/duckdb" -version || true
+            "$py" -I sql-duckdb-analytics/scripts/sandbox_selftest.py --duckdb "$RUNNER_TEMP/venv/bin/duckdb" --json selftest.json
+          else
+            "$py" -I sql-duckdb-analytics/scripts/sandbox_selftest.py --python --python-exe "$py" --json selftest.json
+          fi
+      - name: Each protection removed in turn, and the probes
+        if: always()
+        env:
+          BACKEND: ${{ matrix.backend }}
+        run: |
+          py="$RUNNER_TEMP/venv/bin/python"
+          "$py" -I scripts/tests/sql_duckdb_sandbox_evidence.py --backend "$BACKEND" \
+            --duckdb "$RUNNER_TEMP/venv/bin/duckdb" --python-exe "$py" \
+            --summary "$GITHUB_STEP_SUMMARY" --json evidence.json
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: duckdb-sandbox-${{ matrix.os }}-${{ matrix.duckdb }}-${{ matrix.backend }}
+          path: |
+            selftest.json
+            evidence.json
+          if-no-files-found: warn

@@ -1,0 +1,10 @@
+# duckdb-cli 2.0.1: every wheel PyPI lists for this version, by SHA-256 (read from
+# https://pypi.org/pypi/duckdb-cli/json on 2026-12-03). Installed with --require-hashes
+# --only-binary :all: --no-deps, on GitHub's runners only.
+duckdb-cli==2.0.1 \
+    --hash=sha256:0086b3175b3bb7867fcc26558729c1764b61eb86f968fb14a7a4eac66105e028 \
+    --hash=sha256:0f58ac6c8aa1dd4e08457001e57efeb17b423c39fd90d470f30287ab8b919f8a \
+    --hash=sha256:3d560caaeab701d267325ea0cd9f75c5679b291378f019f7abf61bdb242f76f5 \
+    --hash=sha256:44131cf22c717febcb9bb9f1ae117690f1e2ff6947a3154150ddf2ad40d8b31b \
+    --hash=sha256:73cbd17c5eece8003937c6d94f5f86ee51023639c3878c76bc196b63e10407bf \
+    --hash=sha256:c1c8a877b9d4b9c98de574b75901fad52e570716c5fe17a78cec881404f12484
