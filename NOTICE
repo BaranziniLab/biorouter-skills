@@ -275,7 +275,7 @@ Credited to K-Dense Inc. and K-Dense Inc., Timothy Kassis, with Vinayak Agarwal,
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026).
 
-grant-funding-strategy, exploratory-data-analysis, research-data-cleaning, email-inbox-triage include material from anthropics/knowledge-work-plugins (small-business/skills/grant-rfp-writer/SKILL.md, data/skills/explore-data, data/skills/validate-data, small-business/skills/inbox-manager, sales/skills/inbox-sweep, commit 5e504ae11498f2b8daa30d86b7dab97b2ecd8092), licensed under Apache-2.0; its licence names no copyright holder.
+grant-funding-strategy, exploratory-data-analysis, research-data-cleaning, email-inbox-triage, sql-duckdb-analytics include material from anthropics/knowledge-work-plugins (small-business/skills/grant-rfp-writer/SKILL.md, data/skills/explore-data, data/skills/validate-data, small-business/skills/inbox-manager, sales/skills/inbox-sweep, data/skills/sql-queries, data/skills/write-query, commit 5e504ae11498f2b8daa30d86b7dab97b2ecd8092), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to Anthropic PBC, with Tobin South, Matt Piccolella, jsires.
 
 grant-funding-strategy, anti-ai-writing include material from AIScientists-Dev/academic-humanizer (SKILL.md, SKILL.md (Layers 1 to 3 and 5, Process, Output), commit 94b88b23703bed7df507acae7d6d5876209a0cdf),
@@ -685,6 +685,10 @@ Its NOTICE file is reproduced in the notice file of each item named here.
 biomedical-ai-evaluation includes material from anthropics/skills (skills/claude-api/shared/evals/build-eval.md, skills/claude-api/shared/evals/eval-audit.md, skills/claude-api/shared/evals/report/runner-scaffold.mjs, commit e4bb5d960d87126ff3b3a8af1a104b7db67560ba),
 Copyright 2026 Anthropic, PBC. Licensed under Apache-2.0. Each skill folder carries its own Apache-2.0 licence file; this one is skills/claude-api/LICENSE.txt, and the repository has no root licence file.
 Credited to Anthropic, PBC, with Lance Martin.
+
+sql-duckdb-analytics includes material from duckdb/duckdb-skills (skills/read-file, skills/query, skills/convert-file, commit 7feda8e01e22bc0886c86123f3884947e36d8c69),
+Copyright 2018-2025 Stichting DuckDB Foundation, licensed under MIT.
+Credited to Stichting DuckDB Foundation, with Carlo Piovesan, guillesd.
 
 Other credited work
 ===================

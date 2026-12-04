@@ -7,7 +7,7 @@ Skills are instruction bundles that Biorouter loads on demand to shape how the m
 This repository is curated and organized by Wanjun Gu at the [Baranzini Lab](https://baranzinilab.ucsf.edu/), UCSF. Each top-level folder is one skill or a bundle of skills, `bio-skills/<id>/` holds the biomedical bundles, and [`catalog.json`](catalog.json) records every item, active or not.
 
 <!-- catalog:begin counts -->
-104 core skills, 18 developer skills and 63 biomedical bundles (613 skills) are active; 13 older skills have moved or retired.
+105 core skills, 18 developer skills and 63 biomedical bundles (613 skills) are active; 13 older skills have moved or retired.
 <!-- catalog:end counts -->
 
 ---
@@ -129,6 +129,7 @@ Each skill is released under the tag `skill-<id>` as `<id>.zip`. To update an in
 | [`research-integrity-forensics`](research-integrity-forensics) | 1.0.0 | `/research-integrity-forensics` | Apache-2.0 AND MIT | Screens a paper and its supplement for inconsistencies in two tracks that end in one report: recomputed reported statistics and source-data patterns, and duplicated or transformed images. A script computes; the output is a draft for a qualified person. |
 | [`literature-landscape-review`](literature-landscape-review) | 1.0.1 | `/literature-landscape-review` | Apache-2.0 AND MIT | Searches the scholarly and biomedical literature, writes a narrative landscape of a field, checks whether an idea is novel and sets up a scheduled digest with retraction alerts. Retrieves only through installed extensions, logs every query and verifies every reference it keeps. |
 | [`biomedical-ai-evaluation`](biomedical-ai-evaluation) | 1.0.2 | `/biomedical-ai-evaluation` | Apache-2.0 | Designs, runs, analyzes and reports evaluations of biomedical LLMs and agents, with runnable known-answer agent tests, judge calibration, intervals, paired tests and a spend-capped runner. |
+| [`sql-duckdb-analytics`](sql-duckdb-analytics) | 1.0.0 | `/sql-duckdb-analytics` | Apache-2.0 AND MIT | Answer questions about local Parquet, CSV, TSV, JSON and Excel files with DuckDB SQL: read a file's shape first, run one read-only query at a time inside a locked sandbox, send large results to a file, and read the query plan when it is slow. Includes portable SQL patterns and notes for T-SQL users working with OMOP and CDW exports. |
 <!-- catalog:end core -->
 
 ---
@@ -468,6 +469,7 @@ The full record of an item is its `PROVENANCE.md`, generated from the catalog in
 | `research-integrity-forensics` | Adapted | [ai4s-skills](https://github.com/ai4s-research/ai4s-skills) by The AI4S Skills Contributors (MIT), [Nature-Paper-Skills](https://github.com/Boom5426/Nature-Paper-Skills) by Boom5426; the vendored stats-reporting-audit skill comes from the nature-statistics skill of nature-skills by Yuan Yizhe (Yuan1z0825) (Apache-2.0) | Apache-2.0 AND MIT |
 | `literature-landscape-review` | Adapted | [ARIS (novelty-check)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) by wanshuiyin (MIT), [OpenScience literature-review](https://github.com/synthetic-sciences/openscience) by Synthetic Sciences (Apache-2.0), [paper-lookup](https://github.com/K-Dense-AI/scientific-agent-skills) by K-Dense Inc. (MIT), [BYOK literature workflows](https://github.com/K-Dense-AI/k-dense-byok) by K-Dense (MIT), [ai4s literature-survey](https://github.com/ai4s-research/ai4s-skills) by The AI4S Skills Contributors (MIT) | Apache-2.0 AND MIT |
 | `biomedical-ai-evaluation` | Adapted | [claude-api shared evals (Anthropic skills)](https://github.com/anthropics/skills) by Anthropic, PBC (Apache-2.0) | Apache-2.0 |
+| `sql-duckdb-analytics` | Adapted | [duckdb-skills (read-file, query, convert-file)](https://github.com/duckdb/duckdb-skills) by Stichting DuckDB Foundation (MIT), [sql-queries and write-query](https://github.com/anthropics/knowledge-work-plugins) by Anthropic PBC (Apache-2.0) | Apache-2.0 AND MIT |
 <!-- catalog:end provenance -->
 
 Ideas, references and earlier versions each item records:

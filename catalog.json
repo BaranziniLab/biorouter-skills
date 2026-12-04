@@ -4961,6 +4961,10 @@
         {
           "id": "research-data-cleaning",
           "boundary": "scientific-data-engineering owns storage, engines and pipelines for large data; research-data-cleaning owns making a study dataset analysis-ready, validated and documented"
+        },
+        {
+          "id": "sql-duckdb-analytics",
+          "boundary": "scientific-data-engineering chooses formats, chunking, engines and versioning for data that outgrows memory; sql-duckdb-analytics queries local files that already exist with DuckDB SQL"
         }
       ],
       "source": {
@@ -46413,6 +46417,10 @@
         {
           "id": "research-data-cleaning",
           "boundary": "exploratory-data-analysis is the read-only first look at a dataset; research-data-cleaning changes nothing in place but writes a derived dataset with a logged exclusion flow, join checks and a codebook, and carries the Parquet and Excel profiles"
+        },
+        {
+          "id": "sql-duckdb-analytics",
+          "boundary": "exploratory-data-analysis profiles a new dataset with bounded, redacting scripts before any question is asked; sql-duckdb-analytics answers questions in SQL over files once the shape is known"
         }
       ],
       "notice_file": "LICENSE-UPSTREAM",
@@ -47182,6 +47190,10 @@
         {
           "id": "ucsf-hpc",
           "boundary": "ucsf-hpc owns CoreHPC partitions, modules, log paths and job templates; high-performance-r shows how an R session or pipeline launches workers on a Slurm cluster"
+        },
+        {
+          "id": "sql-duckdb-analytics",
+          "boundary": "high-performance-r speeds up R sessions with data.table, arrow and collapse; sql-duckdb-analytics answers questions over local files with DuckDB SQL from any chat"
         }
       ],
       "notice_file": null,
@@ -65741,6 +65753,178 @@
         }
       ],
       "work_package": null
+    },
+    {
+      "summary": "Answer questions about local Parquet, CSV, TSV, JSON and Excel files with DuckDB SQL: read a file's shape first, run one read-only query at a time inside a locked sandbox, send large results to a file, and read the query plan when it is slow. Includes portable SQL patterns and notes for T-SQL users working with OMOP and CDW exports.",
+      "keywords": [
+        "sql-duckdb-analytics",
+        "duckdb",
+        "sql",
+        "parquet",
+        "csv",
+        "excel",
+        "query-plan",
+        "file-conversion",
+        "t-sql",
+        "omop",
+        "cdw",
+        "read-only"
+      ],
+      "invocation": "user",
+      "aliases": [],
+      "distinct_from": [
+        {
+          "id": "high-performance-python",
+          "boundary": "sql-duckdb-analytics answers questions over local Parquet, CSV and Excel files with DuckDB SQL; high-performance-python makes Python code faster and lighter on memory"
+        },
+        {
+          "id": "scientific-data-engineering",
+          "boundary": "sql-duckdb-analytics queries files that already exist; scientific-data-engineering chooses formats, chunking, engines and versioning for data that outgrows memory"
+        },
+        {
+          "id": "high-performance-r",
+          "boundary": "sql-duckdb-analytics runs SQL over files from any chat; high-performance-r speeds up R sessions with data.table, arrow and collapse"
+        },
+        {
+          "id": "datasql",
+          "boundary": "sql-duckdb-analytics is the routine for a person's own files in a chat; the built-in datasql extension serves the data store of a Biorouter application and is not a skill"
+        },
+        {
+          "id": "exploratory-data-analysis",
+          "boundary": "sql-duckdb-analytics answers questions in SQL over files; exploratory-data-analysis profiles a new dataset with bounded, redacting scripts before any question is asked"
+        }
+      ],
+      "notice_file": "LICENSE-UPSTREAM",
+      "components": null,
+      "release": {
+        "tag": "skill-sql-duckdb-analytics",
+        "asset": "sql-duckdb-analytics.zip",
+        "sha256": null
+      },
+      "id": "sql-duckdb-analytics",
+      "display_name": "SQL and DuckDB Analytics",
+      "kind": "skill",
+      "category": "core",
+      "path": "sql-duckdb-analytics",
+      "version": "1.0.0",
+      "status": "active",
+      "job": "python.sql-duckdb-analytics",
+      "source": {
+        "origin": "adapted",
+        "upstreams": [
+          {
+            "kind": "repository",
+            "repo": "duckdb/duckdb-skills",
+            "display": "duckdb-skills (read-file, query, convert-file)",
+            "url": "https://github.com/duckdb/duckdb-skills",
+            "path": "skills/read-file, skills/query, skills/convert-file",
+            "ref": "main",
+            "commit": "7feda8e01e22bc0886c86123f3884947e36d8c69",
+            "version": null,
+            "licence": "MIT",
+            "copyright": "Copyright 2018-2025 Stichting DuckDB Foundation",
+            "copyright_note": null,
+            "credit": "Stichting DuckDB Foundation",
+            "people": [
+              "Carlo Piovesan",
+              "guillesd"
+            ],
+            "people_basis": [
+              {
+                "name": "Carlo Piovesan",
+                "basis": "file-author",
+                "commit": "2bf9f47e342b500fcaaffda041cc21db6fd6051f",
+                "file": "skills/convert-file/SKILL.md"
+              },
+              {
+                "name": "Carlo Piovesan",
+                "basis": "file-author",
+                "commit": "23a6eab5a6457efac5738ae8ab3c5d56ab570d09",
+                "file": "skills/read-file/SKILL.md"
+              },
+              {
+                "name": "guillesd",
+                "basis": "file-author",
+                "commit": "3a6a09b8b7a81a8c4eb4afa7fe261639c8ca1975",
+                "file": "skills/query/SKILL.md"
+              }
+            ],
+            "use": [
+              "text"
+            ],
+            "what": "skills/read-file, skills/query and skills/convert-file at 7feda8e: the read-the-shape-first routine, the size check before printing, the Friendly SQL shortcut list, the allowed-folder and locked-configuration settings and the format conversion table, rewritten in new wording for local files only as this item's SKILL.md and references, with no upstream SKILL.md copied",
+            "files": [
+              "SKILL.md",
+              "references/reading-and-converting.md",
+              "references/sandbox-and-run.md",
+              "references/sql-patterns.md"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02"
+          },
+          {
+            "kind": "repository",
+            "repo": "anthropics/knowledge-work-plugins",
+            "display": "sql-queries and write-query",
+            "url": "https://github.com/anthropics/knowledge-work-plugins",
+            "path": "data/skills/sql-queries, data/skills/write-query",
+            "ref": "main",
+            "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+            "version": null,
+            "licence": "Apache-2.0",
+            "copyright": null,
+            "copyright_note": "the licence file (data/LICENSE) keeps the unfilled Apache template line and names no copyright holder, so no copyright line exists to carry; the plugin names Anthropic as its author and credit goes to Anthropic PBC; Matt Piccolella wrote the commits that added both skill files, as the history publishes the name",
+            "credit": "Anthropic PBC",
+            "people": [
+              "Matt Piccolella"
+            ],
+            "people_basis": [
+              {
+                "name": "Matt Piccolella",
+                "basis": "file-author",
+                "commit": "2d6f7e22dd25593f0f748010430ef86f19659735",
+                "file": "data/skills/sql-queries/SKILL.md"
+              }
+            ],
+            "use": [
+              "text"
+            ],
+            "what": "data/skills/sql-queries and data/skills/write-query at 5e504ae: the request breakdown, one CTE per step, filter early, the window-function and conditional-count patterns and the dialect difference list, rewritten in new wording for DuckDB over local files and for T-SQL users as references/sql-patterns.md and references/tsql-notes-omop-cdw.md",
+            "files": [
+              "SKILL.md",
+              "references/sql-patterns.md",
+              "references/tsql-notes-omop-cdw.md"
+            ],
+            "via": null,
+            "upstream_notice": false,
+            "owner": "external",
+            "taken": "2026-12-02"
+          }
+        ],
+        "ideas_from": [],
+        "data_and_services": [],
+        "references": [],
+        "refused_sources": [],
+        "changes": "The upstream DuckDB and SQL-writing skills rewritten in new wording for local files only: remote files, cloud secrets, extension installs at run time, the saved state file, the file-type macro, shell-string SQL and the plugin's own commands were not taken, and no upstream SKILL.md is copied. Added: SQL passed by file and never by command line, a sandbox prelude writer that allows named folders, turns external access off and locks the configuration (scripts/make_prelude.py), a read-only statement guard with an export mode limited to one output folder (scripts/sql_guard.py), a results rule for files with patient rows, and original T-SQL notes for OMOP and CDW exports. Made by the Baranzini Lab (Wanjun Gu, UCSF): the two scripts and references/tsql-notes-omop-cdw.md.",
+        "maintained_here": false
+      },
+      "licence": "Apache-2.0 AND MIT",
+      "history": [
+        {
+          "version": "1.0.0",
+          "date": null,
+          "note": "initial Biorouter skill: read-only SQL over local Parquet, CSV and Excel files with DuckDB inside a locked sandbox, with portable SQL patterns and T-SQL notes for OMOP and CDW exports"
+        }
+      ],
+      "contributors": [
+        {
+          "name": "Wanjun Gu",
+          "affiliation": "Baranzini Lab, UCSF",
+          "role": "adapted it for Biorouter"
+        }
+      ]
     }
   ]
 }
