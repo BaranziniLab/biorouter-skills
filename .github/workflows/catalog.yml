@@ -67,6 +67,9 @@ jobs:
         # main takes direct pushes, and a pull request's check never sees them, so a
         # push is judged against the commit it replaced. A push that names no earlier
         # commit, or one this clone cannot read (history rewritten), fails closed.
+        # It is a one-time alarm: the next push takes this commit as its base, so a
+        # red run here is fixed or reverted before anything else is pushed to main
+        # (scripts/HYGIENE.md, "The push check on main is a one-time alarm").
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
         env:
