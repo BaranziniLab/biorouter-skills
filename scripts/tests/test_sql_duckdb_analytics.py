@@ -204,6 +204,19 @@ class GuardRead(Sandbox):
         self.ok('select * from "caf\u00e9.csv"')
         self.ok("select 'caf\u00e9' as note from 'visits.csv'")
 
+    def test_a_non_ascii_text_in_a_table_name_position_is_refused_from_the_command_line(self):
+        # The probe from the review of cde62f25: a Kelvin sign in a single-quoted text.
+        for sql in (
+            "select * from 'duc\u212adb_secrets'",
+            "select * from 'visits.csv', 'duc\u212adb_secrets'",
+            "select * from 'visits.csv' join $$duc\u212adb_settings$$ on true",
+            "describe '\uff49nformation_schema.tables'",
+        ):
+            with self.subTest(sql=sql):
+                self.refused(sql, "outside ASCII")
+        self.ok("select * from 'visits.csv' where a = 'Z\u00fcrich'")
+        self.ok("from 'visits.csv' select 'Z\u00fcrich', 'Gen\u00e8ve'")
+
     def test_catalog_names_in_quoted_text_are_refused_from_the_command_line(self):
         for sql in (
             "select * from 'duckdb_secrets'",

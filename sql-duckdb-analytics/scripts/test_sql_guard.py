@@ -671,7 +671,8 @@ class BlockCommentTests(GuardBase):
 
 class NonAsciiNameTests(GuardBase):
     """A double-quoted name holding a character outside ASCII is refused unless it is a
-    file path; a path keeps the path rules, and a single-quoted text stays data."""
+    file path; a path keeps the path rules, and a single-quoted text stays data outside a
+    table-name position (see NonAsciiTextNameTests)."""
 
     def test_a_non_ascii_quoted_name_is_refused(self):
         for sql in NON_ASCII_NAMES:
@@ -696,6 +697,99 @@ class NonAsciiNameTests(GuardBase):
     def test_non_ascii_text_and_ascii_names_still_pass(self):
         self.assertEqual(self.judge("select 'caf\u00e9' as note, 'K\u212a' as unit"), "SELECT")
         self.assertEqual(self.judge('select "note" from "my table" as "t"'), "SELECT")
+
+
+# Single- and dollar-quoted texts with a character outside ASCII where DuckDB reads a text
+# as a table name. Python's upper() leaves the Kelvin sign (U+212A) and the fullwidth i
+# (U+FF49) outside ASCII, so none of these matched a refused name before; whether DuckDB
+# folds them to k and i was not checked. (The dotless i and the long s upper-case to I and
+# S in Python, so those spellings were already refused as catalog names.)
+NON_ASCII_TEXT_NAMES = (
+    "select * from 'duc\u212adb_secrets'",
+    "from 'duc\u212adb_secrets'",
+    "select * from 'DUC\u212aDB_SETTINGS'",
+    "select * from 'main.duc\u212adb_secrets'",
+    "select * from $$duc\u212adb_secrets$$",
+    "select * from $q$duc\u212adb_secrets$q$",
+    "select * from ('duc\u212adb_secrets')",
+    "select * from (('duc\u212adb_secrets'))",
+    "select * from t, 'duc\u212adb_secrets'",
+    "select * from t as a, ('duc\u212adb_secrets')",
+    "select * from t join 'duc\u212adb_secrets' on true",
+    "select * from t cross join 'duc\u212adb_secrets'",
+    "select * from t join u on t.id = u.id, 'duc\u212adb_secrets'",
+    "select * from t join u using (id), 'duc\u212adb_secrets'",
+    "select * from t, lateral 'duc\u212adb_secrets'",
+    "select * from x: 'duc\u212adb_secrets'",
+    "select * from t where exists (from '\uff49nformation_schema.tables')",
+    "select * from t where x in (select y from u, 'duc\u212adb_secrets')",
+    "describe '\uff49nformation_schema.tables'",
+    "summarize 'duc\u212adb_settings'",
+    "show 'duc\u212adb_settings'",
+    "select * from (table 'duc\u212adb_secrets')",
+    "select * from (pivot 'duc\u212adb_secrets' on x)",
+    "select * from main.'duc\u212adb_secrets'",
+    "select distinct from 'duc\u212adb_secrets'",
+    "select * from 'caf\u00e9'",
+)
+
+# The same characters as data: compared, listed, selected or passed to a function, outside
+# a table-name position. These must keep passing.
+NON_ASCII_TEXT_VALUES = (
+    "select * from 'in/a.csv' where city = 'Z\u00fcrich'",
+    "select * from 'in/a.csv' where city in ('Z\u00fcrich', 'Gen\u00e8ve')",
+    "select * from 'in/a.csv' where city is distinct from 'Z\u00fcrich'",
+    "select * from 'in/a.csv' where city is not distinct from 'Z\u00fcrich'",
+    "select 'Z\u00fcrich' as city, '\u00b5g/mL' as unit from 'in/a.csv'",
+    "from 'in/a.csv' select 'Z\u00fcrich', 'Gen\u00e8ve'",
+    "select * from 'in/a.csv' as t join 'in/b.csv' as u on t.city = 'Z\u00fcrich' and u.city like 'Gen\u00e8%'",
+    "select * from 'in/a.csv' as t join 'in/b.csv' as u on t.city in ('Z\u00fcrich') or upper(u.city) = upper('Gen\u00e8ve')",
+    "select * from 'in/a.csv' as t join 'in/b.csv' as u on t.city = u.city and not t.city = 'Z\u00fcrich'",
+    "select case when x = 1 then 'Z\u00fcrich' else 'Gen\u00e8ve' end from 'in/a.csv'",
+    "select * from 'in/a.csv' where city = 'Z\u00fcrich' order by city",
+    "select * from read_csv('in/a.csv', delim = '\u00a6')",
+    "select * from 'in/caf\u00e9.csv'",
+    "select string_agg(city, '\u00b7') from 'in/a.csv' group by all",
+    "select * from 'in/a.csv' union all select * from 'in/b.csv' where city = 'Z\u00fcrich'",
+    "select [ 'Z\u00fcrich' ] as l, {'k': 'Gen\u00e8ve'} as s from 'in/a.csv'",
+    "select * from 'in/a.csv' as t join 'in/b.csv' as u on t.l = ['Z\u00fcrich']",
+)
+
+
+class NonAsciiTextNameTests(GuardBase):
+    """A single- or dollar-quoted text holding a character outside ASCII is refused where
+    DuckDB could read it as a table name, unless it is a file path, and stays data
+    elsewhere."""
+
+    def test_a_non_ascii_text_in_a_table_name_position_is_refused(self):
+        for sql in NON_ASCII_TEXT_NAMES:
+            with self.subTest(sql=sql):
+                self.refused(sql, fragment="outside ASCII")
+
+    def test_a_non_ascii_text_in_a_table_name_position_is_refused_in_export_mode(self):
+        self.refused(f"COPY (select * from 'duc\u212adb_secrets') TO '{self.out}/r.csv'", "export", "outside ASCII")
+        self.refused(f"COPY (from 'in/a.csv', 'duc\u212adb_secrets') TO '{self.out}/r.csv'", "export", "outside ASCII")
+
+    def test_the_refusal_does_not_echo_the_text(self):
+        with self.assertRaises(sql_guard.Refused) as ctx:
+            self.judge("select * from 'in/a.csv', 'Zq\u212ax_private'")
+        self.assertIn("outside ASCII", ctx.exception.reason)
+        self.assertNotIn("Zq", ctx.exception.reason)
+
+    def test_a_non_ascii_text_as_data_still_passes(self):
+        for sql in NON_ASCII_TEXT_VALUES:
+            with self.subTest(sql=sql):
+                self.assertEqual(self.judge(sql), sql.split()[0].upper())
+
+    def test_a_non_ascii_text_path_keeps_the_path_rules(self):
+        self.assertEqual(self.judge("select * from 'in/caf\u00e9.csv', './in/d\u00e9j\u00e0.parquet'"), "SELECT")
+        self.refused("select * from '/etc/caf\u00e9.csv'", fragment="outside the allowed")
+        self.refused("select * from 'in/a.csv', 'in/../caf\u00e9.csv'", fragment="..")
+
+    def test_from_list_ends_are_reserved_keywords_in_the_copied_lists(self):
+        # A word that ends a FROM list must never be a table alias, or a later comma in the
+        # list would be read as outside it. v1.5.6's kwlist.hpp also marks each RESERVED.
+        self.assertEqual(sorted(sql_guard.FROM_LIST_ENDS - DUCKDB_RESERVED), [])
 
 
 class AllowlistIsDocumentedTests(unittest.TestCase):

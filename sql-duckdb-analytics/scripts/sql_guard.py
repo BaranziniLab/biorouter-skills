@@ -104,6 +104,29 @@ GRAMMAR_BEFORE_PAREN = frozenset({
 AFTER_CLOSE_PAREN = frozenset({"OVER", "FILTER"})
 BY_LEADERS = frozenset({"GROUP", "ORDER", "PARTITION"})
 
+# Where DuckDB may read a single- or dollar-quoted text as a table name (read from the
+# grammar of v1.5.6 and v2.0.1 as text, not checked against a DuckDB build): right after one
+# of these words (FROM 'x', JOIN 'x', DESCRIBE 'x', TABLE 'x'), also through opening
+# parentheses (FROM ('x')), and inside a FROM list (FROM a, 'x' and FROM a: 'x').
+TABLE_NAME_WORDS = frozenset({
+    "FROM", "JOIN", "LATERAL", "ONLY", "TABLE", "DESCRIBE", "DESC", "SUMMARIZE", "SHOW",
+    "PIVOT", "UNPIVOT", "PIVOT_WIDER", "PIVOT_LONGER",
+})
+# A FROM list runs from FROM to the next of these words at the same bracket level. Each is a
+# reserved keyword in DuckDB's keyword files for v1.5.6 and v2.0.1, so none can be a table
+# alias that would end the list early.
+FROM_LIST_ENDS = frozenset({
+    "SELECT", "WHERE", "GROUP", "HAVING", "QUALIFY", "WINDOW", "ORDER", "LIMIT", "OFFSET",
+    "UNION", "EXCEPT", "INTERSECT",
+})
+# Inside a FROM list a text is data only right after one of these: an operator, a list or
+# struct bracket, or a word that takes a value (an ON condition, CASE, an alias after AS).
+# Anywhere else in a FROM list it counts as a table-name position. Fail closed.
+VALUE_BEFORE_PUNCT = frozenset("=<>!+-*/%|&^~[{")
+VALUE_BEFORE_WORDS = frozenset({
+    "AND", "OR", "NOT", "IN", "IS", "LIKE", "ILIKE", "BETWEEN", "WHEN", "THEN", "ELSE", "AS",
+})
+
 # A function that opens a file takes its path from the query text. The guard can
 # only judge a path it can read, so these must be given a quoted path (or a
 # bracketed list of quoted paths) as the first argument.
@@ -142,6 +165,14 @@ BLOCK_COMMENT = "block comments are not allowed; use -- line comments"
 NON_ASCII_NAME = (
     "a double-quoted name with a character outside ASCII is not allowed unless it is a file "
     "path; spell the name in ASCII, or read the column with SELECT *"
+)
+# The same reasoning for a single- or dollar-quoted text, which DuckDB reads as a table name
+# in a FROM list or after JOIN, DESCRIBE, SHOW or TABLE. Elsewhere such a text is data.
+NON_ASCII_TEXT_NAME = (
+    "a quoted text with a character outside ASCII is not allowed where DuckDB could read it as "
+    "a table name (after FROM, JOIN, DESCRIBE, SUMMARIZE, SHOW or TABLE, in a FROM list, or next "
+    "to a dot) unless it is a file path; write a file with its folder ('./name.csv'), or compare "
+    "the text in a WHERE clause"
 )
 
 
@@ -532,13 +563,77 @@ def refused_name(part):
     return part in REFUSED_NAMES or part.startswith(REFUSED_NAME_PREFIXES)
 
 
+def is_comparison_from(tokens, k):
+    """True when tokens[k] is the FROM of IS DISTINCT FROM or IS NOT DISTINCT FROM, a
+    comparison rather than a FROM clause. IS is never a column or table name in DuckDB."""
+    def word(i, value):
+        return i >= 0 and tokens[i][:2] == ("word", value)
+    return (word(k, "FROM") and word(k - 1, "DISTINCT")
+            and (word(k - 2, "IS") or (word(k - 2, "NOT") and word(k - 3, "IS"))))
+
+
+def from_list_states(tokens):
+    """For each token, whether its bracket level is inside a FROM list: after FROM and before
+    the next FROM_LIST_ENDS word at that level. An opening or closing bracket gets the state of
+    the level around it; a new level starts outside a FROM list."""
+    states, outer, current = [], [], False
+    for idx, (kind, value, _line) in enumerate(tokens):
+        if kind == "punct" and value in OPENING:
+            states.append(current)
+            outer.append(current)
+            current = False
+            continue
+        if kind == "punct" and value in CLOSING:
+            current = outer.pop() if outer else False
+            states.append(current)
+            continue
+        if kind == "word":
+            if value == "FROM" and not is_comparison_from(tokens, idx):
+                current = True
+            elif value in FROM_LIST_ENDS:
+                current = False
+        states.append(current)
+    return states
+
+
+def table_name_position(tokens, idx, states):
+    """True where DuckDB could read the text at tokens[idx] as a table name: next to a dot,
+    right after a TABLE_NAME_WORDS word, or inside a FROM list anywhere but right after a
+    VALUE_BEFORE_PUNCT or VALUE_BEFORE_WORDS token. Opening parentheses right before the text
+    are looked through, so FROM ('x') and FROM a, ('x') count while upper('x') and IN ('x')
+    do not. A position inside a FROM list that is not known to hold a value counts."""
+    if idx + 1 < len(tokens) and tokens[idx + 1][:2] == ("punct", "."):
+        return True
+    if idx >= 1 and tokens[idx - 1][:2] == ("punct", "."):
+        return True
+    k = idx - 1
+    while k >= 0 and tokens[k][:2] == ("punct", "("):
+        k -= 1
+    if k < 0:
+        return True
+    kind, value = tokens[k][:2]
+    if kind == "word" and value in TABLE_NAME_WORDS:
+        return not is_comparison_from(tokens, k)
+    if not states[k]:
+        return False
+    if kind == "word":
+        # Through "(", a word is a call or a keyword's list (upper('x'), IN ('x'), USING ('x')).
+        return k == idx - 1 and value not in VALUE_BEFORE_WORDS
+    if kind == "punct":
+        return value not in VALUE_BEFORE_PUNCT
+    return True
+
+
 def check_names(tokens):
     """Refuse catalog, settings, secret and extension names wherever they appear: as a word,
     a double-quoted name, or a single- or dollar-quoted text, which DuckDB reads as a table
     name in a FROM, JOIN or DESCRIBE position. Quoted names and texts are judged part by part,
     so "main.duckdb_secrets" and 'information_schema.tables' are refused like the bare names.
-    A refused text is not repeated in the reason, since it may hold data."""
-    for kind, value, line in tokens:
+    A single- or dollar-quoted text with a character outside ASCII is refused in a table-name
+    position unless it is a file path, as a double-quoted name is (see tokenize). A refused
+    text is not repeated in the reason, since it may hold data."""
+    states = from_list_states(tokens)
+    for idx, (kind, value, line) in enumerate(tokens):
         if kind == "word":
             parts = [value]
         elif kind in ("quoted", "string"):
@@ -551,6 +646,9 @@ def check_names(tokens):
             if kind == "string":
                 raise Refused(STRING_NAME_REASON, line)
             raise Refused(f"the name {shown(part)} is not allowed: catalog, settings, secret and extension names are refused wherever they appear, quoted or not", line)
+        if (kind == "string" and not value.isascii() and not path_like(value)
+                and table_name_position(tokens, idx, states)):
+            raise Refused(NON_ASCII_TEXT_NAME, line)
 
 
 def is_select_star(tokens, k):
