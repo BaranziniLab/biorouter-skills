@@ -1,7 +1,7 @@
 # Hygiene rules H1 to H19
 
 > **What this is.** What the catalog hygiene scanner (`scripts/lib/hygiene-rules.mjs`, run by `node scripts/check-catalog.mjs`) checks, how its declarations and baseline are guarded, and what it cannot see.
-> **Status:** Current, 2026-12-04.
+> **Status** Current as of 2026-12-04 (UTC).
 > **Audience:** anyone who edits a skill, `catalog.json` or the scanner.
 
 ## The rules
@@ -36,7 +36,7 @@ A skill never excuses itself from inside its own folder. What an item may be exc
 
 ## The growth guard
 
-In a pull request (`--require-base --base-ref origin/<base>`) and on a push to `main` (`--require-base --base-ref <the commit before the push>`), `scripts/lib/hygiene-growth.mjs` compares the baseline and the configuration with the base. The base catalog (for H18), the base baseline and the base configuration are all read from the one commit the ref names. Its failures are never baselined.
+In a pull request (`--require-base --base-ref refs/remotes/origin/<base>`) and on a push to `main` (`--require-base --base-ref <the commit before the push>`), `scripts/lib/hygiene-growth.mjs` compares the baseline and the configuration with the base. The base catalog (for H18), the base baseline and the base configuration are all read from the one commit the ref names. Its failures are never baselined. The pull request check looks up the full remote-tracking ref by its exact name. This prevents a tag named `origin/main` from supplying the base.
 
 - A baseline entry is allowed only for content the base branch already holds byte for byte, in an item that is an active row at the same folder there (so the base already checked the file as that item's), or as a re-key (`rekeyed_from`) of an entry the same change removes. A failure in a file the change adds or edits is fixed in that file. An entry with no content pin is never newly added.
 - A pin is the last part of a subject, `@` and at least 16 hex characters of the file's SHA-256. A shorter pin is not read as one.
@@ -44,7 +44,7 @@ In a pull request (`--require-base --base-ref origin/<base>`) and on a push to `
 - Every key of the configuration is judged, not a list of keys. A higher `body_line_cap`, a changed or blanked `canonical_untrusted_content`, a new egress declaration (item, file or host), and a new value in any list fail. A key the guard has no rule for fails on any change. A smaller cap or a removed value passes.
 - A hygiene failure is accepted only from `scripts/hygiene-baseline.json`, and that file holds hygiene rules only. An H1 to H19 entry in `catalog.json`'s or the extension catalog's `baseline_violations` is refused, and the failure it names still fails.
 
-The command fails closed when it cannot read the base. A ref that is missing or names no commit, a value that is not a ref, a shallow clone (check out with `fetch-depth: 0`), and a base file git cannot read or parse each stop the command with exit code 2. `--require-base` needs `--base-ref`; `--base-catalog` cannot stand in for it, because it carries no baseline or configuration.
+The command fails closed when it cannot read the base. A missing or invalid ref, a ref that names no commit, a shallow clone (check out with `fetch-depth: 0`), or a base file Git cannot read or parse each stop the command with exit code 2. `--require-base` needs `--base-ref` to read the baseline and configuration alongside the catalog.
 
 A file the base branch does not hold yet is that file's one-time bootstrap: the change that lands it is not compared with anything for that file, the run prints a `hygiene growth guard bootstrap` warning naming the base commit, and `--json` lists it under `hygiene_bootstrap`. Once the base holds the file, every later change is compared with it. Keep both files on `main` (an empty `baseline_violations` list when nothing is accepted); a deleted configuration fails the check (H10).
 
@@ -54,9 +54,17 @@ The guard and H18 run on every pull request, against its base branch, and on eve
 
 On a push the check runs after the commit has landed. It turns that push's run red; it does not stop the push or undo it, and it reports the finding only once. Each push is compared only with the commit just before it, so the next push to `main`, even an empty or unrelated one, takes the red push's commit as its base. Whatever the red push added (a baseline entry, a declaration, a row without a whole format 2 record) is then part of the base like anything else, and the guard and H18 pass it on the next push, on every later push, and on every later pull request, which is compared with `main`. No later run repeats the finding. A pull request merged while its check is red lands the same way: its merge turns one push run red, and the push after it passes.
 
-So a red catalog run on `main` must be fixed or reverted before anything else is pushed to `main`: remove the entry or declaration and fix the file it excused, or revert the push. Before pushing to `main`, check that its newest push run passed (`gh run list --repo BaranziniLab/biorouter-skills --workflow catalog.yml --branch main --event push --limit 1`). The one red run that is left in place is a change the repository owner made and accepts on purpose, such as a declaration in `scripts/hygiene-config.json` made in a change of its own, which the guard fails by design whoever makes it.
+Fix or revert a failed catalog run on `main` before pushing again. Remove the entry or declaration and fix the file it excused, or revert the push. Before pushing, verify that the current `main` commit has a successful catalog push run. Check the run's commit as well as its conclusion (`gh run list --repo BaranziniLab/biorouter-skills --workflow catalog.yml --branch main --event push --limit 1`). The repository owner may accept a deliberate loosening, such as an egress declaration made in a change of its own.
 
-No check in this repository can close this gap: on a push it reports on a commit that has already landed, and nothing makes a pull request's red check stop its merge. Only a rule on GitHub that stops a red change before it reaches `main` closes it: branch protection on `main` that refuses direct pushes and requires the `catalog` check to pass, or code owner review of the files that define the guard (`scripts/lib/hygiene-*.mjs`, `scripts/hygiene-*.json` including `scripts/hygiene-config.json`, `scripts/check-catalog.mjs`, which runs the guard and H18, and `.github/workflows/catalog.yml`). A `CODEOWNERS` entry binds only a pull request, and only when branch protection on `main` requires code owner review; it does not reach a direct push. Whether to protect `main` or require code owner review is the repository owner's decision. On 2026-12-04 (UTC) `main` had no branch protection and no ruleset, the repository had no `CODEOWNERS` file, and the owner allowed direct pushes to `main`.
+Some changes can land without a failure being reported.
+
+- Cancelling a run by hand before it reports a failure leaves a cancelled run. The next push uses that commit as its base.
+- A disabled workflow starts no run. The newest run in the list may belong to an earlier commit.
+- The push run executes the pushed files. A commit that changes `scripts/check-catalog.mjs`, `scripts/lib/hygiene-*.mjs` or `.github/workflows/catalog.yml` can therefore weaken or remove its own check. A pull request can also change the checker or workflow that evaluates it.
+
+Repository owner decision O9 covers branch protection and code owner review. Branch protection can require pull requests to `main` and require the status check named `check`, the job in the `catalog` workflow. To require review of changes to the guard itself, list `scripts/check-catalog.mjs`, `scripts/lib/hygiene-*.mjs`, `scripts/hygiene-*.json` and `.github/workflows/catalog.yml` in `CODEOWNERS` and enable required code owner review on `main`. Code owner review applies to pull requests, so blocking direct pushes is necessary for that review to cover every change to `main`.
+
+On 2026-12-04 (UTC), `main` had no branch protection or ruleset, the repository had no `CODEOWNERS` file, and the owner allowed direct pushes to `main`.
 
 ## Stated limits
 

@@ -387,7 +387,6 @@ test("the repository's generated NOTICE names every person every shipped source 
       const mine = blocks.filter((b) => b.includes(` material from ${ident}`) && new RegExp(`(^|, )${row.id}( |,)`).test(b.split('\n')[0]));
       assert.ok(mine.length, `${row.id}: no NOTICE block for ${ident}`);
       for (const who of [u.credit, ...(u.people ?? [])].filter(Boolean)) {
-        // A credit is named when the NOTICE prints it, or prints a compound credit that names every part of it.
         // A credit is named when the NOTICE prints it, up to case, spacing and a final stop (an exact duplicate prints once).
         const flat = (t) => t.toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:\s]+$/, '');
         assert.ok(mine.some((b) => flat(b).includes(flat(oneLine(who)))), `${row.id}: ${ident} credits ${who}, which the NOTICE leaves out`);
@@ -824,6 +823,42 @@ test('dedupeCredits fails closed: two credits are one only when their normalised
   assert.deepEqual(dedupeCredits(['B', 'A', 'b', 'C', 'a']), ['B', 'A', 'C']);
 });
 
+test('the same-text rule takes off one stop that closes the text, and nothing wider', () => {
+  const same = (xs) => assert.deepEqual(dedupeCredits(xs), xs);
+  // Spacing around the whole text is trimmed before the stop comes off.
+  assert.deepEqual(dedupeCredits(['Acme', '  Acme.  ']), ['Acme']);
+  assert.deepEqual(dedupeCredits(['Acme;', 'acme:']), ['Acme;']);
+  // A space before the stop is part of the text: "Acme ." is not "Acme".
+  same(['Acme', 'Acme .']);
+  same(['Acme .', 'Acme']);
+  // One stop only: a doubled stop, or a stop that is not one of the four, keeps the credit.
+  same(['Acme', 'Acme..']);
+  same(['Acme', 'Acme.,']);
+  same(['Acme', 'Acme!']);
+  // The same rule holds for citations.
+  assert.deepEqual(dedupeCites(['Doe J. Title. 2026', 'Doe J. Title. 2026 .']), ['Doe J. Title. 2026', 'Doe J. Title. 2026 .']);
+});
+
 test('dedupeCites prints a citation once whatever its case, spacing or final stop', () => {
   assert.deepEqual(dedupeCites(['Doe J. Title. 2026.', 'doe j.  title. 2026', 'Roe K. Other. 2025.']), ['Doe J. Title. 2026.', 'Roe K. Other. 2025.']);
+});
+
+test('NOTICE: a citation that several items record for one source prints exactly once in its block', () => {
+  const shared = { repo: 's-org/s-skills', display: 's-skills', url: 'https://github.com/s-org/s-skills', path: 'skills/one', copyright: 'Copyright (c) 2026 S Org', credit: 'S Org' };
+  const rowOf = (id, extra) => adaptedRow(id, { source: { ...adaptedRow(id).source, upstreams: [upstream(), upstream({ ...shared, ...extra })] } });
+  const items = [
+    rowOf('alpha', { cite: 'S Org. S Skills.' }),
+    rowOf('beta', { path: 'skills/two', cite: 's org.  S Skills' }),
+    rowOf('gamma', { path: 'skills/three', cite: 'S ORG. S SKILLS.' }),
+    rowOf('delta', { path: 'skills/four', cite: 'Hopper G. S Skills, part two.' }),
+    rowOf('omega', { path: 'skills/five', cite: 'Hopper G. S Skills, part two .' }),
+  ];
+  const block = renderNotice(catalogOf(items)).split('\n\n').find((b) => b.includes('s-org/s-skills')).trimEnd();
+  const cites = block.split('\n').filter((l) => l.startsWith('Cite: '));
+  // Three spellings of one citation print once, as the first item spells it.
+  assert.deepEqual(cites, [
+    'Cite: S Org. S Skills.',
+    'Cite: Hopper G. S Skills, part two.',
+    'Cite: Hopper G. S Skills, part two .',
+  ]);
 });

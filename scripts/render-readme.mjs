@@ -275,9 +275,11 @@ const squash = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 
 /**
  * What makes two credits or citations the same: case, runs of spacing and one
- * trailing full stop, comma, semicolon or colon do not. Nothing else.
+ * trailing full stop, comma, semicolon or colon do not. Nothing else: the stop
+ * must close the text, so "Acme ." (a space before it) stays apart from "Acme".
+ * The text is trimmed before the stop comes off, never after.
  */
-const sameKey = (c) => squash(c).replace(/[.,;:]$/, '').trim();
+const sameKey = (c) => squash(c).replace(/[.,;:]$/, '');
 
 /**
  * Credit lines with a repeat of the same normalised text dropped (see `sameKey`),
