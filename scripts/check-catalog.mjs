@@ -2,6 +2,13 @@
 // Checks catalog.json against the skill folders, the BAAM duplicate rules and
 // the provenance rules (PV1 to PV13 and PV18; the row rules live in
 // lib/catalog-rules.mjs, the folder halves of PV7 to PV11 and PV13 here).
+// The hygiene rules H1 to H19 (lib/hygiene-rules.mjs, declarations in
+// hygiene-config.json, failures that exist today in hygiene-baseline.json) cover
+// summaries and keywords, relative paths, shared copies, retired ids, length
+// caps, refused strings, tool look-alikes, component aliases, vendored copies,
+// hidden Unicode, network calls, .env reads, pipes into a shell, prompt-override
+// text, eval folders, copies of untrusted-content.md, new or touched rows, and
+// the job-domain vocabulary. They run when scripts/hygiene-config.json exists.
 // Failures that exist today are accepted from catalog.json's baseline_violations
 // and, for PV1 to PV13, from provenance-baseline.json. PV18 (every person
 // credited on a source or an idea has a recorded basis) has no baseline.
@@ -10,12 +17,16 @@
 //   node scripts/check-catalog.mjs --jobs <jobs.json> --extensions <extensions.json>
 //                                                        # plus the cross-kind rules (D1, D2, D4, G1)
 //   node scripts/check-catalog.mjs --json                # machine-readable result
+//   node scripts/check-catalog.mjs --require-base --base-ref baranzini/main     # a pull request: H18 (a new or touched row is in format 2)
+//                                                        # and the growth guard of the hygiene baseline and config, both read
+//                                                        # from that one commit; a missing or invalid ref or a shallow clone fails
 //   node scripts/check-catalog.mjs --scores 0.10         # print every look-alike pair at or above 0.10
 //
 // Exit code 0 when nothing fails (warnings allowed), 1 when something fails.
 // No dependencies.
 
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -70,6 +81,8 @@ import {
 export function folderFileKinds() {
   return Object.entries(FOLDER_FILE_SUBJECTS).map(([rule, kinds]) => `${rule} ${kinds.join(', ')}`).join('; ');
 }
+import { HYGIENE_BASELINE_FILE, HYGIENE_CONFIG_FILE, hygieneFailures, readHygieneBaseline, readHygieneConfig } from './lib/hygiene-rules.mjs';
+import { GROWTH_RULE, hygieneGrowthFailures } from './lib/hygiene-growth.mjs';
 import { PROVENANCE_FILE, renderProvenanceMd } from './lib/provenance-md.mjs';
 import { REPO_ROOT, bundleComponents, discoverFolders, readSkillFile, skillFilesIn, listTree } from './lib/repo.mjs';
 import { setMetadata } from './lib/frontmatter.mjs';
@@ -89,6 +102,8 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 export const PROVENANCE_BASELINE_RULE = /^PV(?:[1-9]|1[0-3])$/;
 /** Any provenance rule, PV14 and later included (landing's): none may sit in catalog.json. */
 export const PROVENANCE_RULE = /^PV\d+$/;
+/** The hygiene rules: their entries live in scripts/hygiene-baseline.json, behind the growth guard, and nowhere else. */
+export const HYGIENE_RULE = /^H(?:[1-9]|1[0-9])$/;
 
 function cmpSemver(a, b) {
   const pa = a.split('.').map(Number);
@@ -602,6 +617,9 @@ export function runCheck({
   root = REPO_ROOT, catalog, builtins, jobs = null, extensions = null,
   provenance = readProvenanceBaseline(root),
   frozenRows = { count: PROVENANCE_BASELINE_ROWS, sha256: PROVENANCE_BASELINE_ROWS_SHA256 },
+  hygiene = fs.existsSync(path.join(root, HYGIENE_CONFIG_FILE)),
+  hygieneBaseline = null, baseCatalog = null, requireHygiene = false, requireBase = false,
+  baseHygiene = null,
 } = {}) {
   const errors = [];
   const warnings = [];
@@ -670,7 +688,10 @@ export function runCheck({
       return !(passes(a, owners[1]) && b.status === 'active') && !(passes(b, owners[0]) && a.status === 'active');
     })
   );
-  raw.push(...ruleD3(rowsOnly.filter((i) => i.kind !== 'bundled-skill'), { threshold, genericWords }));
+  // A pair of two extension rows is the app catalog's to judge (its own check
+  // runs D3); this repository fails only a pair that has a skill in it.
+  raw.push(...ruleD3(rowsOnly.filter((i) => i.kind !== 'bundled-skill'), { threshold, genericWords })
+    .filter((f) => !f.refs.every((ref) => ref.startsWith('extension:'))));
   raw.push(...ruleD4(all, builtinNames));
   raw.push(...ruleD5(all, { threshold: componentThreshold, genericWords, builtins: builtinNames }));
   raw.push(...ruleD6(bodies.filter((b) => seen.get(b.id)?.status === 'active'), { isTemplate: templatePredicate(root) }));
@@ -680,12 +701,72 @@ export function runCheck({
     warnings.push(...g.warnings);
   }
 
+  // The hygiene rules H1 to H19 (lib/hygiene-rules.mjs). They run when the
+  // repository carries scripts/hygiene-config.json (or when asked to), and the
+  // failures that exist today are accepted from scripts/hygiene-baseline.json.
+  const hygieneEntries = [];
+  // The growth guard's failures, and those of the checks that decide whether it
+  // can run, are never baselined.
+  const hygieneGrowth = [];
+  const hygieneOn = hygiene || requireHygiene;
+  // The command line refuses to run without the config (deleting it must not turn
+  // the rules off) and, in a pull request, without the base H18 and the growth
+  // guard compare against.
+  if (requireHygiene && !fs.existsSync(path.join(root, HYGIENE_CONFIG_FILE)))
+    raw.push(fail('H10', 'config-missing', `${HYGIENE_CONFIG_FILE} is missing; the hygiene rules H1 to H19 cannot be switched off by removing it`));
+  if (requireBase && !baseCatalog)
+    hygieneGrowth.push(fail('H18', 'base-missing', 'H18 needs the base catalog (--base-ref) and was given none'));
+  if (requireBase && hygieneOn && !baseHygiene)
+    hygieneGrowth.push(fail(GROWTH_RULE, 'base-hygiene-missing', `the growth guard needs the base branch's ${HYGIENE_BASELINE_FILE} and ${HYGIENE_CONFIG_FILE} (--base-ref) and was given none; --base-catalog alone does not carry them`));
+  if (hygieneOn) {
+    raw.push(...hygieneFailures({
+      root, catalog, jobs, baseCatalog,
+      config: readHygieneConfig(root),
+      provenanceEntries: list(provenance?.baseline_violations),
+      extraJobs: list(jobs?.required).map((j) => j?.job).filter(Boolean),
+    }));
+    // Only hygiene rules are accepted from the hygiene baseline.
+    for (const b of hygieneBaseline ?? readHygieneBaseline(root)) {
+      if (HYGIENE_RULE.test(String(b?.rule ?? ''))) hygieneEntries.push(b);
+      else hygieneGrowth.push(fail(GROWTH_RULE, `misplaced:${b?.rule}::${b?.subject}`, `${HYGIENE_BASELINE_FILE} lists ${b?.rule} ${b?.subject}; it holds hygiene rules (H1 to H19) only`));
+    }
+    // The growth guard: in a pull request (a base branch given), the baseline and the
+    // declarations may not gain a failure or a declaration the base does not have.
+    // A file the base does not hold yet is that file's one-time bootstrap: it is said, never silent.
+    if (baseHygiene) {
+      warnings.push(...list(baseHygiene.notes));
+      hygieneGrowth.push(...hygieneGrowthFailures({
+        headBaseline: hygieneBaseline ?? readHygieneBaseline(root),
+        baseBaseline: baseHygiene.baseline,
+        headConfig: readHygieneConfig(root),
+        baseConfig: baseHygiene.config,
+        bootstrap: baseHygiene.bootstrap ?? {},
+        shaOf: baseHygiene.shaOf,
+        rowPath: (id) => list(catalog?.items).find((r) => r.id === id)?.path ?? null,
+        // Base-held content counts only for a row the base checked: active there, at the same folder.
+        baseRowPath: (id) => {
+          const was = list(baseCatalog?.items).find((r) => r.id === id);
+          return was?.status === 'active' ? (was.path ?? null) : null;
+        },
+      }));
+    }
+  }
+  // A hygiene failure is accepted only from scripts/hygiene-baseline.json, which the
+  // growth guard watches; catalog.json's and the extension catalog's baselines cannot hold one.
+  for (const [where, doc] of [["catalog.json's", catalog], ["the extension catalog's", extensions]]) {
+    for (const b of list(doc?.baseline_violations)) {
+      if (HYGIENE_RULE.test(String(b?.rule ?? '')))
+        hygieneGrowth.push(fail(GROWTH_RULE, `misplaced:${b.rule}::${b.subject}`, `${where} baseline_violations lists ${b.rule} ${b.subject}; a hygiene failure is accepted only from ${HYGIENE_BASELINE_FILE}, behind the growth guard`));
+    }
+  }
+
   // The baselines: catalog.json's and the extension catalog's (no provenance
   // entry of a skill row may sit in either) and provenance-baseline.json's,
   // after its guard.
   const guard = provenanceBaselineProblems(provenance, catalog, frozenRows, { extensions });
-  const catalogBaseline = list(catalog?.baseline_violations).filter((b) => !PROVENANCE_RULE.test(String(b?.rule ?? '')));
-  const baseline = [...catalogBaseline, ...guard.entries, ...extensionBaselineEntries(extensions)];
+  const catalogBaseline = list(catalog?.baseline_violations).filter((b) => !PROVENANCE_RULE.test(String(b?.rule ?? '')) && !HYGIENE_RULE.test(String(b?.rule ?? '')));
+  const extensionEntries = extensionBaselineEntries(extensions).filter((b) => !HYGIENE_RULE.test(String(b?.rule ?? '')));
+  const baseline = [...catalogBaseline, ...guard.entries, ...extensionEntries, ...hygieneEntries];
   const done = [...(catalog?.done_work_packages ?? []), ...list(provenance?.done_work_packages), ...(extensions?.done_work_packages ?? [])];
   // Cross-kind entries (they need jobs.json or the extension catalog) only
   // apply when those were given.
@@ -694,7 +775,102 @@ export function runCheck({
   errors.push(...result.errors);
   // The guard's own failures are never baselined.
   errors.push(...guard.problems);
-  return { errors, warnings, accepted: result.accepted, raw, threshold };
+  errors.push(...hygieneGrowth);
+  return { errors, warnings, accepted: result.accepted, raw, threshold, hygieneBootstrap: Object.keys(baseHygiene?.bootstrap ?? {}).filter((k) => baseHygiene.bootstrap[k]) };
+}
+
+/** git in the repository at root, never through a shell; pathspecs are literal. */
+function git(root, args, opts = {}) {
+  return spawnSync('git', ['--literal-pathspecs', '-C', root, ...args], { maxBuffer: 64 * 1024 * 1024, ...opts });
+}
+
+/**
+ * The base a pull request is judged against, pinned to the one commit its ref
+ * names: { ref, commit, blob(path) }. blob returns a file's bytes, or null when
+ * the base has no file there. Every way the base cannot be read throws (the
+ * command then exits 2), so the checks that need it never pass for want of it:
+ * a ref that is missing or names no commit, a value that is not a ref, a
+ * shallow clone (whose history is cut short), and a file git cannot read.
+ */
+export function openBaseRef(root, ref) {
+  if (typeof ref !== 'string' || !ref.trim() || ref.startsWith('-') || /[\s\0]/.test(ref))
+    throw new Error(`--base-ref needs a git ref such as origin/main, not ${JSON.stringify(ref)}`);
+  const shallow = git(root, ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8' });
+  if (shallow.status !== 0) throw new Error(`cannot read git in ${root}: ${String(shallow.stderr ?? shallow.error?.message ?? '').trim()}`);
+  if (String(shallow.stdout).trim() !== 'false')
+    throw new Error(`${root} is a shallow clone, so the base ${ref} cannot be trusted to be read in full; check out the whole history (actions/checkout with fetch-depth: 0) and fetch the base branch`);
+  const resolved = git(root, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { encoding: 'utf8' });
+  const commit = String(resolved.stdout ?? '').trim();
+  if (resolved.status !== 0 || !/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(commit))
+    throw new Error(`the base ref ${ref} names no commit in ${root}; fetch the base branch first (in a pull request, git fetch origin <base branch>)`);
+  const blob = (p) => {
+    const tree = git(root, ['ls-tree', '-z', '--full-tree', commit, '--', p], { encoding: 'utf8' });
+    if (tree.status !== 0) throw new Error(`cannot list ${p} at ${ref} (${commit}): ${String(tree.stderr).trim()}`);
+    const line = String(tree.stdout).split('\0').find((l) => l.endsWith(`\t${p}`));
+    if (!line) return null;
+    const [, type, oid] = line.split('\t')[0].split(' ');
+    if (type !== 'blob') return null;
+    const shown = git(root, ['cat-file', 'blob', oid]);
+    if (shown.status !== 0) throw new Error(`cannot read ${p} at ${ref} (${commit}): ${String(shown.stderr).trim()}`);
+    return shown.stdout;
+  };
+  return { ref, commit, blob };
+}
+
+/** A JSON file at the base (null when the base has none); a file that is not JSON throws. */
+function baseJson(base, p) {
+  const bytes = base.blob(p);
+  if (bytes === null) return null;
+  try {
+    return JSON.parse(bytes.toString('utf8'));
+  } catch (e) {
+    throw new Error(`${p} at ${base.ref} (${base.commit}) is not valid JSON: ${e.message}`);
+  }
+}
+
+/**
+ * The base branch's hygiene baseline and config and a reader of its file
+ * hashes, for the growth guard. `ref` is a git ref (opened with openBaseRef, so
+ * a missing or invalid ref or a shallow clone throws) or a base it returned.
+ * Returns { ref, commit, bootstrap, baseline, config, shaOf, notes }:
+ *   - a file the base does not hold is that file's one-time bootstrap: the change
+ *     that lands it has nothing to compare it with, so bootstrap.baseline or
+ *     bootstrap.config is true, its value is null, and notes says so (runCheck
+ *     prints every note as a warning), never a silent pass. Once the base holds
+ *     the file, every later change is compared with it;
+ *   - shaOf(path) gives the full SHA-256 hex of a base file, or null when absent.
+ */
+export function readBaseHygiene(root, ref) {
+  const base = typeof ref === 'string' ? openBaseRef(root, ref) : ref;
+  const baselineDoc = baseJson(base, HYGIENE_BASELINE_FILE);
+  const config = baseJson(base, HYGIENE_CONFIG_FILE);
+  const at = `${base.ref} (${base.commit})`;
+  const bootstrap = { baseline: baselineDoc === null, config: config === null };
+  const notes = [];
+  for (const [half, file] of [['baseline', HYGIENE_BASELINE_FILE], ['config', HYGIENE_CONFIG_FILE]]) {
+    if (bootstrap[half]) notes.push(`hygiene growth guard bootstrap: the base ${at} has no ${file}, so this change lands it and its ${half === 'baseline' ? 'entries are' : 'declarations are'} not compared with anything; the change is reviewed as a whole, and every later change is compared with it`);
+  }
+  const shaOf = (p) => {
+    const bytes = base.blob(p);
+    return bytes === null ? null : crypto.createHash('sha256').update(bytes).digest('hex');
+  };
+  return {
+    ref: base.ref,
+    commit: base.commit,
+    bootstrap,
+    baseline: bootstrap.baseline ? null : list(baselineDoc?.baseline_violations),
+    config: bootstrap.config ? null : config,
+    shaOf,
+    notes,
+  };
+}
+
+/** The base catalog of a pull request; a base with no catalog.json throws. */
+export function readBaseCatalog(root, ref) {
+  const base = typeof ref === 'string' ? openBaseRef(root, ref) : ref;
+  const doc = baseJson(base, 'catalog.json');
+  if (doc === null) throw new Error(`the base ${base.ref} (${base.commit}) has no catalog.json`);
+  return doc;
 }
 
 function parseArgs(argv) {
@@ -708,6 +884,10 @@ function parseArgs(argv) {
     else if (a === '--extensions') args.extensions = path.resolve(argv[++i]);
     else if (a === '--builtins') args.builtins = path.resolve(argv[++i]);
     else if (a === '--scores') args.scores = Number(argv[++i]);
+    else if (a === '--base-ref') args.baseRef = argv[++i];
+    else if (a === '--base-catalog') args.baseCatalog = path.resolve(argv[++i]);
+    else if (a === '--require-base') args.requireBase = true;
+    else if (a === '--write-hygiene-baseline') args.writeHygieneBaseline = true;
     else if (a === '--help' || a === '-h') args.help = true;
     else throw new Error(`unknown argument ${a}`);
   }
@@ -724,7 +904,7 @@ async function main() {
   }
   const catalog = readJson(args.catalog ?? path.join(args.root, 'catalog.json'));
   const builtins = readJson(args.builtins ?? path.join(args.root, 'builtin-skill-names.json'));
-  const jobs = args.jobs ? readJson(args.jobs) : null;
+  const jobs = args.jobs ? (readJson(args.jobs) ?? {}) : null;
   const extensions = args.extensions ? readJson(args.extensions) : null;
   if (args.scores != null) {
     const { items } = skillItems(args.root, catalog);
@@ -733,9 +913,34 @@ async function main() {
       console.log(`${p.score.toFixed(3)}  ${p.a.ref}  ${p.b.ref}`);
     return 0;
   }
-  const res = runCheck({ root: args.root, catalog, builtins, jobs, extensions });
+  // A pull request (--require-base) reads the base catalog and the base hygiene
+  // files from the one commit --base-ref names; --base-catalog cannot stand in.
+  if (args.requireBase && !args.baseRef) throw new Error('--require-base needs --base-ref: H18 and the growth guard read the base catalog, baseline and config from that commit');
+  if (args.requireBase && args.baseCatalog) throw new Error('--require-base reads the base catalog from --base-ref; drop --base-catalog');
+  const base = args.baseRef ? openBaseRef(args.root, args.baseRef) : null;
+  const baseCatalog = args.baseCatalog ? readJson(args.baseCatalog) : base ? readBaseCatalog(args.root, base) : null;
+  if (args.writeHygieneBaseline) {
+    const raw = hygieneFailures({ root: args.root, catalog, jobs, config: readHygieneConfig(args.root), baseCatalog,
+      extraJobs: list(jobs?.required).map((j) => j?.job).filter(Boolean) });
+    const entries = raw.filter((f) => f.rule !== 'H18').map((f) => ({
+      rule: f.rule, subject: f.subject, wp: 'W19-HYGIENE', since: '2026-12-01',
+      note: 'Existed when the hygiene rules landed; fix the item and remove this entry.',
+      ...(f.rule === 'H19' && f.subject.startsWith('domain:') ? { cross_kind: true } : {}),
+    }));
+    entries.sort((a, b) => `${a.rule}::${a.subject}`.localeCompare(`${b.rule}::${b.subject}`));
+    const doc = {
+      format: 1,
+      description: 'Failures of the hygiene rules H1 to H19 (scripts/lib/hygiene-rules.mjs) that existed when they landed. Every entry is fixed by changing its item, then removed here; a new failure is never added by hand.',
+      baseline_violations: entries,
+    };
+    fs.writeFileSync(path.join(args.root, 'scripts/hygiene-baseline.json'), `${JSON.stringify(doc, null, 2)}\n`);
+    console.log(`wrote ${entries.length} hygiene baseline entries`);
+    return 0;
+  }
+  const baseHygiene = base ? readBaseHygiene(args.root, base) : null;
+  const res = runCheck({ root: args.root, catalog, builtins, jobs, extensions, baseCatalog, requireHygiene: true, requireBase: Boolean(args.requireBase), baseHygiene });
   if (args.json) {
-    console.log(JSON.stringify({ ok: res.errors.length === 0, errors: res.errors, warnings: res.warnings, accepted: res.accepted }, null, 2));
+    console.log(JSON.stringify({ ok: res.errors.length === 0, errors: res.errors, warnings: res.warnings, accepted: res.accepted, hygiene_bootstrap: res.hygieneBootstrap }, null, 2));
   } else {
     const active = (catalog.items ?? []).filter((r) => r.status === 'active').length;
     console.log(`catalog: ${(catalog.items ?? []).length} rows, ${active} active; look-alike threshold ${res.threshold}`);
