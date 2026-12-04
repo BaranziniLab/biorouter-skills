@@ -58,7 +58,7 @@ The OMOP common data model keeps one table per kind of fact (`person`, `visit_oc
 -- people with at least one visit, and how many visits each had (invented table names)
 WITH v AS (
     SELECT person_id, count(*) AS n
-    FROM 'visit_occurrence.parquet'
+    FROM '/data/in/visit_occurrence.parquet'
     GROUP BY person_id
 )
 SELECT
