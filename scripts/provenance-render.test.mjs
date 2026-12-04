@@ -802,22 +802,26 @@ test('NOTICE: many entries are all listed, each once', () => {
   for (let i = 0; i < 40; i++) assert.equal(b.split(`lib/dir${i} (2 files)`).length, 2, `dir${i}`);
 });
 
-test('dedupeCredits drops a credit only when its normalised text equals another credit', () => {
-  assert.deepEqual(dedupeCredits(['Li', 'Wei Li']), ['Li', 'Wei Li']);
-  assert.deepEqual(dedupeCredits(['Wei Li', 'Li']), ['Wei Li', 'Li']);
-  assert.deepEqual(dedupeCredits(['Anthropic', 'Anthropic Foundation']), ['Anthropic', 'Anthropic Foundation']);
-  assert.deepEqual(dedupeCredits(['Anthropic Foundation', 'Anthropic']), ['Anthropic Foundation', 'Anthropic']);
-  assert.deepEqual(dedupeCredits(['Johnson', 'Johnson and Johnson']), ['Johnson', 'Johnson and Johnson']);
-  assert.deepEqual(dedupeCredits(['Johnson and Johnson', 'Johnson']), ['Johnson and Johnson', 'Johnson']);
-  assert.deepEqual(dedupeCredits(['Acme (Jane Doe)', 'Acme (John Roe)']), ['Acme (Jane Doe)', 'Acme (John Roe)']);
-  assert.deepEqual(dedupeCredits(['Synthetic Sciences (InkVell Inc.)', 'Synthetic Sciences']), ['Synthetic Sciences (InkVell Inc.)']);
-  assert.deepEqual(dedupeCredits(['Synthetic Sciences', 'Synthetic Sciences (InkVell Inc.)']), ['Synthetic Sciences (InkVell Inc.)']);
-  assert.equal(dedupeCredits(['Jane Doe', 'JANE  DOE.']).length, 1);
-  assert.equal(dedupeCredits(['Example Org.', 'example org']).length, 1);
-  // Compound credits that repeat an organisation stay as the source wrote them.
-  assert.deepEqual(dedupeCredits(['K-Dense Inc.', 'K-Dense Inc., Timothy Kassis']), ['K-Dense Inc.', 'K-Dense Inc., Timothy Kassis']);
-  assert.deepEqual(dedupeCredits(['Jane Doe', 'Example Org; Jane Doe']), ['Jane Doe', 'Example Org; Jane Doe']);
-  assert.deepEqual(dedupeCredits(['ToolUniverse team (lead Jane Doe)', 'Jane Doe and the ToolUniverse team']), ['ToolUniverse team (lead Jane Doe)', 'Jane Doe and the ToolUniverse team']);
+test('dedupeCredits fails closed: two credits are one only when their normalised full text is equal', () => {
+  const same = (xs) => assert.deepEqual(dedupeCredits(xs), xs);
+  same(['Foo (Alpha Inc.)', 'Foo (Beta Inc.)']);
+  same(['Synthetic Sciences', 'Synthetic Sciences (InkVell Inc.)']);
+  same(['Synthetic Sciences (InkVell Inc.)', 'Synthetic Sciences']);
+  same(['Acme', 'Acme (Jane Doe)']);
+  same(['Acme (Jane Doe)', 'Acme (John Roe)']);
+  same(['Li', 'Wei Li']);
+  same(['Wei Li', 'Li']);
+  same(['Anthropic', 'Anthropic Foundation']);
+  same(['Johnson', 'Johnson and Johnson']);
+  same(['Jane Doe (UCSF)', 'Jane Doe (UCSF Inc.)']);
+  same(['K-Dense Inc.', 'K-Dense Inc., Timothy Kassis']);
+  same(['Jane Doe', 'Example Org; Jane Doe']);
+  same(['ToolUniverse team (lead Jane Doe)', 'Jane Doe and the ToolUniverse team']);
+  assert.deepEqual(dedupeCredits(['Acme Inc.', 'acme  inc']), ['Acme Inc.']);
+  assert.deepEqual(dedupeCredits(['acme  inc', 'Acme Inc.']), ['acme  inc']);
+  assert.deepEqual(dedupeCredits(['Jane Doe', 'JANE  DOE.']), ['Jane Doe']);
+  assert.deepEqual(dedupeCredits(['Example Org.', 'example org']), ['Example Org.']);
+  assert.deepEqual(dedupeCredits(['B', 'A', 'b', 'C', 'a']), ['B', 'A', 'C']);
 });
 
 test('dedupeCites prints a citation once whatever its case, spacing or final stop', () => {

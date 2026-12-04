@@ -274,66 +274,26 @@ const LAB_WORK = "the Baranzini Lab's own work, under the copyright line at the 
 const squash = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 
 /**
- * A bracket that is wholly a company name ("InkVell Inc.", "Acme Co., Ltd.",
- * "Acme GmbH") adds no one to a credit. The test is on the whole bracket: a
- * name of at least two words ending in a legal-entity suffix. Suffixes that
- * are also ordinary surnames (Co, Sa, Ag, Bv) count only in the company
- * spelling (Co. with its stop, SA, AG, BV in capitals), so "Maria Sa",
- * "Tom Co" and "Li Ag" stay people.
+ * What makes two credits or citations the same: case, runs of spacing and one
+ * trailing full stop, comma, semicolon or colon do not. Nothing else.
  */
-const SURE_SUFFIX = /^(inc|incorporated|ltd|limited|llc|llp|gmbh|corp|corporation|plc|pbc)\.?$/i;
-const SPELLING_SUFFIX = /^(Co\.|CO|CO\.|SA|S\.A\.|AG|BV|B\.V\.)$/;
-function isEntityBracket(raw) {
-  const words = String(raw).trim().replace(/[,;\s]+$/, '').split(/[\s,]+/).filter(Boolean);
-  if (words.length < 2) return false;
-  const last = words[words.length - 1];
-  return SURE_SUFFIX.test(last) || SPELLING_SUFFIX.test(last);
-}
-
-/** The credit with its brackets removed, case, spacing and a final stop ignored. */
-const creditBase = (c) => squash(String(c).replace(/\([^)]*\)/g, ' ')).replace(/[.,;:\s]+$/, '');
-
-/** The brackets of a credit that name something beyond a legal entity (a person, a team, a role). */
-const creditBrackets = (c) =>
-  [...String(c).matchAll(/\(([^)]*)\)/g)].filter((m) => !isEntityBracket(m[1])).map((m) => squash(m[1]).replace(/[.,;:\s]+$/, '')).filter(Boolean);
+const sameKey = (c) => squash(c).replace(/[.,;:]$/, '').trim();
 
 /**
- * Whether two credits are one organisation spelled twice: the same name once
- * brackets are set aside, and the brackets of one (leaving out a legal-entity
- * name) all found in the other. "Acme (Jane Doe)" and "Acme (John Roe)" are
- * two credits; "Synthetic Sciences (InkVell Inc.)" and "Synthetic Sciences" are one.
- */
-function sameCredit(a, b) {
-  if (creditBase(a) !== creditBase(b)) return false;
-  const ba = creditBrackets(a);
-  const bb = creditBrackets(b);
-  return ba.every((x) => bb.includes(x)) || bb.every((x) => ba.includes(x));
-}
-
-/** What makes two citations the same: case, spacing and a final full stop do not. */
-const citeKey = (c) => squash(c).replace(/[.\s]+$/, '');
-
-/**
- * Credit lines with each organisation named once: credits that differ only in
- * spelling (see `sameCredit`) collapse to the fullest spelling, in the place of
- * the first. Nothing else is dropped: a credit that merely sits inside another
- * ("Li" in "Wei Li", "K-Dense Inc." in "K-Dense Inc., Timothy Kassis") stays, because a
- * credit printed twice is acceptable and a credit lost is not.
+ * Credit lines with a repeat of the same normalised text dropped (see `sameKey`),
+ * the first spelling kept in its place. This fails closed: no bracket, legal-entity,
+ * containment or fullest-spelling rule exists, because a credit printed twice is
+ * acceptable and a credit lost is not.
  */
 export function dedupeCredits(credits) {
-  const kept = [];
-  for (const c of credits) {
-    const i = kept.findIndex((k) => sameCredit(k, c));
-    if (i < 0) kept.push(c);
-    else if (creditBrackets(c).length > creditBrackets(kept[i]).length || (creditBrackets(c).length === creditBrackets(kept[i]).length && c.length > kept[i].length)) kept[i] = c;
-  }
-  return kept;
+  const seen = new Set();
+  return credits.filter((c) => !seen.has(sameKey(c)) && seen.add(sameKey(c)));
 }
 
-/** Citations with each one printed once (see `citeKey`), the first spelling kept. */
+/** Citations with each one printed once (see `sameKey`), the first spelling kept. */
 export function dedupeCites(cites) {
   const seen = new Set();
-  return cites.filter((c) => !seen.has(citeKey(c)) && seen.add(citeKey(c)));
+  return cites.filter((c) => !seen.has(sameKey(c)) && seen.add(sameKey(c)));
 }
 
 /** "a", "a and b", "a, b and c". */
