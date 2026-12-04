@@ -65473,14 +65473,14 @@
       "release": {
         "tag": "skill-biomedical-ai-evaluation",
         "asset": "biomedical-ai-evaluation.zip",
-        "sha256": "5be752d56368eca9dbabd7b2b41312d82d1bebda5ce1ce2944835f0499d8fa82"
+        "sha256": null
       },
       "id": "biomedical-ai-evaluation",
       "display_name": "Biomedical AI Evaluation",
       "kind": "skill",
       "category": "core",
       "path": "biomedical-ai-evaluation",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "status": "active",
       "job": "evaluation.biomedical-llm-agents",
       "source": {
@@ -65768,6 +65768,11 @@
           "version": "1.0.2",
           "date": "2026-12-03",
           "note": "references/runner.md lists every check eval_runner.py enforces, says which run at the start and which mid-run, and states exactly where untrusted adapter text lands (traces, which are written only for scored attempts, errors.jsonl detail and agent work folders, including the _retry folders and the --workroot location; results.jsonl holds no output text), separates what the runner enforces from guidance it does not, and corrects how retried attempts are charged against the spend ceiling and what happens when the ceiling is reached during a retry; eval_runner.py now refuses a --prices entry without non-negative input_per_mtok and output_per_mtok before any call (it raised KeyError on the first attempt that reported usage), with a test"
+        },
+        {
+          "version": "1.0.3",
+          "date": "2026-12-03",
+          "note": "Refuse overflowing and empty price entries before any call, clarify the JSON boolean required for an expected refusal, and document manifest creation and the adapter check at startup. Run the Python tests in CI with coverage for a second agent resume. Update the clinical free-text de-identification guidance after retirement of the old skill."
         }
       ],
       "contributors": [

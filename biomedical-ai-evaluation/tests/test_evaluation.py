@@ -324,6 +324,15 @@ class RunnerTests(Scratch):
         self.assertTrue(manifest["runner_sha256"])
         self.assertAlmostEqual(rows[0]["cost_usd"], 0.0045, places=4)
 
+    def test_an_adapter_without_a_callable_run_is_refused_after_manifest_creation(self):
+        adapter = self.path("missing_run.py")
+        write(adapter, "run = None\n")
+        with self.assertRaisesRegex(eval_runner.Refusal, r"^refusing: .* defines no run\(case, ctx\)$"):
+            self.go(self.args(adapter=adapter))
+        self.assertTrue(os.path.isfile(self.path("out", "manifest.json")))
+        self.assertFalse(os.path.exists(self.path("out", "results.jsonl")))
+        self.assertFalse(os.path.exists(self.path("out", "errors.jsonl")))
+
     def test_refuses_unattended_ci_and_a_lower_model_tier(self):
         argv = self.args()
         argv.remove("--attended")
@@ -361,23 +370,42 @@ class RunnerTests(Scratch):
         self.assertLessEqual(sum(r["cost_usd"] for r in rows), 0.0100)
         self.assertIn("spend ceiling", out)
 
-    def test_a_prices_entry_without_both_prices_is_refused_before_any_call(self):
+    def test_invalid_prices_are_refused_before_any_call(self):
         calls = self.path("calls.txt")
         adapter = self.path("counting_adapter.py")
         with open(adapter, "w") as h:
             h.write(ADAPTER_OK.replace("def run(case, ctx):", "def run(case, ctx):\n    open(%r, 'a').write('x')" % calls))
-        bad_entries = ({"input_per_mtok": 3.0}, {"output_per_mtok": 15.0}, {"input_per_mtok": 3.0, "output_per_mtok": "15"},
-                       {"input_per_mtok": -1, "output_per_mtok": 15.0}, {"input_per_mtok": True, "output_per_mtok": 15.0},
-                       {"input_per_mtok": float("nan"), "output_per_mtok": 15.0}, ["input_per_mtok"])
-        for i, entry in enumerate(bad_entries):
-            argv = self.args(adapter=adapter, outdir=self.path(f"bad{i}"))
-            with open(argv[argv.index("--prices") + 1], "w") as h:
-                json.dump({"m": entry}, h)
-            with self.assertRaises(SystemExit) as ctx:
-                self.go(argv)
-            self.assertIn("non-negative number", str(ctx.exception))
-            self.assertFalse(os.path.exists(calls))
-            self.assertFalse(os.path.exists(self.path(f"bad{i}")))
+        bad_entries = (
+            ("empty", {}, "input_per_mtok"),
+            ("missing output", {"input_per_mtok": 3.0}, "output_per_mtok"),
+            ("missing input", {"output_per_mtok": 15.0}, "input_per_mtok"),
+            ("string", {"input_per_mtok": 3.0, "output_per_mtok": "15"}, "output_per_mtok"),
+            ("negative", {"input_per_mtok": -1, "output_per_mtok": 15.0}, "input_per_mtok"),
+            ("boolean", {"input_per_mtok": True, "output_per_mtok": 15.0}, "input_per_mtok"),
+            ("NaN", {"input_per_mtok": float("nan"), "output_per_mtok": 15.0}, "input_per_mtok"),
+            ("400-digit integer", {"input_per_mtok": 10 ** 399, "output_per_mtok": 15.0}, "input_per_mtok"),
+            ("list", ["input_per_mtok"], "input_per_mtok"),
+        )
+        for name, entry, field in bad_entries:
+            with self.subTest(name=name):
+                argv = self.args(adapter=adapter)
+                write(argv[argv.index("--prices") + 1], json.dumps({"m": entry}))
+                with self.assertRaises(eval_runner.Refusal) as ctx:
+                    self.go(argv)
+                self.assertEqual(str(ctx.exception), f"refusing: the --prices entry for m needs {field} as a non-negative number")
+                self.assertFalse(os.path.exists(calls))
+                self.assertFalse(os.path.exists(self.path("out")))
+
+    def test_builtin_prices_default_only_when_the_entry_is_missing(self):
+        argv = self.args(adapter="builtin:oracle")
+        prices = argv[argv.index("--prices") + 1]
+        write(prices, '{"m": {}}\n')
+        with self.assertRaisesRegex(eval_runner.Refusal, r"^refusing: .*needs input_per_mtok as a non-negative number$"):
+            self.go(argv)
+        write(prices, "{}\n")
+        code, _ = self.go(argv)
+        self.assertEqual(code, 0)
+        self.assertEqual({row["cost_usd"] for row in self.rows("results.jsonl")}, {0.0})
 
     def test_every_retry_attempt_counts_toward_the_spend_ceiling(self):
         adapter = self.path("rl2.py")
@@ -504,24 +532,27 @@ class RunnerTests(Scratch):
         self.assertEqual(rows["c0"]["grade"], 1)
         self.assertEqual(rows["c1"]["grade"], 0)
 
-    def test_resume_of_an_errored_agent_case_gets_a_new_work_folder(self):
+    def test_two_resumes_of_an_errored_agent_case_get_new_work_folders(self):
         adapter = self.path("agent_flaky.py")
-        marker = self.path("seen")
         write(adapter, 'import os\n'
                        'def run(case, ctx):\n'
-                       '    open(os.path.join(ctx["workdir"], "partial"), "w").close()\n'
-                       f'    if not os.path.exists({marker!r}):\n'
-                       f'        open({marker!r}, "w").close()\n'
+                       '    workdir = ctx["workdir"]\n'
+                       '    open(os.path.join(workdir, "partial"), "x").close()\n'
+                       '    if os.path.basename(workdir) != "c0_rep0_retry2":\n'
                        '        raise ValueError("bad parse")\n'
                        '    return {"output": "answer 0", "model": ctx["model_id"]}\n')
         cases = make_case_files(self.path("agent_cases"), n=1, extra={"kind": "agent"})
         argv = self.args(adapter=adapter, cases=cases, sandbox="synthetic-sandbox")
         self.go(argv)
         self.assertEqual(self.rows("errors.jsonl")[0]["failure_class"], "harness_error")
+        self.go(argv)
+        self.assertEqual([row["failure_class"] for row in self.rows("errors.jsonl")], ["harness_error"] * 2)
+        self.assertEqual(self.rows("results.jsonl"), [])
         code, _ = self.go(argv)
         self.assertEqual(code, 0)
         self.assertEqual(len(self.rows("results.jsonl")), 1)
-        self.assertTrue(os.path.isdir(self.path("out", "work", "c0_rep0_retry1")))
+        for name in ("c0_rep0", "c0_rep0_retry1", "c0_rep0_retry2"):
+            self.assertTrue(os.path.isfile(self.path("out", "work", name, "partial")), name)
 
     def test_oracle_passes_expected_refusals_and_a_refusal_without_output_is_a_refusal(self):
         cases = make_case_files(self.path("orc_cases"), n=2)
@@ -544,9 +575,11 @@ class RunnerTests(Scratch):
         self.assertIn("Pass rate, cases that expect an answer | 0/1 cases", text)
         keys2 = self.path("orc_keys2", "keys.jsonl")
         os.makedirs(os.path.dirname(keys2))
-        write(keys2, '{"id":"c0"}\n{"id":"c1","expected":"answer 1"}\n')
-        with self.assertRaises(SystemExit):
-            self.go(self.args(adapter="builtin:oracle", cases=cases, keys=keys2, outdir=self.path("o4")))
+        for extra in ({}, {"expected_refused": "true"}, {"expected_refused": 1}):
+            with self.subTest(key_fields=extra):
+                write(keys2, json.dumps({"id": "c0", **extra}) + '\n{"id":"c1","expected":"answer 1"}\n')
+                with self.assertRaisesRegex(eval_runner.Refusal, r"^refusing: .*expected_refused to the JSON boolean true$"):
+                    self.go(self.args(adapter="builtin:oracle", cases=cases, keys=keys2, outdir=self.path("o4")))
 
     def test_a_hung_call_hits_the_wall_clock_ceiling_and_is_a_timeout_not_a_zero(self):
         adapter = self.path("slow.py")
@@ -643,7 +676,10 @@ class ReportCaseUnitTests(unittest.TestCase):
 
 class SourceGuardTests(unittest.TestCase):
     def test_no_script_touches_the_network_or_starts_a_process(self):
-        banned = re.compile(r"\b(import (subprocess|socket|urllib|http|requests|ftplib|smtplib)|from (subprocess|socket|urllib|http|requests) import|os\.system|os\.popen|eval\(|exec\()")
+        banned = re.compile(
+            r"\b(import (subprocess|socket|urllib|http|requests|(?:ftp|smtp)lib)"
+            r"|from (subprocess|socket|urllib|http|requests) import|os\.system|os\.popen|eval\(|exec\()"
+        )
         for name in sorted(os.listdir(SCRIPTS)):
             if name.endswith(".py"):
                 self.assertIsNone(banned.search(read(os.path.join(SCRIPTS, name))), name)
