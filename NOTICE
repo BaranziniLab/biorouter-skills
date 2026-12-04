@@ -39,7 +39,7 @@ Credited to Gleb Kalinin.
 
 empirical-research-router, causal-identification-gates, replication-package-audit, econometrics-toolkit, causal-heterogeneity-policy-learning, science-superpowers, robustness-and-sensitivity-analysis, mathematical-derivation-and-proof include material from James-Traina/compound-science (agents/workflow/workflow-coordinator.md, agents/review/identification-critic.md, agents/workflow/reproducibility-auditor.md, agents/review/econometric-reviewer.md, skills/causal-ml/references/high-dim-cross-fitting.md, skills/causal-ml/references/connections-traditional.md, skills/workflows-compound/SKILL.md, skills/empirical-playbook/references/sensitivity-analysis.md, skills/identification-proofs, agents/review/numerical-auditor.md, commit 1ddb81fffbd95656322eed3577bee2080135d1af),
 Copyright (c) 2026 James Traina, licensed under MIT.
-Credited to James Traina.
+Credited to James Traina and James-Traina.
 Cite: James Traina. compound-science. https://github.com/James-Traina/compound-science
 
 empirical-research-router, causal-identification-gates include material from pedrohcgs/claude-code-my-workflow (.claude/skills/interview-me/SKILL.md, .claude, commit fe7077463c06e6d1572bb6c13d1b00525a4ff28e),
@@ -53,7 +53,7 @@ Credited to Robson Tigre.
 
 causal-identification-gates, manuscript-peer-review, science-superpowers include material from hsantanna88/clo-author (.claude/agents/strategist-critic.md, .claude/skills/strategize, .claude/skills/review/templates/causal-audit-4-phases.md, .claude/agents/methods-referee.md, .claude/agents/domain-referee.md, .claude/skills/strategize/SKILL.md, commit 142c9f7d5e7199cd099039aa3c91732bafad8945),
 Copyright (c) 2026 Hugo Sant'Anna, licensed under MIT.
-Credited to Hugo Sant'Anna and Pedro H. C. Sant'Anna.
+Credited to Hugo Sant'Anna and Hugo Sant'Anna and Pedro H. C. Sant'Anna.
 
 causal-identification-gates, statistical-modeling-bayes include material from Learning-Bayesian-Statistics/baygent-skills (causal-inference/, bayesian-workflow, commit 18ab0de9b63b5bb03caa96146235e8f1534d45d4),
 Copyright (c) 2026 Learning Bayesian Statistics, licensed under MIT.
@@ -155,7 +155,7 @@ Credited to Nous Research, with Teknium, Ben Barclay, Julien Talbot.
 
 claim-evidence-integrity, scientific-artifacts include material from anthropics/financial-services (plugins/partner-built/spglobal, plugins/vertical-plugins/financial-analysis/skills/ib-check-deck/SKILL.md, plugins/vertical-plugins/financial-analysis/skills/ib-check-deck/references/report-format.md, commit 3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f),
 Copyright Anthropic, PBC, licensed under Apache-2.0.
-Credited to Anthropic, PBC; Kensho Technologies, LLC; Stu Harvey, with Nicholas Lin, Vinitra Rangan.
+Credited to Anthropic, PBC; Kensho Technologies, LLC; Stu Harvey and Anthropic, PBC, with Nicholas Lin, Vinitra Rangan.
 
 claim-evidence-integrity includes material from anthropics/claude-plugins-official (plugins/claude-for-manufacturing/shared/computed-figures.md, commit 0fbfda5a91f4adc311daca25acc99132f40f0b6e),
 Copyright Anthropic, PBC, licensed under Apache-2.0.
@@ -271,7 +271,7 @@ Credited to Wentor AI (wentorai), with SylvanL.
 
 physical-science-computing, arbor-optimization, molecular-dynamics, clinical-ai-modeling, differential-expression, experimental-design, metabolomics, microscopy-image-analysis, scientific-problem-selection, pharmacometrics-pkpd, mechanistic-dynamic-modeling, paper-reading-and-appraisal, literature-landscape-review include material from K-Dense-AI/scientific-agent-skills (skills/qutip, skills/pymatgen, skills/arbor, skills/molecular-dynamics, skills/pyhealth, skills/scikit-survival, skills/pydeseq2, skills/experimental-design, skills/nmrglue, skills/13c-metabolic-flux, skills/omero-integration, skills/hypothesis-generation, skills/pkpd-modeling, skills/tellurium, skills/scientific-critical-thinking, skills/paper-lookup/SKILL.md, skills/paper-lookup/references/core.md, skills/paper-lookup/references/unpaywall.md, skills/paper-lookup/references/pmc.md, skills/paper-lookup/references/europepmc.md, commit c21d13b3cc2894680229ba9959a53281acb9200e),
 Copyright (c) 2025 K-Dense Inc. Licensed under MIT.
-Credited to K-Dense Inc., Timothy Kassis, with Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Kuan-lin Huang.
+Credited to K-Dense Inc. and K-Dense Inc., Timothy Kassis, with Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Kuan-lin Huang.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026).
 
@@ -400,18 +400,18 @@ Credited to Leonxlnx, with Leon Lin.
 
 chemoinformatics, single-cell, structural-biology, protein-design include material from PharMolix/OpenBioMed (skills/drug-drug-interaction-analysis, skills/chembl-query, skills/drug-lead-analysis, skills/protein-ligand-binding-analysis-plip, skills/target-drug-report, skills/target-based-lead-design, skills/binding-affinity-prediction-prodigy, skills/single-cell-foundation-model-scrna-seq-geneformer, skills/structure-prediction-boltz-2/SKILL.md, skills/protein-structure-design-boltzgen/SKILL.md, commit 5ddc32de1849b3e8c41dd69c71761afc27899480),
 Copyright (c) 2023 Pharmolix, licensed under MIT.
-Credited to Pharmolix, and the account icycookies (account name only; no personal name is published), with Yizhen Luo, Kai Yang, Siqi Fan, Massimo Hong, Suyuan Zhao, Xinrui Chen, Zikun Nie, Wen Luo, Ailin Xie, Xing Yi Liu, Jiahuan Zhang, Yushuai Wu, Zaiqing Nie.
+Credited to Pharmolix, and the account icycookies (account name only; no personal name is published) and Pharmolix, with Yizhen Luo, Kai Yang, Siqi Fan, Massimo Hong, Suyuan Zhao, Xinrui Chen, Zikun Nie, Wen Luo, Ailin Xie, Xing Yi Liu, Jiahuan Zhang, Yushuai Wu, Zaiqing Nie.
 Cite: Luo Y, Yang K, Fan S, Hong M, Zhao S, Chen X, Nie Z, Luo W, Xie A, Liu XY, Zhang J, Wu Y, Nie Z. Code of OpenBioMed. 2023. https://github.com/Pharmolix/OpenBioMed
 
 chemoinformatics, structural-biology include material from PKU-YuanGroup/OpenAI4S (skills/retrosynthesis_planning, skills/alphafold2/SKILL.md, scripts/fold_remote.sh, commit c93d46ada6655c11c9e8a5cb1afd5b6b97150228),
 Copyright (c) 2026 openai4s contributors, licensed under MIT.
-Credited to openai4s contributors and Gongbo Zhang, with Hao Li, Yu Wang, Mujie Lin, Liuzhenghao Lv, Yicheng Mao, Yimi Wang, Jun Zhu, Minhan Tang, Zhengxiang Jiang, Yusong Wang, Jiayu Yao, Kunpeng Ning, Dawei Pang, Yonghong Tian, Yuyang Liu, Li Yuan.
+Credited to openai4s contributors and openai4s contributors and Gongbo Zhang, with Hao Li, Yu Wang, Mujie Lin, Liuzhenghao Lv, Yicheng Mao, Yimi Wang, Jun Zhu, Minhan Tang, Zhengxiang Jiang, Yusong Wang, Jiayu Yao, Kunpeng Ning, Dawei Pang, Yonghong Tian, Yuyang Liu, Li Yuan.
 Cite: Zhang G, Li H, Wang Y, et al. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096
 Cite: Gongbo Zhang, Hao Li, Yu Wang, Mujie Lin, Liuzhenghao Lv, Yicheng Mao, Yimi Wang, Jun Zhu, Minhan Tang, Zhengxiang Jiang, Yusong Wang, Jiayu Yao, Kunpeng Ning, Dawei Pang, Yonghong Tian, OpenAI4S Community, Yuyang Liu and Li Yuan. OpenAI4S: Code as Action, Science as Sessions. arXiv:2609.15096 (2026). doi:10.48550/arXiv.2609.15096.
 
 clinical-databases, population-genetics include material from ClawBio/ClawBio (skills/pharmgx-reporter/SKILL.md, skills/pharmgx-reporter/pharmgx_reporter.py, clawbio/common/parsers.py, skills/prs-applicability-gate, skills/prs-abstain, skills/snp-phewas, skills/dnasp, commit aff1e26a51effc10286394f7e514ab392eb44ccc),
 Copyright (c) 2026 Manuel Corpas, licensed under MIT.
-Credited to Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026, Manuel Corpas; Aviv Madar and Manuel Corpas; David De Lorenzo; Julio Rozas and the DnaSP 6 authors, with Jay Moore, Cameron Lloyd, Albert Ferrer-Mata, Juan Carlos Sánchez-DelBarrio, Sara Guirao-Rico, Pablo Librado, Sebastián Ramos-Onsins, Alejandro Sánchez-Gracia.
+Credited to Manuel Corpas, Manuel Corpas; Rinat Rizvanov; ClawBio Hackathon Berlin 2026, Manuel Corpas; Aviv Madar and Manuel Corpas; David De Lorenzo; Julio Rozas and the DnaSP 6 authors, with Jay Moore, Cameron Lloyd, Albert Ferrer-Mata, Juan Carlos Sánchez-DelBarrio, Sara Guirao-Rico, Pablo Librado, Sebastián Ramos-Onsins, Alejandro Sánchez-Gracia.
 
 differential-expression, expression-matrix include material from Liu-Hy/GenoMAS (tools/preprocess.py, prompts/action_units/base, commit 2d934e122f66c1160207300da155655b4fcaeeee),
 Copyright (c) 2025 Haoyang Liu, Yijiang Li, Haohan Wang, licensed under MIT.
@@ -458,7 +458,7 @@ Copyright (c) 2026 Haojae, licensed under MIT.
 Credited to Haojae.
 
 figure-qa, manuscript-peer-review, scientific-manuscript-writing, data-management-sharing-plan, paper-reading-and-appraisal include material from yuan1z0825/nature-skills (skills/nature-statistics/references/figure-statistics.md, skills/nature-figure/references/qa-contract.md, skills/nature-figure/scripts/audit_pdf_text.py, skills/nature-response, skills/nature-reviewer, skills/nature-shared/core, skills/nature-writing, skills/nature-figure/references/multipanel-evidence-architecture.md, skills/nature-figure/references/figure-contract.md, skills/nature-data/SKILL.md, skills/nature-data/references/policy-principles.md, skills/nature-data/references/repository-and-identifiers.md, skills/nature-data/references/statement-patterns.md, skills/nature-data/references/fair-metadata-checklist.md, skills/nature-paper-card, skills/nature-paper-xray, skills/nature-reader/references/grounding-rules.md, commit 96a89bc7ef78e3bece9a50bb9ad08ddea4dc0e1e), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to Yizhe Yuan and the nature-skills contributors, with Xin-Rui Ma, Bin Hu, Xinrui Ma, zhou-1314, chen-junluo, hurry, Aitensa, dalu0415, Alan Zero (Kstheme), Xinrui Ma (Travisma2233), Wang-auspicious.
+Credited to Yizhe Yuan and the nature-skills contributors, Yizhe Yuan and the Nature Skills contributors and Yizhe Yuan and Nature Skills contributors, with Xin-Rui Ma, Bin Hu, Xinrui Ma, zhou-1314, chen-junluo, hurry, Aitensa, dalu0415, Alan Zero (Kstheme), Xinrui Ma (Travisma2233), Wang-auspicious.
 Cite: nature-skills, Yizhe Yuan and contributors, Apache-2.0. https://github.com/yuan1z0825/nature-skills (commit 96a89bc7).
 
 figure-qa includes material from oh-da/dataink (scripts/check_palette.py, commit 693df1e5eb8b9bc776b1421f756d113f17806b42),

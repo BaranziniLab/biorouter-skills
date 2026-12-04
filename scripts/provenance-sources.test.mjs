@@ -592,11 +592,11 @@ test('NOTICE names one organisation once, however its credit is spelled', () => 
   const notice = renderNotice(catalogOf([mk('alpha', 'Synthetic Sciences (InkVell Inc.)'), mk('beta', 'Synthetic Sciences'), mk('gamma', 'synthetic  sciences.')]));
   const credit = notice.split('\n').find((l) => l.startsWith('Credited to'));
   assert.equal(credit, 'Credited to Synthetic Sciences (InkVell Inc.).');
-  // A compound credit is printed as the source gave it, and a credit it already contains is not printed again.
+  // A compound credit is printed as the source gave it; a credit it repeats is kept too (a duplicate is accepted, a lost credit is not).
   const two = renderNotice(catalogOf([mk('alpha', 'Example Org'), mk('beta', 'Example Org and Jane Doe')]));
-  assert.ok(two.split('\n').some((l) => l === 'Credited to Example Org and Jane Doe.'));
+  assert.ok(two.split('\n').some((l) => l === 'Credited to Example Org and Example Org and Jane Doe.'));
   const creditOf = (...credits) => renderNotice(catalogOf(credits.map((c, i) => mk(`id${i}`, c)))).split('\n').find((l) => l.startsWith('Credited to'));
-  assert.equal(creditOf('K-Dense Inc.', 'K-Dense Inc., Timothy Kassis'), 'Credited to K-Dense Inc., Timothy Kassis.');
+  assert.equal(creditOf('K-Dense Inc.', 'K-Dense Inc., Timothy Kassis'), 'Credited to K-Dense Inc. and K-Dense Inc., Timothy Kassis.');
   // Fail closed: the bracketed credit says more than the part "the ToolUniverse team" does, so both are printed.
   assert.equal(
     creditOf('ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik)', 'Shanghua Gao and the ToolUniverse team'),
