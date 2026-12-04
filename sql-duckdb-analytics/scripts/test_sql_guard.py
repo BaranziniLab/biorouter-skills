@@ -3,6 +3,7 @@
 (from the skill folder). Uses invented folders under a temporary directory."""
 
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -12,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sql_guard  # noqa: E402
 
 
-class GuardTests(unittest.TestCase):
+class GuardBase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(os.path.realpath(self.tmp.name))
@@ -34,6 +35,8 @@ class GuardTests(unittest.TestCase):
         if fragment:
             self.assertIn(fragment, ctx.exception.reason)
 
+
+class GuardTests(GuardBase):
     def test_accepts_plain_reads(self):
         p = self.inp / "a.csv"
         self.assertEqual(self.judge(f"SELECT count(*) FROM '{p}'"), "SELECT")
@@ -226,14 +229,281 @@ class GuardTests(unittest.TestCase):
         self.refused("SELECT * FROM t, some_unknown_function(1)", fragment="not on the allowed list")
         self.refused("SELECT * FROM t WHERE x IN (SELECT y FROM t2, some_unknown_function(1))", fragment="not on the allowed list")
 
-    def test_allowlisted_table_functions_still_pass(self):
-        self.assertEqual(self.judge("SELECT * FROM range(3)"), "SELECT")
-        self.assertEqual(self.judge("SELECT * FROM generate_series(1, 3)"), "SELECT")
+    def test_documented_table_functions_still_pass(self):
+        # range and generate_series were allowed before; no documented example uses them,
+        # so they are refused now (see test_an_unlisted_function_in_a_select_list_is_refused).
         self.assertEqual(self.judge("SELECT * FROM unnest([1, 2])"), "SELECT")
-        self.assertEqual(self.judge("SELECT count(*) FROM range(3) AS r(x)"), "SELECT")
-        self.assertEqual(self.judge("SELECT * FROM t, range(3) AS r(x)"), "SELECT")
-        self.assertEqual(self.judge("SELECT f(a, b), abs(c) FROM range(3) AS r(x)"), "SELECT")
-        self.assertEqual(self.judge("SELECT * FROM range(3) AS r(x) WHERE x IN (1, abs(2))"), "SELECT")
+        self.assertEqual(self.judge("SELECT count(*) FROM unnest([1, 2]) AS r(x)"), "SELECT")
+        self.assertEqual(self.judge("SELECT * FROM t, unnest([1, 2]) AS r(x)"), "SELECT")
+        self.assertEqual(self.judge("SELECT upper(a), lower(c) FROM unnest(['a']) AS r(a)"), "SELECT")
+        self.assertEqual(self.judge("SELECT * FROM unnest([1, 2]) AS r(x) WHERE x IN (1, length('ab'))"), "SELECT")
+
+
+SKILL_DIR = Path(__file__).resolve().parent.parent
+DOC_FILES = [SKILL_DIR / "SKILL.md"] + sorted((SKILL_DIR / "references").glob("*.md"))
+GUARD_SECTION = "## What the guard can and cannot see"
+
+# DuckDB's reserved and column-name keywords, copied from
+# src/parser/peg/grammar/keywords/reserved_keyword.list and column_name_keyword.list
+# at duckdb/duckdb v2.0.1 (8d78114e90a53823803660bf821f6073ac87da8c). Neither kind can
+# name a function unless it is quoted. v1.5.6 (069cc9f9) puts every word the guard
+# treats as syntax in the same two classes (third_party/libpg_query/include/parser/kwlist.hpp).
+DUCKDB_RESERVED = set("""
+ALL ANALYSE ANALYZE AND ANY ARRAY AS ASC ASYMMETRIC BOTH CASE CAST CHECK COLLATE COLUMN
+CONSTRAINT CREATE DEFAULT DEFERRABLE DESC DESCRIBE DISTINCT DO ELSE END EXCEPT FALSE FETCH
+FOR FOREIGN FROM GROUP HAVING QUALIFY IN INITIALLY INTERSECT INTO LAMBDA LATERAL LEADING
+LIMIT NOT NULL OFFSET ON ONLY OR ORDER PIVOT PIVOT_WIDER PIVOT_LONGER PLACING PRIMARY
+REFERENCES RETURNING SELECT SHOW SOME SUMMARIZE SYMMETRIC TABLE THEN TO TRAILING TRUE UNION
+UNIQUE UNPIVOT USING VARIADIC WHEN WHERE WINDOW WITH
+""".split())
+DUCKDB_COLUMN_NAME = set("""
+BETWEEN BIGINT BIT BOOLEAN CHAR CHARACTER COALESCE COLUMNS DEC DECIMAL EXISTS EXTRACT FLOAT
+GENERATED GROUPING GROUPING_ID INOUT INT INTEGER INTERVAL MAP NATIONAL NCHAR NONE NULLIF
+NUMERIC OUT OVERLAY POSITION PRECISION REAL ROW SETOF SMALLINT SUBSTRING STRUCT TIME
+TIMESTAMP TREAT TRIM TRY_CAST TUPLE VALUES VARCHAR XMLATTRIBUTES XMLCONCAT XMLELEMENT
+XMLEXISTS XMLFOREST XMLNAMESPACES XMLPARSE XMLPI XMLROOT XMLSERIALIZE XMLTABLE
+""".split())
+
+
+def documented_code():
+    """Every code span and fenced block in SKILL.md and references/, minus the guard's own
+    description, so an entry cannot be justified by the sentence that lists it."""
+    pieces = []
+    for path in DOC_FILES:
+        text = path.read_text(encoding="utf-8")
+        start = text.find(GUARD_SECTION)
+        if start >= 0:
+            end = text.find("\n## ", start + len(GUARD_SECTION))
+            text = text[:start] + (text[end:] if end >= 0 else "")
+        pieces += re.findall(r"```[a-z]*\n(.*?)```", text, flags=re.S)
+        pieces += re.findall(r"`([^`\n]+)`", re.sub(r"```[a-z]*\n.*?```", "", text, flags=re.S))
+    return pieces
+
+
+def documented_sql_blocks():
+    """The fenced ```sql blocks, one statement or one expression line at a time."""
+    out = []
+    for path in DOC_FILES:
+        for block in re.findall(r"```sql\n(.*?)```", path.read_text(encoding="utf-8"), flags=re.S):
+            code = "\n".join(line.split("--")[0] for line in block.splitlines())
+            first = re.match(r"\s*([A-Za-z]+)", code).group(1).upper()
+            if first in sql_guard.READ_FIRST:
+                out += [s.strip() for s in block.split(";") if s.strip()]
+            else:
+                for line in block.splitlines():
+                    expr = line.split("--")[0].strip()
+                    if expr:
+                        out.append(f"SELECT {expr} FROM t")
+    return out
+
+
+# The calls the tables in references/ document, written as whole statements.
+DOCUMENTED_STATEMENTS = [
+    "SELECT * FROM read_csv('file.csv', delim = '\\t', header = true, all_varchar = true)",
+    "SELECT * FROM read_parquet('file.parquet')",
+    "SELECT * FROM read_parquet('dir/part-*.parquet', filename = true, union_by_name = true)",
+    "SELECT * FROM read_json('file.jsonl', format = 'newline_delimited')",
+    "SELECT * FROM read_xlsx('file.xlsx', sheet = 'Sheet1', header = true)",
+    "SELECT * FROM read_csv('file.csv', store_rejects = true)",
+    "SELECT a, count(*) FROM t GROUP BY ALL ORDER BY ALL",
+    "SELECT * EXCLUDE (note, free_text) FROM t",
+    "SELECT * REPLACE (upper(site) AS site) FROM t",
+    "SELECT * EXCLUDE (note) REPLACE (upper(site) AS site) FROM t",
+    "SELECT min(COLUMNS('^lab_')) FROM t",
+    "SELECT * FROM a UNION ALL BY NAME SELECT * FROM b",
+    "SELECT * FROM t USING SAMPLE 1000 ROWS",
+    "SELECT * FROM t LIMIT 10%",
+    "SELECT count() FROM t",
+    "SELECT max(value, 3), arg_max(id, value, 3) FROM t",
+    "SELECT DISTINCT ON (person_id) * FROM t ORDER BY person_id, visit_date",
+    "SELECT price * qty AS total, total * 0.2 AS tax FROM t",
+    "SELECT a // b, try_cast(x AS INTEGER) FROM t",
+    "SELECT * FROM t WHERE x ILIKE '%term%' OR regexp_matches(x, 'pattern')",
+    "SELECT unnest(list_col), list_col[1], struct_col.field FROM t",
+    "SELECT * FROM a ASOF JOIN b ON a.id = b.id AND a.t >= b.t",
+    "FROM t UNPIVOT (v FOR k IN (a, b))",
+    "SELECT * FROM t WHERE NOT EXISTS (SELECT 1 FROM b WHERE b.id = t.id)",
+    "SELECT 100.0 * n / sum(n) OVER (), NULLIF(a, 0) FROM t",
+    "SELECT lag(v) OVER (PARTITION BY id ORDER BY d), lead(v) OVER (PARTITION BY id ORDER BY d), rank() OVER (ORDER BY v) FROM t",
+    "SELECT count(*) FILTER (WHERE outcome = 'yes') FROM cohort GROUP BY site",
+    "SELECT sum(CASE WHEN outcome = 'yes' THEN 1 ELSE 0 END) FROM cohort",
+    "SELECT avg(x), median(x), quantile_cont(x, 0.9), stddev_samp(x), round(avg(x), 2) FROM t",
+    "SELECT a || b, concat(a, b), coalesce(x, 0), if(c, a, b), now(), current_date FROM t",
+    "SELECT date_diff('day', a, b), d + INTERVAL 30 DAY, year(d), month(d), extract(year FROM d) FROM t",
+    "SELECT CAST(x AS DATE), try_cast(x AS DATE), length(s), strpos(s, sub), substring(s, 1, 3) FROM t",
+    "SELECT string_agg(x, ','), uuid(), lower(a) = lower(b) FROM t",
+    "SELECT * FROM t CROSS JOIN LATERAL (SELECT 1 AS x)",
+    "SELECT * FROM t LIMIT 5 OFFSET 10",
+]
+
+
+class FunctionAllowlistTests(GuardBase):
+    """Every call must name a function on FUNCTIONS_ALLOWED, wherever it sits."""
+
+    def test_lateral_metadata_functions_are_refused(self):
+        self.refused('SELECT * FROM unnest([1]) AS u(x), LATERAL "duckdb_secrets"()', fragment="DUCKDB_SECRETS")
+        self.refused("SELECT * FROM unnest([1]) AS u(x), LATERAL duckdb_secrets()", fragment="DUCKDB_SECRETS")
+        self.refused('SELECT * FROM t CROSS JOIN LATERAL "pragma_database_list"()', fragment="PRAGMA_DATABASE_LIST")
+        self.refused("SELECT * FROM t, LATERAL pragma_table_info('t')", fragment="PRAGMA_TABLE_INFO")
+        self.refused('from range(1) t, lateral "duckdb_secrets"()')
+        self.refused("SELECT * FROM unnest([1]) AS u(x), LATERAL some_unknown_function(1)", fragment="not on the allowed list")
+
+    def test_quoted_catalog_names_are_refused_with_or_without_a_call(self):
+        self.refused('SELECT "pragma_database_list"()', fragment="PRAGMA_DATABASE_LIST")
+        self.refused('SELECT * FROM "pragma_database_list"', fragment="PRAGMA_DATABASE_LIST")
+        self.refused('SELECT * FROM "DuckDB_Settings"()', fragment="DUCKDB_SETTINGS")
+        self.refused('SELECT * FROM "duckdb_views"', fragment="DUCKDB_VIEWS")
+        self.refused("SELECT * FROM pg_settings", fragment="PG_SETTINGS")
+        self.refused("SELECT * FROM information_schema.tables", fragment="INFORMATION_SCHEMA")
+        self.refused('SELECT * FROM "main.duckdb_secrets"', fragment="DUCKDB_SECRETS")
+
+    def test_schema_and_catalog_qualified_calls_are_refused(self):
+        self.refused("SELECT * FROM main.duckdb_secrets()", fragment="DUCKDB_SECRETS")
+        self.refused("SELECT * FROM system.main.duckdb_settings()")
+        self.refused('SELECT * FROM "system"."main"."duckdb_settings"()', fragment="DUCKDB_SETTINGS")
+        self.refused('SELECT * FROM "main"."duckdb_secrets"()', fragment="DUCKDB_SECRETS")
+        self.refused("SELECT * FROM pg_catalog.pg_settings", fragment="PG_")
+        self.refused("SELECT main.count(*) FROM t", fragment="COUNT")
+        self.refused("SELECT x.upper() FROM t", fragment="UPPER")
+
+    def test_a_comment_or_space_between_name_and_parenthesis_does_not_hide_a_call(self):
+        self.refused('SELECT * FROM t, LATERAL "duckdb_secrets" /* note */ ()', fragment="DUCKDB_SECRETS")
+        self.refused("SELECT current_setting -- note\n('memory_limit')", fragment="CURRENT_SETTING")
+        self.refused("SELECT abs /* note */ (1) FROM t", fragment="ABS")
+        self.refused("SELECT abs\n\t (1) FROM t", fragment="ABS")
+
+    def test_names_are_judged_in_any_case(self):
+        self.refused("SELECT Current_Setting('threads')", fragment="CURRENT_SETTING")
+        self.refused('SELECT "DuCkDb_SeCrEtS"()', fragment="DUCKDB_SECRETS")
+        self.refused("SELECT AbS(1) FROM t", fragment="ABS")
+        self.refused('SELECT "Load_Extension"(\'x\')', fragment="LOAD_EXTENSION")
+
+    def test_an_unlisted_function_in_a_select_list_is_refused(self):
+        self.refused("SELECT abs(x) FROM t", fragment="ABS")
+        self.refused("SELECT f(a, b) FROM t", fragment="not on the allowed list")
+        self.refused("SELECT getvariable('x')", fragment="GETVARIABLE")
+        self.refused("SELECT a FROM t WHERE x = chr(47)", fragment="CHR")
+        self.refused("SELECT a FROM t ORDER BY random()", fragment="RANDOM")
+        self.refused(f"SELECT * FROM read_text('{self.inp}/a.txt')", fragment="READ_TEXT")
+        self.refused("SELECT * FROM range(3)", fragment="RANGE")
+        self.refused("SELECT * FROM generate_series(1, 3)", fragment="GENERATE_SERIES")
+        self.refused('SELECT "in"(1)', fragment="not on the allowed list")
+
+    def test_settings_and_extension_functions_are_refused_wherever_they_appear(self):
+        self.refused("SELECT current_setting('memory_limit')", fragment="CURRENT_SETTING")
+        self.refused("SELECT 1 WHERE current_setting('threads') = '4'", fragment="CURRENT_SETTING")
+        self.refused('SELECT "current_setting"(\'threads\')', fragment="CURRENT_SETTING")
+        self.refused("SELECT current_setting FROM t", fragment="CURRENT_SETTING")
+        self.refused("SELECT load_extension('x')", fragment="LOAD_EXTENSION")
+        self.refused("SELECT * FROM t, LATERAL load_extension('x')", fragment="LOAD_EXTENSION")
+        self.refused("SELECT which_secret('x', 'y')", fragment="WHICH_SECRET")
+
+    def test_the_lexer_reads_the_query_as_duckdb_does(self):
+        # DuckDB ends a -- comment at a carriage return as well as a newline.
+        self.refused("SELECT 1 -- note\r, abs(1)", fragment="ABS")
+        self.refused("SELECT 1 -- note\r, current_setting('threads')", fragment="CURRENT_SETTING")
+        # A number glued to a word is two tokens to DuckDB.
+        self.refused("SELECT 1current_setting('threads')")
+        self.refused("SELECT 1.upper() FROM t")
+        # Backticks quote names in DuckDB 2.
+        self.refused("SELECT `abs`(1)", fragment="backtick")
+        self.refused(f"SELECT * FROM `{self.root}/secret.csv`", fragment="backtick")
+        # U&"..." spells a name with escapes.
+        self.refused('SELECT * FROM U&"\\0070ragma_database_list"', fragment="Unicode escape")
+        # DuckDB 1.x joins two strings split by a newline into one.
+        with self.assertRaises(sql_guard.Refused) as ctx:
+            sql_guard.judge(f"SELECT * FROM '{self.inp}'\n'side/x.csv'", "read", [self.inp], self.out, str(self.inp))
+        self.assertIn("two strings", ctx.exception.reason)
+        # A parenthesis right after a value is not a call the guard can name.
+        self.refused("SELECT 'a'(1)")
+        self.refused("SELECT (1)(2)")
+
+    def test_syntax_words_before_a_parenthesis_are_not_calls(self):
+        self.assertEqual(self.judge("SELECT * FROM unnest([1, 2]) AS u(x)"), "SELECT")
+        self.assertEqual(self.judge("SELECT CAST(x AS DECIMAL(10, 2)) FROM t"), "SELECT")
+        self.assertEqual(self.judge("WITH a AS (SELECT 1 AS x) SELECT x FROM a WHERE x IN (1, 2) AND (x > 0 OR NOT (x < 0))"), "WITH")
+        self.assertEqual(self.judge("SELECT * FROM t ORDER BY (a + b)"), "SELECT")
+        self.assertEqual(self.judge("SELECT * FROM t WHERE x BETWEEN (1) AND (2)"), "SELECT")
+        self.assertEqual(self.judge("VALUES (1, 'a'), (2, 'b')"), "VALUES")
+
+    def test_syntax_words_are_syntax_only_where_duckdb_reads_them_so(self):
+        self.refused("SELECT 2 * replace(s, 'a', 'b') FROM t", fragment="REPLACE")
+        self.refused("SELECT x, filter([1], y -> y > 0) FROM t", fragment="FILTER")
+        self.refused("SELECT over(1)", fragment="OVER")
+        self.refused("SELECT by(1)", fragment="BY")
+        self.refused("SELECT * FROM t JOIN (SELECT 1) AS s ON true", fragment="JOIN")
+        self.refused("SELECT * FROM unnest([1, 2]) u(x)", fragment="U")
+        self.refused("WITH t(a) AS (SELECT 1) SELECT * FROM t", fragment="T")
+        self.refused("SELECT x::DECIMAL(10, 2) FROM t", fragment="DECIMAL")
+
+    def test_previously_closed_probes_are_still_refused(self):
+        for sql, fragment in (
+            ("SELECT * FROM json_execute_serialized_sql('{}')", "JSON_EXECUTE_SERIALIZED_SQL"),
+            ('SELECT * FROM "json_deserialize_sql"(\'{}\')', "JSON_DESERIALIZE_SQL"),
+            ("SELECT * FROM query('select 1')", "QUERY"),
+            ("SELECT * FROM query_table('t')", "QUERY_TABLE"),
+            ("SELECT getenv('HOME')", "GETENV"),
+            ("SELECT * FROM read_csv(concat(chr(47), 'etc'))", "built while"),
+            ("SELECT * FROM postgres_query('db', 'select 1')", "not allowed"),
+            ("SELECT * FROM duckdb_secrets()", "DUCKDB_SECRETS"),
+            ("SELECT * FROM pragma_table_info('t')", "PRAGMA_TABLE_INFO"),
+            ("SELECT * FROM t JOIN some_unknown_function(1) ON true", "not on the allowed list"),
+            ("SELECT * FROM t, some_unknown_function(1)", "not on the allowed list"),
+            ("SELECT * FROM (some_unknown_function(1))", "not on the allowed list"),
+            ("SELECT * FROM t WHERE x IN (SELECT y FROM t2, some_unknown_function(1))", "not on the allowed list"),
+            ("SELECT * FROM '/etc/hosts.csv'", "outside the allowed"),
+            ("SELECT * FROM read_csv('file:/etc/passwd')", "scheme"),
+        ):
+            with self.subTest(sql=sql):
+                self.refused(sql, fragment=fragment)
+
+    def test_a_refusal_names_the_function(self):
+        with self.assertRaises(sql_guard.Refused) as ctx:
+            self.judge("SELECT levenshtein(a, b) FROM t")
+        self.assertIn("LEVENSHTEIN", ctx.exception.reason)
+
+
+class AllowlistIsDocumentedTests(unittest.TestCase):
+    def test_every_allowed_function_is_used_in_the_documented_examples(self):
+        called = set()
+        for piece in documented_code():
+            called |= {m.upper() for m in re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(", piece)}
+        self.assertTrue(sql_guard.FUNCTIONS_ALLOWED)
+        missing = sorted(sql_guard.FUNCTIONS_ALLOWED - called)
+        self.assertEqual(missing, [], "allowed but never called in SKILL.md or references/")
+
+    def test_the_allowlist_is_exactly_this(self):
+        # A change to the list is a change to what a query can reach: review it, then edit here.
+        self.assertEqual(sorted(sql_guard.FUNCTIONS_ALLOWED), sorted([
+            "READ_CSV", "READ_PARQUET", "READ_JSON", "READ_XLSX",
+            "COUNT", "SUM", "MIN", "MAX", "ARG_MAX", "AVG", "MEDIAN", "QUANTILE_CONT", "STDDEV_SAMP", "STRING_AGG",
+            "ROW_NUMBER", "RANK", "LAG", "LEAD",
+            "COALESCE", "NULLIF", "IF", "CAST", "TRY_CAST", "EXTRACT", "ROUND", "UPPER", "LOWER", "LENGTH",
+            "STRPOS", "SUBSTRING", "CONCAT", "REGEXP_MATCHES", "DATE_TRUNC", "DATE_DIFF", "YEAR", "MONTH",
+            "STRPTIME", "STRFTIME", "NOW", "UUID",
+            "UNNEST", "COLUMNS",
+        ]))
+
+    def test_no_allowed_function_carries_a_refused_name(self):
+        for name in sql_guard.FUNCTIONS_ALLOWED:
+            self.assertFalse(name.startswith(sql_guard.REFUSED_NAME_PREFIXES), name)
+            self.assertNotIn(name, sql_guard.REFUSED_NAMES)
+            self.assertNotIn(name, sql_guard.BANNED)
+
+    def test_syntax_words_cannot_name_a_function_in_duckdb(self):
+        self.assertEqual(sorted(sql_guard.GRAMMAR_BEFORE_PAREN - (DUCKDB_RESERVED | DUCKDB_COLUMN_NAME)), [])
+
+    def test_the_documented_sql_passes_the_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(os.path.realpath(tmp))
+            inp, out = root / "in", root / "out"
+            inp.mkdir()
+            out.mkdir()
+            statements = documented_sql_blocks() + DOCUMENTED_STATEMENTS
+            self.assertGreater(len(documented_sql_blocks()), 8)
+            for sql in statements:
+                with self.subTest(sql=sql):
+                    sql_guard.judge(sql, "read", [inp], out, str(inp))
 
 
 if __name__ == "__main__":

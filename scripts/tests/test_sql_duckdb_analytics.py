@@ -158,6 +158,17 @@ class GuardRead(Sandbox):
         done = subprocess.run([sys.executable, "-I", str(SCRIPTS / "sql_guard.py"), str(self.base / "none.sql")], capture_output=True, text=True)
         self.assertEqual(done.returncode, 3)
 
+    def test_every_call_must_be_on_the_allowed_list_from_the_command_line(self):
+        self.refused('SELECT * FROM unnest([1]) AS u(x), LATERAL "duckdb_secrets"()', "DUCKDB_SECRETS")
+        self.refused('from range(1) t, lateral "duckdb_secrets"()')
+        self.refused('SELECT "pragma_database_list"()', "PRAGMA_DATABASE_LIST")
+        self.refused('SELECT * FROM "main"."duckdb_secrets"()', "DUCKDB_SECRETS")
+        self.refused("SELECT current_setting /* c */ ('memory_limit')", "CURRENT_SETTING")
+        self.refused("SELECT load_extension('x')", "LOAD_EXTENSION")
+        self.refused("SELECT abs(1)", "ABS")
+        self.refused("SELECT 1 -- note\r, abs(1)", "ABS")
+        self.ok("SELECT count(*) FILTER (WHERE a > 1), upper(b) FROM 'visits.csv' GROUP BY ALL")
+
     def test_the_reason_never_echoes_a_string_value(self):
         secret = "ZQX-private-77"
         code, out = self.guard(f"SELECT '{secret}' AS v; DROP TABLE t")

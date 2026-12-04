@@ -3,11 +3,13 @@
 
 This is a quick tripwire that runs before DuckDB does. It is NOT the lock: the
 lock is the sandbox prelude (allowed folders, external access off, locked
-configuration). The guard fails closed: anything it cannot read with certainty
-is refused. It cannot see a path that SQL builds while it runs (for example
-from concat and chr), so it refuses a file-reading function whose first
-argument is not a plain quoted path. It opens only the SQL file you name, runs no SQL and prints no text
-from inside a string literal.
+configuration). The guard is a static check of the query text, written from
+DuckDB's published grammar and lexer; it has not been run against a DuckDB
+build. It fails closed: anything it cannot read with certainty is refused, and
+every function call, wherever it sits, must name a function on
+FUNCTIONS_ALLOWED. It cannot see a path that SQL builds while it runs, so it
+refuses a file-reading function whose first argument is not a plain quoted
+path. It opens only the SQL file you name and runs no SQL.
 
 Modes:
   read    one SELECT, WITH, FROM-first, VALUES, DESCRIBE, SUMMARIZE, SHOW or
@@ -50,13 +52,52 @@ BANNED = {
     "GETENV", "SYSTEM", "SHELL", "HTTPFS",
 }
 
-# Catalog and settings table functions. They expose secrets, settings and
-# metadata that a read has no reason to name, so any name with these prefixes is refused.
-BANNED_PREFIXES = ("DUCKDB_", "PRAGMA_")
+# Catalog, settings, secret and extension names. The catalog functions and views
+# (duckdb_secrets(), duckdb_settings(), pragma_database_list, pg_catalog.pg_settings,
+# sqlite_master, information_schema) expose secrets, settings and metadata that a read
+# has no reason to name. These are refused wherever they appear, quoted or not, as a
+# call, a table or a qualifier, in any case.
+REFUSED_NAME_PREFIXES = ("DUCKDB_", "PRAGMA_", "PG_", "SQLITE_")
+REFUSED_NAMES = {"CURRENT_SETTING", "LOAD_EXTENSION", "GETVARIABLE", "WHICH_SECRET", "INFORMATION_SCHEMA"}
 
-# The only functions a FROM or JOIN may call without a file path. Anything else
-# is a table function this list has not vetted, so it is refused (fail closed).
-TABLE_FUNCTIONS_ALLOWED = {"RANGE", "GENERATE_SERIES", "UNNEST"}
+# The only functions a query may call: the ones the skill's documented examples use
+# (SKILL.md and references/; test_sql_guard.py checks each one is called there). None
+# runs SQL held in a string, names another function by its text, or reads a setting.
+# The four readers are also judged by check_readers: one quoted path, inside an input
+# folder. Any other call is refused, so a DuckDB function this list has not vetted can
+# never run, whatever position it is called from. Fail closed.
+FUNCTIONS_ALLOWED = frozenset({
+    # file readers
+    "READ_CSV", "READ_PARQUET", "READ_JSON", "READ_XLSX",
+    # aggregates
+    "COUNT", "SUM", "MIN", "MAX", "ARG_MAX", "AVG", "MEDIAN", "QUANTILE_CONT", "STDDEV_SAMP",
+    "STRING_AGG",
+    # window functions
+    "ROW_NUMBER", "RANK", "LAG", "LEAD",
+    # scalar functions and casts
+    "COALESCE", "NULLIF", "IF", "CAST", "TRY_CAST", "EXTRACT", "ROUND", "UPPER", "LOWER",
+    "LENGTH", "STRPOS", "SUBSTRING", "CONCAT", "REGEXP_MATCHES", "DATE_TRUNC", "DATE_DIFF",
+    "YEAR", "MONTH", "STRPTIME", "STRFTIME", "NOW", "UUID",
+    # list and column expressions
+    "UNNEST", "COLUMNS",
+})
+
+# Words after which "(" is syntax, not a call: a subquery, a list, a CTE body, a
+# condition. Each is a reserved or column-name keyword in DuckDB (v1.5.6 and v2.0.1),
+# so unquoted it cannot name a function. A quoted name is never syntax.
+GRAMMAR_BEFORE_PAREN = frozenset({
+    "AS", "SELECT", "FROM", "WHERE", "HAVING", "QUALIFY", "ON", "USING", "LATERAL",
+    "AND", "OR", "NOT", "IN", "ANY", "SOME", "ALL", "EXISTS", "BETWEEN",
+    "CASE", "WHEN", "THEN", "ELSE", "DISTINCT", "VALUES", "ARRAY",
+    "UNION", "EXCEPT", "INTERSECT", "LIMIT", "OFFSET", "PIVOT", "UNPIVOT",
+    "DESCRIBE", "SUMMARIZE", "SHOW",
+})
+# Unreserved words that are syntax only in one place, judged as calls everywhere else:
+# a window or an aggregate filter right after a call's ")", and BY after GROUP, ORDER
+# or PARTITION. EXCLUDE and REPLACE are star modifiers only after a select-all "*"
+# (see is_select_star); after any other "*" they would be a multiplication by a call.
+AFTER_CLOSE_PAREN = frozenset({"OVER", "FILTER"})
+BY_LEADERS = frozenset({"GROUP", "ORDER", "PARTITION"})
 
 # A function that opens a file takes its path from the query text. The guard can
 # only judge a path it can read, so these must be given a quoted path (or a
@@ -81,6 +122,11 @@ DATA_EXTENSIONS = EXPORT_EXTENSIONS | {".txt", ".xls", ".db", ".duckdb", ".sqlit
 URL_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*://")
 WORD_START = re.compile(r"[A-Za-z_]")
 WORD_REST = re.compile(r"[A-Za-z0-9_$]")
+NUMBER = re.compile(r"\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?(?:[eE][+-]?\d+)?")
+PLAIN_NAME = re.compile(r"[A-Z_][A-Z0-9_$]*")
+
+
+TWO_STRINGS = "two strings in a row are joined into one by DuckDB, so neither can be checked alone; write one string"
 
 
 class Refused(Exception):
@@ -114,9 +160,10 @@ def tokenize(text):
             raise Refused("a line starting with a dot is a command-line tool command, not SQL", line)
         was_start, line_start = line_start, False
         if c == "-" and text.startswith("--", i):
+            # DuckDB ends a line comment at a carriage return as well as a newline.
             line_start = was_start
-            j = text.find("\n", i)
-            i = n if j < 0 else j
+            m = re.compile(r"[\n\r]").search(text, i)
+            i = n if m is None else m.start()
             continue
         if c == "/" and text.startswith("/*", i):
             line_start = was_start
@@ -154,10 +201,16 @@ def tokenize(text):
                         continue
                     break
                 j += 1
+            if tokens and tokens[-1][0] == "string":
+                raise Refused(TWO_STRINGS, line)
             tokens.append(("string", text[i + 1:j].replace("''", "'"), start_line))
             i = j + 1
             continue
+        if c == "`":
+            raise Refused("a backtick is not allowed outside a string; quote a name with double quotes", line)
         if c == '"':
+            if len(tokens) >= 2 and tokens[-1][:2] == ("punct", "&") and tokens[-2][:2] == ("word", "U") and text[i - 1] == "&":
+                raise Refused('a Unicode escape name (U&"...") is not allowed', line)
             j = i + 1
             start_line = line
             while True:
@@ -182,6 +235,8 @@ def tokenize(text):
                 if j < 0:
                     raise Refused("a dollar-quoted string is not closed", line)
                 body = text[i + len(tag):j]
+                if tokens and tokens[-1][0] == "string":
+                    raise Refused(TWO_STRINGS, line)
                 tokens.append(("string", body, line))
                 line += body.count("\n")
                 i = j + len(tag)
@@ -194,9 +249,11 @@ def tokenize(text):
             i = j
             continue
         if c.isdigit():
-            j = i + 1
-            while j < n and (text[j].isalnum() or text[j] in "._"):
-                j += 1
+            j = NUMBER.match(text, i).end()
+            if j < n and (text[j].isalnum() or text[j] in "_$."):
+                # DuckDB reads 1abs(x) as the number 1 and then a call, so a number
+                # glued to a word could hide a name from the checks below.
+                raise Refused("a number directly followed by a letter or a dot is not allowed; put a space or an operator between them", line)
             tokens.append(("number", text[i:j], line))
             i = j
             continue
@@ -399,52 +456,89 @@ def check_words(tokens):
     for kind, value, line in tokens:
         if kind == "word" and value in BANNED:
             raise Refused(f"the word {value} is not allowed in a read-only query (quote it if it is a column name)", line)
-        if kind == "word" and value.startswith(BANNED_PREFIXES):
-            raise Refused(f"the function {value} is not allowed in a read-only query", line)
 
 
-CLAUSE_WORDS = {"SELECT", "FROM", "WHERE", "JOIN", "ON", "GROUP", "ORDER", "HAVING",
-                "LIMIT", "WINDOW", "QUALIFY", "UNION", "EXCEPT", "INTERSECT", "VALUES",
-                "USING", "WITH"}
+def shown(name):
+    """A name for a message: plain identifiers as they are, anything else quoted and cut short."""
+    return name if PLAIN_NAME.fullmatch(name) else repr(name[:64])
 
 
-def from_list_positions(tokens):
-    """Indexes of tokens that begin a table source: the one after FROM or JOIN, or the
-    one after a comma that sits in the same FROM clause (not inside a call's parentheses)."""
-    starts = set()
-    stack = [None]  # per paren depth: the last clause word seen at that depth
-    for idx, (kind, value, _line) in enumerate(tokens):
-        if kind == "punct" and value == "(":
-            stack.append(None)
-        elif kind == "punct" and value == ")":
-            if len(stack) > 1:
-                stack.pop()
-        elif kind == "word" and value in CLAUSE_WORDS:
-            stack[-1] = value
-        elif kind == "punct" and value == "," and stack[-1] in ("FROM", "JOIN"):
-            starts.add(idx + 1)
-        if kind == "word" and value in ("FROM", "JOIN"):
-            starts.add(idx + 1)
-    return starts
+def check_names(tokens):
+    """Refuse catalog, settings, secret and extension names wherever they appear. A quoted
+    name is judged part by part, so "main.duckdb_secrets" is refused like the bare name."""
+    for kind, value, line in tokens:
+        if kind == "word":
+            parts = [value]
+        elif kind == "quoted":
+            parts = [part.strip().upper() for part in value.split(".")]
+        else:
+            continue
+        for part in parts:
+            if part in REFUSED_NAMES or part.startswith(REFUSED_NAME_PREFIXES):
+                raise Refused(f"the name {shown(part)} is not allowed: catalog, settings, secret and extension names are refused wherever they appear, quoted or not", line)
 
 
-def check_table_functions(tokens):
-    """Refuse a function called as a table source (after FROM, JOIN, or a comma in a FROM
-    list) unless it is a file reader (judged by check_readers) or on TABLE_FUNCTIONS_ALLOWED.
-    A denylist alone cannot name every table function a DuckDB version ships, so this one
-    is an allowlist."""
-    sources = from_list_positions(tokens)
+def is_select_star(tokens, k):
+    """True when tokens[k] is the "*" of SELECT *, t.*, a list item or COLUMNS(*), not a
+    multiplication: a multiplication's "*" always follows a value."""
+    if k < 1 or tokens[k][:2] != ("punct", "*"):
+        return False
+    before = tokens[k - 1][:2]
+    return before in (("word", "SELECT"), ("word", "DISTINCT"), ("punct", ","), ("punct", "("), ("punct", "."))
+
+
+def judge_call(tokens, i):
+    """tokens[i] is a name followed by "(": a call. It must be unqualified and allowed."""
+    kind, value, line = tokens[i]
+    name = value if kind == "word" else value.upper()
+    if i >= 1 and tokens[i - 1][:2] == ("punct", "."):
+        raise Refused(f"the function {shown(name)} is called with a schema, catalog or value in front of it; call an allowed function by its plain name", line)
+    if name not in FUNCTIONS_ALLOWED:
+        raise Refused(f"the function {shown(name)} is not on the allowed list (FUNCTIONS_ALLOWED in sql_guard.py)", line)
+
+
+def check_calls(tokens):
+    """Find every "(" and decide, from the token before it, whether it opens a call. A name
+    before it is a call unless DuckDB's grammar makes that word syntax in that position;
+    every call is then judged by judge_call. A "(" right after a string, a number or a
+    closing bracket is refused, since the guard could not name what it calls."""
+    stack = []  # per open "(": True when it opens a star EXCLUDE list
+    exclude_closes = set()
     for idx, (kind, value, line) in enumerate(tokens):
-        if kind not in ("word", "quoted"):
+        if (kind, value) == ("punct", ")"):
+            if not stack:
+                raise Refused("a closing parenthesis has no opening one", line)
+            if stack.pop():
+                exclude_closes.add(idx)
             continue
-        if idx + 1 >= len(tokens) or tokens[idx + 1][:2] != ("punct", "("):
+        if (kind, value) != ("punct", "("):
             continue
-        if idx not in sources and not in_from_position(tokens, idx):
-            continue
-        name = value.upper()
-        if is_reader(name) or name in TABLE_FUNCTIONS_ALLOWED:
-            continue
-        raise Refused(f"the table function {name} is not on the allowed list", line)
+        opens_exclude = False
+        prev = tokens[idx - 1] if idx >= 1 else None
+        if prev is None or (prev[0] == "punct" and prev[1] not in ")]}"):
+            pass  # grouping, a subquery or an argument list's inner parenthesis
+        elif prev[0] in ("string", "number") or prev[0] == "punct":
+            raise Refused("a parenthesis right after a string, a number or a closing bracket is not allowed", line)
+        else:
+            word = prev[1] if prev[0] == "word" else None
+            before = tokens[idx - 2][:2] if idx >= 2 else None
+            if word in GRAMMAR_BEFORE_PAREN:
+                pass
+            elif word in AFTER_CLOSE_PAREN and before == ("punct", ")"):
+                pass
+            elif word == "BY" and before is not None and before[0] == "word" and before[1] in BY_LEADERS:
+                pass
+            elif word == "EXCLUDE" and is_select_star(tokens, idx - 2):
+                opens_exclude = True
+            elif word == "REPLACE" and (is_select_star(tokens, idx - 2) or idx - 2 in exclude_closes):
+                pass
+            elif before == ("word", "AS"):
+                pass  # a table alias naming its columns, or a type with a size: CAST(x AS DECIMAL(10, 2))
+            else:
+                judge_call(tokens, idx - 1)
+        stack.append(opens_exclude)
+    if stack:
+        raise Refused("an opening parenthesis is not closed", tokens[-1][2])
 
 
 def check_read(tokens, allow_dirs, cwd):
@@ -452,8 +546,9 @@ def check_read(tokens, allow_dirs, cwd):
     if first[0] != "word" or first[1] not in READ_FIRST:
         raise Refused("a read-only statement starts with SELECT, WITH, FROM, VALUES, DESCRIBE, SUMMARIZE, SHOW or EXPLAIN", first[2])
     check_words(tokens)
+    check_names(tokens)
     check_readers(tokens, allow_dirs, cwd)
-    check_table_functions(tokens)
+    check_calls(tokens)
     check_strings(tokens, allow_dirs, cwd)
     return first[1]
 

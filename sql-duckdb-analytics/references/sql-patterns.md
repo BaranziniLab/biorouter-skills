@@ -44,6 +44,21 @@ GROUP BY site;
 
 The portable spelling is `sum(CASE WHEN outcome = 'yes' THEN 1 ELSE 0 END)`.
 
+**Averages, spread and rounding.**
+
+```sql
+SELECT site,
+       count(age) AS n,
+       round(avg(age), 1) AS mean_age,
+       median(age) AS median_age,
+       quantile_cont(age, 0.9) AS p90_age,
+       round(stddev_samp(age), 1) AS sd_age
+FROM cohort
+GROUP BY site;
+```
+
+Give the count beside every average, and count the nulls the average skipped. `median` and `quantile_cont` are DuckDB's own; `quantile_cont` interpolates between rows.
+
 **Rank, first row per group, running total.**
 
 ```sql
@@ -60,7 +75,7 @@ SELECT visit_date,
 FROM daily_counts;
 ```
 
-`row_number` breaks ties arbitrarily; add a second sort column when ties are possible, or use `rank` and say so.
+`row_number` breaks ties arbitrarily; add a second sort column when ties are possible, or use `rank()` and say so.
 
 **Previous and next row.** `lag(value) OVER (PARTITION BY id ORDER BY date)` and `lead(...)`. The first row of each group has no previous row, so the result is null; do not turn it into zero without saying so.
 
@@ -87,7 +102,7 @@ These are DuckDB's own and shorten a query. They do not carry to other engines, 
 | Percentage sample | `LIMIT 10%` or `USING SAMPLE 1000 ROWS` |
 | Count rows | `count()` |
 | Largest three values per group | `max(value, 3)` or `arg_max(id, value, 3)` |
-| Wide to long and back | `UNPIVOT` and `PIVOT` |
+| Wide to long and back | `FROM t UNPIVOT (value FOR name IN (a, b))` and `FROM t PIVOT (sum(value) FOR name IN ('a', 'b'))` |
 | Distinct on a key, keep the first row | `SELECT DISTINCT ON (person_id) * FROM t ORDER BY person_id, visit_date` |
 | Reuse an alias in the same query | `SELECT price * qty AS total, total * 0.2 AS tax` |
 | Integer division | `a // b` (a plain `/` gives a decimal) |

@@ -27,7 +27,7 @@ Exports from these sources can hold protected information even when the source i
 | `SUBSTRING(s, start, len)` | `substring(s, start, len)` (start is 1-based in both) |
 | `STRING_AGG(x, ',')` | `string_agg(x, ',')` |
 | `a / b` on two integers | `a // b` for whole division; `a / b` gives a decimal in DuckDB |
-| `SELECT ... INTO #t FROM ...` | `CREATE TEMP TABLE t AS SELECT ...`, or a CTE |
+| `SELECT ... INTO #t FROM ...` | a CTE (the guard refuses `CREATE`, so there is no temporary table) |
 | `WITH (NOLOCK)` | remove it |
 | `dbo.person` | `person` (a file name or a view over it) |
 | `CROSS APPLY` | `CROSS JOIN LATERAL` or a join |
