@@ -4,25 +4,39 @@ Run:  python3 -I -m unittest discover -s office-toolkit/tests -v
 """
 
 import ast
+import contextlib
 import hashlib
+import io
 import json
 import os
+import random
 import subprocess
 import sys
 import tempfile
 import unittest
 import warnings
 import zipfile
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.join(os.path.dirname(HERE), "scripts")
 sys.path.insert(0, HERE)
+sys.path.insert(0, SCRIPTS)
 
 import office_builder as ob  # noqa: E402
+import _ooxml  # noqa: E402
+import office_check  # noqa: E402
 
 SECRET = "Zorblax-Sample-7731"
 DATE = "2026-01-02T00:00:00Z"
 VBA_REL = "http://schemas.microsoft.com/office/2006/relationships/vbaProject"
+MIB = 1024 * 1024
+# A Word body whose one run is an entity the document type declares. If the entity
+# ever expanded, SECRET would reach the parsed tree.
+ENTITY_BODY = ("<w:document %s><w:body><w:p><w:r><w:t>&x;</w:t></w:r></w:p></w:body></w:document>"
+               % ob.W_NS)
+INTERNAL_ENTITY = '<!DOCTYPE w:document [<!ENTITY x "%s">]>' % SECRET
+EXTERNAL_ENTITY = '<!DOCTYPE w:document [<!ENTITY x SYSTEM "https://entities.invalid/part.xml">]>'
 
 
 def run(script, *args, cwd):
@@ -73,6 +87,20 @@ class Base(unittest.TestCase):
 
     def text(self, path, *extra):
         return run("office_check.py", os.path.basename(path), "--root", self.dir, *extra, cwd=self.dir)
+
+    def in_process(self, path):
+        """office_check run in this process, so a test can shrink a limit with mock."""
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = office_check.main([path, "--root", self.dir, "--json"])
+        return code, json.loads(out.getvalue())
+
+    def assertNotChecked(self, path, reason):
+        """Exit 2, the documented refusal, and the reason it names."""
+        code, result = self.in_process(path)
+        self.assertEqual(code, 2, result)
+        self.assertEqual(result["exit"], 2)
+        self.assertIn(reason, result.get("refused", ""))
 
 
 class WordChecks(Base):
@@ -228,6 +256,218 @@ class Refusals(Base):
     def test_spreadsheet_formats_other_than_a_package_are_refused(self):
         path = self.raw_zip("odd.docx", [("[Content_Types].xml", "<Types/>"), ("content.xml", "<x/>")])
         self.assertIn("not a Word, Excel or PowerPoint", self.assertRefused(path))
+
+    def test_symbolic_link_inside_the_zip(self):
+        path = self.path("zlink.docx")
+        info = zipfile.ZipInfo("word/document.xml")
+        info.external_attr = 0o120777 << 16
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr(info, "../../invented-target")
+        self.assertIn("symbolic link", self.assertRefused(path))
+
+
+class DocumentTypeRefusals(Base):
+    """A document type is refused by the parser in every encoding it reads, so no
+    entity expands. Each case runs the real command and expects exit 2."""
+
+    def refused(self, data, script="office_check.py"):
+        pkg = ob.word(ob.para("Body"))
+        pkg.parts["word/document.xml"] = data
+        path = pkg.save(self.path("dtd.docx"))
+        if script == "office_check.py":
+            args = (os.path.basename(path),)
+        else:
+            ob.word(ob.para("Body")).save(self.path("plain.docx"))
+            args = ("plain.docx", os.path.basename(path))
+        code, out, err = run(script, *args, "--root", self.dir, "--json", cwd=self.dir)
+        self.assertEqual(err, "")
+        self.assertEqual(code, 2, out)
+        result = json.loads(out)
+        self.assertEqual(result["exit"], 2)
+        self.assertIn("word/document.xml declares a document type; refused", result["refused"])
+        self.assertNotIn(SECRET, out)
+        return result
+
+    def test_utf16_little_endian_without_a_byte_order_mark(self):
+        data = (INTERNAL_ENTITY + ENTITY_BODY).encode("utf-16-le")
+        self.assertNotIn(data[:2], (b"\xff\xfe", b"\xfe\xff"))
+        self.refused(data)
+
+    def test_utf16_big_endian_without_a_byte_order_mark(self):
+        data = (INTERNAL_ENTITY + ENTITY_BODY).encode("utf-16-be")
+        self.assertNotIn(data[:2], (b"\xff\xfe", b"\xfe\xff"))
+        self.refused(data)
+
+    def test_utf16_with_a_byte_order_mark(self):
+        self.refused(b"\xff\xfe" + (INTERNAL_ENTITY + ENTITY_BODY).encode("utf-16-le"))
+        self.refused(b"\xfe\xff" + (INTERNAL_ENTITY + ENTITY_BODY).encode("utf-16-be"))
+
+    def test_latin1_declared_part(self):
+        head = '<?xml version="1.0" encoding="ISO-8859-1"?>'
+        self.refused((head + INTERNAL_ENTITY + ENTITY_BODY.replace("&x;", "café &x;")).encode("latin-1"))
+
+    def test_utf8_internal_entity(self):
+        self.refused((ob.HEAD + INTERNAL_ENTITY + ENTITY_BODY).encode("utf-8"))
+
+    def test_external_entity_reference(self):
+        self.refused((ob.HEAD + EXTERNAL_ENTITY + ENTITY_BODY).encode("utf-8"))
+
+    def test_redline_check_refuses_too(self):
+        self.refused((INTERNAL_ENTITY + ENTITY_BODY).encode("utf-16-le"), script="redline_check.py")
+
+    def test_parser_refuses_before_any_entity_expands(self):
+        variants = [
+            (INTERNAL_ENTITY + ENTITY_BODY).encode("utf-16-le"),
+            (INTERNAL_ENTITY + ENTITY_BODY).encode("utf-16-be"),
+            (ob.HEAD + EXTERNAL_ENTITY + ENTITY_BODY).encode("utf-8"),
+            b'<!DOCTYPE a [<!NOTATION n SYSTEM "invented">]><a/>',
+            b'<!DOCTYPE a [<!ENTITY % p SYSTEM "https://entities.invalid/p.dtd"> %p;]><a/>',
+        ]
+        for data in variants:
+            with self.assertRaises(_ooxml.Refusal):
+                _ooxml.parse_xml(data, "part.xml")
+
+    def test_utf16_part_without_a_document_type_is_read(self):
+        body = ("<w:document %s><w:body><w:p><w:r><w:rPr><w:vanish/></w:rPr><w:t>%s</w:t></w:r></w:p>"
+                "</w:body></w:document>" % (ob.W_NS, SECRET))
+        for data in (body.encode("utf-16-le"), body.encode("utf-16-be"),
+                     b"\xff\xfe" + ('<?xml version="1.0" encoding="UTF-16"?>' + body).encode("utf-16-le")):
+            pkg = ob.word("")
+            pkg.parts["word/document.xml"] = data
+            path = pkg.save(self.path("utf16.docx"))
+            code, result, out = self.check(path)
+            self.assertEqual(code, 1, result)
+            found = codes(result)
+            self.assertEqual(found["hidden-text"]["count"], 1)
+            self.assertNotIn("xml-not-well-formed", found)
+            self.assertNotIn(SECRET, out)
+
+    def test_the_words_in_a_comment_are_not_a_declaration(self):
+        root = _ooxml.parse_xml(b"<a><!-- <!DOCTYPE x [<!ENTITY y 'z'>]> --><![CDATA[<!DOCTYPE>]]></a>", "part.xml")
+        self.assertEqual(root.tag, "a")
+        self.assertEqual(root.text, "<!DOCTYPE>")
+
+    def test_not_well_formed_and_unknown_encodings_read_as_damage(self):
+        self.assertIsNone(_ooxml.parse_xml(b"<a><b></a>", "part.xml"))
+        self.assertIsNone(_ooxml.parse_xml(b'<?xml version="1.0" encoding="x-invented"?><a/>', "part.xml"))
+
+
+class PackageLimits(Base):
+    """Every limit SKILL.md names refuses the package with exit 2 and says which one.
+    The large limits are shrunk with mock, so no test writes a large file."""
+
+    def word(self, name, extra=()):
+        pkg = ob.word(ob.para("Body"))
+        for member, data in extra:
+            pkg.part(member, data, "application/octet-stream")
+        return pkg.save(self.path(name))
+
+    def test_encrypted_member(self):
+        path = self.word("enc.docx")
+        ob.patch_zip(path, "word/document.xml", local={"flags": 0x1}, central={"flags": 0x1})
+        self.assertNotChecked(path, "an encrypted member; not read")
+
+    def test_encrypted_flag_in_the_local_header_only(self):
+        path = self.word("enc-local.docx")
+        ob.patch_zip(path, "word/document.xml", local={"flags": 0x1})
+        self.assertNotChecked(path, "an encrypted member; not read")
+
+    def test_member_count(self):
+        path = self.word("count.docx")
+        with mock.patch.object(_ooxml, "MAX_MEMBERS", 2):
+            self.assertNotChecked(path, "more than 2 members in the package; refused")
+
+    def test_size_of_one_part(self):
+        path = self.word("part.docx", [("word/media/pad.bin", b"a" * (MIB + 1))])
+        with mock.patch.object(_ooxml, "MAX_PART", MIB):
+            self.assertNotChecked(path, "a member would unpack to more than 1 MiB; refused")
+
+    def test_total_unpacked_size(self):
+        noise = random.Random(7)
+        path = self.word("total.docx", [("word/media/a.bin", noise.randbytes(600 * 1024)),
+                                        ("word/media/b.bin", noise.randbytes(600 * 1024))])
+        with mock.patch.object(_ooxml, "MAX_TOTAL", MIB):
+            self.assertNotChecked(path, "the package would unpack to more than 1 MiB; refused")
+
+    def test_compression_ratio(self):
+        path = self.word("ratio.docx", [("word/media/zeros.bin", bytes(4 * MIB))])
+        self.assertLess(os.path.getsize(path), 64 * 1024)
+        self.assertNotChecked(path, "a member is compressed more than 400 to 1; refused")
+
+    def test_file_size(self):
+        noise = random.Random(11)
+        path = self.word("big.docx", [("word/media/noise.bin", noise.randbytes(MIB + 4096))])
+        with mock.patch.object(_ooxml, "MAX_FILE", MIB):
+            self.assertNotChecked(path, "the file is larger than 1 MiB; refused")
+
+    def test_encrypted_office_file_in_a_compound_file(self):
+        path = self.path("protected.docx")
+        with open(path, "wb") as fh:
+            fh.write(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\x00" * 56 + "EncryptedPackage".encode("utf-16-le"))
+        self.assertNotChecked(path, "a legacy binary or password-protected Office file; not read")
+
+    def test_local_header_understates_the_size(self):
+        path = self.word("local.docx")
+        with zipfile.ZipFile(path) as z:
+            size = z.getinfo("word/document.xml").file_size
+        ob.patch_zip(path, "word/document.xml", local={"usize": size - 10})
+        self.assertNotChecked(path, "the local and central headers of a member disagree; refused")
+
+    def test_central_header_understates_the_size(self):
+        path = self.word("central.docx")
+        with zipfile.ZipFile(path) as z:
+            size = z.getinfo("word/document.xml").file_size
+        ob.patch_zip(path, "word/document.xml", central={"usize": size - 10})
+        self.assertNotChecked(path, "the local and central headers of a member disagree; refused")
+
+    def test_both_headers_understate_the_size(self):
+        path = self.word("both.docx")
+        with zipfile.ZipFile(path) as z:
+            size = z.getinfo("word/document.xml").file_size
+        ob.patch_zip(path, "word/document.xml", local={"usize": size - 10}, central={"usize": size - 10})
+        self.assertNotChecked(path, "a member unpacks to more than its stated size; refused")
+
+    def test_a_package_within_the_limits_is_read(self):
+        code, result = self.in_process(self.word("fine.docx", [("word/media/pad.bin", b"invented")]))
+        self.assertEqual(code, 0, result)
+
+    def rewrite(self, source, name, zip64=False, stream=False):
+        """The same members written again with zip64 local headers, or as a stream
+        with data descriptors (sizes after the data), as other zip writers do."""
+        with zipfile.ZipFile(source) as z:
+            members = [(i.filename, z.read(i)) for i in z.infolist()]
+
+        class Unseekable:
+            def __init__(self, fh):
+                self.fh = fh
+
+            def write(self, data):
+                return self.fh.write(data)
+
+            def flush(self):
+                self.fh.flush()
+
+        path = self.path(name)
+        with open(path, "wb") as raw:
+            with zipfile.ZipFile(Unseekable(raw) if stream else raw, "w", zipfile.ZIP_DEFLATED) as z:
+                for member, data in members:
+                    with z.open(member, "w", force_zip64=zip64) as fh:
+                        fh.write(data)
+        return path
+
+    def test_zip64_local_headers_are_read(self):
+        path = self.rewrite(self.word("plain64.docx"), "zip64.docx", zip64=True)
+        with open(path, "rb") as fh:
+            self.assertEqual(fh.read(30)[22:26], b"\xff\xff\xff\xff")
+        code, result = self.in_process(path)
+        self.assertEqual(code, 0, result)
+
+    def test_data_descriptors_are_read(self):
+        path = self.rewrite(self.word("plain-dd.docx"), "stream.docx", stream=True)
+        with zipfile.ZipFile(path) as z:
+            self.assertTrue(all(i.flag_bits & 0x8 for i in z.infolist()))
+        code, result = self.in_process(path)
+        self.assertEqual(code, 0, result)
 
 
 class ExcelChecks(Base):
@@ -527,7 +767,10 @@ class SourceRules(unittest.TestCase):
     # Every module the commands may import. Anything else, a process, network or
     # foreign-code module included, fails this test.
     ALLOWED_MODULES = {"__future__", "_ooxml", "argparse", "collections", "difflib", "hashlib", "json", "os",
-                       "posixpath", "re", "stat", "sys", "unicodedata", "xml", "zipfile", "zlib"}
+                       "posixpath", "re", "stat", "struct", "sys", "unicodedata", "xml", "zipfile", "zlib"}
+    # Calls that parse XML. Only _ooxml.parse_xml, which refuses a document type, may make them.
+    XML_PARSING = {"fromstring", "fromstringlist", "XML", "XMLID", "XMLParser", "XMLPullParser", "iterparse",
+                   "parse", "parseString", "ParserCreate", "Parse", "ParseFile", "TreeBuilder"}
     BANNED_CALLS = {"exec", "eval", "compile", "__import__"}
     BANNED_OS_CALLS = {"system", "popen", "spawnv", "spawnl", "execv", "execl", "fork", "remove", "unlink",
                        "rmdir", "rename", "replace", "chmod", "makedirs", "mkdir", "symlink", "truncate"}
@@ -565,6 +808,26 @@ class SourceRules(unittest.TestCase):
                             self.assertTrue(isinstance(kw.value, ast.Constant) and kw.value.value in ("r", "rb"),
                                             "%s opens a file for writing" % where)
         self.assertEqual(seen, 4)
+
+    def test_xml_is_parsed_only_by_the_refusing_function(self):
+        inside_guard = set()
+        for name, tree in self.sources():
+            guarded = set()
+            for node in ast.walk(tree):
+                if name == "_ooxml.py" and isinstance(node, ast.FunctionDef) and node.name == "parse_xml":
+                    guarded = {id(n) for n in ast.walk(node)}
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.Import, ast.ImportFrom)):
+                    modules = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""]
+                    for module in modules:
+                        self.assertFalse(module.startswith(("xml.dom", "xml.sax")), "%s imports %s" % (name, module))
+                elif isinstance(node, ast.Call):
+                    func = node.func
+                    called = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", "")
+                    if called in self.XML_PARSING:
+                        self.assertIn(id(node), guarded, "%s line %d parses XML outside parse_xml" % (name, node.lineno))
+                        inside_guard.add(called)
+        self.assertEqual(inside_guard, {"ParserCreate", "Parse", "fromstring"})
 
 
 if __name__ == "__main__":

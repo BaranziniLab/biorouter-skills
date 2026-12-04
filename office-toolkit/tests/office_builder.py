@@ -1,6 +1,7 @@
 """Builds small invented Word, Excel, PowerPoint and PDF files for the tests.
 Standard library only. Every name, author, address and value here is made up."""
 
+import struct
 import zipfile
 import zlib
 
@@ -66,6 +67,41 @@ class Pkg:
             for name, data in self.raw:
                 z.writestr(name, data)
         return path
+
+
+def patch_zip(path, member, local=None, central=None):
+    """Rewrite header fields of one member in place, as a damaged or crafted file
+    would carry them. local and central map a field ("flags", "usize") to a new
+    value; "flags" is OR'd into the field. zipfile writes consistent headers, so
+    the tests need this to build the inconsistent ones."""
+    with open(path, "rb") as fh:
+        data = bytearray(fh.read())
+    with zipfile.ZipFile(path) as z:
+        info = z.getinfo(member)
+    offsets = {"flags": (6, "<H"), "usize": (22, "<L")}
+    for field, value in (local or {}).items():
+        at, fmt = offsets[field]
+        at += info.header_offset
+        if field == "flags":
+            value |= struct.unpack_from(fmt, data, at)[0]
+        struct.pack_into(fmt, data, at, value)
+    end = data.rfind(b"PK\x05\x06")
+    cd_size, cd_offset = struct.unpack_from("<LL", data, end + 12)
+    at = cd_offset
+    central_offsets = {"flags": (8, "<H"), "usize": (24, "<L")}
+    while at < cd_offset + cd_size:
+        name_len, extra_len, comment_len = struct.unpack_from("<HHH", data, at + 28)
+        name = bytes(data[at + 46:at + 46 + name_len]).decode("utf-8")
+        if name == member:
+            for field, value in (central or {}).items():
+                off, fmt = central_offsets[field]
+                if field == "flags":
+                    value |= struct.unpack_from(fmt, data, at + off)[0]
+                struct.pack_into(fmt, data, at + off, value)
+        at += 46 + name_len + extra_len + comment_len
+    with open(path, "wb") as fh:
+        fh.write(bytes(data))
+    return path
 
 
 def core(creator="Ada Example"):

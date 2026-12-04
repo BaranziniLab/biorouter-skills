@@ -8,9 +8,10 @@ partly read.
 The relationship and content-type rules follow the package checks in
 anthropics/skills (skills/docx/scripts/office/validators/base.py at e4bb5d9,
 Apache-2.0, by Peter Lai and Keith Lazuka). Changes for Biorouter: rewritten for the
-standard library on in-memory parts instead of an unpacked folder and lxml; an XML
-part with a document type declaration is refused instead of parsed; the member
-limits, the case and duplicate checks and the safe() output filter are new.
+standard library on in-memory parts instead of an unpacked folder and lxml; the XML
+parser refuses a document type declaration instead of reading it; the member limits,
+the member reader that checks each member against its headers, the case and duplicate
+checks and the safe() output filter are new.
 
 Copyright 2026 Baranzini Lab, University of California, San Francisco. Apache-2.0.
 """
@@ -22,9 +23,12 @@ import os
 import posixpath
 import re
 import stat
+import struct
 import unicodedata
 import zipfile
+import zlib
 import xml.etree.ElementTree as ET
+from xml.parsers import expat
 
 MIB = 1024 * 1024
 MAX_FILE = 100 * MIB
@@ -32,6 +36,12 @@ MAX_MEMBERS = 4000
 MAX_PART = 64 * MIB
 MAX_TOTAL = 512 * MIB
 MAX_RATIO = 400
+
+# A zip local file header: signature, version, flags, method, time, date, CRC-32,
+# compressed size, uncompressed size, name length, extra field length.
+LOCAL_HEADER = struct.Struct("<4sHHHHHLLLHH")
+ZIP64_SIZE = 0xFFFFFFFF
+DAMAGED = "a member's data is damaged or cut short; not checked"
 
 NS = {
     "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
@@ -103,18 +113,32 @@ def confined(path, root):
 
 
 def parse_xml(data, name):
-    """Parse one XML part. A document type or entity declaration is refused, so no
-    entity can expand and nothing outside the part can be named."""
-    head = data[:4]
-    if head[:2] in (b"\xff\xfe", b"\xfe\xff"):
-        try:
-            probe = data.decode("utf-16")
-        except UnicodeDecodeError:
-            raise Refusal("%s is not valid UTF-16; refused" % safe(name))
-        if "<!DOCTYPE" in probe.upper() or "<!ENTITY" in probe.upper():
-            raise Refusal("%s declares a document type; refused" % safe(name))
-    elif re.search(rb"<!\s*(?:DOCTYPE|ENTITY)", data, re.I):
+    """Parse one XML part; None when it is not well formed. A document type
+    declaration, an entity or notation declaration and an external entity reference
+    are refused, so no entity can expand and nothing outside the part can be named.
+    This is the one place the commands parse XML.
+
+    The refusal is made by expat itself while it reads the part, so it holds in
+    every encoding expat accepts, with or without a byte order mark; a byte search
+    for "<!DOCTYPE" missed UTF-16 without one. ElementTree's C parser hides its expat
+    object, so the guarded pass below runs first with handlers that refuse, and the
+    tree is built only from a part that pass read to the end. Both passes are the
+    same expat with the same encoding detection, and both run in C, which is simpler
+    and much faster than building the tree from Python callbacks."""
+    def refuse(*_):
         raise Refusal("%s declares a document type; refused" % safe(name))
+
+    guard = expat.ParserCreate()
+    guard.SetParamEntityParsing(expat.XML_PARAM_ENTITY_PARSING_NEVER)
+    guard.StartDoctypeDeclHandler = refuse
+    guard.EntityDeclHandler = refuse
+    guard.UnparsedEntityDeclHandler = refuse
+    guard.NotationDeclHandler = refuse
+    guard.ExternalEntityRefHandler = refuse
+    try:
+        guard.Parse(data, True)
+    except (expat.ExpatError, LookupError, ValueError):
+        return None
     try:
         return ET.fromstring(data)
     except ET.ParseError:
@@ -124,8 +148,9 @@ def parse_xml(data, name):
 class Package:
     """One Office package, read in memory under the limits above."""
 
-    def __init__(self, path, root, max_file=MAX_FILE):
+    def __init__(self, path, root, max_file=None):
         self.path, self.size = confined(path, root)
+        max_file = MAX_FILE if max_file is None else max_file
         if self.size > max_file:
             raise Refusal("the file is larger than %d MiB; refused" % (max_file // MIB))
         with open(self.path, "rb") as fh:
@@ -161,7 +186,7 @@ class Package:
                 raise Refusal("an encrypted member; not read")
             if i.file_size > MAX_PART:
                 raise Refusal("a member would unpack to more than %d MiB; refused" % (MAX_PART // MIB))
-            if i.compress_size and i.file_size // max(i.compress_size, 1) > MAX_RATIO:
+            if i.file_size > MAX_RATIO * max(i.compress_size, 1):
                 raise Refusal("a member is compressed more than %d to 1; refused" % MAX_RATIO)
             total += i.file_size
             self.info[name] = i
@@ -177,12 +202,55 @@ class Package:
         return name in self.info
 
     def read(self, name):
-        """The bytes of one member, read with a hard cap whatever its header says."""
+        """The bytes of one member. zipfile is used only for the central directory:
+        its own reader stops at the size the directory states and says nothing of
+        data past it, so a member that understates its size would be read short
+        while Word, Excel or PowerPoint read all of it. Here the local header must
+        agree with the central directory, and the data must unpack to exactly the
+        stated size and checksum, or the package is refused."""
         info = self.info[name]
-        with self.zf.open(info) as fh:
-            data = fh.read(MAX_PART + 1)
-        if len(data) > MAX_PART:
-            raise Refusal("a member unpacks to more than its stated size; refused")
+        with open(self.path, "rb") as fh:
+            fh.seek(info.header_offset)
+            head = fh.read(LOCAL_HEADER.size)
+            if len(head) != LOCAL_HEADER.size:
+                raise Refusal(DAMAGED)
+            sig, _, flags, method, _, _, crc, csize, usize, name_len, extra_len = LOCAL_HEADER.unpack(head)
+            local_name = fh.read(name_len)
+            extra = fh.read(extra_len)
+            if sig != b"PK\x03\x04" or len(local_name) != name_len or len(extra) != extra_len:
+                raise Refusal(DAMAGED)
+            raw = fh.read(info.compress_size)
+        if flags & 0x1:
+            raise Refusal("an encrypted member; not read")
+        decoded = local_name.decode("utf-8" if flags & 0x800 else "cp437", "replace")
+        if decoded != info.orig_filename or method != info.compress_type:
+            raise Refusal("the local and central headers of a member disagree; refused")
+        if not flags & 0x8:
+            # Without a data descriptor the local header repeats the checksum and sizes.
+            if csize == ZIP64_SIZE or usize == ZIP64_SIZE:
+                usize, csize = zip64_sizes(extra, usize, csize)
+            if (crc, csize, usize) != (info.CRC, info.compress_size, info.file_size):
+                raise Refusal("the local and central headers of a member disagree; refused")
+        if len(raw) != info.compress_size:
+            raise Refusal(DAMAGED)
+        if method == zipfile.ZIP_STORED:
+            if info.compress_size != info.file_size:
+                raise Refusal("the local and central headers of a member disagree; refused")
+            data = raw
+        elif method == zipfile.ZIP_DEFLATED:
+            inflater = zlib.decompressobj(-15)
+            try:
+                data = inflater.decompress(raw, info.file_size + 1)
+            except zlib.error:
+                raise Refusal(DAMAGED)
+            if len(data) > info.file_size:
+                raise Refusal("a member unpacks to more than its stated size; refused")
+            if not inflater.eof or len(data) != info.file_size:
+                raise Refusal(DAMAGED)
+        else:
+            raise Refusal("a member is compressed with a method other than stored or deflate; not read")
+        if zlib.crc32(data) & 0xFFFFFFFF != info.CRC:
+            raise Refusal("a member does not match its checksum; the package is damaged and was not checked")
         return data
 
     def xml(self, name):
@@ -242,6 +310,25 @@ class Package:
             if main == part or (main is None and self.has(part)):
                 return kind
         raise Refusal("not a Word, Excel or PowerPoint package; not read")
+
+
+def zip64_sizes(extra, usize, csize):
+    """The uncompressed and compressed sizes a local header keeps in its zip64 extra
+    field, in that order, for each one it marks with 0xFFFFFFFF."""
+    at = 0
+    while at + 4 <= len(extra):
+        tag, size = struct.unpack_from("<HH", extra, at)
+        body = extra[at + 4:at + 4 + size]
+        if tag == 1:
+            pos = 0
+            if usize == ZIP64_SIZE and pos + 8 <= len(body):
+                usize = struct.unpack_from("<Q", body, pos)[0]
+                pos += 8
+            if csize == ZIP64_SIZE and pos + 8 <= len(body):
+                csize = struct.unpack_from("<Q", body, pos)[0]
+            break
+        at += 4 + size
+    return usize, csize
 
 
 def extension(name):

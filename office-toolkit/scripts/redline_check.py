@@ -30,7 +30,8 @@ Exit codes: 0 every edit is tracked and nothing else changed; 1 at least one fin
 Adapted from anthropics/skills at e4bb5d9 (Apache-2.0):
 skills/docx/scripts/office/validators/redlining.py, by Peter Lai and Keith Lazuka.
 Changes for Biorouter: rewritten for the standard library on in-memory packages (no
-unpacking to a folder, no defusedxml; a document type declaration is refused); it reads
+unpacking to a folder, no defusedxml; every part is parsed by _ooxml.parse_xml, which
+refuses a document type declaration); it reads
 both files read-only and never repairs; the field, hyperlink, hidden text, settings,
 comment, property and author checks are new; document text stays out of the output
 unless asked.
@@ -81,7 +82,7 @@ class Findings:
 def fresh(pkg, name):
     """A new parse of one part, so the edits made here never reach a cached tree."""
     if not pkg.has(name):
-        return ET.fromstring("<absent/>")
+        return ET.Element("absent")
     root = parse_xml(pkg.read(name), name)
     if root is None:
         raise Refusal("%s is not well formed XML; not compared" % safe(name))
