@@ -36,7 +36,7 @@ import { parseFrontmatter, readSkillText, retiredMetadataKey, setMetadata, split
 import { STUB_LAST_BULLET, stubFiles } from './lib/stub.mjs';
 import { REPO_ROOT } from './lib/repo.mjs';
 import { readProvenanceBaseline } from './lib/provenance-baseline.mjs';
-import { renderNotice, renderSections } from './render-readme.mjs';
+import { dedupeCites, dedupeCredits, renderNotice, renderSections } from './render-readme.mjs';
 
 const EM_DASH = String.fromCharCode(0x2014);
 const catalogOf = (items) => ({ format: 1, items });
@@ -387,7 +387,10 @@ test("the repository's generated NOTICE names every person every shipped source 
       const mine = blocks.filter((b) => b.includes(` material from ${ident}`) && new RegExp(`(^|, )${row.id}( |,)`).test(b.split('\n')[0]));
       assert.ok(mine.length, `${row.id}: no NOTICE block for ${ident}`);
       for (const who of [u.credit, ...(u.people ?? [])].filter(Boolean)) {
-        assert.ok(mine.some((b) => b.includes(oneLine(who))), `${row.id}: ${ident} credits ${who}, which the NOTICE leaves out`);
+        // A credit is named when the NOTICE prints it, or prints a compound credit that names every part of it.
+        // A credit is named when the NOTICE prints it, up to case, spacing and a final stop (an exact duplicate prints once).
+        const flat = (t) => t.toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:\s]+$/, '');
+        assert.ok(mine.some((b) => flat(b).includes(flat(oneLine(who)))), `${row.id}: ${ident} credits ${who}, which the NOTICE leaves out`);
         checked += 1;
       }
     }
@@ -797,4 +800,30 @@ test('NOTICE: many entries are all listed, each once', () => {
   const rows = Array.from({ length: 40 }, (_, i) => [`item-${i}`, `lib/dir${i}/a.md, lib/dir${i}/b.md`]);
   const b = blockOf(pathsNotice(rows));
   for (let i = 0; i < 40; i++) assert.equal(b.split(`lib/dir${i} (2 files)`).length, 2, `dir${i}`);
+});
+
+test('dedupeCredits fails closed: two credits are one only when their normalised full text is equal', () => {
+  const same = (xs) => assert.deepEqual(dedupeCredits(xs), xs);
+  same(['Foo (Alpha Inc.)', 'Foo (Beta Inc.)']);
+  same(['Synthetic Sciences', 'Synthetic Sciences (InkVell Inc.)']);
+  same(['Synthetic Sciences (InkVell Inc.)', 'Synthetic Sciences']);
+  same(['Acme', 'Acme (Jane Doe)']);
+  same(['Acme (Jane Doe)', 'Acme (John Roe)']);
+  same(['Li', 'Wei Li']);
+  same(['Wei Li', 'Li']);
+  same(['Anthropic', 'Anthropic Foundation']);
+  same(['Johnson', 'Johnson and Johnson']);
+  same(['Jane Doe (UCSF)', 'Jane Doe (UCSF Inc.)']);
+  same(['K-Dense Inc.', 'K-Dense Inc., Timothy Kassis']);
+  same(['Jane Doe', 'Example Org; Jane Doe']);
+  same(['ToolUniverse team (lead Jane Doe)', 'Jane Doe and the ToolUniverse team']);
+  assert.deepEqual(dedupeCredits(['Acme Inc.', 'acme  inc']), ['Acme Inc.']);
+  assert.deepEqual(dedupeCredits(['acme  inc', 'Acme Inc.']), ['acme  inc']);
+  assert.deepEqual(dedupeCredits(['Jane Doe', 'JANE  DOE.']), ['Jane Doe']);
+  assert.deepEqual(dedupeCredits(['Example Org.', 'example org']), ['Example Org.']);
+  assert.deepEqual(dedupeCredits(['B', 'A', 'b', 'C', 'a']), ['B', 'A', 'C']);
+});
+
+test('dedupeCites prints a citation once whatever its case, spacing or final stop', () => {
+  assert.deepEqual(dedupeCites(['Doe J. Title. 2026.', 'doe j.  title. 2026', 'Roe K. Other. 2025.']), ['Doe J. Title. 2026.', 'Roe K. Other. 2025.']);
 });

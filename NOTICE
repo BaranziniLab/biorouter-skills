@@ -119,7 +119,6 @@ replication-package-audit, claim-evidence-integrity, statistical-modeling-bayes,
 Copyright (c) 2026 K-Dense, licensed under MIT.
 Credited to K-Dense, with Aubrey M. Brueckner, Darshil Patel, Yuhuan He, Timothy Kassis.
 Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074
-Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026). doi:10.48550/arXiv.2610.00074.
 Cite: Brueckner, A. M., Patel, D., He, Y., Kassis, T. (2026). K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074. doi:10.48550/arXiv.2610.00074
 Cite: Aubrey M. Brueckner, Darshil Patel, Yuhuan He and Timothy Kassis. K-Dense BYOK: An Open-Source AI Research Assistant That Runs Locally and Keeps a Hash-Chained Lab Notebook. arXiv:2610.00074 (2026).
 
@@ -149,7 +148,6 @@ Credited to GitHub, Inc., with Dan Velton, Guo Cheng, J Burton Lancaster, Shubha
 claim-evidence-integrity, clinical-decision-support-review, grant-funding-strategy, manuscript-peer-review, pharmacometrics-pkpd, bench-assay-analysis, researcher-profile-management include material from mims-harvard/ToolUniverse (plugin/commands/verify-references.md, plugin/commands/cross-validate.md, skills/tooluniverse-clinical-guidelines/SKILL.md, skills/tooluniverse-nih-funding-landscape/SKILL.md, skills/tooluniverse-scientific-peer-review, skills/tooluniverse-pharmacokinetics, skills/tooluniverse-dose-response, skills/tooluniverse-drug-synergy, skills/tooluniverse-enzyme-kinetics, skills/tooluniverse-nih-funding-landscape/SKILL.md, skills/tooluniverse-nih-funding-landscape/references/tool-reference.md, commit 23168a559128900f743be48f4094e4b99596f672), licensed under Apache-2.0; its licence names no copyright holder.
 Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik) and Shanghua Gao and the ToolUniverse team.
 Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025)
-Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025).
 
 claim-evidence-integrity, autoskill-workflow-discovery, email-inbox-triage, social-presence-manager include material from NousResearch/hermes-agent (skills/research/grounded-citations/SKILL.md, skills/email/email-inbox-triage/SKILL.md, skills/social-media/xurl/SKILL.md, commit 9d88be04def04247afa3ce4561a0b18a10a669cf),
 Copyright (c) 2025 Nous Research, licensed under MIT.
@@ -275,7 +273,6 @@ physical-science-computing, arbor-optimization, molecular-dynamics, clinical-ai-
 Copyright (c) 2025 K-Dense Inc. Licensed under MIT.
 Credited to K-Dense Inc. and K-Dense Inc., Timothy Kassis, with Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner, Kuan-lin Huang.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065
-Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). doi:10.48550/arXiv.2609.00065.
 Cite: Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026).
 
 grant-funding-strategy, exploratory-data-analysis, research-data-cleaning, email-inbox-triage include material from anthropics/knowledge-work-plugins (small-business/skills/grant-rfp-writer/SKILL.md, data/skills/explore-data, data/skills/validate-data, small-business/skills/inbox-manager, sales/skills/inbox-sweep, commit 5e504ae11498f2b8daa30d86b7dab97b2ecd8092), licensed under Apache-2.0; its licence names no copyright holder.
@@ -472,7 +469,6 @@ figure-qa, science-superpowers, scientific-manuscript-writing, research-integrit
 Copyright (c) 2026 ai4s-research, licensed under MIT.
 Credited to The AI4S Skills Contributors, with ai-boost.
 Cite: The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455
-Cite: The AI4S Skills Contributors. AI4S Skills: open-source agent skills for AI for Science, version 0.1.0 (2026). doi:10.5281/zenodo.21297455.
 
 high-performance-r, interactive-dashboards include material from Broccolito/gptr (inst/gptr/skills/high-performance-r, inst/gptr/skills/shiny-bslib/SKILL.md, commit 0280d953ee426d277021902ebebd013848f7d092), the Baranzini Lab's own work, under the copyright line at the top of this file, licensed under Apache-2.0.
 Credited to Baranzini Lab (Wanjun Gu, UCSF).
