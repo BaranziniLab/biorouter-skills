@@ -10,7 +10,24 @@
     "WP-18b",
     "WP-19"
   ],
-  "baseline_violations": [],
+  "baseline_violations": [
+    {
+      "rule": "G1",
+      "subject": "owner:evaluation.biomedical-llm-agents",
+      "wp": "W19-G1-OWNER",
+      "cross_kind": true,
+      "since": "2026-12-03",
+      "note": "skill:biomedical-ai-evaluation claims the required job evaluation.biomedical-llm-agents, and the app catalog's jobs.json still lists that job with owner null. The app marketplace sync after the 1.94.8 freeze sets the owner to biomedical-ai-evaluation; the bump of the APP_CATALOG_SHA pin in .github/workflows/catalog.yml to that commit then makes this entry stale, which fails the check until the entry is removed in the same change."
+    },
+    {
+      "rule": "G1",
+      "subject": "owner:python.sql-duckdb-analytics",
+      "wp": "W19-G1-OWNER",
+      "cross_kind": true,
+      "since": "2026-12-03",
+      "note": "skill:sql-duckdb-analytics claims the required job python.sql-duckdb-analytics, and the app catalog's jobs.json still lists that job with owner null. The app marketplace sync after the 1.94.8 freeze sets the owner to sql-duckdb-analytics; the bump of the APP_CATALOG_SHA pin in .github/workflows/catalog.yml to that commit then makes this entry stale, which fails the check until the entry is removed in the same change."
+    }
+  ],
   "items": [
     {
       "id": "scientific-research",
@@ -2934,6 +2951,10 @@
         {
           "id": "replication-package-audit",
           "boundary": "empirical-benchmark-harness scores an agent's replication package on a planted task; replication-package-audit audits a real package against its paper"
+        },
+        {
+          "id": "biomedical-ai-evaluation",
+          "boundary": "biomedical-ai-evaluation designs, runs and reports evaluations of biomedical LLMs and agents with its own stage router and known-answer tests; empirical-benchmark-harness builds the known-answer harness for empirical-research agents (econometrics and causal analysis)"
         }
       ],
       "source": {
@@ -65441,6 +65462,10 @@
         {
           "id": "chemoinformatics",
           "boundary": "biomedical-ai-evaluation evaluates language models and agents; chemoinformatics owns small-molecule benchmarks such as scaffold splits and QSAR validation"
+        },
+        {
+          "id": "empirical-benchmark-harness",
+          "boundary": "empirical-benchmark-harness builds known-answer tests for agents that run econometric and causal analyses; biomedical-ai-evaluation covers the whole evaluation of biomedical LLMs and agents, from benchmark design and judges to intervals and reporting"
         }
       ],
       "notice_file": "LICENSE-UPSTREAM",
