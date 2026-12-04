@@ -463,6 +463,158 @@ class FunctionAllowlistTests(GuardBase):
         self.assertIn("LEVENSHTEIN", ctx.exception.reason)
 
 
+# 'in/a.csv' is inside the input folder (the tests read paths against the folder above
+# it). 'x/etc/passwd' is not path-like on its own, so only the reader check can catch a
+# query that slices or joins it into /etc/passwd while it runs.
+LIST_BYPASSES = (
+    "select * from read_csv(['in/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from read_csv(['in/a.csv'] || [('x/etc/passwd')[2:]])",
+    "select * from read_csv(['in/a.csv'] || [substring('x/etc/passwd',2)])",
+    "select * from read_csv(['in/a.csv']::VARCHAR[] || ['x/etc/hosts'])",
+    "select * from read_csv(['in/a.csv'][1:])",
+    "select * from read_csv(['in/a.csv'] /* c */ || ['x/etc/passwd'][1:])",
+    "select * from read_parquet(['in/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from read_xlsx(['in/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from read_json(['in/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from \"READ_CSV\"(['in/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from \"read_csv\" (['in/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from read_csv(['in/a.csv']) as a, read_csv(['in/a.csv'] || ['x/etc/passwd'][1:]) as b",
+)
+
+# A second positional argument is not a named option, so the guard cannot say what
+# DuckDB would do with it.
+SECOND_POSITIONAL = (
+    "select * from read_csv('in/a.csv', ['x/etc/passwd'][2:])",
+    "select * from read_csv(['in/a.csv'], 'x/etc/passwd')",
+    "select * from read_csv(['in/a.csv'], ['x/etc/passwd'][2:])",
+    "select * from read_csv('in/a.csv', substring('x/etc/passwd', 2))",
+    "select * from read_csv('in/a.csv', header = true, 'x/etc/passwd')",
+)
+
+# Catalog, settings and secret names written as single-quoted text. DuckDB reads a text
+# in a FROM, JOIN or DESCRIBE position as a table name, so these name the same objects
+# the bare words do.
+STRING_CATALOG_NAMES = (
+    "select * from 'duckdb_secrets'",
+    "select * from 'information_schema.tables'",
+    "select * from 'main.duckdb_settings'",
+    "select * from 'system.main.duckdb_settings'",
+    "select * from 'sqlite_master'",
+    "select * from 'DUCKDB_SECRETS'",
+    "select * from 'DuckDB_Secrets'",
+    "select * from ' duckdb_secrets '",
+    "select * from 'pragma_database_list'",
+    "select * from 'pg_catalog.pg_settings'",
+    "from 'duckdb_secrets'",
+    "describe 'duckdb_secrets'",
+    "summarize 'duckdb_tables'",
+    "show 'duckdb_views'",
+    "select * from t join 'duckdb_secrets' on true",
+    "select * from t, 'pg_settings'",
+    "select * from t, lateral 'duckdb_secrets'",
+    "select * from $$duckdb_secrets$$",
+    "select * from $x$information_schema.tables$x$",
+    "select 'current_setting' as n",
+)
+
+
+class ReaderArgumentTests(GuardBase):
+    """A reader's first argument is exactly one quoted path or one bracketed list of
+    quoted paths, and every later argument is a named option."""
+
+    def setUp(self):
+        super().setUp()
+        (self.inp / "a.csv").write_text("x\n1\n")
+        (self.inp / "b.csv").write_text("x\n2\n")
+
+    def test_a_list_of_paths_cannot_be_extended_sliced_or_cast(self):
+        for sql in LIST_BYPASSES:
+            with self.subTest(sql=sql):
+                self.refused(sql, fragment="built while")
+
+    def test_the_list_bypass_is_refused_in_export_mode(self):
+        for sql in LIST_BYPASSES:
+            with self.subTest(sql=sql):
+                self.refused(f"COPY ({sql}) TO '{self.out}/r.csv'", "export", "built while")
+
+    def test_a_second_positional_argument_is_refused(self):
+        for sql in SECOND_POSITIONAL:
+            with self.subTest(sql=sql):
+                self.refused(sql, fragment="named option")
+
+    def test_a_single_path_followed_by_an_operator_is_refused(self):
+        for sql in (
+            "select * from read_csv('in/a.csv' || 'x')",
+            "select * from read_csv('in/a.csv'::VARCHAR)",
+            "select * from read_csv('in/a.csv'[1:])",
+            "select * from read_csv()",
+            "select * from read_csv([])",
+            "select * from read_csv(['in/a.csv',])",
+        ):
+            with self.subTest(sql=sql):
+                self.refused(sql, fragment="built while")
+
+    def test_plain_paths_lists_and_named_options_still_pass(self):
+        for sql in (
+            "select * from read_csv('in/a.csv')",
+            "select * from read_csv(['in/a.csv'])",
+            "select * from read_csv(['in/a.csv', 'in/b.csv'], header = true, union_by_name = true)",
+            "select * from read_csv('in/a.csv', header := true, delim = ',')",
+            "select * from read_csv('in/a.csv', names = ['x'], types = {'x': 'INTEGER'})",
+            "select * from \"READ_CSV\"('in/a.csv', all_varchar = true)",
+            "select * from read_parquet(['in/a.csv', 'in/b.csv'])",
+            "select * from read_csv(['in/a.csv']) as a, read_csv(['in/b.csv']) as b",
+        ):
+            with self.subTest(sql=sql):
+                self.assertEqual(self.judge(sql), "SELECT")
+        self.assertEqual(self.judge(f"COPY (select * from read_csv(['in/a.csv', 'in/b.csv'])) TO '{self.out}/r.csv'", "export"), "COPY")
+
+    def test_every_path_in_a_list_is_still_checked(self):
+        self.refused("select * from read_csv(['in/a.csv', '/etc/passwd'])", fragment="outside the allowed")
+        self.refused("select * from read_csv(['in/a.csv', 'in/../../x.csv'])", fragment="..")
+
+
+class StringNameTests(GuardBase):
+    """Catalog, settings, secret and extension names are refused in single-quoted and
+    dollar-quoted text too, judged part by part like a double-quoted name."""
+
+    def test_catalog_names_written_as_text_are_refused(self):
+        for sql in STRING_CATALOG_NAMES:
+            with self.subTest(sql=sql):
+                self.refused(sql, fragment="quoted text")
+
+    def test_catalog_names_written_as_text_are_refused_in_export_mode(self):
+        self.refused(f"COPY (from 'duckdb_secrets') TO '{self.out}/r.csv'", "export", "quoted text")
+        self.refused(f"COPY (select * from 'information_schema.tables') TO '{self.out}/r.csv'", "export", "quoted text")
+
+    def test_the_refusal_does_not_echo_the_text(self):
+        with self.assertRaises(sql_guard.Refused) as ctx:
+            self.judge("select * from t where note = 'pg_ZQX_private_77'")
+        self.assertNotIn("ZQX", ctx.exception.reason)
+        self.assertNotIn("zqx", ctx.exception.reason.lower())
+
+    def test_ordinary_text_and_paths_still_pass(self):
+        (self.inp / "a.csv").write_text("x\n1\n")
+        (self.inp / "duckdb_export.csv").write_text("x\n1\n")
+        for sql in (
+            "select * from 'in/a.csv'",
+            "select * from './in/a.csv'",
+            "select * from 'in/duckdb_export.csv'",
+            "select 'duckdb is fast' as note",
+            "select 'see pg_settings for details.' as note",
+            "select * from t where code = 'ICD10CM:E11.9'",
+        ):
+            with self.subTest(sql=sql):
+                self.assertEqual(self.judge(sql), "SELECT")
+
+    def test_a_file_named_like_a_catalog_object_is_read_with_its_folder(self):
+        (self.inp / "duckdb_export.csv").write_text("x\n1\n")
+        with self.assertRaises(sql_guard.Refused) as ctx:
+            sql_guard.judge("select * from 'duckdb_export.csv'", "read", [self.inp], self.out, str(self.inp))
+        self.assertIn("quoted text", ctx.exception.reason)
+        self.assertEqual(sql_guard.judge("select * from './duckdb_export.csv'", "read", [self.inp], self.out, str(self.inp)), "SELECT")
+
+
 class AllowlistIsDocumentedTests(unittest.TestCase):
     def test_every_allowed_function_is_used_in_the_documented_examples(self):
         called = set()

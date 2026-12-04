@@ -8,8 +8,9 @@ DuckDB's published grammar and lexer; it has not been run against a DuckDB
 build. It fails closed: anything it cannot read with certainty is refused, and
 every function call, wherever it sits, must name a function on
 FUNCTIONS_ALLOWED. It cannot see a path that SQL builds while it runs, so it
-refuses a file-reading function whose first argument is not a plain quoted
-path. It opens only the SQL file you name and runs no SQL.
+refuses a file-reading function whose first argument is anything but one quoted
+path or one bracketed list of quoted paths, or that has any later argument other
+than a named option. It opens only the SQL file you name and runs no SQL.
 
 Modes:
   read    one SELECT, WITH, FROM-first, VALUES, DESCRIBE, SUMMARIZE, SHOW or
@@ -55,8 +56,10 @@ BANNED = {
 # Catalog, settings, secret and extension names. The catalog functions and views
 # (duckdb_secrets(), duckdb_settings(), pragma_database_list, pg_catalog.pg_settings,
 # sqlite_master, information_schema) expose secrets, settings and metadata that a read
-# has no reason to name. These are refused wherever they appear, quoted or not, as a
-# call, a table or a qualifier, in any case.
+# has no reason to name. These are refused wherever they appear, as a word, a
+# double-quoted name or a single- or dollar-quoted text (DuckDB reads a text in a FROM,
+# JOIN or DESCRIBE position as a table name), as a call, a table or a qualifier, in any
+# case.
 REFUSED_NAME_PREFIXES = ("DUCKDB_", "PRAGMA_", "PG_", "SQLITE_")
 REFUSED_NAMES = {"CURRENT_SETTING", "LOAD_EXTENSION", "GETVARIABLE", "WHICH_SECRET", "INFORMATION_SCHEMA"}
 
@@ -410,8 +413,66 @@ def check_strings(tokens, allow_dirs, cwd, skip_index=None):
         check_path_value(value, line, allow_dirs, cwd)
 
 
+OPENING = {"(": ")", "[": "]", "{": "}"}
+CLOSING = frozenset(OPENING.values())
+
+
+def call_arguments(tokens, open_idx, name, line):
+    """The arguments of the call whose "(" is tokens[open_idx], split at its own commas.
+    Brackets must match, so the split is the one DuckDB's parser makes."""
+    args, current, stack = [], [], []
+    for j in range(open_idx + 1, len(tokens)):
+        kind, value = tokens[j][:2]
+        if kind == "punct" and value in OPENING:
+            stack.append(OPENING[value])
+        elif kind == "punct" and value in CLOSING:
+            if not stack:
+                if value != ")":
+                    raise Refused(f"the brackets in {name}() do not match", line)
+                args.append(current)
+                return args
+            if stack.pop() != value:
+                raise Refused(f"the brackets in {name}() do not match", line)
+        elif (kind, value) == ("punct", ",") and not stack:
+            args.append(current)
+            current = []
+            continue
+        current.append(tokens[j])
+    raise Refused(f"{name}() is not closed", line)
+
+
+def path_argument(arg):
+    """The path tokens when arg is exactly one quoted path or exactly one bracketed list of
+    quoted paths ([ 'a' , 'b' ]), with nothing before or after it; otherwise None. A list
+    followed by anything (|| ..., [1:], ::VARCHAR[]) is not a list of paths: DuckDB would
+    build the paths while the query runs."""
+    if len(arg) == 1 and arg[0][0] == "string":
+        return arg
+    if len(arg) < 3 or arg[0][:2] != ("punct", "[") or arg[-1][:2] != ("punct", "]"):
+        return None
+    inner = arg[1:-1]
+    if len(inner) % 2 == 0:
+        return None
+    paths, commas = inner[0::2], inner[1::2]
+    if all(t[0] == "string" for t in paths) and all(t[:2] == ("punct", ",") for t in commas):
+        return paths
+    return None
+
+
+def is_named_option(arg):
+    """name = value or name := value. DuckDB turns a comparison whose left side is a plain
+    name into a named option of a table function, never a positional argument."""
+    if not arg or arg[0][0] not in ("word", "quoted"):
+        return False
+    if len(arg) >= 3 and arg[1][:2] == ("punct", "="):
+        return True
+    return len(arg) >= 4 and arg[1][:2] == ("punct", ":") and arg[2][:2] == ("punct", "=")
+
+
 def check_readers(tokens, allow_dirs, cwd):
-    """Refuse a file-reading function whose path is not a plain quoted literal."""
+    """Refuse a file-reading function unless its first argument is one quoted path or one
+    bracketed list of quoted paths, each inside an input folder, and every later argument
+    is a named option."""
     for idx, (kind, value, line) in enumerate(tokens):
         if kind == "quoted":
             # DuckDB accepts a double-quoted function name, in any case, so
@@ -425,31 +486,18 @@ def check_readers(tokens, allow_dirs, cwd):
             continue
         if idx + 1 >= len(tokens) or tokens[idx + 1][:2] != ("punct", "("):
             continue
+        name = shown(value)
         if value.endswith("_QUERY"):
-            raise Refused(f"the function {value} opens a database connection and is not allowed", line)
-        j = idx + 2
-        if j < len(tokens) and tokens[j][:2] == ("punct", "["):
-            j += 1
-            expect_string = True
-            while j < len(tokens):
-                if expect_string:
-                    if tokens[j][0] != "string":
-                        raise Refused(f"{value}() must be given quoted paths; a path built while the query runs cannot be checked", line)
-                    check_path_value(tokens[j][1], tokens[j][2], allow_dirs, cwd)
-                    expect_string = False
-                elif tokens[j][:2] == ("punct", ","):
-                    expect_string = True
-                elif tokens[j][:2] == ("punct", "]"):
-                    break
-                else:
-                    raise Refused(f"{value}() must be given quoted paths; a path built while the query runs cannot be checked", line)
-                j += 1
-            else:
-                raise Refused(f"{value}() has an unclosed list of paths", line)
-            continue
-        if j >= len(tokens) or tokens[j][0] != "string" or j + 1 >= len(tokens) or tokens[j + 1][:2] not in (("punct", ")"), ("punct", ",")):
-            raise Refused(f"{value}() must be given one quoted path as its first argument; a path built while the query runs cannot be checked", line)
-        check_path_value(tokens[j][1], tokens[j][2], allow_dirs, cwd)
+            raise Refused(f"the function {name} opens a database connection and is not allowed", line)
+        args = call_arguments(tokens, idx + 1, name, line)
+        paths = path_argument(args[0])
+        if paths is None:
+            raise Refused(f"{name}() must be given one quoted path, or one bracketed list of quoted paths, as its first argument and nothing more; a path built while the query runs cannot be checked", line)
+        for later in args[1:]:
+            if not is_named_option(later):
+                raise Refused(f"{name}() takes only named options (name = value) after its path; another argument cannot be checked", line)
+        for _, path_value, path_line in paths:
+            check_path_value(path_value, path_line, allow_dirs, cwd)
 
 
 def check_words(tokens):
@@ -463,19 +511,43 @@ def shown(name):
     return name if PLAIN_NAME.fullmatch(name) else repr(name[:64])
 
 
+STRING_NAME_REASON = (
+    "a quoted text that names a catalog, settings, secret or extension object is not allowed: "
+    "DuckDB reads a text in a FROM, JOIN or DESCRIBE position as a table name. A text is refused when "
+    "a part between dots starts with duckdb_, pragma_, pg_ or sqlite_, or is information_schema, "
+    "current_setting, load_extension, getvariable or which_secret"
+)
+
+
+def name_parts(value):
+    """The parts of a quoted name or text between dots, trimmed of spaces and stray double
+    quotes and upper-cased, so 'main.duckdb_settings' reads as MAIN and DUCKDB_SETTINGS."""
+    return [part.strip().strip('"').strip().upper() for part in value.split(".")]
+
+
+def refused_name(part):
+    return part in REFUSED_NAMES or part.startswith(REFUSED_NAME_PREFIXES)
+
+
 def check_names(tokens):
-    """Refuse catalog, settings, secret and extension names wherever they appear. A quoted
-    name is judged part by part, so "main.duckdb_secrets" is refused like the bare name."""
+    """Refuse catalog, settings, secret and extension names wherever they appear: as a word,
+    a double-quoted name, or a single- or dollar-quoted text, which DuckDB reads as a table
+    name in a FROM, JOIN or DESCRIBE position. Quoted names and texts are judged part by part,
+    so "main.duckdb_secrets" and 'information_schema.tables' are refused like the bare names.
+    A refused text is not repeated in the reason, since it may hold data."""
     for kind, value, line in tokens:
         if kind == "word":
             parts = [value]
-        elif kind == "quoted":
-            parts = [part.strip().upper() for part in value.split(".")]
+        elif kind in ("quoted", "string"):
+            parts = name_parts(value)
         else:
             continue
         for part in parts:
-            if part in REFUSED_NAMES or part.startswith(REFUSED_NAME_PREFIXES):
-                raise Refused(f"the name {shown(part)} is not allowed: catalog, settings, secret and extension names are refused wherever they appear, quoted or not", line)
+            if not refused_name(part):
+                continue
+            if kind == "string":
+                raise Refused(STRING_NAME_REASON, line)
+            raise Refused(f"the name {shown(part)} is not allowed: catalog, settings, secret and extension names are refused wherever they appear, quoted or not", line)
 
 
 def is_select_star(tokens, k):

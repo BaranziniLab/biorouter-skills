@@ -169,6 +169,31 @@ class GuardRead(Sandbox):
         self.refused("SELECT 1 -- note\r, abs(1)", "ABS")
         self.ok("SELECT count(*) FILTER (WHERE a > 1), upper(b) FROM 'visits.csv' GROUP BY ALL")
 
+    def test_a_reader_takes_only_quoted_paths_from_the_command_line(self):
+        # 'x/etc/passwd' is not path-like alone; slicing or joining it would reach /etc/passwd.
+        for sql in (
+            "select * from read_csv(['visits.csv'] || ['x/etc/passwd'][1:])",
+            "select * from read_csv(['visits.csv']::VARCHAR[] || ['x/etc/hosts'])",
+            "select * from \"READ_CSV\"(['visits.csv'] || [substring('x/etc/passwd', 2)])",
+            "select * from read_parquet(['visits.csv'] || [('x/etc/passwd')[2:]])",
+        ):
+            with self.subTest(sql=sql):
+                self.refused(sql, "built while")
+        self.refused("select * from read_csv(['visits.csv'], 'x/etc/passwd')", "named option")
+        self.ok("select * from read_csv(['visits.csv', 'visits.csv'], header = true)")
+
+    def test_catalog_names_in_quoted_text_are_refused_from_the_command_line(self):
+        for sql in (
+            "select * from 'duckdb_secrets'",
+            "select * from 'information_schema.tables'",
+            "from 'main.duckdb_settings'",
+            "describe 'sqlite_master'",
+            "select * from 'visits.csv' join 'DUCKDB_SECRETS' on true",
+        ):
+            with self.subTest(sql=sql):
+                self.refused(sql, "quoted text")
+        self.ok("select 'duckdb is fast' as note from 'visits.csv'")
+
     def test_the_reason_never_echoes_a_string_value(self):
         secret = "ZQX-private-77"
         code, out = self.guard(f"SELECT '{secret}' AS v; DROP TABLE t")
