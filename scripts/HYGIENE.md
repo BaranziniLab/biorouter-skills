@@ -36,7 +36,7 @@ A skill never excuses itself from inside its own folder. What an item may be exc
 
 ## The growth guard
 
-In a pull request (`--require-base --base-ref origin/<base>`), `scripts/lib/hygiene-growth.mjs` compares the baseline and the configuration with the base branch. The base catalog (for H18), the base baseline and the base configuration are all read from the one commit the ref names. Its failures are never baselined.
+In a pull request (`--require-base --base-ref origin/<base>`) and on a push to `main` (`--require-base --base-ref <the commit before the push>`), `scripts/lib/hygiene-growth.mjs` compares the baseline and the configuration with the base. The base catalog (for H18), the base baseline and the base configuration are all read from the one commit the ref names. Its failures are never baselined.
 
 - A baseline entry is allowed only for content the base branch already holds byte for byte, in an item that is an active row at the same folder there (so the base already checked the file as that item's), or as a re-key (`rekeyed_from`) of an entry the same change removes. A failure in a file the change adds or edits is fixed in that file. An entry with no content pin is never newly added.
 - A pin is the last part of a subject, `@` and at least 16 hex characters of the file's SHA-256. A shorter pin is not read as one.
@@ -48,7 +48,7 @@ The command fails closed when it cannot read the base. A ref that is missing or 
 
 A file the base branch does not hold yet is that file's one-time bootstrap: the change that lands it is not compared with anything for that file, the run prints a `hygiene growth guard bootstrap` warning naming the base commit, and `--json` lists it under `hygiene_bootstrap`. Once the base holds the file, every later change is compared with it. Keep both files on `main` (an empty `baseline_violations` list when nothing is accepted); a deleted configuration fails the check (H10).
 
-The guard runs only on pull requests. A direct push to `main` is not compared with anything, and nothing here replaces branch protection or a reviewer for `scripts/hygiene-*.json`.
+The guard and H18 run on every pull request, against its base branch, and on every push to `main`, against the commit `main` held before the push (`--require-base --base-ref <before>`), because `main` also takes direct pushes that no pull request check sees. A push whose earlier commit is missing (the all-zero id) or cannot be read in the clone (history rewritten) fails closed. On a push the check runs after the commit has landed: it turns `main`'s run red, it does not stop the push. Nothing here replaces branch protection or a reviewer for `scripts/hygiene-*.json`.
 
 ## Stated limits
 
