@@ -2,6 +2,9 @@
 """Tests for sql_guard.py. Run: python3 -I scripts/test_sql_guard.py
 (from the skill folder). Uses invented folders under a temporary directory."""
 
+import contextlib
+import io
+import json
 import os
 import re
 import sys
@@ -27,7 +30,8 @@ class GuardBase(unittest.TestCase):
         self.tmp.cleanup()
 
     def judge(self, sql, mode="read"):
-        return sql_guard.judge(sql, mode, [self.inp], self.out, str(self.root))
+        # @IN@ stands for the input folder's absolute path: the guard refuses relative paths.
+        return sql_guard.judge(sql.replace("@IN@", str(self.inp)), mode, [self.inp], self.out)
 
     def refused(self, sql, mode="read", fragment=None):
         with self.assertRaises(sql_guard.Refused) as ctx:
@@ -107,9 +111,9 @@ class GuardTests(GuardBase):
         for sql in ("SELECT * FROM read_csv('file:/etc/passwd')", "SELECT * FROM 'file:/etc/passwd.csv'",
                     "SELECT * FROM 'a:/x.csv'", "SELECT * FROM 'file:x.csv'", "SELECT * FROM 'C:\\\\x.csv'"):
             with self.assertRaises(sql_guard.Refused, msg=sql):
-                sql_guard.judge(sql, "read", [self.inp], self.out, str(self.inp))
+                sql_guard.judge(sql, "read", [self.inp], self.out)
         with self.assertRaises(sql_guard.Refused):
-            sql_guard.judge("COPY (SELECT 1) TO 'file:/x.csv'", "export", [self.inp], self.out, str(self.out))
+            sql_guard.judge("COPY (SELECT 1) TO 'file:/x.csv'", "export", [self.inp], self.out)
 
     def test_odd_path_forms(self):
         d = self.inp
@@ -178,7 +182,7 @@ class GuardTests(GuardBase):
     def test_glob_with_empty_base_is_the_root_not_the_cwd(self):
         for sql in ("SELECT * FROM '/*.csv'", "SELECT * FROM '/*'", "SELECT * FROM read_csv('/*/*.csv')"):
             with self.assertRaises(sql_guard.Refused) as ctx:
-                sql_guard.judge(sql, "read", [self.inp], self.out, str(self.inp))
+                sql_guard.judge(sql, "read", [self.inp], self.out)
             self.assertIn("outside the allowed", ctx.exception.reason)
 
     def test_glob_prefix_is_judged_by_its_folder(self):
@@ -187,10 +191,14 @@ class GuardTests(GuardBase):
         self.refused(f"SELECT * FROM '{self.inp}*/x.csv'", fragment="outside the allowed")
 
     def test_reader_path_is_always_checked_even_without_an_extension(self):
-        self.refused("SELECT * FROM read_csv('passwd')", fragment="outside the allowed")
-        self.refused("SELECT * FROM read_text('hosts')", fragment="outside the allowed")
-        self.refused("SELECT * FROM read_blob('secret')", fragment="outside the allowed")
-        self.refused("SELECT * FROM read_csv(['ok_a', 'ok_b'])", fragment="outside the allowed")
+        self.refused("SELECT * FROM read_csv('passwd')", fragment="relative")
+        self.refused("SELECT * FROM read_text('hosts')", fragment="relative")
+        self.refused("SELECT * FROM read_blob('secret')", fragment="relative")
+        self.refused("SELECT * FROM read_csv(['ok_a', 'ok_b'])", fragment="relative")
+        self.refused(f"SELECT * FROM read_csv('{self.root}/passwd')", fragment="outside the allowed")
+        self.refused(f"SELECT * FROM read_text('{self.root}/hosts')", fragment="outside the allowed")
+        self.refused(f"SELECT * FROM read_blob('{self.root}/secret')", fragment="outside the allowed")
+        self.refused(f"SELECT * FROM read_csv(['{self.inp}/ok_a', '{self.root}/ok_b'])", fragment="outside the allowed")
         self.refused("SELECT * FROM read_csv('/etc/passwd')", fragment="outside the allowed")
         self.assertEqual(self.judge(f"SELECT * FROM read_csv('{self.inp}/plain')"), "SELECT")
 
@@ -248,7 +256,7 @@ GUARD_SECTION = "## What the guard can and cannot see"
 # at duckdb/duckdb v2.0.1 (8d78114e90a53823803660bf821f6073ac87da8c). v1.5.6 (069cc9f9)
 # puts every word the guard treats as syntax in the same two classes
 # (third_party/libpg_query/include/parser/kwlist.hpp). Both files were read as text, last
-# on 2026-12-03; nothing here was checked against a DuckDB build.
+# on 2026-12-03; this list was not compared with DuckDB's own parser.
 DUCKDB_RESERVED = set("""
 ALL ANALYSE ANALYZE AND ANY ARRAY AS ASC ASYMMETRIC BOTH CASE CAST CHECK COLLATE COLUMN
 CONSTRAINT CREATE DEFAULT DEFERRABLE DESC DESCRIBE DISTINCT DO ELSE END EXCEPT FALSE FETCH
@@ -300,12 +308,12 @@ def documented_sql_blocks():
 
 # The calls the tables in references/ document, written as whole statements.
 DOCUMENTED_STATEMENTS = [
-    "SELECT * FROM read_csv('file.csv', delim = '\\t', header = true, all_varchar = true)",
-    "SELECT * FROM read_parquet('file.parquet')",
-    "SELECT * FROM read_parquet('dir/part-*.parquet', filename = true, union_by_name = true)",
-    "SELECT * FROM read_json('file.jsonl', format = 'newline_delimited')",
-    "SELECT * FROM read_xlsx('file.xlsx', sheet = 'Sheet1', header = true)",
-    "SELECT * FROM read_csv('file.csv', store_rejects = true)",
+    "SELECT * FROM read_csv('/data/in/file.csv', delim = '\\t', header = true, all_varchar = true)",
+    "SELECT * FROM read_parquet('/data/in/file.parquet')",
+    "SELECT * FROM read_parquet('/data/in/dir/part-*.parquet', filename = true, union_by_name = true)",
+    "SELECT * FROM read_json('/data/in/file.jsonl', format = 'newline_delimited')",
+    "SELECT * FROM read_xlsx('/data/in/file.xlsx', sheet = 'Sheet1', header = true)",
+    "SELECT * FROM read_csv('/data/in/file.csv', store_rejects = true)",
     "SELECT a, count(*) FROM t GROUP BY ALL ORDER BY ALL",
     "SELECT * EXCLUDE (note, free_text) FROM t",
     "SELECT * REPLACE (upper(site) AS site) FROM t",
@@ -413,7 +421,7 @@ class FunctionAllowlistTests(GuardBase):
         self.refused('SELECT * FROM U&"\\0070ragma_database_list"', fragment="Unicode escape")
         # DuckDB 1.x joins two strings split by a newline into one.
         with self.assertRaises(sql_guard.Refused) as ctx:
-            sql_guard.judge(f"SELECT * FROM '{self.inp}'\n'side/x.csv'", "read", [self.inp], self.out, str(self.inp))
+            sql_guard.judge(f"SELECT * FROM '{self.inp}'\n'side/x.csv'", "read", [self.inp], self.out)
         self.assertIn("two strings", ctx.exception.reason)
         # A parenthesis right after a value is not a call the guard can name.
         self.refused("SELECT 'a'(1)")
@@ -464,32 +472,32 @@ class FunctionAllowlistTests(GuardBase):
         self.assertIn("LEVENSHTEIN", ctx.exception.reason)
 
 
-# 'in/a.csv' is inside the input folder (the tests read paths against the folder above
+# '@IN@/a.csv' is inside the input folder (the tests read paths against the folder above
 # it). 'x/etc/passwd' is not path-like on its own, so only the reader check can catch a
 # query that slices or joins it into /etc/passwd while it runs.
 LIST_BYPASSES = (
-    "select * from read_csv(['in/a.csv'] || ['x/etc/passwd'][1:])",
-    "select * from read_csv(['in/a.csv'] || [('x/etc/passwd')[2:]])",
-    "select * from read_csv(['in/a.csv'] || [substring('x/etc/passwd',2)])",
-    "select * from read_csv(['in/a.csv']::VARCHAR[] || ['x/etc/hosts'])",
-    "select * from read_csv(['in/a.csv'][1:])",
-    "select * from read_csv(['in/a.csv'] -- c\n|| ['x/etc/passwd'][1:])",
-    "select * from read_parquet(['in/a.csv'] || ['x/etc/passwd'][1:])",
-    "select * from read_xlsx(['in/a.csv'] || ['x/etc/passwd'][1:])",
-    "select * from read_json(['in/a.csv'] || ['x/etc/passwd'][1:])",
-    "select * from \"READ_CSV\"(['in/a.csv'] || ['x/etc/passwd'][1:])",
-    "select * from \"read_csv\" (['in/a.csv'] || ['x/etc/passwd'][1:])",
-    "select * from read_csv(['in/a.csv']) as a, read_csv(['in/a.csv'] || ['x/etc/passwd'][1:]) as b",
+    "select * from read_csv(['@IN@/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from read_csv(['@IN@/a.csv'] || [('x/etc/passwd')[2:]])",
+    "select * from read_csv(['@IN@/a.csv'] || [substring('x/etc/passwd',2)])",
+    "select * from read_csv(['@IN@/a.csv']::VARCHAR[] || ['x/etc/hosts'])",
+    "select * from read_csv(['@IN@/a.csv'][1:])",
+    "select * from read_csv(['@IN@/a.csv'] -- c\n|| ['x/etc/passwd'][1:])",
+    "select * from read_parquet(['@IN@/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from read_xlsx(['@IN@/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from read_json(['@IN@/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from \"READ_CSV\"(['@IN@/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from \"read_csv\" (['@IN@/a.csv'] || ['x/etc/passwd'][1:])",
+    "select * from read_csv(['@IN@/a.csv']) as a, read_csv(['@IN@/a.csv'] || ['x/etc/passwd'][1:]) as b",
 )
 
 # A second positional argument is not a named option, so the guard cannot say what
 # DuckDB would do with it.
 SECOND_POSITIONAL = (
-    "select * from read_csv('in/a.csv', ['x/etc/passwd'][2:])",
-    "select * from read_csv(['in/a.csv'], 'x/etc/passwd')",
-    "select * from read_csv(['in/a.csv'], ['x/etc/passwd'][2:])",
-    "select * from read_csv('in/a.csv', substring('x/etc/passwd', 2))",
-    "select * from read_csv('in/a.csv', header = true, 'x/etc/passwd')",
+    "select * from read_csv('@IN@/a.csv', ['x/etc/passwd'][2:])",
+    "select * from read_csv(['@IN@/a.csv'], 'x/etc/passwd')",
+    "select * from read_csv(['@IN@/a.csv'], ['x/etc/passwd'][2:])",
+    "select * from read_csv('@IN@/a.csv', substring('x/etc/passwd', 2))",
+    "select * from read_csv('@IN@/a.csv', header = true, 'x/etc/passwd')",
 )
 
 # Catalog, settings and secret names written as single-quoted text. DuckDB reads a text
@@ -545,34 +553,34 @@ class ReaderArgumentTests(GuardBase):
 
     def test_a_single_path_followed_by_an_operator_is_refused(self):
         for sql in (
-            "select * from read_csv('in/a.csv' || 'x')",
-            "select * from read_csv('in/a.csv'::VARCHAR)",
-            "select * from read_csv('in/a.csv'[1:])",
+            "select * from read_csv('@IN@/a.csv' || 'x')",
+            "select * from read_csv('@IN@/a.csv'::VARCHAR)",
+            "select * from read_csv('@IN@/a.csv'[1:])",
             "select * from read_csv()",
             "select * from read_csv([])",
-            "select * from read_csv(['in/a.csv',])",
+            "select * from read_csv(['@IN@/a.csv',])",
         ):
             with self.subTest(sql=sql):
                 self.refused(sql, fragment="built while")
 
     def test_plain_paths_lists_and_named_options_still_pass(self):
         for sql in (
-            "select * from read_csv('in/a.csv')",
-            "select * from read_csv(['in/a.csv'])",
-            "select * from read_csv(['in/a.csv', 'in/b.csv'], header = true, union_by_name = true)",
-            "select * from read_csv('in/a.csv', header := true, delim = ',')",
-            "select * from read_csv('in/a.csv', names = ['x'], types = {'x': 'INTEGER'})",
-            "select * from \"READ_CSV\"('in/a.csv', all_varchar = true)",
-            "select * from read_parquet(['in/a.csv', 'in/b.csv'])",
-            "select * from read_csv(['in/a.csv']) as a, read_csv(['in/b.csv']) as b",
+            "select * from read_csv('@IN@/a.csv')",
+            "select * from read_csv(['@IN@/a.csv'])",
+            "select * from read_csv(['@IN@/a.csv', '@IN@/b.csv'], header = true, union_by_name = true)",
+            "select * from read_csv('@IN@/a.csv', header := true, delim = ',')",
+            "select * from read_csv('@IN@/a.csv', names = ['x'], types = {'x': 'INTEGER'})",
+            "select * from \"READ_CSV\"('@IN@/a.csv', all_varchar = true)",
+            "select * from read_parquet(['@IN@/a.csv', '@IN@/b.csv'])",
+            "select * from read_csv(['@IN@/a.csv']) as a, read_csv(['@IN@/b.csv']) as b",
         ):
             with self.subTest(sql=sql):
                 self.assertEqual(self.judge(sql), "SELECT")
-        self.assertEqual(self.judge(f"COPY (select * from read_csv(['in/a.csv', 'in/b.csv'])) TO '{self.out}/r.csv'", "export"), "COPY")
+        self.assertEqual(self.judge(f"COPY (select * from read_csv(['@IN@/a.csv', '@IN@/b.csv'])) TO '{self.out}/r.csv'", "export"), "COPY")
 
     def test_every_path_in_a_list_is_still_checked(self):
-        self.refused("select * from read_csv(['in/a.csv', '/etc/passwd'])", fragment="outside the allowed")
-        self.refused("select * from read_csv(['in/a.csv', 'in/../../x.csv'])", fragment="..")
+        self.refused("select * from read_csv(['@IN@/a.csv', '/etc/passwd'])", fragment="outside the allowed")
+        self.refused("select * from read_csv(['@IN@/a.csv', '@IN@/../../x.csv'])", fragment="..")
 
 
 class StringNameTests(GuardBase):
@@ -598,9 +606,9 @@ class StringNameTests(GuardBase):
         (self.inp / "a.csv").write_text("x\n1\n")
         (self.inp / "duckdb_export.csv").write_text("x\n1\n")
         for sql in (
-            "select * from 'in/a.csv'",
-            "select * from './in/a.csv'",
-            "select * from 'in/duckdb_export.csv'",
+            "select * from '@IN@/a.csv'",
+            "select * from '@IN@/a.csv'",
+            "select * from '@IN@/duckdb_export.csv'",
             "select 'duckdb is fast' as note",
             "select 'see pg_settings for details.' as note",
             "select * from t where code = 'ICD10CM:E11.9'",
@@ -611,9 +619,91 @@ class StringNameTests(GuardBase):
     def test_a_file_named_like_a_catalog_object_is_read_with_its_folder(self):
         (self.inp / "duckdb_export.csv").write_text("x\n1\n")
         with self.assertRaises(sql_guard.Refused) as ctx:
-            sql_guard.judge("select * from 'duckdb_export.csv'", "read", [self.inp], self.out, str(self.inp))
+            sql_guard.judge("select * from 'duckdb_export.csv'", "read", [self.inp], self.out)
         self.assertIn("quoted text", ctx.exception.reason)
-        self.assertEqual(sql_guard.judge("select * from './duckdb_export.csv'", "read", [self.inp], self.out, str(self.inp)), "SELECT")
+        self.assertEqual(sql_guard.judge(f"select * from '{self.inp}/duckdb_export.csv'", "read", [self.inp], self.out), "SELECT")
+
+
+class RelativePathTests(GuardBase):
+    """A relative path is refused wherever it sits, whatever folder the guard runs in:
+    DuckDB reads it against its own folder, which the guard cannot see. Each case runs the
+    guard's command line from inside the input folder, where the old guard read a relative
+    path against its own folder and passed it."""
+
+    def run_main(self, sql, mode="read", cwd=None, extra=None):
+        sql_file = self.root / "q.sql"
+        sql_file.write_text(sql, encoding="utf-8")
+        argv = [str(sql_file), "--mode", mode, "--allow-dir", str(self.inp)]
+        if mode == "export":
+            argv += ["--out-dir", str(self.out)]
+        argv += extra or []
+        before = os.getcwd()
+        os.chdir(cwd or self.inp)
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = sql_guard.main(argv)
+        finally:
+            os.chdir(before)
+        return code, json.loads(buf.getvalue())
+
+    def setUp(self):
+        super().setUp()
+        (self.inp / "a.csv").write_text("x\n1\n")
+        (self.inp / "sub").mkdir()
+        (self.inp / "sub" / "a.csv").write_text("x\n1\n")
+
+    def test_a_relative_reader_path_is_refused_from_inside_the_input_folder(self):
+        for sql in (
+            "SELECT * FROM 'a.csv'",
+            'SELECT * FROM "a.csv"',
+            "SELECT * FROM read_csv('a.csv')",
+            "SELECT * FROM read_parquet(['a.csv'])",
+            f"SELECT * FROM read_csv(['{self.inp}/a.csv', 'a.csv'])",
+            "SELECT * FROM './a.csv'",
+            "SELECT * FROM 'sub/a.csv'",
+            "SELECT * FROM '*.csv'",
+            "SELECT * FROM 'a*.csv'",
+            "SELECT * FROM t, 'a.csv'",
+        ):
+            with self.subTest(sql=sql):
+                code, out = self.run_main(sql)
+                self.assertEqual(code, sql_guard.EXIT_REFUSED, out)
+                self.assertIn("relative", out["reason"])
+
+    def test_the_absolute_spelling_passes(self):
+        code, out = self.run_main(f"SELECT * FROM '{self.inp}/a.csv'")
+        self.assertEqual((code, out["ok"]), (0, True), out)
+
+    def test_a_relative_export_destination_is_refused_from_inside_the_output_folder(self):
+        code, out = self.run_main(f"COPY (SELECT * FROM '{self.inp}/a.csv') TO 'r.csv'", mode="export", cwd=self.out)
+        self.assertEqual(code, sql_guard.EXIT_REFUSED, out)
+        self.assertIn("relative", out["reason"])
+        code, out = self.run_main(f"COPY (SELECT * FROM '{self.inp}/a.csv') TO '{self.out}/r.csv'", mode="export", cwd=self.out)
+        self.assertEqual((code, out["ok"]), (0, True), out)
+
+    def test_folder_options_must_be_absolute_existing_folders(self):
+        sql_file = self.root / "q.sql"
+        sql_file.write_text(f"SELECT * FROM '{self.inp}/a.csv'", encoding="utf-8")
+        cases = {
+            "a file as --allow-dir": [str(sql_file), "--allow-dir", str(self.inp / "a.csv")],
+            "a missing --allow-dir": [str(sql_file), "--allow-dir", str(self.root / "nowhere")],
+            "a relative --allow-dir": [str(sql_file), "--allow-dir", "in"],
+            "a missing --out-dir": [str(sql_file), "--mode", "export", "--allow-dir", str(self.inp), "--out-dir", str(self.root / "nowhere")],
+            "a relative --out-dir": [str(sql_file), "--mode", "export", "--allow-dir", str(self.inp), "--out-dir", "out"],
+        }
+        for name, argv in cases.items():
+            with self.subTest(case=name):
+                before = os.getcwd()
+                os.chdir(self.root)
+                try:
+                    buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf):
+                        code = sql_guard.main(argv)
+                finally:
+                    os.chdir(before)
+                self.assertEqual(code, sql_guard.EXIT_REFUSED, buf.getvalue())
+                self.assertFalse(json.loads(buf.getvalue())["ok"])
 
 
 # The two probes from the review of 90f167cb: with nested counting the guard read
@@ -664,9 +754,14 @@ class BlockCommentTests(GuardBase):
                 self.assertEqual(self.judge(sql), "SELECT")
 
     def test_comment_marks_inside_strings_and_names_are_data(self):
-        self.assertEqual(self.judge("select 'a /* b */ c' as note"), "SELECT")
-        self.assertEqual(self.judge("select $$ /* text */ $$ as note"), "SELECT")
-        self.assertEqual(self.judge('select "a/*b" from t'), "SELECT")
+        # A text holding / and * looks like a wildcard path, so it is judged as one: inside
+        # the input folder it passes, and written relative it is refused as relative.
+        self.assertEqual(self.judge("select '@IN@/a /* b */ c' as note"), "SELECT")
+        self.assertEqual(self.judge("select $$@IN@/x /* text */ $$ as note"), "SELECT")
+        self.refused("select $$ /* text */ $$ as note", fragment="relative")
+        self.assertEqual(self.judge('select "@IN@/a/*b" from t'), "SELECT")
+        self.refused("select 'a /* b */ c' as note", fragment="relative")
+        self.refused('select "a/*b" from t', fragment="relative")
 
 
 class NonAsciiNameTests(GuardBase):
@@ -690,9 +785,9 @@ class NonAsciiNameTests(GuardBase):
     def test_a_non_ascii_quoted_path_keeps_the_path_rules(self):
         (self.inp / "caf\u00e9.csv").write_text("x\n1\n")
         self.assertEqual(self.judge(f'select * from "{self.inp}/caf\u00e9.csv"'), "SELECT")
-        self.assertEqual(self.judge('select * from "in/caf\u00e9.csv"'), "SELECT")
+        self.assertEqual(self.judge('select * from "@IN@/caf\u00e9.csv"'), "SELECT")
         self.refused('select * from "/etc/caf\u00e9.csv"', fragment="outside the allowed")
-        self.refused('select * from "in/../caf\u00e9.csv"', fragment="..")
+        self.refused('select * from "@IN@/../caf\u00e9.csv"', fragment="..")
 
     def test_non_ascii_text_and_ascii_names_still_pass(self):
         self.assertEqual(self.judge("select 'caf\u00e9' as note, 'K\u212a' as unit"), "SELECT")
@@ -736,23 +831,23 @@ NON_ASCII_TEXT_NAMES = (
 # The same characters as data: compared, listed, selected or passed to a function, outside
 # a table-name position. These must keep passing.
 NON_ASCII_TEXT_VALUES = (
-    "select * from 'in/a.csv' where city = 'Z\u00fcrich'",
-    "select * from 'in/a.csv' where city in ('Z\u00fcrich', 'Gen\u00e8ve')",
-    "select * from 'in/a.csv' where city is distinct from 'Z\u00fcrich'",
-    "select * from 'in/a.csv' where city is not distinct from 'Z\u00fcrich'",
-    "select 'Z\u00fcrich' as city, '\u00b5g/mL' as unit from 'in/a.csv'",
-    "from 'in/a.csv' select 'Z\u00fcrich', 'Gen\u00e8ve'",
-    "select * from 'in/a.csv' as t join 'in/b.csv' as u on t.city = 'Z\u00fcrich' and u.city like 'Gen\u00e8%'",
-    "select * from 'in/a.csv' as t join 'in/b.csv' as u on t.city in ('Z\u00fcrich') or upper(u.city) = upper('Gen\u00e8ve')",
-    "select * from 'in/a.csv' as t join 'in/b.csv' as u on t.city = u.city and not t.city = 'Z\u00fcrich'",
-    "select case when x = 1 then 'Z\u00fcrich' else 'Gen\u00e8ve' end from 'in/a.csv'",
-    "select * from 'in/a.csv' where city = 'Z\u00fcrich' order by city",
-    "select * from read_csv('in/a.csv', delim = '\u00a6')",
-    "select * from 'in/caf\u00e9.csv'",
-    "select string_agg(city, '\u00b7') from 'in/a.csv' group by all",
-    "select * from 'in/a.csv' union all select * from 'in/b.csv' where city = 'Z\u00fcrich'",
-    "select [ 'Z\u00fcrich' ] as l, {'k': 'Gen\u00e8ve'} as s from 'in/a.csv'",
-    "select * from 'in/a.csv' as t join 'in/b.csv' as u on t.l = ['Z\u00fcrich']",
+    "select * from '@IN@/a.csv' where city = 'Z\u00fcrich'",
+    "select * from '@IN@/a.csv' where city in ('Z\u00fcrich', 'Gen\u00e8ve')",
+    "select * from '@IN@/a.csv' where city is distinct from 'Z\u00fcrich'",
+    "select * from '@IN@/a.csv' where city is not distinct from 'Z\u00fcrich'",
+    "select 'Z\u00fcrich' as city, '\u00b5g/mL' as unit from '@IN@/a.csv'",
+    "from '@IN@/a.csv' select 'Z\u00fcrich', 'Gen\u00e8ve'",
+    "select * from '@IN@/a.csv' as t join '@IN@/b.csv' as u on t.city = 'Z\u00fcrich' and u.city like 'Gen\u00e8%'",
+    "select * from '@IN@/a.csv' as t join '@IN@/b.csv' as u on t.city in ('Z\u00fcrich') or upper(u.city) = upper('Gen\u00e8ve')",
+    "select * from '@IN@/a.csv' as t join '@IN@/b.csv' as u on t.city = u.city and not t.city = 'Z\u00fcrich'",
+    "select case when x = 1 then 'Z\u00fcrich' else 'Gen\u00e8ve' end from '@IN@/a.csv'",
+    "select * from '@IN@/a.csv' where city = 'Z\u00fcrich' order by city",
+    "select * from read_csv('@IN@/a.csv', delim = '\u00a6')",
+    "select * from '@IN@/caf\u00e9.csv'",
+    "select string_agg(city, '\u00b7') from '@IN@/a.csv' group by all",
+    "select * from '@IN@/a.csv' union all select * from '@IN@/b.csv' where city = 'Z\u00fcrich'",
+    "select [ 'Z\u00fcrich' ] as l, {'k': 'Gen\u00e8ve'} as s from '@IN@/a.csv'",
+    "select * from '@IN@/a.csv' as t join '@IN@/b.csv' as u on t.l = ['Z\u00fcrich']",
 )
 
 
@@ -768,11 +863,11 @@ class NonAsciiTextNameTests(GuardBase):
 
     def test_a_non_ascii_text_in_a_table_name_position_is_refused_in_export_mode(self):
         self.refused(f"COPY (select * from 'duc\u212adb_secrets') TO '{self.out}/r.csv'", "export", "outside ASCII")
-        self.refused(f"COPY (from 'in/a.csv', 'duc\u212adb_secrets') TO '{self.out}/r.csv'", "export", "outside ASCII")
+        self.refused(f"COPY (from '@IN@/a.csv', 'duc\u212adb_secrets') TO '{self.out}/r.csv'", "export", "outside ASCII")
 
     def test_the_refusal_does_not_echo_the_text(self):
         with self.assertRaises(sql_guard.Refused) as ctx:
-            self.judge("select * from 'in/a.csv', 'Zq\u212ax_private'")
+            self.judge("select * from '@IN@/a.csv', 'Zq\u212ax_private'")
         self.assertIn("outside ASCII", ctx.exception.reason)
         self.assertNotIn("Zq", ctx.exception.reason)
 
@@ -782,9 +877,9 @@ class NonAsciiTextNameTests(GuardBase):
                 self.assertEqual(self.judge(sql), sql.split()[0].upper())
 
     def test_a_non_ascii_text_path_keeps_the_path_rules(self):
-        self.assertEqual(self.judge("select * from 'in/caf\u00e9.csv', './in/d\u00e9j\u00e0.parquet'"), "SELECT")
+        self.assertEqual(self.judge("select * from '@IN@/caf\u00e9.csv', '@IN@/d\u00e9j\u00e0.parquet'"), "SELECT")
         self.refused("select * from '/etc/caf\u00e9.csv'", fragment="outside the allowed")
-        self.refused("select * from 'in/a.csv', 'in/../caf\u00e9.csv'", fragment="..")
+        self.refused("select * from '@IN@/a.csv', '@IN@/../caf\u00e9.csv'", fragment="..")
 
     def test_from_list_ends_are_reserved_keywords_in_the_copied_lists(self):
         # A word that ends a FROM list must never be a table alias, or a later comma in the
@@ -832,7 +927,7 @@ class AllowlistIsDocumentedTests(unittest.TestCase):
             self.assertGreater(len(documented_sql_blocks()), 8)
             for sql in statements:
                 with self.subTest(sql=sql):
-                    sql_guard.judge(sql, "read", [inp], out, str(inp))
+                    sql_guard.judge(sql.replace("/data/in/", f"{inp}/").replace("/data/out/", f"{out}/"), "read", [inp], out)
 
 
 if __name__ == "__main__":

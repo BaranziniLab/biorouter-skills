@@ -65932,8 +65932,9 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "The upstream DuckDB and SQL-writing skills rewritten in new wording for local files only: remote files, cloud secrets, extension installs at run time, the saved state file, the file-type macro, shell-string SQL and the plugin's own commands were not taken, and no upstream SKILL.md is copied. Added: SQL passed by file and never by command line, a sandbox prelude writer that allows named folders, turns external access off and locks the configuration (scripts/make_prelude.py), a read-only statement guard with an export mode limited to one output folder (scripts/sql_guard.py), a results rule for files with patient rows, and original T-SQL notes for OMOP and CDW exports. Made by the Baranzini Lab (Wanjun Gu, UCSF): the two scripts and references/tsql-notes-omop-cdw.md.",
-        "maintained_here": false
+        "changes": "The upstream DuckDB and SQL-writing skills rewritten in new wording for local files only: remote files, cloud secrets, extension installs at run time, the saved state file, the file-type macro, shell-string SQL and the plugin's own commands were not taken, and no upstream SKILL.md is copied. Added: SQL passed by file and never by command line, a sandbox prelude writer that allows named folders, switches spilling off unless a separate spill folder is named, turns external access off, locks the configuration and switches off the command-line tool's dot commands (scripts/make_prelude.py), an operating-system write lock that keeps every folder except the output folder read-only (scripts/run_locked.py, Landlock on Linux and sandbox-exec on macOS), a self-test that checks each protection on the installed DuckDB (scripts/sandbox_selftest.py), a read-only statement guard that refuses relative paths and has an export mode limited to one output folder (scripts/sql_guard.py), a results rule for files with patient rows, and original T-SQL notes for OMOP and CDW exports. Made by the Baranzini Lab (Wanjun Gu, UCSF): the four scripts and references/tsql-notes-omop-cdw.md.",
+        "maintained_here": false,
+        "format": 2
       },
       "licence": "Apache-2.0 AND MIT",
       "history": [

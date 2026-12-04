@@ -3,14 +3,19 @@
 
 This is a quick tripwire that runs before DuckDB does. It is NOT the lock: the
 lock is the sandbox prelude (allowed folders, external access off, locked
-configuration). The guard is a static check of the query text, written from
-DuckDB's published grammar and lexer; it has not been run against a DuckDB
-build. It fails closed: anything it cannot read with certainty is refused, and
-every function call, wherever it sits, must name a function on
-FUNCTIONS_ALLOWED. It cannot see a path that SQL builds while it runs, so it
-refuses a file-reading function whose first argument is anything but one quoted
-path or one bracketed list of quoted paths, or that has any later argument other
-than a named option. It opens only the SQL file you name and runs no SQL.
+configuration) and the write lock (run_locked.py). The guard is a static check
+of the query text, written from DuckDB's published grammar and lexer; that
+grammar coverage was not compared token by token with DuckDB's own parser.
+sandbox_selftest.py checks one of its refusals, a COPY into an input folder,
+on the same machine as the DuckDB it tests. It fails closed: anything it cannot
+read with certainty is refused, and every function call, wherever it sits, must
+name a function on FUNCTIONS_ALLOWED. It cannot see a path that SQL builds
+while it runs, so it refuses a file-reading function whose first argument is
+anything but one quoted path or one bracketed list of quoted paths, or that has
+any later argument other than a named option. Every path must be absolute: a
+relative path is refused, because the guard and DuckDB could run from different
+folders and read it as different files. It opens only the SQL file you name and
+runs no SQL.
 
 Modes:
   read    one SELECT, WITH, FROM-first, VALUES, DESCRIBE, SUMMARIZE, SHOW or
@@ -20,7 +25,15 @@ Modes:
 
 Usage:
   sql_guard.py QUERY.sql [--mode read|export] [--allow-dir DIR ...]
-                         [--out-dir DIR] [--cwd DIR]
+                         [--out-dir DIR]
+
+--allow-dir and --out-dir must name existing folders. There is no option for a
+single file: a file given to --allow-dir is refused, so put such a file in a
+folder of its own and name that folder.
+
+Windows is not supported: only a path that starts with / counts as absolute,
+and a drive letter (C:\\data) reads as a name: prefix, so every Windows path
+would be refused. On Windows the guard refuses at once and says so.
 
 Exit status: 0 accepted, 3 refused, 2 usage error. A JSON line is printed.
 """
@@ -87,7 +100,7 @@ FUNCTIONS_ALLOWED = frozenset({
 
 # Words after which "(" is syntax, not a call: a subquery, a list, a CTE body, a
 # condition. Each is listed as a reserved or column-name keyword in DuckDB's keyword files
-# for v1.5.6 and v2.0.1 (read as text; not checked against a DuckDB build). A quoted name
+# for v1.5.6 and v2.0.1 (read as text; not compared with DuckDB's parser). A quoted name
 # is never syntax. check_calls also treats "(" as syntax after a name that follows AS
 # (FROM t AS u(x), CAST(x AS DECIMAL(10, 2))).
 GRAMMAR_BEFORE_PAREN = frozenset({
@@ -105,7 +118,7 @@ AFTER_CLOSE_PAREN = frozenset({"OVER", "FILTER"})
 BY_LEADERS = frozenset({"GROUP", "ORDER", "PARTITION"})
 
 # Where DuckDB may read a single- or dollar-quoted text as a table name (read from the
-# grammar of v1.5.6 and v2.0.1 as text, not checked against a DuckDB build): right after one
+# grammar of v1.5.6 and v2.0.1 as text, not compared with DuckDB's parser): right after one
 # of these words (FROM 'x', JOIN 'x', DESCRIBE 'x', TABLE 'x'), also through opening
 # parentheses (FROM ('x')), and inside a FROM list (FROM a, 'x' and FROM a: 'x').
 TABLE_NAME_WORDS = frozenset({
@@ -330,11 +343,23 @@ def path_like(value):
     )
 
 
-def resolve(value, cwd):
-    p = Path(value)
-    if not p.is_absolute():
-        p = Path(cwd) / p
-    return Path(os.path.realpath(p))
+WINDOWS_REASON = ("Windows is not supported: the guard reads only a path that starts with / as absolute "
+                  "and refuses a drive path such as C:\\data, so it would refuse every query")
+
+RELATIVE_REASON = ("a relative path is not allowed; write the absolute path, so the guard and DuckDB "
+                   "judge the same file")
+
+
+def is_absolute(value):
+    return value.startswith("/")
+
+
+def resolve(value):
+    """The real path of an absolute path. Nothing is ever read against the guard's own
+    folder: a relative path is refused here too, should one reach this far."""
+    if not is_absolute(value):
+        raise Refused(RELATIVE_REASON)
+    return Path(os.path.realpath(value))
 
 
 def inside(child, parent):
@@ -369,7 +394,7 @@ def outside_error(value, line):
     return Refused(f"the path {value[:80]!r} is outside the allowed folders", line)
 
 
-def check_glob(value, line, allow_dirs, cwd):
+def check_glob(value, line, allow_dirs):
     """Judge a wildcard path by walking it. At each wildcard, the folder it searches must
     resolve inside an allowed folder, and so must every entry it lists (symlinks followed,
     as DuckDB does), so a link in the allowed folder cannot lead a later wildcard out of it.
@@ -377,8 +402,7 @@ def check_glob(value, line, allow_dirs, cwd):
     listed in full. Listing every entry is a superset of the matches, so it fails closed."""
     if "**" in value:
         raise Refused("a recursive ** glob is not allowed; name each folder level", line)
-    start = "/" if value.startswith(("/", "\\")) else cwd
-    candidates = {start}
+    candidates = {"/"}
     seen = 0
     for seg in [part for part in re.split(r"[\\/]+", value) if part not in ("", ".")]:
         if not any(ch in seg for ch in "*?["):
@@ -388,7 +412,7 @@ def check_glob(value, line, allow_dirs, cwd):
         for folder in candidates:
             if not os.path.isdir(folder):
                 continue
-            if not inside_any(resolve(folder, cwd), allow_dirs):
+            if not inside_any(resolve(folder), allow_dirs):
                 raise outside_error(value, line)
             try:
                 entries = list(os.scandir(folder))
@@ -399,16 +423,16 @@ def check_glob(value, line, allow_dirs, cwd):
                 if seen > MAX_GLOB_ENTRIES:
                     raise Refused(f"the wildcard path reaches more than {MAX_GLOB_ENTRIES} entries; name a narrower folder", line)
                 path = os.path.join(folder, entry.name)
-                if not inside_any(resolve(path, cwd), allow_dirs):
+                if not inside_any(resolve(path), allow_dirs):
                     raise outside_error(value, line)
                 listed.add(path)
         candidates = listed
     for path in candidates:
-        if not inside_any(resolve(path, cwd), allow_dirs):
+        if not inside_any(resolve(path), allow_dirs):
             raise outside_error(value, line)
 
 
-def check_path_value(value, line, allow_dirs, cwd):
+def check_path_value(value, line, allow_dirs):
     if has_scheme(value):
         raise Refused("a URL, scheme or remote path is not allowed; use local files", line)
     if value.startswith("~"):
@@ -418,10 +442,14 @@ def check_path_value(value, line, allow_dirs, cwd):
         raise Refused("a path with .. is not allowed, and a wildcard path may not contain ..", line)
     if wildcard and re.search(r"\[[^\]]*[./\\][^\]]*\]", value):
         raise Refused("a wildcard class holding . or a separator is not allowed", line)
+    if not is_absolute(value):
+        # DuckDB reads a relative path against its own folder, which the guard cannot
+        # see, so a text that looks like a path must be absolute wherever it sits.
+        raise Refused(RELATIVE_REASON, line)
     if wildcard:
-        check_glob(value, line, allow_dirs, cwd)
+        check_glob(value, line, allow_dirs)
         return
-    if not inside_any(resolve(value, cwd), allow_dirs):
+    if not inside_any(resolve(value), allow_dirs):
         raise outside_error(value, line)
 
 
@@ -434,7 +462,7 @@ def in_from_position(tokens, idx):
     return idx >= 2 and tokens[idx - 1][:2] == ("punct", "(") and is_from_or_join(idx - 2)
 
 
-def check_strings(tokens, allow_dirs, cwd, skip_index=None):
+def check_strings(tokens, allow_dirs, skip_index=None):
     # DuckDB reads a quoted name that looks like a file ("/etc/x.csv") as a
     # file, exactly as it reads a quoted string, so both kinds are checked.
     for idx, (kind, value, line) in enumerate(tokens):
@@ -444,7 +472,7 @@ def check_strings(tokens, allow_dirs, cwd, skip_index=None):
             raise Refused("a URL, scheme or remote path is not allowed; use local files", line)
         if not path_like(value):
             continue
-        check_path_value(value, line, allow_dirs, cwd)
+        check_path_value(value, line, allow_dirs)
 
 
 OPENING = {"(": ")", "[": "]", "{": "}"}
@@ -503,7 +531,7 @@ def is_named_option(arg):
     return len(arg) >= 4 and arg[1][:2] == ("punct", ":") and arg[2][:2] == ("punct", "=")
 
 
-def check_readers(tokens, allow_dirs, cwd):
+def check_readers(tokens, allow_dirs):
     """Refuse a file-reading function unless its first argument is one quoted path or one
     bracketed list of quoted paths, each inside an input folder, and every later argument
     is a named option."""
@@ -531,7 +559,7 @@ def check_readers(tokens, allow_dirs, cwd):
             if not is_named_option(later):
                 raise Refused(f"{name}() takes only named options (name = value) after its path; another argument cannot be checked", line)
         for _, path_value, path_line in paths:
-            check_path_value(path_value, path_line, allow_dirs, cwd)
+            check_path_value(path_value, path_line, allow_dirs)
 
 
 def check_words(tokens):
@@ -714,19 +742,19 @@ def check_calls(tokens):
         raise Refused("an opening parenthesis is not closed", tokens[-1][2])
 
 
-def check_read(tokens, allow_dirs, cwd):
+def check_read(tokens, allow_dirs):
     first = tokens[0]
     if first[0] != "word" or first[1] not in READ_FIRST:
         raise Refused("a read-only statement starts with SELECT, WITH, FROM, VALUES, DESCRIBE, SUMMARIZE, SHOW or EXPLAIN", first[2])
     check_words(tokens)
     check_names(tokens)
-    check_readers(tokens, allow_dirs, cwd)
+    check_readers(tokens, allow_dirs)
     check_calls(tokens)
-    check_strings(tokens, allow_dirs, cwd)
+    check_strings(tokens, allow_dirs)
     return first[1]
 
 
-def check_export(tokens, allow_dirs, out_dir, cwd):
+def check_export(tokens, allow_dirs, out_dir):
     if out_dir is None:
         raise Refused("export mode needs --out-dir")
     if tokens[0][:2] != ("word", "COPY") or len(tokens) < 2 or tokens[1][:2] != ("punct", "("):
@@ -745,7 +773,7 @@ def check_export(tokens, allow_dirs, out_dir, cwd):
     inner = tokens[2:close]
     if not inner:
         raise Refused("COPY has an empty query", tokens[1][2])
-    check_read(inner, allow_dirs, cwd)
+    check_read(inner, allow_dirs)
     rest = tokens[close + 1:]
     if len(rest) < 2 or rest[0][:2] != ("word", "TO") or rest[1][0] != "string":
         raise Refused("expected TO followed by one quoted file path", tokens[close][2])
@@ -754,7 +782,9 @@ def check_export(tokens, allow_dirs, out_dir, cwd):
         raise Refused("a remote destination is not allowed", dest_line)
     if dest_value.startswith("~"):
         raise Refused("a destination starting with ~ is not allowed; use an absolute path", dest_line)
-    dest = resolve(dest_value, cwd)
+    if not is_absolute(dest_value):
+        raise Refused(RELATIVE_REASON, dest_line)
+    dest = resolve(dest_value)
     if not inside(dest, out_dir) or dest == out_dir:
         raise Refused("the destination is outside the output folder", dest_line)
     if dest.suffix.lower() not in EXPORT_EXTENSIONS:
@@ -777,24 +807,36 @@ def check_export(tokens, allow_dirs, out_dir, cwd):
     return "COPY"
 
 
-def judge(sql_text, mode, allow_dirs, out_dir, cwd):
+def judge(sql_text, mode, allow_dirs, out_dir):
     tokens = strip_end(tokenize(sql_text))
     if mode == "export":
-        return check_export(tokens, allow_dirs, out_dir, cwd)
-    return check_read(tokens, allow_dirs, cwd)
+        return check_export(tokens, allow_dirs, out_dir)
+    return check_read(tokens, allow_dirs)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("sql_file")
     parser.add_argument("--mode", choices=("read", "export"), default="read")
-    parser.add_argument("--allow-dir", action="append", default=[], help="a folder the query may read (repeat)")
-    parser.add_argument("--out-dir", help="the one folder an export may write to")
-    parser.add_argument("--cwd", default=os.getcwd(), help="folder relative paths are read against")
+    parser.add_argument("--allow-dir", action="append", default=[], help="an existing folder the query may read (repeat)")
+    parser.add_argument("--out-dir", help="the one existing folder an export may write to")
     args = parser.parse_args(argv)
 
+    if sys.platform == "win32":
+        print(json.dumps({"ok": False, "reason": WINDOWS_REASON}))
+        return EXIT_REFUSED
+    if not all(is_absolute(d) for d in args.allow_dir + [args.out_dir or "/"]):
+        print(json.dumps({"ok": False, "reason": "--allow-dir and --out-dir must be absolute paths"}))
+        return EXIT_REFUSED
     allow_dirs = [Path(os.path.realpath(d)) for d in args.allow_dir]
     out_dir = Path(os.path.realpath(args.out_dir)) if args.out_dir else None
+    if not all(d.is_dir() for d in allow_dirs):
+        # A single file has no option here: refuse rather than guess what it allows.
+        print(json.dumps({"ok": False, "reason": "--allow-dir must name an existing folder; for one file, put it in a folder of its own and name that folder"}))
+        return EXIT_REFUSED
+    if out_dir is not None and not out_dir.is_dir():
+        print(json.dumps({"ok": False, "reason": "--out-dir must name an existing folder"}))
+        return EXIT_REFUSED
     if out_dir is not None and any(inside(out_dir, d) or inside(d, out_dir) for d in allow_dirs):
         print(json.dumps({"ok": False, "reason": "the output folder and an input folder overlap"}))
         return EXIT_REFUSED
@@ -808,7 +850,7 @@ def main(argv=None):
             text = path.read_bytes().decode("utf-8")
         except UnicodeDecodeError:
             raise Refused("the SQL file is not valid UTF-8")
-        statement = judge(text, args.mode, allow_dirs, out_dir, args.cwd)
+        statement = judge(text, args.mode, allow_dirs, out_dir)
     except Refused as err:
         out = {"ok": False, "reason": err.reason}
         if err.line is not None:
