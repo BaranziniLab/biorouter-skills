@@ -65431,7 +65431,7 @@
       "release": {
         "tag": "skill-biomedical-ai-evaluation",
         "asset": "biomedical-ai-evaluation.zip",
-        "sha256": null
+        "sha256": "5be752d56368eca9dbabd7b2b41312d82d1bebda5ce1ce2944835f0499d8fa82"
       },
       "id": "biomedical-ai-evaluation",
       "display_name": "Biomedical AI Evaluation",
