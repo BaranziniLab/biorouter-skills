@@ -243,11 +243,12 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 DOC_FILES = [SKILL_DIR / "SKILL.md"] + sorted((SKILL_DIR / "references").glob("*.md"))
 GUARD_SECTION = "## What the guard can and cannot see"
 
-# DuckDB's reserved and column-name keywords, copied from
+# DuckDB's reserved and column-name keywords, copied by hand from
 # src/parser/peg/grammar/keywords/reserved_keyword.list and column_name_keyword.list
-# at duckdb/duckdb v2.0.1 (8d78114e90a53823803660bf821f6073ac87da8c). Neither kind can
-# name a function unless it is quoted. v1.5.6 (069cc9f9) puts every word the guard
-# treats as syntax in the same two classes (third_party/libpg_query/include/parser/kwlist.hpp).
+# at duckdb/duckdb v2.0.1 (8d78114e90a53823803660bf821f6073ac87da8c). v1.5.6 (069cc9f9)
+# puts every word the guard treats as syntax in the same two classes
+# (third_party/libpg_query/include/parser/kwlist.hpp). Both files were read as text, last
+# on 2026-12-03; nothing here was checked against a DuckDB build.
 DUCKDB_RESERVED = set("""
 ALL ANALYSE ANALYZE AND ANY ARRAY AS ASC ASYMMETRIC BOTH CASE CAST CHECK COLLATE COLUMN
 CONSTRAINT CREATE DEFAULT DEFERRABLE DESC DESCRIBE DISTINCT DO ELSE END EXCEPT FALSE FETCH
@@ -367,9 +368,9 @@ class FunctionAllowlistTests(GuardBase):
         self.refused("SELECT x.upper() FROM t", fragment="UPPER")
 
     def test_a_comment_or_space_between_name_and_parenthesis_does_not_hide_a_call(self):
-        self.refused('SELECT * FROM t, LATERAL "duckdb_secrets" /* note */ ()', fragment="DUCKDB_SECRETS")
+        self.refused('SELECT * FROM t, LATERAL "duckdb_secrets" -- note\n()', fragment="DUCKDB_SECRETS")
         self.refused("SELECT current_setting -- note\n('memory_limit')", fragment="CURRENT_SETTING")
-        self.refused("SELECT abs /* note */ (1) FROM t", fragment="ABS")
+        self.refused("SELECT abs -- note\n (1) FROM t", fragment="ABS")
         self.refused("SELECT abs\n\t (1) FROM t", fragment="ABS")
 
     def test_names_are_judged_in_any_case(self):
@@ -472,7 +473,7 @@ LIST_BYPASSES = (
     "select * from read_csv(['in/a.csv'] || [substring('x/etc/passwd',2)])",
     "select * from read_csv(['in/a.csv']::VARCHAR[] || ['x/etc/hosts'])",
     "select * from read_csv(['in/a.csv'][1:])",
-    "select * from read_csv(['in/a.csv'] /* c */ || ['x/etc/passwd'][1:])",
+    "select * from read_csv(['in/a.csv'] -- c\n|| ['x/etc/passwd'][1:])",
     "select * from read_parquet(['in/a.csv'] || ['x/etc/passwd'][1:])",
     "select * from read_xlsx(['in/a.csv'] || ['x/etc/passwd'][1:])",
     "select * from read_json(['in/a.csv'] || ['x/etc/passwd'][1:])",
@@ -615,6 +616,88 @@ class StringNameTests(GuardBase):
         self.assertEqual(sql_guard.judge("select * from './duckdb_export.csv'", "read", [self.inp], self.out, str(self.inp)), "SELECT")
 
 
+# The two probes from the review of 90f167cb: with nested counting the guard read
+# everything up to the last */ as comment, while a parser that does not nest ends the
+# comment at the first */ and runs the call. Every block comment is refused now.
+BLOCK_COMMENTS = (
+    "select 1 /* /* */ , duckdb_secrets() -- */",
+    'select 1 /* /* */ , (select * from read_csv("/etc/passwd")) -- */',
+    "/* x */ select 1",
+    "select 1 /* x */",
+    "select /**/ 1",
+    "select 1 /* not closed",
+    "select 1 /* a\nb */ from t",
+    "select 1 -- see /* here",
+    "select 1 -- note\n/* x */",
+    "select count(*) from t where a = 1/*2*/",
+)
+
+# Names spelled with a character outside ASCII. Python's upper() leaves the Kelvin sign
+# (U+212A) as it is, so "duc\u212adb_secrets" never matched the duckdb_ prefix; whether
+# DuckDB folds it to k was not checked, so such a name is refused unless it is a path.
+NON_ASCII_NAMES = (
+    'select * from "duc\u212adb_secrets"',
+    'select * from "DUC\u212aDB_SETTINGS"',
+    'select * from "main"."duc\u212adb_secrets"',
+    'select * from "main.duc\u212adb_secrets"',
+    'select "caf\u00e9" from t',
+    'select 1 as "\u212a"',
+    'select * from t as "\u0442"',
+)
+
+
+class BlockCommentTests(GuardBase):
+    """A /* outside a string or a quoted name is refused, even inside a -- comment."""
+
+    def test_every_block_comment_is_refused(self):
+        for sql in BLOCK_COMMENTS:
+            with self.subTest(sql=sql):
+                self.refused(sql, fragment="block comments are not allowed; use -- line comments")
+
+    def test_a_block_comment_is_refused_in_export_mode(self):
+        self.refused(f"COPY (select 1 /* /* */ , duckdb_secrets() -- */) TO '{self.out}/r.csv'", "export", "block comments")
+        self.refused(f"COPY (select 1) TO '{self.out}/r.csv' /* x */", "export", "block comments")
+
+    def test_line_comments_still_pass(self):
+        for sql in ("select 1 -- note", "-- note\nselect 1", "select 1 -- a */ b", "select 1 --\n"):
+            with self.subTest(sql=sql):
+                self.assertEqual(self.judge(sql), "SELECT")
+
+    def test_comment_marks_inside_strings_and_names_are_data(self):
+        self.assertEqual(self.judge("select 'a /* b */ c' as note"), "SELECT")
+        self.assertEqual(self.judge("select $$ /* text */ $$ as note"), "SELECT")
+        self.assertEqual(self.judge('select "a/*b" from t'), "SELECT")
+
+
+class NonAsciiNameTests(GuardBase):
+    """A double-quoted name holding a character outside ASCII is refused unless it is a
+    file path; a path keeps the path rules, and a single-quoted text stays data."""
+
+    def test_a_non_ascii_quoted_name_is_refused(self):
+        for sql in NON_ASCII_NAMES:
+            with self.subTest(sql=sql):
+                self.refused(sql, fragment="outside ASCII")
+
+    def test_a_non_ascii_quoted_name_is_refused_in_export_mode(self):
+        self.refused(f'COPY (select * from "duc\u212adb_secrets") TO \'{self.out}/r.csv\'', "export", "outside ASCII")
+
+    def test_the_refusal_does_not_echo_the_name(self):
+        with self.assertRaises(sql_guard.Refused) as ctx:
+            self.judge('select "Zq\u00e9x_private" from t')
+        self.assertNotIn("Zq", ctx.exception.reason)
+
+    def test_a_non_ascii_quoted_path_keeps_the_path_rules(self):
+        (self.inp / "caf\u00e9.csv").write_text("x\n1\n")
+        self.assertEqual(self.judge(f'select * from "{self.inp}/caf\u00e9.csv"'), "SELECT")
+        self.assertEqual(self.judge('select * from "in/caf\u00e9.csv"'), "SELECT")
+        self.refused('select * from "/etc/caf\u00e9.csv"', fragment="outside the allowed")
+        self.refused('select * from "in/../caf\u00e9.csv"', fragment="..")
+
+    def test_non_ascii_text_and_ascii_names_still_pass(self):
+        self.assertEqual(self.judge("select 'caf\u00e9' as note, 'K\u212a' as unit"), "SELECT")
+        self.assertEqual(self.judge('select "note" from "my table" as "t"'), "SELECT")
+
+
 class AllowlistIsDocumentedTests(unittest.TestCase):
     def test_every_allowed_function_is_used_in_the_documented_examples(self):
         called = set()
@@ -642,7 +725,7 @@ class AllowlistIsDocumentedTests(unittest.TestCase):
             self.assertNotIn(name, sql_guard.REFUSED_NAMES)
             self.assertNotIn(name, sql_guard.BANNED)
 
-    def test_syntax_words_cannot_name_a_function_in_duckdb(self):
+    def test_syntax_words_are_reserved_or_column_name_keywords_in_the_copied_lists(self):
         self.assertEqual(sorted(sql_guard.GRAMMAR_BEFORE_PAREN - (DUCKDB_RESERVED | DUCKDB_COLUMN_NAME)), [])
 
     def test_the_documented_sql_passes_the_guard(self):

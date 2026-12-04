@@ -86,8 +86,10 @@ FUNCTIONS_ALLOWED = frozenset({
 })
 
 # Words after which "(" is syntax, not a call: a subquery, a list, a CTE body, a
-# condition. Each is a reserved or column-name keyword in DuckDB (v1.5.6 and v2.0.1),
-# so unquoted it cannot name a function. A quoted name is never syntax.
+# condition. Each is listed as a reserved or column-name keyword in DuckDB's keyword files
+# for v1.5.6 and v2.0.1 (read as text; not checked against a DuckDB build). A quoted name
+# is never syntax. check_calls also treats "(" as syntax after a name that follows AS
+# (FROM t AS u(x), CAST(x AS DECIMAL(10, 2))).
 GRAMMAR_BEFORE_PAREN = frozenset({
     "AS", "SELECT", "FROM", "WHERE", "HAVING", "QUALIFY", "ON", "USING", "LATERAL",
     "AND", "OR", "NOT", "IN", "ANY", "SOME", "ALL", "EXISTS", "BETWEEN",
@@ -130,6 +132,17 @@ PLAIN_NAME = re.compile(r"[A-Z_][A-Z0-9_$]*")
 
 
 TWO_STRINGS = "two strings in a row are joined into one by DuckDB, so neither can be checked alone; write one string"
+# Where a block comment ends depends on whether the parser counts nested /* */ pairs, which
+# the guard cannot confirm, so a /* anywhere outside a string or a quoted name (even inside
+# a -- comment) is refused rather than read.
+BLOCK_COMMENT = "block comments are not allowed; use -- line comments"
+# Names are matched after upper-casing, and how DuckDB folds a character outside ASCII was
+# not checked, so a double-quoted name may hold one only when it reads as a file path. The
+# name is not repeated in the reason, since it may hold data.
+NON_ASCII_NAME = (
+    "a double-quoted name with a character outside ASCII is not allowed unless it is a file "
+    "path; spell the name in ASCII, or read the column with SELECT *"
+)
 
 
 class Refused(Exception):
@@ -166,26 +179,13 @@ def tokenize(text):
             # DuckDB ends a line comment at a carriage return as well as a newline.
             line_start = was_start
             m = re.compile(r"[\n\r]").search(text, i)
-            i = n if m is None else m.start()
+            end = n if m is None else m.start()
+            if "/*" in text[i:end]:
+                raise Refused(BLOCK_COMMENT, line)
+            i = end
             continue
         if c == "/" and text.startswith("/*", i):
-            line_start = was_start
-            depth, j = 1, i + 2
-            while j < n and depth:
-                if text.startswith("/*", j):
-                    depth += 1
-                    j += 2
-                elif text.startswith("*/", j):
-                    depth -= 1
-                    j += 2
-                else:
-                    if text[j] == "\n":
-                        line += 1
-                    j += 1
-            if depth:
-                raise Refused("a comment is not closed", line)
-            i = j
-            continue
+            raise Refused(BLOCK_COMMENT, line)
         if c == "'":
             if tokens and tokens[-1][0] == "word" and tokens[-1][1] == "E" and text[i - 1] in "eE":
                 raise Refused("an escape string (E'...') is not allowed; write the text without escapes", line)
@@ -227,7 +227,10 @@ def tokenize(text):
                 if text[j] == "\n":
                     line += 1
                 j += 1
-            tokens.append(("quoted", text[i + 1:j].replace('""', '"'), start_line))
+            name = text[i + 1:j].replace('""', '"')
+            if not name.isascii() and not path_like(name):
+                raise Refused(NON_ASCII_NAME, start_line)
+            tokens.append(("quoted", name, start_line))
             i = j + 1
             continue
         if c == "$":

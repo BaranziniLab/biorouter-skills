@@ -82,7 +82,7 @@ class GuardRead(Sandbox):
 
     def test_refuses_a_state_change_hidden_after_a_read_word(self):
         self.refused("WITH t AS (SELECT 1) INSERT INTO u SELECT * FROM t", "INSERT")
-        self.refused("SELECT 1 /* x */ ; DROP TABLE t", "more than one statement")
+        self.refused("SELECT 1 -- x\n; DROP TABLE t", "more than one statement")
         self.refused("SELECT 1; SELECT 2", "more than one statement")
 
     def test_refuses_sql_built_from_a_string(self):
@@ -94,7 +94,7 @@ class GuardRead(Sandbox):
         self.ok("SELECT 'drop table t' AS note")
         self.ok('SELECT "copy", "set" FROM \'visits.csv\'')
         self.ok("SELECT $$install and load$$ AS note")
-        self.ok("SELECT /* set x */ 1")
+        self.ok("SELECT 1 -- set x")
 
     def test_a_banned_word_is_refused_even_in_mixed_case(self):
         self.refused("select 1 from t where x in (select y from u) ; Drop table t")
@@ -103,7 +103,7 @@ class GuardRead(Sandbox):
     def test_refuses_command_line_tool_commands(self):
         self.refused(".shell echo hi", "dot")
         self.refused("SELECT 1\n.system id", "dot")
-        self.refused("/* x */ .read other.sql", "dot")
+        self.refused("-- x\n.read other.sql", "dot")
         self.refused("   .open file.db", "dot")
 
     def test_refuses_paths_outside_the_input_folder(self):
@@ -163,7 +163,7 @@ class GuardRead(Sandbox):
         self.refused('from range(1) t, lateral "duckdb_secrets"()')
         self.refused('SELECT "pragma_database_list"()', "PRAGMA_DATABASE_LIST")
         self.refused('SELECT * FROM "main"."duckdb_secrets"()', "DUCKDB_SECRETS")
-        self.refused("SELECT current_setting /* c */ ('memory_limit')", "CURRENT_SETTING")
+        self.refused("SELECT current_setting -- c\n('memory_limit')", "CURRENT_SETTING")
         self.refused("SELECT load_extension('x')", "LOAD_EXTENSION")
         self.refused("SELECT abs(1)", "ABS")
         self.refused("SELECT 1 -- note\r, abs(1)", "ABS")
@@ -181,6 +181,28 @@ class GuardRead(Sandbox):
                 self.refused(sql, "built while")
         self.refused("select * from read_csv(['visits.csv'], 'x/etc/passwd')", "named option")
         self.ok("select * from read_csv(['visits.csv', 'visits.csv'], header = true)")
+
+    def test_block_comments_are_refused_from_the_command_line(self):
+        # The two probes from the review of 90f167cb: nested counting hid the call.
+        for sql in (
+            "select 1 /* /* */ , duckdb_secrets() -- */",
+            'select 1 /* /* */ , (select * from read_csv("/etc/passwd")) -- */',
+            "/* x */ select 1",
+            "/* x */ .read other.sql",
+            "SELECT /* unclosed",
+            "select 1 -- see /* here",
+        ):
+            with self.subTest(sql=sql):
+                self.refused(sql, "block comments are not allowed; use -- line comments")
+        self.ok("select 1 -- note")
+        self.ok("select 'a /* b */ c' as note from 'visits.csv'")
+
+    def test_a_non_ascii_quoted_name_is_refused_from_the_command_line(self):
+        self.refused('select * from "duc\u212adb_secrets"', "outside ASCII")
+        self.refused('select "caf\u00e9" from \'visits.csv\'', "outside ASCII")
+        (self.inp / "caf\u00e9.csv").write_text("a\n1\n", encoding="utf-8")
+        self.ok('select * from "caf\u00e9.csv"')
+        self.ok("select 'caf\u00e9' as note from 'visits.csv'")
 
     def test_catalog_names_in_quoted_text_are_refused_from_the_command_line(self):
         for sql in (
