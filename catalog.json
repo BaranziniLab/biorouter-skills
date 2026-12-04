@@ -65824,7 +65824,7 @@
       "release": {
         "tag": "skill-sql-duckdb-analytics",
         "asset": "sql-duckdb-analytics.zip",
-        "sha256": null
+        "sha256": "efd3f5b72f05b3ff0dba7129c51eb4ca2a6e4af733dae807c0ea11ae3d187796"
       },
       "id": "sql-duckdb-analytics",
       "display_name": "SQL and DuckDB Analytics",
@@ -65940,7 +65940,7 @@
       "history": [
         {
           "version": "1.0.0",
-          "date": null,
+          "date": "2026-12-04",
           "note": "initial Biorouter skill: read-only SQL over local Parquet, CSV and Excel files with DuckDB inside a locked sandbox, with portable SQL patterns and T-SQL notes for OMOP and CDW exports"
         }
       ],
