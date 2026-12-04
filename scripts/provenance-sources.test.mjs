@@ -597,10 +597,14 @@ test('NOTICE names one organisation once, however its credit is spelled', () => 
   assert.ok(two.split('\n').some((l) => l === 'Credited to Example Org and Jane Doe.'));
   const creditOf = (...credits) => renderNotice(catalogOf(credits.map((c, i) => mk(`id${i}`, c)))).split('\n').find((l) => l.startsWith('Credited to'));
   assert.equal(creditOf('K-Dense Inc.', 'K-Dense Inc., Timothy Kassis'), 'Credited to K-Dense Inc., Timothy Kassis.');
+  // Fail closed: the bracketed credit says more than the part "the ToolUniverse team" does, so both are printed.
   assert.equal(
     creditOf('ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik)', 'Shanghua Gao and the ToolUniverse team'),
-    'Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik).',
+    'Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik) and Shanghua Gao and the ToolUniverse team.',
   );
+  // A credit that only sits inside another name is never dropped.
+  assert.equal(creditOf('Li', 'Wei Li'), 'Credited to Li and Wei Li.');
+  assert.equal(creditOf('Anthropic', 'Anthropic Foundation'), 'Credited to Anthropic and Anthropic Foundation.');
   noLeaks(notice, 'NOTICE');
 });
 

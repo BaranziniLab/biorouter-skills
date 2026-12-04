@@ -310,19 +310,30 @@ function sameCredit(a, b) {
   return ba.every((x) => bb.includes(x)) || bb.every((x) => ba.includes(x));
 }
 
-/** The parts of a credit line that each name someone: split at commas, semicolons and "and", brackets kept whole. */
+/**
+ * The parts of a credit line that each name someone: split at commas, semicolons and
+ * "and", brackets kept whole, each part trimmed of a leading "the" and a final stop.
+ */
 function creditParts(c) {
   return String(c)
     .replace(/\([^)]*\)/g, (m) => m.replace(/[,;]/g, '\u0000').replace(/ and /g, '\u0001'))
     .split(/\s*[,;]\s*|\s+and\s+/)
-    .map((p) => squash(p.replace(/\u0000/g, ',').replace(/\u0001/g, ' and ').replace(/^the\s+/i, '')).replace(/-/g, ' ').replace(/[.\s]+$/, ''))
+    .map((p) => p.replace(/\u0000/g, ',').replace(/\u0001/g, ' and ').replace(/^\s*the\s+/i, '').replace(/-/g, ' ').replace(/[.\s]+$/, '').trim())
     .filter(Boolean);
 }
 
-/** True when every part of credit `a` is named in credit `b`, so printing `a` as well says nothing `b` does not. */
+/**
+ * True when every part of credit `a` is exactly one whole part of credit `b` (the same
+ * name under `sameCredit`'s normalisation), so printing `a` as well says nothing `b` does
+ * not. A part that merely sits inside another name ("Li" in "Wei Li", "Anthropic" in
+ * "Anthropic Foundation") is not contained: a duplicated credit is acceptable, a lost
+ * one is not.
+ */
 export function containedIn(a, b) {
-  const hay = squash(b).replace(/-/g, ' ').replace(/\bthe\s+/g, '');
-  return creditParts(a).every((p) => namesPerson(hay, p));
+  const hay = creditParts(b);
+  // The part must carry nothing its match lacks: every bracket of the part (beyond a legal entity) is in the match's.
+  const same = (p, h) => creditBase(p) === creditBase(h) && creditBrackets(p).every((x) => creditBrackets(h).includes(x));
+  return creditParts(a).every((p) => hay.some((h) => same(p, h)));
 }
 
 /** What makes two citations the same: case, spacing and a final full stop do not. */
@@ -341,8 +352,8 @@ export function dedupeCredits(credits) {
     if (i < 0) kept.push(c);
     else if (creditBrackets(c).length > creditBrackets(kept[i]).length || (creditBrackets(c).length === creditBrackets(kept[i]).length && c.length > kept[i].length)) kept[i] = c;
   }
-  // A credit a compound credit of the same line already contains ("K-Dense Inc." beside
-  // "K-Dense Inc., Timothy Kassis") is not printed twice; every name stays in the line.
+  // A credit that is exactly one whole part of a compound credit of the same line ("K-Dense Inc."
+  // beside "K-Dense Inc., Timothy Kassis") is not printed twice; every name stays in the line.
   return kept.filter((c, i) => !kept.some((o, j) => j !== i && containedIn(c, o) && (!containedIn(o, c) || j < i)));
 }
 

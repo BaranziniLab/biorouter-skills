@@ -146,7 +146,7 @@ Copyright GitHub, Inc. Licensed under MIT.
 Credited to GitHub, Inc., with Dan Velton, Guo Cheng, J Burton Lancaster, Shubham Jiyani, Imran Siddique, ELIAS TOM, eeee2345, Preyas Prakasan, Stephen Benjamin, Adrien Clerbois, anthonychu, rahulbats, Massimo Bonanni, Oleg Alshaev.
 
 claim-evidence-integrity, clinical-decision-support-review, grant-funding-strategy, manuscript-peer-review, pharmacometrics-pkpd, bench-assay-analysis, researcher-profile-management include material from mims-harvard/ToolUniverse (plugin/commands/verify-references.md, plugin/commands/cross-validate.md, skills/tooluniverse-clinical-guidelines/SKILL.md, skills/tooluniverse-nih-funding-landscape/SKILL.md, skills/tooluniverse-scientific-peer-review, skills/tooluniverse-pharmacokinetics, skills/tooluniverse-dose-response, skills/tooluniverse-drug-synergy, skills/tooluniverse-enzyme-kinetics, skills/tooluniverse-nih-funding-landscape/SKILL.md, skills/tooluniverse-nih-funding-landscape/references/tool-reference.md, commit 23168a559128900f743be48f4094e4b99596f672), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik).
+Credited to ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik) and Shanghua Gao and the ToolUniverse team.
 Cite: Shanghua Gao, Richard Zhu, Pengwei Sui, Zhenglun Kong, Sufian Aldogom, Yepeng Huang, Ayush Noori, Reza Shamji, Krishna Parvataneni, Theodoros Tsiligkaridis and Marinka Zitnik. Democratizing AI scientists using ToolUniverse. arXiv:2509.23426 (2025)
 
 claim-evidence-integrity, autoskill-workflow-discovery, email-inbox-triage, social-presence-manager include material from NousResearch/hermes-agent (skills/research/grounded-citations/SKILL.md, skills/email/email-inbox-triage/SKILL.md, skills/social-media/xurl/SKILL.md, commit 9d88be04def04247afa3ce4561a0b18a10a669cf),
@@ -162,7 +162,7 @@ Copyright Anthropic, PBC, licensed under Apache-2.0.
 Credited to Anthropic, PBC, with Alex Becker.
 
 empirical-benchmark-harness, code-review, skill-package-security-audit, hookify, mathematical-derivation-and-proof, research-data-cleaning include material from anthropics/claude-plugins-official (plugins/skill-creator/skills/skill-creator/agents, plugins/security-guidance/hooks/review_api.py, plugins/security-guidance/hooks/patterns.py, plugins/security-guidance/hooks/review_api.py, plugins/hookify/skills/writing-rules/SKILL.md, plugins/math-proof, plugins/math-olympiad, plugins/claude-for-manufacturing/skills/data-consolidate, plugins/claude-for-manufacturing/shared/absent-is-not-zero.md, plugins/claude-for-manufacturing/skills/root-cause-capa/reference/time-alignment.md, commit 0fbfda5a91f4adc311daca25acc99132f40f0b6e), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to Anthropic PBC, with Kenshiro Nakagawa, David Dworken, Mohamed Hegazy, Dickson Tsai, Noah Zweben, ecprice-ant, Ralph Furman, Tobin South, Alex Becker.
+Credited to Anthropic and Anthropic PBC, with Kenshiro Nakagawa, David Dworken, Mohamed Hegazy, Dickson Tsai, Noah Zweben, ecprice-ant, Ralph Furman, Tobin South, Alex Becker.
 
 scientific-artifacts includes material from cathrynlavery/diagram-design (skills/diagram-design, THIRD_PARTY_LICENSES.md, commit d74d8c2d0c78a9e1efd43137f6a9a51182a8b5f0),
 Copyright (c) 2025 Cathryn Lavery, licensed under MIT.
@@ -356,7 +356,7 @@ Its NOTICE file is reproduced in the notice file of each item named here.
 
 ralph, superpowers, code-review, r-package-development, scientific-python-development include material from anomalyco/opencode (packages/core/src/plugin/goal/continuation.txt, packages/core/src/plugin/goal/judge.txt, packages/core/src/plugin/goal/kickoff.txt, packages/core/src/tool/plugin/codemode-agents.md, packages/core/src/plugin/command/review.txt, .opencode/skills/unit-tests/SKILL.md, commit 449c128a5b225efcf986201d57519697d8bb7fe1),
 Copyright (c) 2025 opencode, licensed under MIT.
-Credited to anomalyco (opencode), with Filip Hejmowski, Adam Hearn, Aiden Cline, Matt Silverlock, Dax, Kit Langton, Luke Parker.
+Credited to opencode and anomalyco (opencode), with Filip Hejmowski, Adam Hearn, Aiden Cline, Matt Silverlock, Dax, Kit Langton, Luke Parker.
 
 superpowers includes material from obra/superpowers (skills/brainstorming, skills/dispatching-parallel-agents, skills/executing-plans, skills/finishing-a-development-branch, skills/receiving-code-review, skills/requesting-code-review, skills/subagent-driven-development, skills/systematic-debugging, skills/test-driven-development, skills/using-git-worktrees, skills/verification-before-completion, skills/writing-plans, skills/writing-skills/SKILL.md, skills/writing-skills/references/bulletproofing.md, skills/writing-skills/references/discovery.md, skills/writing-skills/references/flowcharts.md, skills/writing-skills/references/graphviz-conventions.dot, skills/writing-skills/references/persuasion-principles.md, skills/writing-skills/references/testing-skills-with-subagents.md, skills/writing-skills/render-graphs.js, commit 22f0b463e7a5e579904dd6211a520321035526f7),
 Copyright (c) 2025 Jesse Vincent, licensed under MIT.
