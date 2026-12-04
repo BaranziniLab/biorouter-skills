@@ -222,7 +222,7 @@ Several of these are adapted from [Anthropic's official Claude Code plugins](htt
 | [`rna-structure`](bio-skills/rna-structure) | 1.1.1 | 4 | Secondary-structure prediction with RNAfold, IPknot. |
 | [`sequence-io`](bio-skills/sequence-io) | 1.2.0 | 9 | FASTA/FASTQ parsing, conversion, and indexing. |
 | [`sequence-manipulation`](bio-skills/sequence-manipulation) | 1.2.0 | 7 | Transcription, translation, ORF finding, and motif search. |
-| [`single-cell`](bio-skills/single-cell) | 1.3.1 | 20 | scRNA-seq clustering, annotation, trajectory, integration and embedding audit, with checked LLM-assisted labelling and CellPhoneDB modes. |
+| [`single-cell`](bio-skills/single-cell) | 1.3.2 | 20 | scRNA-seq clustering, annotation, trajectory, integration and embedding audit, with checked LLM-assisted labelling and CellPhoneDB modes. |
 | [`small-rna-seq`](bio-skills/small-rna-seq) | 1.2.0 | 7 | miRNA, piRNA, and small-RNA quantification. |
 | [`spatial-transcriptomics`](bio-skills/spatial-transcriptomics) | 1.3.0 | 14 | Visium, Slide-seq, and high-resolution tissue expression, plus targeted panel design and held-out validation of reference mapping. |
 | [`structural-biology`](bio-skills/structural-biology) | 1.3.0 | 13 | PDB parsing, AlphaFold, ESMFold, and structure analysis. |
