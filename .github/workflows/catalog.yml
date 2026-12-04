@@ -63,6 +63,21 @@ jobs:
           # Passed through the environment, never written into the command.
           BASE_REF: ${{ github.base_ref }}
         run: node scripts/check-catalog.mjs --require-base --base-ref "origin/$BASE_REF"
+      - name: The same checks on a push to main, against the commit main held before the push
+        # main takes direct pushes, and a pull request's check never sees them, so a
+        # push is judged against the commit it replaced. A push that names no earlier
+        # commit, or one this clone cannot read (history rewritten), fails closed.
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          # Passed through the environment, never written into the command.
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ ! "$BEFORE" =~ ^[0-9a-f]{40}$ || "$BEFORE" =~ ^0{40}$ ]]; then
+            echo "This push to main names no earlier commit (before: '$BEFORE'), so H18 and the growth guard have nothing to compare it with; review the push by hand" >&2
+            exit 1
+          fi
+          node scripts/check-catalog.mjs --require-base --base-ref "$BEFORE"
       - name: README and NOTICE are generated from the catalog
         run: node scripts/render-readme.mjs --check
       - name: Merged and retired folders hold their stubs

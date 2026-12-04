@@ -20,6 +20,7 @@
 //   node scripts/check-catalog.mjs --require-base --base-ref baranzini/main     # a pull request: H18 (a new or touched row is in format 2)
 //                                                        # and the growth guard of the hygiene baseline and config, both read
 //                                                        # from that one commit; a missing or invalid ref or a shallow clone fails
+//   node scripts/check-catalog.mjs --require-base --base-ref <commit id>      # a push to main: the same, against the commit main held before the push
 //   node scripts/check-catalog.mjs --scores 0.10         # print every look-alike pair at or above 0.10
 //
 // Exit code 0 when nothing fails (warnings allowed), 1 when something fails.

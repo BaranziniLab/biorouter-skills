@@ -257,3 +257,140 @@ test('the command line: --base-ref runs the growth guard, and a bootstrap is log
   const plain = spawnSync(process.execPath, [path.join(REPO_ROOT, 'scripts/check-catalog.mjs'), '--root', fresh.root, '--require-base', '--base-ref', 'main'], { encoding: 'utf8', env: GIT_ENV });
   assert.match(plain.stdout, /^warning: hygiene growth guard bootstrap: the base main \([0-9a-f]{40}\) has no scripts\/hygiene-config\.json/m);
 });
+
+// A push to main. main takes direct pushes, which no pull request check sees, so the
+// catalog workflow judges each push against the commit main held before it
+// (github.event.before), passed to --base-ref as a commit id.
+
+test('the command line on a push to main: judged against the commit before the push, a new entry pinned to the pushed content fails', (t) => {
+  const f = repo(t);
+  const before = git(f.root, 'rev-parse', 'HEAD').trim();
+  // The push: a credential read and a baseline entry pinned to it, committed straight on main.
+  f.write('alpha/scripts/a.sh', H13_SCRIPT);
+  const subject = `env:alpha:scripts/a.sh@${sha256(H13_SCRIPT).slice(0, 16)}`;
+  f.write(HYGIENE_BASELINE_FILE, JSON.stringify({ format: 1, baseline_violations: [{ rule: 'H13', subject, wp: 'W19-HYGIENE' }] }));
+  git(f.root, 'add', '-A');
+  git(f.root, 'commit', '-q', '-m', 'pushed straight to main');
+  // Judged against main as it is after the push, the base already holds the entry and
+  // the content, so the push passes: that is the gap a pull request check leaves.
+  // (The fixture's own provenance-baseline row count is the one other failure the
+  // command reports on it; these tests read only the guard's and H13's.)
+  const self = cli(f.root, '--require-base', '--base-ref', 'main', '--json');
+  assert.ok(self.json, self.stderr);
+  assert.deepEqual(growthSubjects(self.json.errors), []);
+  assert.deepEqual(self.json.errors.filter((e) => e.rule === 'H13'), []);
+  // Judged against the commit main held before the push, the entry is a new failure.
+  const pushed = cli(f.root, '--require-base', '--base-ref', before, '--json');
+  assert.equal(pushed.status, 1, pushed.stderr);
+  assert.deepEqual(growthSubjects(pushed.json.errors), [`baseline-added:H13:${subject}`]);
+  // A push that grows nothing passes against the commit before it.
+  const quiet = repo(t);
+  const quietBefore = git(quiet.root, 'rev-parse', 'HEAD').trim();
+  quiet.write('alpha/references/more.md', 'More.\n');
+  git(quiet.root, 'add', '-A');
+  git(quiet.root, 'commit', '-q', '-m', 'a reference');
+  const ok = cli(quiet.root, '--require-base', '--base-ref', quietBefore, '--json');
+  assert.ok(ok.json, ok.stderr);
+  assert.deepEqual(growthSubjects(ok.json.errors), []);
+  assert.deepEqual(ok.json.errors.filter((e) => /^H\d+$/.test(e.rule)), []);
+});
+
+test('the command line on a push to main fails closed when the commit before the push is all zeros, unknown, or gone from rewritten history', (t) => {
+  const f = repo(t);
+  for (const before of ['0'.repeat(40), 'f'.repeat(40)]) {
+    const r = cli(f.root, '--require-base', '--base-ref', before, '--json');
+    assert.equal(r.status, 2, `${before}: ${r.stderr}`);
+    assert.match(r.stderr, /names no commit/, before);
+  }
+  // main was rewritten: the commit it held before the push is no longer reachable, so a
+  // full clone (as actions/checkout makes with fetch-depth: 0) does not have it.
+  f.write('alpha/references/more.md', 'More.\n');
+  git(f.root, 'add', '-A');
+  git(f.root, 'commit', '-q', '-m', 'the commit main held');
+  const lost = git(f.root, 'rev-parse', 'HEAD').trim();
+  git(f.root, 'reset', '-q', '--hard', 'HEAD~1');
+  f.write('beta/references/other.md', 'Other.\n');
+  git(f.root, 'add', '-A');
+  git(f.root, 'commit', '-q', '-m', 'the rewritten main');
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), 'rewritten-'));
+  t.after(() => fs.rmSync(dest, { recursive: true, force: true }));
+  const c = spawnSync('git', ['clone', '-q', `file://${f.root}`, path.join(dest, 'c')], { encoding: 'utf8', env: GIT_ENV });
+  assert.equal(c.status, 0, c.stderr);
+  const r = cli(path.join(dest, 'c'), '--require-base', '--base-ref', lost, '--json');
+  assert.equal(r.status, 2, r.stderr);
+  assert.match(r.stderr, /names no commit/);
+});
+
+/** The steps of one job of the catalog workflow, each as its own text with the step's indentation removed. */
+function workflowSteps(job) {
+  const lines = fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/catalog.yml'), 'utf8').split('\n');
+  const start = lines.indexOf(`  ${job}:`);
+  assert.notEqual(start, -1, `the catalog workflow has no ${job} job`);
+  const after = lines.findIndex((l, i) => i > start && /^ {2}\S/.test(l));
+  const steps = [];
+  for (const l of lines.slice(start + 1, after === -1 ? undefined : after)) {
+    if (l.startsWith('      - ')) steps.push([l.slice(8)]);
+    else if (steps.length && (l.startsWith('        ') || l.trim() === '')) steps.at(-1).push(l.slice(8));
+  }
+  return steps.map((s) => s.join('\n'));
+}
+/** A step's run block (a `run: |` block or a one-line run). */
+function runBlock(step) {
+  const lines = step.split('\n');
+  const i = lines.findIndex((l) => /^run:/.test(l));
+  if (i === -1) return null;
+  if (!/^run: \|\s*$/.test(lines[i])) return lines[i].replace(/^run: /, '');
+  const body = [];
+  for (const l of lines.slice(i + 1)) {
+    if (l.trim() !== '' && !l.startsWith('  ')) break;
+    body.push(l.slice(2));
+  }
+  return body.join('\n');
+}
+
+test('the catalog workflow runs H18 and the growth guard on every pull request and on every push to main', () => {
+  const steps = workflowSteps('check');
+  const pr = steps.find((s) => /^if: github\.event_name == 'pull_request'$/m.test(s));
+  assert.ok(pr, 'no pull request step');
+  assert.match(pr, /^ {2}BASE_REF: \$\{\{ github\.base_ref \}\}$/m);
+  assert.equal(runBlock(pr), 'node scripts/check-catalog.mjs --require-base --base-ref "origin/$BASE_REF"');
+  const push = steps.find((s) => /^if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'$/m.test(s));
+  assert.ok(push, 'no step for a push to main');
+  assert.match(push, /^shell: bash$/m);
+  assert.match(push, /^ {2}BEFORE: \$\{\{ github\.event\.before \}\}$/m);
+  assert.match(runBlock(push), /^node scripts\/check-catalog\.mjs --require-base --base-ref "\$BEFORE"$/m);
+  // No run block of the workflow writes an expression into the command; values come through env.
+  for (const job of ['check', 'releases']) {
+    for (const s of workflowSteps(job)) {
+      const run = runBlock(s);
+      if (run !== null) assert.doesNotMatch(run, /\$\{\{/, s.split('\n')[0]);
+    }
+  }
+});
+
+test('the push step refuses a missing or malformed commit before it runs the check, and passes a commit id through unchanged', (t) => {
+  const push = workflowSteps('check').find((s) => /^if: github\.event_name == 'push'/m.test(s));
+  assert.ok(push);
+  const script = runBlock(push);
+  // A stand-in for node that records its arguments, so only the step's own shell logic runs.
+  const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'push-step-'));
+  t.after(() => fs.rmSync(bin, { recursive: true, force: true }));
+  const record = path.join(bin, 'args.txt');
+  fs.writeFileSync(path.join(bin, 'node'), `#!/bin/sh\nprintf '%s\\n' "$@" > '${record}'\n`, { mode: 0o755 });
+  const step = (before) => {
+    fs.rmSync(record, { force: true });
+    const r = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script], {
+      encoding: 'utf8', cwd: bin, env: { PATH: `${bin}:/usr/bin:/bin`, BEFORE: before },
+    });
+    return { status: r.status, stderr: r.stderr, args: fs.existsSync(record) ? fs.readFileSync(record, 'utf8').trim().split('\n') : null };
+  };
+  const id = 'a'.repeat(40);
+  assert.deepEqual(step(id), { status: 0, stderr: '', args: ['scripts/check-catalog.mjs', '--require-base', '--base-ref', id] });
+  for (const before of ['0'.repeat(40), '', 'main', 'a'.repeat(39), 'A'.repeat(40), `${'a'.repeat(40)} --json`, '$(touch pwned)']) {
+    const r = step(before);
+    assert.equal(r.status, 1, JSON.stringify(before));
+    assert.equal(r.args, null, `the check ran for ${JSON.stringify(before)}`);
+    assert.match(r.stderr, /names no earlier commit/);
+  }
+  assert.equal(fs.existsSync(path.join(bin, 'pwned')), false);
+});
