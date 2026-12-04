@@ -170,10 +170,10 @@
     },
     {
       "rule": "H12",
-      "subject": "egress:biomedical-ai-evaluation:tests/test_evaluation.py@a7f60bfe",
+      "subject": "egress:biomedical-ai-evaluation:tests/test_evaluation.py@02a2994b",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "test code: the word is in a list of imports the test asserts the scripts never make, not a network call the item makes"
+      "note": "test code: the word is in a banned-import pattern the test asserts the scripts never match, not a network call the item makes; re-pinned to the content main holds after #54"
     },
     {
       "rule": "H12",
