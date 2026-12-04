@@ -4,6 +4,8 @@ Every folder, file name and statement here is invented. No test runs SQL or
 needs DuckDB: the scripts under test only read a SQL file and print text.
 """
 
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -11,13 +13,20 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SKILLS = Path(__file__).resolve().parents[2]
 SCRIPTS = SKILLS / "sql-duckdb-analytics" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import make_prelude  # noqa: E402
+import run_locked  # noqa: E402
+import sandbox_selftest  # noqa: E402
 import sql_guard  # noqa: E402
+
+
+class Execd(Exception):
+    """Raised in place of exec, so an in-process test never starts the command."""
 
 
 class Sandbox(unittest.TestCase):
@@ -259,6 +268,18 @@ class GuardRead(Sandbox):
                                       capture_output=True, text=True, check=False, cwd=self.base)
                 self.assertEqual(done.returncode, 3, done.stdout)
 
+    def test_the_guard_refuses_at_once_on_windows_and_says_so(self):
+        path = self.base / "q.sql"
+        path.write_text(f"SELECT * FROM '{self.inp}/visits.csv'", encoding="utf-8")
+        out = io.StringIO()
+        with mock.patch.object(sys, "platform", "win32"), contextlib.redirect_stdout(out):
+            code = sql_guard.main([str(path), "--allow-dir", str(self.inp)])
+        self.assertEqual(code, 3)
+        verdict = json.loads(out.getvalue())
+        self.assertFalse(verdict["ok"])
+        self.assertIn("Windows is not supported", verdict["reason"])
+        self.assertIn("drive path", verdict["reason"])
+
     def test_the_reason_never_echoes_a_string_value(self):
         secret = "ZQX-private-77"
         code, out = self.guard(f"SELECT '{secret}' AS v; DROP TABLE t")
@@ -434,6 +455,20 @@ class Prelude(Sandbox):
         done = self.make("--read", str(self.inp / "visits.csv"), "--write-dir", str(self.inp))
         self.assertEqual(done.returncode, 3)
 
+    def test_a_file_input_allows_a_spill_subfolder_of_its_folder(self):
+        # overlaps() accepts a folder below a single input file's own folder. That is
+        # harmless: the file sits beside the folder, not in it, so neither DuckDB's allowed
+        # folder nor the write lock's writable folder reaches the file.
+        spill = self.inp / "spill"
+        spill.mkdir()
+        done = self.make("--read", str(self.inp / "visits.csv"), "--temp-dir", str(spill))
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn(f"SET allowed_directories = ['{spill}'];", done.stdout)
+        self.assertIn(f"SET allowed_paths = ['{self.inp / 'visits.csv'}'];", done.stdout)
+        self.assertNotIn(f"'{self.inp}'", done.stdout)
+        self.assertFalse(make_prelude.overlaps(spill, self.inp / "visits.csv"))
+        self.assertTrue(make_prelude.overlaps(self.inp, self.inp / "visits.csv"))
+
 
 class Locked(Sandbox):
     """run_locked.py, the write lock. Each test starts only /bin/sh, never DuckDB."""
@@ -481,6 +516,88 @@ class Locked(Sandbox):
         if not self.available():
             self.skipTest("no write lock on this machine")
         self.assertEqual(self.locked("--", "/bin/sh", "-c", "exit 7").returncode, 7)
+
+    def in_process(self, platform, lock, *args):
+        """run_locked.main as if on another system. lock_name and exec are replaced, so
+        nothing is started and no system call of another system is made."""
+        err, out = io.StringIO(), io.StringIO()
+        with mock.patch.object(sys, "platform", platform), \
+                mock.patch.object(run_locked, "lock_name", return_value=lock), \
+                mock.patch.object(run_locked, "apply_landlock", side_effect=Execd), \
+                mock.patch.object(run_locked.os, "execvp", side_effect=Execd) as execvp, \
+                mock.patch.object(run_locked.os, "execv", side_effect=Execd), \
+                contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
+            try:
+                code = run_locked.main(list(args))
+            except Execd:
+                code = "exec"
+        return code, out.getvalue() + err.getvalue(), execvp
+
+    def test_windows_is_refused_with_or_without_the_option(self):
+        for args in (["--", "/bin/sh", "-c", "true"],
+                     ["--without-os-lock", "--", "/bin/sh", "-c", "true"],
+                     ["--without-os-lock", "--write-dir", str(self.out), "--", "/bin/sh", "-c", "true"]):
+            with self.subTest(args=args):
+                code, text, execvp = self.in_process("win32", None, *args)
+                self.assertEqual(code, 4, text)
+                self.assertIn("Windows is not supported", text)
+                self.assertIn("Nothing ran", text)
+                execvp.assert_not_called()
+        code, text, _ = self.in_process("win32", None, "--check")
+        self.assertEqual(code, 4)
+        self.assertTrue(text.startswith("write lock: none; Windows is not supported"), text)
+
+    def test_without_os_lock_is_only_for_a_linux_kernel_without_landlock(self):
+        command = ["--without-os-lock", "--", "/bin/sh", "-c", "true"]
+        for platform, lock in (("darwin", "sandbox-exec"), ("darwin", None), ("freebsd14", None),
+                               ("linux", "landlock (ABI 3)")):
+            with self.subTest(platform=platform, lock=lock):
+                code, text, execvp = self.in_process(platform, lock, *command)
+                self.assertEqual(code, 3, text)
+                self.assertIn("only for a Linux kernel without Landlock", text)
+                execvp.assert_not_called()
+        code, text, execvp = self.in_process("linux", None, *command)
+        self.assertEqual(code, "exec", text)
+        execvp.assert_called_once_with("/bin/sh", ["/bin/sh", "-c", "true"])
+        self.assertIn("only sql_guard.py", text)
+
+    def test_the_no_lock_refusal_offers_the_option_only_on_linux(self):
+        code, text, _ = self.in_process("freebsd14", None, "--", "/bin/sh", "-c", "true")
+        self.assertEqual(code, 4)
+        self.assertNotIn("--without-os-lock", text)
+
+
+class SelfTestOptions(unittest.TestCase):
+    """sandbox_selftest.py's own refusals. None of these starts DuckDB."""
+
+    def selftest(self, platform, lock, *args):
+        out = io.StringIO()
+        with mock.patch.object(sys, "platform", platform), \
+                mock.patch.object(run_locked, "lock_name", return_value=lock), \
+                mock.patch.object(sandbox_selftest, "run_selftest", side_effect=Execd), \
+                mock.patch.object(sandbox_selftest.shutil, "which", return_value=None), \
+                contextlib.redirect_stdout(out):
+            code = sandbox_selftest.main(list(args))
+        return code, out.getvalue()
+
+    def test_windows_is_refused(self):
+        for args in ([], ["--without-os-lock"], ["--python"]):
+            with self.subTest(args=args):
+                code, text = self.selftest("win32", None, "--duckdb", "/x/duckdb", *args)
+                self.assertEqual(code, 2)
+                self.assertIn("Windows is not supported", text)
+
+    def test_without_os_lock_is_only_for_a_linux_kernel_without_landlock(self):
+        for platform, lock in (("darwin", "sandbox-exec"), ("freebsd14", None), ("linux", "landlock (ABI 8)")):
+            with self.subTest(platform=platform, lock=lock):
+                code, text = self.selftest(platform, lock, "--duckdb", "/x/duckdb", "--without-os-lock")
+                self.assertEqual(code, 2)
+                self.assertIn("only for a Linux kernel without Landlock", text)
+                self.assertIn("Nothing ran", text)
+        # Where it applies, the option gets past the check (and here stops at the missing tool).
+        code, text = self.selftest("linux", None, "--duckdb", "", "--without-os-lock")
+        self.assertEqual(code, 2)
+        self.assertIn("duckdb was not found", text)
 
 
 class Skill(unittest.TestCase):

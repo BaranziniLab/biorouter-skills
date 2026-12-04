@@ -256,7 +256,7 @@ GUARD_SECTION = "## What the guard can and cannot see"
 # at duckdb/duckdb v2.0.1 (8d78114e90a53823803660bf821f6073ac87da8c). v1.5.6 (069cc9f9)
 # puts every word the guard treats as syntax in the same two classes
 # (third_party/libpg_query/include/parser/kwlist.hpp). Both files were read as text, last
-# on 2026-12-03; nothing here was checked against a DuckDB build.
+# on 2026-12-03; this list was not compared with DuckDB's own parser.
 DUCKDB_RESERVED = set("""
 ALL ANALYSE ANALYZE AND ANY ARRAY AS ASC ASYMMETRIC BOTH CASE CAST CHECK COLLATE COLUMN
 CONSTRAINT CREATE DEFAULT DEFERRABLE DESC DESCRIBE DISTINCT DO ELSE END EXCEPT FALSE FETCH

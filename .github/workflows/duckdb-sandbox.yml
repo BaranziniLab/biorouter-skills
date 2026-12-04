@@ -8,6 +8,9 @@ name: duckdb-sandbox
 # that the cases it guards fail, and a few report-only probes. Results go to
 # the job summary and to an artifact.
 
+# Triggers: a pull request and a push to main, each only when one of these paths
+# changes, so every later edit to the skill or its evidence runs it again. Never
+# pull_request_target. The two path lists must stay the same.
 on:
   pull_request:
     paths:
@@ -16,14 +19,22 @@ on:
       - 'scripts/tests/sql_duckdb_sandbox_evidence.py'
       - 'scripts/tests/test_sql_duckdb_analytics.py'
       - 'scripts/tests/duckdb-sandbox/**'
-  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'sql-duckdb-analytics/**'
+      - '.github/workflows/duckdb-sandbox.yml'
+      - 'scripts/tests/sql_duckdb_sandbox_evidence.py'
+      - 'scripts/tests/test_sql_duckdb_analytics.py'
+      - 'scripts/tests/duckdb-sandbox/**'
 
 permissions:
   contents: read
 
+# A newer push to a pull request replaces its older run; every run on main is kept.
 concurrency:
   group: duckdb-sandbox-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   unit:
@@ -31,10 +42,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (v4)
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0 (v5)
         with:
           python-version: '3.12'
       - name: Skill folder tests
@@ -53,10 +64,10 @@ jobs:
         duckdb: ['1.5', '2.0']
         backend: [cli, python]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (v4)
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0 (v5)
         with:
           python-version: '3.12'
       - name: Install the pinned DuckDB into a fresh environment
@@ -79,9 +90,10 @@ jobs:
         run: |
           py="$RUNNER_TEMP/venv/bin/python"
           if [ "$BACKEND" = cli ]; then
-            "$RUNNER_TEMP/venv/bin/duckdb" -version || true
+            "$RUNNER_TEMP/venv/bin/duckdb" -version
             "$py" -I sql-duckdb-analytics/scripts/sandbox_selftest.py --duckdb "$RUNNER_TEMP/venv/bin/duckdb" --json selftest.json
           else
+            "$py" -I -c 'import duckdb; print("duckdb", duckdb.__version__)'
             "$py" -I sql-duckdb-analytics/scripts/sandbox_selftest.py --python --python-exe "$py" --json selftest.json
           fi
       - name: Each protection removed in turn, and the probes
@@ -95,7 +107,7 @@ jobs:
             --summary "$GITHUB_STEP_SUMMARY" --json evidence.json
       - name: Keep the results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (v4)
         with:
           name: duckdb-sandbox-${{ matrix.os }}-${{ matrix.duckdb }}-${{ matrix.backend }}
           path: |

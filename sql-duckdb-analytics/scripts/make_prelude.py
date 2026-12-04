@@ -67,7 +67,11 @@ def inside(child, parent):
 
 def overlaps(folder, read):
     """True when a folder DuckDB may write shares ground with an input: one holds the
-    other, or, for a single input file, the folder is the file's own folder."""
+    other, or, for a single input file, the folder is the file's own folder.
+
+    A folder below a single input file's own folder (in/results beside in/a.csv) does
+    not overlap and is accepted: the file sits beside that folder, not in it, so neither
+    DuckDB's allowed folder nor the write lock's writable folder reaches the file."""
     if read.is_dir():
         return inside(folder, read) or inside(read, folder)
     return folder == read.parent or inside(read, folder)

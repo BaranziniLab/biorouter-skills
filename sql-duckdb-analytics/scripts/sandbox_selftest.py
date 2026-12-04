@@ -38,12 +38,19 @@ Each line names one protection and what keeps it:
   export-inside      control: an export into the output folder lands there
   export-outside     an export outside the folders is refused (DuckDB)
 
-With --without-os-lock, input-write-lock is reported as not locked instead of
-failing: DuckDB can then write the input folders, and only sql_guard.py
-refuses such a query. Use it only where run_locked.py has no lock (Windows).
+--without-os-lock is accepted only on a Linux kernel without Landlock, where
+run_locked.py has no lock to offer. The self-test then runs DuckDB with no write
+lock and reports input-write-lock as not locked instead of failing: DuckDB can
+write the input folders, and only sql_guard.py, run on a query file before it
+runs, keeps a query out of them. Everywhere else the option is refused.
 
-Exit status: 0 every protection held, 1 one failed, 2 DuckDB could not be run
-or the control read failed.
+Windows is not supported: sql_guard.py reads only a path that starts with / as
+absolute and refuses a drive path such as C:\\data, so the self-test refuses to
+run there until the guard accepts drive paths.
+
+Exit status: 0 every protection held, 1 one failed, 2 DuckDB could not be run,
+the control read failed, or this machine is not one the self-test supports
+(Windows, or --without-os-lock where it does not apply).
 """
 
 import argparse
@@ -58,6 +65,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import make_prelude  # noqa: E402
+import run_locked  # noqa: E402
 import sql_guard  # noqa: E402
 
 INSIDE_VALUE = "1111"
@@ -326,6 +334,15 @@ def main(argv=None):
     parser.add_argument("--json", help="also write the results to this file")
     args = parser.parse_args(argv)
     backend = "python" if args.python else "cli"
+    if run_locked.is_windows():
+        print(run_locked.WINDOWS_REFUSAL)
+        return 2
+    if args.without_os_lock:
+        lock = run_locked.lock_name()
+        if not sys.platform.startswith("linux") or lock:
+            have = f"this machine has {lock}" if lock else f"this is {sys.platform}"
+            print(f"--without-os-lock is only for a Linux kernel without Landlock, and {have}. Nothing ran.")
+            return 2
     if backend == "cli" and not args.duckdb:
         print("duckdb was not found; install it or pass --duckdb PATH")
         return 2
@@ -343,7 +360,8 @@ def main(argv=None):
         return 2
     statuses = [c["status"] for c in results["cases"].values()]
     if args.without_os_lock:
-        print("No write lock: DuckDB can write the input folders; only sql_guard.py refuses such a query.")
+        print("No write lock: DuckDB can write the input folders; only sql_guard.py, run on a query file "
+              "before it runs, keeps a query out of them.")
     return 0 if "FAILED" not in statuses else 1
 
 

@@ -11,11 +11,24 @@ not limit what may be read; the prelude does that.
   Linux   Landlock, the kernel's own sandbox (Linux 5.13 or later, when the
           kernel has it switched on). Applied to this process, then the
           command is started in its place, so the lock covers it and every
-          process it starts.
+          process it starts. Below Landlock ABI 3 (Linux before 6.2) the lock
+          does not cover truncating a file by name (truncate(2)); DuckDB
+          truncates only a file it has opened for writing, which the lock
+          refuses, so a query cannot reach that gap.
   macOS   sandbox-exec, the system's own sandbox, with a profile that denies
           every file write outside the named folders.
-  Other   No lock is available. The wrapper refuses to run unless you pass
-          --without-os-lock, which runs the command with no write lock.
+  Windows Not supported: sql_guard.py reads only a path that starts with / as
+          absolute and refuses a drive path such as C:\\data, so it refuses
+          every query there. The wrapper refuses to run, with or without
+          --without-os-lock, until the guard accepts drive paths.
+  Other   No lock is available, and the wrapper refuses to run.
+
+--without-os-lock is only for a Linux kernel without Landlock, and is refused
+everywhere else. It runs the command with no write lock: DuckDB may then write
+every folder it may read, the input folders included, so the only thing that
+keeps a query out of an input folder is sql_guard.py refusing that query file
+before it runs. DuckDB's own settings still keep reads and writes inside the
+folders the prelude names.
 
 It reads no data file and runs no SQL itself. A shell redirect such as
 > result.csv is opened by the shell before this wrapper starts, so it is not
@@ -25,9 +38,11 @@ Usage:
   run_locked.py [--write-dir DIR] [--temp-dir DIR] -- COMMAND [ARG ...]
   run_locked.py --check
   run_locked.py --without-os-lock [--write-dir DIR] -- COMMAND [ARG ...]
+      (a Linux kernel without Landlock only)
 
-Exit status: the command's own status; 3 a refused option; 4 no write lock
-is available here (and --without-os-lock was not given).
+Exit status: the command's own status; 3 a refused option (--without-os-lock
+where it does not apply among them); 4 no write lock is available here, or
+this is Windows.
 """
 
 import argparse
@@ -114,8 +129,19 @@ def libc_handle():
     return ctypes.CDLL(name or None, use_errno=True)
 
 
+WINDOWS_REFUSAL = ("Windows is not supported: sql_guard.py reads only a path that starts with / as "
+                   "absolute and refuses a drive path such as C:\\data, so it would refuse every query. "
+                   "Nothing ran.")
+
+
+def is_windows():
+    return sys.platform == "win32"
+
+
 def lock_name():
     """Which lock this machine offers, or None."""
+    if is_windows():
+        return None
     if sys.platform.startswith("linux"):
         try:
             abi = landlock_abi(libc_handle())
@@ -192,6 +218,12 @@ def main(argv=None):
     parser.add_argument("--without-os-lock", action="store_true", help="run with no write lock at all")
     args = parser.parse_args(own)
 
+    if is_windows():
+        if args.check:
+            print("write lock: none; " + WINDOWS_REFUSAL.replace(" Nothing ran.", ""))
+        else:
+            sys.stderr.write(f"refused: {WINDOWS_REFUSAL}\n")
+        return EXIT_NO_LOCK
     if args.check:
         name = lock_name()
         print(f"write lock: {name}" if name else "write lock: none available on this machine")
@@ -202,12 +234,22 @@ def main(argv=None):
         writable = [clean_folder(d, "--write-dir") for d in args.write_dir]
         if args.temp_dir:
             writable.append(clean_folder(args.temp_dir, "--temp-dir"))
+        if args.without_os_lock:
+            if not sys.platform.startswith("linux"):
+                raise Refused("--without-os-lock is only for a Linux kernel without Landlock, "
+                              f"not for {sys.platform}")
+            name = lock_name()
+            if name:
+                raise Refused(f"--without-os-lock is only for a Linux kernel without Landlock, "
+                              f"and this one has {name}; run without the option")
     except Refused as err:
         sys.stderr.write(f"refused: {err}\n")
         return EXIT_REFUSED
 
     if args.without_os_lock:
-        sys.stderr.write("run_locked: no write lock; the command may write wherever DuckDB allows it\n")
+        sys.stderr.write("run_locked: no write lock. DuckDB may write every folder it may read, the input "
+                         "folders included; only sql_guard.py, run on this query file first, keeps a "
+                         "query out of an input folder\n")
         os.execvp(command[0], command)
     try:
         if sys.platform.startswith("linux"):
@@ -217,8 +259,11 @@ def main(argv=None):
             os.execv(SANDBOX_EXEC, [SANDBOX_EXEC, "-p", seatbelt_profile(writable), *command])
         raise NoLock(f"no write lock is available on {sys.platform}")
     except NoLock as err:
-        sys.stderr.write(f"refused: {err}. Nothing ran. To run with no write lock, so that only "
-                         "sql_guard.py keeps writes out of the input folders, pass --without-os-lock.\n")
+        hint = ""
+        if sys.platform.startswith("linux"):
+            hint = (" On a Linux kernel without Landlock, --without-os-lock runs the command with no "
+                    "write lock, so that only sql_guard.py keeps writes out of the input folders.")
+        sys.stderr.write(f"refused: {err}. Nothing ran.{hint}\n")
         return EXIT_NO_LOCK
 
 

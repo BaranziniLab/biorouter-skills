@@ -3,16 +3,19 @@
 
 This is a quick tripwire that runs before DuckDB does. It is NOT the lock: the
 lock is the sandbox prelude (allowed folders, external access off, locked
-configuration). The guard is a static check of the query text, written from
-DuckDB's published grammar and lexer; it has not been run against a DuckDB
-build. It fails closed: anything it cannot read with certainty is refused, and
-every function call, wherever it sits, must name a function on
-FUNCTIONS_ALLOWED. It cannot see a path that SQL builds while it runs, so it
-refuses a file-reading function whose first argument is anything but one quoted
-path or one bracketed list of quoted paths, or that has any later argument other
-than a named option. Every path must be absolute: a relative path is refused, because
-the guard and DuckDB could run from different folders and read it as different files.
-It opens only the SQL file you name and runs no SQL.
+configuration) and the write lock (run_locked.py). The guard is a static check
+of the query text, written from DuckDB's published grammar and lexer; that
+grammar coverage was not compared token by token with DuckDB's own parser.
+sandbox_selftest.py checks one of its refusals, a COPY into an input folder,
+on the same machine as the DuckDB it tests. It fails closed: anything it cannot
+read with certainty is refused, and every function call, wherever it sits, must
+name a function on FUNCTIONS_ALLOWED. It cannot see a path that SQL builds
+while it runs, so it refuses a file-reading function whose first argument is
+anything but one quoted path or one bracketed list of quoted paths, or that has
+any later argument other than a named option. Every path must be absolute: a
+relative path is refused, because the guard and DuckDB could run from different
+folders and read it as different files. It opens only the SQL file you name and
+runs no SQL.
 
 Modes:
   read    one SELECT, WITH, FROM-first, VALUES, DESCRIBE, SUMMARIZE, SHOW or
@@ -27,6 +30,10 @@ Usage:
 --allow-dir and --out-dir must name existing folders. There is no option for a
 single file: a file given to --allow-dir is refused, so put such a file in a
 folder of its own and name that folder.
+
+Windows is not supported: only a path that starts with / counts as absolute,
+and a drive letter (C:\\data) reads as a name: prefix, so every Windows path
+would be refused. On Windows the guard refuses at once and says so.
 
 Exit status: 0 accepted, 3 refused, 2 usage error. A JSON line is printed.
 """
@@ -93,7 +100,7 @@ FUNCTIONS_ALLOWED = frozenset({
 
 # Words after which "(" is syntax, not a call: a subquery, a list, a CTE body, a
 # condition. Each is listed as a reserved or column-name keyword in DuckDB's keyword files
-# for v1.5.6 and v2.0.1 (read as text; not checked against a DuckDB build). A quoted name
+# for v1.5.6 and v2.0.1 (read as text; not compared with DuckDB's parser). A quoted name
 # is never syntax. check_calls also treats "(" as syntax after a name that follows AS
 # (FROM t AS u(x), CAST(x AS DECIMAL(10, 2))).
 GRAMMAR_BEFORE_PAREN = frozenset({
@@ -111,7 +118,7 @@ AFTER_CLOSE_PAREN = frozenset({"OVER", "FILTER"})
 BY_LEADERS = frozenset({"GROUP", "ORDER", "PARTITION"})
 
 # Where DuckDB may read a single- or dollar-quoted text as a table name (read from the
-# grammar of v1.5.6 and v2.0.1 as text, not checked against a DuckDB build): right after one
+# grammar of v1.5.6 and v2.0.1 as text, not compared with DuckDB's parser): right after one
 # of these words (FROM 'x', JOIN 'x', DESCRIBE 'x', TABLE 'x'), also through opening
 # parentheses (FROM ('x')), and inside a FROM list (FROM a, 'x' and FROM a: 'x').
 TABLE_NAME_WORDS = frozenset({
@@ -335,6 +342,9 @@ def path_like(value):
         or any(ch in value for ch in "*?") and ("/" in value or "." in value)
     )
 
+
+WINDOWS_REASON = ("Windows is not supported: the guard reads only a path that starts with / as absolute "
+                  "and refuses a drive path such as C:\\data, so it would refuse every query")
 
 RELATIVE_REASON = ("a relative path is not allowed; write the absolute path, so the guard and DuckDB "
                    "judge the same file")
@@ -812,6 +822,9 @@ def main(argv=None):
     parser.add_argument("--out-dir", help="the one existing folder an export may write to")
     args = parser.parse_args(argv)
 
+    if sys.platform == "win32":
+        print(json.dumps({"ok": False, "reason": WINDOWS_REASON}))
+        return EXIT_REFUSED
     if not all(is_absolute(d) for d in args.allow_dir + [args.out_dir or "/"]):
         print(json.dumps({"ok": False, "reason": "--allow-dir and --out-dir must be absolute paths"}))
         return EXIT_REFUSED
