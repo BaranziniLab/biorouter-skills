@@ -19,7 +19,7 @@ A SQL engine can read any file the account can read, write files, list folders, 
 | No extension loaded or installed by a query | `autoinstall_known_extensions` and `autoload_known_extensions` off, then locked |
 | No `.shell`, `.output`, `.read` or other dot commands of the command-line tool | the prelude's last line, `.safe_mode` |
 
-The rows for DuckDB, the lock and `.safe_mode` are what `sandbox_selftest.py` checks on the installed version (see below). In the skills repository, the `duckdb-sandbox` workflow runs that self-test on DuckDB 1.5.6 and 2.0.1, on Linux and macOS, through both the command-line tool and the Python package, removes each protection in turn and checks that the case it guards then fails. `sql_guard.py` itself was written from DuckDB's grammar and was not run against a DuckDB build.
+The rows for DuckDB, the lock and `.safe_mode` are what `sandbox_selftest.py` checks on the installed version (see below). In the skills repository, the `duckdb-sandbox` workflow runs that self-test on DuckDB 1.5.6 and 2.0.1, on Linux and macOS, through both the command-line tool and the Python package, removes each protection in turn and checks that the case it guards then fails. On its first run (2026-12-04, UTC) every case held on both versions, on both systems and through both clients (`getenv` and the dot commands exist only in the command-line tool), and removing any one protection made each of its cases fail. `sql_guard.py` itself was written from DuckDB's grammar and was not run against a DuckDB build.
 
 ## The prelude
 
@@ -38,10 +38,10 @@ What it writes, in this order, and why the order matters:
 2. `SET memory_limit`, `SET threads` and `SET temp_directory`. Without `--temp-dir` the spill folder is `''`, which switches spilling off: an in-memory database would otherwise spill to `.tmp` in the folder DuckDB runs from, and switching external access off allows that folder. With `--temp-dir` DuckDB may read and write that folder, which is why it may not overlap an input or the output folder.
 3. `SET allow_persistent_secrets = false;` so nothing is saved for later runs.
 4. `SET autoinstall_known_extensions = false;` and `SET autoload_known_extensions = false;` so a query cannot pull in code.
-5. `SET allowed_directories = [...]` for folders and `SET allowed_paths = [...]` for single files. These must come before the next line, because DuckDB refuses to change them once external access is off. Both are readable and writable to DuckDB.
+5. `SET allowed_directories = [...]` for folders and `SET allowed_paths = [...]` for single files. These must come before the next line, because DuckDB refuses to change them once external access is off. Both are readable and writable to DuckDB. Measured on 1.5.6 and 2.0.1: with one file in `allowed_paths`, a query could not create a file next to it, read another file in its folder or read it through a wildcard, but `COPY ... TO` that same file with `(USE_TMP_FILE false)` replaced it in place. The write lock and the guard are what stop that.
 6. `SET enable_external_access = false;` which, with the two lists above, limits reads and writes to those places and blocks everything else outside the process.
 7. `SET lock_configuration = true;` which refuses any later `SET` of another setting. Nothing after this line can undo lines 2 to 6.
-8. `.safe_mode`, for the command-line tool only. It switches off the tool's dot commands. It also tries to set lines 6 and 7 again, which the lock refuses, so every run prints two such refusals on stderr; they are expected and the run goes on.
+8. `.safe_mode`, for the command-line tool only. It switches off the tool's dot commands. It also tries to set lines 6 and 7 again, which the lock refuses, so every run prints, after a `-- Loading resources from` line naming the prelude, two `Failed to execute query "SET ..."` lines that say the configuration has been locked. They are expected: the run goes on and exits 0 (measured on 1.5.6 and 2.0.1).
 
 Read the prelude before you run it. Check that the folders are the ones the person named.
 
@@ -64,6 +64,7 @@ python3 scripts/run_locked.py --write-dir /data/out -- duckdb :memory: -init pre
 - `-init prelude.sql` runs your prelude at start. Naming a file here also stops the command-line tool from reading a startup file in the home folder. A failing line in the prelude stops the run before the query.
 - `-f query.sql` runs the query file and exits. Do not use `-c` with SQL typed into the command, and do not pipe SQL in through a shell string.
 - `-csv` (or `-json`) sets the output format; the shell redirect writes the file. A plain read-only query therefore needs no `COPY` at all.
+- Do not rely on `-readonly` (or `read_only=True` in Python). It cannot open `:memory:` at all, and on a database file it still let `COPY ... TO` write a new file into an allowed input folder (measured on 1.5.6 and 2.0.1). A read-only connection keeps the database file unchanged, nothing more.
 - Do not add `-safe`. It switches external access off and locks the configuration as soon as the database opens, before the prelude runs, so every `SET` in the prelude is refused and the run stops. The prelude's own `.safe_mode` line does the same job after the settings are in place.
 
 Flag names have changed between DuckDB releases. Run `duckdb -help` once in the installed version and `duckdb -version`, then run the self-test below before you rely on the command.
