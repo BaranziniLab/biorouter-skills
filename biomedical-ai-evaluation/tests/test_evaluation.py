@@ -361,6 +361,24 @@ class RunnerTests(Scratch):
         self.assertLessEqual(sum(r["cost_usd"] for r in rows), 0.0100)
         self.assertIn("spend ceiling", out)
 
+    def test_a_prices_entry_without_both_prices_is_refused_before_any_call(self):
+        calls = self.path("calls.txt")
+        adapter = self.path("counting_adapter.py")
+        with open(adapter, "w") as h:
+            h.write(ADAPTER_OK.replace("def run(case, ctx):", "def run(case, ctx):\n    open(%r, 'a').write('x')" % calls))
+        bad_entries = ({"input_per_mtok": 3.0}, {"output_per_mtok": 15.0}, {"input_per_mtok": 3.0, "output_per_mtok": "15"},
+                       {"input_per_mtok": -1, "output_per_mtok": 15.0}, {"input_per_mtok": True, "output_per_mtok": 15.0},
+                       {"input_per_mtok": float("nan"), "output_per_mtok": 15.0}, ["input_per_mtok"])
+        for i, entry in enumerate(bad_entries):
+            argv = self.args(adapter=adapter, outdir=self.path(f"bad{i}"))
+            with open(argv[argv.index("--prices") + 1], "w") as h:
+                json.dump({"m": entry}, h)
+            with self.assertRaises(SystemExit) as ctx:
+                self.go(argv)
+            self.assertIn("non-negative number", str(ctx.exception))
+            self.assertFalse(os.path.exists(calls))
+            self.assertFalse(os.path.exists(self.path(f"bad{i}")))
+
     def test_every_retry_attempt_counts_toward_the_spend_ceiling(self):
         adapter = self.path("rl2.py")
         write(adapter, 'class RateLimitError(Exception):\n    status_code = 429\n'
