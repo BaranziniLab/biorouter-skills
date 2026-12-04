@@ -1,5 +1,7 @@
 # PCR Primer Design - Usage Guide
 
+If the target is a regulated pathogen or toxin, stop and load `biosecurity-dual-use-screening` first.
+
 ## Overview
 
 This skill designs and ranks PCR primer pairs for a target template with primer3-py. The central idea it enforces: primer3 is a LOCAL optimizer over the single template it is handed, so its top-ranked pair is the lowest-penalty candidate under the supplied bounds, not a guarantee that the primers amplify the target uniquely in the genome. It covers the seq_args/global_args constraint model, why Tm is a salt/concentration-dependent nearest-neighbor prediction rather than a fixed sequence property, 3'-end and GC-clamp mechanism, 5'-tail handling, masking SNPs under primer 3' ends, and diagnosing runs that return no pairs. Use it for standard PCR, cloning, genotyping, and sequencing primers; route genome-wide specificity to primer-specificity, dimer/hairpin checks to primer-validation, and qPCR assays to qpcr-primers.

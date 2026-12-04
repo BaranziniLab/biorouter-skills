@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: primer3-py
 user-invocable: false
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -24,6 +24,8 @@ If code throws ImportError, AttributeError, or TypeError, introspect the install
 package and adapt the example to match the actual API rather than retrying.
 
 # qPCR Primer and Probe Design -- Building a Quantitative Measurement Device
+
+If the target is a regulated pathogen or toxin, stop and load `biosecurity-dual-use-screening` first.
 
 **"Design qPCR primers (and a probe) for this target"** -> Co-design a short, single-product, Tm-matched amplicon with an optional internal probe whose constraints are coupled to the primers -- because the assay's job is not to amplify but to MEASURE, and every qPCR-specific rule protects the efficiency the quantification math assumes.
 - Python: `primer3.design_primers(seq_args, global_args)` with `PRIMER_PICK_INTERNAL_OLIGO=1` and `PRIMER_INTERNAL_*` for the probe.

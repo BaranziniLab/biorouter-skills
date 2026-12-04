@@ -12,7 +12,7 @@ The sources below, kept largely as published and packaged for Biorouter. Their l
 |---|---|---|---|---|---|---|
 | [bioSkills](https://github.com/GPTomics/bioSkills): `GPTomics/bioSkills`, `primer-design` | commit `d91ed3d56301`, taken 2026-11-22 | MIT; Copyright (c) 2026 GPTomics | GPTomics; people: Domen Jemec | code, text: primer-design at d91ed3d, as this item's README.md, primer-basics/SKILL.md, primer-basics/examples/primer_design.py and 10 more files | `README.md`, `primer-basics/SKILL.md`, `primer-basics/examples/primer_design.py`, `primer-basics/usage-guide.md`, `primer-specificity/SKILL.md`, `primer-specificity/examples/three_prime_anchor.py`, `primer-specificity/usage-guide.md`, `primer-validation/SKILL.md`, `primer-validation/examples/validate_primers.py`, `primer-validation/usage-guide.md`, `qpcr-primers/SKILL.md`, `qpcr-primers/examples/qpcr_design.py`, `qpcr-primers/usage-guide.md` |  |
 
-Changes for Biorouter: Packaging only: front matter rewritten for Biorouter. Version 1.2.0 adds the multiplex-amplicon-panels and overlap-assembly-design components written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files.
+Changes for Biorouter: Packaging only: front matter rewritten for Biorouter. Version 1.2.0 adds the multiplex-amplicon-panels and overlap-assembly-design components written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files. Version 1.2.2 adds the biosecurity screening pointer to primer-basics and qpcr-primers.
 
 Maintained in this repository: the copy is not resynced from its source.
 

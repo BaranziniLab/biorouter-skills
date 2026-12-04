@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: primer3-py
 user-invocable: false
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."
@@ -24,6 +24,8 @@ If code throws ImportError, AttributeError, or TypeError, introspect the install
 package and adapt the example to match the actual API rather than retrying.
 
 # PCR Primer Design -- Ranked Pairs Under Local Thermodynamic Constraints
+
+If the target is a regulated pathogen or toxin, stop and load `biosecurity-dual-use-screening` first.
 
 **"Design primers to amplify this region"** -> Search candidate primer pairs that satisfy Tm/GC/size/complementarity constraints on the supplied template and rank them by a weighted penalty -- because primer3 sees only that one template, so its top pair certifies LOCAL good behavior, not that the primers bind the target uniquely in the genome.
 - Python: `primer3.design_primers(seq_args, global_args)` returns a flat dict of ranked pairs with per-primer Tm/GC and a pair penalty.

@@ -6,13 +6,15 @@ tool_type: python
 primary_tool: feasibility_gates.py
 user-invocable: false
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   origin: "adapted"
   credit: "Adapted from GenoMAS by Haoyang Liu, Yijiang Li, Haohan Wang (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Feasibility Gates
+
+Research use only.
 
 **"Is this cohort good enough to analyze for this trait?"** -> Run the gates in order, stop at the first hard failure, keep a record of why, and carry only the cohorts that pass into the test.
 

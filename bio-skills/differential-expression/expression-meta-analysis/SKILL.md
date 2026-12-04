@@ -6,13 +6,15 @@ tool_type: python
 primary_tool: meta_combine.py
 user-invocable: false
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   origin: "adapted"
   credit: "Adapted from GenoMAS by Haoyang Liu, Yijiang Li, Haohan Wang (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
 ---
 
 # Expression Meta-analysis
+
+Research use only.
 
 **"Do these cohorts agree about this gene?"** -> Test each cohort alone, line up the effects, pool them with their standard errors, and report heterogeneity and sign agreement beside the pooled value.
 

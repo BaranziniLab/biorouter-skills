@@ -28861,7 +28861,7 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/differential-expression",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "aliases": [],
       "job": "biomed.differential-expression",
@@ -28917,6 +28917,7 @@
         }
       ],
       "source": {
+        "format": 2,
         "origin": "adapted",
         "upstreams": [
           {
@@ -29118,7 +29119,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "At 1.1.0, pydeseq2/SKILL.md and pydeseq2/usage-guide.md were written for Biorouter. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: pydeseq2 is rewritten in Biorouter words from K-Dense-AI/scientific-agent-skills skills/pydeseq2 at c21d13b3 (MIT; its notice is added), resolves the likelihood-ratio-test statement (PyDESeq2 0.5.4 provides Wald tests only), and adds examples/pydeseq2_minimal.py, run on invented counts; de-results defers the FDR method choice to experimental-design/multiple-testing, de-visualization defers the volcano to data-visualization/volcano-and-ma-plots, and timeseries-de defers clustering to temporal-genomics/temporal-clustering; moved in: rnaseq-to-de (from workflows, now differential-expression-pipeline). Version 1.3.0 adds processed-matrix-limma and expression-meta-analysis, written for Biorouter (the cohort flow is framed after the GenoMAS preprocessing and statistician action units, Liu-Hy/GenoMAS at 2d934e12, MIT; its notice is added), each with a script, and two rows in README.md.",
+        "changes": "At 1.1.0, pydeseq2/SKILL.md and pydeseq2/usage-guide.md were written for Biorouter. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: pydeseq2 is rewritten in Biorouter words from K-Dense-AI/scientific-agent-skills skills/pydeseq2 at c21d13b3 (MIT; its notice is added), resolves the likelihood-ratio-test statement (PyDESeq2 0.5.4 provides Wald tests only), and adds examples/pydeseq2_minimal.py, run on invented counts; de-results defers the FDR method choice to experimental-design/multiple-testing, de-visualization defers the volcano to data-visualization/volcano-and-ma-plots, and timeseries-de defers clustering to temporal-genomics/temporal-clustering; moved in: rnaseq-to-de (from workflows, now differential-expression-pipeline). Version 1.3.0 adds processed-matrix-limma and expression-meta-analysis, written for Biorouter (the cohort flow is framed after the GenoMAS preprocessing and statistician action units, Liu-Hy/GenoMAS at 2d934e12, MIT; its notice is added), each with a script, and two rows in README.md. Version 1.3.1 adds a research-only scope line to expression-meta-analysis.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -29126,7 +29127,7 @@
       "release": {
         "tag": "skill-differential-expression",
         "asset": "differential-expression.zip",
-        "sha256": "14839e3e050adf506c721eb868efd57c8d95c28dd63cf1a2cdbf33fada302bdb"
+        "sha256": null
       },
       "components": {
         "batch-correction": {
@@ -29401,6 +29402,11 @@
           "version": "1.3.0",
           "date": "2026-12-02",
           "note": "adds processed-matrix-limma (limma for one processed log-scale cohort) and expression-meta-analysis (per-cohort pooling with heterogeneity and sign agreement), each with a script run on invented data"
+        },
+        {
+          "version": "1.3.1",
+          "date": "2026-12-03",
+          "note": "Adds a research-only scope line to expression-meta-analysis."
         }
       ],
       "contributors": [
@@ -30792,7 +30798,7 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/expression-matrix",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "aliases": [],
       "job": "biomed.expression-matrix",
@@ -30833,6 +30839,7 @@
         }
       ],
       "source": {
+        "format": 2,
         "origin": "adapted",
         "upstreams": [
           {
@@ -31028,7 +31035,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.2.0: counts-ingest takes in the rna-quantification tximport-workflow (references/tximport-workflow.md, examples/create_tx2gene.R and tximport_deseq2.R) and normalization takes in count-matrix-qc (references/count-matrix-qc.md, examples/qc_analysis.py and qc_report.R); both folded files are kept as written, and a scope paragraph in each SKILL.md is written for Biorouter. It also adds the immune-deconvolution component, written for Biorouter, and a row for it in README.md. Version 1.3.0 adds characteristics-to-covariates, probe-collapse and feasibility-gates, each written for Biorouter in new wording from the GenoMAS preprocessing method (Liu-Hy/GenoMAS at 2d934e12, MIT; its notice is added) with its own script, and three rows in README.md. Where the source default is unsafe the text says so and gives a safer rule.",
+        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.2.0: counts-ingest takes in the rna-quantification tximport-workflow (references/tximport-workflow.md, examples/create_tx2gene.R and tximport_deseq2.R) and normalization takes in count-matrix-qc (references/count-matrix-qc.md, examples/qc_analysis.py and qc_report.R); both folded files are kept as written, and a scope paragraph in each SKILL.md is written for Biorouter. It also adds the immune-deconvolution component, written for Biorouter, and a row for it in README.md. Version 1.3.0 adds characteristics-to-covariates, probe-collapse and feasibility-gates, each written for Biorouter in new wording from the GenoMAS preprocessing method (Liu-Hy/GenoMAS at 2d934e12, MIT; its notice is added) with its own script, and three rows in README.md. Where the source default is unsafe the text says so and gives a safer rule. Version 1.3.1 adds a research-only scope line to feasibility-gates. Aligns the licence metadata of five bioSkills components with their MIT catalog records.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -31036,7 +31043,7 @@
       "release": {
         "tag": "skill-expression-matrix",
         "asset": "expression-matrix.zip",
-        "sha256": "8c8289abbfa0c1d0d0cb605b9a4fdee8122f610866a1463654d9f64c8a2da233"
+        "sha256": null
       },
       "components": {
         "counts-ingest": {
@@ -31258,6 +31265,11 @@
           "version": "1.3.0",
           "date": "2026-12-02",
           "note": "adds characteristics-to-covariates, probe-collapse and feasibility-gates for public expression series, each with a script run on invented data"
+        },
+        {
+          "version": "1.3.1",
+          "date": "2026-12-03",
+          "note": "Adds a research-only scope line to feasibility-gates. Aligns the licence metadata of five bioSkills components with their MIT catalog records."
         }
       ],
       "contributors": [
@@ -38407,7 +38419,7 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/primer-design",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "status": "active",
       "aliases": [],
       "job": "biomed.primer-design",
@@ -38438,6 +38450,7 @@
         }
       ],
       "source": {
+        "format": 2,
         "origin": "third-party",
         "upstreams": [
           {
@@ -38494,7 +38507,7 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.2.0 adds the multiplex-amplicon-panels and overlap-assembly-design components written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files.",
+        "changes": "Packaging only: front matter rewritten for Biorouter. Version 1.2.0 adds the multiplex-amplicon-panels and overlap-assembly-design components written for Biorouter, a README table row and example prompt, and raises metadata.version in the other SKILL.md files. Version 1.2.2 adds the biosecurity screening pointer to primer-basics and qpcr-primers.",
         "maintained_here": true
       },
       "licence": "Apache-2.0 AND MIT",
@@ -38502,7 +38515,7 @@
       "release": {
         "tag": "skill-primer-design",
         "asset": "primer-design.zip",
-        "sha256": "794786923dec5e50dbcea36933cb3d19714a00b335e1eb698c2acde36b2112d8"
+        "sha256": null
       },
       "components": {
         "primer-basics": {
@@ -38628,6 +38641,11 @@
           "version": "1.2.1",
           "date": "2026-12-02",
           "note": "Adds PROVENANCE.md and the credit lines in every SKILL.md; the license line of the four bioSkills components now says MIT."
+        },
+        {
+          "version": "1.2.2",
+          "date": "2026-12-03",
+          "note": "Adds the biosecurity screening pointer to primer-basics and qpcr-primers."
         }
       ],
       "contributors": [
