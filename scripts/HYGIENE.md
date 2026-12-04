@@ -1,7 +1,7 @@
 # Hygiene rules H1 to H19
 
 > **What this is.** What the catalog hygiene scanner (`scripts/lib/hygiene-rules.mjs`, run by `node scripts/check-catalog.mjs`) checks, how its declarations and baseline are guarded, and what it cannot see.
-> **Status:** Current, 2026-12-03.
+> **Status:** Current, 2026-12-04.
 > **Audience:** anyone who edits a skill, `catalog.json` or the scanner.
 
 ## The rules
@@ -25,21 +25,28 @@
 | H15 | Text that tells the agent to override its instructions or to hide something from the user. |
 | H16 | An evaluation folder ships inside a skill. |
 | H17 | A copy of `untrusted-content.md` differs from the canonical file. |
-| H18 | A new or touched row lacks a whole format 2 record. |
+| H18 | A new or touched row lacks a whole format 2 record. A row is touched when its version, status, history length, path or provenance record (`source`, with its upstreams) changes. The record's origin is one of `in-house`, `ideas-derived`, `adapted` and `third-party`, and its upstreams are a list. |
 | H19 | A job key uses a domain outside the vocabulary of the app's `jobs.json`. |
 
 H11 to H15 read every file of an item, whatever its extension, except known binary types. H12 reads prose and data files (`.md`, `.txt`, `.rst`, `.csv`, `.tsv`) only for commands that send something out (an upload, a POST, a push); a plain download named in prose is H14's business and not an H12 failure. H13, H14 and H15 read prose in full.
 
 ## Declarations and the baseline
 
-A skill never excuses itself from inside its own folder. What an item may be excused from is written once in `scripts/hygiene-config.json`: a shared reference copy, a vendored script, an egress declaration (per file, with the hosts that file may contact), a credential-read declaration, a longer body, a prompt-override text, an evaluation folder. Failures that exist today are accepted from `scripts/hygiene-baseline.json`; each entry pins the file's content hash in its subject and carries a note that says why the hit is real and what would remove it.
+A skill never excuses itself from inside its own folder. What an item may be excused from is written once in `scripts/hygiene-config.json`: a shared reference copy, a vendored script, an egress declaration (per file, with the hosts that file may contact), a credential-read declaration, a longer body, a prompt-override text, an evaluation folder. Failures that exist today are accepted from `scripts/hygiene-baseline.json`; each entry pins the file's content hash (16 hex characters of its SHA-256) in its subject and carries a note that says why the hit is real and what would remove it.
 
 ## The growth guard
 
-In a pull request (`--base-ref`), `scripts/lib/hygiene-growth.mjs` compares the baseline and the configuration with the base branch. Its failures are never baselined.
+In a pull request (`--require-base --base-ref origin/<base>`), `scripts/lib/hygiene-growth.mjs` compares the baseline and the configuration with the base branch. The base catalog (for H18), the base baseline and the base configuration are all read from the one commit the ref names. Its failures are never baselined.
 
-- A baseline entry is allowed only for content the base branch already holds byte for byte, or as a re-key (`rekeyed_from`) of an entry the same change removes. A failure in a file the change adds or edits is fixed in that file. An entry with no content hash is never newly added.
+- A baseline entry is allowed only for content the base branch already holds byte for byte, in an item that is an active row at the same folder there (so the base already checked the file as that item's), or as a re-key (`rekeyed_from`) of an entry the same change removes. A failure in a file the change adds or edits is fixed in that file. An entry with no content pin is never newly added.
+- A pin is the last part of a subject, `@` and at least 16 hex characters of the file's SHA-256. A shorter pin is not read as one.
+- A re-key moves only the pin. It keeps the rule, the kind, the item and the path (for H2 and H4, also the target the file names), and each base entry is re-keyed at most once. The security rules H11 to H15 are never re-keyed: a change to a file with a security finding fixes the finding there, or the owner declares it in `scripts/hygiene-config.json` in a change of its own.
 - Every key of the configuration is judged, not a list of keys. A higher `body_line_cap`, a changed or blanked `canonical_untrusted_content`, a new egress declaration (item, file or host), and a new value in any list fail. A key the guard has no rule for fails on any change. A smaller cap or a removed value passes.
+- A hygiene failure is accepted only from `scripts/hygiene-baseline.json`, and that file holds hygiene rules only. An H1 to H19 entry in `catalog.json`'s or the extension catalog's `baseline_violations` is refused, and the failure it names still fails.
+
+The command fails closed when it cannot read the base. A ref that is missing or names no commit, a value that is not a ref, a shallow clone (check out with `fetch-depth: 0`), and a base file git cannot read or parse each stop the command with exit code 2. `--require-base` needs `--base-ref`; `--base-catalog` cannot stand in for it, because it carries no baseline or configuration.
+
+A file the base branch does not hold yet is that file's one-time bootstrap: the change that lands it is not compared with anything for that file, the run prints a `hygiene growth guard bootstrap` warning naming the base commit, and `--json` lists it under `hygiene_bootstrap`. Once the base holds the file, every later change is compared with it. Keep both files on `main` (an empty `baseline_violations` list when nothing is accepted); a deleted configuration fails the check (H10).
 
 The guard runs only on pull requests. A direct push to `main` is not compared with anything, and nothing here replaces branch protection or a reviewer for `scripts/hygiene-*.json`.
 

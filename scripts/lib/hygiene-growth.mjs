@@ -3,9 +3,15 @@
 //
 // A baseline entry accepts one failure that exists today. A pull request may
 // not add one for a new failure: an entry is allowed only when it pins content
-// that is already on the base branch, byte for byte (its sha8 matches the base
-// file), or when it re-keys an entry the base branch already had (rekeyed_from)
-// and removes that entry in the same change. A failure in a file the change
+// that is already on the base branch, byte for byte, in an item the base
+// already checked (its pin, at least 16 hex characters of the file's SHA-256,
+// matches the base file of an active base row at the same folder), or when it re-keys
+// an entry the base branch already had (rekeyed_from) and removes that entry in
+// the same change. A re-key moves only the content pin: the rule, the kind, the
+// item and the path stay the same, and each base entry is re-keyed at most once.
+// The security rules H11 to H15 are never re-keyed: a change to a file with a
+// security finding fixes the finding in that file, or the owner declares it in
+// hygiene-config.json in a change of its own. A failure in a file the change
 // adds or edits is fixed in that file, never baselined. An unpinned entry (no
 // file and content hash) is never newly added.
 //
@@ -67,55 +73,122 @@ export function configLoosening(headConfig, baseConfig) {
   return out;
 }
 
-/** A subject such as egress:item:rel@sha8 or path:item:file:target@sha8: { rel, sha } (rel is the first path segment). */
-export function parseSubject(subject) {
-  const m = /^([a-z-]+):([^:]+):(.+?)(?:@([0-9a-f]{8}))?$/.exec(String(subject));
+/** The rules whose entries are never re-keyed (hidden Unicode, egress, credential reads, pipes into a shell, prompt-override text). */
+export const SECURITY_RULES = Object.freeze(['H11', 'H12', 'H13', 'H14', 'H15']);
+/** The fewest hex characters of a SHA-256 a baseline pin may carry. */
+export const MIN_PIN_HEX = 16;
+/** The pin length the baseline used before that floor (2026-12-01 to 2026-12-04); read only on the base side of a re-key. */
+const LEGACY_PIN_HEX = 8;
+
+/**
+ * A subject such as egress:item:rel@pin or path:item:file:target@pin:
+ * { kind, id, rest, rel, sha }. rest is everything between the item and the pin
+ * (the file, and for H2 and H4 the target it names); rel is its first segment,
+ * the file. A pin shorter than 16 hex characters is not read as a pin, so the
+ * entry counts as unpinned (minPin lowers that floor for the base side of a
+ * re-key only).
+ */
+export function parseSubject(subject, { minPin = MIN_PIN_HEX } = {}) {
+  const m = new RegExp(String.raw`^([a-z0-9-]+):([^:]+):(.+?)(?:@([0-9a-f]{${minPin},64}))?$`).exec(String(subject));
   if (!m) return null;
-  return { kind: m[1], id: m[2], rel: m[3].split(':')[0], sha: m[4] ?? null };
+  return { kind: m[1], id: m[2], rest: m[3], rel: m[3].split(':')[0], sha: m[4] ?? null };
+}
+
+/**
+ * Why a head entry's rekeyed_from does not let it in (null when it does). The
+ * re-key must name a base entry of the same rule that this change removes and
+ * that no other head entry re-keys, keep the kind, the item and the path (the
+ * whole subject but its pin), and carry a pin of its own. H11 to H15 are refused.
+ */
+function rekeyRefusal(e, { baseBaseline, headKeys, claimed }) {
+  if (SECURITY_RULES.includes(e.rule)) return `${e.rule} is a security rule (H11 to H15), whose entries are never re-keyed; fix the finding in the file, or the owner declares it in hygiene-config.json in a change of its own`;
+  const was = baseBaseline.find((b) => key(b) === `${e.rule}\u0000${e.rekeyed_from}`);
+  if (!was) return `no ${e.rule} entry on the base branch has the subject ${e.rekeyed_from}`;
+  if (headKeys.has(key(was))) return `the entry it replaces (${was.subject}) is still in the baseline`;
+  if (claimed.has(key(was))) return `another entry already re-keys ${was.subject}`;
+  const now = parseSubject(e.subject);
+  // The base entry was accepted on the base branch and may carry a pin from
+  // before the 16-character floor; its pin is set aside, never trusted.
+  const then = parseSubject(was.subject, { minPin: LEGACY_PIN_HEX });
+  if (!now?.sha) return `${e.subject} carries no content pin of at least ${MIN_PIN_HEX} hex characters`;
+  if (!then || then.kind !== now.kind || then.id !== now.id || then.rest !== now.rest)
+    return `a re-key keeps the kind, the item and the path (${then ? `${then.kind}:${then.id}:${then.rest}` : was.subject}) and moves only the content pin`;
+  return null;
 }
 
 /**
  * The failures a change adds to the hygiene baseline and the declarations.
- * `baseBaseline` and `baseConfig` are null when the base branch has no such file
- * (the first change that lands one is reviewed as a whole, and nothing can be
- * compared with it). `shaOf(path)` returns the sha8 of a path on the base branch,
- * or null when it is absent there. `rowPath(id)` gives an item's folder.
+ * `baseBaseline` and `baseConfig` are the base branch's. A half is skipped only
+ * when `bootstrap.baseline` or `bootstrap.config` says the base does not hold
+ * that file yet (its one-time bootstrap, which the caller reports); a null base
+ * half without that flag is compared as empty, so every head entry or
+ * declaration counts as new. `shaOf(path)` returns the full SHA-256 hex of a
+ * path on the base branch, or null when it is absent there. `rowPath(id)` gives
+ * an item's folder in the change, and `baseRowPath(id)` its folder on the base
+ * branch when it is an active row there (null otherwise): content the base
+ * holds counts only when the base already checked it, under the same item at
+ * the same folder, so a row that is new, reactivated or moved onto another
+ * item's folder cannot pin files the base never judged as its own.
  */
-export function hygieneGrowthFailures({ headBaseline = [], baseBaseline = null, headConfig = {}, baseConfig = null, shaOf = () => null, rowPath = () => null }) {
+export function hygieneGrowthFailures({ headBaseline = [], baseBaseline = null, headConfig = {}, baseConfig = null, bootstrap = {}, shaOf = () => null, rowPath = () => null, baseRowPath = () => null }) {
   const out = [];
-  if (baseBaseline) {
-    const baseKeys = new Set(baseBaseline.map(key));
-    const headKeys = new Set(headBaseline.map(key));
-    for (const e of headBaseline) {
-      if (baseKeys.has(key(e))) continue;
-      const rekey = typeof e.rekeyed_from === 'string' ? baseBaseline.find((b) => `${b.rule}\u0000${b.subject}` === `${e.rule}\u0000${e.rekeyed_from}`) : null;
-      if (rekey && !headKeys.has(key(rekey))) continue;
-      const p = parseSubject(e.subject);
-      const folder = p ? rowPath(p.id) : null;
-      if (p?.sha && folder && shaOf(`${folder}/${p.rel}`) === p.sha) continue;
-      out.push(fail(`baseline-added:${e.rule}:${e.subject}`, `${e.rule} ${e.subject} is a new failure in this change; a baseline entry may pin only content the base branch already holds (${p?.sha ? 'this file changed or is new' : 'the entry carries no file and content hash'}). Fix the item instead.`));
-    }
-  }
-  if (baseConfig) {
-    const headEgress = list(headConfig.egress_declared);
-    const baseEgress = new Map(list(baseConfig.egress_declared).map((d) => [d?.id, d]));
-    for (const d of headEgress) {
-      const was = baseEgress.get(d?.id);
-      if (!was) {
-        out.push(fail(`declared-added:egress_declared:${d?.id}`, `egress_declared gains ${d?.id}; a new egress declaration is an owner decision, made in a change of its own`));
+  if (bootstrap.baseline !== true) out.push(...baselineGrowth({ headBaseline, baseBaseline, shaOf, rowPath, baseRowPath }));
+  if (bootstrap.config !== true) out.push(...configGrowth(headConfig, baseConfig));
+  return out;
+}
+
+function baselineGrowth({ headBaseline, baseBaseline, shaOf, rowPath, baseRowPath }) {
+  const out = [];
+  const baseEntries = list(baseBaseline);
+  const baseKeys = new Set(baseEntries.map(key));
+  const headKeys = new Set(list(headBaseline).map(key));
+  const claimed = new Set();
+  for (const e of list(headBaseline)) {
+    if (baseKeys.has(key(e))) continue;
+    let refused = '';
+    if (typeof e.rekeyed_from === 'string') {
+      const why = rekeyRefusal(e, { baseBaseline: baseEntries, headKeys, claimed });
+      if (!why) {
+        claimed.add(`${e.rule}\u0000${e.rekeyed_from}`);
         continue;
       }
-      const wasFiles = was.files ?? {};
-      for (const [rel, hosts] of Object.entries(d?.files ?? {})) {
-        if (!(rel in wasFiles)) out.push(fail(`declared-added:egress_declared:${d.id}:${rel}`, `egress_declared for ${d.id} gains the file ${rel}`));
-        else {
-          const had = new Set(wasFiles[rel]);
-          const gained = list(hosts).filter((h) => !had.has(h));
-          if (gained.length) out.push(fail(`declared-added:egress_declared:${d.id}:${rel}`, `egress_declared for ${d.id} gains the host ${gained.join(', ')} for ${rel}`));
-        }
+      refused = ` Its rekeyed_from is refused: ${why}.`;
+    }
+    const p = parseSubject(e.subject);
+    const folder = p ? rowPath(p.id) : null;
+    const checked = Boolean(folder) && baseRowPath(p.id) === folder;
+    const held = p?.sha && checked ? shaOf(`${folder}/${p.rel}`) : null;
+    if (typeof held === 'string' && held.startsWith(p.sha)) continue;
+    const why = !p?.sha ? `the entry carries no file and content pin of at least ${MIN_PIN_HEX} hex characters`
+      : !checked ? `${p.id} is not an active row at ${folder ?? 'its folder'} on the base branch, so the base never checked this file as its own`
+      : 'this file changed or is new';
+    out.push(fail(`baseline-added:${e.rule}:${e.subject}`, `${e.rule} ${e.subject} is a new failure in this change; a baseline entry may pin only content the base branch already holds (${why}). Fix the item instead.${refused}`));
+  }
+  return out;
+}
+
+function configGrowth(headConfig, baseConfig) {
+  const out = [];
+  const base = baseConfig ?? {};
+  const head = headConfig ?? {};
+  const headEgress = list(head.egress_declared);
+  const baseEgress = new Map(list(base.egress_declared).map((d) => [d?.id, d]));
+  for (const d of headEgress) {
+    const was = baseEgress.get(d?.id);
+    if (!was) {
+      out.push(fail(`declared-added:egress_declared:${d?.id}`, `egress_declared gains ${d?.id}; a new egress declaration is an owner decision, made in a change of its own`));
+      continue;
+    }
+    const wasFiles = was.files ?? {};
+    for (const [rel, hosts] of Object.entries(d?.files ?? {})) {
+      if (!(rel in wasFiles)) out.push(fail(`declared-added:egress_declared:${d.id}:${rel}`, `egress_declared for ${d.id} gains the file ${rel}`));
+      else {
+        const had = new Set(wasFiles[rel]);
+        const gained = list(hosts).filter((h) => !had.has(h));
+        if (gained.length) out.push(fail(`declared-added:egress_declared:${d.id}:${rel}`, `egress_declared for ${d.id} gains the host ${gained.join(', ')} for ${rel}`));
       }
     }
-    out.push(...configLoosening(headConfig, baseConfig));
   }
+  out.push(...configLoosening(head, base));
   return out;
 }

@@ -57,9 +57,12 @@ jobs:
           curl -fsSL "$catalog_url/jobs.json" -o "$RUNNER_TEMP/jobs.json"
           curl -fsSL "$catalog_url/extensions.json" -o "$RUNNER_TEMP/extensions.json"
           node scripts/check-catalog.mjs --jobs "$RUNNER_TEMP/jobs.json" --extensions "$RUNNER_TEMP/extensions.json"
-      - name: A new or touched row carries a whole format 2 record (H18)
+      - name: A new or touched row carries a whole format 2 record (H18), and the hygiene baseline and config do not grow
         if: github.event_name == 'pull_request'
-        run: node scripts/check-catalog.mjs --require-base --base-ref origin/${{ github.base_ref }}
+        env:
+          # Passed through the environment, never written into the command.
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/check-catalog.mjs --require-base --base-ref "origin/$BASE_REF"
       - name: README and NOTICE are generated from the catalog
         run: node scripts/render-readme.mjs --check
       - name: Merged and retired folders hold their stubs

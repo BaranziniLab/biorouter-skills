@@ -20,7 +20,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { jaccard, normalizeName, tokenSet } from './catalog-rules.mjs';
+import { ORIGINS, jaccard, normalizeName, tokenSet } from './catalog-rules.mjs';
 import { listTree } from './repo.mjs';
 
 export const HYGIENE_CONFIG_FILE = 'scripts/hygiene-config.json';
@@ -49,6 +49,13 @@ const SCRIPT_EXT = new Set(['.py', '.r', '.sh', '.bash', '.zsh', '.js', '.mjs', 
 const fail = (rule, subject, message, refs = []) => ({ rule, subject, message, refs });
 const list = (x) => (Array.isArray(x) ? x : []);
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+/**
+ * How many hex characters of a file's SHA-256 a subject pins (@<pin>). Sixteen
+ * (64 bits) is the floor: a baseline entry accepts one failure in one exact
+ * content, and a short pin would let other content be found that carries it.
+ */
+export const PIN_HEX = 16;
+const pin = (buf) => sha(buf).slice(0, PIN_HEX);
 const isActive = (row) => row.status === 'active';
 
 export function readHygieneConfig(root) {
@@ -104,7 +111,7 @@ export function scanFilesOf(root, row) {
       const st = fs.statSync(f.abs);
       if (st.size > MAX_SCAN_BYTES) { out.push({ ...entry, unscannable: `larger than ${MAX_SCAN_BYTES >> 20} MiB` }); continue; }
       const buf = fs.readFileSync(f.abs);
-      entry.sha = sha(buf).slice(0, 8);
+      entry.sha = pin(buf);
       if (buf.length >= 2 && ((buf[0] === 0xff && buf[1] === 0xfe) || (buf[0] === 0xfe && buf[1] === 0xff))) {
         const le = buf[0] === 0xff;
         const body = Buffer.from(buf.subarray(2));
@@ -136,7 +143,7 @@ export function textFilesOf(root, row) {
     if (st.size > MAX_TEXT_BYTES) continue;
     const buf = fs.readFileSync(f.abs);
     if (buf.includes(0)) continue;
-    out.push({ rel: f.rel, abs: f.abs, ext, text: buf.toString('utf8'), sha: sha(buf).slice(0, 8) });
+    out.push({ rel: f.rel, abs: f.abs, ext, text: buf.toString('utf8'), sha: pin(buf) });
   }
   return out;
 }
@@ -808,7 +815,7 @@ export function ruleH16(root, rows, config) {
     const { dirs, files } = listTree(abs);
     const evalDirs = dirs.filter((d) => /^(?:.*\/)?(?:evals?|eval-workspace|benchmarks?)$/i.test(d));
     const evalFiles = files.filter((f) => /(?:^|\/)evals?\.json$/i.test(f.rel));
-    const fp = (d) => sha(Buffer.from(files.filter((f) => f.rel === d || f.rel.startsWith(`${d}/`)).map((f) => `${f.rel}:${sha(fs.readFileSync(f.abs))}`).join('\n'))).slice(0, 8);
+    const fp = (d) => sha(Buffer.from(files.filter((f) => f.rel === d || f.rel.startsWith(`${d}/`)).map((f) => `${f.rel}:${sha(fs.readFileSync(f.abs))}`).join('\n'))).slice(0, PIN_HEX);
     for (const d of [...evalDirs, ...evalFiles.map((f) => f.rel)]) {
       if (allow.has(r.id) || allow.has(`${r.id}:${d}`)) continue;
       out.push(fail('H16', `eval:${r.id}:${d}@${fp(d)}`, `${r.id}: ${d} is an evaluation folder or file; evals stay out of a shipped skill (or list the item on eval_folder_allow)`, [`skill:${r.id}`]));
@@ -848,14 +855,36 @@ export function ruleH17(root, rows, config) {
 // ---------------------------------------------------------------------------
 // H18, a new or touched row is in format 2.
 
-/** The row key a touch is judged on: its version, its status and its history length. */
-const touchKey = (r) => `${r.version}|${r.status}|${list(r.history).length}`;
+/** JSON with every object's keys sorted, so a reordering alone is not read as a change. */
+function canonicalJson(v) {
+  if (Array.isArray(v)) return `[${v.map(canonicalJson).join(',')}]`;
+  if (v && typeof v === 'object') return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonicalJson(v[k])}`).join(',')}}`;
+  return JSON.stringify(v ?? null);
+}
+
+/**
+ * The row key a touch is judged on: its version, status and history length,
+ * its folder (path), and its whole provenance record (source, which holds the
+ * upstreams; a top-level upstreams list is read too). Changing where a row's
+ * files are or where they came from touches the row even without a version bump.
+ */
+const touchKey = (r) => canonicalJson({
+  version: r.version ?? null,
+  status: r.status ?? null,
+  history: list(r.history).length,
+  path: r.path ?? null,
+  source: r.source ?? null,
+  upstreams: r.upstreams ?? null,
+});
 
 /**
  * baseCatalog: the catalog at the base the change is judged against (a branch
- * point or main). A row that is new, or whose version, status or history moved,
- * is "touched" and must carry a whole format 2 record: its own source.format is 2 with its
- * origin, upstreams and changes (the catalog's top-level format does not count), and no provenance baseline entry
+ * point or main). A row that is new, or whose version, status, history length,
+ * path or provenance record (source and its upstreams) moved, is "touched" and
+ * must carry a whole format 2 record: its own source.format is 2, its origin is
+ * one of the four origins (in-house, ideas-derived, adapted, third-party), its
+ * upstreams are a list, and it carries changes (the catalog's top-level format
+ * does not count); and no provenance baseline entry
  * defers any of its folder files (PROVENANCE.md, notice, licence lines),
  * because a touched item ships its generated files with the change.
  * provenanceEntries: provenance-baseline.json's baseline_violations.
@@ -876,8 +905,12 @@ export function ruleH18(baseCatalog, catalog, provenanceEntries = []) {
     const src = r.source;
     if (src?.format !== 2) out.push(fail('H18', `format2:${r.id}`, `${r.id}: a ${kind} row must be in provenance format 2 (set source.format to 2 and fill the format 2 record)`, [`skill:${r.id}`]));
     else {
-      const missing = ['origin', 'upstreams', 'changes'].filter((k) => !(k in src) || src[k] == null || (k === 'origin' && typeof src[k] !== 'string'));
+      const missing = ['origin', 'upstreams', 'changes'].filter((k) => !(k in src) || src[k] == null);
       if (missing.length) out.push(fail('H18', `format2-fields:${r.id}`, `${r.id}: the format 2 record of a ${kind} row lacks ${missing.join(', ')}`, [`skill:${r.id}`]));
+      else {
+        if (!ORIGINS.includes(src.origin)) out.push(fail('H18', `format2-origin:${r.id}`, `${r.id}: the format 2 record of a ${kind} row has origin ${JSON.stringify(src.origin)}, which is not one of ${ORIGINS.join(', ')}`, [`skill:${r.id}`]));
+        if (!Array.isArray(src.upstreams)) out.push(fail('H18', `format2-upstreams:${r.id}`, `${r.id}: the format 2 record of a ${kind} row must list its upstreams (an array, empty when there are none)`, [`skill:${r.id}`]));
+      }
     }
     for (const e of deferred(r.id))
       out.push(fail('H18', `deferred:${r.id}:${e.rule}:${e.subject}`, `${r.id}: a ${kind} row cannot keep a provenance baseline entry (${e.rule} ${e.subject}); generate its folder files with the change and remove the entry`, [`skill:${r.id}`]));
