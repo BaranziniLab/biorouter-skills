@@ -7,8 +7,9 @@ Biorouter's own code, text and changes are licensed under Apache-2.0 (the LICENS
 file of BaranziniLab/biorouter-skills). The skill's `license` line is the SPDX
 expression of everything in this folder.
 
-The tests, the PDF check and this skill's SKILL.md were written for this skill and
-take no code or text from the sources below.
+The tests, the PDF check, this skill's SKILL.md, the member limits, the zip member
+reader and the risk inventory were written for this skill by the Baranzini Lab
+(Wanjun Gu, UCSF) and take no code or text from the sources below.
 
 ------------------------------------------------------------------------------
 anthropics/skills
@@ -19,13 +20,15 @@ Authors of the adapted files: Peter Lai, Keith Lazuka
 Changes: The package, Word and PowerPoint checks of the validators and the cached
 error scan of recalc.py were rewritten for the Python standard library: they read
 the package in memory instead of an unpacked folder, use no lxml, schema files or
-LibreOffice, refuse any XML part that declares a document type, report instead of
-failing a build and never repair the file. The redline comparison of redlining.py
-was rewritten the same way, reads both files read-only and adds the field,
-hyperlink, hidden text, settings, comment, property and author checks. Biorouter
-added the member limits, the risk inventory (macros, ActiveX, objects, external
-targets, Word fields, Excel functions that call out, hidden content, properties)
-and the rule that no document text is printed unless asked.
+LibreOffice, refuse in the parser any XML part that declares a document type,
+whatever its encoding, report instead of failing a build and never repair the file.
+The redline comparison of redlining.py was rewritten the same way, reads both files
+read-only and adds the field, hyperlink, hidden text, settings, comment, property
+and author checks. Biorouter added the member limits, a zip member reader that
+checks each member against its headers, stated size and checksum, the risk
+inventory (macros, ActiveX, objects, external targets, Word fields, Excel functions
+that call out, hidden content, properties) and the rule that no document text is
+printed unless asked.
 Not taken: skills/docx/scripts/accept_changes.py, which drives LibreOffice through
 a macro, and the preloaded library that skills/docx/scripts/office/soffice.py builds
 and injects into LibreOffice. No program is started by anything in this folder.

@@ -66208,7 +66208,7 @@
             "reason": "it builds a library and preloads it into LibreOffice, which injects code into another process; this skill starts no program"
           }
         ],
-        "changes": "Rewritten for the Python standard library: every check reads the file in memory under hard limits, refuses a document type declaration, never repairs, starts no program and contacts no network. Added a risk inventory (macros, ActiveX, embedded objects, external targets, Word fields, Excel functions that call out in cells, defined names, conditional formats and data validation, hidden content and properties), author and settings checks in the redline comparison, a PDF structure scan, a rule that no document text is printed unless asked, and tests on invented files.",
+        "changes": "Rewritten for the Python standard library: every check reads the file in memory under hard limits, refuses a document type declaration in any encoding, never repairs, starts no program and contacts no network. Added a risk inventory (macros, ActiveX, embedded objects, external targets, Word fields, Excel functions that call out in cells, defined names, conditional formats and data validation, hidden content and properties), a zip member reader that checks each member against its headers, stated size and checksum, author and settings checks in the redline comparison, a PDF structure scan, a rule that no document text is printed unless asked, and tests on invented files. Made by the Baranzini Lab (Wanjun Gu, UCSF): the parts without an upstream, which are scripts/pdf_check.py, SKILL.md, the tests and test file builder under tests/, and the member limits, member reader and risk inventory in scripts/_ooxml.py and scripts/office_check.py.",
         "maintained_here": false,
         "format": 2
       },
@@ -66224,7 +66224,7 @@
         {
           "name": "Wanjun Gu",
           "affiliation": "Baranzini Lab, UCSF",
-          "role": "adapted and packaged it for Biorouter"
+          "role": "adapted it for Biorouter and wrote its PDF check, tests and SKILL.md"
         }
       ]
     }
