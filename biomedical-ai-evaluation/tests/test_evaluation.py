@@ -377,6 +377,7 @@ class RunnerTests(Scratch):
             h.write(ADAPTER_OK.replace("def run(case, ctx):", "def run(case, ctx):\n    open(%r, 'a').write('x')" % calls))
         bad_entries = (
             ("empty", {}, "input_per_mtok"),
+            ("null", None, "input_per_mtok"),
             ("missing output", {"input_per_mtok": 3.0}, "output_per_mtok"),
             ("missing input", {"output_per_mtok": 15.0}, "input_per_mtok"),
             ("string", {"input_per_mtok": 3.0, "output_per_mtok": "15"}, "output_per_mtok"),
@@ -399,9 +400,16 @@ class RunnerTests(Scratch):
     def test_builtin_prices_default_only_when_the_entry_is_missing(self):
         argv = self.args(adapter="builtin:oracle")
         prices = argv[argv.index("--prices") + 1]
-        write(prices, '{"m": {}}\n')
-        with self.assertRaisesRegex(eval_runner.Refusal, r"^refusing: .*needs input_per_mtok as a non-negative number$"):
+        for entry in ({}, None):
+            with self.subTest(entry=entry):
+                write(prices, json.dumps({"m": entry}))
+                with self.assertRaisesRegex(eval_runner.Refusal, r"^refusing: .*needs input_per_mtok as a non-negative number$"):
+                    self.go(argv)
+                self.assertFalse(os.path.exists(self.path("out")))
+        write(prices, "null\n")
+        with self.assertRaisesRegex(eval_runner.Refusal, r"^refusing: --prices must be a JSON object keyed by model id$"):
             self.go(argv)
+        self.assertFalse(os.path.exists(self.path("out")))
         write(prices, "{}\n")
         code, _ = self.go(argv)
         self.assertEqual(code, 0)

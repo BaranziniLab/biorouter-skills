@@ -246,11 +246,15 @@ def run(args, sleep=time.sleep):
     if "agent" in kinds and not args.sandbox:
         refuse("agent cases need --sandbox NAME, the isolated environment you set up (the runner cannot make one)")
 
-    prices = None
+    missing_price_entry = object()
+    prices = missing_price_entry
     if args.prices:
         with open(args.prices, encoding="utf-8") as handle:
-            prices = json.load(handle).get(args.model_id)
-    if prices is None:
+            price_table = json.load(handle)
+        if not isinstance(price_table, dict):
+            refuse("--prices must be a JSON object keyed by model id")
+        prices = price_table.get(args.model_id, missing_price_entry)
+    if prices is missing_price_entry:
         if not args.adapter.startswith("builtin:"):
             refuse("--prices must name this --model-id with input_per_mtok and output_per_mtok")
         prices = {"input_per_mtok": 0.0, "output_per_mtok": 0.0}
