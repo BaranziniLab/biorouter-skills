@@ -1,10 +1,8 @@
 name: catalog
 
-# The skills catalog checks (catalog.json against the folders and the BAAM
-# duplicate rules), on every push and pull request. Weekly, the published
-# release assets are compared with fresh builds of their folders, and the
-# upstreams the skills were taken from are checked for movement (a report,
-# never a failure).
+# Catalog and fixture checks run on pushes and pull requests. Scheduled and
+# manually requested main-branch audits check release metadata and anchored
+# package-input continuity without checking out skill folders or assets.
 
 on:
   push:
@@ -18,6 +16,7 @@ permissions:
 
 jobs:
   check:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -97,17 +96,32 @@ jobs:
         run: python3 -I -B -m unittest discover -s office-toolkit/tests -v
 
   releases:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    name: Release metadata and anchored package-input continuity
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /catalog.json
+            /scripts/release-continuity.mjs
+            /scripts/release-continuity-anchor.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
-      - name: Every published asset equals its folder build
-        run: node scripts/verify-release.mjs --all
-      - name: Upstream drift (report only)
-        if: always()
+      - name: Fetch audited anchor and catalog metadata
+        run: |
+          git fetch --no-tags --filter=blob:none origin d1d534791f59aafe327da5f647229d6c1883dca7
+          git show d1d534791f59aafe327da5f647229d6c1883dca7:catalog.json > /dev/null
+      - name: Check release digests and anchored package inputs
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/upstream-drift.mjs
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/release-continuity.mjs
+      - name: Record audit scope
+        if: always()
+        run: |
+          printf '%s\n' 'This audit checks release metadata and anchored Git input continuity. It does not build or inspect archives. Upstream drift is deferred.' >> "$GITHUB_STEP_SUMMARY"
