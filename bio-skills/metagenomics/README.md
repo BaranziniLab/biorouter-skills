@@ -52,3 +52,4 @@ Rscript -e "BiocManager::install(c('decontam','phyloseq','ALDEx2'))"
 - **epidemiological-genomics** - Isolate-level AMR surveillance and outbreak typing from pure cultures
 - **pathway-analysis** - Organism-centric functional enrichment downstream of HUMAnN
 - **microbiome** - Amplicon/16S/QIIME2 diversity and differential abundance
+- **biosecurity-dual-use-screening** - screen design or change work before proceeding
