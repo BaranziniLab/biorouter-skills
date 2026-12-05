@@ -8,12 +8,21 @@ The examples write `/data/in/` for the input folder and `/data/out/` for the out
 
 DuckDB picks a reader from the file name when you write the name in quotes after `FROM`, and has a named reader for each type when you need to set options.
 
-| File | Quick form | Named reader and common options |
-|---|---|---|
-| CSV, TSV, TXT | `FROM '/data/in/file.csv'` | `read_csv('/data/in/file.csv', delim = '\t', header = true, all_varchar = true)` |
-| Parquet | `FROM '/data/in/file.parquet'` | `read_parquet('/data/in/file.parquet')`, also `'/data/in/dir/*.parquet'` for many files |
-| JSON, JSON lines | `FROM '/data/in/file.json'` | `read_json('/data/in/file.jsonl', format = 'newline_delimited')` |
-| Excel | `FROM '/data/in/file.xlsx'` (extension loaded) | `read_xlsx('/data/in/file.xlsx', sheet = 'Sheet1', header = true)` |
+| File | Quick form |
+|---|---|
+| CSV, TSV, TXT | `FROM '/data/in/file.csv'` |
+| Parquet | `FROM '/data/in/file.parquet'` |
+| JSON, JSON lines | `FROM '/data/in/file.json'` |
+| Excel | `FROM '/data/in/file.xlsx'` (extension loaded) |
+
+Use a named reader to set options. Run each schema check in a separate query file.
+
+```sql
+DESCRIBE FROM read_csv('/data/in/file.tsv', delim = '\t', header = true, all_varchar = true);
+DESCRIBE FROM read_parquet('/data/in/dir/*.parquet', filename = true);
+DESCRIBE FROM read_json('/data/in/file.jsonl', format = 'newline_delimited');
+DESCRIBE FROM read_xlsx('/data/in/file.xlsx', sheet = 'Sheet1', header = true);
+```
 
 Rules:
 

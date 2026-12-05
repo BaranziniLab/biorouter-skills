@@ -49,6 +49,8 @@ The portable spelling is `sum(CASE WHEN outcome = 'yes' THEN 1 ELSE 0 END)`.
 ```sql
 SELECT site,
        count(age) AS n,
+       min(age) AS youngest_age,
+       max(age) AS oldest_age,
        round(avg(age), 1) AS mean_age,
        median(age) AS median_age,
        quantile_cont(age, 0.9) AS p90_age,
@@ -77,11 +79,24 @@ FROM daily_counts;
 
 `row_number` breaks ties arbitrarily; add a second sort column when ties are possible, or use `rank()` and say so.
 
-**Previous and next row.** `lag(value) OVER (PARTITION BY id ORDER BY date)` and `lead(...)`. The first row of each group has no previous row, so the result is null; do not turn it into zero without saying so.
+**Previous and next row.** The first row of each group has no previous row, so the result is null. Keep it null unless you have a reason to treat it as zero.
+
+```sql
+SELECT id, date, value,
+       lag(value) OVER (PARTITION BY id ORDER BY date) AS previous_value,
+       lead(value) OVER (PARTITION BY id ORDER BY date) AS next_value,
+       rank() OVER (PARTITION BY id ORDER BY value DESC) AS value_rank
+FROM measurements;
+```
 
 **Anti-join.** Rows in A with no match in B: `WHERE NOT EXISTS (SELECT 1 FROM b WHERE b.id = a.id)`. Prefer it to `NOT IN`, which returns nothing when B holds a null.
 
-**Percent of total.** `100.0 * n / sum(n) OVER ()`. Write `100.0` so the division is not an integer division in engines that truncate.
+**Percent of total.** Write `100.0` for engines that truncate integer division. `NULLIF` returns null when the total is zero.
+
+```sql
+SELECT site, 100.0 * n / nullif(sum(n) OVER (), 0) AS percent_of_total
+FROM site_counts;
+```
 
 **Nulls.** `count(col)` skips nulls and `count(*)` does not. `col = NULL` is never true; write `col IS NULL`. `NULLIF(a, 0)` avoids a division by zero.
 
@@ -113,6 +128,36 @@ These are DuckDB's own and shorten a query. They do not carry to other engines, 
 
 Do not use `SELECT *` on a wide table to look around; name the columns, or use `EXCLUDE`.
 
+## Working with values
+
+These examples find the IDs with the three highest values per site, summarize matching columns, and turn a list of tags into rows.
+
+```sql
+SELECT site, arg_max(id, value, 3) AS highest_value_ids FROM measurements GROUP BY site;
+SELECT min(COLUMNS('^lab_')) FROM measurements;
+SELECT id, unnest(tags) AS tag FROM measurements;
+```
+
+Cast a known type with `CAST`. Use `TRY_CAST` when an unparseable value should become null, and count those rows before using the result.
+
+```sql
+SELECT cast(recorded_at AS DATE) AS recorded_on,
+       try_cast(text_col AS INTEGER) AS parsed_value,
+       if(text_col IS NULL, 'missing', 'present') AS input_status
+FROM measurements;
+```
+
+Choose text operations based on what you need to compare, extract or summarize.
+
+```sql
+SELECT concat(upper(site), ' / ', lower(department)) AS label,
+       length(code) AS code_length, strpos(code, '-') AS dash_position,
+       substring(code, 1, 3) AS code_prefix
+FROM measurements;
+SELECT count(*) FROM measurements WHERE regexp_matches(code, '^[A-Z]');
+SELECT string_agg(DISTINCT site, ', ' ORDER BY site) AS sites FROM measurements;
+```
+
 ## Dates and times
 
 Say which type a column is: `DATE`, `TIMESTAMP` or `TIMESTAMPTZ` behave differently. Common forms:
@@ -122,11 +167,19 @@ date_trunc('month', visit_date)
 date_diff('day', start_date, end_date)         -- whole days between
 visit_date + INTERVAL 30 DAY
 extract(year FROM birth_date)
+year(visit_date)
+month(visit_date)
 strptime(text_col, '%m/%d/%Y')                  -- text to timestamp
 strftime(visit_date, '%Y-%m')                    -- date to text
 ```
 
 A date stored as text in two formats (`03/04/2021` and `2021-03-04`) needs both parsed and a count of the rows each handled. Never decide that `03/04` is March or April without asking.
+
+Generate a run ID and timestamp when you need to record a query run. Each run gets a new ID.
+
+```sql
+SELECT uuid() AS run_id, now() AS recorded_at;
+```
 
 ## Reading a plan
 
