@@ -23,7 +23,9 @@
 //   node scripts/check-catalog.mjs --require-base --base-ref <commit id>      # a push to main: the same, against the commit main held before the push
 //   node scripts/check-catalog.mjs --scores 0.10         # print every look-alike pair at or above 0.10
 //
-// Exit code 0 when nothing fails (warnings allowed), 1 when something fails.
+// A Git checkout also fails when its index contains paths the archive omits as junk.
+// Exit code 0 when nothing fails (warnings allowed), 1 for findings, 2 when the
+// check cannot read a required input such as the Git index.
 // No dependencies.
 
 import crypto from 'node:crypto';
@@ -85,7 +87,7 @@ export function folderFileKinds() {
 import { HYGIENE_BASELINE_FILE, HYGIENE_CONFIG_FILE, hygieneFailures, readHygieneBaseline, readHygieneConfig } from './lib/hygiene-rules.mjs';
 import { GROWTH_RULE, hygieneGrowthFailures } from './lib/hygiene-growth.mjs';
 import { PROVENANCE_FILE, renderProvenanceMd } from './lib/provenance-md.mjs';
-import { REPO_ROOT, bundleComponents, discoverFolders, readSkillFile, skillFilesIn, listTree } from './lib/repo.mjs';
+import { REPO_ROOT, bundleComponents, discoverFolders, readSkillFile, skillFilesIn, isJunk, listTree } from './lib/repo.mjs';
 import { setMetadata } from './lib/frontmatter.mjs';
 import { stubFiles } from './lib/stub.mjs';
 
@@ -622,7 +624,8 @@ export function runCheck({
   hygieneBaseline = null, baseCatalog = null, requireHygiene = false, requireBase = false,
   baseHygiene = null,
 } = {}) {
-  const errors = [];
+  // Repository findings go directly to errors and cannot be baselined.
+  const errors = repositoryJunkFailures(root);
   const warnings = [];
   const raw = [];
   const catalogFormat = catalog?.format;
@@ -783,6 +786,32 @@ export function runCheck({
 /** git in the repository at root, never through a shell; pathspecs are literal. */
 function git(root, args, opts = {}) {
   return spawnSync('git', ['--literal-pathspecs', '-C', root, ...args], { maxBuffer: 64 * 1024 * 1024, ...opts });
+}
+
+/** Scan the index of this checkout only. A fixture or an exported tree has no index. */
+function repositoryJunkFailures(root) {
+  if (!fs.lstatSync(path.join(root, '.git'), { throwIfNoEntry: false })) return [];
+
+  // An alternate Git index or working tree in the caller's environment must
+  // not stand in for the checkout under review.
+  const env = { ...process.env };
+  delete env.GIT_DIR;
+  delete env.GIT_COMMON_DIR;
+  delete env.GIT_WORK_TREE;
+  delete env.GIT_INDEX_FILE;
+  const opts = { encoding: 'utf8', env };
+  const top = git(root, ['rev-parse', '--show-toplevel'], opts);
+  if (top.status !== 0)
+    throw new Error(`cannot locate the Git checkout at ${root}: ${top.error?.message ?? top.stderr.trim()}`);
+  if (fs.realpathSync(top.stdout.replace(/\n$/, '')) !== fs.realpathSync(root))
+    throw new Error(`the Git checkout at ${root} does not report that directory as its top level`);
+
+  const index = git(root, ['ls-files', '-z'], opts);
+  if (index.status !== 0)
+    throw new Error(`cannot list the Git index at ${root}: ${index.error?.message ?? index.stderr.trim()}`);
+  const paths = new Set(index.stdout.split('\0'));
+  return [...paths].filter((rel) => rel.split('/').some(isJunk)).map((rel) =>
+    fail('repository-junk', rel, `tracked junk ${JSON.stringify(rel)}; remove it from the index with git rm --cached`));
 }
 
 /**

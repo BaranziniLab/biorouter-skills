@@ -1,7 +1,7 @@
 # Hygiene rules H1 to H19
 
 > **What this is.** What the catalog hygiene scanner (`scripts/lib/hygiene-rules.mjs`, run by `node scripts/check-catalog.mjs`) checks, how its declarations and baseline are guarded, and what it cannot see.
-> **Status:** Current, 2026-12-04.
+> **Status:** Current, 2026-12-05.
 > **Audience:** anyone who edits a skill, `catalog.json` or the scanner.
 
 ## The rules
@@ -57,6 +57,12 @@ On a push the check runs after the commit has landed. It turns that push's run r
 So a red catalog run on `main` must be fixed or reverted before anything else is pushed to `main`: remove the entry or declaration and fix the file it excused, or revert the push. Before pushing to `main`, check that its newest push run passed (`gh run list --repo BaranziniLab/biorouter-skills --workflow catalog.yml --branch main --event push --limit 1`). The one red run that is left in place is a change the repository owner made and accepts on purpose, such as a declaration in `scripts/hygiene-config.json` made in a change of its own, which the guard fails by design whoever makes it.
 
 No check in this repository can close this gap: on a push it reports on a commit that has already landed, and nothing makes a pull request's red check stop its merge. Only a rule on GitHub that stops a red change before it reaches `main` closes it: branch protection on `main` that refuses direct pushes and requires the `catalog` check to pass, or code owner review of the files that define the guard (`scripts/lib/hygiene-*.mjs`, `scripts/hygiene-*.json` including `scripts/hygiene-config.json`, `scripts/check-catalog.mjs`, which runs the guard and H18, and `.github/workflows/catalog.yml`). A `CODEOWNERS` entry binds only a pull request, and only when branch protection on `main` requires code owner review; it does not reach a direct push. Whether to protect `main` or require code owner review is the repository owner's decision. On 2026-12-04 (UTC) `main` had no branch protection and no ruleset, the repository had no `CODEOWNERS` file, and the owner allowed direct pushes to `main`.
+
+## Tracked repository junk
+
+The catalog check also scans the Git index for paths that the release archive skips. It checks every path segment, including `__pycache__`, `.pyc` files and `.DS_Store`. Remove a reported path from the index with `git rm --cached -- <path>`. A baseline cannot accept it.
+
+This check runs at the Git worktree root, skips fixtures and source exports without their own `.git` entry, and ignores untracked files. An unreadable Git index stops the command with exit code 2.
 
 ## Stated limits
 

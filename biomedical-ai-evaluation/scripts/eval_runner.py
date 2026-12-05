@@ -240,25 +240,37 @@ def run(args, sleep=time.sleep):
 
     for i in ids:
         if keys[i].get("expected_refused") is not True and "expected" not in keys[i]:
-            refuse(f"the key for case {i} has no expected value and does not set expected_refused: true")
+            refuse(f"the key for case {i} must give an expected value or set expected_refused to the JSON boolean true")
 
     kinds = {c.get("kind", args.kind) for c in cases}
     if "agent" in kinds and not args.sandbox:
         refuse("agent cases need --sandbox NAME, the isolated environment you set up (the runner cannot make one)")
 
-    prices = None
+    missing_price_entry = object()
+    prices = missing_price_entry
     if args.prices:
         with open(args.prices, encoding="utf-8") as handle:
-            prices = json.load(handle).get(args.model_id)
-    if args.adapter.startswith("builtin:"):
-        prices = prices or {"input_per_mtok": 0.0, "output_per_mtok": 0.0}
-    elif not prices:
-        refuse("--prices must name this --model-id with input_per_mtok and output_per_mtok")
-    if prices is not None:
-        for field in ("input_per_mtok", "output_per_mtok"):
-            value = prices.get(field) if isinstance(prices, dict) else None
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
-                refuse(f"the --prices entry for {args.model_id} needs {field} as a non-negative number")
+            price_table = json.load(handle)
+        if not isinstance(price_table, dict):
+            refuse("--prices must be a JSON object keyed by model id")
+        prices = price_table.get(args.model_id, missing_price_entry)
+    if prices is missing_price_entry:
+        if not args.adapter.startswith("builtin:"):
+            refuse("--prices must name this --model-id with input_per_mtok and output_per_mtok")
+        prices = {"input_per_mtok": 0.0, "output_per_mtok": 0.0}
+    for field in ("input_per_mtok", "output_per_mtok"):
+        value = prices.get(field) if isinstance(prices, dict) else None
+        try:
+            valid = (
+                isinstance(value, (int, float))
+                and not isinstance(value, bool)
+                and value >= 0
+                and math.isfinite(value)
+            )
+        except OverflowError:
+            valid = False
+        if not valid:
+            refuse(f"the --prices entry for {args.model_id} needs {field} as a non-negative number")
 
     os.makedirs(args.outdir, exist_ok=True)
     _no_symlink(args.outdir)
