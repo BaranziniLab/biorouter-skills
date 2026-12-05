@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { applyBaseline, ruleG1 } from './lib/catalog-rules.mjs';
+import { applyBaseline, COMPONENT_STATUS_PATTERN, ruleG1, STATUS_PATTERN } from './lib/catalog-rules.mjs';
 import { ruleH19 } from './lib/hygiene-rules.mjs';
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -28,10 +28,13 @@ function validateDone(doc, name) {
 }
 function metadataItems(rows, kind) {
   const items = [];
-  for (const row of array(rows, `${kind}.items`)) {
+  array(rows, `${kind}.items`);
+  if (!rows.length) throw new Error(`${kind}.items must be nonempty`);
+  for (const row of rows) {
     object(row, `${kind} row`);
     for (const key of ['id', 'status', 'job']) string(row[key], `${kind} ${key}`);
-    if (kind === 'skill') string(row.kind, 'skill kind');
+    if (!STATUS_PATTERN.test(row.status)) throw new Error(`invalid ${kind} status: ${row.status}`);
+    if (kind === 'skill' && !['skill', 'bundle'].includes(row.kind)) throw new Error('invalid skill kind');
     items.push({ ref: `${kind}:${row.id}`, kind: kind === 'skill' ? row.kind : 'extension', id: row.id, status: row.status, job: row.job });
     if (kind === 'skill' && row.components != null) {
       object(row.components, 'skill components');
@@ -39,6 +42,7 @@ function metadataItems(rows, kind) {
       for (const [folder, entry] of Object.entries(row.components)) {
         string(folder, 'component folder'); object(entry, 'component');
         string(entry.status, 'component status'); string(entry.job, 'component job');
+        if (!COMPONENT_STATUS_PATTERN.test(entry.status)) throw new Error(`invalid component status: ${entry.status}`);
         const id = `${row.id}/${folder}`;
         items.push({ ref: `component:${id}`, kind: 'component', id, status: row.status === 'retired' ? 'retired' : entry.status, job: entry.job });
       }
