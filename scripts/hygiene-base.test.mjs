@@ -421,3 +421,79 @@ test('the push step refuses a missing or malformed commit before it runs the che
   }
   assert.equal(fs.existsSync(path.join(bin, 'pwned')), false);
 });
+
+test('the catalog command rejects tracked junk paths from the Git index', (t) => {
+  const f = repo(t);
+  const bytecode = 'alpha/scripts/__pycache__/a.cpython-315.pyc';
+  const desktop = 'beta/references/.DS_Store';
+  f.write(bytecode, 'invented fixture bytes');
+  git(f.root, 'add', '-f', '--', bytecode);
+  git(f.root, 'commit', '-q', '-m', 'track bytecode');
+  f.write(desktop, 'invented fixture bytes');
+  git(f.root, 'add', '-f', '--', desktop);
+  fs.unlinkSync(path.join(f.root, desktop));
+
+  const run = cli(f.root, '--json');
+  assert.equal(run.status, 1, run.stderr);
+  const findings = run.json.errors.filter((e) => e.rule === 'repository-junk');
+  assert.deepEqual(findings.map((e) => e.subject), [bytecode, desktop]);
+  for (const finding of findings) {
+    assert.ok(finding.message.includes(finding.subject), finding.message);
+    assert.match(finding.message, /git rm --cached/);
+  }
+});
+
+test('a repository junk finding cannot be baselined', (t) => {
+  const f = repo(t);
+  const bytecode = 'alpha/scripts/a.pyc';
+  f.write(bytecode, 'invented fixture bytes');
+  git(f.root, 'add', '-f', '--', bytecode);
+  const entry = { rule: 'repository-junk', subject: bytecode, wp: 'W19-HYGIENE' };
+  f.catalog.baseline_violations = [entry];
+
+  const result = runCheck({
+    root: f.root, catalog: f.catalog, builtins: BUILTINS, frozenRows: f.frozenRows,
+    hygieneBaseline: [entry], extensions: { items: [], baseline_violations: [entry] },
+  });
+  assert.ok(result.errors.some((e) => e.rule === entry.rule && e.subject === entry.subject));
+  assert.ok(!result.accepted.some((e) => e.rule === entry.rule));
+});
+
+test('ignored bytecode and non-Git roots leave the catalog check unchanged', (t) => {
+  const f = repo(t);
+  const bytecode = 'alpha/scripts/__pycache__/a.pyc';
+  f.write('.gitignore', '__pycache__/\n');
+  f.write(bytecode, 'invented fixture bytes');
+  assert.equal(git(f.root, 'check-ignore', '--', bytecode).trim(), bytecode);
+  const args = { catalog: f.catalog, builtins: BUILTINS, provenance: f.provenance, frozenRows: f.frozenRows };
+  assert.deepEqual(runCheck({ ...args, root: f.root }).errors, []);
+
+  // A catalog fixture inside a parent checkout must not scan the parent's index.
+  git(f.root, 'add', '-f', '--', bytecode);
+  const nested = path.join(f.root, 'nested');
+  for (const { path: folder } of f.catalog.items)
+    fs.cpSync(path.join(f.root, folder), path.join(nested, folder), { recursive: true });
+  assert.deepEqual(runCheck({ ...args, root: nested }).errors, []);
+});
+
+test('the catalog command checks the checkout index despite an alternate Git index', (t) => {
+  const f = repo(t);
+  const bytecode = 'alpha/scripts/a.pyc';
+  f.write(bytecode, 'invented fixture bytes');
+  git(f.root, 'add', '-f', '--', bytecode);
+  const command = path.join(REPO_ROOT, 'scripts/check-catalog.mjs');
+  const result = spawnSync(process.execPath, [command, '--root', f.root, '--json'], {
+    encoding: 'utf8',
+    env: { ...GIT_ENV, GIT_INDEX_FILE: path.join(f.root, '.git', 'alternate-index') },
+  });
+  assert.equal(result.status, 1, result.stderr);
+  assert.ok(JSON.parse(result.stdout).errors.some((e) => e.rule === 'repository-junk' && e.subject === bytecode));
+});
+
+test('the catalog command exits 2 if Git cannot list the index', (t) => {
+  const f = repo(t);
+  f.write('.git/index', 'corrupt fixture index');
+  const run = cli(f.root, '--json');
+  assert.equal(run.status, 2, run.stderr);
+  assert.match(run.stderr, /cannot list the Git index/);
+});

@@ -66,6 +66,12 @@ Repository owner decision O9 covers branch protection and code owner review. Bra
 
 On 2026-12-05 (UTC), branch protection on `main` blocked force pushes and branch deletion, including by administrators. GitHub required no status checks or pull request reviews, and the repository had no ruleset or `CODEOWNERS` file. The campaign merge procedure requires a successful `check` job on the exact pull request head.
 
+## Tracked repository junk
+
+The catalog check also scans the Git index for paths that the release archive skips. It checks every path segment, including `__pycache__`, `.pyc` files and `.DS_Store`. Remove a reported path from the index with `git rm --cached -- <path>`. A baseline cannot accept it.
+
+This check runs at the Git worktree root, skips fixtures and source exports without their own `.git` entry, and ignores untracked files. An unreadable Git index stops the command with exit code 2.
+
 ## Stated limits
 
 These rules are heuristics over text. They do not follow data across files or through variables, they do not run anything, and a determined author can word around them. A clean run says that none of the listed shapes appears; it does not say a skill is safe. Review stays the control for what a skill asks the agent to do.
