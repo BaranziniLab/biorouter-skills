@@ -10,6 +10,7 @@ expression of everything in this folder.
 Made by the Baranzini Lab (Wanjun Gu, UCSF). This applies to the tests, the PDF
 check, this skill's SKILL.md, the member limits, the ZIP member reader and the
 risk inventory.
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
 
 ------------------------------------------------------------------------------
 anthropics/skills
@@ -31,7 +32,7 @@ that call out, hidden content, properties) and the rule that no document text is
 printed unless asked.
 Not taken: skills/docx/scripts/accept_changes.py, which drives LibreOffice through
 a macro, and the preloaded library that skills/docx/scripts/office/soffice.py builds
-and injects into LibreOffice. No program is started by anything in this folder.
+and injects into LibreOffice. The installed check commands start no programs.
 
 The licence files of these skills keep the unfilled Apache appendix line and name
 no copyright holder, and the repository publishes no NOTICE file. The holder is
