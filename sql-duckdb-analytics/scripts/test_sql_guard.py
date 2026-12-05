@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sql_guard  # noqa: E402
@@ -38,6 +39,23 @@ class GuardBase(unittest.TestCase):
             self.judge(sql, mode)
         if fragment:
             self.assertIn(fragment, ctx.exception.reason)
+
+    def run_main(self, sql, mode="read", cwd=None, extra=None):
+        sql_file = self.root / "q.sql"
+        sql_file.write_text(sql.replace("@IN@", str(self.inp)), encoding="utf-8")
+        argv = [str(sql_file), "--mode", mode, "--allow-dir", str(self.inp)]
+        if mode == "export":
+            argv += ["--out-dir", str(self.out)]
+        argv += extra or []
+        before = os.getcwd()
+        os.chdir(cwd or self.inp)
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = sql_guard.main(argv)
+        finally:
+            os.chdir(before)
+        return code, json.loads(buf.getvalue())
 
 
 class GuardTests(GuardBase):
@@ -89,6 +107,126 @@ class GuardTests(GuardBase):
         self.refused("SELECT 1; SELECT 2", fragment="more than one")
         self.refused("SELECT * FROM t WHERE x = 1 OR (SELECT getenv('HOME')) = ''")
         self.refused("SET enable_external_access = true")
+
+    def test_select_into_is_refused_in_both_modes(self):
+        sql = "SELECT * INTO t FROM '@IN@/x.csv'"
+        for query, mode in ((sql, "read"), (f"COPY ({sql}) TO '{self.out}/r.csv'", "export")):
+            with self.subTest(mode=mode):
+                code, out = self.run_main(query, mode)
+                self.assertEqual(code, 3, out)
+                self.assertIn("INTO is not allowed in a read-only query", out["reason"])
+        self.assertEqual(self.judge('SELECT "into", \'into\' FROM x'), "SELECT")
+
+    def test_inspection_refuses_any_catalog_or_named_target(self):
+        for sql in (
+            "SHOW SCHEMAS;",
+            "SHOW threads;",
+            "SHOW TABLES;",
+            "SHOW ALL TABLES;",
+            "show databases;",
+            "DESCRIBE ALL;",
+            "DESCRIBE t;",
+            'DESCRIBE "t";',
+            "SUMMARIZE 't';",
+            "SUMMARIZE ALL;",
+            "DESC t;",
+            "EXPLAIN SHOW SCHEMAS;",
+            "EXPLAIN ANALYZE DESC -- note\nt;",
+            "EXPLAIN SHOW -- note\nTABLES;",
+            "SELECT * FROM (SHOW TABLES);",
+            "SELECT * FROM (DESCRIBE t);",
+            "DESCRIBE (t);",
+            'DESCRIBE "@IN@/x.csv".t;',
+            "DESCRIBE 'duckdb_secrets';",
+            "SUMMARIZE 'duckdb_tables';",
+            "SHOW 'duckdb_views';",
+            "DESCRIBE '\uff49nformation_schema.tables';",
+            "SUMMARIZE 'duc\u212adb_settings';",
+            "SHOW 'duc\u212adb_settings';",
+        ):
+            with self.subTest(sql=sql):
+                code, out = self.run_main(sql)
+                self.assertEqual(code, 3, out)
+                self.assertIn("require a quoted absolute input path", out["reason"])
+
+    def test_inspection_does_not_echo_refused_targets(self):
+        cases = (
+            ("SHOW invented_target_42;", "invented_target_42", "require a quoted absolute input path"),
+            (f"DESCRIBE '{self.out}/x.csv';", str(self.out), "outside the allowed folders"),
+        )
+        for sql, target, reason in cases:
+            with self.subTest(sql=sql):
+                code, out = self.run_main(sql)
+                self.assertEqual(code, 3, out)
+                self.assertIn(reason, out["reason"])
+                self.assertNotIn(target.lower(), out["reason"].lower())
+
+    def test_inspection_accepts_approved_paths_readers_and_queries(self):
+        for sql in (
+            "DESCRIBE '@IN@/x.csv';",
+            'DESC "@IN@/x.csv";',
+            "DESCRIBE read_csv('@IN@/x.csv');",
+            'DESCRIBE "read_csv"(\'@IN@/x.csv\');',
+            "DESCRIBE SELECT * FROM '@IN@/x.csv';",
+            "DESCRIBE (SELECT * FROM '@IN@/x.csv');",
+            "SUMMARIZE FROM '@IN@/x.csv';",
+            "SHOW VALUES (1);",
+            "DESCRIBE WITH t AS (SELECT 1 AS n) SELECT n FROM t;",
+        ):
+            with self.subTest(sql=sql):
+                code, out = self.run_main(sql)
+                self.assertEqual((code, out["ok"]), (0, True), out)
+
+    def test_desc_remains_a_sort_direction(self):
+        for sql in (
+            "SELECT * FROM '@IN@/x.csv' ORDER BY 1 DESC;",
+            "SELECT * FROM '@IN@/x.csv' ORDER BY 1 DESC NULLS LAST, 2 DESC LIMIT 3;",
+            "SELECT rank() OVER (ORDER BY n DESC) FROM '@IN@/x.csv';",
+        ):
+            with self.subTest(sql=sql):
+                self.assertEqual(self.judge(sql), "SELECT")
+
+    def test_explain_analyze_checks_the_query_it_runs(self):
+        self.assertEqual(self.judge("EXPLAIN ANALYZE SELECT count(*) FROM '@IN@/a.csv'"), "EXPLAIN")
+        self.refused("EXPLAIN ANALYZE CREATE TABLE t AS SELECT 1", fragment="CREATE")
+        self.refused("EXPLAIN ANALYZE SELECT * INTO t FROM x", fragment="INTO")
+        self.refused("EXPLAIN ANALYZE SELECT abs(1)", fragment="ABS")
+
+    def test_recursive_ctes_are_refused_when_termination_cannot_be_checked(self):
+        sql = "WITH RECURSIVE t AS (SELECT 1 AS n UNION ALL SELECT n + 1 FROM t) SELECT * FROM t"
+        reason = "WITH RECURSIVE is not allowed because the guard cannot check that it terminates"
+        self.refused(sql, fragment=reason)
+        self.refused(f"SELECT * FROM ({sql})", fragment=reason)
+        self.refused(f"COPY ({sql}) TO '{self.out}/r.csv'", "export", reason)
+        self.refused(sql.replace("FROM t)", "FROM t WHERE n < 10)"), fragment=reason)
+        code, out = self.run_main("WITH RECURSIVE r AS (SELECT 1) SELECT * FROM r;")
+        self.assertEqual(code, 3, out)
+        self.assertIn(reason, out["reason"])
+
+    def test_cte_column_lists_are_refused_with_a_cte_diagnostic(self):
+        for sql in (
+            "WITH t(n) AS (SELECT 1) SELECT n FROM t;",
+            "WITH count(n,) AS (SELECT 1) SELECT n FROM count;",
+            "WITH t('n') AS (SELECT 1) SELECT n FROM t;",
+            "WITH a AS (SELECT 1 AS x), count(n) AS (SELECT 2) SELECT * FROM a;",
+            'WITH a AS MATERIALIZED (SELECT 1, [2, 3]), "t"("n", m) AS (SELECT 1, 2) SELECT * FROM "t";',
+            "WITH a AS NOT MATERIALIZED (SELECT 1), read_csv(n) AS (SELECT 1) SELECT * FROM a;",
+            "SELECT * FROM (WITH t() AS (SELECT 1) SELECT * FROM t);",
+        ):
+            with self.subTest(sql=sql):
+                code, out = self.run_main(sql)
+                self.assertEqual(code, 3, out)
+                self.assertIn("a column list on a CTE name is not allowed", out["reason"])
+        self.assertEqual(self.judge("WITH t AS (SELECT 1 AS n) SELECT n FROM t;"), "WITH")
+        self.assertEqual(self.judge("WITH t AS (SELECT 1 AS n) SELECT n, count(n) AS k FROM t GROUP BY n;"), "WITH")
+
+    def test_unpivot_uses_the_parenthesized_read_only_form(self):
+        prefix = "WITH t AS (SELECT 1 AS a, 2 AS b)"
+        sql = f"{prefix}, u AS (UNPIVOT t ON a, b INTO NAME item VALUE amount) SELECT * FROM u;"
+        code, out = self.run_main(sql)
+        self.assertEqual(code, 3, out)
+        self.assertIn("INTO is not allowed in a read-only query", out["reason"])
+        self.assertEqual(self.judge(f"{prefix} FROM t UNPIVOT (v FOR k IN (a, b));"), "WITH")
 
     def test_export_inside_output_folder_only(self):
         p = self.inp / "a.csv"
@@ -249,14 +387,12 @@ class GuardTests(GuardBase):
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 DOC_FILES = [SKILL_DIR / "SKILL.md"] + sorted((SKILL_DIR / "references").glob("*.md"))
-GUARD_SECTION = "## What the guard can and cannot see"
 
-# DuckDB's reserved and column-name keywords, copied by hand from
-# src/parser/peg/grammar/keywords/reserved_keyword.list and column_name_keyword.list
-# at duckdb/duckdb v2.0.1 (8d78114e90a53823803660bf821f6073ac87da8c). v1.5.6 (069cc9f9)
-# puts every word the guard treats as syntax in the same two classes
-# (third_party/libpg_query/include/parser/kwlist.hpp). Both files were read as text, last
-# on 2026-12-03; this list was not compared with DuckDB's own parser.
+# These test sets were copied by hand from DuckDB v2.0.1 (8d78114e90a53823803660bf821f6073ac87da8c):
+# src/parser/peg/grammar/keywords/{reserved_keyword,column_name_keyword}.list.
+# The syntax words were also reviewed against v1.5.6 (069cc9f9), using
+# third_party/libpg_query/include/parser/kwlist.hpp as text.
+# The tests compare the guard to the hand copies. They do not query DuckDB.
 DUCKDB_RESERVED = set("""
 ALL ANALYSE ANALYZE AND ANY ARRAY AS ASC ASYMMETRIC BOTH CASE CAST CHECK COLLATE COLUMN
 CONSTRAINT CREATE DEFAULT DEFERRABLE DESC DESCRIBE DISTINCT DO ELSE END EXCEPT FALSE FETCH
@@ -274,26 +410,11 @@ XMLEXISTS XMLFOREST XMLNAMESPACES XMLPARSE XMLPI XMLROOT XMLSERIALIZE XMLTABLE
 """.split())
 
 
-def documented_code():
-    """Every code span and fenced block in SKILL.md and references/, minus the guard's own
-    description, so an entry cannot be justified by the sentence that lists it."""
-    pieces = []
-    for path in DOC_FILES:
-        text = path.read_text(encoding="utf-8")
-        start = text.find(GUARD_SECTION)
-        if start >= 0:
-            end = text.find("\n## ", start + len(GUARD_SECTION))
-            text = text[:start] + (text[end:] if end >= 0 else "")
-        pieces += re.findall(r"```[a-z]*\n(.*?)```", text, flags=re.S)
-        pieces += re.findall(r"`([^`\n]+)`", re.sub(r"```[a-z]*\n.*?```", "", text, flags=re.S))
-    return pieces
-
-
 def documented_sql_blocks():
     """The fenced ```sql blocks, one statement or one expression line at a time."""
     out = []
     for path in DOC_FILES:
-        for block in re.findall(r"```sql\n(.*?)```", path.read_text(encoding="utf-8"), flags=re.S):
+        for block in re.findall(r"^```sql\n(.*?)^```$", path.read_text(encoding="utf-8"), flags=re.M | re.S):
             code = "\n".join(line.split("--")[0] for line in block.splitlines())
             first = re.match(r"\s*([A-Za-z]+)", code).group(1).upper()
             if first in sql_guard.READ_FIRST:
@@ -515,9 +636,6 @@ STRING_CATALOG_NAMES = (
     "select * from 'pragma_database_list'",
     "select * from 'pg_catalog.pg_settings'",
     "from 'duckdb_secrets'",
-    "describe 'duckdb_secrets'",
-    "summarize 'duckdb_tables'",
-    "show 'duckdb_views'",
     "select * from t join 'duckdb_secrets' on true",
     "select * from t, 'pg_settings'",
     "select * from t, lateral 'duckdb_secrets'",
@@ -629,23 +747,6 @@ class RelativePathTests(GuardBase):
     DuckDB reads it against its own folder, which the guard cannot see. Each case runs the
     guard's command line from inside the input folder, where the old guard read a relative
     path against its own folder and passed it."""
-
-    def run_main(self, sql, mode="read", cwd=None, extra=None):
-        sql_file = self.root / "q.sql"
-        sql_file.write_text(sql, encoding="utf-8")
-        argv = [str(sql_file), "--mode", mode, "--allow-dir", str(self.inp)]
-        if mode == "export":
-            argv += ["--out-dir", str(self.out)]
-        argv += extra or []
-        before = os.getcwd()
-        os.chdir(cwd or self.inp)
-        try:
-            buf = io.StringIO()
-            with contextlib.redirect_stdout(buf):
-                code = sql_guard.main(argv)
-        finally:
-            os.chdir(before)
-        return code, json.loads(buf.getvalue())
 
     def setUp(self):
         super().setUp()
@@ -818,9 +919,6 @@ NON_ASCII_TEXT_NAMES = (
     "select * from x: 'duc\u212adb_secrets'",
     "select * from t where exists (from '\uff49nformation_schema.tables')",
     "select * from t where x in (select y from u, 'duc\u212adb_secrets')",
-    "describe '\uff49nformation_schema.tables'",
-    "summarize 'duc\u212adb_settings'",
-    "show 'duc\u212adb_settings'",
     "select * from (table 'duc\u212adb_secrets')",
     "select * from (pivot 'duc\u212adb_secrets' on x)",
     "select * from main.'duc\u212adb_secrets'",
@@ -890,11 +988,15 @@ class NonAsciiTextNameTests(GuardBase):
 class AllowlistIsDocumentedTests(unittest.TestCase):
     def test_every_allowed_function_is_used_in_the_documented_examples(self):
         called = set()
-        for piece in documented_code():
-            called |= {m.upper() for m in re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(", piece)}
+        with patch.object(sql_guard, "judge_call", wraps=sql_guard.judge_call) as judge_call:
+            for sql in documented_sql_blocks():
+                sql_guard.check_calls(sql_guard.tokenize(sql))
+            for call in judge_call.call_args_list:
+                tokens, name_index = call.args
+                called.add(tokens[name_index][1].upper())
         self.assertTrue(sql_guard.FUNCTIONS_ALLOWED)
         missing = sorted(sql_guard.FUNCTIONS_ALLOWED - called)
-        self.assertEqual(missing, [], "allowed but never called in SKILL.md or references/")
+        self.assertEqual(missing, [], "allowed but never called in a fenced SQL example")
 
     def test_the_allowlist_is_exactly_this(self):
         # A change to the list is a change to what a query can reach: review it, then edit here.
