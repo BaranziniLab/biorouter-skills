@@ -60,9 +60,11 @@ jobs:
       - name: A new or touched row carries a whole format 2 record (H18), and the hygiene baseline and config do not grow
         if: github.event_name == 'pull_request'
         env:
-          # Passed through the environment, never written into the command.
+          # Passed through the environment, never written into the command. The
+          # command names the full ref refs/remotes/origin/<base>, so a tag named
+          # origin/<base> cannot stand in for the base branch.
           BASE_REF: ${{ github.base_ref }}
-        run: node scripts/check-catalog.mjs --require-base --base-ref "origin/$BASE_REF"
+        run: node scripts/check-catalog.mjs --require-base --base-ref "refs/remotes/origin/$BASE_REF"
       - name: The same checks on a push to main, against the commit main held before the push
         # main takes direct pushes, and a pull request's check never sees them, so a
         # push is judged against the commit it replaced. A push that names no earlier

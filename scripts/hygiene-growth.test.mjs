@@ -139,6 +139,13 @@ test('growth: a declaration may not be added, widened by a file or host, or adde
   assert.deepEqual(hygieneGrowthFailures({ baseConfig: null, headConfig: newAllow, shaOf: () => null, rowPath, bootstrap: { config: true } }), []);
 });
 
+test('growth: a new egress declaration with an empty files map counts as loosening', () => {
+  const baseConfig = { egress_declared: [] };
+  const headConfig = { egress_declared: [{ id: 'alpha', files: {} }] };
+  assert.deepEqual(subjectsOf(hygieneGrowthFailures({ baseConfig, headConfig })), ['declared-added:egress_declared:alpha']);
+  assert.deepEqual(hygieneGrowthFailures({ baseConfig: headConfig, headConfig }), []);
+});
+
 test('parseSubject reads a file subject, a two-path H2 subject and an unpinned one', () => {
   assert.deepEqual(parseSubject(`egress:alpha:scripts/a.py@${A}`), { kind: 'egress', id: 'alpha', rest: 'scripts/a.py', rel: 'scripts/a.py', sha: A });
   assert.deepEqual(parseSubject(`path:alpha:SKILL.md:references/x.md@${'1234567890abcdef'}`), { kind: 'path', id: 'alpha', rest: 'SKILL.md:references/x.md', rel: 'SKILL.md', sha: '1234567890abcdef' });
