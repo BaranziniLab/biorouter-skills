@@ -93,6 +93,8 @@ jobs:
           node --test
           --test-skip-pattern "plot-script QA reports savefig options|the scripts read journal minimums|plot-script QA flags usetex"
           scripts/*.test.mjs
+      - name: Tests of the office-toolkit commands
+        run: python3 -I -B -m unittest discover -s office-toolkit/tests -v
 
   releases:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

@@ -391,8 +391,8 @@ code-modernization, research-code-hardening include material from hsantanna88/cl
 Copyright (c) 2026 Hugo Sant'Anna, licensed under MIT. The LICENSE adds: Portions of this software are derived from claude-code-my-workflow, Copyright (c) 2026 Pedro H. C. Sant'Anna, used under the MIT License. Both lines are kept in LICENSE-UPSTREAM.
 Credited to Hugo Sant'Anna, with Pedro H. C. Sant'Anna.
 
-frontend-design includes material from anthropics/skills (skills/frontend-design, commit e4bb5d960d87126ff3b3a8af1a104b7db67560ba), licensed under Apache-2.0; its licence names no copyright holder.
-Credited to Anthropic, with william qian.
+frontend-design, office-toolkit include material from anthropics/skills (skills/frontend-design, skills/docx/scripts/office/validators/base.py, skills/docx/scripts/office/validators/docx.py, skills/docx/scripts/office/validators/pptx.py, skills/docx/scripts/office/validators/redlining.py, skills/xlsx/scripts/recalc.py, commit e4bb5d960d87126ff3b3a8af1a104b7db67560ba), licensed under Apache-2.0; its licence names no copyright holder.
+Credited to Anthropic and Anthropic, PBC, with william qian, Peter Lai, Keith Lazuka.
 
 frontend-design includes material from Leonxlnx/taste-skill (skills/taste-skill/SKILL.md, commit 84ff339312d29955ce2040c02fd6e5bedb934608),
 Copyright (c) 2026 Leonxlnx, licensed under MIT.
@@ -689,6 +689,10 @@ Credited to Anthropic, PBC, with Lance Martin.
 sql-duckdb-analytics includes material from duckdb/duckdb-skills (skills/read-file, skills/query, skills/convert-file, commit 7feda8e01e22bc0886c86123f3884947e36d8c69),
 Copyright 2018-2025 Stichting DuckDB Foundation, licensed under MIT.
 Credited to Stichting DuckDB Foundation, with Carlo Piovesan, guillesd.
+
+office-toolkit includes material from aipoch/open-science (resources/skills/pptx-generation/kernel.py, commit d50562b5b9611b5a324f653d7e4063cb3ab102f2),
+Copyright 2026 AIPOCH, licensed under Apache-2.0.
+Credited to AIPOCH, with cyj1116.
 
 Other credited work
 ===================
