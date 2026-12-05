@@ -64,7 +64,7 @@ Some changes can land without a failure being reported.
 
 Repository owner decision O9 covers branch protection and code owner review. Branch protection can require pull requests to `main` and require the status check named `check`, the job in the `catalog` workflow. To require review of changes to the guard itself, list `scripts/check-catalog.mjs`, `scripts/lib/hygiene-*.mjs`, `scripts/hygiene-*.json` and `.github/workflows/catalog.yml` in `CODEOWNERS` and enable required code owner review on `main`. Code owner review applies to pull requests, so blocking direct pushes is necessary for that review to cover every change to `main`.
 
-On 2026-12-04 (UTC), `main` had no branch protection or ruleset, the repository had no `CODEOWNERS` file, and the owner allowed direct pushes to `main`.
+On 2026-12-05 (UTC), branch protection on `main` blocked force pushes and branch deletion, including by administrators. GitHub required no status checks or pull request reviews, and the repository had no ruleset or `CODEOWNERS` file. The campaign merge procedure requires a successful `check` job on the exact pull request head.
 
 ## Stated limits
 
