@@ -29,6 +29,7 @@ import office_builder as ob  # noqa: E402
 import _ooxml  # noqa: E402
 import office_check  # noqa: E402
 import pdf_check  # noqa: E402
+import redline_check  # noqa: E402
 
 SECRET = "Zorblax-Sample-7731"
 DATE = "2026-01-02T00:00:00Z"
@@ -620,7 +621,11 @@ class PackageLimits(Base):
         return path
 
     def test_zip64_local_headers_are_read(self):
-        path = self.rewrite(self.word("plain64.docx"), "zip64.docx", zip64=True)
+        original = self.word("plain64.docx")
+        # Older zipfile versions write the ZIP64 extra field without replacing
+        # small legacy sizes unless the member exceeds ZIP64_LIMIT.
+        with mock.patch.object(zipfile, "ZIP64_LIMIT", 128):
+            path = self.rewrite(original, "zip64.docx", zip64=True)
         with open(path, "rb") as fh:
             self.assertEqual(fh.read(30)[22:26], b"\xff\xff\xff\xff")
         code, result = self.in_process(path)
@@ -884,6 +889,18 @@ class Redline(Base):
         self.assertNotIn("five", out)
         _, result, out = self.compare(a, b, "--allow-values")
         self.assertIn("[-%s -]{+five +}" % SECRET, codes(result)["untracked-edit"]["values"][0])
+
+    def test_redline_word_preview_is_opt_in_and_bounded(self):
+        original = self.doc("before.docx", ob.para("The sample looks blue."))
+        edited = self.doc("after.docx", ob.para("The sample looks green."))
+        with mock.patch.object(redline_check, "word_view", side_effect=AssertionError("unexpected word view")):
+            result = redline_check.compare(original, edited, self.dir)
+        self.assertNotIn("values", codes(result)["untracked-edit"])
+        for cap in ("MAX_WORD_VIEW_CHARS", "MAX_WORD_VIEW_PAIRS"):
+            with self.subTest(cap=cap), mock.patch.object(redline_check, cap, 8):
+                result = redline_check.compare(original, edited, self.dir, allow_values=True)
+            self.assertEqual(result["exit"], 1)
+            self.assertEqual(codes(result)["untracked-edit"]["values"], [redline_check.LARGE_WORD_VIEW])
 
     def test_author_must_match(self):
         a = self.original()

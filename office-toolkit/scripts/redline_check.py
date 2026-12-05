@@ -60,6 +60,9 @@ CHANGE_TAGS = (q("w", "ins"), q("w", "del"), q("w", "moveFrom"), q("w", "moveTo"
 PAGE_FIELDS = {"PAGE", "NUMPAGES", "SECTIONPAGES"}
 PAGE_NUMBER = re.compile(r"-? ?[0-9]{1,6} ?-?|[ivxlcdm]{1,8}|[a-z]{1,2}|", re.I)
 MAX_PAIRS = 40_000_000
+MAX_WORD_VIEW_CHARS = 4096
+MAX_WORD_VIEW_PAIRS = 100_000
+LARGE_WORD_VIEW = "Word-level preview omitted for a large change."
 SHOWN_DIFFERENCES = 20
 STORY = re.compile(r"^word/(document|header\d*|footer\d*|footnotes|endnotes)\.xml$")
 VOLATILE_CORE = {"modified", "lastModifiedBy", "revision"}
@@ -247,8 +250,12 @@ def steps(a, b):
 
 
 def word_view(old, new):
+    if any(sum(map(len, group), len(group)) > MAX_WORD_VIEW_CHARS for group in (old, new)):
+        return LARGE_WORD_VIEW
     tokens = re.compile(r"\S+\s*|\s+")
-    a, b = tokens.findall(old), tokens.findall(new)
+    a, b = tokens.findall("\n".join(old)), tokens.findall("\n".join(new))
+    if len(a) * len(b) > MAX_WORD_VIEW_PAIRS:
+        return LARGE_WORD_VIEW
     out = []
     for tag, i1, i2, j1, j2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if tag == "equal":
@@ -329,11 +336,11 @@ def compare(original_path, edited_path, root, author=None, allow_values=False):
         ops = steps(a, b)
         if ops:
             positions = []
-            for _, i1, i2, j1, j2 in ops[:SHOWN_DIFFERENCES]:
-                positions.append("original %s, edited %s" % (span(i1, i2), span(j1, j2)))
             views = []
             for _, i1, i2, j1, j2 in ops[:SHOWN_DIFFERENCES]:
-                views.append(word_view("\n".join(a[i1:i2]), "\n".join(b[j1:j2])))
+                positions.append("original %s, edited %s" % (span(i1, i2), span(j1, j2)))
+                if allow_values:
+                    views.append(word_view(a[i1:i2], b[j1:j2]))
             out.add("warning", "untracked-edit", safe(part, 60), len(ops),
                     "text differs after the new tracked changes are undone (paragraphs: %s%s)"
                     % ("; ".join(positions), "; ..." if len(ops) > SHOWN_DIFFERENCES else ""), views)

@@ -81,7 +81,7 @@ Findings include JavaScript, launch, open and additional actions, form submissio
 
 ## Output and privacy
 
-Each command prints a findings table (severity, code, where, count, note), or JSON with `--json`. `office_check` and `pdf_check` name the input by its base name and print its SHA-256. `redline_check` names both compared files by base name and prints no hash. Each labels its output as document data. By default the output omits document text, comments, authors, link targets, field codes, formulas, sheet names, font names and property values. `--allow-values` includes selected values with length limits. Use it only when the person says the file holds no personal data or the chat is private on a private model.
+Each command prints a findings table, or JSON with `--json`. `office_check` and `pdf_check` name the input by its base name and print its SHA-256. `redline_check` names both compared files by base name and prints no hash. Each labels its output as document data. By default the output omits document text, comments, authors, link targets, field codes, formulas, sheet names, font names and property values. `--allow-values` includes selected values with length limits. The redline check omits the word-level preview for large changes. Use `--allow-values` only when the person says the file holds no personal data or the chat is private on a private model.
 
 | Exit | Meaning |
 |---|---|
