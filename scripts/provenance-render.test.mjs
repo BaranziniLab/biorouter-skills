@@ -420,10 +420,17 @@ test("NOTICE: the lab's own work is under the top line, a repository with no lic
 
 test('NOTICE: one source at one commit is one block whether or not an entry records a version, and a line\'s own full stop is not doubled', () => {
   const at = (id, extra) => adaptedRow(id, { source: { ...adaptedRow(id).source, upstreams: [upstream(extra)] } });
-  const items = [at('alpha', { version: 'v2.72.0' }), at('omega', { path: 'skills/other', version: null })];
+  const items = [
+    at('alpha', { version: 'v2.72.0', what: 'The report template comes from skills/example.', notice_what: true }),
+    at('omega', { path: 'skills/other', version: null, what: 'The design checklist comes from skills/other.' }),
+  ];
   const blocks = renderNotice(catalogOf(items)).split('\n\n').filter((b) => b.includes('example-org/example-skills'));
   assert.equal(blocks.length, 1, blocks.join('\n---\n'));
   assert.match(blocks[0], /^alpha, omega include material from example-org\/example-skills \(skills\/example, skills\/other, commit 0123456789abcdef0123456789abcdef01234567\),/);
+  assert.match(blocks[0], /\nUse in alpha\nThe report template comes from skills\/example\.(?:\n|$)/);
+  assert.doesNotMatch(blocks[0], /Use in omega|The design checklist/);
+  items[1].source.upstreams[0].notice_what = false;
+  assert.doesNotMatch(renderNotice(catalogOf(items)), /Use in omega|The design checklist/);
   // A version still keys a source that has no commit.
   const pinned = (id, version) => adaptedRow(id, { source: { ...adaptedRow(id).source, upstreams: [upstream({ commit: null, version })] } });
   assert.equal(renderNotice(catalogOf([pinned('alpha', '1.0'), pinned('omega', '2.0')])).split('\n\n').filter((b) => b.includes('example-org/example-skills')).length, 2);

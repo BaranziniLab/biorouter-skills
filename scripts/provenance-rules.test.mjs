@@ -98,6 +98,24 @@ test('PV6: every source is complete', () => {
   assert.deepEqual(subjects(mutant((r) => delete r('epsilon').source.data_and_services[0].credit)), ['PV6:data:epsilon:Example KG 1.0']);
 });
 
+test('PV6: only a shipped source may carry a boolean NOTICE use flag', () => {
+  const shipped = (notice_what) => mutant((r) => {
+    r('alpha').source.upstreams[0].notice_what = notice_what;
+  });
+  for (const value of [true, false]) assert.deepEqual(subjects(shipped(value)), []);
+  for (const value of [null, 'true']) {
+    assert.deepEqual(subjects(shipped(value)), ['PV6:source:alpha:example-org/example-skills']);
+  }
+
+  for (const notice_what of [true, false]) {
+    const row = thirdPartyExtensionRow('bridge');
+    row.source.upstreams = [upstream({ use: ['hosted'], files: [], notice_what })];
+    const result = ruleProvenance([row], { catalogFormat: 2, catalog: 'extensions' });
+    assert.deepEqual(subjects(result), ['PV6:source:bridge:example-org/example-skills']);
+    assert.match(messages(result), /notice_what must be a boolean on a shipped source/);
+  }
+});
+
 test('PV8: the row and component licences name what ships', () => {
   assert.deepEqual(subjects(mutant((r) => (r('alpha').licence = 'Apache-2.0'))), ['PV8:licence:alpha']);
   assert.deepEqual(subjects(mutant((r) => (r('gamma').components.two.licence = 'Apache-2.0 AND MIT'))), ['PV8:component-licence:gamma/two']);
