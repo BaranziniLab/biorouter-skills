@@ -65771,7 +65771,7 @@
         },
         {
           "version": "1.0.3",
-          "date": "2026-12-03",
+          "date": null,
           "note": "Refuse overflowing and empty price entries before any call, clarify the JSON boolean required for an expected refusal, and document manifest creation and the adapter check at startup. Run the Python tests in CI with coverage for a second agent resume. Update the clinical free-text de-identification guidance after retirement of the old skill."
         }
       ],
