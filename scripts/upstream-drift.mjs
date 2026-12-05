@@ -98,7 +98,7 @@ export function comparePin(repo, commit, paths, gh = ghJson) {
       if (!Array.isArray(values) || values.length !== 1 || (values[0] !== null && !SHA.test(values[0] ?? ''))) throw new Error('invalid path metadata');
       const latest = values[0];
       let moved = false;
-      if (latest && !latest === pin) {
+      if (latest && latest !== pin) {
         const c = compare(pin, latest);
         moved = c.status === 'ahead' || c.status === 'diverged';
       }
