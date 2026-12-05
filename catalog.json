@@ -35419,7 +35419,7 @@
       "kind": "bundle",
       "category": "biomedical",
       "path": "bio-skills/metagenomics",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "aliases": [],
       "job": "biomed.metagenomics",
@@ -35577,15 +35577,16 @@
         "data_and_services": [],
         "references": [],
         "refused_sources": [],
-        "changes": "Edited: metagenome-visualization/SKILL.md and metagenome-visualization/usage-guide.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: the differential-abundance tool table and the PERMANOVA code are replaced by pointers to microbiome/differential-abundance and microbiome/diversity-analysis; moved in: metagenomics-pipeline (from workflows, now metagenomics-pipeline). Version 1.3.0 adds three components written for Biorouter: virome-analysis, clinical-pathogen-detection (research use only, fails closed) and epidemiological-typing, plus a README table row and example prompt, and raises metadata.version in the other SKILL.md files.",
-        "maintained_here": true
+        "changes": "Edited: metagenome-visualization/SKILL.md and metagenome-visualization/usage-guide.md. Line counts against the sources were last measured at 1.1.0 and are not restated here. Version 1.2.0: the differential-abundance tool table and the PERMANOVA code are replaced by pointers to microbiome/differential-abundance and microbiome/diversity-analysis; moved in: metagenomics-pipeline (from workflows, now metagenomics-pipeline). Version 1.3.0 adds three components written for Biorouter: virome-analysis, clinical-pathogen-detection (research use only, fails closed) and epidemiological-typing, plus a README table row and example prompt, and raises metadata.version in the other SKILL.md files. Version 1.3.1 adds a biosecurity routing note, written for Biorouter, to virome-analysis.",
+        "maintained_here": true,
+        "format": 2
       },
       "licence": "Apache-2.0 AND MIT",
       "notice_file": "LICENSE-UPSTREAM",
       "release": {
         "tag": "skill-metagenomics",
         "asset": "metagenomics.zip",
-        "sha256": "80fd7a15af1da8422a419e415380a9ef2f6a53e713df6d5b20cd80d1a6301004"
+        "sha256": null
       },
       "components": {
         "abundance-estimation": {
@@ -35825,6 +35826,11 @@
           "version": "1.3.0",
           "date": "2026-12-01",
           "note": "Adds virome-analysis, clinical-pathogen-detection, epidemiological-typing: viral contigs, research-only clinical mNGS review, typing from metagenomes."
+        },
+        {
+          "version": "1.3.1",
+          "date": null,
+          "note": "Version 1.3.1 adds a biosecurity routing note, written for Biorouter, to virome-analysis."
         }
       ],
       "contributors": [
