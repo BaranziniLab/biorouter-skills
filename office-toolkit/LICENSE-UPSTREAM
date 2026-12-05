@@ -7,9 +7,9 @@ Biorouter's own code, text and changes are licensed under Apache-2.0 (the LICENS
 file of BaranziniLab/biorouter-skills). The skill's `license` line is the SPDX
 expression of everything in this folder.
 
-The tests, the PDF check, this skill's SKILL.md, the member limits, the zip member
-reader and the risk inventory were written for this skill by the Baranzini Lab
-(Wanjun Gu, UCSF) and take no code or text from the sources below.
+Made by the Baranzini Lab (Wanjun Gu, UCSF). This applies to the tests, the PDF
+check, this skill's SKILL.md, the member limits, the ZIP member reader and the
+risk inventory.
 
 ------------------------------------------------------------------------------
 anthropics/skills

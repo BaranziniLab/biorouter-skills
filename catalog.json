@@ -66208,7 +66208,7 @@
             "reason": "it builds a library and preloads it into LibreOffice, which injects code into another process; this skill starts no program"
           }
         ],
-        "changes": "Rewritten for the Python standard library: every check reads the file in memory under hard limits, refuses a document type declaration in any encoding, never repairs, starts no program and contacts no network. Added a risk inventory (macros, ActiveX, embedded objects, external targets, Word fields, Excel functions that call out in cells, defined names, conditional formats and data validation, hidden content and properties), a zip member reader that checks each member against its headers, stated size and checksum, author and settings checks in the redline comparison, a PDF structure scan, a rule that no document text is printed unless asked, and tests on invented files. Made by the Baranzini Lab (Wanjun Gu, UCSF): the parts without an upstream, which are scripts/pdf_check.py, SKILL.md, the tests and test file builder under tests/, and the member limits, member reader and risk inventory in scripts/_ooxml.py and scripts/office_check.py.",
+        "changes": "Rewritten for the Python standard library. The commands read files under hard limits and refuse XML document type declarations in the parser. The ZIP member reader checks sizes, headers and checksums. The Office risk inventory includes macros, ActiveX, embedded objects, external targets, Word fields and mail merge, Excel functions in cells, names, rules and table formulas, PowerPoint actions, hidden content and properties. The redline comparison adds author and settings checks. The PDF check frames objects and scans raw and inflated bytes for active names. Output omits document text by default. Tests use invented files. Made by the Baranzini Lab (Wanjun Gu, UCSF). This applies to the PDF check, SKILL.md, tests and test builder, ZIP limits and member reader, and Office risk inventory.",
         "maintained_here": false,
         "format": 2
       },
@@ -66216,8 +66216,8 @@
       "history": [
         {
           "version": "1.0.0",
-          "date": "2026-12-03",
-          "note": "first release"
+          "date": null,
+          "note": "first release: read-only checks for Office and PDF files, with a Word redline comparison"
         }
       ],
       "contributors": [
