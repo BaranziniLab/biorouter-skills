@@ -1,12 +1,12 @@
 ---
 name: expression-matrix-normalization
 description: "Normalizes and transforms RNA-seq count matrices for DE, visualization, clustering, and ML. Covers between-sample (TMM, TMMwsp, RLE/median-of-ratios, upper quartile), within-sample (TPM, FPKM/RPKM), variance-stabilizing (VST, rlog, log-CPM), GC-content correction (cqn, EDASeq), and single-cell (scran deconvolution, scanpy normalize_total). Encodes the composition-bias rationale, the \"most genes not DE\" assumption and its catastrophic failure modes (MYC amplification, apoptosis, viral host shutoff, prokaryotic stress), the \"lengthScaledTPM is not TPM\" naming trap, the \"TPM is not for DE\" rule, the blind=TRUE vs FALSE decision, ERCC spike-in normalization (SBN), and the single-cell zero-inflation breakdown of TMM/RLE. Use when choosing or applying normalization, debugging shifted-MA-plot diagnostics, handling zero-heavy single-cell data, or correcting GC bias. Also owns pre-testing count-matrix QC (PCA, outliers, batch, swaps): references/count-matrix-qc.md."
-license: Apache-2.0 AND MIT
+license: MIT
 tool_type: mixed
 primary_tool: DESeq2
 user-invocable: false
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

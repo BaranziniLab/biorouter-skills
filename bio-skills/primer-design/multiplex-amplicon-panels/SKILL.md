@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: Primer3
 user-invocable: false
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   origin: "in-house"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -1,5 +1,7 @@
 # Expression Meta-analysis: usage guide
 
+Research use only.
+
 ## When to use
 
 Two or more independent cohorts studied the same trait and you want one result per gene with an honest account of disagreement.

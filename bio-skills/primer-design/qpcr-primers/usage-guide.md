@@ -1,5 +1,7 @@
 # qPCR Primer and Probe Design - Usage Guide
 
+If the target is a regulated pathogen or toxin, stop and load `biosecurity-dual-use-screening` first.
+
 ## Overview
 
 This skill co-designs qPCR/RT-qPCR primers and hydrolysis (TaqMan) or molecular-beacon probes with primer3-py. The central idea it enforces: a qPCR assay is a quantitative measurement device, so its validity rests on amplification efficiency (90-110%, standard-curve slope -3.6 to -3.1) and a single product, and every qPCR-specific constraint (short 70-150 bp amplicon, tight Tm, zero dimers, probe Tm offset) exists to protect the efficiency the 2^-ddCq / Pfaffl math assumes. It covers the coupled probe rules (probe Tm 8-10 C above primers, no 5' G, C-rich strand, enforced with PRIMER_INTERNAL_MUST_MATCH_FIVE_PRIME=HNNNN), gDNA exclusion by exon-junction spanning or intron flanking and why processed pseudogenes defeat it, SYBR melt-curve QC, and reference-gene validation. Use it for TaqMan/SYBR assays, exon-spanning expression primers, and multiplex panels; route genome specificity to primer-specificity and dimer checks to primer-validation.

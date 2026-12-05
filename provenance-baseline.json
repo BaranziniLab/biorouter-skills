@@ -617,41 +617,6 @@
     },
     {
       "rule": "PV8",
-      "subject": "frontmatter-licence:expression-matrix:counts-ingest/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "expression-matrix: counts-ingest/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component counts-ingest says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:expression-matrix:gene-id-mapping/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "expression-matrix: gene-id-mapping/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component gene-id-mapping says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:expression-matrix:metadata-joins/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "expression-matrix: metadata-joins/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component metadata-joins says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:expression-matrix:normalization/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "expression-matrix: normalization/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component normalization says \"MIT\""
-    },
-    {
-      "rule": "PV8",
-      "subject": "frontmatter-licence:expression-matrix:sparse-handling/SKILL.md",
-      "wp": "PROV-S4",
-      "since": "2026-11-28",
-      "note": "expression-matrix: sparse-handling/SKILL.md declares license \"Apache-2.0 AND MIT\"; its component sparse-handling says \"MIT\""
-    },
-    {
-      "rule": "PV8",
       "subject": "frontmatter-licence:gene-regulatory-networks:coexpression-networks/SKILL.md",
       "wp": "PROV-S4",
       "since": "2026-11-28",

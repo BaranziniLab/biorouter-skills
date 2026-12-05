@@ -185,12 +185,12 @@ Several of these are adapted from [Anthropic's official Claude Code plugins](htt
 | [`crispr-screens`](bio-skills/crispr-screens) | 1.2.0 | 15 | Pooled screen counting, MAGeCK analysis, and hit prioritization. |
 | [`data-visualization`](bio-skills/data-visualization) | 1.1.2 | 18 | Publication-quality plots: heatmaps, volcano, Manhattan, dimplots. |
 | [`database-access`](bio-skills/database-access) | 1.3.0 | 23 | NCBI, UniProt, Ensembl, and biological database APIs. |
-| [`differential-expression`](bio-skills/differential-expression) | 1.3.0 | 10 | RNA-seq DE testing with DESeq2, edgeR and limma-voom, limma on processed public cohorts, and cross-cohort pooling. |
+| [`differential-expression`](bio-skills/differential-expression) | 1.3.1 | 10 | RNA-seq DE testing with DESeq2, edgeR and limma-voom, limma on processed public cohorts, and cross-cohort pooling. |
 | [`ecological-genomics`](bio-skills/ecological-genomics) | 1.2.0 | 7 | Environmental DNA, ecological population genomics, and biodiversity. |
 | [`epidemiological-genomics`](bio-skills/epidemiological-genomics) | 1.2.0 | 6 | Pathogen typing, outbreak phylogeography, and surveillance. |
 | [`epitranscriptomics`](bio-skills/epitranscriptomics) | 1.3.0 | 8 | m6A analysis from MeRIP-seq and nanopore direct RNA, plus A-to-I editing and non-m6A nanopore modifications: preprocessing, peak calling, differential methylation and visualization. |
 | [`experimental-design`](bio-skills/experimental-design) | 1.3.0 | 8 | Design experiments: randomization and blocking, batch design, power and sample size, multiple-testing control, DOE matrices and allocation schedules, prospective plans, next-experiment planning and an ablation register. |
-| [`expression-matrix`](bio-skills/expression-matrix) | 1.3.0 | 9 | Count normalization, gene ID mapping, matrix QC, bulk immune deconvolution and preparation of public series (covariates, probe collapse, cohort gates). |
+| [`expression-matrix`](bio-skills/expression-matrix) | 1.3.1 | 9 | Count normalization, gene ID mapping, matrix QC, bulk immune deconvolution and preparation of public series (covariates, probe collapse, cohort gates). |
 | [`flow-cytometry`](bio-skills/flow-cytometry) | 1.2.0 | 9 | FCS parsing, gating, and high-dimensional cytometry analysis. |
 | [`gene-regulatory-networks`](bio-skills/gene-regulatory-networks) | 1.1.0 | 6 | TF-target network inference from expression and chromatin data. |
 | [`genome-annotation`](bio-skills/genome-annotation) | 1.2.0 | 8 | Gene prediction, repeat masking, functional annotation, biosynthetic gene clusters and anti-phage defence systems. |
@@ -212,7 +212,7 @@ Several of these are adapted from [Anthropic's official Claude Code plugins](htt
 | [`phasing-imputation`](bio-skills/phasing-imputation) | 1.1.1 | 4 | Haplotype phasing and genotype imputation with SHAPEIT and Beagle. |
 | [`phylogenetics`](bio-skills/phylogenetics) | 1.2.0 | 9 | Tree input and output, distance and maximum-likelihood trees, Bayesian inference, divergence dating and species trees with IQ-TREE, RAxML-NG, MrBayes, BEAST2 and ASTRAL. Ancestral state reconstruction lives in comparative-genomics. |
 | [`population-genetics`](bio-skills/population-genetics) | 1.3.0 | 13 | GWAS, population structure, LD, selection scans, a variant PheWAS across biobanks, sequence-level diversity and neutrality statistics, and a research-only reporting gate for polygenic scores. |
-| [`primer-design`](bio-skills/primer-design) | 1.2.1 | 6 | PCR and qPCR primer generation with Primer3 and primerBLAST. |
+| [`primer-design`](bio-skills/primer-design) | 1.2.2 | 6 | PCR and qPCR primer generation with Primer3 and primerBLAST. |
 | [`proteomics`](bio-skills/proteomics) | 1.3.0 | 11 | Mass-spec quantification and protein abundance pipelines. |
 | [`read-alignment`](bio-skills/read-alignment) | 1.1.1 | 4 | Short-read mapping with BWA-MEM2, Bowtie2, STAR, HISAT2. |
 | [`read-qc`](bio-skills/read-qc) | 1.1.1 | 7 | FastQC, fastp, trimming, and contamination screening. |

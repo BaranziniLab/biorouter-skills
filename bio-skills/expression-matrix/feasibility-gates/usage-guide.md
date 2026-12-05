@@ -1,5 +1,7 @@
 # Feasibility Gates: usage guide
 
+Research use only.
+
 ## When to use
 
 Before testing any public cohort for a trait, and before pooling several. It stops cohorts that cannot answer the question and keeps the reason.
