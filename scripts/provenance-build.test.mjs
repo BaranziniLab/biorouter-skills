@@ -282,21 +282,31 @@ test('drift: an upstream path that lists several paths gives a target with every
 });
 
 test('drift: every path of a list is compared on its own, and the pin moved when any one of them moved', () => {
-  /** A fake `gh api`: answers the given endpoints and records each path the commits endpoint is asked about. */
+  const pin = 'abc1234';
+  const pinSha = pin + '0'.repeat(33);
+  const headSha = 'e'.repeat(40);
+  const movedSha = 'def5678' + 'a'.repeat(33);
+  const metadata = { data: { repository: { nameWithOwner: 'x/y', defaultBranchRef: { target: { oid: headSha } }, object: { oid: pinSha } } } };
+  const comparison = (head, ahead, status = 'ahead', behind = 0) => ({
+    url: `https://api.github.com/repos/x/y/compare/${pinSha}...${head}`,
+    base_commit: { sha: pinSha }, status, ahead_by: ahead, behind_by: behind, commits: [],
+  });
+  const compareEndpoint = (head) => `repos/x/y/compare/${pinSha}...${head}?per_page=1&page=2`;
+  const pathEndpoint = (p) => `repos/x/y/commits?sha=${headSha}&path=${encodeURIComponent(p)}&per_page=1`;
+  /** A fake API records path queries while answering the snapshot and comparisons. */
   const fakeGh = (answers) => {
     const asked = [];
     const gh = (args) => {
-      const m = /^repos\/x\/y\/commits\?path=([^&]*)&per_page=1$/.exec(args[0]);
+      if (args[0] === 'graphql') return metadata;
+      const m = /^repos\/x\/y\/commits\?sha=[0-9a-f]{40}&path=([^&]*)&per_page=1$/.exec(args[0]);
       if (m) asked.push(decodeURIComponent(m[1]));
-      if (!Object.hasOwn(answers, args[0])) throw new Error(`unexpected gh api ${args[0]}`);
+      if (!Object.hasOwn(answers, args[0])) throw new Error('unexpected API call');
       return answers[args[0]];
     };
     return { gh, asked };
   };
-  const pin = 'abc1234';
-  const base = { [`repos/x/y/compare/${pin}...HEAD`]: { ahead: 5 }, 'repos/x/y/commits?path=a%2Fb&per_page=1': [`${pin}0000`] };
-
-  const one = fakeGh({ ...base, 'repos/x/y/commits?path=c%2Fd&per_page=1': ['def5678aaaa'], [`repos/x/y/compare/${pin}...def5678aaaa`]: { status: 'ahead' } });
+  const base = { [compareEndpoint(headSha)]: comparison(headSha, 5), [pathEndpoint('a/b')]: [pinSha] };
+  const one = fakeGh({ ...base, [pathEndpoint('c/d')]: [movedSha], [compareEndpoint(movedSha)]: comparison(movedSha, 1) });
   assert.deepEqual(comparePin('x/y', pin, ['a/b', 'c/d'], one.gh), {
     ahead: 5,
     pathMoved: true,
@@ -308,20 +318,20 @@ test('drift: every path of a list is compared on its own, and the pin moved when
   });
   assert.deepEqual(one.asked, ['a/b', 'c/d'], 'each path is asked about once, never the joined list');
 
-  const none = fakeGh({ ...base, 'repos/x/y/commits?path=c%2Fd&per_page=1': [`${pin}1111`] });
+  const none = fakeGh({ ...base, [pathEndpoint('c/d')]: [pinSha] });
   const quiet = comparePin('x/y', pin, ['a/b', 'c/d'], none.gh);
   assert.equal(quiet.pathMoved, false, 'no path moved: unrelated changes');
   assert.equal(quiet.latest, 'abc1234');
 
-  const current = fakeGh({ [`repos/x/y/compare/${pin}...HEAD`]: { ahead: 0 } });
+  const current = fakeGh({ [compareEndpoint(headSha)]: comparison(headSha, 0, 'identical') });
   assert.deepEqual(comparePin('x/y', pin, ['a/b', 'c/d'], current.gh), { ahead: 0, pathMoved: false });
   assert.deepEqual(current.asked, [], 'a current pin asks about no path');
 
-  const whole = fakeGh({ [`repos/x/y/compare/${pin}...HEAD`]: { ahead: 2 } });
+  const whole = fakeGh({ [compareEndpoint(headSha)]: comparison(headSha, 2) });
   assert.deepEqual(comparePin('x/y', pin, [], whole.gh), { ahead: 2, pathMoved: true }, 'no path: any change counts');
 
   const failing = comparePin('x/y', pin, ['a/b'], () => {
     throw Object.assign(new Error('gh failed'), { stderr: 'HTTP 404: Not Found\nmore' });
   });
-  assert.deepEqual(failing, { error: 'HTTP 404: Not Found' });
+  assert.deepEqual(failing, { error: 'Could not read valid GitHub comparison metadata' });
 });
