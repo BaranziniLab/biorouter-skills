@@ -17,7 +17,7 @@
 //   node scripts/check-catalog.mjs --jobs <jobs.json> --extensions <extensions.json>
 //                                                        # plus the cross-kind rules (D1, D2, D4, G1)
 //   node scripts/check-catalog.mjs --json                # machine-readable result
-//   node scripts/check-catalog.mjs --require-base --base-ref baranzini/main     # a pull request: H18 (a new or touched row is in format 2)
+//   node scripts/check-catalog.mjs --require-base --base-ref refs/remotes/origin/main  # a pull request: H18 (a new or touched row is in format 2)
 //                                                        # and the growth guard of the hygiene baseline and config, both read
 //                                                        # from that one commit; a missing or invalid ref or a shallow clone fails
 //   node scripts/check-catalog.mjs --require-base --base-ref <commit id>      # a push to main: the same, against the commit main held before the push
@@ -821,18 +821,27 @@ function repositoryJunkFailures(root) {
  * command then exits 2), so the checks that need it never pass for want of it:
  * a ref that is missing or names no commit, a value that is not a ref, a
  * shallow clone (whose history is cut short), and a file git cannot read.
+ * The pull request step passes refs/remotes/origin/<base> for exact lookup.
  */
 export function openBaseRef(root, ref) {
   if (typeof ref !== 'string' || !ref.trim() || ref.startsWith('-') || /[\s\0]/.test(ref))
-    throw new Error(`--base-ref needs a git ref such as origin/main, not ${JSON.stringify(ref)}`);
+    throw new Error(`--base-ref needs a git ref such as refs/remotes/origin/main, not ${JSON.stringify(ref)}`);
   const shallow = git(root, ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8' });
   if (shallow.status !== 0) throw new Error(`cannot read git in ${root}: ${String(shallow.stderr ?? shallow.error?.message ?? '').trim()}`);
   if (String(shallow.stdout).trim() !== 'false')
     throw new Error(`${root} is a shallow clone, so the base ${ref} cannot be trusted to be read in full; check out the whole history (actions/checkout with fetch-depth: 0) and fetch the base branch`);
-  const resolved = git(root, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { encoding: 'utf8' });
+  const missing = `the base ref ${ref} names no commit in ${root}; fetch the base branch first (in a pull request, git fetch origin <base branch>)`;
+  let revision = ref;
+  if (ref.startsWith('refs/')) {
+    // Git's revision lookup can fall back to a tag even for a missing full ref.
+    const exact = git(root, ['show-ref', '--verify', '--hash', ref], { encoding: 'utf8' });
+    if (exact.status !== 0) throw new Error(missing);
+    revision = exact.stdout.trim();
+  }
+  const resolved = git(root, ['rev-parse', '--verify', '--quiet', `${revision}^{commit}`], { encoding: 'utf8' });
   const commit = String(resolved.stdout ?? '').trim();
   if (resolved.status !== 0 || !/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(commit))
-    throw new Error(`the base ref ${ref} names no commit in ${root}; fetch the base branch first (in a pull request, git fetch origin <base branch>)`);
+    throw new Error(missing);
   const blob = (p) => {
     const tree = git(root, ['ls-tree', '-z', '--full-tree', commit, '--', p], { encoding: 'utf8' });
     if (tree.status !== 0) throw new Error(`cannot list ${p} at ${ref} (${commit}): ${String(tree.stderr).trim()}`);
