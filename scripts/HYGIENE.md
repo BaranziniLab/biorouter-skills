@@ -1,7 +1,7 @@
 # Hygiene rules H1 to H19
 
 > **What this is.** What the catalog hygiene scanner (`scripts/lib/hygiene-rules.mjs`, run by `node scripts/check-catalog.mjs`) checks, how its declarations and baseline are guarded, and what it cannot see.
-> **Status** Current as of 2026-12-04 (UTC).
+> **Status:** Current, 2026-12-05.
 > **Audience:** anyone who edits a skill, `catalog.json` or the scanner.
 
 ## The rules
