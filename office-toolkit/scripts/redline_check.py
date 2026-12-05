@@ -418,12 +418,14 @@ def render_text(result):
     else:
         lines.append("No findings.")
     lines.append("")
-    lines.append("Every edit is tracked." if result["exit"] == 0 else "Exit %d." % result["exit"])
+    if result["exit"] == 0:
+        lines.append("No untracked edits found in the compared content.")
+    lines.append("Exit %d." % result["exit"])
     return "\n".join(lines)
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Check that every edit in a .docx is a tracked change.")
+    ap = argparse.ArgumentParser(description="Compare the tracked changes and supported content of two Word files.")
     ap.add_argument("original")
     ap.add_argument("edited")
     ap.add_argument("--root", required=True, help="the approved folder that holds both files")

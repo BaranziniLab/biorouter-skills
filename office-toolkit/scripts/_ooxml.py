@@ -40,8 +40,13 @@ MAX_RATIO = 400
 # A zip local file header: signature, version, flags, method, time, date, CRC-32,
 # compressed size, uncompressed size, name length, extra field length.
 LOCAL_HEADER = struct.Struct("<4sHHHHHLLLHH")
+CENTRAL_HEADER = struct.Struct("<4s24xHHH12x")
 ZIP64_SIZE = 0xFFFFFFFF
 DAMAGED = "a member's data is damaged or cut short; not checked"
+# "<!DOCTYPE" as it is spelled in each encoding an XML part can use: one byte per
+# character (UTF-8, Latin-1 and the like), UTF-16, UTF-32 and EBCDIC.
+DOCTYPE_SPELLINGS = tuple(sorted({"<!DOCTYPE".encode(e) for e in (
+    "ascii", "utf-16-le", "utf-16-be", "utf-32-le", "utf-32-be", "cp037", "cp500")}))
 
 NS = {
     "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
@@ -138,6 +143,11 @@ def parse_xml(data, name):
     try:
         guard.Parse(data, True)
     except (expat.ExpatError, LookupError, ValueError):
+        # Expat stopped before it could see a declaration, for example on an encoding
+        # declaration that disagrees with the bytes. Another program may read the same
+        # bytes in another encoding, so the spelling is looked for in each one.
+        if any(spelling in data for spelling in DOCTYPE_SPELLINGS):
+            refuse()
         return None
     try:
         return ET.fromstring(data)
@@ -160,6 +170,8 @@ class Package:
         if head[:4] != b"PK\x03\x04":
             raise Refusal("not an Office package (no zip signature at offset 0); not read")
         self.sha256 = file_sha256(self.path)
+        if central_directory_entries(self.path, self.size) > MAX_MEMBERS:
+            raise Refusal("more than %d members in the package; refused" % MAX_MEMBERS)
         try:
             self.zf = zipfile.ZipFile(self.path)
         except (zipfile.BadZipFile, OSError):
@@ -275,9 +287,11 @@ class Package:
         for rel in root.iter(q("pr", "Relationship")):
             mode = rel.get("TargetMode", "")
             target = rel.get("Target", "")
+            type_uri = rel.get("Type", "")
             out.append({
                 "id": rel.get("Id", ""),
-                "type": rel.get("Type", "").rsplit("/", 1)[-1],
+                "type": type_uri.rsplit("/", 1)[-1],
+                "type_uri": type_uri,
                 "target": target,
                 "external": mode == "External",
                 "part": None if mode == "External" else resolve(part, target),
@@ -310,6 +324,55 @@ class Package:
             if main == part or (main is None and self.has(part)):
                 return kind
         raise Refusal("not a Word, Excel or PowerPoint package; not read")
+
+
+def central_directory_entries(path, size):
+    """The larger of the member count the end record states and the number of
+    central headers in the directory it points at, read before zipfile builds an
+    entry for each one, so a package with too many members is refused without
+    them. The directory is found as zipfile finds it: the bytes just before the end
+    record (or before the zip64 end record), as many as that record says."""
+    tail_len = min(size, 22 + 0xFFFF)
+    with open(path, "rb") as fh:
+        fh.seek(size - tail_len)
+        tail = fh.read(tail_len)
+        if tail[-22:-18] == b"PK\x05\x06" and tail.endswith(b"\x00\x00"):
+            at = len(tail) - 22
+        else:
+            at = tail.rfind(b"PK\x05\x06")
+        if at < 0 or at + 22 > len(tail):
+            raise Refusal("the zip structure is damaged; not read")
+        entries, cd_size = struct.unpack_from("<HL", tail, at + 10)
+        end = size - tail_len + at
+        if end >= 76:
+            fh.seek(end - 20)
+            locator = fh.read(20)
+            if locator[:4] == b"PK\x06\x07":
+                for record_at in (struct.unpack_from("<Q", locator, 8)[0], end - 76):
+                    if record_at > end - 76:
+                        continue
+                    fh.seek(record_at)
+                    record = fh.read(56)
+                    if record[:4] == b"PK\x06\x06":
+                        entries, cd_size = struct.unpack_from("<QQ", record, 32)
+                        end = record_at
+                        break
+        if entries > MAX_MEMBERS:
+            return entries
+        if cd_size > end:
+            raise Refusal("the zip structure is damaged; not read")
+        pos = end - cd_size
+        headers = 0
+        while pos < end and headers <= MAX_MEMBERS:
+            fh.seek(pos)
+            header = fh.read(CENTRAL_HEADER.size)
+            if len(header) != CENTRAL_HEADER.size or header[:4] != b"PK\x01\x02":
+                raise Refusal("the zip structure is damaged; not read")
+            headers += 1
+            pos += CENTRAL_HEADER.size + sum(CENTRAL_HEADER.unpack(header)[1:])
+        if pos > end:
+            raise Refusal("the zip structure is damaged; not read")
+    return max(entries, headers)
 
 
 def zip64_sizes(extra, usize, csize):
@@ -360,6 +423,16 @@ def resolve(source_part, target):
     return normal
 
 
+# Schemes a report may name. Any other is "another scheme", so a scheme made up for
+# one document cannot carry its text into the report.
+KNOWN_SCHEMES = {
+    "http", "https", "mailto", "ftp", "file", "data", "javascript", "vbscript", "smb", "ldap", "tel",
+    "ms-msdt", "search-ms", "search", "ms-officecmd", "ms-word", "ms-excel", "ms-powerpoint", "ms-access",
+    "ms-visio", "ms-project", "ms-publisher", "ms-spd", "ms-infopath", "onenote", "ms-settings",
+    "ms-appinstaller", "mhtml", "mk", "its", "res", "jar", "ppaction",
+}
+
+
 def target_kind(target):
     """A coarse, value-free description of an external target."""
     t = target.strip().lower()
@@ -371,4 +444,4 @@ def target_kind(target):
     scheme = m.group(1)
     if len(scheme) == 1:
         return "local drive path"
-    return scheme + " address"
+    return (scheme if scheme in KNOWN_SCHEMES else "another scheme") + " address"

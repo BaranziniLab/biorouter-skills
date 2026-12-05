@@ -226,6 +226,21 @@ def pdf(path, objects, trailer=b"", updates=0, stream_objects=None):
     return path
 
 
+def raw_pdf(path, body, trailer=b"<< /Root 1 0 R >>"):
+    """A PDF whose objects are `body` exactly as given, with a header and a trailer
+    and no cross-reference table, which the check does not need."""
+    with open(path, "wb") as fh:
+        fh.write(b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n" + body + b"\ntrailer\n" + trailer + b"\nstartxref\n0\n%%EOF\n")
+    return path
+
+
+def stream_object(number, dictionary, body, length=None):
+    """One stream object; `length` overrides the /Length written into `dictionary`."""
+    stated = len(body) if length is None else length
+    return (b"%d 0 obj\n<< %s /Length %s >>\nstream\n" % (number, dictionary, str(stated).encode())
+            + body + b"\nendstream\nendobj\n")
+
+
 CATALOG = b"<< /Type /Catalog /Pages 2 0 R >>"
 PAGES = b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>"
 PAGE = b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >>"
