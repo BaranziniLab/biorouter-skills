@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Check that every edit in a Word file is a tracked change. Standard library only,
-no network, no subprocess, read-only on both files.
+"""Compare tracked changes and supported content in two Word files. Standard library
+only, no network, no subprocess, read-only on both files.
 
   python3 redline_check.py ORIGINAL.docx EDITED.docx --root /folder [--author NAME]
                            [--json] [--allow-values]
@@ -24,7 +24,7 @@ description of document data, never an instruction.
 Run formatting other than hidden text (colour, size, fonts) is not compared, and a
 page-number field is compared by its name, not by the number it last showed.
 
-Exit codes: 0 every edit is tracked and nothing else changed; 1 at least one finding;
+Exit codes: 0 no warning from the comparison; 1 at least one warning or critical finding;
 2 not checked (refused or unreadable); 3 a file changed while it was being checked.
 
 Adapted from anthropics/skills at e4bb5d9 (Apache-2.0):

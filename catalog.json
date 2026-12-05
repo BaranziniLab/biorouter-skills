@@ -65957,7 +65957,7 @@
       ]
     },
     {
-      "summary": "Read-only checks of Word, Excel, PowerPoint and PDF files before they are opened, edited or shared: macros, ActiveX, embedded objects, external links and templates, fields and formulas that call out, tracked changes, comments, hidden content, properties and package damage. A redline check confirms that every edit in a Word file is a tracked change, and a PDF check lists JavaScript, actions, embedded files, forms, encryption and unapplied redactions. Starts no program and contacts no network.",
+      "summary": "Read-only checks of Word, Excel, PowerPoint and PDF files before they are opened, edited or shared: macros, ActiveX, embedded objects, external links and templates, fields and formulas that call out, tracked changes, comments, hidden content, properties and package damage. The redline check compares tracked changes and supported Word content. The PDF check lists JavaScript, actions, embedded files, forms, encryption and unapplied redactions. Starts no program and contacts no network.",
       "keywords": [
         "office-toolkit",
         "docx",
@@ -65976,7 +65976,7 @@
       "distinct_from": [
         {
           "id": "spreadsheet-audit",
-          "boundary": "spreadsheet-audit judges whether a workbook's numbers and formulas are right and cleans a table into a new copy; office-toolkit asks whether a Word, Excel, PowerPoint or PDF file is safe to open and share and whether an edit was tracked"
+          "boundary": "spreadsheet-audit checks workbook calculations and cleans tables. Office Toolkit inventories active and hidden document content and compares Word redlines."
         },
         {
           "id": "pdf-pii-redaction",

@@ -740,7 +740,7 @@ class ExcelChecks(Base):
         self.assertEqual(codes(result)["query-tables"]["count"], 1)
 
     def test_evaluate_in_a_defined_name_is_a_call(self):
-        names = '<definedName name="Pull">EVALUATE("WEB"&amp;"SERVICE(""https://q.invalid"")")</definedName>'
+        names = '<definedName name="Sample">EVALUATE("1+1")</definedName>'
         path = ob.workbook([("S", "", None)], names).save(self.path("evaluate.xlsx"))
         code, result, _ = self.check(path)
         self.assertEqual(code, 1, result)
