@@ -999,8 +999,10 @@ async function main() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().then((code) => process.exit(code), (e) => {
+  main().then((code) => {
+    process.exitCode = code;
+  }, (e) => {
     console.error(e.stack || e.message);
-    process.exit(2);
+    process.exitCode = 2;
   });
 }
