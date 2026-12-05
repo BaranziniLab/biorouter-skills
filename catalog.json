@@ -60361,6 +60361,10 @@
         {
           "id": "phi-deidentification",
           "boundary": "phi-deidentification removes identifiers from the first sheet of a clinical table; spreadsheet-audit never reads values by default and is not a de-identification step"
+        },
+        {
+          "id": "office-toolkit",
+          "boundary": "Office Toolkit inventories active and hidden content in finished documents and compares Word redlines. Spreadsheet Audit checks workbook calculations and cleans tables."
         }
       ],
       "source": {
