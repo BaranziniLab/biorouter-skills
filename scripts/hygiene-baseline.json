@@ -170,13 +170,6 @@
     },
     {
       "rule": "H12",
-      "subject": "egress:biomedical-ai-evaluation:tests/test_evaluation.py@02a2994bb34aa529",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "note": "test code: the word is in a banned-import pattern the test asserts the scripts never match, not a network call the item makes; re-pinned to the content main holds after #54"
-    },
-    {
-      "rule": "H12",
       "subject": "egress:biomedical-imaging-pathology:references/imaging-data-commons/references/rest_api_guide.md@bb504309ba04bc88",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
@@ -2124,13 +2117,6 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
       "note": "a scanner whose pattern list names chat-template markers (<<SYS>>, [INST], <|im_start|>) so that it can flag them in a paper; the script does not send them"
-    },
-    {
-      "rule": "H4",
-      "subject": "gone-id:biomedical-ai-evaluation:SKILL.md:clinical-text-deidentification@0947bd6f9dee19ad",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "note": "the skill (1.0.2, published, its archive digest not yet recorded in the catalog) still offers the retired `clinical-text-deidentification` in its related skills; editing it would change the published archive, so the retired-id cleanup is a D2 follow-up for its next release"
     }
   ],
   "w64_removed": [
