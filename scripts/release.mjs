@@ -73,7 +73,7 @@ function parseArgs(argv) {
 async function prepareHostedRelease(opts, gh, catalogPath) {
   const { hostedReleaseOptions, assertMainHead, assertCatalogCheck, assertExactReleaseInputs,
     assertReleaseRow, assertCandidateDigest, assertReleaseState, newDownloadCountLines, readOptionalGitHubJson } =
-    await import('./lib/hosted-release-preflight.mjs');
+    await import('./hosted-release-preflight.mjs');
   const evidence = hostedReleaseOptions(opts);
   const get = (endpoint) => JSON.parse(gh(['api', '--hostname', 'github.com', `repos/${REPO}/${endpoint}`]));
   const optional = (endpoint) => readOptionalGitHubJson(gh, `repos/${REPO}/${endpoint}`);

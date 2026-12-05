@@ -13,7 +13,7 @@ import {
   hostedReleaseOptions,
   newDownloadCountLines,
   readOptionalGitHubJson,
-} from './lib/hosted-release-preflight.mjs';
+} from './hosted-release-preflight.mjs';
 
 const sha = 'a'.repeat(40);
 const candidate = 'b'.repeat(64);
