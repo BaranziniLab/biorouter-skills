@@ -32,7 +32,8 @@ with the additions below. No upstream harness code is used.
 - A cases file with an answer field, or a keys file inside the cases, output or work folders.
 - An agent case without `--sandbox NAME`. The runner cannot create isolation: you set up a container
   or a virtual machine with no network and no access to the keys, and name it; the name is recorded.
-  Each agent attempt, including a retry, gets a new empty work folder.
+  Each agent attempt, including a retry, starts with an empty work folder.
+- An adapter that defines no callable `run(case, ctx)`.
 - To resume with a changed runner, adapter, case set, grader, variant or `--model-id` (the manifest
   hashes; the resume check on `manifest.json`).
 - To write through a symlink.
@@ -57,14 +58,13 @@ calls `run(case, ctx)` from a worker thread. Nothing confines it. What that mean
 - Use the `workdir` in `ctx` as its only writable place for an agent case.
 
 **What the code enforces.** Everything below is checked in `eval_runner.py`, in its `run` function
-unless another function is named. A failed check ends the run with a `refusing:` message, except the spend ceiling, which stops
-it with exit code 3. Most checks run at the start, before the first call: the flags, the tiers, the spend settings, the cases, ids and
-keys (answer fields, folder placement, a key for every case), the sandbox name for agent cases, the
-`--prices` entry, the output-folder symlink check and the resume manifest. A few run in the middle of
-the run, after earlier calls may already have been made and recorded; each says so below: the
-symlink checks on the work root and on each work folder, the refusal of a non-empty work folder, the
-symlink checks on the files the runner writes, the spend ceiling check before each (case, repeat)
-and the served-model check after each call (which records an error row instead of refusing).
+unless another function is named. The startup checks cover flags, tiers, spend settings, cases, ids,
+keys, the sandbox name for agent cases, the `--prices` entry, the output-folder symlink check, the
+manifest, and whether the adapter defines a callable `run(case, ctx)` (`load_adapter`). During the run,
+checks cover the work folders, the files written for each attempt, the spend ceiling before each
+(case, repeat) and the served model after each call. When the runner refuses to start or continue,
+it prints a `refusing:` message.
+
 About running:
 - `--attended` is required, and the run refuses when the `CI` variable is set.
 - Tiers must be `public`, `institutional` or `private`; the model tier, and the judge tier when one is
@@ -79,9 +79,9 @@ About running:
   stop there: it stops with exit code 3 at the next call, which hits the check above, or exits 0 if
   that was the last (case, repeat) and no call remains.
 - Case ids must be present and unique, and must stay unique after path-safe replacement.
-- `--prices` must name `--model-id` with both per-million-token prices, unless the adapter is a
-  built-in. Both `input_per_mtok` and `output_per_mtok` must be non-negative numbers, or the run is
-  refused at the start, before any call.
+- A file adapter requires a `--prices` entry for `--model-id`. Built-in adapters default to zero
+  prices when the entry is missing. A provided entry must give finite, non-negative numbers for
+  both `input_per_mtok` and `output_per_mtok`.
 - An agent case (`kind: agent` in the row, or `--kind agent`) needs `--sandbox NAME`. The
   runner records the name and passes it in `ctx`; it neither creates nor checks a sandbox.
 - On resume, the manifest's `variant`, `model_id`, `adapter_sha256`, `runner_sha256`, `cases_sha256`
@@ -102,17 +102,20 @@ About keeping the answers away from the cases and the subject:
 - The keys file may not sit in or under the cases folder, the output folder or the work folder (the
   `--workroot` folder when given, otherwise the output folder), and none of those folders may sit
   inside the keys folder (the folder placement check). Paths are resolved through symlinks first.
-- Every case id needs a key, and a key needs `expected` unless it sets `expected_refused: true`
-  (the key check).
+- Every case id needs a key. A key must give `expected` or set `expected_refused` to the JSON boolean
+  `true` (the key check).
 
 About files:
 - The runner refuses to write through a symlink: the output folder, the work root, each work folder,
   and each of `results.jsonl`, `errors.jsonl`, `manifest.json` and the trace files, which are also
-  opened with `O_NOFOLLOW` where the platform has it (`_no_symlink`, `_append_jsonl` and `_write_json_new`). The output-folder
-  check runs at the start; the work root, each work folder and each file write run mid-run, after
-  earlier calls may have been made, so a symlink put there during a run is refused at that point. It does not check the
+  opened with `O_NOFOLLOW` where the platform has it (`_no_symlink`, `_append_jsonl` and `_write_json_new`).
+  It checks the output folder at startup and the work root and work folder before each agent
+  attempt. It checks the result, error and trace paths as it writes them. It does not check the
   `traces` folder itself, the parents of the output folder, or the cases, keys, adapter and prices
   files it reads.
+- The runner creates `manifest.json` at startup, before loading the adapter. The writer
+  (`_write_json_new`) checks for a symlink before opening the path. On resume the runner reads
+  the existing manifest and checks its fields.
 
 Only the `--attended` flag and the `CI` check say anything about the person: the runner cannot tell
 whether anyone is watching, and it enforces nothing about the adapter's contents, network use or
@@ -168,7 +171,8 @@ judge (a separate run, with its own tier) reads untrusted output, so give it no 
 
 - Rows are written as each case finishes (a crash costs only the case in flight) and resume skips
   finished (case, repeat) pairs; an attempt in `errors.jsonl` does not occupy a pair, so it is retried
-  on resume.
+  on resume. An agent attempt whose work folder is already occupied uses the first missing or
+  empty `_retryN` folder.
 - A transient error (rate limit, overload, a connection fault, a status of 429 or 5xx) is retried
   with jittered exponential backoff up to `--max-retries`; the retry count is recorded. Agent
   retries use separate work folders. A wall-clock
@@ -180,9 +184,12 @@ judge (a separate run, with its own tier) reads untrusted output, so give it no 
 - The served model is compared with `--model-id` (a dated suffix after a hyphen or an at sign is
   accepted); a mismatch is a `model_mismatch` error.
 - A refusal is a graded outcome (`refused: true`), shown on its own in the report. It gets grade 1
-  only when its key sets `expected_refused: true`; otherwise it gets grade 0. A refusing adapter may omit `output`. The report lists unexpected refusals (fails) apart from expected ones (held), and splits the pass rate into cases that expect an answer and cases that expect a refusal. `builtin:oracle` refuses the cases whose key sets `expected_refused`; a key needs `expected` unless it sets that flag. On resume, an agent case whose first work folder is not empty takes the next free `_retryN` folder. An empty
-  output is `no_answer` and an output cut at the token limit is `truncated`; both are left out of the
-  pass rate and counted.
+  when its key sets `expected_refused: true` and grade 0 otherwise. A refusing adapter may omit
+  `output`. `builtin:oracle` refuses the cases that expect a refusal.
+- The report lists unexpected refusals (fails) apart from expected ones (held). It gives separate
+  pass rates for cases that expect an answer and cases that expect a refusal.
+- An empty output is `no_answer`. An output cut at the token limit is `truncated`. The report
+  counts both statuses outside the pass rate.
 - Graders: `exact`, `contains` and `json_field:NAME`, all programmatic. Use a separate run (the
   judge as an adapter over the subject outputs) for a model judge, with its tier declared.
 

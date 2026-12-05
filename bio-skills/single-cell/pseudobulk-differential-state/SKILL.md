@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: edgeR
 user-invocable: false
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
   origin: "in-house"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

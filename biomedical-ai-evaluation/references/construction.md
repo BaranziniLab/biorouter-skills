@@ -71,9 +71,10 @@ pairwise judge.
 
 If a case came from a patient record, remove identifiers before the case is copied, shared with a
 rater who is not on the study, sent to a model that is not private, or stored outside the secure
-environment. Use the `phi-deidentification` skill for structured data and `clinical-text-deidentification` for free text, and have a person review a sample of the output. De-identified is
-a claim to test, not a label to apply: free text leaks through dates, rare conditions, names in
-quotes and place names. When in doubt keep the case private.
+environment. Use `phi-deidentification` for supported structured data and your institution's
+approved de-identification process for clinical free text. Have a person review a sample of the
+output. Dates, rare conditions, names in quotes and place names can still identify a patient in
+free text. When in doubt keep the case private.
 
 ## 3.6 Freeze
 
