@@ -181,6 +181,7 @@ def package_checks(pkg, rep):
         rep.add("critical", "no-content-types", "package", 1,
                 "[Content_Types].xml is missing; the file will not open")
     not_well_formed = [n for n in pkg.xml_parts() if not pkg.well_formed(n)]
+    pkg.check_member_integrity()
     for n in not_well_formed[:25]:
         rep.add("critical", "xml-not-well-formed", part_label(n), 1,
                 "the part is not well formed XML; the file may not open or may be repaired")

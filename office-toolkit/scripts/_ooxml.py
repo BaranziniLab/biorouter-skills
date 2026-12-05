@@ -277,6 +277,12 @@ class Package:
     def xml_parts(self):
         return [n for n in self.names() if n.endswith(".xml") or n.endswith(".rels")]
 
+    def check_member_integrity(self):
+        # Parsing XML already validates those members through read().
+        for name in self.info:
+            if name not in self._xml:
+                self.read(name)
+
     def rels(self, part):
         """Relationships of `part` (or of the package for ''), as a list of dicts."""
         rels_name = rels_name_for(part)

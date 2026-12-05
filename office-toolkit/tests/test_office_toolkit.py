@@ -581,8 +581,13 @@ class PackageLimits(Base):
         self.assertNotChecked(path, "a member unpacks to more than its stated size; refused")
 
     def test_a_package_within_the_limits_is_read(self):
-        code, result = self.in_process(self.word("fine.docx", [("word/media/pad.bin", b"invented")]))
+        member = "word/media/pad.bin"
+        path = self.word("fine.docx", [(member, b"invented")])
+        with mock.patch.object(_ooxml.Package, "read", autospec=True,
+                               side_effect=_ooxml.Package.read) as read:
+            code, result = self.in_process(path)
         self.assertEqual(code, 0, result)
+        self.assertEqual([call.args[1] for call in read.call_args_list].count(member), 1)
 
     def test_member_comment_bytes_are_not_directory_headers(self):
         path = self.path("zip-comment.docx")
