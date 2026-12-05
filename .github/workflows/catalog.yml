@@ -113,3 +113,42 @@ jobs:
         if: always()
         run: |
           printf '%s\n' 'This audit checks release metadata and anchored Git input continuity. It does not build or inspect archives. Upstream drift is deferred.' >> "$GITHUB_STEP_SUMMARY"
+
+  live-app-catalog-metadata:
+    name: Live app catalog metadata (H19 and G1)
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /catalog.json
+            /provenance-baseline.json
+            /scripts/hygiene-baseline.json
+            /scripts/live-app-catalog-metadata.mjs
+            /scripts/lib/catalog-rules.mjs
+            /scripts/lib/hygiene-rules.mjs
+            /scripts/lib/frontmatter.mjs
+            /scripts/lib/repo.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Check live app catalog metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          app_ref=$(git ls-remote --exit-code https://github.com/BaranziniLab/biorouter.git refs/heads/main)
+          app_sha=${app_ref%%$'\t'*}
+          if [[ ! "$app_sha" =~ ^[0-9a-f]{40}$ || "$app_ref" != "$app_sha"$'\t'refs/heads/main ]]; then
+            echo 'Could not resolve a valid Biorouter app main commit' >&2
+            exit 1
+          fi
+          echo "Checking app catalog metadata at $app_sha"
+          catalog_url="https://raw.githubusercontent.com/BaranziniLab/biorouter/$app_sha/landing/catalog"
+          curl -fsSL "$catalog_url/jobs.json" -o "$RUNNER_TEMP/jobs.json"
+          curl -fsSL "$catalog_url/extensions.json" -o "$RUNNER_TEMP/extensions.json"
+          node scripts/live-app-catalog-metadata.mjs "$RUNNER_TEMP/jobs.json" "$RUNNER_TEMP/extensions.json"
