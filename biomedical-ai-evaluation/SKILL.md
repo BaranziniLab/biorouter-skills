@@ -4,7 +4,7 @@ description: Design, build, run, analyze and report evaluations of biomedical LL
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   origin: "adapted"
   credit: "Adapted from claude-api shared evals (Anthropic skills) by Anthropic, PBC (Apache-2.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
@@ -110,8 +110,8 @@ with `python3 -I`.
 
 ## Related skills
 
-- `phi-deidentification` and `clinical-text-deidentification` before patient-derived cases leave a
-  private chat.
+- Before patient-derived cases leave a private chat, use `phi-deidentification` for supported
+  structured data and your institution's approved process for clinical free-text de-identification.
 - `independent-review-loop` for an independent review of a design or a report.
 - `biosecurity-dual-use-screening` before releasing a benchmark that could help build a harmful
   capability.
