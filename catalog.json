@@ -65945,7 +65945,7 @@
       "release": {
         "tag": "skill-sql-duckdb-analytics",
         "asset": "sql-duckdb-analytics.zip",
-        "sha256": null
+        "sha256": "165142efab4f5c402b3a2ca5d25dbfe9a2d0cc2851a4d619b23d73c4af803e10"
       },
       "id": "sql-duckdb-analytics",
       "display_name": "SQL and DuckDB Analytics",
@@ -66066,7 +66066,7 @@
         },
         {
           "version": "1.0.1",
-          "date": null,
+          "date": "2026-12-05",
           "note": "Limit inspection to approved input paths, file readers and checked queries. Refuse INTO, recursive CTEs and CTE column lists. Check function calls in documented examples and cite the merged sandbox run."
         }
       ],
@@ -66118,7 +66118,7 @@
       "release": {
         "tag": "skill-office-toolkit",
         "asset": "office-toolkit.zip",
-        "sha256": null
+        "sha256": "5bda00176db8e2af1edb965ed3c6c803284460c92249c38ac25fdaf3d811d10d"
       },
       "id": "office-toolkit",
       "display_name": "Office Toolkit",
@@ -66338,7 +66338,7 @@
       "history": [
         {
           "version": "1.0.0",
-          "date": null,
+          "date": "2026-12-05",
           "note": "first release: read-only checks for Office and PDF files, with a Word redline comparison"
         }
       ],
