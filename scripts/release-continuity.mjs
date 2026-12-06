@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const ANCHOR = '0f4220f02a18148185b893453731d7dc2903ecf6';
+export const ANCHOR = 'd3908c455cf00eef23999cb2e7b6f1707db302e2';
 const PROVEN_IDS_SHA256 = '989f962c49b0a88b802dfffddbeb6330da536b670b915c50cd92fbb7b4532234';
 const BUILDER_INPUTS = [
   'LICENSE',
