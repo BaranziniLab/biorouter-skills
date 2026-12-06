@@ -18,8 +18,9 @@ folders and read it as different files. It opens only the SQL file you name and
 runs no SQL.
 
 Modes:
-  read    one SELECT, WITH, FROM-first, VALUES, DESCRIBE, SUMMARIZE, SHOW or
-          EXPLAIN statement.
+  read    one SELECT, nonrecursive WITH, FROM-first, VALUES, EXPLAIN, or
+          DESCRIBE, DESC, SUMMARIZE or SHOW of a checked query, quoted
+          absolute input path or allowed file reader.
   export  exactly one COPY (<read statement>) TO '<file in --out-dir>' with a
           short list of format options.
 
@@ -50,7 +51,10 @@ MAX_BYTES = 256 * 1024
 MAX_GLOB_ENTRIES = 5000
 EXIT_REFUSED = 3
 
-READ_FIRST = {"SELECT", "WITH", "FROM", "VALUES", "DESCRIBE", "SUMMARIZE", "SHOW", "EXPLAIN"}
+QUERY_FIRST = frozenset({"SELECT", "WITH", "FROM", "VALUES"})
+INSPECTION_FIRST = frozenset({"DESCRIBE", "DESC", "SUMMARIZE", "SHOW"})
+READ_FIRST = QUERY_FIRST | INSPECTION_FIRST | {"EXPLAIN"}
+FILE_READERS = frozenset({"READ_CSV", "READ_PARQUET", "READ_JSON", "READ_XLSX"})
 
 # Words that change state, load code, run other statements or reach outside.
 # QUERY and QUERY_TABLE run a string as SQL, which would hide a statement
@@ -58,7 +62,7 @@ READ_FIRST = {"SELECT", "WITH", "FROM", "VALUES", "DESCRIBE", "SUMMARIZE", "SHOW
 # same with serialized SQL, so a reader inside that text would never be seen.
 BANNED = {
     "ATTACH", "DETACH", "COPY", "EXPORT", "IMPORT", "INSTALL", "LOAD", "FORCE",
-    "SET", "RESET", "PRAGMA", "CALL", "CREATE", "DROP", "ALTER", "INSERT",
+    "SET", "RESET", "PRAGMA", "CALL", "CREATE", "DROP", "ALTER", "INSERT", "INTO",
     "UPDATE", "DELETE", "MERGE", "TRUNCATE", "USE", "VACUUM", "CHECKPOINT",
     "EXECUTE", "PREPARE", "DEALLOCATE", "BEGIN", "COMMIT", "ROLLBACK", "ABORT",
     "GRANT", "REVOKE", "COMMENT", "UPSERT", "REPLACE_INTO", "QUERY",
@@ -82,9 +86,7 @@ REFUSED_NAMES = {"CURRENT_SETTING", "LOAD_EXTENSION", "GETVARIABLE", "WHICH_SECR
 # The four readers are also judged by check_readers: one quoted path, inside an input
 # folder. Any other call is refused, so a DuckDB function this list has not vetted can
 # never run, whatever position it is called from. Fail closed.
-FUNCTIONS_ALLOWED = frozenset({
-    # file readers
-    "READ_CSV", "READ_PARQUET", "READ_JSON", "READ_XLSX",
+FUNCTIONS_ALLOWED = FILE_READERS | frozenset({
     # aggregates
     "COUNT", "SUM", "MIN", "MAX", "ARG_MAX", "AVG", "MEDIAN", "QUANTILE_CONT", "STDDEV_SAMP",
     "STRING_AGG",
@@ -108,8 +110,7 @@ GRAMMAR_BEFORE_PAREN = frozenset({
     "AND", "OR", "NOT", "IN", "ANY", "SOME", "ALL", "EXISTS", "BETWEEN",
     "CASE", "WHEN", "THEN", "ELSE", "DISTINCT", "VALUES", "ARRAY",
     "UNION", "EXCEPT", "INTERSECT", "LIMIT", "OFFSET", "PIVOT", "UNPIVOT",
-    "DESCRIBE", "SUMMARIZE", "SHOW",
-})
+}) | INSPECTION_FIRST
 # Unreserved words that are syntax only in one place, judged as calls everywhere else:
 # a window or an aggregate filter right after a call's ")", and BY after GROUP, ORDER
 # or PARTITION. EXCLUDE and REPLACE are star modifiers only after a select-all "*"
@@ -390,8 +391,8 @@ def inside_any(path, allow_dirs):
     return any(inside(path, d) for d in allow_dirs)
 
 
-def outside_error(value, line):
-    return Refused(f"the path {value[:80]!r} is outside the allowed folders", line)
+def outside_error(line):
+    return Refused("the path is outside the allowed folders", line)
 
 
 def check_glob(value, line, allow_dirs):
@@ -413,7 +414,7 @@ def check_glob(value, line, allow_dirs):
             if not os.path.isdir(folder):
                 continue
             if not inside_any(resolve(folder), allow_dirs):
-                raise outside_error(value, line)
+                raise outside_error(line)
             try:
                 entries = list(os.scandir(folder))
             except OSError:
@@ -424,12 +425,12 @@ def check_glob(value, line, allow_dirs):
                     raise Refused(f"the wildcard path reaches more than {MAX_GLOB_ENTRIES} entries; name a narrower folder", line)
                 path = os.path.join(folder, entry.name)
                 if not inside_any(resolve(path), allow_dirs):
-                    raise outside_error(value, line)
+                    raise outside_error(line)
                 listed.add(path)
         candidates = listed
     for path in candidates:
         if not inside_any(resolve(path), allow_dirs):
-            raise outside_error(value, line)
+            raise outside_error(line)
 
 
 def check_path_value(value, line, allow_dirs):
@@ -450,7 +451,7 @@ def check_path_value(value, line, allow_dirs):
         check_glob(value, line, allow_dirs)
         return
     if not inside_any(resolve(value), allow_dirs):
-        raise outside_error(value, line)
+        raise outside_error(line)
 
 
 def in_from_position(tokens, idx):
@@ -477,6 +478,27 @@ def check_strings(tokens, allow_dirs, skip_index=None):
 
 OPENING = {"(": ")", "[": "]", "{": "}"}
 CLOSING = frozenset(OPENING.values())
+
+
+def token_is(tokens, idx, kind, value):
+    return idx < len(tokens) and tokens[idx][:2] == (kind, value)
+
+
+def bracket_ends(tokens):
+    """Pair brackets so each CTE body or direct reader call can be skipped in one step."""
+    ends, stack = {}, []
+    for idx, (kind, value, _line) in enumerate(tokens):
+        if kind != "punct":
+            continue
+        if value in OPENING:
+            stack.append((idx, OPENING[value]))
+        elif value in CLOSING:
+            if stack and stack[-1][1] == value:
+                start, _closing = stack.pop()
+                ends[start] = idx
+            else:
+                stack.clear()
+    return ends
 
 
 def call_arguments(tokens, open_idx, name, line):
@@ -563,9 +585,87 @@ def check_readers(tokens, allow_dirs):
 
 
 def check_words(tokens):
-    for kind, value, line in tokens:
-        if kind == "word" and value in BANNED:
+    for idx, (kind, value, line) in enumerate(tokens):
+        if kind != "word":
+            continue
+        if value in BANNED:
             raise Refused(f"the word {value} is not allowed in a read-only query (quote it if it is a column name)", line)
+        if value == "WITH" and idx + 1 < len(tokens) and tokens[idx + 1][:2] == ("word", "RECURSIVE"):
+            raise Refused("WITH RECURSIVE is not allowed because the guard cannot check that it terminates", line)
+
+
+def check_cte_column_lists(tokens, ends):
+    """Read each WITH list at its own bracket level, skipping the CTE bodies.
+
+    This check only adds a refusal. It never exempts a call from the allowlist.
+    """
+    for idx, (kind, value, _line) in enumerate(tokens):
+        if (kind, value) != ("word", "WITH"):
+            continue
+        name = idx + 1
+        while name < len(tokens) and tokens[name][0] in ("word", "quoted"):
+            if token_is(tokens, name + 1, "punct", "("):
+                raise Refused(
+                    "a column list on a CTE name is not allowed. Name the columns with AS inside the CTE query",
+                    tokens[name][2],
+                )
+            if not token_is(tokens, name + 1, "word", "AS"):
+                break
+            body = name + 2
+            if token_is(tokens, body, "word", "NOT") and token_is(tokens, body + 1, "word", "MATERIALIZED"):
+                body += 2
+            elif token_is(tokens, body, "word", "MATERIALIZED"):
+                body += 1
+            close = ends.get(body)
+            if close is None or not token_is(tokens, body, "punct", "("):
+                break
+            if not token_is(tokens, close + 1, "punct", ","):
+                break
+            name = close + 2
+
+
+INSPECTION_REASON = (
+    "DESCRIBE, DESC, SUMMARIZE and SHOW require a quoted absolute input path, an allowed "
+    "file reader or a checked read query. Catalog listings and named tables or settings "
+    "are not supported"
+)
+
+
+def is_inspection_target(tokens, start, ends):
+    """Allow only a complete file target or the start of a query, never a named object."""
+    if start == len(tokens):
+        return False
+    kind, value, _line = tokens[start]
+    if kind in ("string", "quoted") and is_absolute(value):
+        # check_strings checks the absolute path against the allowed input folders.
+        end = start + 1
+    elif (kind in ("word", "quoted") and value.upper() in FILE_READERS
+          and token_is(tokens, start + 1, "punct", "(") and start + 1 in ends):
+        # check_readers and check_calls also validate the whole call.
+        end = ends[start + 1] + 1
+    else:
+        while token_is(tokens, start, "punct", "("):
+            start += 1
+        return start < len(tokens) and tokens[start][0] == "word" and tokens[start][1] in QUERY_FIRST
+    return end == len(tokens) or token_is(tokens, end, "punct", ")")
+
+
+def check_inspection_targets(tokens, ends):
+    # These keywords are reserved. DESC also serves as a sort direction after ORDER BY.
+    # A nested expression starts its own level, with a separate ORDER BY state.
+    order_by = [False]
+    for idx, (kind, value, line) in enumerate(tokens):
+        if kind == "punct":
+            if value in OPENING:
+                order_by.append(False)
+            elif value in CLOSING and len(order_by) > 1:
+                order_by.pop()
+        elif kind == "word":
+            if value in FROM_LIST_ENDS:
+                order_by[-1] = value == "ORDER" and token_is(tokens, idx + 1, "word", "BY")
+            if value in INSPECTION_FIRST and not (value == "DESC" and order_by[-1]):
+                if not is_inspection_target(tokens, idx + 1, ends):
+                    raise Refused(INSPECTION_REASON, line)
 
 
 def shown(name):
@@ -745,7 +845,13 @@ def check_calls(tokens):
 def check_read(tokens, allow_dirs):
     first = tokens[0]
     if first[0] != "word" or first[1] not in READ_FIRST:
-        raise Refused("a read-only statement starts with SELECT, WITH, FROM, VALUES, DESCRIBE, SUMMARIZE, SHOW or EXPLAIN", first[2])
+        raise Refused(
+            "a read-only statement starts with SELECT, nonrecursive WITH, FROM, VALUES, EXPLAIN, "
+            "or DESCRIBE, DESC, SUMMARIZE or SHOW with a checked input or query", first[2],
+        )
+    ends = bracket_ends(tokens)
+    check_cte_column_lists(tokens, ends)
+    check_inspection_targets(tokens, ends)
     check_words(tokens)
     check_names(tokens)
     check_readers(tokens, allow_dirs)

@@ -84,6 +84,32 @@ test('openBaseRef: a missing ref, a ref that names no commit, and a value that i
   assert.match(openBaseRef(f.root, 'main').commit, /^[0-9a-f]{40}$/);
 });
 
+test('openBaseRef: a tag cannot replace the full remote-tracking ref', (t) => {
+  const f = repo(t);
+  const base = git(f.root, 'rev-parse', 'HEAD').trim();
+  f.write('alpha/references/more.md', 'More.\n');
+  git(f.root, 'add', '-A');
+  git(f.root, 'commit', '-q', '-m', 'second');
+  const other = git(f.root, 'rev-parse', 'HEAD').trim();
+  const ref = 'refs/remotes/origin/main';
+  git(f.root, 'update-ref', ref, base);
+  git(f.root, 'tag', 'origin/main', other);
+  assert.equal(git(f.root, 'rev-parse', '--verify', '--quiet', 'origin/main^{commit}').trim(), other);
+  assert.equal(openBaseRef(f.root, ref).commit, base);
+  const full = cli(f.root, '--require-base', '--base-ref', ref, '--json');
+  assert.notEqual(full.status, 2, full.stderr);
+  assert.ok(full.json, full.stderr);
+
+  git(f.root, 'update-ref', '-d', ref);
+  git(f.root, 'tag', ref, other);
+  // Git can resolve the full spelling to a tag when the remote ref is missing.
+  assert.equal(git(f.root, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`).trim(), other);
+  assert.throws(() => openBaseRef(f.root, ref), /names no commit/);
+  const missing = cli(f.root, '--require-base', '--base-ref', ref, '--json');
+  assert.equal(missing.status, 2, missing.stderr);
+  assert.match(missing.stderr, /names no commit/);
+});
+
 test('openBaseRef: a shallow clone throws, so the base is never read from a cut history', (t) => {
   const f = repo(t);
   f.write('alpha/references/more.md', 'More.\n');
@@ -353,7 +379,8 @@ test('the catalog workflow runs H18 and the growth guard on every pull request a
   const pr = steps.find((s) => /^if: github\.event_name == 'pull_request'$/m.test(s));
   assert.ok(pr, 'no pull request step');
   assert.match(pr, /^ {2}BASE_REF: \$\{\{ github\.base_ref \}\}$/m);
-  assert.equal(runBlock(pr), 'node scripts/check-catalog.mjs --require-base --base-ref "origin/$BASE_REF"');
+  // The full ref: a tag named origin/<base> cannot stand in for the base branch.
+  assert.equal(runBlock(pr), 'node scripts/check-catalog.mjs --require-base --base-ref "refs/remotes/origin/$BASE_REF"');
   const push = steps.find((s) => /^if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'$/m.test(s));
   assert.ok(push, 'no step for a push to main');
   assert.match(push, /^shell: bash$/m);

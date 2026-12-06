@@ -4,8 +4,7 @@
 //   node scripts/upstream-drift.mjs            # table on stdout; never fails
 //   node scripts/upstream-drift.mjs --json
 //
-// Uses `gh api repos/<repo>/compare/<commit>...HEAD`, so it needs the GitHub
-// CLI and a token (GH_TOKEN in CI). Rows with source.maintained_here (an
+// Uses GitHub metadata APIs through the GitHub CLI and a token (GH_TOKEN in CI). Rows with source.maintained_here (an
 // archived upstream maintained in this repository) are skipped. When an
 // upstream path is recorded, only commits touching it count: the newest commit
 // on the path is compared with the pin (the compare API's file list stops at
@@ -66,35 +65,49 @@ export function driftTargets(catalog) {
 }
 
 function ghJson(args) {
-  const out = execFileSync('gh', ['api', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const out = execFileSync('gh', ['api', '--hostname', 'github.com', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   return JSON.parse(out);
 }
 
-/**
- * Compares one pin with its repository's head: { ahead, pathMoved } with no
- * paths, or also { latest, paths: [{ path, moved, latest }] } when paths are
- * given and the repository moved. Each path is asked about on its own, and the
- * pin moved when any path moved; `latest` is the newest commit on the first
- * path that moved, or on the first path when none did. `gh` runs `gh api` and
- * returns its JSON (a test passes a fake). A failure gives { error }.
- */
+const SHA = /^[0-9a-f]{40}$/;
+const PIN = /^[0-9a-f]{7,40}$/;
+const REPO = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\/[A-Za-z0-9_.-]+$/;
+const QUERY = 'query($owner:String!,$name:String!,$pin:String!){repository(owner:$owner,name:$name){nameWithOwner defaultBranchRef{target{... on Commit{oid}}} object(expression:$pin){... on Commit{oid}}}}';
+
+/** Compare metadata only. Every request is bound to one default-branch snapshot. */
 export function comparePin(repo, commit, paths, gh = ghJson) {
   try {
-    const head = gh([`repos/${repo}/compare/${commit}...HEAD`, '--jq', '{ahead: .ahead_by}']);
-    if (!paths.length || head.ahead === 0) return { ahead: head.ahead, pathMoved: head.ahead > 0 };
+    if (typeof repo !== 'string' || !REPO.test(repo) || typeof commit !== 'string' || !PIN.test(commit) || !Array.isArray(paths) || paths.some((p) => typeof p !== 'string' || !p)) throw new Error('invalid input');
+    const [owner, name] = repo.split('/');
+    const metadata = gh(['graphql', '-f', `query=${QUERY}`, '-f', `owner=${owner}`, '-f', `name=${name}`, '-f', `pin=${commit}`]);
+    const repository = metadata?.data?.repository;
+    const snapshot = repository?.defaultBranchRef?.target?.oid;
+    const pin = repository?.object?.oid;
+    if (metadata?.errors || typeof repository?.nameWithOwner !== 'string' || repository.nameWithOwner.toLowerCase() !== repo.toLowerCase() || !SHA.test(snapshot ?? '') || !SHA.test(pin ?? '') || !pin.startsWith(commit)) throw new Error('invalid repository metadata');
+    const compare = (base, head) => {
+      const result = gh([`repos/${repo}/compare/${base}...${head}?per_page=1&page=2`]);
+      if (!result || typeof result !== 'object' || 'files' in result || 'patch' in result || !Array.isArray(result.commits) || result.commits.some((c) => !c || 'files' in c || 'patch' in c) || !Number.isSafeInteger(result.ahead_by) || result.ahead_by < 0 || !Number.isSafeInteger(result.behind_by) || result.behind_by < 0 || !['ahead', 'behind', 'identical', 'diverged'].includes(result.status) || !SHA.test(result.base_commit?.sha ?? '') || !result.base_commit.sha.startsWith(base) || result.url !== `https://api.github.com/repos/${repository.nameWithOwner}/compare/${base}...${head}`) throw new Error('invalid comparison metadata');
+      const expected = result.ahead_by > 0 ? (result.behind_by > 0 ? 'diverged' : 'ahead') : (result.behind_by > 0 ? 'behind' : 'identical');
+      if (result.status !== expected) throw new Error('inconsistent comparison metadata');
+      return result;
+    };
+    const head = compare(pin, snapshot);
+    if (!paths.length || head.ahead_by === 0) return { ahead: head.ahead_by, pathMoved: head.ahead_by > 0 };
     const perPath = paths.map((p) => {
-      const latest = gh([`repos/${repo}/commits?path=${encodeURIComponent(p)}&per_page=1`, '--jq', '[.[0].sha]'])[0];
+      const values = gh([`repos/${repo}/commits?sha=${snapshot}&path=${encodeURIComponent(p)}&per_page=1`, '--jq', '[.[0].sha]']);
+      if (!Array.isArray(values) || values.length !== 1 || (values[0] !== null && !SHA.test(values[0] ?? ''))) throw new Error('invalid path metadata');
+      const latest = values[0];
       let moved = false;
-      if (latest && !latest.startsWith(commit)) {
-        const c = gh([`repos/${repo}/compare/${commit}...${latest}`, '--jq', '{status: .status}']);
+      if (latest && latest !== pin) {
+        const c = compare(pin, latest);
         moved = c.status === 'ahead' || c.status === 'diverged';
       }
       return { path: p, moved, latest: latest?.slice(0, 7) ?? null };
     });
     const shown = perPath.find((x) => x.moved) ?? perPath[0];
-    return { ahead: head.ahead, pathMoved: perPath.some((x) => x.moved), latest: shown.latest, paths: perPath };
-  } catch (e) {
-    return { error: String(e.stderr || e.message).trim().split('\n')[0] };
+    return { ahead: head.ahead_by, pathMoved: perPath.some((x) => x.moved), latest: shown.latest, paths: perPath };
+  } catch {
+    return { error: 'Could not read valid GitHub comparison metadata' };
   }
 }
 
