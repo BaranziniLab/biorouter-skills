@@ -142,6 +142,16 @@
     {
       "id": "clinical-databases",
       "files": {
+        "clinvar-lookup/SKILL.md": [
+          "cspec.genome.network",
+          "eutils.ncbi.nlm.nih.gov",
+          "ftp.ncbi.nlm.nih.gov",
+          "reg.clinicalgenome.org"
+        ],
+        "gnomad-frequencies/SKILL.md": [
+          "clinicalgenome.org",
+          "gnomad.broadinstitute.org"
+        ],
         "pharmacogenomics/examples/clinpgx_query.py": [
           "api.clinpgx.org"
         ]
