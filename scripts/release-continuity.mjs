@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const ANCHOR = 'd3908c455cf00eef23999cb2e7b6f1707db302e2';
-const PROVEN_IDS_SHA256 = '989f962c49b0a88b802dfffddbeb6330da536b670b915c50cd92fbb7b4532234';
+export const ANCHOR = 'e8f3504047d07720e558ab30ea14323128932245';
+const PROVEN_IDS_SHA256 = '78ab6d791c089e2e00255ff2629632e1e1c8b6237249cf279f5775d37c33e721';
 const BUILDER_INPUTS = [
   'LICENSE',
   'provenance-baseline.json',
@@ -167,7 +167,7 @@ export async function releaseMetadata(rows, token, request = fetch) {
 async function main() {
   const proof = JSON.parse(readFileSync(new URL('./release-continuity-anchor.json', import.meta.url), 'utf8'));
   const ids = proof.proven_ids;
-  if (proof.anchor !== ANCHOR || !Array.isArray(ids) || ids.length !== 197 ||
+  if (proof.anchor !== ANCHOR || !Array.isArray(ids) || ids.length !== 200 ||
       ids.some((id) => !SKILL_ID.test(id)) || !equal(ids, [...new Set(ids)].sort())) {
     throw new Error('invalid continuity proof manifest');
   }

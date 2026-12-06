@@ -1,7 +1,7 @@
 {
-  "anchor": "d3908c455cf00eef23999cb2e7b6f1707db302e2",
+  "anchor": "e8f3504047d07720e558ab30ea14323128932245",
   "evidence": "https://github.com/BaranziniLab/biorouter-skills/actions/runs/47253863144/job/144776116509",
-  "ids_sha256": "989f962c49b0a88b802dfffddbeb6330da536b670b915c50cd92fbb7b4532234",
+  "ids_sha256": "78ab6d791c089e2e00255ff2629632e1e1c8b6237249cf279f5775d37c33e721",
   "proven_ids": [
     "alignment",
     "alignment-files",
@@ -15,6 +15,7 @@
     "bench-assay-analysis",
     "bibliometric-science-mapping",
     "bids-neuroimaging",
+    "biomedical-ai-evaluation",
     "biomedical-imaging-pathology",
     "biosecurity-dual-use-screening",
     "cancer-genomics",
@@ -28,6 +29,7 @@
     "claim-evidence-integrity",
     "clinical-ai-modeling",
     "clinical-biostatistics",
+    "clinical-databases",
     "clinical-decision-support-review",
     "clinical-text-deidentification",
     "clinical-trial-protocol-drafting",
@@ -174,6 +176,7 @@
     "sequence-io",
     "sequence-manipulation",
     "simulation-optimization",
+    "single-cell",
     "skill-creator",
     "skill-package-security-audit",
     "small-rna-seq",
@@ -202,21 +205,43 @@
     "workflows"
   ],
   "previous_anchor": {
-    "commit": "0f4220f02a18148185b893453731d7dc2903ecf6",
+    "commit": "d3908c455cf00eef23999cb2e7b6f1707db302e2",
     "ids_sha256": "989f962c49b0a88b802dfffddbeb6330da536b670b915c50cd92fbb7b4532234",
     "proven_ids": 197
   },
   "new_archive_evidence": [
     {
-      "archive_sha256": "40c4052a87972736ba7c5f317a77e241ad22d537ece76d5081b71f53291d0de9",
+      "archive_sha256": "4a4bd778d74e61b1779601f1ed787c628b82b08241a0182099b6f9dd8410aa9d",
       "build_commit": "8d994d75c0a0222bae158ba4a24574c0170cc7f0",
-      "id": "metagenomics",
-      "observed_public_sha256": "40c4052a87972736ba7c5f317a77e241ad22d537ece76d5081b71f53291d0de9",
+      "id": "biomedical-ai-evaluation",
+      "observed_public_sha256": "4a4bd778d74e61b1779601f1ed787c628b82b08241a0182099b6f9dd8410aa9d",
       "published_date": "2026-12-06",
       "catalog_check_job_id": "145977115627",
       "catalog_check_run_id": "47616310764",
-      "retained_output_sha256": "0c05112f13588e822c29bfc4b9281a90dabf0f134ceb81e33933a4e1bff6e9e1",
-      "version": "1.3.1"
+      "retained_output_sha256": "7d7e972ec9163815624b825f4a781dc9a8c8ac271a40f98aaf8afb19b72b7e7d",
+      "version": "1.0.3"
+    },
+    {
+      "archive_sha256": "19eda05f8d4a7237e7096b4c930cd0a6e8d2a406a61a120dd8198db7115fa32a",
+      "build_commit": "52a6f6eab518d0adcd7a50d6b0b8383ed327ac94",
+      "id": "clinical-databases",
+      "observed_public_sha256": "19eda05f8d4a7237e7096b4c930cd0a6e8d2a406a61a120dd8198db7115fa32a",
+      "published_date": "2026-12-01",
+      "catalog_check_job_id": "143261773733",
+      "catalog_check_run_id": "46823209779",
+      "retained_output_sha256": "55dd1fefaac2af350d7ce8f93dc9653fd66e3a794280661b052a8b784bab07cc",
+      "version": "1.2.1"
+    },
+    {
+      "archive_sha256": "b02a43a937aabd4415879be1c46e448f9c83ac3d593052028f9e9675c25316e7",
+      "build_commit": "8d994d75c0a0222bae158ba4a24574c0170cc7f0",
+      "id": "single-cell",
+      "observed_public_sha256": "b02a43a937aabd4415879be1c46e448f9c83ac3d593052028f9e9675c25316e7",
+      "published_date": "2026-12-06",
+      "catalog_check_job_id": "145977115627",
+      "catalog_check_run_id": "47616310764",
+      "retained_output_sha256": "7d7e972ec9163815624b825f4a781dc9a8c8ac271a40f98aaf8afb19b72b7e7d",
+      "version": "1.3.2"
     }
   ]
 }
