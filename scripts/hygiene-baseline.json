@@ -259,10 +259,10 @@
     },
     {
       "rule": "H12",
-      "subject": "egress:clinical-databases:clinvar-lookup/SKILL.md@eedafbc3ad2d268d",
+      "subject": "egress:clinical-databases:clinvar-lookup/SKILL.md@751f5161014adb59",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "example PUT to the ClinGen allele registry; sends the variant the person gives, and is a documented call the agent may run"
+      "note": "example PUT to the ClinGen allele registry (reg.clinicalgenome.org); sends the variant the person gives, and is a documented call the agent may run. Pinned to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06; the call is the same line the 1.3.0 entry accepted, and the file differs from it only in its metadata.version line"
     },
     {
       "rule": "H12",
@@ -280,10 +280,10 @@
     },
     {
       "rule": "H12",
-      "subject": "egress:clinical-databases:gnomad-frequencies/SKILL.md@5726fc9b137a9d14",
+      "subject": "egress:clinical-databases:gnomad-frequencies/SKILL.md@c7e731e2fccdf79d",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "example GraphQL POST to the public gnomAD API; sends the variant query the person gives"
+      "note": "example GraphQL POST to the public gnomAD API (gnomad.broadinstitute.org); sends the variant query the person gives. Pinned to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06; the call is the same line the 1.3.0 entry accepted, and the file differs from it only in its metadata.version line"
     },
     {
       "rule": "H12",
