@@ -1357,17 +1357,19 @@
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@9a0715d5028dcad4",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@1766bf2c6de93396",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the text names the API path data/guideline in backticks in a sentence that says the records are not served there; H2 reads it as a file of the skill. Re-keyed when J-H02e changed the file; the path is not a file"
+      "note": "the text names the API path data/guideline in backticks in a sentence that says the records are not served there; H2 reads it as a file of the skill. Re-keyed to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06; the path is not a file",
+      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@9a0715d5028dcad4"
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@9a0715d5028dcad4",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@1766bf2c6de93396",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the text names the API path data/guidelineAnnotation in backticks, which is an API path and not a file of the skill. Re-keyed when J-H02e changed the file"
+      "note": "the text names the API path data/guidelineAnnotation in backticks, which is an API path and not a file of the skill. Re-keyed to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06",
+      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@9a0715d5028dcad4"
     },
     {
       "rule": "H2",
@@ -1973,10 +1975,11 @@
     },
     {
       "rule": "H6",
-      "subject": "body:clinical-databases:pharmacogenomics/SKILL.md@9a0715d5028dcad4",
+      "subject": "body:clinical-databases:pharmacogenomics/SKILL.md@1766bf2c6de93396",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the body is longer than the 500 line cap after J-H02e extended the skill; the item needs a split into references/ or a reviewed cap. Re-keyed when J-H02e changed the file"
+      "note": "the body of the published 1.2.1 file is longer than the 500 line cap; the item needs a split into references/ or a reviewed cap at its next release. Re-keyed to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06",
+      "rekeyed_from": "body:clinical-databases:pharmacogenomics/SKILL.md@9a0715d5028dcad4"
     },
     {
       "rule": "H6",
