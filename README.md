@@ -205,7 +205,7 @@ Several of these are adapted from [Anthropic's official Claude Code plugins](htt
 | [`long-read-sequencing`](bio-skills/long-read-sequencing) | 1.2.0 | 10 | ONT and PacBio basecalling, alignment, and structural-variant workflows. |
 | [`machine-learning`](bio-skills/machine-learning) | 1.2.0 | 6 | Biomarker discovery, model training, and cross-validation pipelines. |
 | [`metabolomics`](bio-skills/metabolomics) | 1.3.0 | 12 | Mass-spec and NMR metabolomics: metabolite identification, alignment and quantification, 1D NMR processing and steady-state 13C flux inference. |
-| [`metagenomics`](bio-skills/metagenomics) | 1.3.0 | 12 | Shotgun metagenome profiling and interpretation: host depletion, taxonomic and functional profiling, abundance, resistome and strain tracking, viral contigs, research-only clinical pathogen review and typing from metagenomes. Assembly and binning live in genome-assembly. |
+| [`metagenomics`](bio-skills/metagenomics) | 1.3.1 | 12 | Shotgun metagenome profiling and interpretation: host depletion, taxonomic and functional profiling, abundance, resistome and strain tracking, viral contigs, research-only clinical pathogen review and typing from metagenomes. Assembly and binning live in genome-assembly. |
 | [`methylation-analysis`](bio-skills/methylation-analysis) | 1.2.0 | 11 | Bisulfite alignment and differential methylation testing. |
 | [`microbiome`](bio-skills/microbiome) | 1.3.0 | 8 | 16S rRNA amplicon and microbiota community profiling. |
 | [`multi-omics-integration`](bio-skills/multi-omics-integration) | 1.2.0 | 6 | Bulk multi-omics integration on a shared sample axis: MOFA2, DIABLO and mixOmics, similarity network fusion and harmonization. Single-cell WNN and totalVI live in single-cell. |

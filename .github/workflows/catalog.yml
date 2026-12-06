@@ -103,8 +103,8 @@ jobs:
           node-version: '24'
       - name: Fetch audited anchor and catalog metadata
         run: |
-          git fetch --no-tags --filter=blob:none origin 0f4220f02a18148185b893453731d7dc2903ecf6
-          git show 0f4220f02a18148185b893453731d7dc2903ecf6:catalog.json > /dev/null
+          git fetch --no-tags --filter=blob:none origin d3908c455cf00eef23999cb2e7b6f1707db302e2
+          git show d3908c455cf00eef23999cb2e7b6f1707db302e2:catalog.json > /dev/null
       - name: Check release digests and anchored package inputs
         env:
           GITHUB_TOKEN: ${{ github.token }}

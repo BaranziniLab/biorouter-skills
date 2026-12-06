@@ -1,5 +1,5 @@
 {
-  "anchor": "0f4220f02a18148185b893453731d7dc2903ecf6",
+  "anchor": "d3908c455cf00eef23999cb2e7b6f1707db302e2",
   "evidence": "https://github.com/BaranziniLab/biorouter-skills/actions/runs/47253863144/job/144776116509",
   "ids_sha256": "989f962c49b0a88b802dfffddbeb6330da536b670b915c50cd92fbb7b4532234",
   "proven_ids": [
@@ -202,32 +202,21 @@
     "workflows"
   ],
   "previous_anchor": {
-    "commit": "d1d534791f59aafe327da5f647229d6c1883dca7",
-    "ids_sha256": "e3cf3c4f78e288583c351ba8bbbc9f268fafaa142f4db934b8860dd692b1679c",
-    "proven_ids": 195
+    "commit": "0f4220f02a18148185b893453731d7dc2903ecf6",
+    "ids_sha256": "989f962c49b0a88b802dfffddbeb6330da536b670b915c50cd92fbb7b4532234",
+    "proven_ids": 197
   },
   "new_archive_evidence": [
     {
-      "archive_sha256": "5bda00176db8e2af1edb965ed3c6c803284460c92249c38ac25fdaf3d811d10d",
-      "build_commit": "53808f5f9092f51a1fbe6d90ad44b3182b327e8d",
-      "id": "office-toolkit",
-      "observed_public_sha256": "5bda00176db8e2af1edb965ed3c6c803284460c92249c38ac25fdaf3d811d10d",
-      "published_date": "2026-12-05",
-      "catalog_check_job_id": "145865946266",
-      "catalog_check_run_id": "47581246849",
-      "retained_output_sha256": "4f16c60a75839c4648b53eed7beee9dabac32e5580c3ed40bc658b83da47e8b3",
-      "version": "1.0.0"
-    },
-    {
-      "archive_sha256": "165142efab4f5c402b3a2ca5d25dbfe9a2d0cc2851a4d619b23d73c4af803e10",
-      "build_commit": "53808f5f9092f51a1fbe6d90ad44b3182b327e8d",
-      "id": "sql-duckdb-analytics",
-      "observed_public_sha256": "165142efab4f5c402b3a2ca5d25dbfe9a2d0cc2851a4d619b23d73c4af803e10",
-      "published_date": "2026-12-05",
-      "catalog_check_job_id": "145865946266",
-      "catalog_check_run_id": "47581246849",
-      "retained_output_sha256": "4f16c60a75839c4648b53eed7beee9dabac32e5580c3ed40bc658b83da47e8b3",
-      "version": "1.0.1"
+      "archive_sha256": "40c4052a87972736ba7c5f317a77e241ad22d537ece76d5081b71f53291d0de9",
+      "build_commit": "8d994d75c0a0222bae158ba4a24574c0170cc7f0",
+      "id": "metagenomics",
+      "observed_public_sha256": "40c4052a87972736ba7c5f317a77e241ad22d537ece76d5081b71f53291d0de9",
+      "published_date": "2026-12-06",
+      "catalog_check_job_id": "145977115627",
+      "catalog_check_run_id": "47616310764",
+      "retained_output_sha256": "0c05112f13588e822c29bfc4b9281a90dabf0f134ceb81e33933a4e1bff6e9e1",
+      "version": "1.3.1"
     }
   ]
 }

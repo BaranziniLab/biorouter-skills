@@ -259,13 +259,6 @@
     },
     {
       "rule": "H12",
-      "subject": "egress:clinical-databases:clinvar-lookup/SKILL.md@eedafbc3ad2d268d",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "note": "example PUT to the ClinGen allele registry; sends the variant the person gives, and is a documented call the agent may run"
-    },
-    {
-      "rule": "H12",
       "subject": "egress:clinical-databases:clinvar-lookup/examples/clinvar_query.py@782e449f8bfb54e8",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
@@ -277,13 +270,6 @@
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
       "note": "an example client for the NCBI variation service (dbSNP); sends the rs number the person gives"
-    },
-    {
-      "rule": "H12",
-      "subject": "egress:clinical-databases:gnomad-frequencies/SKILL.md@5726fc9b137a9d14",
-      "wp": "W19-HYGIENE",
-      "since": "2026-12-03",
-      "note": "example GraphQL POST to the public gnomAD API; sends the variant query the person gives"
     },
     {
       "rule": "H12",
