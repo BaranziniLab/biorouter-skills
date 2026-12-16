@@ -4,7 +4,7 @@ description: "Drafts and checks a research data management and sharing plan: an 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Nature Skills by Yizhe Yuan and the Nature Skills contributors (Apache-2.0) and 2 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

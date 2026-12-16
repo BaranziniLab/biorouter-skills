@@ -4,7 +4,7 @@ description: Gate a causal design before estimation or interpretation. Walks the
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from everyday-causal-skills by Robson Tigre (MIT) and 4 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

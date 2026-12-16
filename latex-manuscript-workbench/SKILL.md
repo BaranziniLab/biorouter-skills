@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.9 or later, standard library only. A TeX distribution with latexmk (and bibtex or biber) for LaTeX builds, the Typst compiler for Typst builds, Poppler tools (pdfinfo, pdffonts, pdftotext, pdftoppm) for PDF checks, and macOS sandbox-exec or Linux bubblewrap for the build sandbox. A gate whose tool is missing reports NOT_RUN, never PASS. The scripts make no network call."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Auto-claude-code-research-in-sleep (ARIS) by wanshuiyin (MIT) and 2 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

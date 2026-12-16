@@ -4,7 +4,7 @@ description: "Plan computational protein design and validate designed binders be
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from binder-gauntlet skill by Anthropic (Apache-2.0) and 3 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -5,7 +5,7 @@ license: Apache-2.0 AND BSD-3-Clause
 compatibility: "Python 3.12 or later with NetworkX 3.7 (Leiden needs 3.7; Louvain works from 3.4), NumPy and SciPy. Matplotlib is needed only for drawing. The scripts read files you name and make no network calls."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (BSD-3-Clause)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

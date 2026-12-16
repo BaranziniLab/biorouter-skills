@@ -4,7 +4,7 @@ description: Get physical calculations right with tracked units and propagated m
 user-invocable: true
 license: Apache-2.0 AND MIT AND BSD-3-Clause
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/uncertainty-and-units, skills/sympy, skills/astropy); ideas and short adapted passages from the same repository at c21d13b3cc2894680229ba9959a53281acb9200e (skills/qutip, skills/pymatgen)"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT, BSD-3-Clause)."

@@ -4,7 +4,7 @@ description: "Translate a scientific manuscript, abstract, or lay summary into a
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from opencode."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

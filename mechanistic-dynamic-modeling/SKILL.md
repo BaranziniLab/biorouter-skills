@@ -6,7 +6,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.12 or later with numpy 2.5.5 and scipy 1.18.1 for the checking scripts (pinned in each script header; run with uv or python3 -I). The Tellurium helper needs Python 3.11 with Tellurium 2.2.13.1, libRoadRunner 2.10.0, Antimony 3.2.0, python-libsbml, python-libsedml and python-libcombine, installed once from PyPI. SALib, sbi, pyABC and Brian2 are named as tools a person may install; nothing here installs them."
 allowed-tools: Read Write Edit Bash
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

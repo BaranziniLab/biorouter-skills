@@ -4,7 +4,7 @@ description: Search the scholarly and biomedical literature, write a narrative l
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   origin: "adapted"
   credit: "Adapted from ARIS (novelty-check) by wanshuiyin (MIT) and 4 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

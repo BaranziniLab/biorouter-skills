@@ -4,7 +4,7 @@ description: Derive, prove, verify and audit mathematics, and develop the theory
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "anthropics/claude-plugins-official@0fbfda5a91f4adc311daca25acc99132f40f0b6e (plugins/math-proof, plugins/math-olympiad); K-Dense-AI/k-dense-byok@6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0; wanshuiyin/Auto-claude-code-research-in-sleep@da5ccc2a6bdf560631c0236c4902797a5a30c37a; James-Traina/compound-science@1ddb81fffbd95656322eed3577bee2080135d1af; Data-Wise/claude-plugins@f0c8935b994f0ee2cb7be385a838d17b28a55337"
   credit: "Adapted from math-proof and math-olympiad plugins by Anthropic (Apache-2.0) and 4 more."

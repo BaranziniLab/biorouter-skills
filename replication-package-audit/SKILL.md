@@ -4,7 +4,7 @@ description: "Audit a research package and its paper for reproducibility and pub
 user-invocable: true
 license: Apache-2.0 AND MIT AND BSD-3-Clause AND CC-BY-4.0 AND CC0-1.0
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "Aperivue/medsci-skills/skills/check-reporting@7e9d133dd0216c29b0e030729e3719c3db5e0973; uw-ssec/savvy/plugins/ai-research-workflows/skills/ensuring-reproducibility@e1084bba4ef18cfe9ce16a459e69df1ebe5018b0; claesbackman/AI-research-feedback/Skills/review-paper-code@949d82792ea20c30806147539ed2c70a8898260a"
   credit: "Adapted from medsci-skills by Aperivue (MIT) and 15 more."

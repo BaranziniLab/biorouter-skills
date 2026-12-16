@@ -4,7 +4,7 @@ description: "R house style: = for assignment, the native pipe |>, no space befo
 license: Apache-2.0
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from claude-code-r-skills (ab604) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

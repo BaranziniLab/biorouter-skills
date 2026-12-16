@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: PLIP
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from OpenBioMed by Pharmolix, and the account icycookies (account name only; no personal name is published) (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

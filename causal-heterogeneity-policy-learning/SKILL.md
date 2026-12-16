@@ -4,7 +4,7 @@ description: Estimate treatment effects with machine learning, from the average 
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "James-Traina/compound-science@1ddb81fffbd95656322eed3577bee2080135d1af (skills/causal-ml/references/high-dim-cross-fitting.md, connections-traditional.md)"
   credit: "Adapted from compound-science by James Traina (MIT)."

@@ -19,7 +19,7 @@ qc_checkpoints:
   - after_validation: "Held-out cohort (not in-cohort CV, biased at n<<p); batch correlated with every factor; batch corrected ONCE"
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

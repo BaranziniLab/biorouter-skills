@@ -4,7 +4,7 @@ description: Develop, validate and model measurement instruments and latent vari
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from Diverga by Hosung You (MIT) and 3 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

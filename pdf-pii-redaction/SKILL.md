@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.10 or later, Tesseract 4 or 5 and the pinned English OCR model; pypdfium2 5.12.1 in the skill's own runtime, installed hash-locked by setup_runtime.py after the person agrees. Runs locally under an operating-system sandbox with networking denied."
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   origin: "adapted"
   credit: "Adapted from claude-skills by Gleb Kalinin (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

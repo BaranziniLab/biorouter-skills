@@ -4,7 +4,7 @@ description: "Turn a research or work meeting transcript, or rough notes, into m
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from claude-skills (meeting skills) by Gleb Kalinin (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

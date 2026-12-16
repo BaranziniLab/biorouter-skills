@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of Causal Heterogeneity and Policy L
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   status: "superseded_by:causal-heterogeneity-policy-learning"
   origin: "in-house"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."

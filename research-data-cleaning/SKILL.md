@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.9 or later, standard library only, for the bundled commands; pyarrow for Parquet and openpyxl for .xlsx profiles (never installed by the scripts); R with dplyr 1.2 or later for the recipes. Everything runs locally with no network calls."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Knowledge Work Plugins by Anthropic PBC (Apache-2.0) and 4 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

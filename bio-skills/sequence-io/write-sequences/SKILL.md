@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of sequence-io/sequence-io-write-seq
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   status: "superseded_by:sequence-io/sequence-io-write-sequences"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

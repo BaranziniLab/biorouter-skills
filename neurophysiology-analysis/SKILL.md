@@ -4,7 +4,7 @@ description: Analyse extracellular electrophysiology and physiological signals, 
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/neurokit2, skills/neuropixels-analysis, skills/nwb-conversion)"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 1 more."

@@ -19,7 +19,7 @@ qc_checkpoints:
   - after_de: "baseMean reported with every call (significant FC on a ~5-count miRNA is noise)"
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

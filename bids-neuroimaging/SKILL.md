@@ -4,7 +4,7 @@ description: "Organise, convert, validate, query, de-identify, document and depo
 user-invocable: true
 license: Apache-2.0 AND CC-BY-4.0
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (CC-BY-4.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

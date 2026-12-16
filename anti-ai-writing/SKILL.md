@@ -4,7 +4,7 @@ description: "Finds and removes the stock patterns that make prose read as machi
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from academic text editor by AIScientists-Dev (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -4,7 +4,7 @@ description: "A gate for biological work with dual-use potential. Use first, bef
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from OpenAI4S (openai4s contributors) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

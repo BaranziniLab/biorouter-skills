@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: "Python 3.9 or later, standard library only, for the allocation script. It reads and writes files you name and makes no network calls."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "in-house"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

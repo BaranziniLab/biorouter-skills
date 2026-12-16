@@ -4,7 +4,7 @@ description: "Answer questions about local Parquet, CSV, TSV, JSON and Excel fil
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   origin: "adapted"
   credit: "Adapted from duckdb-skills (read-file, query, convert-file) by Stichting DuckDB Foundation (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

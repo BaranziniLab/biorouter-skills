@@ -4,7 +4,7 @@ description: "Review a pull request, a branch, a commit or the working-tree diff
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "anthropics/claude-plugins-official/plugins/code-review@73c8cf3ea7e296057b467990f2f5d61b4c922260 (v1.0.1, c905cd8 command); plugins/pr-review-toolkit at the same commit; plugins/security-guidance@0fbfda5a91f4adc311daca25acc99132f40f0b6e; openai/codex@b9e830fb986ae478ce59c3c97408bdfa1bd5ddab (review prompts); anomalyco/opencode@449c128a5b225efcf986201d57519697d8bb7fe1 (review prompt); posit-dev/skills/posit-dev/critical-code-reviewer and review-testing@951959403f4ecc9d0274adf35538fc67153b6f31"
   credit: "Adapted from code-review plugin by Anthropic (Apache-2.0) and 3 more."

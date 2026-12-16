@@ -4,7 +4,7 @@ description: "Plan, run and review forecasting of non-omics time series: sensors
 user-invocable: true
 license: Apache-2.0 AND BSD-3-Clause
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (Apache-2.0, BSD-3-Clause)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

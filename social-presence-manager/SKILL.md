@@ -4,7 +4,7 @@ description: "Plan and draft posts and profile updates for a researcher's social
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "NousResearch/hermes-agent/skills/social-media/xurl@9d88be04def04247afa3ce4561a0b18a10a669cf"
   credit: "Adapted from xurl (secret-safety rules) by Nous Research (MIT) and 1 more."

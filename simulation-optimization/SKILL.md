@@ -4,7 +4,7 @@ description: Simulate queues, resources and processes with SimPy, and optimise w
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills@ec59a29a03d5c40f73ab40878df04860bc00e876 (skills/simpy, skills/pymoo); wanshuiyin/Auto-claude-code-research-in-sleep@da5ccc2a6bdf560631c0236c4902797a5a30c37a (skills/dse-loop)"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT, Apache-2.0) and 1 more."

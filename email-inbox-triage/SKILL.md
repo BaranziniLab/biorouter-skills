@@ -4,7 +4,7 @@ description: "Triage email and draft replies from pasted messages or exported .m
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "NousResearch/hermes-agent/skills/email/email-inbox-triage@9d88be04def04247afa3ce4561a0b18a10a669cf"
   credit: "Adapted from email-inbox-triage by Nous Research (MIT) and 2 more."

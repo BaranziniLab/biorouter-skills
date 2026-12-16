@@ -4,7 +4,7 @@ description: "Revise your own work (a manuscript, an analysis, a research pipeli
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from K-Dense BYOK by K-Dense (MIT) and 2 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

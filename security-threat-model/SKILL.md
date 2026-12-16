@@ -4,7 +4,7 @@ description: "System-level threat modelling for research software, data pipeline
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "openai/skills/skills/.curated/security-threat-model@49f948faa9258a0c61caceaf225e179651397431"
   credit: "Adapted from security-threat-model by OpenAI (Apache-2.0)."

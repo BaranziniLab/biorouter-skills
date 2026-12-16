@@ -4,7 +4,7 @@ description: "Build a dated, sourced dossier on a drug target and the diseases i
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from Science Skills (opentargets_database) (Google LLC)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

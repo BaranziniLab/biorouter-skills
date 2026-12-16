@@ -4,7 +4,7 @@ description: "Advisory cost, identity and configuration hygiene for a personal, 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from agent-toolkit-for-aws (aws-core skills) by Amazon Web Services (Apache-2.0) and 3 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

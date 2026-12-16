@@ -5,7 +5,7 @@ user-invocable: true
 license: Apache-2.0
 compatibility: "Reads public scholarly records through the Literature extension where it offers a route, or from files the person pastes or exports. The optional helper script needs Python 3.9 or later, standard library only, and makes no network calls."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from orcid-mcp-server (orcid-guide) by Casey Hand (Apache-2.0) and 3 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

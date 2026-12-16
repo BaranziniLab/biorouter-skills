@@ -4,7 +4,7 @@ description: "Transcribe interview, meeting and lecture recordings on this compu
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from OpenAI Skills transcribe (OpenAI)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

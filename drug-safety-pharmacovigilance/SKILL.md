@@ -4,7 +4,7 @@ description: "Look up FDA drug safety and regulatory records for research throug
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from openfda_database skill (Google LLC) and 4 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

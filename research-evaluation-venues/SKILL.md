@@ -4,7 +4,7 @@ description: Choose where to publish or present work and get it ready for that v
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   origin: "adapted"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 2 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

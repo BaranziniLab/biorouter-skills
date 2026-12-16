@@ -4,7 +4,7 @@ description: "Analyze health disparities and population health for research: str
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "K-Dense-AI/k-dense-byok@6a55f5ce6f4bd9ac7ff75d01ec20d7f27073a9f0 (web/src/data/workflows.json: health-equity-analysis, population-health-assessment, inequality-measurement)"
   credit: "Adapted from K-Dense BYOK by K-Dense (MIT)."

@@ -4,7 +4,7 @@ description: "Use when research or scientific code must be shown correct before 
 license: Apache-2.0 AND BSD-3-Clause AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "adapted"
   upstream: "uw-ssec/savvy/plugins/ai-research-workflows/skills/hardening-research-code@dcfafa2439acd27826389a84db8a16ec2e169cca"
   credit: "Adapted from savvy by UW-SSEC, University of Washington (BSD-3-Clause) and 5 more."

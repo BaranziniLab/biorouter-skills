@@ -4,7 +4,7 @@ description: Screen a paper or its supplement for inconsistencies that a person 
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from ai4s-skills by The AI4S Skills Contributors (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

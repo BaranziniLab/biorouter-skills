@@ -4,7 +4,7 @@ description: Plan and carry out qualitative analysis of interviews, focus groups
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   origin: "adapted"
   upstream: "keemanxp/thematic-analysis-skill@b4f30e32 (MIT, Chuah Kee Man) and wentorai/research-plugins@bf44b3cd (MIT, Wentor AI), rewritten for Biorouter; synthetic pilot transcripts are native, after an idea by glebis/claude-skills (MIT, Gleb Kalinin)"
   credit: "Adapted from thematic-analysis-skill by Chuah Kee Man (keemanxp) (MIT) and 1 more."
