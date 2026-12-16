@@ -4,7 +4,7 @@ description: "Prepare material for a technology transfer office or patent attorn
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Auto-claude-code-research-in-sleep by wanshuiyin (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

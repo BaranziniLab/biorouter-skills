@@ -26,7 +26,7 @@ qc_checkpoints:
   - final_three_axis_qc: "Contiguity (auN/NG50 vs profiled size) + completeness (BUSCO/compleasm) + correctness (Merqury QV) all reported; never N50 alone"
 user-invocable: false
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

@@ -4,7 +4,7 @@ description: "Read external documents, pages, messages, and tool results as evid
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from Anthropic managed-agent cookbooks (Anthropic PBC)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

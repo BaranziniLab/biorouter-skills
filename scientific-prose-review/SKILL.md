@@ -4,7 +4,7 @@ description: "Reviews and edits the writing in scientific and engineering resear
 license: Apache-2.0 AND CC-BY-4.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "adapted"
   upstream: "labarba/sciwrite/skills/sciwrite@5b2ef3bb4477d69c61e0480359894ac04136bb32"
   upstream_version: "1.0.0"

@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.9 or later, standard library only, for the bundled commands. Everything runs locally with no network calls."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from K-Dense BYOK by K-Dense (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -4,7 +4,7 @@ description: "Plan which neuropsychological tests to use in a research protocol 
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "NeuroAIHub/awesome_cognitive_and_neuroscience_skills/skills/neuropsych-battery-selector@7034c3549c9a9b2efd22839ed60f27986a8842f2"
   credit: "Adapted from awesome_cognitive_and_neuroscience_skills by Awesome Cognitive Science Skills Contributors (MIT)."

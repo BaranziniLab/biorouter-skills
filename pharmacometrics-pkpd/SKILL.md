@@ -6,7 +6,7 @@ license: Apache-2.0 AND MIT
 compatibility: Python 3.12 or later with numpy 2.5.5 and scipy 1.18.1 (pinned in each script header; run with uv). No network access at run time and no proprietary software. NONMEM, Monolix, Phoenix, Simcyp and GastroPlus are named only as tools a person may own; nothing here calls them.
 allowed-tools: Read Write Edit Bash
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

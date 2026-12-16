@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Needs only Python 3 for the optional checklist script, which runs offline and reads one JSON file. Cohort counts come from the UCSF OMOP or UCSF Clinical Data Warehouse extension only after the person approves each query."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from medical-research-skills by AIpoch (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

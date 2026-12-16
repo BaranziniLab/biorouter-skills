@@ -28,7 +28,7 @@ qc_checkpoints:
   - after_hit_calling: "Tier-1 hits = 3-method consensus; Tier-2 = 2 of 3; Tier-3 = single-method exploratory"
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "GPTomics/bioSkills@d91ed3d"
   origin: "third-party"
   credit: "From bioSkills by GPTomics (MIT), packaged for Biorouter by the Baranzini Lab."

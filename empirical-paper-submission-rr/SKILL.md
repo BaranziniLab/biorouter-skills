@@ -4,7 +4,7 @@ description: Take a research paper through submission, revise-and-resubmit and r
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from ARIS (resubmit-pipeline) by wanshuiyin (MIT) and 3 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

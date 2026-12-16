@@ -4,7 +4,7 @@ description: "Improve a concrete artifact (a prompt, an analysis pipeline, an ag
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from Scientific Agent Skills by K-Dense Inc. (MIT) and 3 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

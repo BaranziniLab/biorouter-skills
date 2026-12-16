@@ -4,7 +4,7 @@ description: "Plans a cloning project from idea to a verified plasmid: choose be
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "jvogan/motif@c4e12a721f9e0cc6403e8859b6efb067256e0d62; snap-stanford/biomni@77488682d7f687486742a19f5177a1ea37cfb698"
   credit: "Adapted from motif by Jacob Vogan (MIT) and 1 more."

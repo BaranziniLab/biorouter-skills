@@ -4,7 +4,7 @@ description: "Make Python data and numerical code faster and lighter on memory: 
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "in-house"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

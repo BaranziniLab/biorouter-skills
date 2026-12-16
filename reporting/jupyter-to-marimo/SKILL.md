@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of reporting/reporting-marimo-notebo
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   status: "superseded_by:reporting/reporting-marimo-notebook"
   origin: "third-party"
   credit: "From marimo-team/skills by marimo (Apache-2.0), packaged for Biorouter by the Baranzini Lab."

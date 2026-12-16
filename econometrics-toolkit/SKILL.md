@@ -4,7 +4,7 @@ description: Estimate applied econometric models with the inference the design n
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from pyfixest by py-econometrics (The PyFixest Authors) (MIT) and 5 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

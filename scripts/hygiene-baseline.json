@@ -1112,94 +1112,107 @@
     },
     {
       "rule": "H2",
-      "subject": "path:alternative-splicing:long-read-splicing/SKILL.md:references/discovery-tools-isoquant-bambu-sqanti3.md@ef2446ccd2aa3bb9",
+      "subject": "path:alternative-splicing:long-read-splicing/SKILL.md:references/discovery-tools-isoquant-bambu-sqanti3.md@1b9dc89f17eabbff",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "long-read-splicing/SKILL.md names `references/discovery-tools-isoquant-bambu-sqanti3.md`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release"
+      "note": "long-read-splicing/SKILL.md names `references/discovery-tools-isoquant-bambu-sqanti3.md`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:alternative-splicing:long-read-splicing/SKILL.md:references/discovery-tools-isoquant-bambu-sqanti3.md@ef2446ccd2aa3bb9"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:compound-screen-analysis/SKILL.md:scripts/test_chemoinformatics_enrichment.py@83736a4b5b1d3b93",
+      "subject": "path:chemoinformatics:compound-screen-analysis/SKILL.md:scripts/test_chemoinformatics_enrichment.py@c7b71caa05d705e8",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples"
+      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:compound-screen-analysis/SKILL.md:scripts/test_chemoinformatics_enrichment.py@83736a4b5b1d3b93"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:covalent-design/SKILL.md:=O@b5230a723ea74e45",
+      "subject": "path:chemoinformatics:covalent-design/SKILL.md:=O@ee5f404e26f766ef",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "covalent-design/SKILL.md writes `=O`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release"
+      "note": "covalent-design/SKILL.md writes `=O`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:covalent-design/SKILL.md:=O@b5230a723ea74e45"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:covalent-design/SKILL.md:=[OX1]@b5230a723ea74e45",
+      "subject": "path:chemoinformatics:covalent-design/SKILL.md:=[OX1]@ee5f404e26f766ef",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "covalent-design/SKILL.md writes `=[OX1]`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release"
+      "note": "covalent-design/SKILL.md writes `=[OX1]`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:covalent-design/SKILL.md:=[OX1]@b5230a723ea74e45"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:drug-landscape-report/SKILL.md:scripts/test_chemoinformatics_enrichment.py@de07b75b22e663b1",
+      "subject": "path:chemoinformatics:drug-landscape-report/SKILL.md:scripts/test_chemoinformatics_enrichment.py@b6ae452a53edf2ea",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples"
+      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:drug-landscape-report/SKILL.md:scripts/test_chemoinformatics_enrichment.py@de07b75b22e663b1"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:drug-target-assessment/SKILL.md:scripts/test_chemoinformatics_enrichment.py@e215396c8768a538",
+      "subject": "path:chemoinformatics:drug-target-assessment/SKILL.md:scripts/test_chemoinformatics_enrichment.py@8d024538dfb0b010",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples"
+      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:drug-target-assessment/SKILL.md:scripts/test_chemoinformatics_enrichment.py@e215396c8768a538"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:ligand-docking-poses/SKILL.md:scripts/test_chemoinformatics_enrichment.py@ff5932df4f8b8e5f",
+      "subject": "path:chemoinformatics:ligand-docking-poses/SKILL.md:scripts/test_chemoinformatics_enrichment.py@19dfd367fe5765c9",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples"
+      "note": "the SKILL.md names scripts/test_chemoinformatics_enrichment.py \"in the repository\": a repository-level script outside the item folder, named on purpose as the test of the bundle examples. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:ligand-docking-poses/SKILL.md:scripts/test_chemoinformatics_enrichment.py@ff5932df4f8b8e5f"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:molecular-standardization/SKILL.md:C@85c61bf8df41f105",
+      "subject": "path:chemoinformatics:molecular-standardization/SKILL.md:C@be9e45b127758073",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "molecular-standardization/SKILL.md writes `C`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release"
+      "note": "molecular-standardization/SKILL.md writes `C`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:molecular-standardization/SKILL.md:C@85c61bf8df41f105"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:substructure-search/SKILL.md:=O@0e21f8a41ca51b6a",
+      "subject": "path:chemoinformatics:substructure-search/SKILL.md:=O@f89dc8c6a7de9565",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "substructure-search/SKILL.md writes `=O`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release"
+      "note": "substructure-search/SKILL.md writes `=O`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:substructure-search/SKILL.md:=O@0e21f8a41ca51b6a"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:substructure-search/SKILL.md:=[OX1]@0e21f8a41ca51b6a",
+      "subject": "path:chemoinformatics:substructure-search/SKILL.md:=[OX1]@f89dc8c6a7de9565",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "substructure-search/SKILL.md writes `=[OX1]`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release"
+      "note": "substructure-search/SKILL.md writes `=[OX1]`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:substructure-search/SKILL.md:=[OX1]@0e21f8a41ca51b6a"
     },
     {
       "rule": "H2",
-      "subject": "path:chemoinformatics:substructure-search/SKILL.md:[F,Cl,Br,I]@0e21f8a41ca51b6a",
+      "subject": "path:chemoinformatics:substructure-search/SKILL.md:[F,Cl,Br,I]@f89dc8c6a7de9565",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "substructure-search/SKILL.md writes `[F,Cl,Br,I]`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release"
+      "note": "substructure-search/SKILL.md writes `[F,Cl,Br,I]`, a chemical string, an option or a placeholder, not a file of the item; fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:chemoinformatics:substructure-search/SKILL.md:[F,Cl,Br,I]@0e21f8a41ca51b6a"
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-biostatistics:make-figures/SKILL.md:references/exemplar_diagrams/@eac51251abcf4cf7",
+      "subject": "path:clinical-biostatistics:make-figures/SKILL.md:references/exemplar_diagrams/@ec707bb6ab1466d8",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "make-figures/SKILL.md names `references/exemplar_diagrams/`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release"
+      "note": "make-figures/SKILL.md names `references/exemplar_diagrams/`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:clinical-biostatistics:make-figures/SKILL.md:references/exemplar_diagrams/@eac51251abcf4cf7"
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-biostatistics:make-figures/SKILL.md:templates/official/@eac51251abcf4cf7",
+      "subject": "path:clinical-biostatistics:make-figures/SKILL.md:templates/official/@ec707bb6ab1466d8",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "make-figures/SKILL.md names `templates/official/`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release"
+      "note": "make-figures/SKILL.md names `templates/official/`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:clinical-biostatistics:make-figures/SKILL.md:templates/official/@eac51251abcf4cf7"
     },
     {
       "rule": "H2",
@@ -1357,19 +1370,19 @@
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@1766bf2c6de93396",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@1b1ba54be487dbee",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the text names the API path data/guideline in backticks in a sentence that says the records are not served there; H2 reads it as a file of the skill. Re-keyed to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06; the path is not a file",
-      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@9a0715d5028dcad4"
+      "note": "the text names the API path data/guideline in backticks in a sentence that says the records are not served there; H2 reads it as a file of the skill. Re-keyed to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06; the path is not a file. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guideline@1766bf2c6de93396"
     },
     {
       "rule": "H2",
-      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@1766bf2c6de93396",
+      "subject": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@1b1ba54be487dbee",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the text names the API path data/guidelineAnnotation in backticks, which is an API path and not a file of the skill. Re-keyed to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06",
-      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@9a0715d5028dcad4"
+      "note": "the text names the API path data/guidelineAnnotation in backticks, which is an API path and not a file of the skill. Re-keyed to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:clinical-databases:pharmacogenomics/SKILL.md:data/guidelineAnnotation@1766bf2c6de93396"
     },
     {
       "rule": "H2",
@@ -1408,10 +1421,11 @@
     },
     {
       "rule": "H2",
-      "subject": "path:immunoinformatics:hla-typing/SKILL.md:data/hla_reference_dna.fasta@1d8d3d94c35d7908",
+      "subject": "path:immunoinformatics:hla-typing/SKILL.md:data/hla_reference_dna.fasta@1a13506684c39161",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "hla-typing/SKILL.md names `data/hla_reference_dna.fasta`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release"
+      "note": "hla-typing/SKILL.md names `data/hla_reference_dna.fasta`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:immunoinformatics:hla-typing/SKILL.md:data/hla_reference_dna.fasta@1d8d3d94c35d7908"
     },
     {
       "rule": "H2",
@@ -1457,10 +1471,11 @@
     },
     {
       "rule": "H2",
-      "subject": "path:ralph:SKILL.md:scripts/summarise.py@3167dc0571d82c7b",
+      "subject": "path:ralph:SKILL.md:scripts/summarise.py@1a07ee45fe4f2d32",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "SKILL.md names `scripts/summarise.py`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release"
+      "note": "SKILL.md names `scripts/summarise.py`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:ralph:SKILL.md:scripts/summarise.py@3167dc0571d82c7b"
     },
     {
       "rule": "H2",
@@ -1863,10 +1878,11 @@
     },
     {
       "rule": "H2",
-      "subject": "path:scientific-machine-learning:SKILL.md:scripts/compare_runs.py@13e84cef6fb4e2fa",
+      "subject": "path:scientific-machine-learning:SKILL.md:scripts/compare_runs.py@df0d8e90017f0794",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "SKILL.md names `scripts/compare_runs.py`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release"
+      "note": "SKILL.md names `scripts/compare_runs.py`, which is not a file of this item (it comes from the upstream material or an example layout); fixing it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "path:scientific-machine-learning:SKILL.md:scripts/compare_runs.py@13e84cef6fb4e2fa"
     },
     {
       "rule": "H2",
@@ -1919,24 +1935,27 @@
     },
     {
       "rule": "H4",
-      "subject": "gone-id:autoskill-workflow-discovery:SKILL.md:develop-biorouter-extension@80a706d78e50ce74",
+      "subject": "gone-id:autoskill-workflow-discovery:SKILL.md:develop-biorouter-extension@e13c16009fa9aeef",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the skill points to the retired `develop-biorouter-extension` skill; fixing the pointer changes the published archive and belongs to the item's next release"
+      "note": "the skill points to the retired `develop-biorouter-extension` skill; fixing the pointer changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "gone-id:autoskill-workflow-discovery:SKILL.md:develop-biorouter-extension@80a706d78e50ce74"
     },
     {
       "rule": "H4",
-      "subject": "gone-id:empirical-benchmark-harness:SKILL.md:skill-creator@58aef3b07b54df49",
+      "subject": "gone-id:empirical-benchmark-harness:SKILL.md:skill-creator@2940b939ad02b47b",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the skill names `skill-creator`, which Biorouter's built-in develop-biorouter-skill replaced; the name is kept as the upstream tool's name, and a change to the folder belongs to the item's next release"
+      "note": "the skill names `skill-creator`, which Biorouter's built-in develop-biorouter-skill replaced; the name is kept as the upstream tool's name, and a change to the folder belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "gone-id:empirical-benchmark-harness:SKILL.md:skill-creator@58aef3b07b54df49"
     },
     {
       "rule": "H4",
-      "subject": "gone-id:network-analysis:SKILL.md:scientific-visual-communication@d18bdf80bc12d3fd",
+      "subject": "gone-id:network-analysis:SKILL.md:scientific-visual-communication@7f03881e05fee754",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the skill points to `scientific-visual-communication`, now merged into scientific-artifacts; fixing the pointer changes the published archive and belongs to the item's next release"
+      "note": "the skill points to `scientific-visual-communication`, now merged into scientific-artifacts; fixing the pointer changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "gone-id:network-analysis:SKILL.md:scientific-visual-communication@d18bdf80bc12d3fd"
     },
     {
       "rule": "H5",
@@ -1968,32 +1987,35 @@
     },
     {
       "rule": "H6",
-      "subject": "body:clinical-biostatistics:make-figures/SKILL.md@eac51251abcf4cf7",
+      "subject": "body:clinical-biostatistics:make-figures/SKILL.md@ec707bb6ab1466d8",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "the body of make-figures/SKILL.md is 537 lines, over the 500 line cap; moving detail into references/ changes the published archive and belongs to the item's next release"
+      "note": "the body of make-figures/SKILL.md is 537 lines, over the 500 line cap; moving detail into references/ changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "body:clinical-biostatistics:make-figures/SKILL.md@eac51251abcf4cf7"
     },
     {
       "rule": "H6",
-      "subject": "body:clinical-databases:pharmacogenomics/SKILL.md@1766bf2c6de93396",
+      "subject": "body:clinical-databases:pharmacogenomics/SKILL.md@1b1ba54be487dbee",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the body of the published 1.2.1 file is longer than the 500 line cap; the item needs a split into references/ or a reviewed cap at its next release. Re-keyed to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06",
-      "rekeyed_from": "body:clinical-databases:pharmacogenomics/SKILL.md@9a0715d5028dcad4"
+      "note": "the body of the published 1.2.1 file is longer than the 500 line cap; the item needs a split into references/ or a reviewed cap at its next release. Re-keyed to the published 1.2.1 file when main was set back to 1.2.1 on 2026-12-06. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "body:clinical-databases:pharmacogenomics/SKILL.md@1766bf2c6de93396"
     },
     {
       "rule": "H6",
-      "subject": "body:phi-deidentification:SKILL.md@305784ed75a95162",
+      "subject": "body:phi-deidentification:SKILL.md@fe8347a45f9d8e5f",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "the body of SKILL.md is 602 lines, over the 500 line cap; moving detail into references/ changes the published archive and belongs to the item's next release"
+      "note": "the body of SKILL.md is 602 lines, over the 500 line cap; moving detail into references/ changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "body:phi-deidentification:SKILL.md@305784ed75a95162"
     },
     {
       "rule": "H6",
-      "subject": "body:scientific-prose-review:SKILL.md@9e74c420727ed617",
+      "subject": "body:scientific-prose-review:SKILL.md@0240d4219ac8bb60",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "the body of SKILL.md is 571 lines, over the 500 line cap; moving detail into references/ changes the published archive and belongs to the item's next release"
+      "note": "the body of SKILL.md is 571 lines, over the 500 line cap; moving detail into references/ changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "body:scientific-prose-review:SKILL.md@9e74c420727ed617"
     },
     {
       "rule": "H6",
@@ -2004,59 +2026,67 @@
     },
     {
       "rule": "H6",
-      "subject": "description:epitranscriptomics:epitranscriptomics-pipeline/SKILL.md@e000ca7d31176414",
+      "subject": "description:epitranscriptomics:epitranscriptomics-pipeline/SKILL.md@b2df8f616b561f37",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the description is over the 1024 character limit; trimming it changes the published archive and belongs to that item's next release"
+      "note": "the description is over the 1024 character limit; trimming it changes the published archive and belongs to that item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "description:epitranscriptomics:epitranscriptomics-pipeline/SKILL.md@e000ca7d31176414"
     },
     {
       "rule": "H6",
-      "subject": "description:epitranscriptomics:m6a-peak-calling/SKILL.md@003224598e559f26",
+      "subject": "description:epitranscriptomics:m6a-peak-calling/SKILL.md@09d571826e2867a1",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the description is over the 1024 character limit; trimming it changes the published archive and belongs to that item's next release"
+      "note": "the description is over the 1024 character limit; trimming it changes the published archive and belongs to that item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "description:epitranscriptomics:m6a-peak-calling/SKILL.md@003224598e559f26"
     },
     {
       "rule": "H6",
-      "subject": "description:lab-protocol-sop-writing:SKILL.md@5b78cc7ba4fe3a38",
+      "subject": "description:lab-protocol-sop-writing:SKILL.md@9577f2d11f2c744f",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the description is over the 1024 character limit; trimming it changes the published archive and belongs to that item's next release"
+      "note": "the description is over the 1024 character limit; trimming it changes the published archive and belongs to that item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "description:lab-protocol-sop-writing:SKILL.md@5b78cc7ba4fe3a38"
     },
     {
       "rule": "H6",
-      "subject": "description:population-genetics:prs-reporting-gate/SKILL.md@d72d640a3ecc58a6",
+      "subject": "description:population-genetics:prs-reporting-gate/SKILL.md@fb26e8798baf4c1f",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "the description of prs-reporting-gate/SKILL.md is 1107 characters, over the 1024 limit; trimming it changes the published archive and belongs to the item's next release"
+      "note": "the description of prs-reporting-gate/SKILL.md is 1107 characters, over the 1024 limit; trimming it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "description:population-genetics:prs-reporting-gate/SKILL.md@d72d640a3ecc58a6"
     },
     {
       "rule": "H6",
-      "subject": "description:population-genetics:rare-variant-association/SKILL.md@c0b4626e004d82f6",
+      "subject": "description:population-genetics:rare-variant-association/SKILL.md@9604daf02434aaec",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "the description of rare-variant-association/SKILL.md is 1027 characters, over the 1024 limit; trimming it changes the published archive and belongs to the item's next release"
+      "note": "the description of rare-variant-association/SKILL.md is 1027 characters, over the 1024 limit; trimming it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "description:population-genetics:rare-variant-association/SKILL.md@c0b4626e004d82f6"
     },
     {
       "rule": "H6",
-      "subject": "description:scientific-problem-selection:SKILL.md@f22f79d36a3b1e3e",
+      "subject": "description:scientific-problem-selection:SKILL.md@b1414c81ce6dc31c",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "the description of SKILL.md is 1098 characters, over the 1024 limit; trimming it changes the published archive and belongs to the item's next release"
+      "note": "the description of SKILL.md is 1098 characters, over the 1024 limit; trimming it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "description:scientific-problem-selection:SKILL.md@f22f79d36a3b1e3e"
     },
     {
       "rule": "H6",
-      "subject": "description:scientific-prose-review:SKILL.md@9e74c420727ed617",
+      "subject": "description:scientific-prose-review:SKILL.md@0240d4219ac8bb60",
       "wp": "W19-HYGIENE",
       "since": "2026-12-01",
-      "note": "the description of SKILL.md is 1287 characters, over the 1024 limit; trimming it changes the published archive and belongs to the item's next release"
+      "note": "the description of SKILL.md is 1287 characters, over the 1024 limit; trimming it changes the published archive and belongs to the item's next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "description:scientific-prose-review:SKILL.md@9e74c420727ed617"
     },
     {
       "rule": "H4",
-      "subject": "gone-id:research-meeting-notes:SKILL.md:clinical-text-deidentification@397784715e2d5a8d",
+      "subject": "gone-id:research-meeting-notes:SKILL.md:clinical-text-deidentification@02b0e9b356de5b70",
       "wp": "W19-HYGIENE",
       "since": "2026-12-03",
-      "note": "the skill (released 1.0.0, its archive digest recorded) still offers the retired `clinical-text-deidentification` in two lines; editing it would change the released archive, so the retired-id cleanup is a D2 follow-up for its next release"
+      "note": "the skill (released 1.0.0, its archive digest recorded) still offers the retired `clinical-text-deidentification` in two lines; editing it would change the released archive, so the retired-id cleanup is a D2 follow-up for its next release. Re-keyed on 2026-12-16, when the icon release raised the file's metadata.version line; the finding is unchanged",
+      "rekeyed_from": "gone-id:research-meeting-notes:SKILL.md:clinical-text-deidentification@397784715e2d5a8d"
     },
     {
       "rule": "H12",

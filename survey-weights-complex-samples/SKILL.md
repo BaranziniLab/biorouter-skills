@@ -4,7 +4,7 @@ description: Analyse data from complex survey designs (NHANES, NHIS, BRFSS, ACS 
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "in-house"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

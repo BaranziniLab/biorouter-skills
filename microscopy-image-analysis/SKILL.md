@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.12 with numpy, scipy, scikit-image and tifffile for the bundled helpers (pinned uv run lines in each script). Cellpose, StarDist, CellProfiler, TrackMate, btrack and omero-py are separate installs the person chooses; a GPU helps Cellpose and StarDist. Network access is needed for installation only. No credentials are required except for an OMERO server the person names."
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "adapted"
   upstream: "K-Dense-AI/scientific-agent-skills/skills/cellprofiler@ec59a29a03d5c40f73ab40878df04860bc00e876; skills/omero-integration@c21d13b3cc2894680229ba9959a53281acb9200e"
   upstream_version: "1.1; 1.6"

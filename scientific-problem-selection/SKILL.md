@@ -4,7 +4,7 @@ description: "Choose and shape a research problem before the work starts, and ke
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "adapted"
   upstream: "anthropics/knowledge-work-plugins/bio-research/skills/scientific-problem-selection@0e0fcacddcc892eb92a1b7873ff9d68159c47571"
   credit: "Adapted from knowledge-work-plugins by Anthropic (Apache-2.0) and 5 more."

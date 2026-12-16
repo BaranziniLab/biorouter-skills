@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.9 or later, standard library only, for scripts/bibmap.py, which reads and writes the files you name and makes no network calls. Network lookups (OpenAlex) are made by you, with whatever web tool the session has."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Wentor Research Plugins by Wentor AI (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: pydeseq2
 user-invocable: false
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   origin: "adapted"
   credit: "Adapted from scientific-agent-skills by K-Dense Inc. (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -6,7 +6,7 @@ tool_type: r
 primary_tool: limma
 user-invocable: false
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   origin: "adapted"
   credit: "Adapted from GenoMAS by Haoyang Liu, Yijiang Li, Haohan Wang (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

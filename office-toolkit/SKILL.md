@@ -5,7 +5,7 @@ user-invocable: true
 license: Apache-2.0
 compatibility: "Python 3.9 or later, standard library only. Runs on this computer, starts no program and makes no network call. Reads .docx, .xlsx and .pptx packages (and their macro-enabled forms) and PDF files; a legacy .doc, .xls or .ppt file is refused."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Anthropic Agent Skills (docx and xlsx validators) by Anthropic, PBC (Apache-2.0) and 1 more."
   made_by: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."

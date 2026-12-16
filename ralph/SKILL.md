@@ -4,7 +4,7 @@ description: Plan a feature end-to-end for the Ralph autonomous agent loop. Use 
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "snarktank/ralph@6c53cb0b831ebe8739c6a003e22af14902d8b0b5"
   credit: "Adapted from ralph by snarktank (MIT) and 2 more."

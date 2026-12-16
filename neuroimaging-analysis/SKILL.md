@@ -4,7 +4,7 @@ description: "Analyse human and animal brain imaging and neural recordings for r
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   upstream: "NeuroAIHub/awesome_cognitive_and_neuroscience_skills@7034c3549c9a9b2efd22839ed60f27986a8842f2 (skills/fmri-glm-analysis-guide, fmri-preprocessing-pipeline-guide, fmriprep, eeg-preprocessing-pipeline-guide, mne-python-guide, neural-decoding-analysis, lesion-symptom-mapping-guide, brain-connectivity-modeler, calcium-imaging-analysis-guide)"
   credit: "Adapted from awesome_cognitive_and_neuroscience_skills by Awesome Cognitive Science Skills Contributors (MIT)."

@@ -4,7 +4,7 @@ description: "Run a research question end to end and own the path: frame it, rev
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   origin: "adapted"
   credit: "Adapted from ARIS by wanshuiyin (MIT) and 4 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

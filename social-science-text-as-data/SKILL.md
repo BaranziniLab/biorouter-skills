@@ -4,7 +4,7 @@ description: Measure concepts in large text collections for social-science and h
 user-invocable: true
 license: Apache-2.0 AND MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "wentorai/research-plugins@bf44b3cd web-scraping-ethics-guide (MIT, Wentor AI), rewritten for Biorouter for the corpus collection gate; the rest is native"
   credit: "Adapted from research-plugins by Wentor AI (MIT)."

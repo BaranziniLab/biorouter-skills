@@ -4,7 +4,7 @@ description: "Plan, build, check and report health economic evaluations: cost-ef
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from medsci-skills (Aperivue)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -6,7 +6,7 @@ tool_type: mixed
 primary_tool: RDKit
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "ideas-derived"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF), with ideas from OpenAI4S (openai4s contributors) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

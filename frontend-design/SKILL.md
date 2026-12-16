@@ -4,7 +4,7 @@ description: "Distinctive, intentional visual design when building a new web pag
 license: Apache-2.0 AND MIT
 user-invocable: false
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   origin: "adapted"
   upstream: "anthropics/skills/skills/frontend-design@e4bb5d960d87126ff3b3a8af1a104b7db67560ba; Leonxlnx/taste-skill/skills/taste-skill@84ff339 (v2 single-file, as imported)"
   credit: "Adapted from anthropics/skills by Anthropic (Apache-2.0) and 1 more."

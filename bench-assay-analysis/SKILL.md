@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: Python 3.12 or later with numpy 2.5.5 and scipy 1.18.1 (pinned in each script header; run with uv or python3 -I). No network access at run time. Optional R cross-checks use base R (nls) or the drc package; none is required.
 allowed-tools: Read Write Edit Bash
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from ToolUniverse by ToolUniverse team (Shanghua Gao and colleagues; lead Marinka Zitnik) (Apache-2.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -5,7 +5,7 @@ license: Apache-2.0 AND MIT
 compatibility: "Python 3.9 or later, standard library only, for the scripts. They call ssh, squeue, sacct, ps, tail and wc only for read-only checks, make no other network calls, and never submit, cancel or delete anything."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Open Science Desktop by The Open Science Desktop Contributors (AI4S Workbench) (MIT) and 1 more."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

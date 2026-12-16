@@ -4,7 +4,7 @@ description: "Fast data work in R: data.table, arrow, duckdb, collapse or qs2 wh
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   origin: "in-house"
   upstream: "Broccolito/gptr/inst/gptr/skills/high-performance-r@0280d953ee426d277021902ebebd013848f7d092"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."

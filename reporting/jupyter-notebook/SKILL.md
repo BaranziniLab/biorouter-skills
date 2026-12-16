@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: Jupyter
 user-invocable: false
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   upstream: "openai/skills@49f948f"
   upstream_path: "skills/.curated/jupyter-notebook"
   origin: "adapted"

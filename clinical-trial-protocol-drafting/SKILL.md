@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: "No scripts and no installs. Needs only the files in the person's project folder. Optional public lookups go through a catalogued extension such as the BioMCP extension, and only after the person approves the exact query text."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from Anthropic Life Sciences by Anthropic (Apache-2.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -4,7 +4,7 @@ description: "Modernize legacy code with proof that behaviour is unchanged: pref
 license: Apache-2.0 AND MIT
 user-invocable: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   upstream: "anthropics/claude-plugins-official/plugins/code-modernization@73c8cf3ea7e296057b467990f2f5d61b4c922260 (plugin v1.1.0, includes d7d3279)"
   credit: "Adapted from code-modernization plugin by Anthropic (Apache-2.0) and 3 more."

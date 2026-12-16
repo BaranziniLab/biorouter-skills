@@ -4,7 +4,7 @@ description: Validate empirical-analysis agents and skills against small known-a
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: "adapted"
   credit: "Adapted from skill-creator plugin by Anthropic (Apache-2.0)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

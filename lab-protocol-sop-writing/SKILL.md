@@ -6,7 +6,7 @@ compatibility: "Python 3.9 or later, standard library only, for the draft linter
 user-invocable: true
 allowed-tools: Read Write Edit Bash
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   origin: "adapted"
   credit: "Adapted from K-Dense BYOK by K-Dense (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."

@@ -4,7 +4,7 @@ description: "Moved: this skill is now part of Literature Landscape Review (lite
 license: Apache-2.0
 user-invocable: true
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   status: "superseded_by:literature-landscape-review"
   origin: "in-house"
   credit: "Made by the Baranzini Lab (Wanjun Gu, UCSF)."

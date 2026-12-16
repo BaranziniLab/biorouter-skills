@@ -6,7 +6,7 @@ tool_type: python
 primary_tool: polymorphism_basics.py
 user-invocable: false
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   origin: "adapted"
   credit: "Adapted from ClawBio by Manuel Corpas; David De Lorenzo; Julio Rozas and the DnaSP 6 authors (MIT)."
   curated_by: "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
